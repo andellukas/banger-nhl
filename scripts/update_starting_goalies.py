@@ -82,7 +82,7 @@ def retain_game_evidence(previous,today,games,records,conflicts):
   records.pop(team,None)
  for team,entry in previous.get("teams",{}).items():
   if (games.get(team) and entry.get("gameId")==games[team]["id"] and entry.get("date")==today
-      and entry.get("status")=="confirmed" and entry.get("confirmationBasis")=="explicit_pregame_report"
+      and entry.get("status")=="confirmed" and entry.get("confirmationBasis") in ("explicit_pregame_report", "rotowire_status_page")
       and isinstance(entry.get("confirmationEvidence"),str) and entry["confirmationEvidence"].strip()):
    records[team]=entry
 
@@ -186,7 +186,7 @@ def main():
    conflicts=previous.get("conflicts",[])
    # Keep the original observation and game identity during a schedule outage.
    for team,entry in previous.get("teams",{}).items():
-    if entry.get("gameId") and entry.get("status")=="confirmed" and entry.get("confirmationBasis")=="explicit_pregame_report" and entry.get("confirmationEvidence"):
+    if entry.get("gameId") and entry.get("status")=="confirmed" and entry.get("confirmationBasis") in ("explicit_pregame_report", "rotowire_status_page") and entry.get("confirmationEvidence"):
      records[team]=entry
   source_errors.append("NHL fallback ["+source_failure_kind(err)+"]: "+type(err).__name__+": "+str(err)[:160])
   print("NHL lineup goalie fallback unavailable:",type(err).__name__,str(err)[:160])

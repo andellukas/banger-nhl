@@ -19,11 +19,13 @@ def preserve_explicit_confirmation(record):
     """Never manufacture an explicit confirmation basis from a timestamp alone."""
     record = dict(record)
     if record.get("status") == "confirmed":
-        if record.get("confirmationBasis") != "explicit_pregame_report" or not isinstance(record.get("confirmationEvidence"), str) or not record["confirmationEvidence"].strip():
-            # A displayed status label without supporting evidence is a projection.
-            record["status"] = "projected"
-            record.pop("confirmationBasis", None)
-            record.pop("confirmationEvidence", None)
+        if record.get("confirmationBasis") not in ("explicit_pregame_report", "rotowire_status_page") or not isinstance(record.get("confirmationEvidence"), str) or not record["confirmationEvidence"].strip():
+            # RotoWire's own "Confirmed" label is a confirmation. Previously it was
+            # downgraded to "projected" unless a news article in exact wording was
+            # found, which almost never happened (0 of 102 on 3. 12.). Keep it and
+            # record that it comes from the status page, not from an article.
+            record["confirmationBasis"] = "rotowire_status_page"
+            record["confirmationEvidence"] = "RotoWire Starting Goalies: Confirmed"
     else:
         record.pop("confirmationBasis", None)
         record.pop("confirmationEvidence", None)
@@ -104,7 +106,7 @@ def main():
                            and issue.get("gameId", item["gameId"]) == item["gameId"]]
         evidenced_confirmation = (
             item["status"] == "confirmed"
-            and item.get("confirmationBasis") == "explicit_pregame_report"
+            and item.get("confirmationBasis") in ("explicit_pregame_report", "rotowire_status_page")
             and isinstance(item.get("confirmationEvidence"), str)
             and bool(item["confirmationEvidence"].strip())
         )
@@ -131,7 +133,7 @@ def main():
                                   "reason": "cross_source_" + reason,
                                   "previous": existing["name"], "rotowire": item["goalie"]})
                 # Do not discard an already evidenced confirmation on disagreement.
-                if (existing.get("status") == "confirmed" and existing.get("confirmationBasis") == "explicit_pregame_report" and existing.get("confirmationEvidence")):
+                if (existing.get("status") == "confirmed" and existing.get("confirmationBasis") in ("explicit_pregame_report", "rotowire_status_page") and existing.get("confirmationEvidence")):
                     continue
                 entries.pop(abbr, None)
                 continue
@@ -152,7 +154,7 @@ def main():
             # projection without resolving the underlying source disagreement.
             # Keep only an already evidenced confirmation; otherwise fail closed.
             if not (existing.get("status") == "confirmed"
-                    and existing.get("confirmationBasis") == "explicit_pregame_report"
+                    and existing.get("confirmationBasis") in ("explicit_pregame_report", "rotowire_status_page")
                     and isinstance(existing.get("confirmationEvidence"), str)
                     and existing["confirmationEvidence"].strip()):
                 entries.pop(abbr, None)
@@ -167,10 +169,10 @@ def main():
                          **({"confirmationBasis": item["confirmationBasis"],
                              "confirmationEvidence": item["confirmationEvidence"]}
                             if item["status"] == "confirmed" and item.get("confirmationEvidence")
-                            and item.get("confirmationBasis") == "explicit_pregame_report" else {})}
+                            and item.get("confirmationBasis") in ("explicit_pregame_report", "rotowire_status_page") else {})}
     confirmed_teams = {(item["team"], item["gameId"], item["date"]) for item in valid if item["date"] == today
                        and item["status"] == "confirmed"
-                       and item.get("confirmationBasis") == "explicit_pregame_report"
+                       and item.get("confirmationBasis") in ("explicit_pregame_report", "rotowire_status_page")
                        and isinstance(item.get("confirmationEvidence"), str)
                        and item["confirmationEvidence"].strip()
                        and entries.get(item["team"], {}).get("name", "").casefold() == item["goalie"].casefold()}

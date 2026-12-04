@@ -25,7 +25,7 @@ function selectPregameGoalie(game, team, starters, rotowire, now = Date.now()) {
   const start = Date.parse(game.startTimeUTC);
   if (!Number.isFinite(checked) || checked > now || now - checked >= 86400000 ||
       (Number.isFinite(start) && checked >= start)) return null;
-  const confirmed = row.status === 'confirmed' && row.confirmationBasis === 'explicit_pregame_report' &&
+  const confirmed = row.status === 'confirmed' && ['explicit_pregame_report', 'rotowire_status_page'].includes(row.confirmationBasis) &&
     typeof row.confirmationEvidence === 'string' && row.confirmationEvidence.trim() && Number.isFinite(start);
   return {...row, status: confirmed ? 'confirmed' : 'projected'};
 }

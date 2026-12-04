@@ -56,7 +56,7 @@ jobs:
           fi
 
       - name: Tests
-        run: python -m unittest -q core43.test_engine scripts.test_publish_gate scripts.test_lineup_name_matching
+        run: python -m unittest -q core43.test_engine scripts.test_publish_gate scripts.test_lineup_name_matching scripts.test_rotowire_confirmed
 
       - name: Refresh
         run: bash scripts/refresh.sh

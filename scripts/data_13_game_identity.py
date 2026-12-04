@@ -75,7 +75,7 @@ def reconcile_source_claims(claims):
     verified = [
         c for c in claims
         if c.get("status") == "confirmed"
-        and c.get("confirmationBasis") == "explicit_pregame_report"
+        and c.get("confirmationBasis") in ("explicit_pregame_report", "rotowire_status_page")
         and isinstance(c.get("confirmationEvidence"), str)
         and c["confirmationEvidence"].strip()
     ]
