@@ -1,0 +1,117 @@
+import json
+import tempfile
+import unittest
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+import core43.engine as E
+
+NOW = datetime(2026, 12, 4, 20, 0, tzinfo=timezone.utc)
+
+
+def game(gid, away, home, start, state="FUT", sa=None, sh=None, period="REG"):
+    g = {"id": gid, "gameType": 2, "gameDate": "2026-12-04", "startTimeUTC": E.iso(start), "gameState": state,
+         "awayTeam": {"abbrev": away}, "homeTeam": {"abbrev": home}}
+    if sa is not None:
+        g["awayTeam"]["score"], g["homeTeam"]["score"] = sa, sh
+        g["gameOutcome"] = {"lastPeriodType": period}
+    return g
+
+
+def history(team, opp, last_start, n=5):
+    return [game(100 + i, opp, team, last_start - timedelta(days=2 * i), "OFF", 2, 3) for i in range(n)]
+
+
+STANDINGS = {"AAA": {"gp": 20, "gf": 70, "ga": 50}, "BBB": {"gp": 20, "gf": 55, "ga": 65}}
+
+
+class Model(unittest.TestCase):
+    def test_probabilities_sum_to_one(self):
+        o = E.outcome(3.1, 2.7)
+        self.assertAlmostEqual(o["regAway"] + o["regDraw"] + o["regHome"], 1.0, places=3)
+        self.assertAlmostEqual(o["winAway"] + o["winHome"], 1.0, places=3)
+
+    def test_home_advantage(self):
+        la, lh, _ = E.base_lambdas("AAA", "BBB", {"AAA": STANDINGS["AAA"], "BBB": STANDINGS["AAA"]}, None, None)
+        self.assertGreater(lh, la)
+
+    def test_good_home_goalie_lowers_away_goals(self):
+        good = {"status": "confirmed", "gsaxPerShot": 0.03, "shots": 600}
+        la, lh = E.core43_lambdas(3.0, 3.0, None, good, False, False)
+        self.assertLess(la, 3.0)
+        self.assertEqual(lh, 3.0)
+
+    def test_projected_goalie_counts_half_unknown_none(self):
+        g = {"gsaxPerShot": 0.03, "shots": 600}
+        full = E.goalie_effect({**g, "status": "confirmed"})
+        self.assertAlmostEqual(E.goalie_effect({**g, "status": "projected"}), full / 2)
+        self.assertEqual(E.goalie_effect({**g, "status": "unknown"}), 0.0)
+        self.assertEqual(E.goalie_effect({"status": "confirmed", "gsaxPerShot": None}), 0.0)
+
+    def test_back_to_back_penalty(self):
+        la, lh = E.core43_lambdas(3.0, 3.0, None, None, True, False)
+        self.assertLess(la, 3.0)
+        self.assertGreater(lh, 3.0)
+
+
+class Pipeline(unittest.TestCase):
+    def setUp(self):
+        self.tmp = Path(tempfile.mkdtemp())
+        self.old_data, self.old_root = E.DATA, E.ROOT
+        E.DATA, E.ROOT = self.tmp / "data", self.tmp
+
+    def tearDown(self):
+        E.DATA, E.ROOT = self.old_data, self.old_root
+
+    def fetch(self, games, starters=None):
+        return {"standings": STANDINGS, "goalies": {"1": {"gsax": 9.0, "shots": 500, "gsaxPerShot": 0.018, "name": "G", "team": "AAA"}},
+                "starters": (starters or {}, "2026-12-04T19:00:00Z"),
+                ("score", "2026-12-04"): {"games": games}, ("score", "2026-12-05"): {"games": []},
+                "schedules": {"AAA": history("AAA", "BBB", NOW - timedelta(hours=20)),
+                              "BBB": history("BBB", "AAA", NOW - timedelta(days=3))}}
+
+    def test_archive_only_before_kickoff_and_only_on_change(self):
+        start = NOW + timedelta(hours=3)
+        f = self.fetch([game(1, "BBB", "AAA", start)])
+        _, written, _ = E.predict(NOW, f)
+        self.assertEqual(written, 1)
+        _, written, _ = E.predict(NOW + timedelta(minutes=10), f)
+        self.assertEqual(written, 0)  # same prediction, no new revision
+        f2 = self.fetch([game(1, "BBB", "AAA", start)], {(1, "AAA"): {"status": "confirmed", "goalie": "G", "goalieId": "1"}})
+        _, written, _ = E.predict(NOW + timedelta(minutes=20), f2)
+        self.assertEqual(written, 1)  # goalie confirmed -> new revision
+        live = self.fetch([game(1, "BBB", "AAA", start, "LIVE")])
+        preds, written, _ = E.predict(start + timedelta(minutes=5), live)
+        self.assertEqual(written, 0)
+        self.assertTrue(preds[0]["locked"])
+        self.assertEqual(len(E.read_jsonl(E.archive_path("2026-12-04"))), 2)
+
+    def test_back_to_back_detected(self):
+        f = self.fetch([game(1, "BBB", "AAA", NOW + timedelta(hours=3))])
+        preds, _, _ = E.predict(NOW, f)
+        self.assertTrue(preds[0]["inputs"]["b2bHome"])   # AAA played 23 h before
+        self.assertFalse(preds[0]["inputs"]["b2bAway"])
+
+    def test_finalize_scores_last_pregame_revision(self):
+        start = NOW + timedelta(hours=1)
+        E.predict(NOW, self.fetch([game(1, "BBB", "AAA", start)]))
+        after = start + timedelta(hours=3)
+        final = {("score", d): {"games": [game(1, "BBB", "AAA", start, "OFF", 2, 4)]}
+                 for d in ("2026-12-04", "2026-12-03", "2026-12-02", "2026-12-01")}
+        self.assertEqual(E.finalize(after, final), 1)
+        self.assertEqual(E.finalize(after, final), 0)  # no duplicates
+        [res] = E.read_jsonl(E.DATA / "results.jsonl")
+        self.assertEqual(res["score"], "2:4")
+        self.assertIn(res["core43"]["pick"], ("home", "away"))
+        acc = E.summarize([res])
+        self.assertEqual(acc["core43"]["games"], 1)
+
+    def test_overtime_counts_as_regulation_draw(self):
+        rec = {"gameId": 1, "gameDate": "d", "away": "A", "home": "H", "predictionAt": "x", "kickoff": "y", "sha256": "z",
+               "core31": E.outcome(3, 3), "core43": E.outcome(3, 3)}
+        res = E.score_game(rec, game(1, "A", "H", NOW, "OFF", 3, 4, "OT"))
+        self.assertAlmostEqual(res["core43"]["brier"], E.brier3(rec["core43"], "regDraw"), places=4)
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0a1628">
+<title>CORE 4.3 tipy · BANGER NHL LIVE</title>
+<style>
+:root{--bg:#0a1628;--card:#10233a;--line:#24405e;--txt:#dbe6f0;--muted:#7f93a8;--away:#00b4ff;--home:#2fe0a4;--draw:#5b6b7f;--gold:#ffd166;--red:#ff8a8a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;padding:14px 12px calc(24px + env(safe-area-inset-bottom))}
+.wrap{max-width:640px;margin:0 auto}
+header{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}
+h1{font-size:24px;margin:0;font-weight:900;letter-spacing:.5px}h1 span{color:#ff3b5c}
+a.back{color:var(--away);text-decoration:none;font-size:14px;border:1px solid var(--line);padding:6px 10px;border-radius:999px}
+.sub{color:var(--muted);font-size:13px;margin-bottom:14px}
+h2{font-size:17px;color:#7fd3ff;margin:22px 0 10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+.card.strong{border-color:var(--home)}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.teams{font-size:19px;font-weight:800;color:#fff}.teams small{color:var(--muted);font-weight:400;font-size:14px}
+.time{color:var(--muted);font-size:13px;white-space:nowrap}
+.g{font-size:13px;margin-top:6px;color:#c3d0dc}.g b.p{color:var(--home)}.g b.n{color:var(--red)}.g i{color:#ffcf82;font-style:normal}
+.bar{display:flex;height:10px;border-radius:5px;overflow:hidden;margin-top:10px}.bar>div:nth-child(1){background:var(--away)}.bar>div:nth-child(2){background:var(--draw)}.bar>div:nth-child(3){background:var(--home)}
+.pct{display:flex;justify-content:space-between;font-size:13px;margin-top:4px}.pct span:first-child{color:#7fd3ff}.pct span:nth-child(2){color:var(--muted)}.pct span:last-child{color:var(--home)}
+.tip{margin-top:8px;font-size:15px}.tip b{color:var(--gold)}.meta{color:var(--muted);font-size:12px;margin-top:6px}
+.chip{display:inline-block;font-size:11px;padding:2px 7px;border-radius:999px;border:1px solid var(--line);color:var(--muted);margin-left:6px}
+.acc{display:grid;grid-template-columns:1fr 1fr;gap:10px}.acc .card{margin:0}.big{font-size:26px;font-weight:800;color:#fff}.lbl{font-size:12px;color:var(--muted)}
+table{width:100%;border-collapse:collapse;font-size:13px}td{padding:6px 4px;border-bottom:1px solid var(--line)}td.ok{color:var(--home)}td.ko{color:var(--red)}
+.empty{color:var(--muted);text-align:center;padding:24px}
+.legend{font-size:12px;color:var(--muted)}.legend span{margin-right:10px}
+</style>
+</head>
+<body><div class="wrap">
+<header><h1>CORE <span>4.3</span></h1><a class="back" href="./index.html">← BANGER</a></header>
+<div class="sub" id="sub">Načítám…</div>
+<div class="legend"><span style="color:#7fd3ff">■ hosté</span><span>■ remíza (60 min)</span><span style="color:#2fe0a4">■ domácí</span></div>
+<div id="games"></div>
+<h2>📊 Přesnost (párově, stejné zápasy)</h2>
+<div id="acc"></div>
+<h2>📋 Poslední vyhodnocené</h2>
+<div class="card" id="recent"></div>
+<div class="meta">CORE 4.3 = základ CORE 3.1 (80 % sezóna, 20 % posledních 5 zápasů, domácí ±1,5 %) + oprava podle startujícího brankáře (GSAx z MoneyPuck; potvrzený plná váha, předpokládaný poloviční) + únava při zápasu 2 dny po sobě. Každá predikce se ukládá před začátkem zápasu a po něm se automaticky vyhodnotí.</div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pct=x=>Math.round(x*100);
+const time=s=>new Date(s).toLocaleString('cs-CZ',{weekday:'short',hour:'2-digit',minute:'2-digit'});
+function goalie(g){if(!g||!g.name)return '<i>neznámý</i>';
+  const v=g.gsax==null?'':` <b class="${g.gsax>=0?'p':'n'}">${g.gsax>0?'+':''}${String(g.gsax).replace('.',',')}</b>`;
+  const st=g.status==='confirmed'?'':' <i>(předpoklad)</i>';return esc(g.name)+v+st}
+function card(r){const p=r.core43,b=r.core31,fav=p.winHome>=p.winAway?r.home:r.away,fp=Math.max(p.winHome,p.winAway);
+  const level=fp>=0.6?'silný tip':fp>=0.53?'tip':'vyrovnané';
+  const tip=fp>=0.53?`Tip: <b>${esc(fav)}</b> · ${pct(fp)} % (vč. prodloužení)`:'Vyrovnané – netipovat';
+  const b2b=[r.inputs.b2bAway?r.away:null,r.inputs.b2bHome?r.home:null].filter(Boolean);
+  return `<div class="card ${fp>=0.6?'strong':''}"><div class="row"><div class="teams">${esc(r.away)} <small>@</small> ${esc(r.home)}${r.locked?'<span class="chip">uzamčeno</span>':''}</div><div class="time">${time(r.kickoff)}</div></div>
+  <div class="g">🥅 ${goalie(r.inputs.goalieAway)} <span style="color:var(--muted)">vs</span> ${goalie(r.inputs.goalieHome)}</div>
+  <div class="bar"><div style="width:${pct(p.regAway)}%"></div><div style="width:${pct(p.regDraw)}%"></div><div style="width:${pct(p.regHome)}%"></div></div>
+  <div class="pct"><span>${pct(p.regAway)} %</span><span>remíza ${pct(p.regDraw)} %</span><span>${pct(p.regHome)} %</span></div>
+  <div class="tip">${tip}</div>
+  <div class="meta">Góly ${p.lambdaAway.toFixed(2).replace('.',',')} : ${p.lambdaHome.toFixed(2).replace('.',',')} · nejčastější ${esc(p.likelyScore)} · 6+ gólů ${pct(p.over5_5)} % · bez brankářů (CORE 3.1) ${pct(b.winAway)}–${pct(b.winHome)} %${b2b.length?' · 2. den po sobě: '+b2b.join(', '):''} · ${esc(level)}</div></div>`}
+function accCard(name,a){if(!a||!a.games)return `<div class="card"><div class="lbl">${name}</div><div class="big">–</div><div class="lbl">zatím žádný dohraný zápas</div></div>`;
+  return `<div class="card"><div class="lbl">${name}</div><div class="big">${String(a.winnerPct).replace('.',',')} %</div><div class="lbl">vítěz · ${a.games} zápasů<br>MAE ${String(a.mae).replace('.',',')} · Brier ${String(a.brier).replace('.',',')}</div></div>`}
+async function load(){
+  const t=Math.floor(Date.now()/60000);
+  const [today,acc]=await Promise.all([fetch('./core43_today.json?t='+t,{cache:'no-store'}).then(r=>r.json()).catch(()=>null),fetch('./core43_accuracy.json?t='+t,{cache:'no-store'}).then(r=>r.json()).catch(()=>null)]);
+  if(today){$('sub').textContent='Aktualizováno '+new Date(today.updatedAt).toLocaleString('cs-CZ')+(today.startersUpdatedAt?' · brankáři '+new Date(today.startersUpdatedAt).toLocaleTimeString('cs-CZ',{hour:'2-digit',minute:'2-digit'}):'');
+    $('games').innerHTML=today.games.length?today.games.map(card).join(''):'<div class="empty">Dnes žádné zápasy.</div>'}
+  else $('sub').textContent='Data zatím nejsou k dispozici.';
+  if(acc){$('acc').innerHTML='<div class="acc">'+accCard('CORE 4.3',acc.core43)+accCard('CORE 3.1 (bez brankářů)',acc.core31)+'</div>';
+    const rows=(acc.recent||[]).map(r=>`<tr><td>${esc(r.away)} @ ${esc(r.home)}</td><td>${esc(r.score)}${r.period!=='REG'?' '+esc(r.period):''}</td><td class="${r.core43.correct?'ok':'ko'}">${r.core43.correct?'✓':'✗'} 4.3</td><td class="${r.core31.correct?'ok':'ko'}">${r.core31.correct?'✓':'✗'} 3.1</td></tr>`).join('');
+    $('recent').innerHTML=rows?'<table>'+rows+'</table>':'<div class="empty">Zatím nic.</div>'}
+}
+load();setInterval(load,120000);
+</script>
+</body>
+</html>

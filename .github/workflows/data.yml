@@ -1,0 +1,93 @@
+name: BANGER data + CORE 4.3
+
+# One pipeline instead of 47 workflows:
+# sestavy -> brankáři -> kontrola po týmech -> CORE 4.3 tipy + vyhodnocení -> commit.
+# Nothing here blocks the whole update: every fetch step may fail on its own and
+# the publish gate keeps the last good data for whatever failed.
+on:
+  schedule:
+    - cron: '*/10 * * * *'   # runs only on the repository's default branch
+  workflow_dispatch:
+  push:
+    branches: [banger-nhl, main]
+    paths: ['.github/workflows/data.yml', 'core43/**', 'scripts/**']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: banger-data
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Tests (own code)
+        run: python -m unittest core43.test_engine scripts.test_publish_gate scripts.test_lineup_name_matching
+
+      - name: Keep a copy of the currently published data
+        run: |
+          mkdir -p "$RUNNER_TEMP/published"
+          for f in lineups.json lineup_core_report.json starting_goalies.json rotowire_goalies.json nhl_goalies.json; do
+            git show "HEAD:$f" > "$RUNNER_TEMP/published/$f" 2>/dev/null || true
+          done
+
+      - name: NHL news
+        continue-on-error: true
+        run: python scripts/update_nhl_news.py
+      - name: NHL rosters
+        continue-on-error: true
+        run: python scripts/update_rosters.py
+      - name: Projected lineups
+        continue-on-error: true
+        run: |
+          python scripts/update_lineups.py
+          python scripts/lineup_core_v2.py
+      - name: Last game lines
+        continue-on-error: true
+        run: python scripts/update_last_game_lines.py
+      - name: Lineup coverage
+        continue-on-error: true
+        run: python scripts/check_lineups_coverage.py
+      - name: Starting goalies (RotoWire)
+        continue-on-error: true
+        run: |
+          python scripts/update_starting_goalies.py || true
+          python scripts/parse_rotowire_goalies.py
+          python scripts/publish_rotowire_goalies.py
+      - name: Goalie catalog
+        continue-on-error: true
+        run: python scripts/build_goalie_catalog.py
+
+      - name: Publish gate (per team, never blocks everything)
+        run: python scripts/publish_gate.py --baseline-dir "$RUNNER_TEMP/published"
+
+      - name: CORE 4.3 predictions + evaluation
+        run: python core43/engine.py
+
+      - name: Commit published data
+        run: |
+          git config user.name "banger-bot"
+          git config user.email "banger-bot@users.noreply.github.com"
+          git add -A -- '*.json' data/
+          git reset -q -- 'lineups_discovery_diagnostics.json' 'lineups_source_diagnostics.json' 'rotowire_goalies_diagnostic.json' || true
+          if git diff --cached --quiet; then echo "Nothing new"; exit 0; fi
+          git commit -q -m "data: $(date -u +%Y-%m-%dT%H:%MZ)"
+          for i in 1 2 3; do
+            git pull -q --rebase -X theirs origin "${GITHUB_REF_NAME}" && git push -q origin "HEAD:${GITHUB_REF_NAME}" && exit 0
+            sleep 5
+          done
+          exit 1
+
+      - name: Summary
+        if: always()
+        run: |
+          { echo '### Publish gate'; echo '```json'; cat publish_gate.json 2>/dev/null; echo '```';
+            echo '### CORE 4.3'; python -c "import json;d=json.load(open('core43_today.json'));print(f\"{len(d['games'])} predictions, updated {d['updatedAt']}\")" 2>/dev/null; } >> "$GITHUB_STEP_SUMMARY"

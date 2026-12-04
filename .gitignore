@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+lineups_discovery_diagnostics.json
+lineups_source_diagnostics.json
+rotowire_goalies_diagnostic.json
+lineups_diagnostics.md
+lineup_completeness.txt
