@@ -6,6 +6,8 @@ from datetime import datetime, timezone
 from .factors import FACTORS
 from .stats import MIN_N, cv_logloss, logit, pearson, mean
 
+COMBINED_L2 = 60.0   # strong ridge: many correlated factors, a few hundred games
+
 MEANINGFUL = 0.002   # log-loss improvement that counts as real (per game)
 
 
@@ -58,7 +60,9 @@ def combined(rows, factor_ids):
     raw = [r["core31Home"] for r in sub]
     base, m, base_acc = cv_logloss([[] for _ in sub], y)
     c_only, _, c_acc = cv_logloss([[c] for c in core], y)
-    c_all, _, all_acc = cv_logloss([[c] + [float(r["diff"][f]) for f in factor_ids] for c, r in zip(core, sub)], y)
+    # CORE 3.1 enters as a lightly penalised offset-like feature, factors are shrunk hard.
+    c_all, _, all_acc = cv_logloss([[c] + [float(r["diff"][f]) for f in factor_ids] for c, r in zip(core, sub)], y,
+                                   l2=[0.1] + [COMBINED_L2] * len(factor_ids))
     start = len(sub) - m
     raw_acc = mean([(p > 0.5) == bool(t) for p, t in zip(raw[start:], y[start:])]) if m else None
     return {"n": len(sub), "testGames": m, "factors": factor_ids,
@@ -94,6 +98,10 @@ def num(x, d=3):
     return "–" if x is None else f"{x:+.{d}f}".replace(".", ",")
 
 
+def dec(x):
+    return "–" if x is None else f"{x:.4f}".replace(".", ",")
+
+
 def markdown(rep):
     L = [f"# Factor Lab – vyhodnocení faktorů", "",
          f"Aktualizováno {rep['generatedAt'][:16].replace('T', ' ')} UTC · {rep['games']} dohraných zápasů "
@@ -113,10 +121,10 @@ def markdown(rep):
         ll, ac = cb["logLoss"], cb["accuracy"]
         L += [f"{cb['n']} zápasů, z toho {cb['testGames']} testovacích. Faktory: {', '.join(cb['factors'])}.", "",
               "| Model | Log-loss (nižší = lepší) | Úspěšnost tipu vítěze |", "|---|---:|---:|",
-              f"| Jen domácí výhoda | {ll['homeRateOnly']:.4f} | {pct(ac['homeRateOnly'])} |".replace(".", ","),
+              f"| Jen domácí výhoda | {dec(ll['homeRateOnly'])} | {pct(ac['homeRateOnly'])} |",
               f"| CORE 3.1 (surový) | – | {pct(ac['core31Raw'])} |",
-              f"| CORE 3.1 (kalibrovaný) | {ll['core31']:.4f} | {pct(ac['core31'])} |".replace(".", ","),
-              f"| CORE 3.1 + faktory | {ll['core31PlusFactors']:.4f} | {pct(ac['core31PlusFactors'])} |".replace(".", ",")]
+              f"| CORE 3.1 (kalibrovaný) | {dec(ll['core31'])} | {pct(ac['core31'])} |",
+              f"| CORE 3.1 + faktory | {dec(ll['core31PlusFactors'])} | {pct(ac['core31PlusFactors'])} |"]
     else:
         L.append("Zatím málo dat.")
     lv = rep.get("live") or {}

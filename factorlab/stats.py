@@ -62,8 +62,10 @@ def solve(a, b):
 
 
 def fit_logistic(X, y, l2=L2, iters=25):
-    """Newton–Raphson with L2 (intercept not penalised). X rows exclude the intercept."""
+    """Newton–Raphson with L2 (intercept not penalised). X rows exclude the intercept.
+    l2 may be a number or a list with one penalty per feature."""
     k = len(X[0]) + 1 if X else 1
+    pen = [0.0] + (list(l2) if isinstance(l2, (list, tuple)) else [l2] * (k - 1))
     w = [0.0] * k
     rows = [[1.0] + list(x) for x in X]
     for _ in range(iters):
@@ -81,8 +83,8 @@ def fit_logistic(X, y, l2=L2, iters=25):
             for b in range(a):
                 h[a][b] = h[b][a]
         for a in range(1, k):
-            g[a] += l2 * w[a]
-            h[a][a] += l2
+            g[a] += pen[a] * w[a]
+            h[a][a] += pen[a]
         step = solve(h, g)
         if step is None:
             break
@@ -109,7 +111,7 @@ def standardise(train, test):
     return f(train), f(test)
 
 
-def time_cv(X, y, folds=FOLDS):
+def time_cv(X, y, folds=FOLDS, l2=L2):
     """Expanding-window CV. Returns out-of-sample predictions for the last (folds-1)/folds of games."""
     n = len(y)
     edges = [round(n * i / folds) for i in range(folds + 1)]
@@ -121,14 +123,14 @@ def time_cv(X, y, folds=FOLDS):
             continue
         if Xtr and Xtr[0]:
             Xtr, Xte = standardise(Xtr, Xte)
-        w = fit_logistic(Xtr, y[tr])
+        w = fit_logistic(Xtr, y[tr], l2=l2)
         preds += [predict(w, x) for x in Xte]
         truth += y[te]
     return preds, truth
 
 
-def cv_logloss(X, y):
-    p, t = time_cv(X, y)
+def cv_logloss(X, y, l2=L2):
+    p, t = time_cv(X, y, l2=l2)
     if not p:
         return None, 0, None
     acc = sum((pi > 0.5) == bool(ti) for pi, ti in zip(p, t)) / len(p)

@@ -102,9 +102,15 @@ def location(g, venues):
     return None
 
 
+# The NHL still uses legacy zone names; newer tzdata (e.g. Ubuntu 24.04) dropped them.
+TZ_ALIAS = {"US/Eastern": "America/New_York", "US/Central": "America/Chicago", "US/Mountain": "America/Denver",
+            "US/Pacific": "America/Los_Angeles", "US/Arizona": "America/Phoenix", "Canada/Eastern": "America/Toronto",
+            "Canada/Central": "America/Winnipeg", "Canada/Mountain": "America/Edmonton", "Canada/Pacific": "America/Vancouver"}
+
+
 def utc_offset_h(tz, at):
     try:
-        return at.astimezone(ZoneInfo(tz)).utcoffset().total_seconds() / 3600
+        return at.astimezone(ZoneInfo(TZ_ALIAS.get(tz, tz))).utcoffset().total_seconds() / 3600
     except Exception:
         return None
 
