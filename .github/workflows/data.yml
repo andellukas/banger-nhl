@@ -41,6 +41,8 @@ jobs:
       RUN_FOR: '20400'         # 5 h 40 min, then hand over to a new run
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -54,7 +56,8 @@ jobs:
           while [ $((SECONDS-start)) -lt "$RUN_FOR" ]; do
             t0=$SECONDS
             echo "== cycle $cycle $(date -u +%H:%M:%S)"
-            git fetch -q origin "$BRANCH" && git merge -q --ff-only "origin/$BRANCH" 2>/dev/null || git reset -q --hard "origin/$BRANCH"
+            git rebase --abort 2>/dev/null; git merge --abort 2>/dev/null
+            git fetch -q origin "$BRANCH" && git reset -q --hard "origin/$BRANCH"
             # New code pushed? Stop and let the successor run with it.
             if [ "$cycle" -gt 0 ] && ! git diff --quiet "$GITHUB_SHA" HEAD -- core43 scripts .github; then
               echo "code changed -> handing over"; break

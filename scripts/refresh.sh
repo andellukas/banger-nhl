@@ -26,11 +26,20 @@ step "publish gate"      python scripts/publish_gate.py --baseline-dir "$PUB"
 step "CORE 4.3"          python core43/engine.py
 rm -rf "$PUB"
 
-git add -A -- '*.json' data/
-if git diff --cached --quiet; then echo "  no changes"; exit 0; fi
-git -c user.name=banger-bot -c user.email=banger-bot@users.noreply.github.com commit -q -m "data: $(date -u +%Y-%m-%dT%H:%MZ)"
+# Publish: only data files, always on top of the newest remote commit.
+# The bot is the only writer of data files, so this never conflicts and never
+# reverts code that someone pushed in the meantime.
+publish() {
+  git fetch -q origin "$BRANCH" || return 1
+  git reset -q --soft "origin/$BRANCH"      # move onto remote, keep our files
+  git reset -q                              # index = remote
+  git add -A -- '*.json'; [ -d data ] && git add -A -- data
+  if git diff --cached --quiet; then echo "  no changes"; git checkout -q -- . 2>/dev/null; return 0; fi
+  git -c user.name=banger-bot -c user.email=banger-bot@users.noreply.github.com commit -q -m "data: $(date -u +%Y-%m-%dT%H:%MZ)"
+  git push -q origin "HEAD:$BRANCH"
+}
 for i in 1 2 3; do
-  if git pull -q --rebase -X theirs origin "$BRANCH" && git push -q origin "HEAD:$BRANCH"; then echo "  pushed"; exit 0; fi
+  if publish; then echo "  published"; git checkout -q -- . 2>/dev/null; exit 0; fi
   sleep 5
 done
 echo "  push failed (will retry next cycle)"
