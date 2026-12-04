@@ -49,6 +49,7 @@ STATUS_WEIGHT = {"confirmed": 1.0, "projected": 0.5}
 B2B_HOURS = 30.0
 B2B_OWN, B2B_OPP = 0.95, 1.03
 OT_HOME_SHARE = 0.52
+STARTERS_MAX_AGE_H = 12.0     # older RotoWire data = goalie unknown
 MAX_GOALS = 12
 
 
@@ -198,12 +199,15 @@ def load_goalies(season):
     return out
 
 
-def load_starters():
+def load_starters(now=None):
     path = ROOT / "rotowire_goalies.json"
     try:
         data = json.loads(path.read_text(encoding="utf-8"))
-    except (OSError, ValueError):
+        updated = parse(data["updatedAt"])
+    except (OSError, ValueError, KeyError):
         return {}, None
+    if now and (now - updated).total_seconds() / 3600 > STARTERS_MAX_AGE_H:
+        return {}, data.get("updatedAt")   # stale: never trust old statuses
     out = {}
     for g in data.get("games", []):
         out[(g.get("gameId"), g.get("team"))] = g
@@ -280,7 +284,7 @@ def predict(now, fetch=None):
     fetch = fetch or {}
     standings = fetch.get("standings") or load_standings()
     goalies = fetch.get("goalies") if "goalies" in fetch else load_goalies(season_start_year(now.astimezone(ET)))
-    starters, starters_at = fetch.get("starters") or load_starters()
+    starters, starters_at = fetch.get("starters") or load_starters(now)
     games = []
     for day in hockey_days(now):
         score = fetch.get(("score", day)) or get_json(f"{NHL}/score/{day}")

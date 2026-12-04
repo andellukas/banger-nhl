@@ -113,5 +113,20 @@ class Pipeline(unittest.TestCase):
         self.assertAlmostEqual(res["core43"]["brier"], E.brier3(rec["core43"], "regDraw"), places=4)
 
 
+class Starters(unittest.TestCase):
+    def test_stale_starters_ignored(self):
+        tmp = Path(tempfile.mkdtemp()); old = E.ROOT; E.ROOT = tmp
+        try:
+            (tmp / "rotowire_goalies.json").write_text(json.dumps({"updatedAt": "2026-11-30T10:00:00Z", "games": [{"gameId": 1, "team": "AAA", "status": "confirmed"}]}))
+            starters, at = E.load_starters(NOW)
+            self.assertEqual(starters, {})
+            self.assertEqual(at, "2026-11-30T10:00:00Z")
+            (tmp / "rotowire_goalies.json").write_text(json.dumps({"updatedAt": "2026-12-04T19:30:00Z", "games": [{"gameId": 1, "team": "AAA", "status": "confirmed"}]}))
+            starters, _ = E.load_starters(NOW)
+            self.assertIn((1, "AAA"), starters)
+        finally:
+            E.ROOT = old
+
+
 if __name__ == "__main__":
     unittest.main()
