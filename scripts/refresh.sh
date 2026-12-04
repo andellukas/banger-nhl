@@ -45,7 +45,11 @@ fi
 
 step "publish gate" python scripts/publish_gate.py --baseline-dir "$PUB"
 step "CORE 4.3"     python core43/engine.py
-if due factorlab 3600 || [ ! -f FACTOR_LAB.md ]; then step "Factor Lab" python -m factorlab && done_ factorlab; fi
+# Factor Lab: hourly, or immediately when the report is missing or its code changed.
+FL_HASH=$(cat factorlab/*.py | sha1sum | cut -c1-12)
+if due factorlab 3600 || [ ! -f FACTOR_LAB.md ] || [ "$(cat "$STATE/factorlab_code" 2>/dev/null)" != "$FL_HASH" ]; then
+  step "Factor Lab" python -m factorlab && done_ factorlab && echo "$FL_HASH" > "$STATE/factorlab_code"
+fi
 rm -rf "$PUB"
 echo "$WINDOW" > "$STATE/window"
 exit 0
