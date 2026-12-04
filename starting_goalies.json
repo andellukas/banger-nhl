@@ -1,6 +1,6 @@
 {
   "date": "2026-12-04",
-  "updatedAt": "2026-12-04T15:18:09.862548+00:00",
+  "updatedAt": "2026-12-04T15:21:05.239401+00:00",
   "teams": {
     "SEA": {
       "name": "Joey Daccord",
@@ -9,7 +9,7 @@
       "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
       "goalieId": "8478916",
       "sourceLabel": "RotoWire",
-      "checkedAt": "2026-12-04T15:18:08.956960+00:00",
+      "checkedAt": "2026-12-04T15:21:04.399029+00:00",
       "gameId": 2026020463
     },
     "SJS": {
@@ -19,7 +19,7 @@
       "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
       "goalieId": "8482137",
       "sourceLabel": "RotoWire",
-      "checkedAt": "2026-12-04T15:18:08.956960+00:00",
+      "checkedAt": "2026-12-04T15:21:04.399029+00:00",
       "gameId": 2026020460
     },
     "STL": {
@@ -29,7 +29,7 @@
       "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
       "goalieId": "8480981",
       "sourceLabel": "RotoWire",
-      "checkedAt": "2026-12-04T15:18:08.956960+00:00",
+      "checkedAt": "2026-12-04T15:21:04.399029+00:00",
       "gameId": 2026020461
     },
     "VAN": {
@@ -39,7 +39,7 @@
       "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
       "goalieId": "8482447",
       "sourceLabel": "RotoWire",
-      "checkedAt": "2026-12-04T15:18:08.956960+00:00",
+      "checkedAt": "2026-12-04T15:21:04.399029+00:00",
       "gameId": 2026020462
     }
   },
