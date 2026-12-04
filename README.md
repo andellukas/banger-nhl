@@ -2,7 +2,7 @@
 
 Kopie aplikace [petrmalatnhl19/banger-nhl-live](https://github.com/petrmalatnhl19/banger-nhl-live) (commit 5e628f4)
 zjednodušená tak, aby data chodila spolehlivě a **CORE 4.3 skutečně tipoval**. Petrovo repo zůstalo beze změny.
-Co bylo špatně a proč: [AUDIT.md](AUDIT.md).
+Co bylo špatně a proč: [AUDIT.md](AUDIT.md). Vysvětlení pro ChatGPT / laiky: [PRO-CHATGPT.md](PRO-CHATGPT.md).
 
 ## Jak to funguje
 
