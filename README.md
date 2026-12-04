@@ -47,8 +47,25 @@ Váhy v bodech 2–3 jsou první verze. Rozhodne párové vyhodnocení proti COR
 - Zastavení: Actions → BANGER live → Disable workflow (a totéž u BANGER watchdog).
 - Upozornění: když data zestárnou o víc než 15 minut, vznikne issue „Data BANGER jsou stará“ a GitHub pošle e-mail.
 
+## Factor Lab (výzkum faktorů)
+
+Petr měl Factor Lab rozpracovaný na samostatné větvi (`factor-lab-07-statistical-quality`): registr 40 faktorů,
+ale hodnoty blokovaly kontroly původu dat a chybělo vyhodnocení i napojení na model. Tady je funkční:
+
+- `factorlab/factors.py` – 17 faktorů pro každý zápas **jen z dat známých před úvodním buly**: odpočinek, druhý
+  zápas do 30 h, 3 zápasy za 4 dny, zápasy za 7 dní, cesta v km (souřadnice arén z Wikidata, CC0), posun časového
+  pásma, venkovní série, sezónní góly a body do data, forma posledních 5/10 zápasů, doma/venku, vzájemné zápasy.
+  Chybějící údaj zůstává prázdný, nikdy nula.
+- **Zpětně pro celou sezónu** (každý dohraný zápas s faktory k okamžiku jeho začátku), takže vyhodnocení má data hned.
+- `factorlab/report.py` – pro každý faktor: korelace s gólovým rozdílem (95% interval), úspěšnost domácích,
+  a hlavně **chronologické testování** (model se učí na starších zápasech, testuje na novějších): zisk samotného
+  faktoru a **zisk nad CORE 3.1**. Kombinovaný model CORE 3.1 + faktory proti samotnému CORE 3.1.
+- Faktory se zároveň **ukládají k tipům CORE 4.3 před zápasem** (archiv), takže časem půjde vyhodnotit i živě zachycená data.
+- Report se přepočítá každou hodinu: [FACTOR_LAB.md](https://github.com/andellukas/banger-nhl/blob/live-data/FACTOR_LAB.md)
+  a `factor_lab_report.json` (větev live-data). Web se nemění.
+
 ## Testy
 
 ```bash
-python -m unittest core43.test_engine scripts.test_publish_gate scripts.test_lineup_name_matching
+python -m unittest core43.test_engine scripts.test_publish_gate scripts.test_lineup_name_matching scripts.test_rotowire_confirmed factorlab.test_factorlab
 ```

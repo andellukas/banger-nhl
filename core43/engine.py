@@ -353,16 +353,41 @@ def build_prediction(game, standings, schedules, starters, goalies, now, df=None
     g_away = starter_for(game, away, starters, goalies, df)
     g_home = starter_for(game, home, starters, goalies, df)
     la43, lh43 = core43_lambdas(la, lh, g_away, g_home, b2b_away, b2b_home)
+    factors = pregame_factors(game, schedules)
     rec = {
         "gameId": game["id"], "gameDate": game.get("gameDate"), "kickoff": iso(kickoff),
         "away": away, "home": home, "predictionAt": iso(now),
         "inputs": {"base": parts, "b2bAway": b2b_away, "b2bHome": b2b_home,
                    "goalieAway": g_away, "goalieHome": g_home},
+        "factors": factors,
         "core31": {**outcome(la, lh), "version": BASE_VERSION},
         "core43": {**outcome(la43, lh43), "version": VERSION},
     }
     rec["sha256"] = record_hash(rec)
     return rec
+
+
+_VENUES = None
+
+
+def pregame_factors(game, schedules):
+    """Factor Lab factors for this game, captured with the prediction (before puck drop)."""
+    global _VENUES
+    try:
+        if str(ROOT) not in sys.path:
+            sys.path.insert(0, str(ROOT))
+        from factorlab.factors import game_factors, load_venues, normalise
+        if _VENUES is None:
+            _VENUES = load_venues()
+        home, away = game["homeTeam"]["abbrev"], game["awayTeam"]["abbrev"]
+        history = normalise(schedules.get(home, []) + schedules.get(away, []))
+        target = next((g for g in history if g["id"] == game["id"]), None)
+        if not target:
+            return None
+        fx = game_factors(target, history, _VENUES)
+        return {"version": "factorlab-v1", **fx}
+    except Exception as err:          # factors must never block a prediction
+        return {"error": type(err).__name__}
 
 
 def hockey_days(now):

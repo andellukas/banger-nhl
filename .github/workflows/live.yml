@@ -27,7 +27,7 @@ env:
     lineups.json lineup_core_report.json lineups_archive.json lineups_changes.json
     lineups_coverage.json nhl_goalies.json nhl_news.json nhl_rosters.json
     rotowire_goalies.json starting_goalies.json publish_gate.json
-    core43_today.json core43_accuracy.json
+    core43_today.json core43_accuracy.json factor_lab_report.json FACTOR_LAB.md
 
 jobs:
   cycle:
@@ -56,7 +56,7 @@ jobs:
           fi
 
       - name: Tests
-        run: python -m unittest -q core43.test_engine scripts.test_publish_gate scripts.test_lineup_name_matching scripts.test_rotowire_confirmed
+        run: python -m unittest -q core43.test_engine scripts.test_publish_gate scripts.test_lineup_name_matching scripts.test_rotowire_confirmed factorlab.test_factorlab
 
       - name: Refresh
         run: bash scripts/refresh.sh

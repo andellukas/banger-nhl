@@ -18,8 +18,8 @@ def game(gid, away, home, start, state="FUT", sa=None, sh=None, period="REG"):
     return g
 
 
-def history(team, opp, last_start, n=5):
-    return [game(100 + i, opp, team, last_start - timedelta(days=2 * i), "OFF", 2, 3) for i in range(n)]
+def history(team, opp, last_start, n=5, base=100):
+    return [game(base + i, opp, team, last_start - timedelta(days=2 * i), "OFF", 2, 3) for i in range(n)]
 
 
 STANDINGS = {"AAA": {"gp": 20, "gf": 70, "ga": 50}, "BBB": {"gp": 20, "gf": 55, "ga": 65}}
@@ -68,8 +68,8 @@ class Pipeline(unittest.TestCase):
         return {"standings": STANDINGS, "goalies": {"1": {"gsax": 9.0, "shots": 500, "gsaxPerShot": 0.018, "name": "G", "team": "AAA"}},
                 "starters": (starters or {}, "2026-12-04T19:00:00Z"), "df": self.df,
                 ("score", "2026-12-04"): {"games": games}, ("score", "2026-12-05"): {"games": []},
-                "schedules": {"AAA": history("AAA", "BBB", NOW - timedelta(hours=20)),
-                              "BBB": history("BBB", "AAA", NOW - timedelta(days=3))}}
+                "schedules": {"AAA": history("AAA", "CCC", NOW - timedelta(hours=20)),
+                              "BBB": history("BBB", "DDD", NOW - timedelta(days=3), base=200)}}
 
     def test_archive_only_before_kickoff_and_only_on_change(self):
         start = NOW + timedelta(hours=3)
@@ -86,6 +86,16 @@ class Pipeline(unittest.TestCase):
         self.assertEqual(written, 0)
         self.assertTrue(preds[0]["locked"])
         self.assertEqual(len(E.read_jsonl(E.archive_path("2026-12-04"))), 2)
+
+    def test_factors_captured_with_prediction(self):
+        start = NOW + timedelta(hours=3)
+        f = self.fetch([game(1, "BBB", "AAA", start)])
+        f["schedules"]["AAA"].append(game(1, "BBB", "AAA", start))
+        preds, _, _, _ = E.predict(NOW, f)
+        fx = preds[0]["factors"]
+        self.assertEqual(fx["version"], "factorlab-v1")
+        self.assertTrue(fx["home"]["b2b"])
+        self.assertEqual(fx["diff"]["b2b"], 1)
 
     def test_back_to_back_detected(self):
         f = self.fetch([game(1, "BBB", "AAA", NOW + timedelta(hours=3))])

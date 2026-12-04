@@ -102,6 +102,23 @@ začátku `core43/engine.py`; párové vyhodnocení ukáže, zda pomáhají.
 
 ---
 
+## Factor Lab (výzkum faktorů)
+
+Petr měl Factor Lab rozpracovaný na samostatné větvi (`factor-lab-07-statistical-quality`): registr 40 faktorů,
+ale hodnoty blokovaly kontroly původu dat a chybělo vyhodnocení i napojení na model. Tady je funkční:
+
+- `factorlab/factors.py` – 17 faktorů pro každý zápas **jen z dat známých před úvodním buly**: odpočinek, druhý
+  zápas do 30 h, 3 zápasy za 4 dny, zápasy za 7 dní, cesta v km (souřadnice arén z Wikidata, CC0), posun časového
+  pásma, venkovní série, sezónní góly a body do data, forma posledních 5/10 zápasů, doma/venku, vzájemné zápasy.
+  Chybějící údaj zůstává prázdný, nikdy nula.
+- **Zpětně pro celou sezónu** (každý dohraný zápas s faktory k okamžiku jeho začátku), takže vyhodnocení má data hned.
+- `factorlab/report.py` – pro každý faktor: korelace s gólovým rozdílem (95% interval), úspěšnost domácích,
+  a hlavně **chronologické testování** (model se učí na starších zápasech, testuje na novějších): zisk samotného
+  faktoru a **zisk nad CORE 3.1**. Kombinovaný model CORE 3.1 + faktory proti samotnému CORE 3.1.
+- Faktory se zároveň **ukládají k tipům CORE 4.3 před zápasem** (archiv), takže časem půjde vyhodnotit i živě zachycená data.
+- Report se přepočítá každou hodinu: [FACTOR_LAB.md](https://github.com/andellukas/banger-nhl/blob/live-data/FACTOR_LAB.md)
+  a `factor_lab_report.json` (větev live-data). Web se nemění.
+
 ## 4. Seznam chyb v Petrově repu (stav 4. 12. 2026, commit 5e628f4)
 
 Kritické:
@@ -162,6 +179,8 @@ Podrobně: `AUDIT.md`.
 - Aktuální tipy (JSON): https://raw.githubusercontent.com/andellukas/banger-nhl/live-data/core43_today.json
 - Přesnost (JSON): https://raw.githubusercontent.com/andellukas/banger-nhl/live-data/core43_accuracy.json
 - Archiv tipů: https://github.com/andellukas/banger-nhl/tree/main/data/core43/archive
+- Factor Lab report: https://github.com/andellukas/banger-nhl/blob/live-data/FACTOR_LAB.md
+- Factor Lab kód: https://github.com/andellukas/banger-nhl/tree/main/factorlab
 - Petrovo původní repo: https://github.com/petrmalatnhl19/banger-nhl-live
 
 ## 8. Co může Petr udělat (nic z toho není nutné)
