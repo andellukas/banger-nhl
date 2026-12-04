@@ -1,0 +1,58 @@
+{
+  "checkedAt": "2026-11-30T10:31:58.904441+00:00",
+  "team": "DAL",
+  "scope": "Recent completed NHL games; historical evidence only",
+  "players": {
+    "Trey Taylor": {
+      "appearedInGames": [
+        {
+          "gameId": 2026020376,
+          "gameDate": "2026-11-22"
+        },
+        {
+          "gameId": 2026020358,
+          "gameDate": "2026-11-19"
+        },
+        {
+          "gameId": 2026020342,
+          "gameDate": "2026-11-17"
+        },
+        {
+          "gameId": 2026020327,
+          "gameDate": "2026-11-15"
+        },
+        {
+          "gameId": 2026020322,
+          "gameDate": "2026-11-14"
+        }
+      ],
+      "checkedGames": 8
+    }
+  },
+  "errors": [],
+  "gamesInspected": 8,
+  "nameFieldDiagnostics": {
+    "sampleNames": [
+      {
+        "default": "O. Bäck"
+      },
+      {
+        "default": "R. Faksa"
+      },
+      {
+        "default": "J. Benn"
+      },
+      {
+        "default": "C. Blackwell"
+      },
+      {
+        "default": "S. Steel"
+      },
+      {
+        "default": "J. Robertson"
+      }
+    ],
+    "missingNameEntries": 0
+  },
+  "note": "Never automatically approve a projected line based only on historical participation."
+}

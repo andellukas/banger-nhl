@@ -1,0 +1,94 @@
+{
+  "teamsWithRejectedLines": 3,
+  "teams": {
+    "devils": {
+      "team": "NJD",
+      "rosterUpdatedAt": "2026-11-30T10:31:55.708006+00:00",
+      "rosterSnapshotPresent": true,
+      "candidateForwardLines": 4,
+      "candidateDefensePairs": 3,
+      "validatedForwardLines": 4,
+      "validatedDefensePairs": 2,
+      "rejected": [
+        {
+          "group": "defense",
+          "sourceLineNumber": 3,
+          "sourceLine": [
+            "Declan Chisholm",
+            "Vladislav Kolyachonok"
+          ],
+          "unverifiedPlayers": [
+            {
+              "name": "Vladislav Kolyachonok",
+              "reason": "not_in_current_roster",
+              "inLocalCurrentRoster": false,
+              "requiresIndependentGameEvidence": true
+            }
+          ]
+        }
+      ]
+    },
+    "jets": {
+      "team": "WPG",
+      "rosterUpdatedAt": "2026-11-30T10:31:56.883292+00:00",
+      "rosterSnapshotPresent": true,
+      "candidateForwardLines": 4,
+      "candidateDefensePairs": 3,
+      "validatedForwardLines": 3,
+      "validatedDefensePairs": 3,
+      "rejected": [
+        {
+          "group": "forwards",
+          "sourceLineNumber": 4,
+          "sourceLine": [
+            "Cole Koepke",
+            "Morgan Barron",
+            "Tyrel Bauer"
+          ],
+          "unverifiedPlayers": [
+            {
+              "name": "Tyrel Bauer",
+              "reason": "other_position_group",
+              "inLocalCurrentRoster": true,
+              "requiresIndependentGameEvidence": true
+            }
+          ]
+        }
+      ]
+    },
+    "sabres": {
+      "team": "BUF",
+      "rosterUpdatedAt": "2026-11-30T10:31:54.697767+00:00",
+      "rosterSnapshotPresent": true,
+      "candidateForwardLines": 3,
+      "candidateDefensePairs": 4,
+      "validatedForwardLines": 3,
+      "validatedDefensePairs": 3,
+      "rejected": [
+        {
+          "group": "defense",
+          "sourceLineNumber": 1,
+          "sourceLine": [
+            "Beck Malenstyn",
+            "Sam Carrick"
+          ],
+          "unverifiedPlayers": [
+            {
+              "name": "Beck Malenstyn",
+              "reason": "other_position_group",
+              "inLocalCurrentRoster": true,
+              "requiresIndependentGameEvidence": true
+            },
+            {
+              "name": "Sam Carrick",
+              "reason": "other_position_group",
+              "inLocalCurrentRoster": true,
+              "requiresIndependentGameEvidence": true
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "note": "Unverified players must not be automatically inserted into a projected lineup."
+}

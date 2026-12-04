@@ -1,0 +1,252 @@
+{
+  "generatedAt": "2026-11-30T10:32:22.603655+00:00",
+  "teams": 32,
+  "activeSourceCounts": {
+    "nhl.com": 32
+  },
+  "sources": {
+    "nhl.com": {
+      "role": "primary_projection_source",
+      "usedTeams": 32
+    },
+    "fantasy_roundup": {
+      "role": "fallback_only",
+      "usedTeams": 0,
+      "reachable": true,
+      "automaticReuseAuthorized": false
+    },
+    "between_the_lines": {
+      "role": "connectivity_probe_only",
+      "usedTeams": 0,
+      "reachable": true,
+      "automaticReuseAuthorized": false
+    }
+  },
+  "teamsDetail": [
+    {
+      "team": "avalanche",
+      "provider": "nhl.com",
+      "source": "https://www.nhl.com/news/san-jose-sharks-colorado-avalanche-game-preview-november-28-2026",
+      "publishedAt": "2026-11-28T19:07:16.422000+00:00",
+      "sourceType": null
+    },
+    {
+      "team": "blackhawks",
+      "provider": "nhl.com",
+      "source": "https://www.nhl.com/news/nhl-lineup-projections-2026-27-season",
+      "publishedAt": "2026-11-29T20:43:00+00:00",
+      "sourceType": null
+    },
+    {
+      "team": "blue jackets",
+      "provider": "nhl.com",
+      "source": "https://www.nhl.com/news/detroit-red-wings-columbus-blue-jackets-game-preview-november-27-2026",
+      "publishedAt": "2026-11-26T19:29:28.639000+00:00",
+      "sourceType": null
+    },
+    {
+      "team": "blues",
+      "provider": "nhl.com",
+      "source": "https://www.nhl.com/news/washington-capitals-st-louis-blues-game-preview-november-28-2026",
+      "publishedAt": "2026-11-28T15:57:52.550000+00:00",
+      "sourceType": null
+    },
+    {
+      "team": "bruins",
+      "provider": "nhl.com",
+      "source": "https://www.nhl.com/news/vancouver-canucks-boston-bruins-game-preview-november-29-2026",
+      "publishedAt": "2026-11-29T20:44:00+00:00",
+      "sourceType": null
+    },
+    {
+      "team": "canadiens",
+      "provider": "nhl.com",
+      "source": "https://www.nhl.com/news/montreal-canadiens-vegas-golden-knights-game-preview-november-28-2026",
+      "publishedAt": "2026-11-28T01:33:15.392000+00:00",
+      "sourceType": null
+    },
+    {
+      "team": "canucks",
+      "provider": "nhl.com",
+      "source": "https://www.nhl.com/news/vancouver-canucks-boston-bruins-game-preview-november-29-2026",
+      "publishedAt": "2026-11-29T20:44:00+00:00",
+      "sourceType": null
+    },
+    {
+      "team": "capitals",
+      "provider": "nhl.com",
+      "source": "https://www.nhl.com/news/washington-capitals-st-louis-blues-game-preview-november-28-2026",
+      "publishedAt": "2026-11-28T15:57:52.550000+00:00",
+      "sourceType": null
+    },
+    {
+      "team": "devils",
+      "provider": "nhl.com",
+      "source": "https://www.nhl.com/news/winnipeg-jets-new-jersey-devils-game-preview-november-28-2026",
+      "publishedAt": "2026-11-28T16:32:51.241000+00:00",
+      "sourceType": null
+    },
+    {
+      "team": "ducks",
+      "provider": "nhl.com",
+      "source": "https://www.nhl.com/news/anaheim-ducks-los-angeles-kings-game-preview-november-28-2026",
+      "publishedAt": "2026-11-28T19:00:15.224000+00:00",
+      "sourceType": null
+    },
+    {
+      "team": "flames",
+      "provider": "nhl.com",
+      "source": "https://www.nhl.com/news/calgary-flames-new-york-rangers-game-preview-november-28-2026",
+      "publishedAt": "2026-11-28T15:04:00.010000+00:00",
+      "sourceType": null
+    },
+    {
+      "team": "flyers",
+      "provider": "nhl.com",
+      "source": "https://www.nhl.com/news/new-york-islanders-philadelphia-flyers-game-preview-november-28-2026",
+      "publishedAt": "2026-11-28T15:10:07.192000+00:00",
+      "sourceType": null
+    },
+    {
+      "team": "golden knights",
+      "provider": "nhl.com",
+      "source": "https://www.nhl.com/news/montreal-canadiens-vegas-golden-knights-game-preview-november-28-2026",
+      "publishedAt": "2026-11-28T01:33:15.392000+00:00",
+      "sourceType": null
+    },
+    {
+      "team": "hurricanes",
+      "provider": "nhl.com",
+      "source": "https://www.nhl.com/news/ottawa-senators-carolina-hurricanes-game-preview-november-28-2026",
+      "publishedAt": "2026-11-28T20:06:05.339000+00:00",
+      "sourceType": null
+    },
+    {
+      "team": "islanders",
+      "provider": "nhl.com",
+      "source": "https://www.nhl.com/news/new-york-islanders-philadelphia-flyers-game-preview-november-28-2026",
+      "publishedAt": "2026-11-28T15:10:07.192000+00:00",
+      "sourceType": null
+    },
+    {
+      "team": "jets",
+      "provider": "nhl.com",
+      "source": "https://www.nhl.com/news/winnipeg-jets-new-jersey-devils-game-preview-november-28-2026",
+      "publishedAt": "2026-11-28T16:32:51.241000+00:00",
+      "sourceType": null
+    },
+    {
+      "team": "kings",
+      "provider": "nhl.com",
+      "source": "https://www.nhl.com/news/anaheim-ducks-los-angeles-kings-game-preview-november-28-2026",
+      "publishedAt": "2026-11-28T19:00:15.224000+00:00",
+      "sourceType": null
+    },
+    {
+      "team": "kraken",
+      "provider": "nhl.com",
+      "source": "https://www.nhl.com/news/edmonton-oilers-seattle-kraken-game-preview-november-28-2026",
+      "publishedAt": "2026-11-28T19:58:28.447000+00:00",
+      "sourceType": null
+    },
+    {
+      "team": "lightning",
+      "provider": "nhl.com",
+      "source": "https://www.nhl.com/news/tampa-bay-lightning-florida-panthers-game-preview-november-28-2026",
+      "publishedAt": "2026-11-28T02:37:07.349000+00:00",
+      "sourceType": null
+    },
+    {
+      "team": "mammoth",
+      "provider": "nhl.com",
+      "source": "https://www.nhl.com/news/utah-mammoth-dallas-stars-game-preview-november-28-2026",
+      "publishedAt": "2026-11-28T17:42:03.986000+00:00",
+      "sourceType": null
+    },
+    {
+      "team": "maple leafs",
+      "provider": "nhl.com",
+      "source": "https://www.nhl.com/news/toronto-maple-leafs-pittsburgh-penguins-game-preview-november-28-2026",
+      "publishedAt": "2026-11-28T17:49:00+00:00",
+      "sourceType": null
+    },
+    {
+      "team": "oilers",
+      "provider": "nhl.com",
+      "source": "https://www.nhl.com/news/edmonton-oilers-seattle-kraken-game-preview-november-28-2026",
+      "publishedAt": "2026-11-28T19:58:28.447000+00:00",
+      "sourceType": null
+    },
+    {
+      "team": "panthers",
+      "provider": "nhl.com",
+      "source": "https://www.nhl.com/news/tampa-bay-lightning-florida-panthers-game-preview-november-28-2026",
+      "publishedAt": "2026-11-28T02:37:07.349000+00:00",
+      "sourceType": null
+    },
+    {
+      "team": "penguins",
+      "provider": "nhl.com",
+      "source": "https://www.nhl.com/news/toronto-maple-leafs-pittsburgh-penguins-game-preview-november-28-2026",
+      "publishedAt": "2026-11-28T17:49:00+00:00",
+      "sourceType": null
+    },
+    {
+      "team": "predators",
+      "provider": "nhl.com",
+      "source": "https://www.nhl.com/news/nhl-lineup-projections-2026-27-season",
+      "publishedAt": "2026-11-29T20:43:00+00:00",
+      "sourceType": null
+    },
+    {
+      "team": "rangers",
+      "provider": "nhl.com",
+      "source": "https://www.nhl.com/news/calgary-flames-new-york-rangers-game-preview-november-28-2026",
+      "publishedAt": "2026-11-28T15:04:00.010000+00:00",
+      "sourceType": null
+    },
+    {
+      "team": "red wings",
+      "provider": "nhl.com",
+      "source": "https://www.nhl.com/news/nashville-predators-detroit-red-wings-game-preview-november-28-2026",
+      "publishedAt": "2026-11-28T17:20:52.696000+00:00",
+      "sourceType": null
+    },
+    {
+      "team": "sabres",
+      "provider": "nhl.com",
+      "source": "https://www.nhl.com/news/pittsburgh-penguins-buffalo-sabres-game-preview-november-27-2026",
+      "publishedAt": "2026-11-27T18:09:00+00:00",
+      "sourceType": null
+    },
+    {
+      "team": "senators",
+      "provider": "nhl.com",
+      "source": "https://www.nhl.com/news/nhl-lineup-projections-2026-27-season",
+      "publishedAt": "2026-11-29T20:43:00+00:00",
+      "sourceType": null
+    },
+    {
+      "team": "sharks",
+      "provider": "nhl.com",
+      "source": "https://www.nhl.com/news/san-jose-sharks-colorado-avalanche-game-preview-november-28-2026",
+      "publishedAt": "2026-11-28T19:07:16.422000+00:00",
+      "sourceType": null
+    },
+    {
+      "team": "stars",
+      "provider": "nhl.com",
+      "source": "https://www.nhl.com/news/utah-mammoth-dallas-stars-game-preview-november-28-2026",
+      "publishedAt": "2026-11-28T17:42:03.986000+00:00",
+      "sourceType": null
+    },
+    {
+      "team": "wild",
+      "provider": "nhl.com",
+      "source": "https://www.nhl.com/news/nhl-lineup-projections-2026-27-season",
+      "publishedAt": "2026-11-29T20:43:00+00:00",
+      "sourceType": null
+    }
+  ],
+  "note": "HTTP availability does not establish freshness, correctness, or reuse rights. No third-party lineup data is collected by this audit."
+}

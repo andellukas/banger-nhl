@@ -1,0 +1,72 @@
+{
+  "checkedAt": "2026-11-30T10:31:59.401830+00:00",
+  "team": "OTT",
+  "scope": "Recent completed NHL games; historical evidence only",
+  "players": {
+    "Philip Tomasino": {
+      "appearedInGames": [
+        {
+          "gameId": 2026020404,
+          "gameDate": "2026-11-27"
+        },
+        {
+          "gameId": 2026020389,
+          "gameDate": "2026-11-25"
+        },
+        {
+          "gameId": 2026020380,
+          "gameDate": "2026-11-23"
+        },
+        {
+          "gameId": 2026020366,
+          "gameDate": "2026-11-21"
+        },
+        {
+          "gameId": 2026020348,
+          "gameDate": "2026-11-19"
+        },
+        {
+          "gameId": 2026020341,
+          "gameDate": "2026-11-17"
+        },
+        {
+          "gameId": 2026020317,
+          "gameDate": "2026-11-14"
+        }
+      ],
+      "checkedGames": 8
+    },
+    "Samuel Blais": {
+      "appearedInGames": [
+        {
+          "gameId": 2026020389,
+          "gameDate": "2026-11-25"
+        },
+        {
+          "gameId": 2026020380,
+          "gameDate": "2026-11-23"
+        },
+        {
+          "gameId": 2026020366,
+          "gameDate": "2026-11-21"
+        },
+        {
+          "gameId": 2026020348,
+          "gameDate": "2026-11-19"
+        },
+        {
+          "gameId": 2026020341,
+          "gameDate": "2026-11-17"
+        },
+        {
+          "gameId": 2026020317,
+          "gameDate": "2026-11-14"
+        }
+      ],
+      "checkedGames": 8
+    }
+  },
+  "errors": [],
+  "gamesInspected": 8,
+  "note": "Never automatically approve a projected line based only on historical participation."
+}
