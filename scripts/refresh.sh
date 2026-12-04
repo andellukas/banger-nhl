@@ -45,7 +45,7 @@ fi
 
 step "publish gate" python scripts/publish_gate.py --baseline-dir "$PUB"
 step "CORE 4.3"     python core43/engine.py
-if due factorlab 3600; then step "Factor Lab" python -m factorlab && done_ factorlab; fi
+if due factorlab 3600 || [ ! -f FACTOR_LAB.md ]; then step "Factor Lab" python -m factorlab && done_ factorlab; fi
 rm -rf "$PUB"
 echo "$WINDOW" > "$STATE/window"
 exit 0
