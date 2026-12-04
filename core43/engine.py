@@ -23,7 +23,10 @@ import hashlib
 import io
 import json
 import math
+import re
 import sys
+import time
+import unicodedata
 import urllib.request
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -54,6 +57,28 @@ MAX_GOALS = 12
 
 
 # --------------------------------------------------------------------------- io
+CACHE = ROOT / ".state" / "cache"
+
+
+def cached(key, ttl_s, loader):
+    """Slow-changing sources are fetched at most every ttl_s seconds."""
+    path = CACHE / f"{key}.json"
+    try:
+        if time.time() - path.stat().st_mtime < ttl_s:
+            return json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        pass
+    try:
+        value = loader()
+    except Exception:
+        if path.exists():                       # source down: last good copy
+            return json.loads(path.read_text(encoding="utf-8"))
+        raise
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(value), encoding="utf-8")
+    return value
+
+
 def get_json(url):
     req = urllib.request.Request(url, headers=UA)
     with urllib.request.urlopen(req, timeout=30) as r:
@@ -214,12 +239,77 @@ def load_starters(now=None):
     return out, data.get("updatedAt")
 
 
-def starter_for(game_id, team, starters, goalies):
-    s = starters.get((game_id, team))
-    if not s:
-        return {"status": "unknown", "name": None, "gsaxPerShot": None}
-    stats = goalies.get(str(s.get("goalieId") or ""))
-    info = {"status": s.get("status", "unknown"), "name": s.get("goalie"), "goalieId": s.get("goalieId")}
+DF_ALIAS = {"LA": "LAK", "TB": "TBL", "NJ": "NJD", "SJ": "SJS", "UTAH": "UTA", "VEG": "VGK", "WAS": "WSH",
+            "MON": "MTL", "CLB": "CBJ", "NAS": "NSH", "CAL": "CGY", "WIN": "WPG"}
+DF_STATUS = {"confirmed": "confirmed", "likely": "projected"}
+
+
+def norm_name(name):
+    text = unicodedata.normalize("NFKD", str(name or "")).encode("ascii", "ignore").decode().lower()
+    return re.sub(r"[^a-z]", "", text)
+
+
+def load_dailyfaceoff(days):
+    """Second goalie source. Returns {(day, away, home, team): {...}}; empty on any error."""
+    out = {}
+    for day in days:
+        try:
+            html = get_text(f"https://www.dailyfaceoff.com/starting-goalies/{day}")
+            m = re.search(r'<script id="__NEXT_DATA__"[^>]*>(.*?)</script>', html, re.S)
+            data = json.loads(m.group(1))["props"]["pageProps"]["data"] if m else []
+        except Exception:
+            continue
+        for g in data or []:
+            away = DF_ALIAS.get(g.get("awayTeamAbbreviation"), g.get("awayTeamAbbreviation"))
+            home = DF_ALIAS.get(g.get("homeTeamAbbreviation"), g.get("homeTeamAbbreviation"))
+            for side, team in (("away", away), ("home", home)):
+                status = DF_STATUS.get(str(g.get(f"{side}NewsStrengthName") or "").lower())
+                if not g.get(f"{side}GoalieName") or not status:
+                    continue
+                out[(day, away, home, team)] = {"name": g[f"{side}GoalieName"], "status": status,
+                                                 "newsAt": g.get(f"{side}NewsCreatedAt"), "source": "dailyfaceoff"}
+    return out
+
+
+def merge_starter(rw, df):
+    """Combine RotoWire and Daily Faceoff. Disagreement never adds certainty."""
+    cands = [c for c in (rw, df) if c and c.get("name")]
+    if not cands:
+        return None
+    names = {norm_name(c["name"]) for c in cands}
+    confirmed = [c for c in cands if c["status"] == "confirmed"]
+    if len(names) == 1:
+        best = confirmed[0] if confirmed else cands[0]
+        return {**best, "status": "confirmed" if confirmed else "projected",
+                "sources": sorted({c["source"] for c in cands})}
+    if len({norm_name(c["name"]) for c in confirmed}) == 1:     # one source confirmed, other only guessed
+        return {**confirmed[0], "sources": [confirmed[0]["source"]], "conflict": True}
+    return {"name": None, "status": "unknown", "conflict": True,
+            "candidates": [{"name": c["name"], "source": c["source"], "status": c["status"]} for c in cands]}
+
+
+def starter_for(game, team, starters, goalies, df=None):
+    game_id = game["id"]
+    away, home = game["awayTeam"]["abbrev"], game["homeTeam"]["abbrev"]
+    rw_raw = starters.get((game_id, team))
+    rw = {"name": rw_raw.get("goalie"), "status": rw_raw.get("status", "unknown"), "source": "rotowire"} if rw_raw else None
+    day = game.get("gameDate")
+    dfe = (df or {}).get((day, away, home, team))
+    merged = merge_starter(rw, dfe)
+    if not merged or not merged.get("name"):
+        out = {"status": "unknown", "name": None, "gsaxPerShot": None}
+        if merged:
+            out.update({k: merged[k] for k in ("conflict", "candidates") if k in merged})
+        return out
+    by_name = {norm_name(v["name"]): (pid, v) for pid, v in goalies.items()}
+    pid, stats = None, None
+    if rw_raw and norm_name(rw_raw.get("goalie")) == norm_name(merged["name"]) and str(rw_raw.get("goalieId") or "") in goalies:
+        pid = str(rw_raw["goalieId"]); stats = goalies[pid]
+    elif norm_name(merged["name"]) in by_name:
+        pid, stats = by_name[norm_name(merged["name"])]
+    info = {"status": merged["status"], "name": merged["name"], "goalieId": pid, "sources": merged.get("sources")}
+    if merged.get("conflict"):
+        info["conflict"] = True
     if stats:
         info.update({"gsax": stats["gsax"], "shots": stats["shots"], "gsaxPerShot": round(stats["gsaxPerShot"], 5)})
     else:
@@ -249,7 +339,7 @@ def append_jsonl(path, rec):
         f.write(json.dumps(rec, ensure_ascii=False, sort_keys=True) + "\n")
 
 
-def build_prediction(game, standings, schedules, starters, goalies, now):
+def build_prediction(game, standings, schedules, starters, goalies, now, df=None):
     home, away = game["homeTeam"]["abbrev"], game["awayTeam"]["abbrev"]
     kickoff = parse(game["startTimeUTC"])
     if home not in standings or away not in standings:
@@ -260,8 +350,8 @@ def build_prediction(game, standings, schedules, starters, goalies, now):
     lg_h, lg_a = last_game_start(schedules.get(home, []), kickoff), last_game_start(schedules.get(away, []), kickoff)
     b2b_home = bool(lg_h and (kickoff - lg_h).total_seconds() / 3600 < B2B_HOURS)
     b2b_away = bool(lg_a and (kickoff - lg_a).total_seconds() / 3600 < B2B_HOURS)
-    g_away = starter_for(game["id"], away, starters, goalies)
-    g_home = starter_for(game["id"], home, starters, goalies)
+    g_away = starter_for(game, away, starters, goalies, df)
+    g_home = starter_for(game, home, starters, goalies, df)
     la43, lh43 = core43_lambdas(la, lh, g_away, g_home, b2b_away, b2b_home)
     rec = {
         "gameId": game["id"], "gameDate": game.get("gameDate"), "kickoff": iso(kickoff),
@@ -282,19 +372,24 @@ def hockey_days(now):
 
 def predict(now, fetch=None):
     fetch = fetch or {}
-    standings = fetch.get("standings") or load_standings()
-    goalies = fetch.get("goalies") if "goalies" in fetch else load_goalies(season_start_year(now.astimezone(ET)))
+    days = hockey_days(now)
+    standings = fetch.get("standings") or cached("standings", 600, load_standings)
+    season = season_start_year(now.astimezone(ET))
+    goalies = fetch.get("goalies") if "goalies" in fetch else cached(f"moneypuck_{season}", 1800, lambda: load_goalies(season))
     starters, starters_at = fetch.get("starters") or load_starters(now)
+    df = fetch.get("df") if "df" in fetch else load_dailyfaceoff(days)
     games = []
-    for day in hockey_days(now):
+    for day in days:
         score = fetch.get(("score", day)) or get_json(f"{NHL}/score/{day}")
         games += [g for g in score.get("games", []) if g.get("gameType") == 2]
     teams = {g["homeTeam"]["abbrev"] for g in games} | {g["awayTeam"]["abbrev"] for g in games}
-    schedules = fetch.get("schedules") or {t: get_json(f"{NHL}/club-schedule-season/{t}/now").get("games", []) for t in sorted(teams)}
+    schedules = fetch.get("schedules") or {
+        t: cached(f"schedule_{t}", 600, lambda t=t: get_json(f"{NHL}/club-schedule-season/{t}/now").get("games", []))
+        for t in sorted(teams)}
     out, written = [], 0
     for g in games:
         kickoff = parse(g["startTimeUTC"])
-        rec = build_prediction(g, standings, schedules, starters, goalies, now)
+        rec = build_prediction(g, standings, schedules, starters, goalies, now, df)
         if rec is None:
             continue
         path = archive_path(g.get("gameDate") or kickoff.astimezone(ET).date().isoformat())
@@ -306,7 +401,7 @@ def predict(now, fetch=None):
             out.append(rec)
         elif history:
             out.append({**history[-1], "locked": True})
-    return out, written, starters_at
+    return out, written, starters_at, len(df)
 
 
 # --------------------------------------------------------------------- finalize
@@ -374,14 +469,14 @@ def summarize(results):
 
 def run(now=None):
     now = now or datetime.now(timezone.utc)
-    preds, written, starters_at = predict(now)
+    preds, written, starters_at, df_n = predict(now)
     added = finalize(now)
     results = read_jsonl(DATA / "results.jsonl")
     acc = summarize(results)
     acc["updatedAt"] = iso(now)
     acc["recent"] = results[-20:][::-1]
     (ROOT / "core43_accuracy.json").write_text(json.dumps(acc, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-    today = {"updatedAt": iso(now), "version": VERSION, "startersUpdatedAt": starters_at,
+    today = {"updatedAt": iso(now), "version": VERSION, "startersUpdatedAt": starters_at, "dailyFaceoffEntries": df_n,
              "games": sorted(preds, key=lambda r: (r["kickoff"], r["gameId"]))}
     (ROOT / "core43_today.json").write_text(json.dumps(today, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print(json.dumps({"predictions": len(preds), "newRevisions": written, "newResults": added,

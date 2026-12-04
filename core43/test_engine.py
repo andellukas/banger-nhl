@@ -59,13 +59,14 @@ class Pipeline(unittest.TestCase):
         self.tmp = Path(tempfile.mkdtemp())
         self.old_data, self.old_root = E.DATA, E.ROOT
         E.DATA, E.ROOT = self.tmp / "data", self.tmp
+        self.df = {}
 
     def tearDown(self):
         E.DATA, E.ROOT = self.old_data, self.old_root
 
     def fetch(self, games, starters=None):
         return {"standings": STANDINGS, "goalies": {"1": {"gsax": 9.0, "shots": 500, "gsaxPerShot": 0.018, "name": "G", "team": "AAA"}},
-                "starters": (starters or {}, "2026-12-04T19:00:00Z"),
+                "starters": (starters or {}, "2026-12-04T19:00:00Z"), "df": self.df,
                 ("score", "2026-12-04"): {"games": games}, ("score", "2026-12-05"): {"games": []},
                 "schedules": {"AAA": history("AAA", "BBB", NOW - timedelta(hours=20)),
                               "BBB": history("BBB", "AAA", NOW - timedelta(days=3))}}
@@ -73,22 +74,22 @@ class Pipeline(unittest.TestCase):
     def test_archive_only_before_kickoff_and_only_on_change(self):
         start = NOW + timedelta(hours=3)
         f = self.fetch([game(1, "BBB", "AAA", start)])
-        _, written, _ = E.predict(NOW, f)
+        _, written, _, _ = E.predict(NOW, f)
         self.assertEqual(written, 1)
-        _, written, _ = E.predict(NOW + timedelta(minutes=10), f)
+        _, written, _, _ = E.predict(NOW + timedelta(minutes=10), f)
         self.assertEqual(written, 0)  # same prediction, no new revision
         f2 = self.fetch([game(1, "BBB", "AAA", start)], {(1, "AAA"): {"status": "confirmed", "goalie": "G", "goalieId": "1"}})
-        _, written, _ = E.predict(NOW + timedelta(minutes=20), f2)
+        _, written, _, _ = E.predict(NOW + timedelta(minutes=20), f2)
         self.assertEqual(written, 1)  # goalie confirmed -> new revision
         live = self.fetch([game(1, "BBB", "AAA", start, "LIVE")])
-        preds, written, _ = E.predict(start + timedelta(minutes=5), live)
+        preds, written, _, _ = E.predict(start + timedelta(minutes=5), live)
         self.assertEqual(written, 0)
         self.assertTrue(preds[0]["locked"])
         self.assertEqual(len(E.read_jsonl(E.archive_path("2026-12-04"))), 2)
 
     def test_back_to_back_detected(self):
         f = self.fetch([game(1, "BBB", "AAA", NOW + timedelta(hours=3))])
-        preds, _, _ = E.predict(NOW, f)
+        preds, _, _, _ = E.predict(NOW, f)
         self.assertTrue(preds[0]["inputs"]["b2bHome"])   # AAA played 23 h before
         self.assertFalse(preds[0]["inputs"]["b2bAway"])
 
@@ -111,6 +112,49 @@ class Pipeline(unittest.TestCase):
                "core31": E.outcome(3, 3), "core43": E.outcome(3, 3)}
         res = E.score_game(rec, game(1, "A", "H", NOW, "OFF", 3, 4, "OT"))
         self.assertAlmostEqual(res["core43"]["brier"], E.brier3(rec["core43"], "regDraw"), places=4)
+
+
+class TwoSources(unittest.TestCase):
+    RW = {"name": "Joel Hofer", "status": "projected", "source": "rotowire"}
+
+    def test_agreeing_sources_take_confirmation_from_either(self):
+        m = E.merge_starter(self.RW, {"name": "Joel Hofer", "status": "confirmed", "source": "dailyfaceoff"})
+        self.assertEqual((m["status"], m["sources"]), ("confirmed", ["dailyfaceoff", "rotowire"]))
+
+    def test_names_normalised(self):
+        m = E.merge_starter({"name": "Leevi Meriläinen", "status": "projected", "source": "rotowire"},
+                            {"name": "Leevi Merilainen", "status": "projected", "source": "dailyfaceoff"})
+        self.assertEqual(m["status"], "projected")
+
+    def test_disagreement_without_confirmation_is_unknown(self):
+        m = E.merge_starter(self.RW, {"name": "Jordan Binnington", "status": "projected", "source": "dailyfaceoff"})
+        self.assertEqual(m["status"], "unknown")
+
+    def test_confirmed_beats_other_sources_guess(self):
+        m = E.merge_starter(self.RW, {"name": "Jordan Binnington", "status": "confirmed", "source": "dailyfaceoff"})
+        self.assertEqual((m["name"], m["status"]), ("Jordan Binnington", "confirmed"))
+
+    def test_only_second_source_available(self):
+        g = {"id": 7, "gameDate": "2026-12-04", "awayTeam": {"abbrev": "CHI"}, "homeTeam": {"abbrev": "STL"}}
+        goalies = {"99": {"name": "Joel Hofer", "gsax": 10.0, "shots": 500, "gsaxPerShot": 0.02}}
+        df = {("2026-12-04", "CHI", "STL", "STL"): {"name": "Joel Hofer", "status": "confirmed", "source": "dailyfaceoff"}}
+        info = E.starter_for(g, "STL", {}, goalies, df)
+        self.assertEqual((info["status"], info["goalieId"], info["gsax"]), ("confirmed", "99", 10.0))
+
+
+class Cache(unittest.TestCase):
+    def test_cache_and_fallback(self):
+        tmp = Path(tempfile.mkdtemp()); old = E.CACHE; E.CACHE = tmp
+        try:
+            calls = []
+            self.assertEqual(E.cached("k", 600, lambda: calls.append(1) or {"v": 1}), {"v": 1})
+            self.assertEqual(E.cached("k", 600, lambda: calls.append(1) or {"v": 2}), {"v": 1})
+            self.assertEqual(len(calls), 1)
+            def boom():
+                raise OSError("down")
+            self.assertEqual(E.cached("k", 0, boom), {"v": 1})   # expired + source down -> last good
+        finally:
+            E.CACHE = old
 
 
 class Starters(unittest.TestCase):

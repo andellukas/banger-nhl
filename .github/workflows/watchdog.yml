@@ -1,0 +1,47 @@
+name: BANGER watchdog
+
+# Safety net only. Every few minutes (when GitHub's cron fires): if live data
+# are older than 6 min and no live run is active, restart the chain. If they are
+# older than 15 min, open an issue -> GitHub e-mails the repo owner. When data
+# are fresh again the issue is closed automatically.
+on:
+  schedule:
+    - cron: '*/5 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: write
+  issues: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+    steps:
+      - name: Check freshness, restart, alert
+        run: |
+          now=$(date -u +%s)
+          last=$(gh api "repos/$REPO/commits/live-data" --jq '.commit.committer.date' 2>/dev/null || echo "")
+          age=$([ -n "$last" ] && echo $(( (now - $(date -d "$last" +%s)) / 60 )) || echo 9999)
+          active=$(gh run list --repo "$REPO" --workflow live.yml --limit 10 --json status \
+                   --jq '[.[] | select(.status=="in_progress" or .status=="queued" or .status=="pending" or .status=="waiting")] | length')
+          echo "live data age: ${age} min, active live runs: ${active}"
+
+          if [ "$age" -ge 6 ] && [ "$active" -eq 0 ]; then
+            echo "chain stopped -> restarting"
+            gh workflow run live.yml --ref main --repo "$REPO"
+          fi
+
+          open=$(gh issue list --repo "$REPO" --label data-alert --state open --json number --jq '.[0].number // empty')
+          if [ "$age" -ge 15 ] && [ -z "$open" ]; then
+            gh label create data-alert --repo "$REPO" --color d73a4a --description "Live data are stale" 2>/dev/null || true
+            gh issue create --repo "$REPO" --label data-alert \
+              --title "⚠️ Data BANGER jsou stará ${age} min" \
+              --body "Poslední aktualizace živých dat: ${last:-nikdy}. Watchdog se pokusil řetěz znovu spustit. Zkontroluj Actions → BANGER live. Issue se zavře samo, až budou data zase čerstvá."
+          elif [ "$age" -lt 6 ] && [ -n "$open" ]; then
+            gh issue close "$open" --repo "$REPO" --comment "✅ Data jsou zase čerstvá (${age} min)."
+          fi

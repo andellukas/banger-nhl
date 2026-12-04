@@ -1,0 +1,111 @@
+name: BANGER live
+
+# One short run = one refresh cycle (~1 min). At the end it starts the next run,
+# so the chain never depends on GitHub's unreliable cron (watchdog.yml only
+# restarts it if it ever breaks).
+#   - live JSON  -> branch `live-data` (always one commit, no history growth)
+#   - CORE 4.3 archive (append-only) -> `main`, only when something new
+#   - website    -> deployed straight to GitHub Pages (no branch build queue)
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['core43/**', 'scripts/**', '.github/workflows/live.yml', '*.html', '*.js']
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+  actions: write
+
+concurrency:
+  group: banger-live
+  cancel-in-progress: false
+
+env:
+  LIVE_FILES: >-
+    lineups.json lineup_core_report.json lineups_archive.json lineups_changes.json
+    lineups_coverage.json nhl_goalies.json nhl_news.json nhl_rosters.json
+    rotowire_goalies.json starting_goalies.json publish_gate.json
+    core43_today.json core43_accuracy.json
+
+jobs:
+  cycle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Restore live data + state
+        run: |
+          echo "T0=$(date +%s)" >> "$GITHUB_ENV"
+          if git fetch -q --depth 1 origin live-data; then
+            git checkout -q FETCH_HEAD -- . && git reset -q
+            echo "restored $(git log -1 --format=%cd FETCH_HEAD)"
+          else
+            echo "no live-data branch yet – starting from main"
+          fi
+
+      - name: Tests
+        run: python -m unittest -q core43.test_engine scripts.test_publish_gate scripts.test_lineup_name_matching
+
+      - name: Refresh
+        run: bash scripts/refresh.sh
+
+      - name: Save CORE 4.3 archive to main (append-only)
+        run: |
+          git config user.name banger-bot
+          git config user.email banger-bot@users.noreply.github.com
+          for i in 1 2 3; do
+            # Index = newest main, working tree keeps our archive; only the bot
+            # writes data/core43, so this never touches anyone else's changes.
+            git fetch -q --depth 1 origin main && git reset -q FETCH_HEAD
+            git add -A -- data/core43
+            if git diff --cached --quiet; then echo "archive unchanged"; break; fi
+            git commit -q -m "CORE 4.3 archive $(date -u +%Y-%m-%dT%H:%MZ)"
+            if git push -q origin HEAD:main; then echo "archive pushed"; break; fi
+            sleep 3
+          done
+
+      - name: Save live data (branch live-data, single commit)
+        run: |
+          tmp=$(mktemp -d); cp -r $LIVE_FILES .state "$tmp/" 2>/dev/null || true
+          cd "$tmp" && git init -q -b live-data && git add -A
+          git -c user.name=banger-bot -c user.email=banger-bot@users.noreply.github.com commit -q -m "live $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" HEAD:live-data
+
+      - name: Prepare site
+        run: |
+          mkdir -p _site
+          git ls-files -z | grep -zv '^\.github/' | grep -zv '^data/' | xargs -0 cp --parents -t _site
+          cp $LIVE_FILES _site/ 2>/dev/null || true
+          touch _site/.nojekyll
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - id: deploy
+        uses: actions/deploy-pages@v4
+
+      - name: Start next cycle
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # Keep at least ~60 s between cycle starts (5 min outside the game window);
+          # a fast-failing run can therefore never spin.
+          window=$(cat .state/window 2>/dev/null || echo 1)
+          target=$([ "$window" = 1 ] && echo 60 || echo 300)
+          elapsed=$(( $(date +%s) - ${T0:-$(date +%s)} ))
+          if [ "$elapsed" -lt "$target" ]; then sleep $((target - elapsed)); fi
+          gh workflow run live.yml --ref main --repo "$GITHUB_REPOSITORY"

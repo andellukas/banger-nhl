@@ -7,25 +7,34 @@ Co bylo špatně a proč: [AUDIT.md](AUDIT.md).
 ## Jak to funguje
 
 ```
-každé 3 min  .github/workflows/data.yml
-  ├─ novinky, soupisky, sestavy, brankáři (RotoWire)     – každý krok smí selhat samostatně
-  ├─ scripts/publish_gate.py   kontrola po týmech, vadné týmy si nechají poslední dobrá data
-  ├─ core43/engine.py          CORE 4.3 tipy → archiv před zápasem → vyhodnocení po zápase
-  └─ commit do větve           → GitHub Pages zobrazí nová data
+.github/workflows/live.yml   jeden krátký běh = jeden cyklus (~1–1,5 min), na konci spustí další
+  ├─ obnoví živá data z větve live-data
+  ├─ scripts/refresh.sh   každý zdroj podle potřeby:
+  │     brankáři (RotoWire + Daily Faceoff) + CORE 4.3   každý cyklus (mimo zápasy 10 min)
+  │     sestavy                                            5 min (mimo zápasy 15 min)
+  │     novinky, soupisky                                  30 min
+  ├─ scripts/publish_gate.py   vadný tým si nechá poslední dobrá data, nic neblokuje
+  ├─ archiv CORE 4.3 → main (jen když přibyl tip nebo výsledek)
+  ├─ živá data → větev live-data (vždy jeden commit, repo neroste)
+  └─ web → rovnou GitHub Pages (bez fronty a bez limitu 10 sestavení/h)
+.github/workflows/watchdog.yml   každých 5 min: data starší 6 min → restart, 15 min → issue = e-mail
 ```
+
+Web načítá data s mezipamětí 1 minuta (dřív 15). Pomalé zdroje (tabulka NHL, rozpisy, MoneyPuck) se drží
+v mezipaměti 10–30 min; když zdroj spadne, použije se poslední dobrá kopie.
 
 | Soubor | Obsah |
 |---|---|
-| `core43_today.json` | dnešní a zítřejší tipy CORE 4.3 i CORE 3.1 |
+| `core43_today.json` | dnešní a zítřejší tipy CORE 4.3 i CORE 3.1 (větev live-data / web) |
 | `core43_accuracy.json` | přesnost obou modelů na stejných dohraných zápasech |
-| `data/core43/archive/DATUM.jsonl` | každá verze tipu uložená před zápasem (append-only, SHA-256) |
-| `data/core43/results.jsonl` | vyhodnocené zápasy |
+| `data/core43/archive/DATUM.jsonl` | každá verze tipu uložená před zápasem (append-only, SHA-256, main) |
+| `data/core43/results.jsonl` | vyhodnocené zápasy (main) |
 | `core43.html` | stránka s tipy pro mobil |
 
 ## CORE 4.3 – model
 
 1. **Základ = CORE 3.1** (Petrův popsaný vzorec): 80 % sezónní góly + 20 % posledních 5 zápasů, domácí +1,5 % / hosté −1,5 %, omezení 0,4–6.
-2. **Brankář:** soupeřovy góly − GSAx na střelu × 29 střel, malý vzorek stažený k nule (prior 600 střel).
+2. **Brankář** (RotoWire + Daily Faceoff; když se zdroje neshodnou a nikdo nepotvrdil, brankář = neznámý): soupeřovy góly − GSAx na střelu × 29 střel, malý vzorek stažený k nule (prior 600 střel).
    Potvrzený brankář plná váha, předpokládaný poloviční, neznámý žádná.
 3. **Únava:** tým hrající do 30 h od minulého zápasu −5 % gólů, soupeř +3 %.
 4. Pravděpodobnosti Poisson po 60 min; prodloužení 52 : 48 pro domácí.
@@ -34,12 +43,9 @@ Váhy v bodech 2–3 jsou první verze. Rozhodne párové vyhodnocení proti COR
 
 ## Provoz
 
-- **Repo:** `andellukas/banger-nhl`, web `https://andellukas.github.io/banger-nhl/`, tipy `…/core43.html`.
-- **Aktualizace každé 3 minuty:** jedna úloha `BANGER live data + CORE 4.3` běží nepřetržitě, po 5 h 40 min
-  sama spustí nástupce. Na plánovač GitHubu nespoléhá (ten u Petra běžel zhruba jednou denně).
-- **Pojistka:** cron každých 20 minut jen zkontroluje, že řetěz běží, a když ne, spustí ho znovu.
-- **Nový kód:** po pushi do `main` běžící úloha do 3 minut předá štafetu nové verzi.
-- **Zastavení:** Actions → BANGER live data + CORE 4.3 → … → Disable workflow.
+- Web `https://andellukas.github.io/banger-nhl/`, tipy `…/core43.html`.
+- Zastavení: Actions → BANGER live → Disable workflow (a totéž u BANGER watchdog).
+- Upozornění: když data zestárnou o víc než 15 minut, vznikne issue „Data BANGER jsou stará“ a GitHub pošle e-mail.
 
 ## Testy
 
