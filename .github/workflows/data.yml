@@ -56,8 +56,8 @@ jobs:
           while [ $((SECONDS-start)) -lt "$RUN_FOR" ]; do
             t0=$SECONDS
             echo "== cycle $cycle $(date -u +%H:%M:%S)"
-            git rebase --abort 2>/dev/null; git merge --abort 2>/dev/null
-            git fetch -q origin "$BRANCH" && git reset -q --hard "origin/$BRANCH"
+            git rebase --abort 2>/dev/null || true; git merge --abort 2>/dev/null || true
+            git fetch -q origin "$BRANCH" && git reset -q --hard "origin/$BRANCH" || echo "fetch failed, using local copy"
             # New code pushed? Stop and let the successor run with it.
             if [ "$cycle" -gt 0 ] && ! git diff --quiet "$GITHUB_SHA" HEAD -- core43 scripts .github; then
               echo "code changed -> handing over"; break
