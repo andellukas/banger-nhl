@@ -1,0 +1,933 @@
+{
+ "updatedAt": "2026-12-04T14:35:44.326807Z",
+ "version": "core43-v1.0",
+ "startersUpdatedAt": "2026-11-30T10:32:26.027242+00:00",
+ "games": [
+  {
+   "gameId": 2026020460,
+   "gameDate": "2026-12-04",
+   "kickoff": "2026-12-05T00:00:00Z",
+   "away": "SJS",
+   "home": "NYI",
+   "predictionAt": "2026-12-04T14:35:44.326807Z",
+   "inputs": {
+    "base": {
+     "seasonAway": 2.785,
+     "seasonHome": 3.502,
+     "recentUsed": true
+    },
+    "b2bAway": true,
+    "b2bHome": true,
+    "goalieAway": {
+     "status": "projected",
+     "name": "Alex Nedeljkovic",
+     "goalieId": "8477968",
+     "gsax": -4.0,
+     "shots": 362.0,
+     "gsaxPerShot": -0.01105
+    },
+    "goalieHome": {
+     "status": "projected",
+     "name": "Semyon Varlamov",
+     "goalieId": "8473575",
+     "gsax": 6.91,
+     "shots": 225.0,
+     "gsaxPerShot": 0.03071
+    }
+   },
+   "core31": {
+    "lambdaAway": 2.707,
+    "lambdaHome": 3.676,
+    "regAway": 0.2779,
+    "regDraw": 0.1508,
+    "regHome": 0.5712,
+    "winAway": 0.3503,
+    "winHome": 0.6496,
+    "over5_5": 0.6136,
+    "likelyScore": "2:3",
+    "version": "core31-rekonstrukce-v1"
+   },
+   "core43": {
+    "lambdaAway": 2.53,
+    "lambdaHome": 3.656,
+    "regAway": 0.2537,
+    "regDraw": 0.1492,
+    "regHome": 0.597,
+    "winAway": 0.3253,
+    "winHome": 0.6746,
+    "over5_5": 0.5836,
+    "likelyScore": "2:3",
+    "version": "core43-v1.0"
+   },
+   "sha256": "bba0c1582d318a5cee24b819118506b37c146159ce421479760f145d5be3c74e"
+  },
+  {
+   "gameId": 2026020461,
+   "gameDate": "2026-12-04",
+   "kickoff": "2026-12-05T01:00:00Z",
+   "away": "CHI",
+   "home": "STL",
+   "predictionAt": "2026-12-04T14:35:44.326807Z",
+   "inputs": {
+    "base": {
+     "seasonAway": 2.9,
+     "seasonHome": 3.505,
+     "recentUsed": true
+    },
+    "b2bAway": true,
+    "b2bHome": false,
+    "goalieAway": {
+     "status": "projected",
+     "name": "Drew Commesso",
+     "goalieId": "8482123",
+     "gsax": 2.29,
+     "shots": 68.0,
+     "gsaxPerShot": 0.03368
+    },
+    "goalieHome": {
+     "status": "projected",
+     "name": "Joel Hofer",
+     "goalieId": "8480981",
+     "gsax": 10.04,
+     "shots": 581.0,
+     "gsaxPerShot": 0.01728
+    }
+   },
+   "core31": {
+    "lambdaAway": 2.838,
+    "lambdaHome": 3.394,
+    "regAway": 0.3337,
+    "regDraw": 0.1597,
+    "regHome": 0.5066,
+    "winAway": 0.4103,
+    "winHome": 0.5896,
+    "over5_5": 0.5907,
+    "likelyScore": "2:3",
+    "version": "core31-rekonstrukce-v1"
+   },
+   "core43": {
+    "lambdaAway": 2.579,
+    "lambdaHome": 3.445,
+    "regAway": 0.2861,
+    "regDraw": 0.1571,
+    "regHome": 0.5568,
+    "winAway": 0.3615,
+    "winHome": 0.6385,
+    "over5_5": 0.558,
+    "likelyScore": "2:3",
+    "version": "core43-v1.0"
+   },
+   "sha256": "31f0b08c0ada1ef86387d3a38309ce5513b84fb38cc50efe93afb12abd99d41c"
+  },
+  {
+   "gameId": 2026020462,
+   "gameDate": "2026-12-04",
+   "kickoff": "2026-12-05T02:00:00Z",
+   "away": "BUF",
+   "home": "VAN",
+   "predictionAt": "2026-12-04T14:35:44.326807Z",
+   "inputs": {
+    "base": {
+     "seasonAway": 3.737,
+     "seasonHome": 2.994,
+     "recentUsed": true
+    },
+    "b2bAway": true,
+    "b2bHome": false,
+    "goalieAway": {
+     "status": "projected",
+     "name": "Alex Lyon",
+     "goalieId": "8479312",
+     "gsax": -1.5,
+     "shots": 136.0,
+     "gsaxPerShot": -0.01103
+    },
+    "goalieHome": {
+     "status": "projected",
+     "name": "Leevi Meriläinen",
+     "goalieId": "8482447",
+     "gsax": -4.09,
+     "shots": 614.0,
+     "gsaxPerShot": -0.00666
+    }
+   },
+   "core31": {
+    "lambdaAway": 3.793,
+    "lambdaHome": 2.857,
+    "regAway": 0.5648,
+    "regDraw": 0.1486,
+    "regHome": 0.2865,
+    "winAway": 0.6361,
+    "winHome": 0.3637,
+    "over5_5": 0.6522,
+    "likelyScore": "3:2",
+    "version": "core31-rekonstrukce-v1"
+   },
+   "core43": {
+    "lambdaAway": 3.649,
+    "lambdaHome": 2.974,
+    "regAway": 0.525,
+    "regDraw": 0.1533,
+    "regHome": 0.3216,
+    "winAway": 0.5985,
+    "winHome": 0.4013,
+    "over5_5": 0.6485,
+    "likelyScore": "3:2",
+    "version": "core43-v1.0"
+   },
+   "sha256": "d5d95f635294a9a233396423a5c8f31425dfae12234e789bfec541d9532a55a5"
+  },
+  {
+   "gameId": 2026020463,
+   "gameDate": "2026-12-04",
+   "kickoff": "2026-12-05T03:00:00Z",
+   "away": "SEA",
+   "home": "ANA",
+   "predictionAt": "2026-12-04T14:35:44.326807Z",
+   "inputs": {
+    "base": {
+     "seasonAway": 3.493,
+     "seasonHome": 3.537,
+     "recentUsed": true
+    },
+    "b2bAway": true,
+    "b2bHome": false,
+    "goalieAway": {
+     "status": "projected",
+     "name": "Nikke Kokko",
+     "goalieId": "8483668",
+     "gsaxPerShot": null
+    },
+    "goalieHome": {
+     "status": "projected",
+     "name": "Lukas Dostal",
+     "goalieId": "8480843",
+     "gsax": -8.62,
+     "shots": 361.0,
+     "gsaxPerShot": -0.02388
+    }
+   },
+   "core31": {
+    "lambdaAway": 3.364,
+    "lambdaHome": 3.583,
+    "regAway": 0.3905,
+    "regDraw": 0.1539,
+    "regHome": 0.4555,
+    "winAway": 0.4644,
+    "winHome": 0.5355,
+    "over5_5": 0.6922,
+    "likelyScore": "3:3",
+    "version": "core31-rekonstrukce-v1"
+   },
+   "core43": {
+    "lambdaAway": 3.319,
+    "lambdaHome": 3.69,
+    "regAway": 0.3691,
+    "regDraw": 0.1522,
+    "regHome": 0.4785,
+    "winAway": 0.4422,
+    "winHome": 0.5576,
+    "over5_5": 0.7003,
+    "likelyScore": "3:3",
+    "version": "core43-v1.0"
+   },
+   "sha256": "487d3504dd4f98821f0a2ada182b9d71853b8e2af6e5e91cf535af3b49eb9645"
+  },
+  {
+   "gameId": 2026020464,
+   "gameDate": "2026-12-05",
+   "kickoff": "2026-12-05T18:00:00Z",
+   "away": "DET",
+   "home": "BOS",
+   "predictionAt": "2026-12-04T14:35:44.326807Z",
+   "inputs": {
+    "base": {
+     "seasonAway": 2.676,
+     "seasonHome": 3.187,
+     "recentUsed": true
+    },
+    "b2bAway": false,
+    "b2bHome": false,
+    "goalieAway": {
+     "status": "projected",
+     "name": "Daniil Tarasov",
+     "goalieId": "8480193",
+     "gsax": 10.6,
+     "shots": 314.0,
+     "gsaxPerShot": 0.03376
+    },
+    "goalieHome": {
+     "status": "projected",
+     "name": "Jeremy Swayman",
+     "goalieId": "8480280",
+     "gsax": 5.58,
+     "shots": 534.0,
+     "gsaxPerShot": 0.01045
+    }
+   },
+   "core31": {
+    "lambdaAway": 2.72,
+    "lambdaHome": 3.156,
+    "regAway": 0.3471,
+    "regDraw": 0.166,
+    "regHome": 0.4868,
+    "winAway": 0.4268,
+    "winHome": 0.5731,
+    "over5_5": 0.5341,
+    "likelyScore": "2:3",
+    "version": "core31-rekonstrukce-v1"
+   },
+   "core43": {
+    "lambdaAway": 2.649,
+    "lambdaHome": 2.988,
+    "regAway": 0.3592,
+    "regDraw": 0.1707,
+    "regHome": 0.4702,
+    "winAway": 0.4411,
+    "winHome": 0.5589,
+    "over5_5": 0.4943,
+    "likelyScore": "2:2",
+    "version": "core43-v1.0"
+   },
+   "sha256": "3320af80dcb4d59bd200cde65736c430f5eea088c1db08436e7e38f3c5fbc3a0"
+  },
+  {
+   "gameId": 2026020465,
+   "gameDate": "2026-12-05",
+   "kickoff": "2026-12-05T18:00:00Z",
+   "away": "FLA",
+   "home": "MTL",
+   "predictionAt": "2026-12-04T14:35:44.326807Z",
+   "inputs": {
+    "base": {
+     "seasonAway": 3.121,
+     "seasonHome": 2.81,
+     "recentUsed": true
+    },
+    "b2bAway": false,
+    "b2bHome": false,
+    "goalieAway": {
+     "status": "projected",
+     "name": "Jacob Markstrom",
+     "goalieId": "8474593",
+     "gsax": 4.82,
+     "shots": 409.0,
+     "gsaxPerShot": 0.01178
+    },
+    "goalieHome": {
+     "status": "projected",
+     "name": "Jacob Fowler",
+     "goalieId": "8484170",
+     "gsax": 12.63,
+     "shots": 503.0,
+     "gsaxPerShot": 0.02511
+    }
+   },
+   "core31": {
+    "lambdaAway": 3.13,
+    "lambdaHome": 2.587,
+    "regAway": 0.5044,
+    "regDraw": 0.167,
+    "regHome": 0.3286,
+    "winAway": 0.5846,
+    "winHome": 0.4154,
+    "over5_5": 0.5077,
+    "likelyScore": "3:2",
+    "version": "core31-rekonstrukce-v1"
+   },
+   "core43": {
+    "lambdaAway": 2.964,
+    "lambdaHome": 2.517,
+    "regAway": 0.4879,
+    "regDraw": 0.172,
+    "regHome": 0.3401,
+    "winAway": 0.5704,
+    "winHome": 0.4296,
+    "over5_5": 0.4678,
+    "likelyScore": "2:2",
+    "version": "core43-v1.0"
+   },
+   "sha256": "672af99d9666acebffed507873f132ed5fa92c2236b133a07728c1f507c8164b"
+  },
+  {
+   "gameId": 2026020466,
+   "gameDate": "2026-12-05",
+   "kickoff": "2026-12-05T19:00:00Z",
+   "away": "CBJ",
+   "home": "NSH",
+   "predictionAt": "2026-12-04T14:35:44.326807Z",
+   "inputs": {
+    "base": {
+     "seasonAway": 2.716,
+     "seasonHome": 3.165,
+     "recentUsed": true
+    },
+    "b2bAway": false,
+    "b2bHome": false,
+    "goalieAway": {
+     "status": "projected",
+     "name": "Cam Talbot",
+     "goalieId": "8475660",
+     "gsax": 7.63,
+     "shots": 403.0,
+     "gsaxPerShot": 0.01893
+    },
+    "goalieHome": {
+     "status": "projected",
+     "name": "Juuse Saros",
+     "goalieId": "8477424",
+     "gsax": 10.04,
+     "shots": 600.0,
+     "gsaxPerShot": 0.01673
+    }
+   },
+   "core31": {
+    "lambdaAway": 2.613,
+    "lambdaHome": 3.219,
+    "regAway": 0.3208,
+    "regDraw": 0.1644,
+    "regHome": 0.5148,
+    "winAway": 0.3997,
+    "winHome": 0.6003,
+    "over5_5": 0.5271,
+    "likelyScore": "2:3",
+    "version": "core31-rekonstrukce-v1"
+   },
+   "core43": {
+    "lambdaAway": 2.492,
+    "lambdaHome": 3.109,
+    "regAway": 0.3156,
+    "regDraw": 0.1676,
+    "regHome": 0.5169,
+    "winAway": 0.396,
+    "winHome": 0.604,
+    "over5_5": 0.4883,
+    "likelyScore": "2:3",
+    "version": "core43-v1.0"
+   },
+   "sha256": "eb2042cf07f8ee19c24a54c48df90ff2bc5ca482183b75f2ec778f6a34752161"
+  },
+  {
+   "gameId": 2026020467,
+   "gameDate": "2026-12-05",
+   "kickoff": "2026-12-05T20:00:00Z",
+   "away": "NJD",
+   "home": "PIT",
+   "predictionAt": "2026-12-04T14:35:44.326807Z",
+   "inputs": {
+    "base": {
+     "seasonAway": 3.682,
+     "seasonHome": 2.966,
+     "recentUsed": true
+    },
+    "b2bAway": false,
+    "b2bHome": false,
+    "goalieAway": {
+     "status": "projected",
+     "name": "Connor Hellebuyck",
+     "goalieId": "8476945",
+     "gsax": 4.17,
+     "shots": 348.0,
+     "gsaxPerShot": 0.01198
+    },
+    "goalieHome": {
+     "status": "projected",
+     "name": "Arturs Silovs",
+     "goalieId": "8481668",
+     "gsax": -3.75,
+     "shots": 434.0,
+     "gsaxPerShot": -0.00864
+    }
+   },
+   "core31": {
+    "lambdaAway": 3.651,
+    "lambdaHome": 2.957,
+    "regAway": 0.5278,
+    "regDraw": 0.1532,
+    "regHome": 0.3189,
+    "winAway": 0.6013,
+    "winHome": 0.3985,
+    "over5_5": 0.6462,
+    "likelyScore": "3:2",
+    "version": "core31-rekonstrukce-v1"
+   },
+   "core43": {
+    "lambdaAway": 3.703,
+    "lambdaHome": 2.893,
+    "regAway": 0.5458,
+    "regDraw": 0.1515,
+    "regHome": 0.3026,
+    "winAway": 0.6185,
+    "winHome": 0.3813,
+    "over5_5": 0.6446,
+    "likelyScore": "3:2",
+    "version": "core43-v1.0"
+   },
+   "sha256": "efd85882e4c77f4364fa5e2f605b7e3729ac50c119006d9a78e5d360dda08c3e"
+  },
+  {
+   "gameId": 2026020468,
+   "gameDate": "2026-12-05",
+   "kickoff": "2026-12-05T20:30:00Z",
+   "away": "WSH",
+   "home": "CGY",
+   "predictionAt": "2026-12-04T14:35:44.326807Z",
+   "inputs": {
+    "base": {
+     "seasonAway": 3.397,
+     "seasonHome": 3.024,
+     "recentUsed": true
+    },
+    "b2bAway": false,
+    "b2bHome": false,
+    "goalieAway": {
+     "status": "projected",
+     "name": "Logan Thompson",
+     "goalieId": "8480313",
+     "gsax": -1.84,
+     "shots": 483.0,
+     "gsaxPerShot": -0.00381
+    },
+    "goalieHome": {
+     "status": "projected",
+     "name": "Dustin Wolf",
+     "goalieId": "8481692",
+     "gsax": -3.83,
+     "shots": 461.0,
+     "gsaxPerShot": -0.00831
+    }
+   },
+   "core31": {
+    "lambdaAway": 3.308,
+    "lambdaHome": 2.923,
+    "regAway": 0.4793,
+    "regDraw": 0.1616,
+    "regHome": 0.359,
+    "winAway": 0.5569,
+    "winHome": 0.4431,
+    "over5_5": 0.5906,
+    "likelyScore": "3:2",
+    "version": "core31-rekonstrukce-v1"
+   },
+   "core43": {
+    "lambdaAway": 3.361,
+    "lambdaHome": 2.947,
+    "regAway": 0.4839,
+    "regDraw": 0.1603,
+    "regHome": 0.3558,
+    "winAway": 0.5608,
+    "winHome": 0.4391,
+    "over5_5": 0.6024,
+    "likelyScore": "3:2",
+    "version": "core43-v1.0"
+   },
+   "sha256": "d844963d10a67c48816350f042e516d8c07bb99dcd977bd70094cc5cd72b4db9"
+  },
+  {
+   "gameId": 2026020469,
+   "gameDate": "2026-12-05",
+   "kickoff": "2026-12-06T00:00:00Z",
+   "away": "TBL",
+   "home": "OTT",
+   "predictionAt": "2026-12-04T14:35:44.326807Z",
+   "inputs": {
+    "base": {
+     "seasonAway": 3.152,
+     "seasonHome": 3.063,
+     "recentUsed": true
+    },
+    "b2bAway": false,
+    "b2bHome": false,
+    "goalieAway": {
+     "status": "projected",
+     "name": "Andrei Vasilevskiy",
+     "goalieId": "8476883",
+     "gsax": 4.15,
+     "shots": 487.0,
+     "gsaxPerShot": 0.00852
+    },
+    "goalieHome": {
+     "status": "projected",
+     "name": "Linus Ullmark",
+     "goalieId": "8476999",
+     "gsax": 9.77,
+     "shots": 405.0,
+     "gsaxPerShot": 0.02412
+    }
+   },
+   "core31": {
+    "lambdaAway": 2.997,
+    "lambdaHome": 3.137,
+    "regAway": 0.3956,
+    "regDraw": 0.1645,
+    "regHome": 0.4398,
+    "winAway": 0.4746,
+    "winHome": 0.5254,
+    "over5_5": 0.5754,
+    "likelyScore": "2:3",
+    "version": "core31-rekonstrukce-v1"
+   },
+   "core43": {
+    "lambdaAway": 2.856,
+    "lambdaHome": 3.081,
+    "regAway": 0.3804,
+    "regDraw": 0.1669,
+    "regHome": 0.4526,
+    "winAway": 0.4605,
+    "winHome": 0.5394,
+    "over5_5": 0.5441,
+    "likelyScore": "2:3",
+    "version": "core43-v1.0"
+   },
+   "sha256": "c2b9d9223b4465bba331e4540035bfec0e62ecddea42a4696312b728a2875b51"
+  },
+  {
+   "gameId": 2026020470,
+   "gameDate": "2026-12-05",
+   "kickoff": "2026-12-06T00:00:00Z",
+   "away": "COL",
+   "home": "NYR",
+   "predictionAt": "2026-12-04T14:35:44.326807Z",
+   "inputs": {
+    "base": {
+     "seasonAway": 3.464,
+     "seasonHome": 2.839,
+     "recentUsed": true
+    },
+    "b2bAway": false,
+    "b2bHome": false,
+    "goalieAway": {
+     "status": "projected",
+     "name": "Mackenzie Blackwood",
+     "goalieId": "8478406",
+     "gsax": 2.24,
+     "shots": 511.0,
+     "gsaxPerShot": 0.00438
+    },
+    "goalieHome": {
+     "status": "projected",
+     "name": "Dylan Garand",
+     "goalieId": "8482193",
+     "gsax": 2.47,
+     "shots": 430.0,
+     "gsaxPerShot": 0.00574
+    }
+   },
+   "core31": {
+    "lambdaAway": 3.538,
+    "lambdaHome": 2.752,
+    "regAway": 0.543,
+    "regDraw": 0.1554,
+    "regHome": 0.3015,
+    "winAway": 0.6176,
+    "winHome": 0.3823,
+    "over5_5": 0.5997,
+    "likelyScore": "3:2",
+    "version": "core31-rekonstrukce-v1"
+   },
+   "core43": {
+    "lambdaAway": 3.504,
+    "lambdaHome": 2.723,
+    "regAway": 0.5424,
+    "regDraw": 0.1563,
+    "regHome": 0.3013,
+    "winAway": 0.6174,
+    "winHome": 0.3826,
+    "over5_5": 0.5899,
+    "likelyScore": "3:2",
+    "version": "core43-v1.0"
+   },
+   "sha256": "f4233ad06a319c48ef42b3be70e544259f1dbc16168c0ac7a61921f30f916736"
+  },
+  {
+   "gameId": 2026020471,
+   "gameDate": "2026-12-05",
+   "kickoff": "2026-12-06T00:00:00Z",
+   "away": "TOR",
+   "home": "CAR",
+   "predictionAt": "2026-12-04T14:35:44.326807Z",
+   "inputs": {
+    "base": {
+     "seasonAway": 2.606,
+     "seasonHome": 3.685,
+     "recentUsed": true
+    },
+    "b2bAway": false,
+    "b2bHome": false,
+    "goalieAway": {
+     "status": "projected",
+     "name": "Anthony Stolarz",
+     "goalieId": "8476932",
+     "gsax": 1.6,
+     "shots": 388.0,
+     "gsaxPerShot": 0.00412
+    },
+    "goalieHome": {
+     "status": "projected",
+     "name": "Pyotr Kochetkov",
+     "goalieId": "8481611",
+     "gsax": 8.9,
+     "shots": 355.0,
+     "gsaxPerShot": 0.02507
+    }
+   },
+   "core31": {
+    "lambdaAway": 2.468,
+    "lambdaHome": 3.56,
+    "regAway": 0.2551,
+    "regDraw": 0.1518,
+    "regHome": 0.593,
+    "winAway": 0.328,
+    "winHome": 0.6719,
+    "over5_5": 0.5587,
+    "likelyScore": "2:3",
+    "version": "core31-rekonstrukce-v1"
+   },
+   "core43": {
+    "lambdaAway": 2.333,
+    "lambdaHome": 3.537,
+    "regAway": 0.2373,
+    "regDraw": 0.1505,
+    "regHome": 0.6121,
+    "winAway": 0.3096,
+    "winHome": 0.6903,
+    "over5_5": 0.533,
+    "likelyScore": "2:3",
+    "version": "core43-v1.0"
+   },
+   "sha256": "b667e8f70e48dcca95b507fee0c5dadf8eeaa0824d53ae51699174137d863e96"
+  },
+  {
+   "gameId": 2026020472,
+   "gameDate": "2026-12-05",
+   "kickoff": "2026-12-06T00:00:00Z",
+   "away": "WPG",
+   "home": "VGK",
+   "predictionAt": "2026-12-04T14:35:44.326807Z",
+   "inputs": {
+    "base": {
+     "seasonAway": 3.05,
+     "seasonHome": 3.4,
+     "recentUsed": true
+    },
+    "b2bAway": false,
+    "b2bHome": false,
+    "goalieAway": {
+     "status": "projected",
+     "name": "Stuart Skinner",
+     "goalieId": "8479973",
+     "gsax": 0.38,
+     "shots": 561.0,
+     "gsaxPerShot": 0.00068
+    },
+    "goalieHome": {
+     "status": "projected",
+     "name": "Carter Hart",
+     "goalieId": "8479394",
+     "gsax": -0.36,
+     "shots": 408.0,
+     "gsaxPerShot": -0.00088
+    }
+   },
+   "core31": {
+    "lambdaAway": 2.975,
+    "lambdaHome": 3.471,
+    "regAway": 0.3452,
+    "regDraw": 0.1577,
+    "regHome": 0.497,
+    "winAway": 0.4209,
+    "winHome": 0.579,
+    "over5_5": 0.6231,
+    "likelyScore": "2:3",
+    "version": "core31-rekonstrukce-v1"
+   },
+   "core43": {
+    "lambdaAway": 2.981,
+    "lambdaHome": 3.467,
+    "regAway": 0.3466,
+    "regDraw": 0.1578,
+    "regHome": 0.4955,
+    "winAway": 0.4224,
+    "winHome": 0.5775,
+    "over5_5": 0.6231,
+    "likelyScore": "2:3",
+    "version": "core43-v1.0"
+   },
+   "sha256": "3368542cc214c8f6b9aa5680b4efb172320e46fbe26c7586cafd1eb0ec5c58bc"
+  },
+  {
+   "gameId": 2026020473,
+   "gameDate": "2026-12-05",
+   "kickoff": "2026-12-06T01:00:00Z",
+   "away": "PHI",
+   "home": "MIN",
+   "predictionAt": "2026-12-04T14:35:44.326807Z",
+   "inputs": {
+    "base": {
+     "seasonAway": 2.516,
+     "seasonHome": 3.516,
+     "recentUsed": true
+    },
+    "b2bAway": false,
+    "b2bHome": false,
+    "goalieAway": {
+     "status": "projected",
+     "name": "Dan Vladar",
+     "goalieId": "8478435",
+     "gsax": -3.93,
+     "shots": 392.0,
+     "gsaxPerShot": -0.01003
+    },
+    "goalieHome": {
+     "status": "projected",
+     "name": "Jesper Wallstedt",
+     "goalieId": "8482661",
+     "gsax": 14.18,
+     "shots": 679.0,
+     "gsaxPerShot": 0.02088
+    }
+   },
+   "core31": {
+    "lambdaAway": 2.594,
+    "lambdaHome": 3.566,
+    "regAway": 0.2737,
+    "regDraw": 0.1532,
+    "regHome": 0.573,
+    "winAway": 0.3473,
+    "winHome": 0.6526,
+    "over5_5": 0.5795,
+    "likelyScore": "2:3",
+    "version": "core31-rekonstrukce-v1"
+   },
+   "core43": {
+    "lambdaAway": 2.433,
+    "lambdaHome": 3.623,
+    "regAway": 0.2428,
+    "regDraw": 0.1489,
+    "regHome": 0.6082,
+    "winAway": 0.3143,
+    "winHome": 0.6856,
+    "over5_5": 0.5632,
+    "likelyScore": "2:3",
+    "version": "core43-v1.0"
+   },
+   "sha256": "b1fba96891b293dbb2778261a4f6ff5b7d72d5b740b3f76a0788812eb5d97d06"
+  },
+  {
+   "gameId": 2026020474,
+   "gameDate": "2026-12-05",
+   "kickoff": "2026-12-06T03:00:00Z",
+   "away": "UTA",
+   "home": "LAK",
+   "predictionAt": "2026-12-04T14:35:44.326807Z",
+   "inputs": {
+    "base": {
+     "seasonAway": 3.331,
+     "seasonHome": 3.271,
+     "recentUsed": true
+    },
+    "b2bAway": false,
+    "b2bHome": false,
+    "goalieAway": {
+     "status": "projected",
+     "name": "Karel Vejmelka",
+     "goalieId": "8478872",
+     "gsax": -8.22,
+     "shots": 477.0,
+     "gsaxPerShot": -0.01723
+    },
+    "goalieHome": {
+     "status": "projected",
+     "name": "Darcy Kuemper",
+     "goalieId": "8475311",
+     "gsax": -5.7,
+     "shots": 459.0,
+     "gsaxPerShot": -0.01242
+    }
+   },
+   "core31": {
+    "lambdaAway": 3.296,
+    "lambdaHome": 3.509,
+    "regAway": 0.3902,
+    "regDraw": 0.1555,
+    "regHome": 0.4541,
+    "winAway": 0.4649,
+    "winHome": 0.535,
+    "over5_5": 0.6735,
+    "likelyScore": "3:3",
+    "version": "core31-rekonstrukce-v1"
+   },
+   "core43": {
+    "lambdaAway": 3.374,
+    "lambdaHome": 3.619,
+    "regAway": 0.387,
+    "regDraw": 0.1532,
+    "regHome": 0.4596,
+    "winAway": 0.4605,
+    "winHome": 0.5393,
+    "over5_5": 0.6982,
+    "likelyScore": "3:3",
+    "version": "core43-v1.0"
+   },
+   "sha256": "2fb949f92ca6d71820b49a740602600905a736e17f5ca71801311f82694136b4"
+  },
+  {
+   "gameId": 2026020475,
+   "gameDate": "2026-12-05",
+   "kickoff": "2026-12-06T03:00:00Z",
+   "away": "DAL",
+   "home": "VAN",
+   "predictionAt": "2026-12-04T14:35:44.326807Z",
+   "inputs": {
+    "base": {
+     "seasonAway": 3.665,
+     "seasonHome": 2.655,
+     "recentUsed": true
+    },
+    "b2bAway": false,
+    "b2bHome": false,
+    "goalieAway": {
+     "status": "projected",
+     "name": "Jake Oettinger",
+     "goalieId": "8479979",
+     "gsax": 14.3,
+     "shots": 501.0,
+     "gsaxPerShot": 0.02854
+    },
+    "goalieHome": {
+     "status": "projected",
+     "name": "Kevin Lankinen",
+     "goalieId": "8480947",
+     "gsax": -12.94,
+     "shots": 258.0,
+     "gsaxPerShot": -0.05016
+    }
+   },
+   "core31": {
+    "lambdaAway": 3.697,
+    "lambdaHome": 2.704,
+    "regAway": 0.575,
+    "regDraw": 0.15,
+    "regHome": 0.2748,
+    "winAway": 0.647,
+    "winHome": 0.3528,
+    "over5_5": 0.6162,
+    "likelyScore": "3:2",
+    "version": "core31-rekonstrukce-v1"
+   },
+   "core43": {
+    "lambdaAway": 3.916,
+    "lambdaHome": 2.515,
+    "regAway": 0.6368,
+    "regDraw": 0.1395,
+    "regHome": 0.2234,
+    "winAway": 0.7038,
+    "winHome": 0.296,
+    "over5_5": 0.6206,
+    "likelyScore": "3:2",
+    "version": "core43-v1.0"
+   },
+   "sha256": "f70adf7762d9bf9e94b3f870ec431c7f4ce97798f05c128d571e3731347f3da2"
+  }
+ ]
+}
