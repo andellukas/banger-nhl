@@ -58,7 +58,7 @@ modely se porovnávají na stejných zápasech. Problém je, jak to staví.
 |---|---|
 | 1 CORE 4.3 nic nevydává | `core43/engine.py` – jeden soubor: vstupy → tip → archiv před zápasem → vyhodnocení po zápase. Párově s CORE 3.1 |
 | 2 vše-nebo-nic kontrola | `scripts/publish_gate.py` – kontrola po týmech, vadný tým si nechá poslední dobrou verzi, ostatní projdou |
-| 3+6 plánovač, PR cesta | jeden workflow `data.yml`, commit přímo (bez PR), běh každých 10 min |
+| 3+6 plánovač, PR cesta | jeden nepřetržitě běžící workflow, obnova každé 3 min, commit přímo bez PR; cron jen jako pojistka |
 | 4 brankáři | CORE 4.3 bere stav RotoWire přímo: potvrzený = plná váha, předpokládaný = poloviční |
 | 7 samomodifikace | odstraněno z běhu (`index.html` už úpravy obsahuje) |
 | 8, 9, 13 balast | 47 → 1 workflow, 235 → 17 skriptů, diagnostiky pryč |

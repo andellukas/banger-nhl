@@ -1,93 +1,70 @@
-name: BANGER data + CORE 4.3
+name: BANGER live data + CORE 4.3
 
-# One pipeline instead of 47 workflows:
-# sestavy -> brankáři -> kontrola po týmech -> CORE 4.3 tipy + vyhodnocení -> commit.
-# Nothing here blocks the whole update: every fetch step may fail on its own and
-# the publish gate keeps the last good data for whatever failed.
+# Continuous updater instead of GitHub's unreliable cron:
+# one job refreshes everything every 3 minutes for ~5 h 40 min, then starts its
+# own successor. Cron below only restarts the chain if it ever breaks.
 on:
-  schedule:
-    - cron: '*/10 * * * *'   # runs only on the repository's default branch
   workflow_dispatch:
+  schedule:
+    - cron: '*/20 * * * *'
   push:
-    branches: [banger-nhl, main]
+    branches: [main]
     paths: ['.github/workflows/data.yml', 'core43/**', 'scripts/**']
 
 permissions:
   contents: write
-
-concurrency:
-  group: banger-data
-  cancel-in-progress: false
+  actions: write
 
 jobs:
-  refresh:
+  # Cron only checks that the live chain is running; restarts it if not.
+  watchdog:
+    if: github.event_name == 'schedule'
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          busy=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow data.yml --limit 20 --json status,event \
+                 --jq '[.[] | select(.event != "schedule" and (.status == "in_progress" or .status == "queued"))] | length')
+          if [ "$busy" -eq 0 ]; then echo "chain stopped -> restarting"; gh workflow run data.yml --ref "${{ github.ref_name }}" --repo "$GITHUB_REPOSITORY"; else echo "live run active"; fi
+
+  live:
+    if: github.event_name != 'schedule'
+    runs-on: ubuntu-latest
+    concurrency:
+      group: banger-live
+      cancel-in-progress: false
+    timeout-minutes: 355
+    env:
+      BRANCH: ${{ github.ref_name }}
+      INTERVAL: '180'          # seconds between refresh cycles
+      RUN_FOR: '20400'         # 5 h 40 min, then hand over to a new run
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
 
-      - name: Tests (own code)
+      - name: Tests
         run: python -m unittest core43.test_engine scripts.test_publish_gate scripts.test_lineup_name_matching
 
-      - name: Keep a copy of the currently published data
+      - name: Refresh loop
         run: |
-          mkdir -p "$RUNNER_TEMP/published"
-          for f in lineups.json lineup_core_report.json starting_goalies.json rotowire_goalies.json nhl_goalies.json; do
-            git show "HEAD:$f" > "$RUNNER_TEMP/published/$f" 2>/dev/null || true
+          start=$SECONDS; cycle=0
+          while [ $((SECONDS-start)) -lt "$RUN_FOR" ]; do
+            t0=$SECONDS
+            echo "== cycle $cycle $(date -u +%H:%M:%S)"
+            git fetch -q origin "$BRANCH" && git merge -q --ff-only "origin/$BRANCH" 2>/dev/null || git reset -q --hard "origin/$BRANCH"
+            # New code pushed? Stop and let the successor run with it.
+            if [ "$cycle" -gt 0 ] && ! git diff --quiet "$GITHUB_SHA" HEAD -- core43 scripts .github; then
+              echo "code changed -> handing over"; break
+            fi
+            bash scripts/refresh.sh "$cycle" || echo "cycle failed, continuing"
+            cycle=$((cycle+1))
+            sleep $(( INTERVAL - (SECONDS-t0) > 10 ? INTERVAL - (SECONDS-t0) : 10 ))
           done
 
-      - name: NHL news
-        continue-on-error: true
-        run: python scripts/update_nhl_news.py
-      - name: NHL rosters
-        continue-on-error: true
-        run: python scripts/update_rosters.py
-      - name: Projected lineups
-        continue-on-error: true
-        run: |
-          python scripts/update_lineups.py
-          python scripts/lineup_core_v2.py
-      - name: Last game lines
-        continue-on-error: true
-        run: python scripts/update_last_game_lines.py
-      - name: Lineup coverage
-        continue-on-error: true
-        run: python scripts/check_lineups_coverage.py
-      - name: Starting goalies (RotoWire)
-        continue-on-error: true
-        run: |
-          python scripts/update_starting_goalies.py || true
-          python scripts/parse_rotowire_goalies.py
-          python scripts/publish_rotowire_goalies.py
-      - name: Goalie catalog
-        continue-on-error: true
-        run: python scripts/build_goalie_catalog.py
-
-      - name: Publish gate (per team, never blocks everything)
-        run: python scripts/publish_gate.py --baseline-dir "$RUNNER_TEMP/published"
-
-      - name: CORE 4.3 predictions + evaluation
-        run: python core43/engine.py
-
-      - name: Commit published data
-        run: |
-          git config user.name "banger-bot"
-          git config user.email "banger-bot@users.noreply.github.com"
-          git add -A -- '*.json' data/
-          git reset -q -- 'lineups_discovery_diagnostics.json' 'lineups_source_diagnostics.json' 'rotowire_goalies_diagnostic.json' || true
-          if git diff --cached --quiet; then echo "Nothing new"; exit 0; fi
-          git commit -q -m "data: $(date -u +%Y-%m-%dT%H:%MZ)"
-          for i in 1 2 3; do
-            git pull -q --rebase -X theirs origin "${GITHUB_REF_NAME}" && git push -q origin "HEAD:${GITHUB_REF_NAME}" && exit 0
-            sleep 5
-          done
-          exit 1
-
-      - name: Summary
-        if: always()
-        run: |
-          { echo '### Publish gate'; echo '```json'; cat publish_gate.json 2>/dev/null; echo '```';
-            echo '### CORE 4.3'; python -c "import json;d=json.load(open('core43_today.json'));print(f\"{len(d['games'])} predictions, updated {d['updatedAt']}\")" 2>/dev/null; } >> "$GITHUB_STEP_SUMMARY"
+      - name: Start successor run
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run data.yml --ref "$BRANCH" --repo "$GITHUB_REPOSITORY"
