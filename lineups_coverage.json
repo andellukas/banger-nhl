@@ -1,0 +1,439 @@
+{
+  "generatedAt": "2026-12-05T15:52:31.495349+00:00",
+  "totalTeams": 32,
+  "withProjectedLines": 32,
+  "currentProjections": 14,
+  "needsFreshProjection": [
+    "avalanche",
+    "canucks",
+    "devils",
+    "flames",
+    "flyers",
+    "golden knights",
+    "hurricanes",
+    "jets",
+    "kings",
+    "lightning",
+    "mammoth",
+    "maple leafs",
+    "oilers",
+    "rangers",
+    "red wings",
+    "senators",
+    "stars",
+    "wild"
+  ],
+  "missing": [],
+  "olderVerified": [
+    "avalanche",
+    "canucks",
+    "devils",
+    "flames",
+    "flyers",
+    "golden knights",
+    "hurricanes",
+    "jets",
+    "kings",
+    "lightning",
+    "mammoth",
+    "maple leafs",
+    "oilers",
+    "rangers",
+    "red wings",
+    "senators",
+    "stars",
+    "wild"
+  ],
+  "manualSnapshots": [],
+  "freshnessDefinition": "Publication within 36h; not a confirmed next-game lineup",
+  "teams": {
+    "avalanche": {
+      "hasProjectedLines": true,
+      "sources": [
+        "automatic",
+        "archive"
+      ],
+      "currentProjection": false,
+      "publishedAt": "2026-12-03T18:17:34.622000+00:00",
+      "source": "https://www.nhl.com/news/colorado-avalanche-detroit-red-wings-game-preview-december-3-2026",
+      "needsFreshProjection": true,
+      "status": "older_verified"
+    },
+    "blackhawks": {
+      "hasProjectedLines": true,
+      "sources": [
+        "automatic",
+        "archive"
+      ],
+      "currentProjection": true,
+      "publishedAt": "2026-12-04T21:38:00+00:00",
+      "source": "https://www.nhl.com/news/nhl-lineup-projections-2026-27-season",
+      "needsFreshProjection": false,
+      "status": "recent_verified"
+    },
+    "blue jackets": {
+      "hasProjectedLines": true,
+      "sources": [
+        "automatic",
+        "archive"
+      ],
+      "currentProjection": true,
+      "publishedAt": "2026-12-04T21:38:00+00:00",
+      "source": "https://www.nhl.com/news/nhl-lineup-projections-2026-27-season",
+      "needsFreshProjection": false,
+      "status": "recent_verified"
+    },
+    "blues": {
+      "hasProjectedLines": true,
+      "sources": [
+        "automatic",
+        "archive"
+      ],
+      "currentProjection": true,
+      "publishedAt": "2026-12-04T21:38:00+00:00",
+      "source": "https://www.nhl.com/news/nhl-lineup-projections-2026-27-season",
+      "needsFreshProjection": false,
+      "status": "recent_verified"
+    },
+    "bruins": {
+      "hasProjectedLines": true,
+      "sources": [
+        "automatic",
+        "archive"
+      ],
+      "currentProjection": true,
+      "publishedAt": "2026-12-04T21:38:00+00:00",
+      "source": "https://www.nhl.com/news/nhl-lineup-projections-2026-27-season",
+      "needsFreshProjection": false,
+      "status": "recent_verified"
+    },
+    "canadiens": {
+      "hasProjectedLines": true,
+      "sources": [
+        "automatic",
+        "archive"
+      ],
+      "currentProjection": true,
+      "publishedAt": "2026-12-04T21:45:00+00:00",
+      "source": "https://www.nhl.com/news/florida-panthers-montreal-canadiens-game-preview-december-5-2026",
+      "needsFreshProjection": false,
+      "status": "recent_verified"
+    },
+    "canucks": {
+      "hasProjectedLines": true,
+      "sources": [
+        "automatic",
+        "archive"
+      ],
+      "currentProjection": false,
+      "publishedAt": "2026-12-01T17:26:45.207000+00:00",
+      "source": "https://www.nhl.com/news/vancouver-canucks-washington-capitals-game-preview-december-1-2026",
+      "needsFreshProjection": true,
+      "status": "older_verified"
+    },
+    "capitals": {
+      "hasProjectedLines": true,
+      "sources": [
+        "automatic",
+        "archive",
+        "manual"
+      ],
+      "currentProjection": true,
+      "publishedAt": "2026-12-04T21:38:00+00:00",
+      "source": "https://www.nhl.com/news/nhl-lineup-projections-2026-27-season",
+      "needsFreshProjection": false,
+      "status": "recent_verified"
+    },
+    "devils": {
+      "hasProjectedLines": true,
+      "sources": [
+        "automatic",
+        "archive"
+      ],
+      "currentProjection": false,
+      "publishedAt": "2026-12-03T17:54:00+00:00",
+      "source": "https://www.nhl.com/news/new-jersey-devils-ottawa-senators-game-preview-december-3-2026",
+      "needsFreshProjection": true,
+      "status": "older_verified"
+    },
+    "ducks": {
+      "hasProjectedLines": true,
+      "sources": [
+        "automatic",
+        "archive"
+      ],
+      "currentProjection": true,
+      "publishedAt": "2026-12-04T21:38:00+00:00",
+      "source": "https://www.nhl.com/news/nhl-lineup-projections-2026-27-season",
+      "needsFreshProjection": false,
+      "status": "recent_verified"
+    },
+    "flames": {
+      "hasProjectedLines": true,
+      "sources": [
+        "automatic",
+        "archive"
+      ],
+      "currentProjection": false,
+      "publishedAt": "2026-12-03T19:12:00+00:00",
+      "source": "https://www.nhl.com/news/buffalo-sabres-calgary-flames-game-preview-december-3-2026",
+      "needsFreshProjection": true,
+      "status": "older_verified"
+    },
+    "flyers": {
+      "hasProjectedLines": true,
+      "sources": [
+        "automatic",
+        "archive"
+      ],
+      "currentProjection": false,
+      "publishedAt": "2026-12-03T18:06:00+00:00",
+      "source": "https://www.nhl.com/news/new-york-islanders-philadelphia-flyers-game-preview-december-3-2026",
+      "needsFreshProjection": true,
+      "status": "older_verified"
+    },
+    "golden knights": {
+      "hasProjectedLines": true,
+      "sources": [
+        "automatic",
+        "archive"
+      ],
+      "currentProjection": false,
+      "publishedAt": "2026-12-03T20:00:00+00:00",
+      "source": "https://www.nhl.com/news/utah-mammoth-vegas-golden-knights-game-preview-december-3-2026",
+      "needsFreshProjection": true,
+      "status": "older_verified"
+    },
+    "hurricanes": {
+      "hasProjectedLines": true,
+      "sources": [
+        "automatic",
+        "archive"
+      ],
+      "currentProjection": false,
+      "publishedAt": "2026-12-03T17:16:00+00:00",
+      "source": "https://www.nhl.com/news/columbus-blue-jackets-carolina-hurricanes-game-preview-december-3-2026",
+      "needsFreshProjection": true,
+      "status": "older_verified"
+    },
+    "islanders": {
+      "hasProjectedLines": true,
+      "sources": [
+        "automatic",
+        "archive"
+      ],
+      "currentProjection": true,
+      "publishedAt": "2026-12-04T21:38:00+00:00",
+      "source": "https://www.nhl.com/news/nhl-lineup-projections-2026-27-season",
+      "needsFreshProjection": false,
+      "status": "recent_verified"
+    },
+    "jets": {
+      "hasProjectedLines": true,
+      "sources": [
+        "automatic",
+        "archive"
+      ],
+      "currentProjection": false,
+      "publishedAt": "2026-12-02T19:00:00+00:00",
+      "source": "https://www.nhl.com/news/winnipeg-jets-utah-mammoth-game-preview-december-2-2026",
+      "needsFreshProjection": true,
+      "status": "older_verified"
+    },
+    "kings": {
+      "hasProjectedLines": true,
+      "sources": [
+        "automatic",
+        "archive"
+      ],
+      "currentProjection": false,
+      "publishedAt": "2026-12-03T19:37:18.887000+00:00",
+      "source": "https://www.nhl.com/news/minnesota-wild-los-angeles-kings-game-preview-december-3-2026",
+      "needsFreshProjection": true,
+      "status": "older_verified"
+    },
+    "kraken": {
+      "hasProjectedLines": true,
+      "sources": [
+        "automatic",
+        "archive"
+      ],
+      "currentProjection": true,
+      "publishedAt": "2026-12-04T21:38:00+00:00",
+      "source": "https://www.nhl.com/news/nhl-lineup-projections-2026-27-season",
+      "needsFreshProjection": false,
+      "status": "recent_verified"
+    },
+    "lightning": {
+      "hasProjectedLines": true,
+      "sources": [
+        "automatic",
+        "archive"
+      ],
+      "currentProjection": false,
+      "publishedAt": "2026-12-02T18:03:00+00:00",
+      "source": "https://www.nhl.com/news/tampa-bay-lightning-montreal-canadiens-game-preview-december-2-2026",
+      "needsFreshProjection": true,
+      "status": "older_verified"
+    },
+    "mammoth": {
+      "hasProjectedLines": true,
+      "sources": [
+        "automatic",
+        "archive",
+        "manual"
+      ],
+      "currentProjection": false,
+      "publishedAt": "2026-11-28T17:42:03.986000+00:00",
+      "source": "https://www.nhl.com/news/utah-mammoth-dallas-stars-game-preview-november-28-2026",
+      "needsFreshProjection": true,
+      "status": "older_verified"
+    },
+    "maple leafs": {
+      "hasProjectedLines": true,
+      "sources": [
+        "automatic",
+        "archive",
+        "manual"
+      ],
+      "currentProjection": false,
+      "publishedAt": "2026-11-28T17:49:00+00:00",
+      "source": "https://www.nhl.com/news/toronto-maple-leafs-pittsburgh-penguins-game-preview-november-28-2026",
+      "needsFreshProjection": true,
+      "status": "older_verified"
+    },
+    "oilers": {
+      "hasProjectedLines": true,
+      "sources": [
+        "automatic",
+        "archive"
+      ],
+      "currentProjection": false,
+      "publishedAt": "2026-12-03T18:53:00+00:00",
+      "source": "https://www.nhl.com/news/washington-capitals-edmonton-oilers-game-preview-december-3-2026",
+      "needsFreshProjection": true,
+      "status": "older_verified"
+    },
+    "panthers": {
+      "hasProjectedLines": true,
+      "sources": [
+        "automatic",
+        "archive"
+      ],
+      "currentProjection": true,
+      "publishedAt": "2026-12-04T21:45:00+00:00",
+      "source": "https://www.nhl.com/news/florida-panthers-montreal-canadiens-game-preview-december-5-2026",
+      "needsFreshProjection": false,
+      "status": "recent_verified"
+    },
+    "penguins": {
+      "hasProjectedLines": true,
+      "sources": [
+        "automatic",
+        "archive"
+      ],
+      "currentProjection": true,
+      "publishedAt": "2026-12-04T21:38:00+00:00",
+      "source": "https://www.nhl.com/news/nhl-lineup-projections-2026-27-season",
+      "needsFreshProjection": false,
+      "status": "recent_verified"
+    },
+    "predators": {
+      "hasProjectedLines": true,
+      "sources": [
+        "automatic",
+        "archive"
+      ],
+      "currentProjection": true,
+      "publishedAt": "2026-12-04T21:38:00+00:00",
+      "source": "https://www.nhl.com/news/nhl-lineup-projections-2026-27-season",
+      "needsFreshProjection": false,
+      "status": "recent_verified"
+    },
+    "rangers": {
+      "hasProjectedLines": true,
+      "sources": [
+        "automatic",
+        "archive"
+      ],
+      "currentProjection": false,
+      "publishedAt": "2026-12-03T17:11:41.306000+00:00",
+      "source": "https://www.nhl.com/news/san-jose-sharks-new-york-rangers-game-preview-december-3-2026",
+      "needsFreshProjection": true,
+      "status": "older_verified"
+    },
+    "red wings": {
+      "hasProjectedLines": true,
+      "sources": [
+        "automatic",
+        "archive"
+      ],
+      "currentProjection": false,
+      "publishedAt": "2026-12-03T18:17:34.622000+00:00",
+      "source": "https://www.nhl.com/news/colorado-avalanche-detroit-red-wings-game-preview-december-3-2026",
+      "needsFreshProjection": true,
+      "status": "older_verified"
+    },
+    "sabres": {
+      "hasProjectedLines": true,
+      "sources": [
+        "automatic",
+        "archive"
+      ],
+      "currentProjection": true,
+      "publishedAt": "2026-12-04T21:38:00+00:00",
+      "source": "https://www.nhl.com/news/nhl-lineup-projections-2026-27-season",
+      "needsFreshProjection": false,
+      "status": "recent_verified"
+    },
+    "senators": {
+      "hasProjectedLines": true,
+      "sources": [
+        "automatic",
+        "archive"
+      ],
+      "currentProjection": false,
+      "publishedAt": "2026-12-03T17:54:00+00:00",
+      "source": "https://www.nhl.com/news/new-jersey-devils-ottawa-senators-game-preview-december-3-2026",
+      "needsFreshProjection": true,
+      "status": "older_verified"
+    },
+    "sharks": {
+      "hasProjectedLines": true,
+      "sources": [
+        "automatic",
+        "archive"
+      ],
+      "currentProjection": true,
+      "publishedAt": "2026-12-04T21:38:00+00:00",
+      "source": "https://www.nhl.com/news/nhl-lineup-projections-2026-27-season",
+      "needsFreshProjection": false,
+      "status": "recent_verified"
+    },
+    "stars": {
+      "hasProjectedLines": true,
+      "sources": [
+        "automatic",
+        "archive",
+        "manual"
+      ],
+      "currentProjection": false,
+      "publishedAt": "2026-12-03T20:26:50.886000+00:00",
+      "source": "https://www.nhl.com/news/dallas-stars-seattle-kraken-game-preview-december-3-2026",
+      "needsFreshProjection": true,
+      "status": "older_verified"
+    },
+    "wild": {
+      "hasProjectedLines": true,
+      "sources": [
+        "automatic",
+        "archive"
+      ],
+      "currentProjection": false,
+      "publishedAt": "2026-12-03T19:37:18.887000+00:00",
+      "source": "https://www.nhl.com/news/minnesota-wild-los-angeles-kings-game-preview-december-3-2026",
+      "needsFreshProjection": true,
+      "status": "older_verified"
+    }
+  }
+}
