@@ -4,10 +4,14 @@ name: BANGER shadow v2.5
 # NEMĚNÍ živou appku, web ani archiv CORE 4.3 SE v1.0 – jen čte data z větve live-data
 # (projekce sestav, brankáři z RotoWire, soupisky) a tipy ukládá na samostatnou větev `shadow-data`
 # (jen přidávání; čas každého tipu je v záznamu i v historii commitů).
+# shadow-v1.1: každé 2 h plný přepočet (celá historie, vyhodnocení, uložení modelu);
+# v herním okně každých 15 min rychlý přepočet tipů z uloženého modelu (nový brankář / sestava).
 on:
   workflow_dispatch:
   schedule:
     - cron: '23 */2 * * *'
+    - cron: '8,38,53 15-23 * * *'
+    - cron: '8,38,53 0-3 * * *'
 
 permissions:
   contents: write
@@ -32,8 +36,16 @@ jobs:
       - name: Install
         run: pip install -q pandas openpyxl xlrd lxml scikit-learn
 
+      - name: Mode
+        run: |
+          if [ "${{ github.event.schedule }}" = "23 */2 * * *" ] || [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "MODE=full" >> "$GITHUB_ENV"
+          else
+            echo "MODE=light" >> "$GITHUB_ENV"
+          fi
+
       - name: Restore data cache
-        uses: actions/cache@v4
+        uses: actions/cache/restore@v4
         with:
           path: backtest/cache
           key: shadow-data-${{ github.run_id }}
@@ -55,10 +67,18 @@ jobs:
           fi
 
       - name: Tests
+        if: env.MODE == 'full'
         run: python -m unittest -q backtest.test_backtest
 
       - name: Shadow tips
-        run: python -m backtest.shadow --goalies /tmp/live/starting_goalies.json --lineups /tmp/live/lineups.json --rosters /tmp/live/nhl_rosters.json
+        run: python -m backtest.shadow --mode "$MODE" --goalies /tmp/live/starting_goalies.json --lineups /tmp/live/lineups.json --rosters /tmp/live/nhl_rosters.json
+
+      - name: Save data cache (full only)
+        if: env.MODE == 'full'
+        uses: actions/cache/save@v4
+        with:
+          path: backtest/cache
+          key: shadow-data-${{ github.run_id }}
 
       - name: Save to branch shadow-data
         run: |

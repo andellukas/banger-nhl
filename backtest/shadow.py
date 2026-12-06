@@ -24,7 +24,8 @@ from core43se import engine as E
 from .history import ET, load_seasons, season_code
 from .odds import parse_espn_day
 
-VERSION = "shadow-v1.0"
+VERSION = "shadow-v1.1"
+STATE = Path(__file__).resolve().parent / "cache" / "shadow_state.pkl"
 OUT = Path(__file__).resolve().parent.parent / "data" / "shadow"
 MODELS = ("core43se_v2_kandidat", "core43se_v2_5_sestavy")
 EDGE_TIP = 0.05
@@ -203,18 +204,50 @@ def finalize(games):
     return added
 
 
+def save_state(models, last_roster, last_starter):
+    import pickle
+    for m in models:
+        m.xg = {}                     # historická xG data se do stavu neukládají (velikost)
+    STATE.parent.mkdir(parents=True, exist_ok=True)
+    STATE.write_bytes(pickle.dumps({"models": models, "last_roster": last_roster,
+                                    "last_starter": last_starter, "savedAt": datetime.now(timezone.utc).isoformat()}))
+
+
+def load_state():
+    import pickle
+    if not STATE.exists():
+        return None
+    try:
+        return pickle.loads(STATE.read_bytes())
+    except Exception as err:          # noqa: BLE001
+        print(f"stav: {type(err).__name__}")
+        return None
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--goalies")
     ap.add_argument("--lineups")
     ap.add_argument("--rosters")
+    ap.add_argument("--mode", choices=["full", "light"], default="full",
+                    help="full = celá historie + vyhodnocení; light = jen přepočet tipů z uloženého modelu")
     args = ap.parse_args(argv)
     now = datetime.now(timezone.utc)
+    st = load_state() if args.mode == "light" else None
+    if st:
+        xg_games = {}
+        for m in st["models"]:
+            m.xg = xg_games
+        written = predict_upcoming(now, st["models"], xg_games, st["last_roster"], st["last_starter"],
+                                   load_json(args.goalies), load_json(args.lineups), load_json(args.rosters))
+        print(f"shadow light (model z {st['savedAt']}): {written} nových tipů")
+        return 0
     models, xg_games, last_roster, last_starter, games = build(now)
     added = finalize(games)
     written = predict_upcoming(now, models, xg_games, last_roster, last_starter,
                                load_json(args.goalies), load_json(args.lineups), load_json(args.rosters))
     print(f"shadow: {written} nových tipů, {added} vyhodnocených zápasů")
+    save_state(models, last_roster, last_starter)
     return 0
 
 
