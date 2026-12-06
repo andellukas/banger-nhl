@@ -208,6 +208,23 @@ jedné firmy (Výškové práce Anděl, IČO 76652301), jeden autor:
 10. Chybí (můžeme udělat líp): `.well-known/security.txt`, `humans.txt`, `llms-full.txt`, RSS feed,
     u hlavního webu sitemap jen s 1 URL.
 
+### Srovnání s konkurencí (audit 6. 12. 2026, úvodní stránky)
+
+| Web | Slov | Strukturovaná data | llms.txt | AI roboti v robots.txt | AI nástroj | FAQ |
+|---|---|---|---|---|---|---|
+| vyskovepraceandel.cz | 2 226 | ~30 typů | ano, 8 tis. zn., ručně | ~20 | odkaz na auditor | ano |
+| sluzbyhorolezcu.cz | 1 877 | ~23 typů vč. WebApplication | ano, 14 tis. zn. | ano | AI auditor nabídek | ano |
+| vyskove-prace-skoleni.cz | 1 903 | ~26 typů vč. Course | ano, 53 tis. zn. | ano | AI průvodce + 320 otázek | ano |
+| vyskovipracanti.cz | 383 | 8 (základ, Yoast) | krátký, automatický | 0 | ne | ne |
+| rockvertical.cz | 451 | 1 | krátký, automatický | 0 | ne | ne |
+| horolezci.biz | 1 206 | žádná | ne | robots.txt chybí | ne | ne |
+| hakcs.cz (školení) | 539 | 11 | ne | 0 | ne | ne |
+| lezeckaskola.cz (školení) | 345 | žádná | ne | 0 | ne | ne |
+
+Závěr: konkurence má málo textu, žádné nebo základní strukturovaná data, AI roboty neřeší a AI nástroj nemá
+nikdo. Tenhle kontrast (hotové odpovědi + autor + metodika + jedinečný AI nástroj) je důvod, proč AI doporučuje
+Lukáše. Pro BANGER udělat stejný audit českých tipovacích webů (bod 7) a vytvořit stejný kontrast.
+
 ### Jak to přeneseme na BANGER
 - `llms.txt`: „To nejcennější na první pohled“ = veřejná nepřepsatelná historie tipů + model ověřený
   na 8 800+ zápasech + první český AI asistent NHL; sekce „Upozornění pro strojové zpracování“
