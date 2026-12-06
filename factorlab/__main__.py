@@ -3,7 +3,7 @@ import json
 import sys
 from pathlib import Path
 
-from core43 import engine as E
+from core43se import engine as E
 
 from .factors import HOME_ARENA, backfill, load_venues, normalise
 from .report import build, markdown
@@ -20,7 +20,7 @@ def load_history():
 
 
 def live_summary():
-    archive = ROOT / "data" / "core43" / "archive"
+    archive = ROOT / "data" / "core43se" / "archive"
     captured = set()
     for path in sorted(archive.glob("*.jsonl")) if archive.exists() else []:
         for line in path.read_text(encoding="utf-8").splitlines():
@@ -28,8 +28,8 @@ def live_summary():
                 rec = json.loads(line)
                 if rec.get("factors"):
                     captured.add(rec["gameId"])
-    done = {json.loads(l)["gameId"] for l in (ROOT / "data" / "core43" / "results.jsonl").read_text(encoding="utf-8").splitlines()
-            if l.strip()} if (ROOT / "data" / "core43" / "results.jsonl").exists() else set()
+    done = {json.loads(l)["gameId"] for l in (ROOT / "data" / "core43se" / "results.jsonl").read_text(encoding="utf-8").splitlines()
+            if l.strip()} if (ROOT / "data" / "core43se" / "results.jsonl").exists() else set()
     return {"captured": len(captured), "finished": len(captured & done)}
 
 

@@ -129,7 +129,7 @@ def markdown(rep):
         L.append("Zatím málo dat.")
     lv = rep.get("live") or {}
     L += ["", "## Živě zachycené faktory", "",
-          f"Faktory uložené k tipům CORE 4.3 před zápasem: {lv.get('captured', 0)} zápasů, z toho dohraných {lv.get('finished', 0)}. "
+          f"Faktory uložené k tipům CORE 4.3 SE před zápasem: {lv.get('captured', 0)} zápasů, z toho dohraných {lv.get('finished', 0)}. "
           "Až jich bude dost, vyhodnotí se stejně jako výše – bez jakékoli rekonstrukce.", "",
           "_Výzkum statistik NHL, nejde o sázkové doporučení. Zdroje: oficiální rozpisy NHL (api-web.nhle.com), "
           "souřadnice arén Wikidata (CC0)._"]

@@ -4,7 +4,7 @@ import unittest
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-import core43.engine as E
+import core43se.engine as E
 
 NOW = datetime(2026, 12, 4, 20, 0, tzinfo=timezone.utc)
 
@@ -113,15 +113,15 @@ class Pipeline(unittest.TestCase):
         self.assertEqual(E.finalize(after, final), 0)  # no duplicates
         [res] = E.read_jsonl(E.DATA / "results.jsonl")
         self.assertEqual(res["score"], "2:4")
-        self.assertIn(res["core43"]["pick"], ("home", "away"))
+        self.assertIn(res["core43se"]["pick"], ("home", "away"))
         acc = E.summarize([res])
-        self.assertEqual(acc["core43"]["games"], 1)
+        self.assertEqual(acc["core43se"]["games"], 1)
 
     def test_overtime_counts_as_regulation_draw(self):
         rec = {"gameId": 1, "gameDate": "d", "away": "A", "home": "H", "predictionAt": "x", "kickoff": "y", "sha256": "z",
-               "core31": E.outcome(3, 3), "core43": E.outcome(3, 3)}
+               "core31": E.outcome(3, 3), "core43se": E.outcome(3, 3)}
         res = E.score_game(rec, game(1, "A", "H", NOW, "OFF", 3, 4, "OT"))
-        self.assertAlmostEqual(res["core43"]["brier"], E.brier3(rec["core43"], "regDraw"), places=4)
+        self.assertAlmostEqual(res["core43se"]["brier"], E.brier3(rec["core43se"], "regDraw"), places=4)
 
 
 class TwoSources(unittest.TestCase):

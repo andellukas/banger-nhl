@@ -200,7 +200,7 @@ def game_factors(target, history, venues):
 
 def core31_probability(target, history):
     """CORE 3.1 reconstruction from season-to-date data (no lookahead). Returns P(home win) or None."""
-    from core43 import engine as E
+    from core43se import engine as E
     kickoff = parse(target["start"])
     stats, recents = {}, {}
     for team in (target["home"], target["away"]):

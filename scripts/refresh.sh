@@ -44,7 +44,7 @@ if due goalies "$GOALIE_EVERY"; then
 fi
 
 step "publish gate" python scripts/publish_gate.py --baseline-dir "$PUB"
-step "CORE 4.3"     python core43/engine.py
+step "CORE 4.3 SE"  python core43se/engine.py
 # Factor Lab: hourly, or immediately when the report is missing or its code changed.
 FL_HASH=$(cat factorlab/*.py | sha1sum | cut -c1-12)
 if due factorlab 3600 || [ ! -f FACTOR_LAB.md ] || [ "$(cat "$STATE/factorlab_code" 2>/dev/null)" != "$FL_HASH" ]; then

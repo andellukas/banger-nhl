@@ -4,13 +4,13 @@ name: BANGER live
 # so the chain never depends on GitHub's unreliable cron (watchdog.yml only
 # restarts it if it ever breaks).
 #   - live JSON  -> branch `live-data` (always one commit, no history growth)
-#   - CORE 4.3 archive (append-only) -> `main`, only when something new
+#   - CORE 4.3 SE archive (append-only) -> `main`, only when something new
 #   - website    -> deployed straight to GitHub Pages (no branch build queue)
 on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['core43/**', 'scripts/**', '.github/workflows/live.yml', '*.html', '*.js']
+    paths: ['core43se/**', 'scripts/**', '.github/workflows/live.yml', '*.html', '*.js']
 
 permissions:
   contents: write
@@ -27,7 +27,7 @@ env:
     lineups.json lineup_core_report.json lineups_archive.json lineups_changes.json
     lineups_coverage.json nhl_goalies.json nhl_news.json nhl_rosters.json
     rotowire_goalies.json starting_goalies.json publish_gate.json
-    core43_today.json core43_accuracy.json factor_lab_report.json FACTOR_LAB.md
+    core43se_today.json core43se_accuracy.json factor_lab_report.json FACTOR_LAB.md
 
 jobs:
   cycle:
@@ -56,22 +56,22 @@ jobs:
           fi
 
       - name: Tests
-        run: python -m unittest -q core43.test_engine scripts.test_publish_gate scripts.test_lineup_name_matching scripts.test_rotowire_confirmed factorlab.test_factorlab
+        run: python -m unittest -q core43se.test_engine scripts.test_publish_gate scripts.test_lineup_name_matching scripts.test_rotowire_confirmed factorlab.test_factorlab
 
       - name: Refresh
         run: bash scripts/refresh.sh
 
-      - name: Save CORE 4.3 archive to main (append-only)
+      - name: Save CORE 4.3 SE archive to main (append-only)
         run: |
           git config user.name banger-bot
           git config user.email banger-bot@users.noreply.github.com
           for i in 1 2 3; do
             # Index = newest main, working tree keeps our archive; only the bot
-            # writes data/core43, so this never touches anyone else's changes.
+            # writes data/core43se, so this never touches anyone else's changes.
             git fetch -q --depth 1 origin main && git reset -q FETCH_HEAD
-            git add -A -- data/core43
+            git add -A -- data/core43se
             if git diff --cached --quiet; then echo "archive unchanged"; break; fi
-            git commit -q -m "CORE 4.3 archive $(date -u +%Y-%m-%dT%H:%MZ)"
+            git commit -q -m "CORE 4.3 SE archive $(date -u +%Y-%m-%dT%H:%MZ)"
             if git push -q origin HEAD:main; then echo "archive pushed"; break; fi
             sleep 3
           done

@@ -1,17 +1,17 @@
-"""BANGER CORE 4.3 — working pregame model, archive and evaluation in one file.
+"""BANGER CORE 4.3 SE (selected edition, naše verze; Petrův CORE 4.3 je samostatný model) — working pregame model, archive and evaluation in one file.
 
 What it does on every run:
   1. predict  – for today's and tomorrow's NHL games (US/Eastern dates) computes
                * CORE 3.1 (rekonstrukce): 80 % season + 20 % last-5 goal profile,
                  home +1.5 % / away -1.5 %, clamp 0.4–6   (Petr's documented formula)
-               * CORE 4.3: CORE 3.1 + starting-goalie GSAx correction
+               * CORE 4.3 SE: CORE 3.1 + starting-goalie GSAx correction
                  (confirmed = full weight, projected = half, unknown = none)
                  + back-to-back fatigue
              and appends a revision to an append-only archive whenever the
              prediction changes – but only BEFORE puck drop.
   2. finalize – for finished games takes the last archived revision made before
                kickoff and scores both models on the same game (paired).
-  3. summary  – writes core43_today.json (for the web) and core43_accuracy.json.
+  3. summary  – writes core43se_today.json (for the web) and core43se_accuracy.json.
 
 Missing data are never treated as zero: a missing goalie means no goalie
 correction, and the record says so.
@@ -32,13 +32,13 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-VERSION = "core43-v1.0"
+VERSION = "core43se-v1.0"
 BASE_VERSION = "core31-rekonstrukce-v1"
 ROOT = Path(__file__).resolve().parent.parent
-DATA = ROOT / "data" / "core43"
+DATA = ROOT / "data" / "core43se"
 ET = ZoneInfo("America/New_York")
 NHL = "https://api-web.nhle.com/v1"
-UA = {"User-Agent": "Mozilla/5.0 (BANGER CORE 4.3)"}
+UA = {"User-Agent": "Mozilla/5.0 (BANGER CORE 4.3 SE)"}
 
 # --- model parameters (v1; documented, to be validated on paired results) ----
 HOME_FACTOR = 1.015
@@ -361,7 +361,7 @@ def build_prediction(game, standings, schedules, starters, goalies, now, df=None
                    "goalieAway": g_away, "goalieHome": g_home},
         "factors": factors,
         "core31": {**outcome(la, lh), "version": BASE_VERSION},
-        "core43": {**outcome(la43, lh43), "version": VERSION},
+        "core43se": {**outcome(la43, lh43), "version": VERSION},
     }
     rec["sha256"] = record_hash(rec)
     return rec
@@ -443,8 +443,8 @@ def score_game(rec, final):
     res = {"gameId": rec["gameId"], "gameDate": rec["gameDate"], "away": rec["away"], "home": rec["home"],
            "score": f"{a}:{h}", "period": period, "predictionAt": rec["predictionAt"], "kickoff": rec["kickoff"],
            "predictionSha256": rec["sha256"]}
-    for m in ("core31", "core43"):
-        p = rec[m]
+    for m in ("core31", "core43se"):
+        p = rec.get(m) or rec.get("core43")   # records before the rename used "core43"
         pick = "away" if p["winAway"] > p["winHome"] else "home"
         res[m] = {"pick": pick, "correct": pick == winner,
                   "absErr": round(abs(p["lambdaAway"] - a) + abs(p["lambdaHome"] - h), 3),
@@ -488,7 +488,7 @@ def summarize(results):
                 "mae": round(sum(r[m]["absErr"] for r in results) / (2 * n), 3),
                 "brier": round(sum(r[m]["brier"] for r in results) / n, 4),
                 "logLoss": round(sum(r[m]["logLossWinner"] for r in results) / n, 4)}
-    return {"core31": block("core31"), "core43": block("core43"),
+    return {"core31": block("core31"), "core43se": block("core43se"),
             "note": "Párové srovnání na stejných zápasech, predikce uložená před začátkem utkání."}
 
 
@@ -500,12 +500,12 @@ def run(now=None):
     acc = summarize(results)
     acc["updatedAt"] = iso(now)
     acc["recent"] = results[-20:][::-1]
-    (ROOT / "core43_accuracy.json").write_text(json.dumps(acc, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    (ROOT / "core43se_accuracy.json").write_text(json.dumps(acc, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     today = {"updatedAt": iso(now), "version": VERSION, "startersUpdatedAt": starters_at, "dailyFaceoffEntries": df_n,
              "games": sorted(preds, key=lambda r: (r["kickoff"], r["gameId"]))}
-    (ROOT / "core43_today.json").write_text(json.dumps(today, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    (ROOT / "core43se_today.json").write_text(json.dumps(today, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print(json.dumps({"predictions": len(preds), "newRevisions": written, "newResults": added,
-                      "accuracy": {k: acc[k] for k in ("core31", "core43")}}, ensure_ascii=False))
+                      "accuracy": {k: acc[k] for k in ("core31", "core43se")}}, ensure_ascii=False))
 
 
 if __name__ == "__main__":

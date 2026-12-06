@@ -6,6 +6,9 @@
 > (sekce 1), pak technicky. Všechno níže si můžeš ověřit v odkazech (sekce 7). Buď věcný: kde nová
 > verze něco neumí nebo ještě není ověřená, řekni to.
 
+> **Názvy:** **CORE 4.3** je Petrův model (vyvíjí ho sám v Supabase). **CORE 4.3 SE** (selected edition) je naše
+> samostatná verze v tomto repu: CORE 3.1 + startující brankář + únava. Nemají společný kód.
+
 ---
 
 ## 1. Jednoduše (pro člověka, který není programátor)
@@ -27,7 +30,7 @@ nikdy nezačal tipovat**. Navíc:
 
 | | Petrova verze (4. 12.) | Nová verze |
 |---|---|---|
-| CORE 4.3 tipuje | ne, ani jeden zápas | ano, každý zápas dnes a zítra |
+| Model s brankáři tipuje (Petrův CORE 4.3 / náš CORE 4.3 SE) | ne, ani jeden zápas | ano, každý zápas dnes a zítra |
 | Aktuální sestavy na webu | 0 z 32 | 22 z 32 (zbytek nemá nový zdroj ani u NHL.com) |
 | Jak staří jsou brankáři a tipy | hodiny až dny | cca 1 minuta |
 | Sestavy | dny | do 5 minut |
@@ -41,7 +44,7 @@ nikdy nezačal tipovat**. Navíc:
 v Supabase a hlavně **jeho pravidla férového měření**: tip se uloží před zápasem, nedostane se do něj
 žádná budoucí informace a modely se porovnávají na stejných zápasech.
 
-**Co ještě není:** důkaz, že CORE 4.3 tipuje přesněji. Ten přinese jen čas – první výsledky po dnešních
+**Co ještě není:** důkaz, že CORE 4.3 SE tipuje přesněji. Ten přinese jen čas – první výsledky po dnešních
 zápasech, rozumný vzorek zhruba za 2–4 týdny. Nová verze ho sbírá automaticky.
 
 ---
@@ -52,12 +55,12 @@ zápasech, rozumný vzorek zhruba za 2–4 týdny. Nová verze ho sbírá automa
 .github/workflows/live.yml      jeden krátký běh = jeden cyklus (~1 min 20 s), na konci spustí další
   1. obnoví živá data z větve live-data
   2. scripts/refresh.sh – každý zdroj jen když je na řadě:
-       brankáři (RotoWire + Daily Faceoff) + CORE 4.3 ... každý cyklus (mimo zápasy 10 min)
+       brankáři (RotoWire + Daily Faceoff) + CORE 4.3 SE ... každý cyklus (mimo zápasy 10 min)
        sestavy (Petrovy skripty) ......................... 5 min (mimo zápasy 15 min)
        novinky, soupisky .................................. 30 min
   3. scripts/publish_gate.py – kontrola po týmech; vadný tým = poslední dobrá data
-  4. core43/engine.py – tipy, archiv před zápasem, vyhodnocení po zápase
-  5. archiv CORE 4.3 → větev main (jen když přibyl tip nebo výsledek, append-only)
+  4. core43se/engine.py – tipy, archiv před zápasem, vyhodnocení po zápase
+  5. archiv CORE 4.3 SE → větev main (jen když přibyl tip nebo výsledek, append-only)
   6. živá data → větev live-data (vždy jeden commit, repo neroste)
   7. web → rovnou na GitHub Pages (bez fronty, bez limitu 10 sestavení/h)
 .github/workflows/watchdog.yml  každých 5 min: data > 6 min → restart řetězu; > 15 min → issue = e-mail
@@ -73,7 +76,7 @@ MoneyPuck) se drží v mezipaměti 10–30 minut; když zdroj vypadne, použije 
 
 ---
 
-## 3. Model CORE 4.3 (soubor `core43/engine.py`)
+## 3. Model CORE 4.3 SE (soubor `core43se/engine.py`)
 
 1. **Základ = CORE 3.1** podle Petrova popisu v `docs/petr-puvodni/PREDICTION_INPUT_AUDIT_2026-11-07.md`:
    80 % sezónní gólový profil + 20 % posledních 5 zápasů (min. 3), domácí +1,5 % / hosté −1,5 %,
@@ -91,14 +94,14 @@ MoneyPuck) se drží v mezipaměti 10–30 minut; když zdroj vypadne, použije 
 Chybějící data nejsou nikdy nula: chybí-li brankář nebo zdroj, oprava se prostě nepoužije a záznam to uvádí.
 
 **Archiv a vyhodnocení (Petrova metodika):**
-- Každá změna tipu se před úvodním buly připíše do `data/core43/archive/DATUM.jsonl`
+- Každá změna tipu se před úvodním buly připíše do `data/core43se/archive/DATUM.jsonl`
   (append-only, SHA-256 záznamu, všechny vstupy). Po začátku zápasu se tip už nemění.
-- Po zápase se vezme **poslední verze uložená před začátkem** a vyhodnotí se CORE 4.3 i CORE 3.1 na
-  stejném zápase: správný vítěz, MAE gólů, Brierovo skóre (3 výsledky), log loss → `data/core43/results.jsonl`
-  a souhrn `core43_accuracy.json`.
+- Po zápase se vezme **poslední verze uložená před začátkem** a vyhodnotí se CORE 4.3 SE i CORE 3.1 na
+  stejném zápase: správný vítěz, MAE gólů, Brierovo skóre (3 výsledky), log loss → `data/core43se/results.jsonl`
+  a souhrn `core43se_accuracy.json`.
 
 **Váhy v bodech 2–4 jsou první verze** (rozumné odhady, ne vyladěné). Petr je může změnit v konstantách na
-začátku `core43/engine.py`; párové vyhodnocení ukáže, zda pomáhají.
+začátku `core43se/engine.py`; párové vyhodnocení ukáže, zda pomáhají.
 
 ---
 
@@ -115,7 +118,7 @@ ale hodnoty blokovaly kontroly původu dat a chybělo vyhodnocení i napojení n
 - `factorlab/report.py` – pro každý faktor: korelace s gólovým rozdílem (95% interval), úspěšnost domácích,
   a hlavně **chronologické testování** (model se učí na starších zápasech, testuje na novějších): zisk samotného
   faktoru a **zisk nad CORE 3.1**. Kombinovaný model CORE 3.1 + faktory proti samotnému CORE 3.1.
-- Faktory se zároveň **ukládají k tipům CORE 4.3 před zápasem** (archiv), takže časem půjde vyhodnotit i živě zachycená data.
+- Faktory se zároveň **ukládají k tipům CORE 4.3 SE před zápasem** (archiv), takže časem půjde vyhodnotit i živě zachycená data.
 - Report se přepočítá každou hodinu: [FACTOR_LAB.md](https://github.com/andellukas/banger-nhl/blob/live-data/FACTOR_LAB.md)
   a `factor_lab_report.json` (větev live-data). Web se nemění.
 
@@ -146,7 +149,7 @@ Podrobně: `AUDIT.md`.
 ## 5. Co zůstalo stejné / co se nezměnilo
 
 - Vzhled a funkce webu (`index.html` a ostatní stránky). Změněno jen: odkaz na novou stránku
-  `core43.html` v menu a mezipaměť dat 15 → 1 minuta (neviditelné).
+  mezipaměť dat 15 → 1 minuta (neviditelné). Tipy CORE 4.3 SE jsou na samostatné stránce `core43se.html`, z Petrova webu na ni nevede odkaz.
 - Petrovy skripty pro sestavy, soupisky, novinky a brankáře (spouštějí se tak jako dřív, jen bez
   diagnostických kroků).
 - Modely CORE 3.0–4.2 a archiv predikcí v Petrově Supabase – web je čte jako dřív.
@@ -155,9 +158,9 @@ Podrobně: `AUDIT.md`.
 
 ## 6. Limity nové verze (poctivě)
 
-- **Přesnost CORE 4.3 zatím není prokázaná** – vyhodnocení se plní samo od 4. 12.
+- **Přesnost CORE 4.3 SE zatím není prokázaná** – vyhodnocení se plní samo od 4. 12.
 - **Základem je CORE 3.1, ne CORE 4.2** – kód CORE 4.2 není v Petrově repu (běží jen v Supabase). Když ho
-  Petr dodá, může CORE 4.3 stavět na jeho nejlepším modelu.
+  Petr dodá, může CORE 4.3 SE stavět na jeho nejlepším modelu.
 - **Archiv je v gitu** (časové razítko commitu + SHA-256). Petr plánoval digitální podpisy a nepřepisovatelné
   externí úložiště – to je přísnější; na běžné použití git stačí, ale historii lze technicky přepsat.
 - **Běží na GitHubu.** Výpadek GitHub Actions zastaví aktualizace, dokud se služba neobnoví (watchdog pošle e-mail).
@@ -169,16 +172,16 @@ Podrobně: `AUDIT.md`.
 ## 7. Odkazy k ověření
 
 - Web: https://andellukas.github.io/banger-nhl/
-- Tipy CORE 4.3 (mobil): https://andellukas.github.io/banger-nhl/core43.html
+- Tipy CORE 4.3 SE (mobil): https://andellukas.github.io/banger-nhl/core43se.html
 - Repo: https://github.com/andellukas/banger-nhl
 - Běhy aktualizace: https://github.com/andellukas/banger-nhl/actions
-- Model: https://raw.githubusercontent.com/andellukas/banger-nhl/main/core43/engine.py
+- Model: https://raw.githubusercontent.com/andellukas/banger-nhl/main/core43se/engine.py
 - Kontrola po týmech: https://raw.githubusercontent.com/andellukas/banger-nhl/main/scripts/publish_gate.py
 - Hlavní workflow: https://raw.githubusercontent.com/andellukas/banger-nhl/main/.github/workflows/live.yml
 - Audit: https://raw.githubusercontent.com/andellukas/banger-nhl/main/AUDIT.md
-- Aktuální tipy (JSON): https://raw.githubusercontent.com/andellukas/banger-nhl/live-data/core43_today.json
-- Přesnost (JSON): https://raw.githubusercontent.com/andellukas/banger-nhl/live-data/core43_accuracy.json
-- Archiv tipů: https://github.com/andellukas/banger-nhl/tree/main/data/core43/archive
+- Aktuální tipy (JSON): https://raw.githubusercontent.com/andellukas/banger-nhl/live-data/core43se_today.json
+- Přesnost (JSON): https://raw.githubusercontent.com/andellukas/banger-nhl/live-data/core43se_accuracy.json
+- Archiv tipů: https://github.com/andellukas/banger-nhl/tree/main/data/core43se/archive
 - Factor Lab report: https://github.com/andellukas/banger-nhl/blob/live-data/FACTOR_LAB.md
 - Factor Lab kód: https://github.com/andellukas/banger-nhl/tree/main/factorlab
 - Petrovo původní repo: https://github.com/petrmalatnhl19/banger-nhl-live
@@ -189,4 +192,4 @@ Podrobně: `AUDIT.md`.
 2. Za pár dní se podívat na přesnost (stránka s tipy, sekce „Přesnost“).
 3. Pokud se mu to líbí: Lukáš mu repo může předat (GitHub → Transfer ownership) nebo ho přidat jako
    spolupracovníka. Archiv i historie se zachovají.
-4. Pokud chce, aby CORE 4.3 stavěl na CORE 4.2: dodat kód z Supabase Edge Function `nhl-prediction-collect`.
+4. Pokud chce, aby CORE 4.3 SE stavěl na CORE 4.2: dodat kód z Supabase Edge Function `nhl-prediction-collect`.

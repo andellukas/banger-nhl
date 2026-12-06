@@ -1,5 +1,8 @@
 # Audit BANGER NHL LIVE (repo petrmalatnhl19/banger-nhl-live, stav 4. 12. 2026, commit 5e628f4)
 
+> **Názvy:** **CORE 4.3** je Petrův model (vyvíjí ho sám v Supabase). **CORE 4.3 SE** (selected edition) je naše
+> samostatná verze v tomto repu: CORE 3.1 + startující brankář + únava. Nemají společný kód.
+
 ## Co Petr staví a proč
 
 **BANGER NHL LIVE** je česká fanouškovská webová aplikace k NHL (GitHub Pages): zápasy, statistiky, sestavy, brankáři,
@@ -56,15 +59,15 @@ modely se porovnávají na stejných zápasech. Problém je, jak to staví.
 
 | Problém | Řešení |
 |---|---|
-| 1 CORE 4.3 nic nevydává | `core43/engine.py` – jeden soubor: vstupy → tip → archiv před zápasem → vyhodnocení po zápase. Párově s CORE 3.1 |
+| 1 CORE 4.3 SE nic nevydává | `core43se/engine.py` – jeden soubor: vstupy → tip → archiv před zápasem → vyhodnocení po zápase. Párově s CORE 3.1 |
 | 2 vše-nebo-nic kontrola | `scripts/publish_gate.py` – kontrola po týmech, vadný tým si nechá poslední dobrou verzi, ostatní projdou |
 | 3+6 plánovač, PR cesta | jeden nepřetržitě běžící workflow, obnova každé 3 min, commit přímo bez PR; cron jen jako pojistka |
-| 4 brankáři | CORE 4.3 bere stav RotoWire přímo: potvrzený = plná váha, předpokládaný = poloviční |
+| 4 brankáři | CORE 4.3 SE bere stav RotoWire přímo: potvrzený = plná váha, předpokládaný = poloviční |
 | 7 samomodifikace | odstraněno z běhu (`index.html` už úpravy obsahuje) |
 | 8, 9, 13 balast | 47 → 1 workflow, 235 → 17 skriptů, diagnostiky pryč |
-| 10 tipy na webu | nová stránka `core43.html` (mobil) s tipy CORE 4.3 a průběžnou přesností; odkaz v menu |
+| 10 tipy na webu | samostatná stránka `core43se.html` (mobil) s tipy CORE 4.3 SE a průběžnou přesností; Petrův web beze změny |
 
-Petrovy principy zůstaly: predikce se ukládá jen před úvodním buly (append-only `data/core43/archive/*.jsonl` + SHA-256),
-vyhodnocuje se poslední verze uložená před zápasem, CORE 4.3 a CORE 3.1 na stejných zápasech, chybějící data ≠ nula.
+Petrovy principy zůstaly: predikce se ukládá jen před úvodním buly (append-only `data/core43se/archive/*.jsonl` + SHA-256),
+vyhodnocuje se poslední verze uložená před zápasem, CORE 4.3 SE a CORE 3.1 na stejných zápasech, chybějící data ≠ nula.
 
 **Co jsem neměnil:** modely CORE 3.0–4.2 v Supabase (nejsou v repu), frontend kromě odkazů, parsování sestav.
