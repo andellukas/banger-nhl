@@ -138,7 +138,10 @@ def main(argv=None):
         models = [M() for M in MODELS]
     names = [m.name for m in models]
     rows = walk(games, models)
-    odds, odds_report = load_odds(args.first, args.last)
+    days = {}
+    for g in games:
+        days.setdefault(int(str(g["season"])[:4]), set()).add(g["date"])
+    odds, odds_report = load_odds(args.first, args.last, days)
     result = evaluate(rows, names, season_code(args.test_from), odds)
     for m in models:
         inner = getattr(m, "m", None)

@@ -152,3 +152,18 @@ class TestV2(unittest.TestCase):
         self.assertIsNotNone(base[k]["p"]["core43se_v2_kandidat"])
         for i in range(k + 1):
             self.assertEqual(base[i]["p"], other[i]["p"])
+
+
+class TestEspn(unittest.TestCase):
+    def test_parse_espn(self):
+        from .odds import parse_espn_day
+        data = {"events": [{"competitions": [{"competitors": [
+            {"homeAway": "home", "team": {"abbreviation": "TB"}}, {"homeAway": "away", "team": {"abbreviation": "NYR"}}],
+            "odds": [{"provider": {"name": "ESPN BET"}, "moneyline": {"home": {"close": {"odds": "-140"}},
+                                                                     "away": {"close": {"odds": "+120"}}}}]}]}]}
+        o = parse_espn_day(data, "2024-01-05")[("2024-01-05", "TBL", "NYR")]
+        self.assertTrue(0.55 < o["pHome"] < 0.58)
+        old = {"events": [{"competitions": [{"competitors": [
+            {"homeAway": "home", "team": {"abbreviation": "SJ"}}, {"homeAway": "away", "team": {"abbreviation": "LA"}}],
+            "odds": [{"homeTeamOdds": {"moneyLine": 150}, "awayTeamOdds": {"moneyLine": -170}}]}]}]}
+        self.assertIn(("2023-01-05", "SJS", "LAK"), parse_espn_day(old, "2023-01-05"))

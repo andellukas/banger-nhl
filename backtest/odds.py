@@ -55,16 +55,10 @@ def _get(url, binary=False):
 
 def sbr_urls(y0):
     s = f"{y0}-{str(y0 + 1)[-2:]}"
-    page = f"https://www.sportsbookreviewsonline.com/scoresoddsarchives/nhl-odds-{s}/"
     found = []
-    try:
-        html = _get(page)
-        found = re.findall(r'href="([^"]+\.xlsx?)"', html)
-    except Exception as err:
-        print(f"SBR page {s}: {type(err).__name__}")
-    guesses = [f"https://www.sportsbookreviewsonline.com/wp-content/uploads/sportsbookreviewsonline_com_737/nhl-odds-{s}.xlsx",
+    guesses = [f"https://web.archive.org/web/2023id_/https://www.sportsbookreviewsonline.com/scoresoddsarchives/nhl/nhl%20odds%20{s}.xlsx",
                f"https://www.sportsbookreviewsonline.com/scoresoddsarchives/nhl/nhl%20odds%20{s}.xlsx"]
-    return [u for u in found if "nhl" in u.lower()] + guesses
+    return guesses + [u for u in found if "nhl" in u.lower()]
 
 
 def parse_sbr(rows, y0):
@@ -117,10 +111,80 @@ def load_sbr_season(y0):
     return {}
 
 
-def load_odds(first, last):
+ESPN_TEAMS = {"TB": "TBL", "NJ": "NJD", "SJ": "SJS", "LA": "LAK", "UTAH": "UTA", "VEG": "VGK", "WAS": "WSH",
+              "MON": "MTL", "CLB": "CBJ", "NAS": "NSH", "CAL": "CGY", "WIN": "WPG", "PHX": "ARI"}
+
+
+def espn_code(abbr):
+    a = str(abbr or "").upper()
+    return ESPN_TEAMS.get(a, a)
+
+
+def _ml(side):
+    """ESPN kurz strany: nový formát moneyline.{home|away}.close.odds, starý homeTeamOdds.moneyLine."""
+    if not side:
+        return None
+    for path in (("close", "odds"), ("current", "odds"), ("open", "odds")):
+        v = side
+        for k in path:
+            v = v.get(k) if isinstance(v, dict) else None
+        if v not in (None, "", "OFF", "EVEN"):
+            return american_to_dec(v)
+        if v == "EVEN":
+            return 2.0
+    return None
+
+
+def parse_espn_day(data, day):
+    out = {}
+    for ev in data.get("events", []):
+        comp = (ev.get("competitions") or [{}])[0]
+        teams = {c.get("homeAway"): espn_code((c.get("team") or {}).get("abbreviation")) for c in comp.get("competitors", [])}
+        o = (comp.get("odds") or [None])[0]
+        if not o or "home" not in teams or "away" not in teams:
+            continue
+        ml = o.get("moneyline") or {}
+        dh, da = _ml(ml.get("home")), _ml(ml.get("away"))
+        if not (dh and da):
+            dh = american_to_dec((o.get("homeTeamOdds") or {}).get("moneyLine"))
+            da = american_to_dec((o.get("awayTeamOdds") or {}).get("moneyLine"))
+        if dh and da:
+            p, vig = no_vig(dh, da)
+            if 0 < vig < 0.15:
+                out[(day, teams["home"], teams["away"])] = {"pHome": p, "decHome": dh, "decAway": da, "vig": vig,
+                                                           "source": "espn:" + str((o.get("provider") or {}).get("name", ""))}
+    return out
+
+
+def load_espn_season(y0, days):
+    CACHE.mkdir(parents=True, exist_ok=True)
+    path = CACHE / f"odds_espn_{y0}.json"
+    if path.exists():
+        raw = json.loads(path.read_text(encoding="utf-8"))
+        return {tuple(k.split("|")): v for k, v in raw.items()}
+    out, errors = {}, 0
+    for day in sorted(days):
+        url = f"https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/scoreboard?dates={day.replace('-', '')}"
+        try:
+            out.update(parse_espn_day(json.loads(_get(url)), day))
+        except Exception:
+            errors += 1
+    print(f"ESPN {y0}: {len(out)} games, {errors} errors")
+    if out:
+        path.write_text(json.dumps({"|".join(k): v for k, v in out.items()}), encoding="utf-8")
+    return out
+
+
+def load_odds(first, last, game_days=None):
+    """game_days: {rok začátku sezóny: {datumy ET}} – pro ESPN (jeden dotaz na hrací den)."""
     odds, report = {}, {}
     for y0 in range(first, last + 1):
-        got = load_sbr_season(y0)
-        report[f"{y0}-{str(y0 + 1)[-2:]}"] = len(got)
-        odds.update(got)
+        label = f"{y0}-{str(y0 + 1)[-2:]}"
+        got = load_sbr_season(y0) if y0 <= 2022 else {}
+        espn = {}
+        if game_days and y0 >= 2021:
+            espn = load_espn_season(y0, game_days.get(y0, set()))
+        merged = {**espn, **got}                     # SBR (Internet Archive) má přednost
+        report[label] = {"sbr": len(got), "espn": len(espn), "used": len(merged)}
+        odds.update(merged)
     return odds, report
