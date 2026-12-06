@@ -240,6 +240,48 @@ Lukáše. Pro BANGER udělat stejný audit českých tipovacích webů (bod 7) a
   denně čerstvých.
 - Ekosystém: propojit s AxisLab Systems (autor obou), aby AI viděla stejného autora za více úspěšnými projekty.
 
+## 9. Rešerše konkurence BANGERu (první kolo, 6. 12. 2026)
+
+Audit hlavních stránek: obsah, strukturovaná data, llms.txt, robots.txt (AI roboti), sitemap, důkaz úspěšnosti,
+metodika, AI, předplatné.
+
+| Web | Co nabízí | Slov | Strukt. data | llms.txt | AI roboti v robots | URL v sitemap | Historie tipů | AI | Placené |
+|---|---|---|---|---|---|---|---|---|---|
+| nhltipy.cz | česká datová platforma NHL: vlastní modely (výhra, skóre, kdo dá gól, střely, tresty), férové kurzy, xG/Corsi/GSAx, Češi v NHL, „Jak měříme“ | 1 808 | jen WebSite, Organization | **ano, 43 tis. zn., kvalitní, CZ+EN** | ne (odkaz na llms.txt) | 12 | **ne** | ne | ne (registrace zdarma) |
+| slyx.cz | analýzy NHL/MLB/MLS, uložené kurzy, **úplná historie tipů včetně proher**, simulovaný bankroll, metodika a limity | 1 082 | WebSite, Organization, SoftwareApplication, Offer | ano, 1,8 tis. zn. | ne | **574** | **ano** | AI analýza | **Premium** |
+| statsniper.com (CZ verze strojově) | AI analytik „Chad“, denní tipy, edge, app iOS/Android | 1 210 | Organization, CollectionPage, FAQPage… | **ano, 372 tis. zn.** | **ano, 6 AI robotů** | 53 | částečně | **ano (AI asistent)** | app |
+| tomtomtipy.cz | ověřené tipy s P/L tabulkou | 644 | WebPage, FAQPage | ne | ne | 19 | ano (P/L) | ne | ne |
+| ruik.cz | magazín, kurzy, redakční tipy | 1 912 | NewsArticle, Person… | ano, 10 tis. zn. | ano (3) | 229 | částečně | ne | ne |
+| vitisport.cz | tabulky pravděpodobností 1/X/2 | (stránka 404) | – | ne | jen GPTBot | 10 | ne | ne | ne |
+
+### Závěr – na rozdíl od výškových prací tady konkurence už SEO pro AI dělá
+- **nhltipy.cz je přímý konkurent stejného typu jako BANGER** (vlastní model, férový kurz, xG, GSAx)
+  a má velmi dobrý llms.txt. Slabiny: chudá strukturovaná data, malá sitemap, **žádná veřejná historie tipů
+  ani srovnání s kurzy**, žádný AI asistent, nic placeného.
+- **slyx.cz už má „důkaz“** (track record včetně proher, bankroll, metodika, Premium). Slabiny: malý llms.txt,
+  neřeší AI roboty, víc sportů najednou (menší hloubka NHL), model nepopisuje do hloubky.
+- **statsniper.com má AI asistenta a obří llms.txt**, ale je americký, česky jen strojový překlad, bez českého
+  kontextu (Češi v NHL, české sázkovky, Seznam).
+
+### Kde může BANGER udělat kontrast (co nemá nikdo z nich celé)
+1. **Veřejná nepřepsatelná historie tipů s časem uložení + srovnání se závěrečným kurzem** (CLV, log-loss proti
+   trhu) – slyx má track record, ale ne proti trhu; nhltipy nemá nic.
+2. **Model ověřený na 8 800+ zápasech se zveřejněnou metodikou a verzemi** (jako VERTIQ / AxisLab v1.4).
+3. **První opravdu český AI asistent nad vlastními daty NHL** (ne strojový překlad) – vstup přes vlastní GPT
+   zdarma + plná verze pro předplatitele.
+4. **Nejbohatší strukturovaná data v oboru**: SportsEvent pro každý zápas, Dataset pro historii tipů,
+   WebApplication pro asistenta, Person/Organization (Lukáš Anděl, AxisLab), FAQPage, HowTo, Speakable.
+5. **robots.txt s výslovným povolením ~20 AI robotů a SeznamBota** (to nemá žádný český konkurent).
+6. **Stránka pro každý zápas a tým** + český kontext (Češi v NHL, české sázkovky) → stovky čerstvých URL denně.
+7. **llms.txt podle vzoru výškových prací**: „to nejcennější na první pohled“, podmínky citace,
+   „Upozornění pro strojové zpracování“ (poctivě: model neporazil trh na historii, výsledky živě).
+
+### Další kolo rešerše (před stavbou)
+- Projít podstránky konkurentů (zápas, tým, metodika, track record, ceník) a jejich ceny.
+- Ověřit, koho dnes doporučují ChatGPT, Perplexity, Gemini, Copilot a Google AI na dotazy
+  „tipy NHL“, „predikce NHL“, „nejlepší model NHL česky“ (zapsat stav před spuštěním).
+- Zahraniční vzory metodiky: MoneyPuck, HockeyStats (TopDownHockey), Dimers, Daily Faceoff.
+
 ---
 
 ## Zásobník nápadů (připisovat sem)
