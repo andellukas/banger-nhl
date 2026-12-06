@@ -1,0 +1,134 @@
+{
+  "date": "2026-12-06",
+  "updatedAt": "2026-12-06T18:01:19.107580+00:00",
+  "teams": {
+    "ANA": {
+      "name": "Lukas Dostal",
+      "status": "projected",
+      "date": "2026-12-06",
+      "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
+      "goalieId": "8480843",
+      "sourceLabel": "RotoWire",
+      "checkedAt": "2026-12-06T18:01:15.824781+00:00",
+      "gameId": 2026020480
+    },
+    "EDM": {
+      "name": "Devon Levi",
+      "status": "confirmed",
+      "date": "2026-12-06",
+      "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
+      "goalieId": "8482221",
+      "sourceLabel": "RotoWire",
+      "checkedAt": "2026-12-06T17:49:03.281075+00:00",
+      "gameId": 2026020479,
+      "confirmationBasis": "rotowire_status_page",
+      "confirmationEvidence": "RotoWire Starting Goalies: Confirmed"
+    },
+    "MTL": {
+      "name": "Jakub Dobes",
+      "status": "confirmed",
+      "date": "2026-12-06",
+      "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
+      "goalieId": "8482487",
+      "sourceLabel": "RotoWire",
+      "checkedAt": "2026-12-06T16:13:14.009395+00:00",
+      "gameId": 2026020478,
+      "confirmationBasis": "rotowire_status_page",
+      "confirmationEvidence": "RotoWire Starting Goalies: Confirmed"
+    },
+    "NSH": {
+      "name": "Justus Annunen",
+      "status": "projected",
+      "date": "2026-12-06",
+      "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
+      "goalieId": "8481020",
+      "sourceLabel": "RotoWire",
+      "checkedAt": "2026-12-06T18:01:15.824781+00:00",
+      "gameId": 2026020477
+    },
+    "OTT": {
+      "name": "Samuel Ersson",
+      "status": "confirmed",
+      "date": "2026-12-06",
+      "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
+      "goalieId": "8481035",
+      "sourceLabel": "RotoWire",
+      "checkedAt": "2026-12-06T15:56:05.055320+00:00",
+      "gameId": 2026020478,
+      "confirmationBasis": "rotowire_status_page",
+      "confirmationEvidence": "RotoWire Starting Goalies: Confirmed"
+    },
+    "PIT": {
+      "name": "Sergei Murashov",
+      "status": "projected",
+      "date": "2026-12-06",
+      "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
+      "goalieId": "8483703",
+      "sourceLabel": "RotoWire",
+      "checkedAt": "2026-12-06T18:01:15.824781+00:00",
+      "gameId": 2026020476
+    },
+    "SJS": {
+      "name": "Yaroslav Askarov",
+      "status": "confirmed",
+      "date": "2026-12-06",
+      "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
+      "goalieId": "8482137",
+      "sourceLabel": "RotoWire",
+      "checkedAt": "2026-12-06T17:44:07.460501+00:00",
+      "gameId": 2026020476,
+      "confirmationBasis": "rotowire_status_page",
+      "confirmationEvidence": "RotoWire Starting Goalies: Confirmed"
+    },
+    "STL": {
+      "name": "Joel Hofer",
+      "status": "projected",
+      "date": "2026-12-06",
+      "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
+      "goalieId": "8480981",
+      "sourceLabel": "RotoWire",
+      "checkedAt": "2026-12-06T18:01:15.824781+00:00",
+      "gameId": 2026020477
+    },
+    "WPG": {
+      "name": "Stuart Skinner",
+      "status": "confirmed",
+      "date": "2026-12-06",
+      "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
+      "goalieId": "8479973",
+      "sourceLabel": "RotoWire",
+      "checkedAt": "2026-12-06T00:00:34.270846+00:00",
+      "gameId": 2026020480,
+      "confirmationBasis": "rotowire_status_page",
+      "confirmationEvidence": "RotoWire Starting Goalies: Confirmed"
+    }
+  },
+  "conflicts": [
+    {
+      "date": "2026-12-06",
+      "gameId": 2026020479,
+      "team": "CHI",
+      "specialist": "Drew Commesso",
+      "nhl": "Spencer Knight",
+      "nhlSource": "https://www.nhl.com/news/edmonton-oilers-chicago-blackhawks-game-preview-december-6-2026"
+    },
+    {
+      "date": "2026-12-06",
+      "team": "BUF",
+      "gameId": 2026020481,
+      "reason": "cross_source_conflicting_goalies",
+      "previous": "Colten Ellis",
+      "rotowire": "Ukko-Pekka Luukkonen"
+    },
+    {
+      "date": "2026-12-06",
+      "team": "SEA",
+      "gameId": 2026020481,
+      "reason": "cross_source_conflicting_goalies",
+      "previous": "Joey Daccord",
+      "rotowire": "Nikke Kokko"
+    }
+  ],
+  "sourceErrors": [],
+  "status": "partial"
+}
