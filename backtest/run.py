@@ -7,6 +7,7 @@ Výstup: backtest/results/summary.json + SUMMARY.md (česky).
 from __future__ import annotations
 
 import argparse
+import csv
 import json
 from datetime import datetime, timezone
 from pathlib import Path
@@ -34,6 +35,18 @@ def walk(games, models):
         for m in models:
             m.update(g)
     return rows
+
+
+def dump_games(rows, names, path):
+    """Predikce P(výhra domácích) každého modelu pro každý zápas – kvůli srovnání po zápasech."""
+    with open(path, "w", newline="", encoding="utf-8") as fh:
+        w = csv.writer(fh)
+        w.writerow(["game_id", "season", "date", "start", "away", "home", "away_score", "home_score", "home_win"] + names)
+        for r in rows:
+            g = r["g"]
+            w.writerow([g["id"], g["season"], g["date"], g["start"], g["away"], g["home"], g["awayScore"],
+                        g["homeScore"], int(g["homeWin"])]
+                       + ["" if r["p"][n] is None else round(r["p"][n], 5) for n in names])
 
 
 def evaluate(rows, names, test_from_code, odds):
@@ -157,6 +170,7 @@ def main(argv=None):
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "summary.json").write_text(json.dumps(rep, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     (OUT / "SUMMARY.md").write_text(markdown(rep), encoding="utf-8")
+    dump_games([r for r in rows if r["g"]["season"] >= season_code(args.test_from)], names, OUT / "games.csv")
     print(markdown(rep))
     return 0
 
