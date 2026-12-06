@@ -83,7 +83,7 @@ jobs:
       - name: Save to branch shadow-data
         run: |
           set -e
-          cp -r data/shadow /tmp/shadow_out
+          cp -r data/shadow /tmp/shadow_out && rm -rf data/shadow
           git config user.name "Lukáš Anděl"
           git config user.email "info@vyskovepraceandel.cz"
           if git fetch -q origin shadow-data; then
