@@ -8,6 +8,7 @@ backtest-v2.1: navíc games.csv s predikcí každého modelu pro každý zápas 
 backtest-v2.2: kandidát v2.2 = v2 + krátká forma (5 zápasů), góly na 10 zápasů a aktuální výhoda domácích.
 backtest-v2.3: kandidát v2.3 = v2 + párování herních stylů 5 na 5 (objem, nebezpečné šance, rychlé útoky, kvalita).
 backtest-v2.4: kurzy navíc z ESPN core API (Caesars, MGM, ESPN BET…) pro sezóny od 2020-21.
+backtest-v2.5: kandidát v2.5 = v2 + síla sestavy (soupiska zápasu, hodnota hráče z individuálního xG).
 Nic z tohoto balíčku nemění živou predikci ani archiv.
 """
-BACKTEST_VERSION = "backtest-v2.4"
+BACKTEST_VERSION = "backtest-v2.5"

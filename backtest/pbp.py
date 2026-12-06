@@ -108,3 +108,42 @@ def load_shots(code, game_ids, get_json=E.get_json, workers=6):
             json.dump(have, f)
         print(f"shots {code}: {len(have)} games ({len(missing)} fetched)")
     return have
+
+
+def roster(game: dict) -> dict | None:
+    """Soupiska zápasu (rosterSpots z play-by-play): bruslaři domácích a hostů, bez brankářů."""
+    home_id = game["homeTeam"]["id"]
+    out = {"h": [], "a": []}
+    for r in game.get("rosterSpots") or []:
+        if r.get("positionCode") == "G" or not r.get("playerId"):
+            continue
+        out["h" if r.get("teamId") == home_id else "a"].append(int(r["playerId"]))
+    return out if out["h"] and out["a"] else None
+
+
+def load_rosters(code, game_ids, get_json=E.get_json, workers=6):
+    """Vrátí {gameId: {"h": [...], "a": [...]}}; vlastní cache rosters_{sezóna}.json.gz."""
+    CACHE.mkdir(parents=True, exist_ok=True)
+    path = CACHE / f"rosters_{code}.json.gz"
+    have = {}
+    if path.exists():
+        with gzip.open(path, "rt", encoding="utf-8") as f:
+            have = {int(k): v for k, v in json.load(f).items()}
+    missing = [g for g in game_ids if g not in have]
+
+    def one(gid):
+        try:
+            return gid, roster(get_json(f"{E.NHL}/gamecenter/{gid}/play-by-play"))
+        except Exception as err:
+            print(f"roster {gid}: {type(err).__name__}")
+            return gid, None
+
+    if missing:
+        with ThreadPoolExecutor(workers) as ex:
+            for gid, r in ex.map(one, missing):
+                if r:
+                    have[gid] = r
+        with gzip.open(path, "wt", encoding="utf-8") as f:
+            json.dump(have, f)
+        print(f"rosters {code}: {len(have)} games ({len(missing)} fetched)")
+    return have

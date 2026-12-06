@@ -250,6 +250,66 @@ class Core43SEv23(Core43SEv2):
             self.style.update(team, vals)
 
 
+FEATURES_V25 = FEATURES + ["lineup_delta", "lineup_raw"]
+PL_HALF, PL_PRIOR_GAMES, LINEUP_HALF = 40.0, 8.0, 10.0
+
+
+class Core43SEv25(Core43SEv2):
+    """Kandidát v2.5 = v2 + síla sestavy (kdo skutečně nastoupil).
+    Hodnota hráče = jeho individuální xG na zápas (útlum, malý vzorek stažený k průměru ligy).
+    Síla sestavy = součet hodnot nastoupivších bruslařů; lineup_delta = dnešní sestava minus obvyklá
+    sestava týmu (chybí-li hvězda, klesne). Soupiska je známá před zápasem (rozbruslení)."""
+    name = "core43se_v2_5_sestavy"
+    features = FEATURES_V25
+
+    def __init__(self, xg_games: dict):
+        super().__init__(xg_games)
+        self.pl = {}                  # hráč -> [útlumem vážený součet ixG, vážený počet zápasů]
+        self.pl_mean = 0.12
+        self.usual = {}               # tým -> obvyklá síla sestavy (EWMA)
+
+    def value(self, pid):
+        s, n = self.pl.get(pid, (0.0, 0.0))
+        return (s + PL_PRIOR_GAMES * self.pl_mean) / (n + PL_PRIOR_GAMES)
+
+    def strength(self, ids):
+        return sum(self.value(str(p)) for p in ids)
+
+    def feats(self, g):
+        base = super().feats(g)
+        if base is None:
+            return None
+        r = (self.xg.get(g["id"]) or {}).get("roster")
+        if not r:
+            return base + [0.0, 0.0]
+        sh, sa = self.strength(r["h"]), self.strength(r["a"])
+        uh, ua = self.usual.get(g["home"], sh), self.usual.get(g["away"], sa)
+        return base + [(sh - uh) - (sa - ua), sh - sa]
+
+    def update(self, g):
+        super().update(g)
+        x = self.xg.get(g["id"]) or {}
+        r = x.get("roster")
+        if not r:
+            return
+        for team, side in ((g["home"], "h"), (g["away"], "a")):
+            st = self.strength(r[side])
+            a = 1 - 0.5 ** (1 / LINEUP_HALF)
+            self.usual[team] = st if team not in self.usual else (1 - a) * self.usual[team] + a * st
+        keep = 0.5 ** (1 / PL_HALF)
+        ix = x.get("ixg", {})
+        tot = 0.0
+        for side in ("h", "a"):
+            for p in r[side]:
+                v = ix.get(str(p), 0.0)
+                tot += v
+                s, n = self.pl.get(str(p), (0.0, 0.0))
+                self.pl[str(p)] = (s * keep + v, n * keep + 1)
+        cnt = len(r["h"]) + len(r["a"])
+        if cnt:
+            self.pl_mean = 0.998 * self.pl_mean + 0.002 * (tot / cnt)
+
+
 class EnsembleV2Elo:
     """Průměr kandidáta v2 a Elo (průměr modelů pomáhal v BenDelab)."""
     name = "ensemble_v2_elo"
@@ -287,7 +347,7 @@ def build_models(xg_games):
     v2 = Tracked(Core43SEv2(xg_games))
     elo = Tracked(Elo538())
     return [HomeRate(), Core43SEv10(), elo, v2, EnsembleV2Elo(v2, elo), Core43SEv22(xg_games),
-            Core43SEv23(xg_games)]
+            Core43SEv23(xg_games), Core43SEv25(xg_games)]
 
 
 def logit(p):

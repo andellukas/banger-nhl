@@ -108,6 +108,9 @@ def markdown(rep):
     if rep.get("v23Weights"):
         lines += ["", "## Naučené váhy kandidáta v2.3 – herní styly (poslední přepočet)", ""]
         lines += [f"- {k}: {v:+.4f}" for k, v in rep["v23Weights"].items()]
+    if rep.get("v25Weights"):
+        lines += ["", "## Naučené váhy kandidáta v2.5 – sestavy (poslední přepočet)", ""]
+        lines += [f"- {k}: {v:+.4f}" for k, v in rep["v25Weights"].items()]
     m = rep["result"]["market"]
     lines += ["", f"## Proti závěrečným kurzům ({m.get('matchedGames', 0)} zápasů s kurzem)", ""]
     if m.get("matchedGames"):
@@ -152,6 +155,15 @@ def main(argv=None):
             if ids:
                 by_season[code] = load_shots(code, ids)
         xg_games, xg_report = score_seasons(by_season)
+        from .pbp import load_rosters
+        for code in by_season:
+            ids = [g["id"] for g in games if g["season"] == code]
+            for gid, r in load_rosters(code, ids).items():
+                if gid in xg_games:
+                    xg_games[gid]["roster"] = r
+        n_r = sum(1 for v in xg_games.values() if v.get("roster"))
+        n_i = sum(1 for v in xg_games.values() if v.get("ixg"))
+        print(f"sestavy: {n_r} zápasů se soupiskou, {n_i} s individuálním xG z {len(xg_games)}")
         models = build_models(xg_games)
     else:
         models = [M() for M in MODELS]
@@ -166,12 +178,13 @@ def main(argv=None):
         inner = getattr(m, "m", None)
         if inner is not None and getattr(inner, "coef", None):
             coef = inner.coef
+    coef25 = next((m.coef for m in models if getattr(m, "name", "") == "core43se_v2_5_sestavy"), None)
     coef23 = next((m.coef for m in models if getattr(m, "name", "") == "core43se_v2_3_styly"), None)
     coef22 = next((m.coef for m in models if getattr(m, "name", "") == "core43se_v2_2_kandidat"), None)
     rep = {"version": BACKTEST_VERSION, "generatedAt": datetime.now(timezone.utc).isoformat(timespec="seconds"),
            "seasonsLoaded": sorted({season_label(g["season"]) for g in games}), "gamesLoaded": len(games),
            "testSeasons": f"{args.test_from}–{args.last + 1}", "models": names, "oddsReport": odds_report,
-           "xgReport": {season_label(k): v for k, v in xg_report.items()}, "v2Weights": coef, "v22Weights": coef22, "v23Weights": coef23,
+           "xgReport": {season_label(k): v for k, v in xg_report.items()}, "v2Weights": coef, "v22Weights": coef22, "v23Weights": coef23, "v25Weights": coef25,
            "notes": ["core43se_v1_0_nogoalie = CORE 4.3 SE v1.0 bez brankáře (historická data brankářů přijdou v etapě 3)",
                      "elo538 = metodika FiveThirtyEight (K 6, domácí +50, přenos 70 %)"],
            "result": result}
