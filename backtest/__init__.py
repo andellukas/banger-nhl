@@ -10,6 +10,7 @@ backtest-v2.3: kandidát v2.3 = v2 + párování herních stylů 5 na 5 (objem, 
 backtest-v2.4: kurzy navíc z ESPN core API (Caesars, MGM, ESPN BET…) pro sezóny od 2020-21.
 backtest-v2.5: kandidát v2.5 = v2 + síla sestavy (soupiska zápasu, hodnota hráče z individuálního xG).
 backtest-v2.6: kandidát v2.6 = v2.5 + vytížení hráčů (obvyklé minuty útočníků a obránců v dnešní sestavě).
+shadow-v1.0 (backtest/shadow.py): stínové živé tipy v2 a v2.5 s kurzem, na větev shadow-data.
 Nic z tohoto balíčku nemění živou predikci ani archiv.
 """
 BACKTEST_VERSION = "backtest-v2.6"

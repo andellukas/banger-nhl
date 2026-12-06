@@ -1,0 +1,77 @@
+name: BANGER shadow v2.5
+
+# Stínové živé tipy kandidátů CORE 4.3 SE v2 a v2.5 (shadow-v1.0).
+# NEMĚNÍ živou appku, web ani archiv CORE 4.3 SE v1.0 – jen čte data z větve live-data
+# (projekce sestav, brankáři z RotoWire, soupisky) a tipy ukládá na samostatnou větev `shadow-data`
+# (jen přidávání; čas každého tipu je v záznamu i v historii commitů).
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 */2 * * *'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: banger-shadow
+  cancel-in-progress: false
+
+jobs:
+  shadow:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install
+        run: pip install -q pandas openpyxl xlrd lxml scikit-learn
+
+      - name: Restore data cache
+        uses: actions/cache@v4
+        with:
+          path: backtest/cache
+          key: shadow-data-${{ github.run_id }}
+          restore-keys: |
+            shadow-data-
+            backtest-data-
+
+      - name: Live inputs (read only) + previous shadow tips
+        run: |
+          mkdir -p /tmp/live
+          if git fetch -q --depth 1 origin live-data; then
+            for f in starting_goalies.json lineups.json nhl_rosters.json; do
+              git show FETCH_HEAD:$f > /tmp/live/$f 2>/dev/null || echo "chybí $f"
+            done
+          fi
+          mkdir -p data/shadow
+          if git fetch -q origin shadow-data; then
+            git archive FETCH_HEAD data/shadow | tar -x
+          fi
+
+      - name: Tests
+        run: python -m unittest -q backtest.test_backtest
+
+      - name: Shadow tips
+        run: python -m backtest.shadow --goalies /tmp/live/starting_goalies.json --lineups /tmp/live/lineups.json --rosters /tmp/live/nhl_rosters.json
+
+      - name: Save to branch shadow-data
+        run: |
+          set -e
+          cp -r data/shadow /tmp/shadow_out
+          git config user.name "Lukáš Anděl"
+          git config user.email "info@vyskovepraceandel.cz"
+          if git fetch -q origin shadow-data; then
+            git checkout -q -B shadow-data FETCH_HEAD
+          else
+            git checkout -q --orphan shadow-data && git rm -rqf .
+          fi
+          mkdir -p data && rm -rf data/shadow && cp -r /tmp/shadow_out data/shadow
+          git add -A data/shadow
+          git commit -q -m "shadow tipy $(date -u +%Y-%m-%dT%H:%MZ)" || echo "beze změny"
+          git push -q origin shadow-data

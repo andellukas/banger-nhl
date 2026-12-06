@@ -1,0 +1,222 @@
+"""python -m backtest.shadow [--goalies starting_goalies.json] [--lineups lineups.json] [--rosters nhl_rosters.json]
+
+Stínové živé tipy kandidátů CORE 4.3 SE v2 a v2.5 – NEMĚNÍ živou appku ani její archiv.
+
+1. Projde celou historii (stejně jako zpětný test) a natrénuje modely jen na odehraných zápasech.
+2. Pro dnešní a zítřejší zápasy spočítá P(výhra domácích) se sestavou a brankářem, které jsou známé teď:
+   sestava z projekcí NHL.com (lineups.json), jinak sestava z posledního zápasu týmu;
+   brankář z RotoWire (starting_goalies.json), jinak ten, kdo chytal minule.
+3. Přidá aktuální kurz (ESPN) a výhodu modelu proti trhu.
+4. Záznam připíše (jen přidávání) do data/shadow/<den>.jsonl, pouze před začátkem zápasu
+   a jen když se tip změnil. Po zápase doplní výsledek do data/shadow/results.jsonl
+   (vždy poslední tip uložený před začátkem).
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+from core43se import engine as E
+
+from .history import ET, load_seasons, season_code
+from .odds import parse_espn_day
+
+VERSION = "shadow-v1.0"
+OUT = Path(__file__).resolve().parent.parent / "data" / "shadow"
+MODELS = ("core43se_v2_kandidat", "core43se_v2_5_sestavy")
+EDGE_TIP = 0.05
+
+
+def norm(name):
+    return E.norm_name(name)
+
+
+def load_json(path):
+    try:
+        return json.loads(Path(path).read_text(encoding="utf-8")) if path else {}
+    except Exception as err:          # noqa: BLE001
+        print(f"{path}: {type(err).__name__}")
+        return {}
+
+
+def projected_lineup(team_name, lineups, rosters):
+    """Jména z projekce NHL.com -> ID hráčů ze soupisky. None, když se nepodaří spárovat většinu."""
+    key = str(team_name or "").lower()
+    t = (lineups.get("teams") or {}).get(key)
+    r = (rosters.get("teams") or {}).get(key)
+    if not t or not r:
+        return None
+    ids = {norm(n): i for n, i in (r.get("playerIds") or {}).items()}
+    names = [n for line in t.get("forwards") or [] for n in line] + [n for pair in t.get("defense") or [] for n in pair]
+    got = [ids[norm(n)] for n in names if norm(n) in ids]
+    return got if len(got) >= 15 and len(got) >= 0.85 * len(names) else None
+
+
+def build(now, first=2015, xg_first=2017):
+    from .models_v2 import Core43SEv2, Core43SEv25
+    from .pbp import load_rosters, load_shots, load_toi
+    from .xg import score_seasons
+    y_now = E.season_start_year(now.astimezone(ET))
+    games = [g for g in load_seasons(first, y_now) if E.parse(g["start"]) < now]
+    by_season = {}
+    for y0 in range(xg_first, y_now + 1):
+        code = season_code(y0)
+        ids = [g["id"] for g in games if g["season"] == code]
+        if ids:
+            by_season[code] = load_shots(code, ids)
+    xg_games, _ = score_seasons(by_season)
+    for code in by_season:
+        ids = [g["id"] for g in games if g["season"] == code]
+        for gid, r in load_rosters(code, ids).items():
+            if gid in xg_games:
+                xg_games[gid]["roster"] = r
+        for gid, t in load_toi(code, ids).items():
+            if gid in xg_games:
+                xg_games[gid]["toi"] = t
+    models = [Core43SEv2(xg_games), Core43SEv25(xg_games)]
+    last_roster, last_starter = {}, {}
+    for g in games:
+        for m in models:
+            m.predict(g)
+            m.update(g)
+        x = xg_games.get(g["id"]) or {}
+        for team, side, st in ((g["home"], "h", "home"), (g["away"], "a", "away")):
+            if x.get("roster"):
+                last_roster[team] = x["roster"][side]
+            if (x.get("starters") or {}).get(st):
+                last_starter[team] = x["starters"][st]
+    return models, xg_games, last_roster, last_starter, games
+
+
+def market_for(day, home, away, cache):
+    if day not in cache:
+        try:
+            data = E.get_json(f"https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/scoreboard?dates={day.replace('-', '')}")
+            cache[day] = parse_espn_day(data, day)
+        except Exception as err:      # noqa: BLE001
+            print(f"ESPN {day}: {type(err).__name__}")
+            cache[day] = {}
+    return cache[day].get((day, home, away))
+
+
+def sha(rec):
+    keep = {k: rec[k] for k in ("gameId", "probs", "lineup", "goalies")}
+    return hashlib.sha256(json.dumps(keep, sort_keys=True).encode()).hexdigest()[:16]
+
+
+def read_jsonl(path):
+    if not path.exists():
+        return []
+    return [json.loads(x) for x in path.read_text(encoding="utf-8").splitlines() if x.strip()]
+
+
+def append(path, rec):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("a", encoding="utf-8") as fh:
+        fh.write(json.dumps(rec, ensure_ascii=False) + "\n")
+
+
+def predict_upcoming(now, models, xg_games, last_roster, last_starter, goalies, lineups, rosters):
+    d0 = now.astimezone(ET).date()
+    written, odds_cache = 0, {}
+    starters = goalies.get("teams") or {}
+    for day in (d0.isoformat(), (d0 + timedelta(days=1)).isoformat()):
+        score = E.get_json(f"{E.NHL}/score/{day}")
+        for sg in score.get("games", []):
+            if sg.get("gameType") != 2 or sg.get("gameState") not in ("FUT", "PRE"):
+                continue
+            kick = E.parse(sg["startTimeUTC"])
+            if kick <= now:
+                continue
+            h, a = sg["homeTeam"], sg["awayTeam"]
+            g = {"id": sg["id"], "season": int(sg.get("season") or season_code(d0.year if d0.month >= 8 else d0.year - 1)),
+                 "start": sg["startTimeUTC"], "date": day, "home": h["abbrev"], "away": a["abbrev"]}
+            lineup, src, gk, gk_src = {}, {}, {}, {}
+            for side, team, tobj in (("h", g["home"], h), ("a", g["away"], a)):
+                nm = (tobj.get("name") or tobj.get("commonName") or {}).get("default")
+                proj = projected_lineup(nm, lineups, rosters)
+                lineup[side] = proj or last_roster.get(team, [])
+                src[team] = "nhl.com projekce" if proj else "posledni zapas"
+                s = starters.get(team) or {}
+                same_game = str(s.get("gameId") or "") in ("", str(g["id"]))
+                if s.get("goalieId") and same_game:
+                    gk[side], gk_src[team] = int(s["goalieId"]), s.get("status", "projected")
+                else:
+                    gk[side], gk_src[team] = last_starter.get(team), "posledni zapas"
+            xg_games[g["id"]] = {"starters": {"home": gk["h"], "away": gk["a"]},
+                                 "roster": {"h": lineup["h"], "a": lineup["a"]}}
+            probs = {}
+            for m in models:
+                p = m.predict(g)
+                probs[m.name] = None if p is None else round(p, 4)
+            mk = market_for(day, g["home"], g["away"], odds_cache)
+            rec = {"version": VERSION, "gameId": g["id"], "gameDate": day, "start": g["start"],
+                   "home": g["home"], "away": g["away"], "predictedAt": now.isoformat(timespec="seconds"),
+                   "probs": probs, "lineup": src, "goalies": {g["home"]: [gk["h"], gk_src[g["home"]]],
+                                                              g["away"]: [gk["a"], gk_src[g["away"]]]}}
+            if mk:
+                p25 = probs.get("core43se_v2_5_sestavy")
+                rec["market"] = {"pHome": round(mk["pHome"], 4), "decHome": round(mk["decHome"], 3),
+                                 "decAway": round(mk["decAway"], 3), "source": mk["source"]}
+                if p25 is not None:
+                    eh, ea = p25 * mk["decHome"] - 1, (1 - p25) * mk["decAway"] - 1
+                    rec["edge"] = {"home": round(eh, 4), "away": round(ea, 4)}
+                    best = max((eh, "home"), (ea, "away"))
+                    rec["tip"] = best[1] if best[0] >= EDGE_TIP else None
+            rec["sha"] = sha(rec)
+            path = OUT / f"{day}.jsonl"
+            hist = [r for r in read_jsonl(path) if r["gameId"] == g["id"]]
+            if not hist or hist[-1]["sha"] != rec["sha"] or hist[-1].get("market") != rec.get("market"):
+                append(path, rec)
+                written += 1
+    return written
+
+
+def finalize(games):
+    """Výsledky: poslední tip uložený před začátkem zápasu + konečné skóre."""
+    res_path = OUT / "results.jsonl"
+    done = {r["gameId"] for r in read_jsonl(res_path)}
+    final = {g["id"]: g for g in games}
+    added = 0
+    for path in sorted(OUT.glob("20*.jsonl")):
+        recs = read_jsonl(path)
+        for gid in sorted({r["gameId"] for r in recs} - done):
+            g = final.get(gid)
+            if not g:
+                continue
+            pre = [r for r in recs if r["gameId"] == gid and r["predictedAt"] < g["start"].replace("Z", "+00:00")]
+            if not pre:
+                continue
+            last = pre[-1]
+            out = {**last, "homeScore": g["homeScore"], "awayScore": g["awayScore"], "homeWin": g["homeWin"],
+                   "finalizedAt": datetime.now(timezone.utc).isoformat(timespec="seconds")}
+            if last.get("tip") and last.get("market"):
+                won = (last["tip"] == "home") == bool(g["homeWin"])
+                dec = last["market"]["decHome" if last["tip"] == "home" else "decAway"]
+                out["profit"] = round(dec - 1 if won else -1.0, 3)
+            append(res_path, out)
+            done.add(gid)
+            added += 1
+    return added
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--goalies")
+    ap.add_argument("--lineups")
+    ap.add_argument("--rosters")
+    args = ap.parse_args(argv)
+    now = datetime.now(timezone.utc)
+    models, xg_games, last_roster, last_starter, games = build(now)
+    added = finalize(games)
+    written = predict_upcoming(now, models, xg_games, last_roster, last_starter,
+                               load_json(args.goalies), load_json(args.lineups), load_json(args.rosters))
+    print(f"shadow: {written} nových tipů, {added} vyhodnocených zápasů")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
