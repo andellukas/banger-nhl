@@ -1,6 +1,6 @@
 {
- "version": "backtest-v2.1",
- "generatedAt": "2026-12-06T17:27:50+00:00",
+ "version": "backtest-v2.2",
+ "generatedAt": "2026-12-06T17:51:37+00:00",
  "seasonsLoaded": [
   "2015-16",
   "2016-17",
@@ -22,7 +22,8 @@
   "core43se_v1_0_nogoalie",
   "elo538",
   "core43se_v2_kandidat",
-  "ensemble_v2_elo"
+  "ensemble_v2_elo",
+  "core43se_v2_2_kandidat"
  ],
  "oddsReport": {
   "2015-16": {
@@ -153,6 +154,21 @@
   "b2b_home": -0.314717075180811,
   "b2b_away": 0.3035448208272345
  },
+ "v22Weights": {
+  "intercept": 0.12585064999606152,
+  "elo": 0.5111214536203303,
+  "ev10": 0.11401137244897597,
+  "ev40": -0.05513328080442947,
+  "st40": 0.09294885578609255,
+  "goals40": -0.002297261748434498,
+  "goalie": 0.28098848998604486,
+  "b2b_home": -0.31822446713484825,
+  "b2b_away": 0.3028890304984497,
+  "ev5": 0.2989696899239344,
+  "goals5": -0.056342836071427045,
+  "goals10": 0.01624385523611407,
+  "home_edge": -0.06063826702768221
+ },
  "notes": [
   "core43se_v1_0_nogoalie = CORE 4.3 SE v1.0 bez brankáře (historická data brankářů přijdou v etapě 3)",
   "elo538 = metodika FiveThirtyEight (K 6, domácí +50, přenos 70 %)"
@@ -188,6 +204,12 @@
     "logLoss": 0.66405,
     "brier": 0.2359,
     "accuracy": 0.5924
+   },
+   "core43se_v2_2_kandidat": {
+    "games": 8828,
+    "logLoss": 0.66181,
+    "brier": 0.23486,
+    "accuracy": 0.5954
    }
   },
   "bySeason": {
@@ -221,6 +243,12 @@
      "logLoss": 0.6796,
      "brier": 0.24345,
      "accuracy": 0.5564
+    },
+    "core43se_v2_2_kandidat": {
+     "games": 1064,
+     "logLoss": 0.67953,
+     "brier": 0.24339,
+     "accuracy": 0.563
     }
    },
    "2020-21": {
@@ -253,6 +281,12 @@
      "logLoss": 0.66018,
      "brier": 0.23393,
      "accuracy": 0.6016
+    },
+    "core43se_v2_2_kandidat": {
+     "games": 851,
+     "logLoss": 0.65815,
+     "brier": 0.23295,
+     "accuracy": 0.6063
     }
    },
    "2021-22": {
@@ -285,6 +319,12 @@
      "logLoss": 0.64608,
      "brier": 0.22703,
      "accuracy": 0.6447
+    },
+    "core43se_v2_2_kandidat": {
+     "games": 1289,
+     "logLoss": 0.64206,
+     "brier": 0.22516,
+     "accuracy": 0.6478
     }
    },
    "2022-23": {
@@ -317,6 +357,12 @@
      "logLoss": 0.65855,
      "brier": 0.23334,
      "accuracy": 0.6056
+    },
+    "core43se_v2_2_kandidat": {
+     "games": 1293,
+     "logLoss": 0.65591,
+     "brier": 0.23212,
+     "accuracy": 0.6009
     }
    },
    "2023-24": {
@@ -349,6 +395,12 @@
      "logLoss": 0.65868,
      "brier": 0.23347,
      "accuracy": 0.6025
+    },
+    "core43se_v2_2_kandidat": {
+     "games": 1293,
+     "logLoss": 0.65612,
+     "brier": 0.23228,
+     "accuracy": 0.5971
     }
    },
    "2024-25": {
@@ -380,6 +432,12 @@
      "games": 1292,
      "logLoss": 0.6613,
      "brier": 0.23463,
+     "accuracy": 0.5975
+    },
+    "core43se_v2_2_kandidat": {
+     "games": 1292,
+     "logLoss": 0.66118,
+     "brier": 0.23467,
      "accuracy": 0.5975
     }
    },
@@ -413,6 +471,12 @@
      "logLoss": 0.68638,
      "brier": 0.24664,
      "accuracy": 0.5364
+    },
+    "core43se_v2_2_kandidat": {
+     "games": 1292,
+     "logLoss": 0.68441,
+     "brier": 0.24571,
+     "accuracy": 0.5488
     }
    },
    "2026-27": {
@@ -445,6 +509,12 @@
      "logLoss": 0.66112,
      "brier": 0.23442,
      "accuracy": 0.5903
+    },
+    "core43se_v2_2_kandidat": {
+     "games": 454,
+     "logLoss": 0.65373,
+     "brier": 0.23078,
+     "accuracy": 0.6079
     }
    }
   },
@@ -696,6 +766,64 @@
      "predicted": 0.8155,
      "actual": 0.8485
     }
+   ],
+   "core43se_v2_2_kandidat": [
+    {
+     "from": 0.1,
+     "to": 0.2,
+     "games": 20,
+     "predicted": 0.1788,
+     "actual": 0.3
+    },
+    {
+     "from": 0.2,
+     "to": 0.3,
+     "games": 263,
+     "predicted": 0.2649,
+     "actual": 0.308
+    },
+    {
+     "from": 0.3,
+     "to": 0.4,
+     "games": 930,
+     "predicted": 0.3599,
+     "actual": 0.3559
+    },
+    {
+     "from": 0.4,
+     "to": 0.5,
+     "games": 2166,
+     "predicted": 0.4551,
+     "actual": 0.464
+    },
+    {
+     "from": 0.5,
+     "to": 0.6,
+     "games": 2775,
+     "predicted": 0.549,
+     "actual": 0.5351
+    },
+    {
+     "from": 0.6,
+     "to": 0.7,
+     "games": 1866,
+     "predicted": 0.6445,
+     "actual": 0.6431
+    },
+    {
+     "from": 0.7,
+     "to": 0.8,
+     "games": 713,
+     "predicted": 0.7391,
+     "actual": 0.7504
+    },
+    {
+     "from": 0.8,
+     "to": 0.9,
+     "games": 95,
+     "predicted": 0.821,
+     "actual": 0.8421
+    }
    ]
   },
   "paired": {
@@ -714,6 +842,11 @@
     "low": -0.01777,
     "high": -0.0105
    },
+   "core43se_v2_2_kandidat vs core43se_v1_0_nogoalie": {
+    "diff": -0.01644,
+    "low": -0.02061,
+    "high": -0.01237
+   },
    "core43se_v2_kandidat vs elo538": {
     "diff": -0.00763,
     "low": -0.01006,
@@ -723,6 +856,21 @@
     "diff": -0.00548,
     "low": -0.00668,
     "high": -0.00425
+   },
+   "core43se_v2_2_kandidat vs elo538": {
+    "diff": -0.00772,
+    "low": -0.01024,
+    "high": -0.00524
+   },
+   "ensemble_v2_elo vs core43se_v2_kandidat": {
+    "diff": 0.00215,
+    "low": 0.00093,
+    "high": 0.00339
+   },
+   "core43se_v2_2_kandidat vs core43se_v2_kandidat": {
+    "diff": -9e-05,
+    "low": -0.00066,
+    "high": 0.0005
    }
   },
   "market": {
@@ -947,6 +1095,49 @@
      "hitRate": 0.4226,
      "profitUnits": -14.53,
      "roi": -0.0608
+    }
+   ],
+   "core43se_v2_2_kandidat": {
+    "games": 4069,
+    "logLoss": 0.66628,
+    "brier": 0.23691,
+    "accuracy": 0.5893
+   },
+   "core43se_v2_2_kandidat betting": [
+    {
+     "edgeMin": 0.0,
+     "bets": 4069,
+     "hitRate": 0.5001,
+     "profitUnits": -82.72,
+     "roi": -0.0203
+    },
+    {
+     "edgeMin": 0.02,
+     "bets": 2659,
+     "hitRate": 0.5028,
+     "profitUnits": -19.94,
+     "roi": -0.0075
+    },
+    {
+     "edgeMin": 0.03,
+     "bets": 2034,
+     "hitRate": 0.5049,
+     "profitUnits": -14.01,
+     "roi": -0.0069
+    },
+    {
+     "edgeMin": 0.05,
+     "bets": 1036,
+     "hitRate": 0.5116,
+     "profitUnits": 23.19,
+     "roi": 0.0224
+    },
+    {
+     "edgeMin": 0.08,
+     "bets": 289,
+     "hitRate": 0.5225,
+     "profitUnits": 24.23,
+     "roi": 0.0838
     }
    ]
   }
