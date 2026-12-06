@@ -1,6 +1,6 @@
-# Zpětný test BANGER – backtest-v2.3
+# Zpětný test BANGER – backtest-v2.4
 
-Vytvořeno 2026-12-06T18:27:48+00:00. Zápasy základní části 2019–2027, walk-forward (každá predikce jen z dřívějších dat).
+Vytvořeno 2026-12-06T18:41:01+00:00. Zápasy základní části 2019–2027, walk-forward (každá predikce jen z dřívějších dat).
 
 Log-loss: nižší = lepší (hod mincí 0,693). Úspěšnost = trefený vítěz.
 
@@ -89,56 +89,56 @@ Log-loss: nižší = lepší (hod mincí 0,693). Úspěšnost = trefený vítěz
 - m_rush: +0.0051
 - m_quality: +0.1728
 
-## Proti závěrečným kurzům (4069 zápasů s kurzem)
+## Proti závěrečným kurzům (8825 zápasů s kurzem)
 
-- Trh (bez marže): log-loss 0.663, úspěšnost 59.8 %, průměrná marže 3.0 %
-- home_rate: log-loss 0.69224, úspěšnost 52.7 %
-- core43se_v1_0_nogoalie: log-loss 0.67897, úspěšnost 57.5 %
-- elo538: log-loss 0.67489, úspěšnost 57.7 %
-- core43se_v2_kandidat: log-loss 0.66573, úspěšnost 58.7 %
-- ensemble_v2_elo: log-loss 0.66873, úspěšnost 58.3 %
-- core43se_v2_2_kandidat: log-loss 0.66628, úspěšnost 58.9 %
-- core43se_v2_3_styly: log-loss 0.66578, úspěšnost 58.5 %
+- Trh (bez marže): log-loss 0.65922, úspěšnost 60.7 %, průměrná marže 3.6 %
+- home_rate: log-loss 0.69086, úspěšnost 53.5 %
+- core43se_v1_0_nogoalie: log-loss 0.67833, úspěšnost 57.5 %
+- elo538: log-loss 0.6696, úspěšnost 58.7 %
+- core43se_v2_kandidat: log-loss 0.66199, úspěšnost 59.4 %
+- ensemble_v2_elo: log-loss 0.66413, úspěšnost 59.2 %
+- core43se_v2_2_kandidat: log-loss 0.6619, úspěšnost 59.5 %
+- core43se_v2_3_styly: log-loss 0.66201, úspěšnost 59.3 %
 
 ### Simulace sázek (1 jednotka, závěrečný kurz)
 
 | Model | Min. výhoda | Sázek | Úspěšnost | Zisk (j.) | ROI |
 |---|---|---|---|---|---|
-| home_rate | 0 % | 4069 | 40.3 % | -216.36 | -5.3 % |
-| home_rate | 2 % | 3465 | 39.0 % | -191.29 | -5.5 % |
-| home_rate | 3 % | 3212 | 38.3 % | -187.03 | -5.8 % |
-| home_rate | 5 % | 2638 | 36.7 % | -172.99 | -6.6 % |
-| home_rate | 8 % | 1895 | 34.1 % | -147.34 | -7.8 % |
-| core43se_v1_0_nogoalie | 0 % | 4069 | 43.5 % | -129.22 | -3.2 % |
-| core43se_v1_0_nogoalie | 2 % | 3214 | 42.2 % | -108.96 | -3.4 % |
-| core43se_v1_0_nogoalie | 3 % | 2803 | 41.0 % | -124.54 | -4.4 % |
-| core43se_v1_0_nogoalie | 5 % | 2090 | 40.6 % | -52.98 | -2.5 % |
-| core43se_v1_0_nogoalie | 8 % | 1196 | 39.6 % | -31.65 | -2.6 % |
-| elo538 | 0 % | 4069 | 45.5 % | -299.34 | -7.4 % |
-| elo538 | 2 % | 2952 | 45.1 % | -204.36 | -6.9 % |
-| elo538 | 3 % | 2412 | 44.0 % | -188.33 | -7.8 % |
-| elo538 | 5 % | 1548 | 42.2 % | -150.31 | -9.7 % |
-| elo538 | 8 % | 681 | 39.6 % | -64.07 | -9.4 % |
-| core43se_v2_kandidat | 0 % | 4069 | 50.0 % | -93.77 | -2.3 % |
-| core43se_v2_kandidat | 2 % | 2555 | 50.8 % | -2.18 | -0.1 % |
-| core43se_v2_kandidat | 3 % | 1933 | 50.7 % | 3.7 | 0.2 % |
-| core43se_v2_kandidat | 5 % | 940 | 51.6 % | 30.88 | 3.3 % |
-| core43se_v2_kandidat | 8 % | 239 | 52.3 % | 18.18 | 7.6 % |
-| ensemble_v2_elo | 0 % | 4069 | 47.2 % | -190.49 | -4.7 % |
-| ensemble_v2_elo | 2 % | 2551 | 45.9 % | -133.93 | -5.2 % |
-| ensemble_v2_elo | 3 % | 1903 | 45.8 % | -86.31 | -4.5 % |
-| ensemble_v2_elo | 5 % | 908 | 43.8 % | -50.08 | -5.5 % |
-| ensemble_v2_elo | 8 % | 239 | 42.3 % | -14.53 | -6.1 % |
-| core43se_v2_2_kandidat | 0 % | 4069 | 50.0 % | -82.72 | -2.0 % |
-| core43se_v2_2_kandidat | 2 % | 2659 | 50.3 % | -19.94 | -0.8 % |
-| core43se_v2_2_kandidat | 3 % | 2034 | 50.5 % | -14.01 | -0.7 % |
-| core43se_v2_2_kandidat | 5 % | 1036 | 51.2 % | 23.19 | 2.2 % |
-| core43se_v2_2_kandidat | 8 % | 289 | 52.2 % | 24.23 | 8.4 % |
-| core43se_v2_3_styly | 0 % | 4069 | 49.8 % | -97.08 | -2.4 % |
-| core43se_v2_3_styly | 2 % | 2562 | 50.8 % | 4.17 | 0.2 % |
-| core43se_v2_3_styly | 3 % | 1940 | 50.7 % | 6.99 | 0.4 % |
-| core43se_v2_3_styly | 5 % | 942 | 51.5 % | 30.39 | 3.2 % |
-| core43se_v2_3_styly | 8 % | 242 | 51.2 % | 15.89 | 6.6 % |
+| home_rate | 0 % | 8825 | 39.9 % | -508.32 | -5.8 % |
+| home_rate | 2 % | 7659 | 38.6 % | -464.12 | -6.1 % |
+| home_rate | 3 % | 7125 | 38.1 % | -422.36 | -5.9 % |
+| home_rate | 5 % | 6050 | 36.5 % | -427.72 | -7.1 % |
+| home_rate | 8 % | 4504 | 34.5 % | -334.24 | -7.4 % |
+| core43se_v1_0_nogoalie | 0 % | 8825 | 42.5 % | -433.06 | -4.9 % |
+| core43se_v1_0_nogoalie | 2 % | 7017 | 40.8 % | -403.36 | -5.8 % |
+| core43se_v1_0_nogoalie | 3 % | 6185 | 39.4 % | -445.09 | -7.2 % |
+| core43se_v1_0_nogoalie | 5 % | 4668 | 38.6 % | -289.48 | -6.2 % |
+| core43se_v1_0_nogoalie | 8 % | 2761 | 36.9 % | -202.61 | -7.3 % |
+| elo538 | 0 % | 8825 | 46.7 % | -524.74 | -5.9 % |
+| elo538 | 2 % | 6520 | 46.0 % | -369.64 | -5.7 % |
+| elo538 | 3 % | 5434 | 45.1 % | -334.0 | -6.2 % |
+| elo538 | 5 % | 3553 | 43.2 % | -253.01 | -7.1 % |
+| elo538 | 8 % | 1600 | 41.2 % | -96.07 | -6.0 % |
+| core43se_v2_kandidat | 0 % | 8825 | 50.5 % | -273.66 | -3.1 % |
+| core43se_v2_kandidat | 2 % | 5411 | 50.8 % | -114.8 | -2.1 % |
+| core43se_v2_kandidat | 3 % | 4059 | 51.1 % | -73.57 | -1.8 % |
+| core43se_v2_kandidat | 5 % | 1985 | 51.4 % | -0.68 | -0.0 % |
+| core43se_v2_kandidat | 8 % | 513 | 50.9 % | 13.72 | 2.7 % |
+| ensemble_v2_elo | 0 % | 8825 | 47.7 % | -431.27 | -4.9 % |
+| ensemble_v2_elo | 2 % | 5556 | 46.9 % | -252.78 | -4.5 % |
+| ensemble_v2_elo | 3 % | 4181 | 46.7 % | -170.68 | -4.1 % |
+| ensemble_v2_elo | 5 % | 2051 | 44.9 % | -99.72 | -4.9 % |
+| ensemble_v2_elo | 8 % | 552 | 42.8 % | -26.04 | -4.7 % |
+| core43se_v2_2_kandidat | 0 % | 8825 | 51.0 % | -173.86 | -2.0 % |
+| core43se_v2_2_kandidat | 2 % | 5700 | 51.3 % | -59.1 | -1.0 % |
+| core43se_v2_2_kandidat | 3 % | 4344 | 50.9 % | -99.5 | -2.3 % |
+| core43se_v2_2_kandidat | 5 % | 2227 | 52.0 % | 19.7 | 0.9 % |
+| core43se_v2_2_kandidat | 8 % | 630 | 51.6 % | 24.26 | 3.9 % |
+| core43se_v2_3_styly | 0 % | 8825 | 50.3 % | -283.26 | -3.2 % |
+| core43se_v2_3_styly | 2 % | 5444 | 50.9 % | -97.09 | -1.8 % |
+| core43se_v2_3_styly | 3 % | 4073 | 50.9 % | -82.45 | -2.0 % |
+| core43se_v2_3_styly | 5 % | 1995 | 51.3 % | -1.96 | -0.1 % |
+| core43se_v2_3_styly | 8 % | 523 | 50.1 % | 7.43 | 1.4 % |
 
 ## Po sezónách (log-loss / úspěšnost)
 
