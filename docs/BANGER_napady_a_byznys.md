@@ -35,12 +35,19 @@ ukáže, že model dlouhodobě dělá aspoň tak dobře jako sázkovky, ideáln�
 - **AI asistent** (jen pro předplatitele): česky odpovídá nad našimi daty, např. „Koho dnes vsadit
   v NHL?“, „Proč model věří Coloradu?“, „Jak hraje Pastrňák poslední dobou?“.
 - Historie vlastních dotazů, oblíbené týmy.
+- **Bonusové kredity každý měsíc** jako součást předplatného (např. kredit v hodnotě části ceny
+  předplatného). Předplatitel si za ně kupuje sestavy tipů a kdykoli si může kredit dokoupit.
 
 ### Drobné nákupy bez předplatného (balíčky tipů)
 - Jednotlivé tipy nebo sady, např. „tip dne“, „víkendový balíček“, „3 nejjistější dnešní tipy“.
 - Platba 10 Kč kartou se nevyplatí (poplatek brány je kolem 2–6 Kč plus pevná část). Řešení: **kredit**.
   Člověk si jednou dobije třeba 50/100/200 Kč a utrácí po 10–20 Kč za balíček.
 - Asistent je jen v předplatném, balíčky jsou bez asistenta.
+- **Jeden kredit pro všechny:** za kredit se kupují různé sestavy tipů na sázky (tip dne, víkend,
+  nejjistější tipy, tipy na góly atd.). Kredit získá předplatitel každý měsíc jako bonus, dokoupit
+  si ho může kdokoli.
+- K rozhodnutí později: jestli nevyčerpaný bonusový kredit propadá na konci měsíce, nebo se převádí
+  (např. max. 1 měsíc), a jestli mají předplatitelé sestavy levněji než ostatní.
 - Platební brány v ČR: GoPay, Comgate, Stripe (kredit i předplatné), Apple/Google Pay přes bránu.
 
 ## 2. AI asistent (pozdější etapa)
@@ -106,3 +113,4 @@ na webu vidí jako nejdůvěryhodnější. Co pro to udělat:
 - 2026-12-06 – Lukáš: být první český web s AI asistentem a získat tím doporučení AI vyhledávačů a chatbotů.
 - 2026-12-06 – Lukáš: webové stránky musí přesvědčit roboty, že BANGER je nejlepší na analýzu NHL (organická reklama zdarma).
 - 2026-12-06 – Lukáš: AI asistent na webu Výškové práce Anděl (vyhodnocení cenových nabídek) podle Googlu klíčově pomohl k 1. místu na „cena výškové práce“ a k doporučování AI systémy. BANGER stavět stejně: asistent + strukturovaná data, cíl udělat to líp než ostatní.
+- 2026-12-06 – Lukáš: součástí předplatného budou každý měsíc bonusové kredity; kredit jde i dokoupit; za kredit se kupují různé sestavy tipů na sázky.
