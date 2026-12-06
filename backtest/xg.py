@@ -72,6 +72,10 @@ def score_seasons(shots_by_season: dict[int, dict]) -> tuple[dict, dict]:
             g[f"{side}_xg_{state}"] += p
             g[f"{side}_g_{state}"] += sh["goal"]
             g[f"{side}_sf"] += 1
+            if state == "ev":                      # styl hry 5 na 5: objem, nebezpečné šance, rychlé útoky
+                g[f"{side}_ev_sf"] += 1
+                g[f"{side}_ev_hd"] += int(p >= 0.15)
+                g[f"{side}_ev_rush"] += int(bool(sh["rush"]))
             if not sh["en"] and sh["gk"]:
                 # brankář soupeře čelil této střele: [xGA, GA, střely]
                 rec = gk[gid].setdefault(str(sh["gk"]), [0.0, 0, 0])

@@ -105,6 +105,9 @@ def markdown(rep):
     if rep.get("v22Weights"):
         lines += ["", "## Naučené váhy kandidáta v2.2 (poslední přepočet)", ""]
         lines += [f"- {k}: {v:+.4f}" for k, v in rep["v22Weights"].items()]
+    if rep.get("v23Weights"):
+        lines += ["", "## Naučené váhy kandidáta v2.3 – herní styly (poslední přepočet)", ""]
+        lines += [f"- {k}: {v:+.4f}" for k, v in rep["v23Weights"].items()]
     m = rep["result"]["market"]
     lines += ["", f"## Proti závěrečným kurzům ({m.get('matchedGames', 0)} zápasů s kurzem)", ""]
     if m.get("matchedGames"):
@@ -163,11 +166,12 @@ def main(argv=None):
         inner = getattr(m, "m", None)
         if inner is not None and getattr(inner, "coef", None):
             coef = inner.coef
+    coef23 = next((m.coef for m in models if getattr(m, "name", "") == "core43se_v2_3_styly"), None)
     coef22 = next((m.coef for m in models if getattr(m, "name", "") == "core43se_v2_2_kandidat"), None)
     rep = {"version": BACKTEST_VERSION, "generatedAt": datetime.now(timezone.utc).isoformat(timespec="seconds"),
            "seasonsLoaded": sorted({season_label(g["season"]) for g in games}), "gamesLoaded": len(games),
            "testSeasons": f"{args.test_from}–{args.last + 1}", "models": names, "oddsReport": odds_report,
-           "xgReport": {season_label(k): v for k, v in xg_report.items()}, "v2Weights": coef, "v22Weights": coef22,
+           "xgReport": {season_label(k): v for k, v in xg_report.items()}, "v2Weights": coef, "v22Weights": coef22, "v23Weights": coef23,
            "notes": ["core43se_v1_0_nogoalie = CORE 4.3 SE v1.0 bez brankáře (historická data brankářů přijdou v etapě 3)",
                      "elo538 = metodika FiveThirtyEight (K 6, domácí +50, přenos 70 %)"],
            "result": result}

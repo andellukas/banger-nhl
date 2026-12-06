@@ -29,10 +29,10 @@ FEATURES = ["elo", "ev10", "ev40", "st40", "goals40", "goalie", "b2b_home", "b2b
 
 
 class TeamForm:
-    def __init__(self, horizons=HORIZONS):
+    def __init__(self, horizons=HORIZONS, stats=STATS):
         self.horizons = tuple(horizons)
         self.v = {h: {} for h in self.horizons}
-        self.league = {s: None for s in STATS}
+        self.league = {s: None for s in stats}
 
     def get(self, h, team, stat):
         return self.v[h].get(team, {}).get(stat, self.league[stat] or 0.0)
@@ -198,6 +198,58 @@ class Core43SEv22(Core43SEv2):
         self.home_hist.append(g["homeWin"])
 
 
+STYLE = ["sf", "sa", "hdf", "hda", "rushf", "rusha", "qf", "qa"]
+FEATURES_V23 = FEATURES + ["m_volume", "m_danger", "m_rush", "m_quality"]
+
+
+class Core43SEv23(Core43SEv2):
+    """Kandidát v2.3 = v2 + párování herních stylů (Petrův dotaz).
+    Styl týmu 5 na 5 (40 zápasů): objem střel, nebezpečné šance (xG >= 0,15), rychlé útoky, kvalita střely.
+    Párování = (můj útok nad průměrem) x (soupeřova obrana nad průměrem), domácí minus hosté."""
+    name = "core43se_v2_3_styly"
+    features = FEATURES_V23
+
+    def __init__(self, xg_games: dict):
+        super().__init__(xg_games)
+        self.style = TeamForm((40,), STYLE)
+
+    def _season(self, g):
+        if self.season is not None and g["season"] != self.season:
+            self.style.new_season()
+        super()._season(g)
+
+    def feats(self, g):
+        base = super().feats(g)
+        if base is None:
+            return None
+        h, a, S = g["home"], g["away"], self.style
+
+        def z(team, k):
+            lg = S.league[k]
+            return (S.get(40, team, k) - lg) / lg if lg else 0.0
+
+        def match(f, ag):
+            return z(h, f) * z(a, ag) - z(a, f) * z(h, ag)
+
+        return base + [match("sf", "sa") * 10, match("hdf", "hda") * 10,
+                       match("rushf", "rusha") * 10, match("qf", "qa") * 10]
+
+    def update(self, g):
+        super().update(g)
+        x = self.xg.get(g["id"])
+        if not x:
+            return
+        for team, me, op in ((g["home"], "h", "a"), (g["away"], "a", "h")):
+            sf, sa = x.get(f"{me}_ev_sf", 0.0), x.get(f"{op}_ev_sf", 0.0)
+            vals = {"sf": sf, "sa": sa, "hdf": x.get(f"{me}_ev_hd", 0.0), "hda": x.get(f"{op}_ev_hd", 0.0),
+                    "rushf": x.get(f"{me}_ev_rush", 0.0), "rusha": x.get(f"{op}_ev_rush", 0.0)}
+            if sf:
+                vals["qf"] = x.get(f"{me}_xg_ev", 0.0) / sf
+            if sa:
+                vals["qa"] = x.get(f"{op}_xg_ev", 0.0) / sa
+            self.style.update(team, vals)
+
+
 class EnsembleV2Elo:
     """Průměr kandidáta v2 a Elo (průměr modelů pomáhal v BenDelab)."""
     name = "ensemble_v2_elo"
@@ -234,7 +286,8 @@ def build_models(xg_games):
     from .models import Core43SEv10, HomeRate
     v2 = Tracked(Core43SEv2(xg_games))
     elo = Tracked(Elo538())
-    return [HomeRate(), Core43SEv10(), elo, v2, EnsembleV2Elo(v2, elo), Core43SEv22(xg_games)]
+    return [HomeRate(), Core43SEv10(), elo, v2, EnsembleV2Elo(v2, elo), Core43SEv22(xg_games),
+            Core43SEv23(xg_games)]
 
 
 def logit(p):
