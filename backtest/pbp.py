@@ -1,0 +1,110 @@
+"""Střely ze všech zápasů (oficiální play-by-play NHL), uložené kompaktně po sezónách.
+
+Každá střela bez zablokovaných (tzv. Fenwick): kdo střílel, odkud, jak, v jaké situaci,
+jestli šlo o dorážku nebo rychlý útok, kdo byl v brance a jestli padl gól.
+"""
+from __future__ import annotations
+
+import gzip
+import json
+import math
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+
+from core43se import engine as E
+
+CACHE = Path(__file__).resolve().parent / "cache"
+SHOTS = {"shot-on-goal", "missed-shot", "goal"}
+TYPES = ["wrist", "snap", "slap", "backhand", "tip-in", "deflected", "wrap-around", "poke", "bat",
+         "between-legs", "cradle"]
+
+
+def secs(t):
+    try:
+        m, s = str(t).split(":")
+        return int(m) * 60 + int(s)
+    except ValueError:
+        return 0
+
+
+def compact(game: dict) -> dict | None:
+    """Play-by-play JSON -> {"id", "home", "away", "shots": [...], "starters": {home, away}}."""
+    home_id, away_id = game["homeTeam"]["id"], game["awayTeam"]["id"]
+    out, prev, starters = [], None, {}
+    for p in game.get("plays", []):
+        pd = p.get("periodDescriptor") or {}
+        if pd.get("periodType") == "SO":
+            break
+        t = (pd.get("number", 1) - 1) * 1200 + secs(p.get("timeInPeriod", "0:00"))
+        d = p.get("details") or {}
+        typ = p.get("typeDescKey")
+        sit = str(p.get("situationCode") or "1551").zfill(4)
+        if typ in SHOTS and d.get("xCoord") is not None and d.get("yCoord") is not None:
+            team = d.get("eventOwnerTeamId")
+            is_home = team == home_id
+            # situationCode: brankář hostů, bruslaři hostů, bruslaři domácích, brankář domácích
+            ag, ask, hsk, hg = int(sit[0]), int(sit[1]), int(sit[2]), int(sit[3])
+            own_sk, opp_sk = (hsk, ask) if is_home else (ask, hsk)
+            opp_goalie_in = ag if is_home else hg
+            x, y = float(d["xCoord"]), float(d["yCoord"])
+            side = p.get("homeTeamDefendingSide")
+            if side in ("left", "right"):
+                attack_right = (is_home and side == "left") or (not is_home and side == "right")
+                net = 89.0 if attack_right else -89.0
+            else:
+                net = 89.0 if x >= 0 else -89.0
+            dx, dy = abs(net - x), abs(y)
+            prev_t = prev["t"] if prev else None
+            gap = t - prev_t if prev_t is not None else 99
+            rebound = bool(prev and prev["typ"] in SHOTS | {"blocked-shot"} and prev["team"] == team and gap <= 3)
+            rush = bool(prev and gap <= 4 and prev.get("zone") in ("N", "D") and prev["team"] == team) or \
+                bool(prev and gap <= 4 and prev.get("zone") == "O" and prev["team"] != team and prev["typ"] in ("giveaway", "takeaway"))
+            goalie = d.get("goalieInNetId")
+            out.append({
+                "t": t, "h": int(is_home), "dist": round(math.hypot(dx, dy), 1),
+                "ang": round(math.degrees(math.atan2(dy, max(dx, 0.1))), 1),
+                "type": d.get("shotType") or "unknown", "own": own_sk, "opp": opp_sk,
+                "en": int(not opp_goalie_in or goalie is None), "reb": int(rebound), "rush": int(rush),
+                "gap": min(gap, 99), "per": pd.get("number", 1), "goal": int(typ == "goal"),
+                "gk": goalie, "sh": d.get("shootingPlayerId") or d.get("scoringPlayerId"),
+            })
+            side_key = "away" if is_home else "home"         # brankář soupeře
+            if goalie and side_key not in starters:
+                starters[side_key] = goalie
+        prev = {"t": t, "typ": typ, "team": d.get("eventOwnerTeamId"), "zone": d.get("zoneCode")}
+    if not out:
+        return None
+    return {"id": game["id"], "home": game["homeTeam"]["abbrev"], "away": game["awayTeam"]["abbrev"],
+            "shots": out, "starters": starters}
+
+
+def season_path(code):
+    return CACHE / f"shots_{code}.json.gz"
+
+
+def load_shots(code, game_ids, get_json=E.get_json, workers=6):
+    """Vrátí {gameId: compact}. Chybějící zápasy dotáhne, cache se doplňuje."""
+    CACHE.mkdir(parents=True, exist_ok=True)
+    path = season_path(code)
+    have = {}
+    if path.exists():
+        with gzip.open(path, "rt", encoding="utf-8") as f:
+            have = {int(k): v for k, v in json.load(f).items()}
+    missing = [g for g in game_ids if g not in have]
+
+    def one(gid):
+        try:
+            return gid, compact(get_json(f"{E.NHL}/gamecenter/{gid}/play-by-play"))
+        except Exception as err:
+            print(f"pbp {gid}: {type(err).__name__}")
+            return gid, None
+
+    if missing:
+        with ThreadPoolExecutor(workers) as ex:
+            for gid, c in ex.map(one, missing):
+                if c:
+                    have[gid] = c
+        with gzip.open(path, "wt", encoding="utf-8") as f:
+            json.dump(have, f)
+        print(f"shots {code}: {len(have)} games ({len(missing)} fetched)")
+    return have

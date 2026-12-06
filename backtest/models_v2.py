@@ -1,0 +1,202 @@
+"""CORE 4.3 SE v2 – kandidát (etapa 2–4), zatím jen ve zpětném testu.
+
+Složky (převzaté ověřené metody):
+  * Elo podle FiveThirtyEight
+  * síla týmu z vlastních xG, průběžně se měnící (exponenciální váhy, krátký i dlouhý horizont),
+    zvlášť hra 5 na 5 a přesilovky / oslabení (Petrův CORE 3.3 + Buttrey)
+  * góly (forma) jako doplněk
+  * brankář: GSAx z vlastního xG, více sezón s útlumem, stažení malého vzorku k nule (k = 800 střel)
+  * druhý zápas za dva dny (back-to-back)
+Váhy se neurčují od oka: logistická regrese se průběžně učí jen na dřívějších zápasech.
+"""
+from __future__ import annotations
+
+import math
+from collections import defaultdict
+
+from core43se import engine as E
+
+from .models import Elo538
+
+STATS = ["ev_xgf", "ev_xga", "pp_xgf", "pk_xga", "gf", "ga"]
+HORIZONS = (10, 40)
+GK_PRIOR, GK_HALF_SHOTS, SHOTS_PER_GAME = 800.0, 3000.0, 30.0
+SEASON_SHRINK = 0.5
+REFIT_EVERY = 250
+MIN_TRAIN = 600
+
+FEATURES = ["elo", "ev10", "ev40", "st40", "goals40", "goalie", "b2b_home", "b2b_away"]
+
+
+class TeamForm:
+    def __init__(self):
+        self.v = {h: {} for h in HORIZONS}
+        self.league = {s: None for s in STATS}
+
+    def get(self, h, team, stat):
+        return self.v[h].get(team, {}).get(stat, self.league[stat] or 0.0)
+
+    def update(self, team, vals):
+        for s, x in vals.items():
+            self.league[s] = x if self.league[s] is None else 0.995 * self.league[s] + 0.005 * x
+        for h in HORIZONS:
+            a = 1 - 0.5 ** (1 / h)
+            d = self.v[h].setdefault(team, {})
+            for s, x in vals.items():
+                d[s] = x if s not in d else (1 - a) * d[s] + a * x
+
+    def new_season(self):
+        for h in HORIZONS:
+            for d in self.v[h].values():
+                for s in d:
+                    if self.league[s] is not None:
+                        d[s] = self.league[s] + SEASON_SHRINK * (d[s] - self.league[s])
+
+
+class Goalies:
+    """Útlumem vážené součty (xGA, GA, střely) pro každého brankáře."""
+
+    def __init__(self):
+        self.g = {}
+
+    def rate(self, gid):
+        if not gid or str(gid) not in self.g:
+            return 0.0
+        xga, ga, n = self.g[str(gid)]
+        return (xga - ga) / (n + GK_PRIOR)            # zachráněné góly navíc na střelu, stažené k 0
+
+    def update(self, gid, xga, ga, n):
+        old = self.g.get(gid, [0.0, 0.0, 0.0])
+        keep = 0.5 ** (n / GK_HALF_SHOTS)
+        self.g[gid] = [old[0] * keep + xga, old[1] * keep + ga, old[2] * keep + n]
+
+
+class Core43SEv2:
+    name = "core43se_v2_kandidat"
+
+    def __init__(self, xg_games: dict):
+        self.xg = xg_games
+        self.elo = Elo538()
+        self.form = TeamForm()
+        self.gk = Goalies()
+        self.season = None
+        self.last_start = {}
+        self.rows, self.ys = [], []
+        self.model = None
+        self.since_fit = 0
+        self.coef = None
+
+    def _season(self, g):
+        if self.season is not None and g["season"] != self.season:
+            self.form.new_season()
+        self.season = g["season"]
+
+    def feats(self, g):
+        x = self.xg.get(g["id"])
+        if x is None:
+            return None
+        h, a = g["home"], g["away"]
+        F = self.form
+
+        def net(team, hz, f, ag):
+            return F.get(hz, team, f) - F.get(hz, team, ag)
+
+        kick = E.parse(g["start"])
+        b2b = {t: bool(self.last_start.get(t) and (kick - self.last_start[t]).total_seconds() / 3600 < E.B2B_HOURS)
+               for t in (h, a)}
+        st = x.get("starters", {})
+        return [
+            (self.elo.rating(h) - self.elo.rating(a)) / 100.0,
+            net(h, 10, "ev_xgf", "ev_xga") - net(a, 10, "ev_xgf", "ev_xga"),
+            net(h, 40, "ev_xgf", "ev_xga") - net(a, 40, "ev_xgf", "ev_xga"),
+            (F.get(40, h, "pp_xgf") - F.get(40, h, "pk_xga")) - (F.get(40, a, "pp_xgf") - F.get(40, a, "pk_xga")),
+            net(h, 40, "gf", "ga") - net(a, 40, "gf", "ga"),
+            (self.gk.rate(st.get("home")) - self.gk.rate(st.get("away"))) * SHOTS_PER_GAME,
+            float(b2b[h]), float(b2b[a]),
+        ]
+
+    def predict(self, g):
+        self._season(g)
+        self.elo._season(g)
+        f = self.feats(g)
+        self._pending = f
+        if f is None or self.model is None:
+            return None
+        return float(self.model.predict_proba([f])[0][1])
+
+    def _fit(self):
+        from sklearn.linear_model import LogisticRegression
+        m = LogisticRegression(C=0.5, max_iter=2000)
+        m.fit(self.rows, self.ys)
+        self.model = m
+        self.coef = dict(zip(["intercept"] + FEATURES, [float(m.intercept_[0])] + [float(c) for c in m.coef_[0]]))
+        self.since_fit = 0
+
+    def update(self, g):
+        f = getattr(self, "_pending", None)
+        if f is not None:
+            self.rows.append(f)
+            self.ys.append(g["homeWin"])
+            self.since_fit += 1
+            if len(self.rows) >= MIN_TRAIN and (self.model is None or self.since_fit >= REFIT_EVERY):
+                self._fit()
+        self._pending = None
+        self.elo.update(g)
+        x = self.xg.get(g["id"])
+        h, a = g["home"], g["away"]
+        if x:
+            for team, me, op in ((h, "h", "a"), (a, "a", "h")):
+                self.form.update(team, {
+                    "ev_xgf": x.get(f"{me}_xg_ev", 0.0), "ev_xga": x.get(f"{op}_xg_ev", 0.0),
+                    "pp_xgf": x.get(f"{me}_xg_pp", 0.0), "pk_xga": x.get(f"{op}_xg_pp", 0.0),
+                    "gf": g["homeGoals"] if me == "h" else g["awayGoals"],
+                    "ga": g["awayGoals"] if me == "h" else g["homeGoals"],
+                })
+            for gid, (xga, ga, n) in x.get("goalies", {}).items():
+                self.gk.update(gid, xga, ga, n)
+        kick = E.parse(g["start"])
+        self.last_start[h] = self.last_start[a] = kick
+
+
+class EnsembleV2Elo:
+    """Průměr kandidáta v2 a Elo (průměr modelů pomáhal v BenDelab)."""
+    name = "ensemble_v2_elo"
+
+    def __init__(self, v2, elo):
+        self.v2, self.elo = v2, elo
+
+    def predict(self, g):
+        p2 = self.v2.last
+        pe = self.elo.last
+        if p2 is None or pe is None:
+            return None
+        return (p2 + pe) / 2
+
+    def update(self, g):
+        pass
+
+
+class Tracked:
+    """Obal, který si pamatuje poslední predikci (pro ensemble)."""
+
+    def __init__(self, m):
+        self.m, self.name, self.last = m, m.name, None
+
+    def predict(self, g):
+        self.last = self.m.predict(g)
+        return self.last
+
+    def update(self, g):
+        self.m.update(g)
+
+
+def build_models(xg_games):
+    from .models import Core43SEv10, HomeRate
+    v2 = Tracked(Core43SEv2(xg_games))
+    elo = Tracked(Elo538())
+    return [HomeRate(), Core43SEv10(), elo, v2, EnsembleV2Elo(v2, elo)]
+
+
+def logit(p):
+    p = min(max(p, 1e-6), 1 - 1e-6)
+    return math.log(p / (1 - p))

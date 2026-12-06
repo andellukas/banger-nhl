@@ -13,7 +13,10 @@ on:
         default: "2026"
       test_from:
         description: "Hodnotit od sezóny"
-        default: "2016"
+        default: "2019"
+      xg_first:
+        description: "Stahovat střely (xG) od sezóny, 0 = bez xG"
+        default: "2017"
 
 permissions:
   contents: write
@@ -25,7 +28,7 @@ concurrency:
 jobs:
   backtest:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 180
     steps:
       - uses: actions/checkout@v4
         with:
@@ -36,7 +39,7 @@ jobs:
           python-version: '3.12'
 
       - name: Install
-        run: pip install -q pandas openpyxl xlrd lxml
+        run: pip install -q pandas openpyxl xlrd lxml scikit-learn
 
       - name: Restore data cache
         uses: actions/cache@v4
@@ -49,7 +52,7 @@ jobs:
         run: python -m unittest -q backtest.test_backtest
 
       - name: Backtest
-        run: python -m backtest.run --first "${{ inputs.first }}" --last "${{ inputs.last }}" --test-from "${{ inputs.test_from }}"
+        run: python -m backtest.run --first "${{ inputs.first }}" --last "${{ inputs.last }}" --test-from "${{ inputs.test_from }}" --xg-first "${{ inputs.xg_first }}"
 
       - name: Publish results to branch backtest-results
         run: |
@@ -65,5 +68,5 @@ jobs:
           mkdir -p runs/${{ github.run_number }}
           cp /tmp/out/* runs/${{ github.run_number }}/ && cp /tmp/out/* .
           git add -A runs summary.json SUMMARY.md
-          git commit -q -m "Backtest run ${{ github.run_number }}" || echo "no changes"
+          git commit -q -m "Backtest run ${{ github.run_number }} (xG od ${{ inputs.xg_first }})" || echo "no changes"
           git push -q origin backtest-results

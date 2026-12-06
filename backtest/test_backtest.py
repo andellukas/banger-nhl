@@ -111,3 +111,44 @@ class TestBacktest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestV2(unittest.TestCase):
+    def test_compact_pbp(self):
+        from .pbp import compact
+        game = {"id": 1, "homeTeam": {"id": 10, "abbrev": "HOM"}, "awayTeam": {"id": 20, "abbrev": "AWY"},
+                "plays": [
+                    {"periodDescriptor": {"number": 1, "periodType": "REG"}, "timeInPeriod": "01:00",
+                     "situationCode": "1551", "homeTeamDefendingSide": "left", "typeDescKey": "shot-on-goal",
+                     "details": {"xCoord": 79, "yCoord": 0, "shotType": "wrist", "eventOwnerTeamId": 10,
+                                 "goalieInNetId": 99, "zoneCode": "O"}},
+                    {"periodDescriptor": {"number": 1, "periodType": "REG"}, "timeInPeriod": "01:02",
+                     "situationCode": "1451", "homeTeamDefendingSide": "left", "typeDescKey": "goal",
+                     "details": {"xCoord": 85, "yCoord": 3, "shotType": "tip-in", "eventOwnerTeamId": 10,
+                                 "goalieInNetId": 99, "zoneCode": "O"}},
+                ]}
+        c = compact(game)
+        self.assertEqual(len(c["shots"]), 2)
+        a, b = c["shots"]
+        self.assertEqual((a["dist"], a["h"], a["goal"]), (10.0, 1, 0))
+        self.assertEqual((b["reb"], b["goal"], b["own"], b["opp"]), (1, 1, 5, 4))   # dorážka v přesilovce
+        self.assertEqual(c["starters"], {"away": 99})
+
+    def test_v2_no_future_leak(self):
+        from .models_v2 import build_models
+        games = normalise(fake_season(n=900, seed=3))
+        rnd = random.Random(5)
+        xg = {g["id"]: {"h_xg_ev": rnd.random() * 3, "a_xg_ev": rnd.random() * 3, "h_xg_pp": rnd.random(),
+                        "a_xg_pp": rnd.random(), "starters": {"home": "1", "away": "2"},
+                        "goalies": {"1": [2.0, 2, 28], "2": [2.5, 3, 30]}} for g in games}
+        k = 800
+        base = walk(games, build_models(xg))
+        changed = [dict(g) for g in games]
+        for g in changed[k:]:
+            g["homeWin"] = 1 - g["homeWin"]
+            g["homeGoals"], g["awayGoals"] = g["awayGoals"], g["homeGoals"]
+            g["homeScore"], g["awayScore"] = g["awayScore"], g["homeScore"]
+        other = walk(changed, build_models(xg))
+        self.assertIsNotNone(base[k]["p"]["core43se_v2_kandidat"])
+        for i in range(k + 1):
+            self.assertEqual(base[i]["p"], other[i]["p"])

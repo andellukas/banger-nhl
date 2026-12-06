@@ -48,9 +48,12 @@ def evaluate(rows, names, test_from_code, odds):
         sel = [r for r in test if r["g"]["season"] == s]
         res["bySeason"][season_label(s)] = {n: summary([(r["p"][n], r["g"]["homeWin"]) for r in sel]) for n in names}
     base = "core43se_v1_0_nogoalie"
-    for n in names:
-        if n != base:
-            res["paired"][f"{n} vs {base}"] = paired_diff([r["p"][n] for r in test], [r["p"][base] for r in test], y)
+    for ref in (base, "elo538"):
+        if ref not in names:
+            continue
+        for n in names:
+            if n not in (base, ref, "home_rate"):
+                res["paired"][f"{n} vs {ref}"] = paired_diff([r["p"][n] for r in test], [r["p"][ref] for r in test], y)
     # trh: jen zápasy, ke kterým máme závěrečný kurz
     matched = [(r, odds.get((r["g"]["date"], r["g"]["home"], r["g"]["away"]))) for r in test]
     matched = [(r, o) for r, o in matched if o]
@@ -78,6 +81,14 @@ def markdown(rep):
     lines += ["", "## Párové srovnání se současným CORE 4.3 SE (záporné = lepší)", ""]
     for k, v in rep["result"]["paired"].items():
         lines.append(f"- {k}: {v['diff']} (95 %: {v['low']} až {v['high']})")
+    if rep.get("xgReport"):
+        lines += ["", "## Vlastní xG model (střely oceněné modelem z dřívějších sezón)", "",
+                  "| Sezóna | Střely | Góly | xG | AUC |", "|---|---|---|---|---|"]
+        for s, v in rep["xgReport"].items():
+            lines.append(f"| {s} | {v['shots']} | {v['goals']} | {v['xg']} | {v['auc']} |")
+    if rep.get("v2Weights"):
+        lines += ["", "## Naučené váhy kandidáta v2 (poslední přepočet)", ""]
+        lines += [f"- {k}: {v:+.4f}" for k, v in rep["v2Weights"].items()]
     m = rep["result"]["market"]
     lines += ["", f"## Proti závěrečným kurzům ({m.get('matchedGames', 0)} zápasů s kurzem)", ""]
     if m.get("matchedGames"):
@@ -107,16 +118,36 @@ def main(argv=None):
     ap.add_argument("--first", type=int, default=2015)
     ap.add_argument("--last", type=int, default=2026)
     ap.add_argument("--test-from", type=int, default=2016)
+    ap.add_argument("--xg-first", type=int, default=0, help="od které sezóny stahovat střely (0 = bez xG)")
     args = ap.parse_args(argv)
     games = load_seasons(args.first, args.last)
-    models = [M() for M in MODELS]
+    xg_report, coef = {}, None
+    if args.xg_first:
+        from .models_v2 import build_models
+        from .pbp import load_shots
+        from .xg import score_seasons
+        by_season = {}
+        for y0 in range(args.xg_first, args.last + 1):
+            code = season_code(y0)
+            ids = [g["id"] for g in games if g["season"] == code]
+            if ids:
+                by_season[code] = load_shots(code, ids)
+        xg_games, xg_report = score_seasons(by_season)
+        models = build_models(xg_games)
+    else:
+        models = [M() for M in MODELS]
     names = [m.name for m in models]
     rows = walk(games, models)
     odds, odds_report = load_odds(args.first, args.last)
     result = evaluate(rows, names, season_code(args.test_from), odds)
+    for m in models:
+        inner = getattr(m, "m", None)
+        if inner is not None and getattr(inner, "coef", None):
+            coef = inner.coef
     rep = {"version": BACKTEST_VERSION, "generatedAt": datetime.now(timezone.utc).isoformat(timespec="seconds"),
            "seasonsLoaded": sorted({season_label(g["season"]) for g in games}), "gamesLoaded": len(games),
            "testSeasons": f"{args.test_from}–{args.last + 1}", "models": names, "oddsReport": odds_report,
+           "xgReport": {season_label(k): v for k, v in xg_report.items()}, "v2Weights": coef,
            "notes": ["core43se_v1_0_nogoalie = CORE 4.3 SE v1.0 bez brankáře (historická data brankářů přijdou v etapě 3)",
                      "elo538 = metodika FiveThirtyEight (K 6, domácí +50, přenos 70 %)"],
            "result": result}
