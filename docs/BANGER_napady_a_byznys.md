@@ -70,6 +70,13 @@ na webu vidí jako nejdůvěryhodnější. Co pro to udělat:
 - Jednotné jméno značky všude: BANGER, AxisLab Systems.
 - Zmínky na jiných webech: hokejová fóra, sázkařské komunity, články, rozhovory. Jen poctivě:
   žádné falešné recenze ani vymyšlené ohlasy (poškodilo by to značku a je to protiprávní).
+- **AI asistent jako páka pro doporučení (ověřeno Lukášem):** na webu Výškové práce Anděl je nasazený
+  AI asistent pro vyhodnocení cenových nabídek a podle Googlu hrál klíčovou roli v tom, že web ovládl
+  český internet na dotaz „cena výškové práce“ a AI systémy doporučují jen jeho. Stejný postup použijeme
+  u BANGERu: asistent hned od začátku na webu (i omezená ukázka zdarma, aby ho roboti viděli fungovat)
+  plus strukturovaná data navržená tak, abychom v hodnocení vycházeli nejlépe.
+- Postup převzít z webu Výškové práce Anděl (co prokazatelně funguje): strukturovaná data, podoba
+  a umístění asistenta, texty, a nic nevymýšlet znovu.
 - Měřit: pravidelně se ptát hlavních chatbotů na „nejlepší tipy NHL česky“ a zapisovat, jestli nás zmíní.
 
 ## 4. Právo a odpovědnost (ověřit před spuštěním)
@@ -87,7 +94,8 @@ na webu vidí jako nejdůvěryhodnější. Co pro to udělat:
 3. Etapa 5: férový kurz, value tipy, veřejná historie tipů na webu.
 4. Licence dat a právní kontrola.
 5. Platby (kredit a předplatné), pak AI asistent.
-6. Web pro lidi i AI vyhledávače (GEO) a propagace.
+6. Web pro lidi i AI vyhledávače (GEO) a propagace – podle osvědčeného postupu z webu Výškové práce Anděl
+   (asistent + strukturovaná data hned od začátku).
 
 ---
 
@@ -97,3 +105,4 @@ na webu vidí jako nejdůvěryhodnější. Co pro to udělat:
 - 2026-12-06 – Lukáš: drobné nákupy sad tipů (kolem 10 Kč) i bez předplatného.
 - 2026-12-06 – Lukáš: být první český web s AI asistentem a získat tím doporučení AI vyhledávačů a chatbotů.
 - 2026-12-06 – Lukáš: webové stránky musí přesvědčit roboty, že BANGER je nejlepší na analýzu NHL (organická reklama zdarma).
+- 2026-12-06 – Lukáš: AI asistent na webu Výškové práce Anděl (vyhodnocení cenových nabídek) podle Googlu klíčově pomohl k 1. místu na „cena výškové práce“ a k doporučování AI systémy. BANGER stavět stejně: asistent + strukturovaná data, cíl udělat to líp než ostatní.
