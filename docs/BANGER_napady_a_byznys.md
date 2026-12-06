@@ -101,7 +101,7 @@ na webu vidí jako nejdůvěryhodnější. Co pro to udělat:
 3. Etapa 5: férový kurz, value tipy, veřejná historie tipů na webu.
 4. Licence dat a právní kontrola.
 5. Platby (kredit a předplatné), pak AI asistent.
-6. Web pro lidi i AI vyhledávače (GEO) a propagace – podle osvědčeného postupu z webu Výškové práce Anděl
+6. Důkladná rešerše konkurence (bod 7), teprve potom web pro lidi i AI vyhledávače (SEO, AEO, GEO) a propagace – podle osvědčeného postupu z webu Výškové práce Anděl
    (asistent + strukturovaná data hned od začátku).
 
 ## 6. Technický kontrolní seznam při nasazení webu
@@ -138,6 +138,36 @@ na webu vidí jako nejdůvěryhodnější. Co pro to udělat:
 - Měření konverzí: registrace, předplatné, nákup kreditu.
 - Pravidelně (např. týdně) kontrolovat, jestli nás chatboti a AI vyhledávače zmiňují (viz bod 3).
 
+## 7. Princip stavby webu: nejdřív rešerše konkurence, pak postavit líp
+
+Než se na webu cokoli postaví (stránky, texty, strukturovaná data, skryté soubory), proběhne
+**důkladná rešerše všech konkurentů**. Web se pak rovnou staví tak, aby je předběhl.
+
+### Rešerše (před stavbou)
+- Konkurenti: české a slovenské tipovací weby a sázkařské magazíny, české tipy na NHL,
+  zahraniční NHL prediktory a analytické weby (modely, xG, tipy), weby sázkových kanceláří s tipy.
+- U každého zjistit: na jaké dotazy vycházejí v Googlu, Bingu a Seznamu; jestli je zmiňují ChatGPT,
+  Perplexity, Copilot a Google AI; jaká mají strukturovaná data; robots.txt, sitemap, llms.txt;
+  stavbu stránek a URL; rychlost (Core Web Vitals); jak prokazují úspěšnost; ceny a předplatné;
+  jestli mají asistenta; slabiny a co chybí.
+- Výstup: srovnávací tabulka a seznam „co mají všichni“, „co mají nejlepší“ a „co nemá nikdo“.
+
+### Stavba (po rešerši)
+- Vzít to nejlepší od všech a udělat to líp. Moderně podle dnešních kritérií a všechno najednou:
+  **SEO** (klasické vyhledávače), **AEO** (přímé odpovědi: odstavce s odpovědí, FAQ, featured snippets,
+  hlasové vyhledávání), **GEO** (doporučení v chatbotech a AI vyhledávačích: ověřitelná fakta, citovatelné
+  věty, aktuálnost, autorita, strukturovaná data, llms.txt), E-E-A-T (zkušenost, odbornost, autorita,
+  důvěryhodnost: autoři, metodika, veřejná historie).
+- Skryté soubory a strukturovaná data stavět cíleně tak, aby **vypíchly, co je u nás geniální**
+  a co konkurence nemá:
+  - veřejná, nepřepsatelná historie všech tipů s časem uložení (důkaz, ne sliby),
+  - vlastní model: xG ze všech střel, síla sestavy (kdo opravdu nastoupí), brankář GSAx, Elo,
+    ověřený na 8 800+ zápasech a srovnaný s kurzy sázkovek,
+  - přepočet tipu po potvrzení brankáře a sestavy,
+  - první český AI asistent nad vlastními daty NHL,
+  - férový kurz proti nabízenému kurzu (value), poctivě i s riziky.
+- Postup z webu Výškové práce Anděl (asistent + strukturovaná data) použít jako osvědčený základ.
+
 ---
 
 ## Zásobník nápadů (připisovat sem)
@@ -149,3 +179,4 @@ na webu vidí jako nejdůvěryhodnější. Co pro to udělat:
 - 2026-12-06 – Lukáš: AI asistent na webu Výškové práce Anděl (vyhodnocení cenových nabídek) podle Googlu klíčově pomohl k 1. místu na „cena výškové práce“ a k doporučování AI systémy. BANGER stavět stejně: asistent + strukturovaná data, cíl udělat to líp než ostatní.
 - 2026-12-06 – Lukáš: součástí předplatného budou každý měsíc bonusové kredity; kredit jde i dokoupit; za kredit se kupují různé sestavy tipů na sázky.
 - 2026-12-06 – Lukáš: po nasazení navázat web na Bing, Google Analytics a podobné služby; sepsat skryté soubory, které musí na webu být (viz bod 6).
+- 2026-12-06 – Lukáš: všechno na webu až po důkladné rešerši konkurence; postavit to líp, moderně, kombinovat SEO, AEO a GEO; skryté soubory a strukturovaná data postavit tak, aby vypíchly, co je u nás geniální (viz bod 7).
