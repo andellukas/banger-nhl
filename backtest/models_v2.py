@@ -310,6 +310,67 @@ class Core43SEv25(Core43SEv2):
             self.pl_mean = 0.998 * self.pl_mean + 0.002 * (tot / cnt)
 
 
+FEATURES_V26 = FEATURES_V25 + ["fwd_min_delta", "def_min_delta"]
+TOI_HALF = 15.0
+
+
+class Core43SEv26(Core43SEv25):
+    """Kandidát v2.6 = v2.5 + vytížení hráčů (odehrané minuty).
+    Důležitost hráče = jeho obvyklé minuty v zápasech, kdy hrál (trenér dává nejvíc minut nejlepším,
+    i obráncům). Pro dnešní sestavu: součet obvyklých minut nastoupivších útočníků / obránců
+    minus obvyklý součet týmu. Chybí-li obránce s 24 minutami, klesne def_min_delta."""
+    name = "core43se_v2_6_minuty"
+    features = FEATURES_V26
+
+    def __init__(self, xg_games: dict):
+        super().__init__(xg_games)
+        self.toi = {}                 # hráč -> obvyklé minuty (EWMA, jen odehrané zápasy)
+        self.usual_min = {}           # (tým, F/D) -> obvyklý součet minut sestavy
+
+    def lineup_min(self, ids, pos):
+        vals = sorted((self.toi.get(p, 0.0) for p in ids), reverse=True)
+        top = vals[:12] if pos == "F" else vals[:6]
+        return sum(top) / 60.0
+
+    def _toi_sides(self, g):
+        """Kdo nastoupil (podle soupisky z boxscore) – známé před zápasem."""
+        t = (self.xg.get(g["id"]) or {}).get("toi")
+        return t
+
+    def feats(self, g):
+        base = super().feats(g)
+        if base is None:
+            return None
+        t = self._toi_sides(g)
+        if not t:
+            return base + [0.0, 0.0]
+        out = []
+        for pos in ("F", "D"):
+            h = self.lineup_min(t["h"][pos], pos)
+            a = self.lineup_min(t["a"][pos], pos)
+            uh = self.usual_min.get((g["home"], pos), h)
+            ua = self.usual_min.get((g["away"], pos), a)
+            out.append(((h - uh) - (a - ua)) / 10.0)
+        return base + out
+
+    def update(self, g):
+        super().update(g)
+        t = (self.xg.get(g["id"]) or {}).get("toi")
+        if not t:
+            return
+        a = 1 - 0.5 ** (1 / LINEUP_HALF)
+        for team, side in ((g["home"], "h"), (g["away"], "a")):
+            for pos in ("F", "D"):
+                st = self.lineup_min(t[side][pos], pos)
+                k = (team, pos)
+                self.usual_min[k] = st if k not in self.usual_min else (1 - a) * self.usual_min[k] + a * st
+        b = 1 - 0.5 ** (1 / TOI_HALF)
+        for side in ("h", "a"):
+            for pos in ("F", "D"):
+                for p, sec in t[side][pos].items():
+                    self.toi[p] = sec if p not in self.toi else (1 - b) * self.toi[p] + b * sec
+
+
 class EnsembleV2Elo:
     """Průměr kandidáta v2 a Elo (průměr modelů pomáhal v BenDelab)."""
     name = "ensemble_v2_elo"
@@ -347,7 +408,8 @@ def build_models(xg_games):
     v2 = Tracked(Core43SEv2(xg_games))
     elo = Tracked(Elo538())
     return [HomeRate(), Core43SEv10(), elo, v2, EnsembleV2Elo(v2, elo), Core43SEv22(xg_games),
-            Core43SEv23(xg_games), Core43SEv25(xg_games)]
+            Core43SEv23(xg_games), Core43SEv25(xg_games),
+            Core43SEv26(xg_games)]
 
 
 def logit(p):

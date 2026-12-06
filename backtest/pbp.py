@@ -147,3 +147,45 @@ def load_rosters(code, game_ids, get_json=E.get_json, workers=6):
             json.dump(have, f)
         print(f"rosters {code}: {len(have)} games ({len(missing)} fetched)")
     return have
+
+
+def box_toi(box: dict) -> dict | None:
+    """Boxscore -> odehrané minuty bruslařů: {"h": {"F": {id: s}, "D": {id: s}}, "a": {...}}."""
+    st = box.get("playerByGameStats") or {}
+    out = {}
+    for side, key in (("h", "homeTeam"), ("a", "awayTeam")):
+        t = st.get(key) or {}
+        out[side] = {"F": {}, "D": {}}
+        for grp, pos in (("forwards", "F"), ("defense", "D")):
+            for pl in t.get(grp) or []:
+                if pl.get("playerId") and pl.get("toi"):
+                    out[side][pos][str(pl["playerId"])] = secs(pl["toi"])
+    return out if out["h"]["F"] and out["a"]["F"] else None
+
+
+def load_toi(code, game_ids, get_json=E.get_json, workers=6):
+    """Vrátí {gameId: box_toi}; vlastní cache toi_{sezóna}.json.gz."""
+    CACHE.mkdir(parents=True, exist_ok=True)
+    path = CACHE / f"toi_{code}.json.gz"
+    have = {}
+    if path.exists():
+        with gzip.open(path, "rt", encoding="utf-8") as f:
+            have = {int(k): v for k, v in json.load(f).items()}
+    missing = [g for g in game_ids if g not in have]
+
+    def one(gid):
+        try:
+            return gid, box_toi(get_json(f"{E.NHL}/gamecenter/{gid}/boxscore"))
+        except Exception as err:
+            print(f"toi {gid}: {type(err).__name__}")
+            return gid, None
+
+    if missing:
+        with ThreadPoolExecutor(workers) as ex:
+            for gid, r in ex.map(one, missing):
+                if r:
+                    have[gid] = r
+        with gzip.open(path, "wt", encoding="utf-8") as f:
+            json.dump(have, f)
+        print(f"toi {code}: {len(have)} games ({len(missing)} fetched)")
+    return have
