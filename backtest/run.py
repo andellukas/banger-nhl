@@ -61,11 +61,11 @@ def evaluate(rows, names, test_from_code, odds):
         sel = [r for r in test if r["g"]["season"] == s]
         res["bySeason"][season_label(s)] = {n: summary([(r["p"][n], r["g"]["homeWin"]) for r in sel]) for n in names}
     base = "core43se_v1_0_nogoalie"
-    for ref in (base, "elo538"):
+    for ref in (base, "elo538", "core43se_v2_kandidat"):
         if ref not in names:
             continue
         for n in names:
-            if n not in (base, ref, "home_rate"):
+            if n not in (base, ref, "home_rate") and f"{ref} vs {n}" not in res["paired"]:
                 res["paired"][f"{n} vs {ref}"] = paired_diff([r["p"][n] for r in test], [r["p"][ref] for r in test], y)
     # trh: jen zápasy, ke kterým máme závěrečný kurz
     matched = [(r, odds.get((r["g"]["date"], r["g"]["home"], r["g"]["away"]))) for r in test]
@@ -102,6 +102,9 @@ def markdown(rep):
     if rep.get("v2Weights"):
         lines += ["", "## Naučené váhy kandidáta v2 (poslední přepočet)", ""]
         lines += [f"- {k}: {v:+.4f}" for k, v in rep["v2Weights"].items()]
+    if rep.get("v22Weights"):
+        lines += ["", "## Naučené váhy kandidáta v2.2 (poslední přepočet)", ""]
+        lines += [f"- {k}: {v:+.4f}" for k, v in rep["v22Weights"].items()]
     m = rep["result"]["market"]
     lines += ["", f"## Proti závěrečným kurzům ({m.get('matchedGames', 0)} zápasů s kurzem)", ""]
     if m.get("matchedGames"):
@@ -160,10 +163,11 @@ def main(argv=None):
         inner = getattr(m, "m", None)
         if inner is not None and getattr(inner, "coef", None):
             coef = inner.coef
+    coef22 = next((m.coef for m in models if getattr(m, "name", "") == "core43se_v2_2_kandidat"), None)
     rep = {"version": BACKTEST_VERSION, "generatedAt": datetime.now(timezone.utc).isoformat(timespec="seconds"),
            "seasonsLoaded": sorted({season_label(g["season"]) for g in games}), "gamesLoaded": len(games),
            "testSeasons": f"{args.test_from}–{args.last + 1}", "models": names, "oddsReport": odds_report,
-           "xgReport": {season_label(k): v for k, v in xg_report.items()}, "v2Weights": coef,
+           "xgReport": {season_label(k): v for k, v in xg_report.items()}, "v2Weights": coef, "v22Weights": coef22,
            "notes": ["core43se_v1_0_nogoalie = CORE 4.3 SE v1.0 bez brankáře (historická data brankářů přijdou v etapě 3)",
                      "elo538 = metodika FiveThirtyEight (K 6, domácí +50, přenos 70 %)"],
            "result": result}

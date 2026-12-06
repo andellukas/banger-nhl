@@ -29,8 +29,9 @@ FEATURES = ["elo", "ev10", "ev40", "st40", "goals40", "goalie", "b2b_home", "b2b
 
 
 class TeamForm:
-    def __init__(self):
-        self.v = {h: {} for h in HORIZONS}
+    def __init__(self, horizons=HORIZONS):
+        self.horizons = tuple(horizons)
+        self.v = {h: {} for h in self.horizons}
         self.league = {s: None for s in STATS}
 
     def get(self, h, team, stat):
@@ -39,14 +40,14 @@ class TeamForm:
     def update(self, team, vals):
         for s, x in vals.items():
             self.league[s] = x if self.league[s] is None else 0.995 * self.league[s] + 0.005 * x
-        for h in HORIZONS:
+        for h in self.horizons:
             a = 1 - 0.5 ** (1 / h)
             d = self.v[h].setdefault(team, {})
             for s, x in vals.items():
                 d[s] = x if s not in d else (1 - a) * d[s] + a * x
 
     def new_season(self):
-        for h in HORIZONS:
+        for h in self.horizons:
             for d in self.v[h].values():
                 for s in d:
                     if self.league[s] is not None:
@@ -73,6 +74,7 @@ class Goalies:
 
 class Core43SEv2:
     name = "core43se_v2_kandidat"
+    features = FEATURES
 
     def __init__(self, xg_games: dict):
         self.xg = xg_games
@@ -129,7 +131,7 @@ class Core43SEv2:
         m = LogisticRegression(C=0.5, max_iter=2000)
         m.fit(self.rows, self.ys)
         self.model = m
-        self.coef = dict(zip(["intercept"] + FEATURES, [float(m.intercept_[0])] + [float(c) for c in m.coef_[0]]))
+        self.coef = dict(zip(["intercept"] + self.features, [float(m.intercept_[0])] + [float(c) for c in m.coef_[0]]))
         self.since_fit = 0
 
     def update(self, g):
@@ -156,6 +158,44 @@ class Core43SEv2:
                 self.gk.update(gid, xga, ga, n)
         kick = E.parse(g["start"])
         self.last_start[h] = self.last_start[a] = kick
+
+
+FEATURES_V22 = FEATURES + ["ev5", "goals5", "goals10", "home_edge"]
+HOME_WINDOW = 400          # posledních N zápasů ligy pro aktuální výhodu domácích
+
+
+class Core43SEv22(Core43SEv2):
+    """Kandidát v2.2 = v2 + Petrovy prvky: krátká forma (5 zápasů), forma z gólů na 10 zápasů
+    a aktuální výhoda domácího prostředí v lize (podíl výher domácích za posledních 400 zápasů)."""
+    name = "core43se_v2_2_kandidat"
+    features = FEATURES_V22
+
+    def __init__(self, xg_games: dict):
+        super().__init__(xg_games)
+        self.form = TeamForm((5, 10, 40))
+        self.home_hist = []
+
+    def feats(self, g):
+        base = super().feats(g)
+        if base is None:
+            return None
+        h, a, F = g["home"], g["away"], self.form
+
+        def net(team, hz, f, ag):
+            return F.get(hz, team, f) - F.get(hz, team, ag)
+
+        hw = self.home_hist[-HOME_WINDOW:]
+        edge = (sum(hw) / len(hw) - 0.535) if len(hw) >= 100 else 0.0
+        return base + [
+            net(h, 5, "ev_xgf", "ev_xga") - net(a, 5, "ev_xgf", "ev_xga"),
+            net(h, 5, "gf", "ga") - net(a, 5, "gf", "ga"),
+            net(h, 10, "gf", "ga") - net(a, 10, "gf", "ga"),
+            edge * 10,
+        ]
+
+    def update(self, g):
+        super().update(g)
+        self.home_hist.append(g["homeWin"])
 
 
 class EnsembleV2Elo:
@@ -194,7 +234,7 @@ def build_models(xg_games):
     from .models import Core43SEv10, HomeRate
     v2 = Tracked(Core43SEv2(xg_games))
     elo = Tracked(Elo538())
-    return [HomeRate(), Core43SEv10(), elo, v2, EnsembleV2Elo(v2, elo)]
+    return [HomeRate(), Core43SEv10(), elo, v2, EnsembleV2Elo(v2, elo), Core43SEv22(xg_games)]
 
 
 def logit(p):
