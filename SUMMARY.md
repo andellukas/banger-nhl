@@ -1,6 +1,6 @@
 # Zpětný test BANGER – backtest-v2
 
-Vytvořeno 2026-12-06T16:51:12+00:00. Zápasy základní části 2019–2027, walk-forward (každá predikce jen z dřívějších dat).
+Vytvořeno 2026-12-06T17:00:17+00:00. Zápasy základní části 2019–2027, walk-forward (každá predikce jen z dřívějších dat).
 
 Log-loss: nižší = lepší (hod mincí 0,693). Úspěšnost = trefený vítěz.
 
