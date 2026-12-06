@@ -1,0 +1,436 @@
+{
+ "version": "backtest-v1",
+ "generatedAt": "2026-12-06T16:37:06+00:00",
+ "seasonsLoaded": [
+  "2015-16",
+  "2016-17",
+  "2017-18",
+  "2018-19",
+  "2019-20",
+  "2020-21",
+  "2021-22",
+  "2022-23",
+  "2023-24",
+  "2024-25",
+  "2025-26",
+  "2026-27"
+ ],
+ "gamesLoaded": 13987,
+ "testSeasons": "2016–2027",
+ "models": [
+  "home_rate",
+  "core43se_v1_0_nogoalie",
+  "elo538"
+ ],
+ "oddsReport": {
+  "2015-16": 0,
+  "2016-17": 0,
+  "2017-18": 0,
+  "2018-19": 0,
+  "2019-20": 0,
+  "2020-21": 0,
+  "2021-22": 0,
+  "2022-23": 0,
+  "2023-24": 0,
+  "2024-25": 0,
+  "2025-26": 0,
+  "2026-27": 0
+ },
+ "notes": [
+  "core43se_v1_0_nogoalie = CORE 4.3 SE v1.0 bez brankáře (historická data brankářů přijdou v etapě 3)",
+  "elo538 = metodika FiveThirtyEight (K 6, domácí +50, přenos 70 %)"
+ ],
+ "result": {
+  "overall": {
+   "home_rate": {
+    "games": 12547,
+    "logLoss": 0.69004,
+    "brier": 0.24845,
+    "accuracy": 0.54
+   },
+   "core43se_v1_0_nogoalie": {
+    "games": 12547,
+    "logLoss": 0.68038,
+    "brier": 0.24342,
+    "accuracy": 0.5706
+   },
+   "elo538": {
+    "games": 12547,
+    "logLoss": 0.67105,
+    "brier": 0.23921,
+    "accuracy": 0.5842
+   }
+  },
+  "bySeason": {
+   "2016-17": {
+    "home_rate": {
+     "games": 1212,
+     "logLoss": 0.68766,
+     "brier": 0.24726,
+     "accuracy": 0.5561
+    },
+    "core43se_v1_0_nogoalie": {
+     "games": 1212,
+     "logLoss": 0.68417,
+     "brier": 0.24537,
+     "accuracy": 0.5536
+    },
+    "elo538": {
+     "games": 1212,
+     "logLoss": 0.67266,
+     "brier": 0.23998,
+     "accuracy": 0.5751
+    }
+   },
+   "2017-18": {
+    "home_rate": {
+     "games": 1253,
+     "logLoss": 0.68588,
+     "brier": 0.24637,
+     "accuracy": 0.5626
+    },
+    "core43se_v1_0_nogoalie": {
+     "games": 1253,
+     "logLoss": 0.68328,
+     "brier": 0.24483,
+     "accuracy": 0.5802
+    },
+    "elo538": {
+     "games": 1253,
+     "logLoss": 0.67111,
+     "brier": 0.23909,
+     "accuracy": 0.581
+    }
+   },
+   "2018-19": {
+    "home_rate": {
+     "games": 1254,
+     "logLoss": 0.69069,
+     "brier": 0.24877,
+     "accuracy": 0.5375
+    },
+    "core43se_v1_0_nogoalie": {
+     "games": 1254,
+     "logLoss": 0.68885,
+     "brier": 0.2477,
+     "accuracy": 0.5447
+    },
+    "elo538": {
+     "games": 1254,
+     "logLoss": 0.68013,
+     "brier": 0.24357,
+     "accuracy": 0.5774
+    }
+   },
+   "2019-20": {
+    "home_rate": {
+     "games": 1064,
+     "logLoss": 0.69158,
+     "brier": 0.24922,
+     "accuracy": 0.532
+    },
+    "core43se_v1_0_nogoalie": {
+     "games": 1064,
+     "logLoss": 0.6893,
+     "brier": 0.24771,
+     "accuracy": 0.5451
+    },
+    "elo538": {
+     "games": 1064,
+     "logLoss": 0.68211,
+     "brier": 0.24469,
+     "accuracy": 0.547
+    }
+   },
+   "2020-21": {
+    "home_rate": {
+     "games": 851,
+     "logLoss": 0.6912,
+     "brier": 0.24903,
+     "accuracy": 0.5335
+    },
+    "core43se_v1_0_nogoalie": {
+     "games": 851,
+     "logLoss": 0.68298,
+     "brier": 0.24368,
+     "accuracy": 0.5687
+    },
+    "elo538": {
+     "games": 851,
+     "logLoss": 0.6641,
+     "brier": 0.23583,
+     "accuracy": 0.5993
+    }
+   },
+   "2021-22": {
+    "home_rate": {
+     "games": 1289,
+     "logLoss": 0.6911,
+     "brier": 0.24898,
+     "accuracy": 0.5337
+    },
+    "core43se_v1_0_nogoalie": {
+     "games": 1289,
+     "logLoss": 0.65973,
+     "brier": 0.23362,
+     "accuracy": 0.6268
+    },
+    "elo538": {
+     "games": 1289,
+     "logLoss": 0.6541,
+     "brier": 0.23091,
+     "accuracy": 0.6268
+    }
+   },
+   "2022-23": {
+    "home_rate": {
+     "games": 1293,
+     "logLoss": 0.69322,
+     "brier": 0.25003,
+     "accuracy": 0.5205
+    },
+    "core43se_v1_0_nogoalie": {
+     "games": 1293,
+     "logLoss": 0.66951,
+     "brier": 0.23841,
+     "accuracy": 0.5862
+    },
+    "elo538": {
+     "games": 1293,
+     "logLoss": 0.66513,
+     "brier": 0.23643,
+     "accuracy": 0.6025
+    }
+   },
+   "2023-24": {
+    "home_rate": {
+     "games": 1293,
+     "logLoss": 0.69002,
+     "brier": 0.24844,
+     "accuracy": 0.5398
+    },
+    "core43se_v1_0_nogoalie": {
+     "games": 1293,
+     "logLoss": 0.67637,
+     "brier": 0.24157,
+     "accuracy": 0.5901
+    },
+    "elo538": {
+     "games": 1293,
+     "logLoss": 0.66309,
+     "brier": 0.23553,
+     "accuracy": 0.6009
+    }
+   },
+   "2024-25": {
+    "home_rate": {
+     "games": 1292,
+     "logLoss": 0.68563,
+     "brier": 0.24625,
+     "accuracy": 0.5666
+    },
+    "core43se_v1_0_nogoalie": {
+     "games": 1292,
+     "logLoss": 0.67843,
+     "brier": 0.24267,
+     "accuracy": 0.5619
+    },
+    "elo538": {
+     "games": 1292,
+     "logLoss": 0.6648,
+     "brier": 0.23619,
+     "accuracy": 0.5921
+    }
+   },
+   "2025-26": {
+    "home_rate": {
+     "games": 1292,
+     "logLoss": 0.69276,
+     "brier": 0.2498,
+     "accuracy": 0.5232
+    },
+    "core43se_v1_0_nogoalie": {
+     "games": 1292,
+     "logLoss": 0.69196,
+     "brier": 0.24882,
+     "accuracy": 0.5464
+    },
+    "elo538": {
+     "games": 1292,
+     "logLoss": 0.69319,
+     "brier": 0.24988,
+     "accuracy": 0.5402
+    }
+   },
+   "2026-27": {
+    "home_rate": {
+     "games": 454,
+     "logLoss": 0.6932,
+     "brier": 0.25003,
+     "accuracy": 0.5198
+    },
+    "core43se_v1_0_nogoalie": {
+     "games": 454,
+     "logLoss": 0.68684,
+     "brier": 0.2462,
+     "accuracy": 0.5573
+    },
+    "elo538": {
+     "games": 454,
+     "logLoss": 0.67099,
+     "brier": 0.23923,
+     "accuracy": 0.5771
+    }
+   }
+  },
+  "calibration": {
+   "home_rate": [
+    {
+     "from": 0.5,
+     "to": 0.6,
+     "games": 12547,
+     "predicted": 0.5432,
+     "actual": 0.54
+    }
+   ],
+   "core43se_v1_0_nogoalie": [
+    {
+     "from": 0.0,
+     "to": 0.1,
+     "games": 9,
+     "predicted": 0.0742,
+     "actual": 0.5556
+    },
+    {
+     "from": 0.1,
+     "to": 0.2,
+     "games": 24,
+     "predicted": 0.1515,
+     "actual": 0.2917
+    },
+    {
+     "from": 0.2,
+     "to": 0.3,
+     "games": 117,
+     "predicted": 0.2639,
+     "actual": 0.5043
+    },
+    {
+     "from": 0.3,
+     "to": 0.4,
+     "games": 850,
+     "predicted": 0.366,
+     "actual": 0.4047
+    },
+    {
+     "from": 0.4,
+     "to": 0.5,
+     "games": 4059,
+     "predicted": 0.4583,
+     "actual": 0.4738
+    },
+    {
+     "from": 0.5,
+     "to": 0.6,
+     "games": 5342,
+     "predicted": 0.5459,
+     "actual": 0.5593
+    },
+    {
+     "from": 0.6,
+     "to": 0.7,
+     "games": 1872,
+     "predicted": 0.636,
+     "actual": 0.6688
+    },
+    {
+     "from": 0.7,
+     "to": 0.8,
+     "games": 223,
+     "predicted": 0.7316,
+     "actual": 0.722
+    },
+    {
+     "from": 0.8,
+     "to": 0.9,
+     "games": 42,
+     "predicted": 0.8394,
+     "actual": 0.6905
+    },
+    {
+     "from": 0.9,
+     "to": 1.0,
+     "games": 9,
+     "predicted": 0.9333,
+     "actual": 0.8889
+    }
+   ],
+   "elo538": [
+    {
+     "from": 0.2,
+     "to": 0.3,
+     "games": 19,
+     "predicted": 0.285,
+     "actual": 0.2632
+    },
+    {
+     "from": 0.3,
+     "to": 0.4,
+     "games": 425,
+     "predicted": 0.3697,
+     "actual": 0.36
+    },
+    {
+     "from": 0.4,
+     "to": 0.5,
+     "games": 2262,
+     "predicted": 0.4604,
+     "actual": 0.4058
+    },
+    {
+     "from": 0.5,
+     "to": 0.6,
+     "games": 5172,
+     "predicted": 0.5532,
+     "actual": 0.5236
+    },
+    {
+     "from": 0.6,
+     "to": 0.7,
+     "games": 3801,
+     "predicted": 0.6418,
+     "actual": 0.6193
+    },
+    {
+     "from": 0.7,
+     "to": 0.8,
+     "games": 853,
+     "predicted": 0.7313,
+     "actual": 0.7351
+    },
+    {
+     "from": 0.8,
+     "to": 0.9,
+     "games": 15,
+     "predicted": 0.8125,
+     "actual": 0.7333
+    }
+   ]
+  },
+  "paired": {
+   "home_rate vs core43se_v1_0_nogoalie": {
+    "diff": 0.00966,
+    "low": 0.00635,
+    "high": 0.01343
+   },
+   "elo538 vs core43se_v1_0_nogoalie": {
+    "diff": -0.00934,
+    "low": -0.01253,
+    "high": -0.00592
+   }
+  },
+  "market": {
+   "matchedGames": 0
+  }
+ }
+}
