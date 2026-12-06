@@ -1,0 +1,131 @@
+"""python -m backtest.run [--first 2015] [--last 2026] [--test-from 2016]
+
+Walk-forward: všechny modely projdou zápasy chronologicky, každý zápas se předpoví
+jen z dřívějších dat a teprve potom se model dozví výsledek.
+Výstup: backtest/results/summary.json + SUMMARY.md (česky).
+"""
+from __future__ import annotations
+
+import argparse
+import json
+from datetime import datetime, timezone
+from pathlib import Path
+
+from . import BACKTEST_VERSION
+from .history import load_seasons, season_code
+from .metrics import betting, calibration, paired_diff, summary
+from .models import MODELS
+from .odds import load_odds
+
+OUT = Path(__file__).resolve().parent / "results"
+
+
+def season_label(code):
+    s = str(code)
+    return f"{s[:4]}-{s[6:]}"
+
+
+def walk(games, models):
+    """Vrátí řádky {game, preds{model: p}} pro každý zápas."""
+    rows = []
+    for g in games:
+        preds = {m.name: m.predict(g) for m in models}
+        rows.append({"g": g, "p": preds})
+        for m in models:
+            m.update(g)
+    return rows
+
+
+def evaluate(rows, names, test_from_code, odds):
+    test = [r for r in rows if r["g"]["season"] >= test_from_code and all(r["p"][n] is not None for n in names)]
+    res = {"overall": {}, "bySeason": {}, "calibration": {}, "paired": {}, "market": {}}
+    y = [r["g"]["homeWin"] for r in test]
+    for n in names:
+        pairs = [(r["p"][n], r["g"]["homeWin"]) for r in test]
+        res["overall"][n] = summary(pairs)
+        res["calibration"][n] = calibration(pairs)
+    for s in sorted({r["g"]["season"] for r in test}):
+        sel = [r for r in test if r["g"]["season"] == s]
+        res["bySeason"][season_label(s)] = {n: summary([(r["p"][n], r["g"]["homeWin"]) for r in sel]) for n in names}
+    base = "core43se_v1_0_nogoalie"
+    for n in names:
+        if n != base:
+            res["paired"][f"{n} vs {base}"] = paired_diff([r["p"][n] for r in test], [r["p"][base] for r in test], y)
+    # trh: jen zápasy, ke kterým máme závěrečný kurz
+    matched = [(r, odds.get((r["g"]["date"], r["g"]["home"], r["g"]["away"]))) for r in test]
+    matched = [(r, o) for r, o in matched if o]
+    res["market"]["matchedGames"] = len(matched)
+    if matched:
+        res["market"]["market"] = summary([(o["pHome"], r["g"]["homeWin"]) for r, o in matched])
+        res["market"]["avgVig"] = round(sum(o["vig"] for _, o in matched) / len(matched), 4)
+        for n in names:
+            res["market"][n] = summary([(r["p"][n], r["g"]["homeWin"]) for r, _ in matched])
+            res["market"][f"{n} betting"] = betting(
+                [(r["p"][n], o["pHome"], o["decHome"], o["decAway"], r["g"]["homeWin"]) for r, o in matched])
+    return res
+
+
+def markdown(rep):
+    names = rep["models"]
+    lines = [f"# Zpětný test BANGER – {rep['version']}", "",
+             f"Vytvořeno {rep['generatedAt']}. Zápasy základní části {rep['testSeasons']}, walk-forward "
+             "(každá predikce jen z dřívějších dat).", "",
+             "Log-loss: nižší = lepší (hod mincí 0,693). Úspěšnost = trefený vítěz.", "",
+             "## Celkově", "", "| Model | Zápasy | Log-loss | Brier | Úspěšnost |", "|---|---|---|---|---|"]
+    for n in names:
+        o = rep["result"]["overall"][n]
+        lines.append(f"| {n} | {o['games']} | {o['logLoss']} | {o['brier']} | {o['accuracy']*100:.1f} % |")
+    lines += ["", "## Párové srovnání se současným CORE 4.3 SE (záporné = lepší)", ""]
+    for k, v in rep["result"]["paired"].items():
+        lines.append(f"- {k}: {v['diff']} (95 %: {v['low']} až {v['high']})")
+    m = rep["result"]["market"]
+    lines += ["", f"## Proti závěrečným kurzům ({m.get('matchedGames', 0)} zápasů s kurzem)", ""]
+    if m.get("matchedGames"):
+        mk = m["market"]
+        lines.append(f"- Trh (bez marže): log-loss {mk['logLoss']}, úspěšnost {mk['accuracy']*100:.1f} %, průměrná marže {m['avgVig']*100:.1f} %")
+        for n in names:
+            o = m[n]
+            lines.append(f"- {n}: log-loss {o['logLoss']}, úspěšnost {o['accuracy']*100:.1f} %")
+        lines += ["", "### Simulace sázek (1 jednotka, závěrečný kurz)", "",
+                  "| Model | Min. výhoda | Sázek | Úspěšnost | Zisk (j.) | ROI |", "|---|---|---|---|---|---|"]
+        for n in names:
+            for b in m[f"{n} betting"]:
+                roi = f"{b['roi']*100:.1f} %" if b["roi"] is not None else "–"
+                hit = f"{b['hitRate']*100:.1f} %" if b["hitRate"] is not None else "–"
+                lines.append(f"| {n} | {b['edgeMin']*100:.0f} % | {b['bets']} | {hit} | {b['profitUnits']} | {roi} |")
+    else:
+        lines.append("Historické kurzy se nepodařilo stáhnout – viz oddsReport v summary.json.")
+    lines += ["", "## Po sezónách (log-loss / úspěšnost)", "", "| Sezóna | " + " | ".join(names) + " |",
+              "|---|" + "---|" * len(names)]
+    for s, d in rep["result"]["bySeason"].items():
+        lines.append(f"| {s} | " + " | ".join(f"{d[n]['logLoss']} / {d[n]['accuracy']*100:.1f} %" for n in names) + " |")
+    return "\n".join(lines) + "\n"
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--first", type=int, default=2015)
+    ap.add_argument("--last", type=int, default=2026)
+    ap.add_argument("--test-from", type=int, default=2016)
+    args = ap.parse_args(argv)
+    games = load_seasons(args.first, args.last)
+    models = [M() for M in MODELS]
+    names = [m.name for m in models]
+    rows = walk(games, models)
+    odds, odds_report = load_odds(args.first, args.last)
+    result = evaluate(rows, names, season_code(args.test_from), odds)
+    rep = {"version": BACKTEST_VERSION, "generatedAt": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+           "seasonsLoaded": sorted({season_label(g["season"]) for g in games}), "gamesLoaded": len(games),
+           "testSeasons": f"{args.test_from}–{args.last + 1}", "models": names, "oddsReport": odds_report,
+           "notes": ["core43se_v1_0_nogoalie = CORE 4.3 SE v1.0 bez brankáře (historická data brankářů přijdou v etapě 3)",
+                     "elo538 = metodika FiveThirtyEight (K 6, domácí +50, přenos 70 %)"],
+           "result": result}
+    OUT.mkdir(parents=True, exist_ok=True)
+    (OUT / "summary.json").write_text(json.dumps(rep, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    (OUT / "SUMMARY.md").write_text(markdown(rep), encoding="utf-8")
+    print(markdown(rep))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

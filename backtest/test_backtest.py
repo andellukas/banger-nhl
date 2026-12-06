@@ -1,0 +1,113 @@
+"""python -m unittest backtest.test_backtest"""
+import random
+import unittest
+from datetime import datetime, timedelta, timezone
+
+from core43se import engine as E
+
+from .history import normalise
+from .metrics import betting, logloss, summary
+from .models import Core43SEv10, Elo538, HomeRate
+from .odds import american_to_dec, parse_sbr
+from .run import evaluate, walk
+
+TEAMS = ["AAA", "BBB", "CCC", "DDD", "EEE", "FFF"]
+
+
+def fake_season(season=20232024, n=240, seed=1):
+    rnd = random.Random(seed)
+    start = datetime(2023, 10, 10, 23, tzinfo=timezone.utc)
+    out = []
+    for i in range(n):
+        h, a = rnd.sample(TEAMS, 2)
+        hs, as_ = rnd.randint(0, 6), rnd.randint(0, 6)
+        period = "REG"
+        if hs == as_:
+            period = rnd.choice(["OT", "SO"])
+            hs += 1
+        t = start + timedelta(hours=10 * i)
+        out.append({"id": season * 10 + i, "gameType": 2, "gameState": "OFF", "season": season,
+                    "startTimeUTC": t.isoformat().replace("+00:00", "Z"),
+                    "homeTeam": {"abbrev": h, "score": hs}, "awayTeam": {"abbrev": a, "score": as_},
+                    "gameOutcome": {"lastPeriodType": period}})
+    return out
+
+
+class TestBacktest(unittest.TestCase):
+    def setUp(self):
+        self.games = normalise(fake_season())
+
+    def test_no_future_leak(self):
+        """Změna výsledků od zápasu k dál nesmí změnit predikci zápasu k ani dřívějších."""
+        k = 150
+        base = walk(self.games, [Core43SEv10(), Elo538(), HomeRate()])
+        changed = [dict(g) for g in self.games]
+        for g in changed[k:]:
+            g["homeScore"], g["awayScore"] = g["awayScore"], g["homeScore"]
+            g["homeGoals"], g["awayGoals"] = g["awayGoals"], g["homeGoals"]
+            g["homeWin"] = 1 - g["homeWin"]
+        other = walk(changed, [Core43SEv10(), Elo538(), HomeRate()])
+        for i in range(k + 1):
+            self.assertEqual(base[i]["p"], other[i]["p"])
+
+    def test_core_matches_engine(self):
+        """Replika dává stejná čísla jako živý engine se stejnými vstupy."""
+        m = Core43SEv10()
+        raw = fake_season()
+        for g in self.games[:100]:
+            m.update(g)
+        g = self.games[100]
+        p = m.predict(g)
+        # nezávislý výpočet přes engine z API-tvaru dat
+        before = [x for x in raw if x["startTimeUTC"] < g["start"]]
+        st = {}
+        for x in normalise(before):
+            for t, gf, ga in ((x["home"], x["homeGoals"], x["awayGoals"]), (x["away"], x["awayGoals"], x["homeGoals"])):
+                s = st.setdefault(t, {"gp": 0, "gf": 0, "ga": 0})
+                s["gp"] += 1
+                s["gf"] += gf
+                s["ga"] += ga
+        kick = E.parse(g["start"])
+        sched = {t: [x for x in before if t in (x["homeTeam"]["abbrev"], x["awayTeam"]["abbrev"])] for t in TEAMS}
+        rh, ra = E.recent_profile(sched[g["home"]], g["home"], kick), E.recent_profile(sched[g["away"]], g["away"], kick)
+        la, lh, _ = E.base_lambdas(g["home"], g["away"], st, rh, ra)
+        b2b = {t: bool(E.last_game_start(sched[t], kick) and (kick - E.last_game_start(sched[t], kick)).total_seconds() / 3600 < E.B2B_HOURS)
+               for t in (g["home"], g["away"])}
+        la2, lh2 = E.core43_lambdas(la, lh, None, None, b2b[g["away"]], b2b[g["home"]])
+        self.assertAlmostEqual(p, E.outcome(la2, lh2)["winHome"], places=6)
+
+    def test_elo_zero_sum_and_carry(self):
+        m = Elo538()
+        for g in self.games:
+            m.update(g)
+        self.assertAlmostEqual(sum(m.r.values()) / len(m.r), 1505, places=6)
+        g = dict(self.games[0], season=20242025)
+        m.predict(g)
+        self.assertTrue(all(abs(v - 1505) < 60 for v in m.r.values()))
+
+    def test_odds_parsing(self):
+        self.assertAlmostEqual(american_to_dec(-150), 1 + 100 / 150)
+        self.assertAlmostEqual(american_to_dec(130), 2.3)
+        rows = [{"Date": 1012, "VH": "V", "Team": "NYRangers", "Close": 120},
+                {"Date": 1012, "VH": "H", "Team": "Tampa Bay", "Close": -140}]
+        odds = parse_sbr(rows, 2023)
+        o = odds[("2023-10-12", "TBL", "NYR")]
+        self.assertTrue(0.55 < o["pHome"] < 0.58 and 0 < o["vig"] < 0.05)
+
+    def test_betting_and_metrics(self):
+        rows = [(0.70, 0.60, 1.6, 2.4, 1), (0.40, 0.55, 1.75, 2.1, 1)]
+        b = betting(rows, thresholds=(0.05,))[0]
+        self.assertEqual(b["bets"], 2)
+        self.assertAlmostEqual(b["profitUnits"], 0.6 - 1, places=6)
+        self.assertAlmostEqual(logloss(0.5, 1), 0.693147, places=5)
+        self.assertEqual(summary([(0.6, 1), (0.6, 0)])["accuracy"], 0.5)
+
+    def test_evaluate_runs(self):
+        models = [HomeRate(), Core43SEv10(), Elo538()]
+        rows = walk(self.games, models)
+        res = evaluate(rows, [m.name for m in models], 20232024, {})
+        self.assertGreater(res["overall"]["elo538"]["games"], 100)
+
+
+if __name__ == "__main__":
+    unittest.main()

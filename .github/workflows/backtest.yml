@@ -1,0 +1,69 @@
+name: BANGER backtest
+
+# Ruční zpětný test modelů na historii NHL (nemění živý web ani archiv).
+# Výsledky se ukládají na samostatnou větev `backtest-results`.
+on:
+  workflow_dispatch:
+    inputs:
+      first:
+        description: "První sezóna (rok začátku)"
+        default: "2015"
+      last:
+        description: "Poslední sezóna (rok začátku)"
+        default: "2026"
+      test_from:
+        description: "Hodnotit od sezóny"
+        default: "2016"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: banger-backtest
+  cancel-in-progress: false
+
+jobs:
+  backtest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install
+        run: pip install -q pandas openpyxl xlrd lxml
+
+      - name: Restore data cache
+        uses: actions/cache@v4
+        with:
+          path: backtest/cache
+          key: backtest-data-${{ github.run_id }}
+          restore-keys: backtest-data-
+
+      - name: Tests
+        run: python -m unittest -q backtest.test_backtest
+
+      - name: Backtest
+        run: python -m backtest.run --first "${{ inputs.first }}" --last "${{ inputs.last }}" --test-from "${{ inputs.test_from }}"
+
+      - name: Publish results to branch backtest-results
+        run: |
+          set -e
+          mkdir -p /tmp/out && cp backtest/results/* /tmp/out/
+          git config user.name "Lukáš Anděl"
+          git config user.email "info@vyskovepraceandel.cz"
+          if git fetch -q --depth 1 origin backtest-results; then
+            git checkout -q -B backtest-results FETCH_HEAD
+          else
+            git checkout -q --orphan backtest-results && git rm -rqf .
+          fi
+          mkdir -p runs/${{ github.run_number }}
+          cp /tmp/out/* runs/${{ github.run_number }}/ && cp /tmp/out/* .
+          git add -A runs summary.json SUMMARY.md
+          git commit -q -m "Backtest run ${{ github.run_number }}" || echo "no changes"
+          git push -q origin backtest-results
