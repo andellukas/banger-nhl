@@ -185,9 +185,50 @@ def parse_espn_summary(data):
     return teams, None
 
 
+# Sázkovky s dvoucestným kurzem (vítěz včetně prodloužení). Bet365, Unibet, DraftKings aj. mají v ESPN
+# u starších zápasů kurz na 60 minut s remízou – ty vyřadí kontrola marže.
+CORE_BOOKS = ["ESPN BET", "Caesars Sportsbook (New Jersey)", "Caesars Sportsbook", "Caesars",
+              "Caesars Sportsbook (Colorado)", "MGM", "BetfairSportsbook", "Westgate", "SugarHouse"]
+CORE_MAX_VIG = 0.08
+
+
+def _core_side(side):
+    """Kurz strany z ESPN core API: přednost má závěrečný (close), jinak poslední známý."""
+    side = side or {}
+    close = ((side.get("close") or {}).get("moneyLine") or {})
+    for v in (close.get("american"), side.get("moneyLine")):
+        if v in (None, "", "OFF"):
+            continue
+        if str(v).upper() == "EVEN":
+            return 2.0
+        d = american_to_dec(v)
+        if d:
+            return d
+    return None
+
+
+def parse_espn_core(data):
+    """ESPN core API /events/{id}/competitions/{id}/odds -> kurz první vhodné sázkovky podle CORE_BOOKS."""
+    items = {}
+    for it in data.get("items") or []:
+        name = (it.get("provider") or {}).get("name", "")
+        if name and "live" not in name.lower():
+            items.setdefault(name, it)
+    for book in CORE_BOOKS:
+        it = items.get(book)
+        if not it:
+            continue
+        dh, da = _core_side(it.get("homeTeamOdds")), _core_side(it.get("awayTeamOdds"))
+        if dh and da:
+            p, vig = no_vig(dh, da)
+            if 0 < vig < CORE_MAX_VIG:
+                return {"pHome": p, "decHome": dh, "decAway": da, "vig": vig, "source": "espn-core:" + book}
+    return None
+
+
 def load_espn_season(y0, days):
     CACHE.mkdir(parents=True, exist_ok=True)
-    path = CACHE / f"odds_espn_{y0}.json"
+    path = CACHE / f"odds_espn2_{y0}.json"
     if path.exists():
         raw = json.loads(path.read_text(encoding="utf-8"))
         return {tuple(k.split("|")): v for k, v in raw.items()}
@@ -210,15 +251,26 @@ def load_espn_season(y0, days):
         try:
             teams, o = parse_espn_summary(json.loads(_get(
                 f"https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/summary?event={eid}", tries=2, pause=3)))
-            return (day, teams.get("home"), teams.get("away")), o
         except Exception:
             return None, None
+        if o is None:
+            try:
+                o = parse_espn_core(json.loads(_get(
+                    f"https://sports.core.api.espn.com/v2/sports/hockey/leagues/nhl/events/{eid}/competitions/{eid}/odds",
+                    tries=2, pause=3)))
+            except Exception:
+                o = None
+        return (day, teams.get("home"), teams.get("away")), o
 
     todo = [e for e in events if e[1]]
     with ThreadPoolExecutor(6) as ex:
         for key, o in ex.map(one, todo):
             if key and o and key not in out:
                 out[key] = o
+    src = {}
+    for v in out.values():
+        src[v["source"]] = src.get(v["source"], 0) + 1
+    print(f"ESPN {y0} sources: {src}")
     print(f"ESPN {y0}: {len(out)} games with odds, {len(todo)} events, {errors} day errors")
     if out:
         path.write_text(json.dumps({"|".join(k): v for k, v in out.items()}), encoding="utf-8")
@@ -232,7 +284,7 @@ def load_odds(first, last, game_days=None):
         label = f"{y0}-{str(y0 + 1)[-2:]}"
         got = load_sbr_season(y0) if y0 <= 2022 else {}
         espn = {}
-        if game_days and y0 >= 2021:
+        if game_days and y0 >= 2020:
             espn = load_espn_season(y0, game_days.get(y0, set()))
         merged = {**espn, **got}                     # SBR (Internet Archive) má přednost
         report[label] = {"sbr": len(got), "espn": len(espn), "used": len(merged)}

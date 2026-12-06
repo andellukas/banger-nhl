@@ -7,6 +7,7 @@ brankář z GSAx, kandidát CORE 4.3 SE v2 s vahami učenými z dat a průměr v
 backtest-v2.1: navíc games.csv s predikcí každého modelu pro každý zápas (srovnání s Petrovým archivem).
 backtest-v2.2: kandidát v2.2 = v2 + krátká forma (5 zápasů), góly na 10 zápasů a aktuální výhoda domácích.
 backtest-v2.3: kandidát v2.3 = v2 + párování herních stylů 5 na 5 (objem, nebezpečné šance, rychlé útoky, kvalita).
+backtest-v2.4: kurzy navíc z ESPN core API (Caesars, MGM, ESPN BET…) pro sezóny od 2020-21.
 Nic z tohoto balíčku nemění živou predikci ani archiv.
 """
-BACKTEST_VERSION = "backtest-v2.3"
+BACKTEST_VERSION = "backtest-v2.4"
