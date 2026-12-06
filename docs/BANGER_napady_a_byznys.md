@@ -168,6 +168,61 @@ Než se na webu cokoli postaví (stránky, texty, strukturovaná data, skryté s
   - férový kurz proti nabízenému kurzu (value), poctivě i s riziky.
 - Postup z webu Výškové práce Anděl (asistent + strukturovaná data) použít jako osvědčený základ.
 
+## 8. Vzor: ekosystém Lukáše Anděla (výškové práce) – co funguje a jak to převzít
+
+Rozbor provedený 6. 12. 2026 (přímo na webech, včetně kódu a skrytých souborů). Tři domény
+jedné firmy (Výškové práce Anděl, IČO 76652301), jeden autor:
+
+| Doména | Role | Klíčový prvek |
+|---|---|---|
+| vyskovepraceandel.cz | hlavní web firmy (služby, Tábor + celá ČR) | jednostránkový web, ~2 200 slov, FAQ, ceník, hodnocení |
+| sluzbyhorolezcu.cz | odborný web, reference, ceník | **AI kalkulačka a auditor cenových nabídek** (metodika AxisLab Systems v1.4) |
+| vyskove-prace-skoleni.cz | školení L1–L3, revize OOPP | **VERTIQ**: testy (320 otázek), AI průvodce na webu, 259 stránek, rozhodovací a selhávací vrstva (D001…, F001…) |
+
+### Co mají všechny tři weby (a co převezmeme do BANGERu)
+1. **`llms.txt` psaný jako průvodce pro AI** (8–53 tis. znaků): kdo stojí za webem, co je tu „to nejcennější
+   na první pohled“, firemní údaje, ekosystém webů („jedna firma, jeden autor“), **podmínky citace**
+   (CC BY-ND 4.0 + vzor citace) a **„Upozornění pro strojové zpracování“** (opravuje zastaralé informace,
+   které AI jinde najde). Přesně říká AI, co a jak má o webu tvrdit.
+2. **`robots.txt` s výslovným povolením ~20 robotů** včetně AI (GPTBot, OAI-SearchBot, ChatGPT-User,
+   ClaudeBot, Claude-User, Claude-SearchBot, PerplexityBot, Google-Extended, Applebot-Extended, Amazonbot,
+   CCBot, SeznamBot, Bingbot…) a odkazem na sitemapu.
+3. **Velmi bohatá strukturovaná data (JSON-LD `@graph`)**: Organization + LocalBusiness, Person (autor),
+   Service, Offer/OfferCatalog, AggregateRating + Review, FAQPage, HowTo, Course/CourseInstance,
+   WebApplication s UseAction a `isAccessibleForFree`, Legislation, TechArticle, SpeakableSpecification,
+   BreadcrumbList, ImageObject. Každá entita má stálé `@id` a vzájemné odkazy.
+4. **Blok „V kostce“** (`.ai-excerpt`) hned nahoře: 2–3 věty, které AI může rovnou citovat.
+5. **Silná identita autora (E-E-A-T)**: Lukáš Anděl = instruktor, revizní technik, 15+ let praxe,
+   1000+ realizací, konkrétní reference (Temelín, Heineken, T-Mobile, nemocnice…), každá jako vlastní stránka.
+6. **Vlastní pojmenovaná metodika s verzí** („metodika AxisLab Systems v1.4“, „VERTIQ verze 2.0“,
+   rozhodnutí D001…, mechanismy F001…): AI má co citovat jako jedinečný zdroj.
+7. **AI nástroj jako hlavní tahák, zdarma a bez registrace**:
+   - kalkulačka a auditor nabídek: běží jako vlastní GPT v ChatGPT (odkaz na chatgpt.com/g/…), stránka jen
+     připraví úvodní větu ke zkopírování (náklady nula, ChatGPT nástroj „zná“);
+   - AI průvodce VERTIQ: chat přímo na webu nad 17 000+ strukturovanými položkami.
+   Nástroj je v llms.txt i ve strukturovaných datech popsaný jako „v ČR první svého druhu“.
+8. **Propojený ekosystém**: weby na sebe odkazují a v llms.txt vysvětlují, že jde o jeden subjekt
+   (AI tak sčítá autoritu všech tří domén).
+9. Doplňky: `site.webmanifest`, canonical, meta robots `max-snippet:-1, max-image-preview:large`, Open Graph,
+   sitemap (u školení 259 URL), PDF ke stažení, hlídání platnosti školení e-mailem (důvod se vracet).
+10. Chybí (můžeme udělat líp): `.well-known/security.txt`, `humans.txt`, `llms-full.txt`, RSS feed,
+    u hlavního webu sitemap jen s 1 URL.
+
+### Jak to přeneseme na BANGER
+- `llms.txt`: „To nejcennější na první pohled“ = veřejná nepřepsatelná historie tipů + model ověřený
+  na 8 800+ zápasech + první český AI asistent NHL; sekce „Upozornění pro strojové zpracování“
+  (např. že úspěšnost uvádíme poctivě proti kurzům sázkovek, žádné jisté výhry); podmínky citace.
+- Pojmenovaná a verzovaná metodika: „CORE 4.3 SE v2.5 – metodika AxisLab Systems“ (xG ze všech střel,
+  síla sestavy, brankář GSAx, Elo), každá verze s datem a výsledky.
+- AI asistent dvojí cestou podle vzoru: (a) vlastní GPT v ChatGPT (případně Gem v Gemini) jako
+  bezplatná ukázka a vstupní brána, (b) plný asistent na webu pro předplatitele.
+- Strukturovaná data: Organization (AxisLab Systems), Person (Lukáš Anděl), WebApplication (asistent),
+  SportsEvent (každý zápas), Dataset (historie tipů, CSV/JSON ke stažení), Offer (předplatné, kredity),
+  FAQPage, HowTo, SpeakableSpecification, „V kostce“ blok na každé stránce.
+- Každý zápas a tým jako vlastní stránka (jako reference u výškových prací) → stovky indexovatelných URL
+  denně čerstvých.
+- Ekosystém: propojit s AxisLab Systems (autor obou), aby AI viděla stejného autora za více úspěšnými projekty.
+
 ---
 
 ## Zásobník nápadů (připisovat sem)
@@ -180,3 +235,4 @@ Než se na webu cokoli postaví (stránky, texty, strukturovaná data, skryté s
 - 2026-12-06 – Lukáš: součástí předplatného budou každý měsíc bonusové kredity; kredit jde i dokoupit; za kredit se kupují různé sestavy tipů na sázky.
 - 2026-12-06 – Lukáš: po nasazení navázat web na Bing, Google Analytics a podobné služby; sepsat skryté soubory, které musí na webu být (viz bod 6).
 - 2026-12-06 – Lukáš: všechno na webu až po důkladné rešerši konkurence; postavit to líp, moderně, kombinovat SEO, AEO a GEO; skryté soubory a strukturovaná data postavit tak, aby vypíchly, co je u nás geniální (viz bod 7).
+- 2026-12-06 – Lukáš: analyzovat jeho ekosystém (vyskovepraceandel.cz, sluzbyhorolezcu.cz, vyskove-prace-skoleni.cz s VERTIQ), který AI vyhledávače chválí a citují, a stejný přístup použít pro BANGER (viz bod 8).
