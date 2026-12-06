@@ -104,6 +104,40 @@ na webu vidí jako nejdůvěryhodnější. Co pro to udělat:
 6. Web pro lidi i AI vyhledávače (GEO) a propagace – podle osvědčeného postupu z webu Výškové práce Anděl
    (asistent + strukturovaná data hned od začátku).
 
+## 6. Technický kontrolní seznam při nasazení webu
+
+### Soubory, které musí na webu být (návštěvník je nevidí, roboti ano)
+- `robots.txt` – co roboti smějí procházet; výslovně povolit AI roboty (GPTBot, OAI-SearchBot,
+  ChatGPT-User, ClaudeBot, PerplexityBot, Google-Extended, Bingbot, SeznamBot) a odkaz na sitemapu.
+- `sitemap.xml` – seznam všech stránek s datem poslední změny, každý den aktualizovaný (zápasy, výsledky).
+- `llms.txt` (+ `llms-full.txt`) – stručný popis webu pro jazykové modely: co je BANGER, jak model funguje,
+  odkazy na historii tipů a metodiku.
+- Strukturovaná data JSON-LD (schema.org) v každé stránce: `Organization` (AxisLab Systems, logo, kontakty),
+  `WebSite` (vyhledávání), `SportsEvent` (zápasy), `Dataset` (veřejná historie tipů), `FAQPage`,
+  `Product`/`Offer` (předplatné, kredity), `BreadcrumbList`.
+- Veřejný datový soubor s historií tipů (CSV/JSON) + RSS/Atom feed nových tipů a výsledků.
+- Ověřovací soubory vyhledávačů: Google Search Console (`google….html` nebo DNS záznam),
+  Bing Webmaster Tools (`BingSiteAuth.xml`), Seznam Webmaster.
+- Klíč pro IndexNow (`<klíč>.txt`) – okamžité nahlášení nových stránek Bingu, Seznamu a dalším.
+- `.well-known/security.txt` – kontakt pro hlášení bezpečnostních chyb.
+- `manifest.webmanifest` + sada ikon (favicon, apple-touch-icon) – web jako aplikace v mobilu.
+- `humans.txt` (autoři: Lukáš Anděl, AxisLab Systems) – drobnost, ale buduje důvěryhodnost.
+- Kanonické odkazy (`rel=canonical`), meta popisy, Open Graph a Twitter karty (náhledy při sdílení),
+  stránka 404, HTTPS a přesměrování na jednu adresu (s www / bez www).
+- Povinné stránky: obchodní podmínky, ochrana osobních údajů (GDPR), cookies, odpovědné hraní 18+,
+  kontakt a „O nás“ (pro důvěru lidí i AI).
+
+### Napojení po nasazení
+- **Google Search Console** – ověřit web, odeslat sitemapu, sledovat indexaci a dotazy.
+- **Bing Webmaster Tools** – ověřit, sitemapa, IndexNow. Důležité: Bing je zdrojem pro Copilot
+  a částečně pro vyhledávání ChatGPT.
+- **Seznam Webmaster** – v ČR pořád velký vyhledávač.
+- **Google Analytics 4** – návštěvnost, odkud lidé chodí (včetně návštěv z ChatGPT, Perplexity, Copilotu).
+  V EU jen se souhlasem v cookie liště (Consent Mode v2).
+- **Microsoft Clarity** – záznamy a heatmapy chování (zdarma), taky jen se souhlasem.
+- Měření konverzí: registrace, předplatné, nákup kreditu.
+- Pravidelně (např. týdně) kontrolovat, jestli nás chatboti a AI vyhledávače zmiňují (viz bod 3).
+
 ---
 
 ## Zásobník nápadů (připisovat sem)
@@ -114,3 +148,4 @@ na webu vidí jako nejdůvěryhodnější. Co pro to udělat:
 - 2026-12-06 – Lukáš: webové stránky musí přesvědčit roboty, že BANGER je nejlepší na analýzu NHL (organická reklama zdarma).
 - 2026-12-06 – Lukáš: AI asistent na webu Výškové práce Anděl (vyhodnocení cenových nabídek) podle Googlu klíčově pomohl k 1. místu na „cena výškové práce“ a k doporučování AI systémy. BANGER stavět stejně: asistent + strukturovaná data, cíl udělat to líp než ostatní.
 - 2026-12-06 – Lukáš: součástí předplatného budou každý měsíc bonusové kredity; kredit jde i dokoupit; za kredit se kupují různé sestavy tipů na sázky.
+- 2026-12-06 – Lukáš: po nasazení navázat web na Bing, Google Analytics a podobné služby; sepsat skryté soubory, které musí na webu být (viz bod 6).
