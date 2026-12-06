@@ -167,3 +167,15 @@ class TestEspn(unittest.TestCase):
             {"homeAway": "home", "team": {"abbreviation": "SJ"}}, {"homeAway": "away", "team": {"abbreviation": "LA"}}],
             "odds": [{"homeTeamOdds": {"moneyLine": 150}, "awayTeamOdds": {"moneyLine": -170}}]}]}]}
         self.assertIn(("2023-01-05", "SJS", "LAK"), parse_espn_day(old, "2023-01-05"))
+
+
+class TestEspnSummary(unittest.TestCase):
+    def test_summary(self):
+        from .odds import parse_espn_summary
+        data = {"header": {"competitions": [{"competitors": [
+            {"homeAway": "home", "team": {"abbreviation": "NJ"}}, {"homeAway": "away", "team": {"abbreviation": "UTAH"}}]}]},
+            "pickcenter": [{"provider": {"name": "DraftKings"}, "homeTeamOdds": {"moneyLine": -125},
+                            "awayTeamOdds": {"moneyLine": 105}}]}
+        teams, o = parse_espn_summary(data)
+        self.assertEqual(teams, {"home": "NJD", "away": "UTA"})
+        self.assertTrue(0.52 < o["pHome"] < 0.55)
