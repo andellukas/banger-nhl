@@ -12,6 +12,7 @@ backtest-v2.5: kandidát v2.5 = v2 + síla sestavy (soupiska zápasu, hodnota hr
 backtest-v2.6: kandidát v2.6 = v2.5 + vytížení hráčů (obvyklé minuty útočníků a obránců v dnešní sestavě).
 shadow-v1.0 (backtest/shadow.py): stínové živé tipy v2 a v2.5 s kurzem, na větev shadow-data.
 shadow-v1.3: navíc živé tipy na počet gólů goals-v1 (víc/méně proti čáře sázkovek).
+shadow-v1.4: plný běh (vyhodnocení + přeučení) se spustí sám, když je uložený model starší než 110 min nebo mu chybí některý model (oprava: řetěz běhů po :15 nikdy nespustil plný režim, takže chyběly góly a vyhodnocení).
 shadow-v1.2: řetěz běhů jako live.yml (cron GitHubu je nespolehlivý) + pojistka shadow-watchdog.yml.
 shadow-v1.1: rychlý přepočet tipů každých 15 min v herním okně z uloženého modelu.
 backtest-v2.7: model počtu gólů goals-v1 (Poisson nad stavem v2.5, víc/méně 5,5 a 6,5) proti průměru ligy.

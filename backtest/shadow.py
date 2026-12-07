@@ -14,6 +14,7 @@ Stínové živé tipy kandidátů CORE 4.3 SE v2 a v2.5 – NEMĚNÍ živou appk
 from __future__ import annotations
 
 import argparse
+import os
 import hashlib
 import json
 from datetime import datetime, timedelta, timezone
@@ -24,7 +25,7 @@ from core43se import engine as E
 from .history import ET, load_seasons, season_code
 from .odds import parse_espn_day
 
-VERSION = "shadow-v1.3"
+VERSION = "shadow-v1.4"
 STATE = Path(__file__).resolve().parent / "cache" / "shadow_state.pkl"
 OUT = Path(__file__).resolve().parent.parent / "data" / "shadow"
 MODELS = ("core43se_v2_kandidat", "core43se_v2_5_sestavy")
@@ -247,6 +248,20 @@ def load_state():
         return None
 
 
+STATE_MAX_AGE = timedelta(minutes=110)
+EXPECTED_MODELS = {"core43se_v2_kandidat", "core43se_v2_5_sestavy", "goals_v1"}
+
+
+def state_fresh(st, now):
+    """Light běh smí použít uložený model jen když je čerstvý a obsahuje všechny modely."""
+    try:
+        saved = datetime.fromisoformat(st["savedAt"])
+    except Exception:                 # noqa: BLE001
+        return False
+    names = {m.name for m in st.get("models", [])}
+    return now - saved < STATE_MAX_AGE and EXPECTED_MODELS <= names
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--goalies")
@@ -257,6 +272,14 @@ def main(argv=None):
     args = ap.parse_args(argv)
     now = datetime.now(timezone.utc)
     st = load_state() if args.mode == "light" else None
+    if st and not state_fresh(st, now):
+        print("stav je starý nebo bez všech modelů → plný běh")
+        st = None
+    if args.mode == "light" and st is None:
+        gh_env = os.environ.get("GITHUB_ENV")
+        if gh_env:                    # ať workflow uloží cache jako po plném běhu
+            with open(gh_env, "a", encoding="utf-8") as fh:
+                fh.write("MODE=full\n")
     if st:
         xg_games = {}
         for m in st["models"]:
