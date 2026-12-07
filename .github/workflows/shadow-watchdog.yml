@@ -1,0 +1,35 @@
+name: BANGER shadow watchdog
+
+# Jen pojistka pro řetěz shadow.yml (shadow-v1.2): když 40 min neproběhl ani nečeká žádný běh,
+# znovu ho spustí. Vlastní fronta, aby nikdy nevytlačila čekající běh řetězu.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '7,37 * * * *'
+
+permissions:
+  actions: write
+
+concurrency:
+  group: banger-shadow-watchdog
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Restart chain if broken
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          active=$(gh api "repos/$REPO/actions/workflows/shadow.yml/runs?per_page=20" --jq '[.workflow_runs[] | select(.status != "completed")] | length')
+          last=$(gh api "repos/$REPO/actions/workflows/shadow.yml/runs?per_page=1" --jq '.workflow_runs[0].created_at // ""')
+          age=999999
+          [ -n "$last" ] && age=$(( $(date +%s) - $(date -d "$last" +%s) ))
+          echo "aktivních: $active, poslední start před ${age}s"
+          if [ "$active" -eq 0 ] && [ "$age" -gt 2400 ]; then
+            echo "Řetěz stojí, spouštím shadow.yml."
+            gh workflow run shadow.yml --ref main --repo "$REPO" -f mode=auto
+          fi
