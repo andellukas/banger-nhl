@@ -24,7 +24,7 @@ from core43se import engine as E
 from .history import ET, load_seasons, season_code
 from .odds import parse_espn_day
 
-VERSION = "shadow-v1.1"
+VERSION = "shadow-v1.3"
 STATE = Path(__file__).resolve().parent / "cache" / "shadow_state.pkl"
 OUT = Path(__file__).resolve().parent.parent / "data" / "shadow"
 MODELS = ("core43se_v2_kandidat", "core43se_v2_5_sestavy")
@@ -57,6 +57,7 @@ def projected_lineup(team_name, lineups, rosters):
 
 
 def build(now, first=2015, xg_first=2017):
+    from .goals import GoalsV1
     from .models_v2 import Core43SEv2, Core43SEv25
     from .pbp import load_rosters, load_shots, load_toi
     from .xg import score_seasons
@@ -77,7 +78,7 @@ def build(now, first=2015, xg_first=2017):
         for gid, t in load_toi(code, ids).items():
             if gid in xg_games:
                 xg_games[gid]["toi"] = t
-    models = [Core43SEv2(xg_games), Core43SEv25(xg_games)]
+    models = [Core43SEv2(xg_games), Core43SEv25(xg_games), GoalsV1(xg_games)]
     last_roster, last_starter = {}, {}
     for g in games:
         for m in models:
@@ -104,7 +105,7 @@ def market_for(day, home, away, cache):
 
 
 def sha(rec):
-    keep = {k: rec[k] for k in ("gameId", "probs", "lineup", "goalies")}
+    keep = {k: rec.get(k) for k in ("gameId", "probs", "lineup", "goalies", "goals")}
     return hashlib.sha256(json.dumps(keep, sort_keys=True).encode()).hexdigest()[:16]
 
 
@@ -153,6 +154,8 @@ def predict_upcoming(now, models, xg_games, last_roster, last_starter, goalies, 
             for m in models:
                 p = m.predict(g)
                 probs[m.name] = None if p is None else round(p, 4)
+            gm = next((m for m in models if m.name == "goals_v1"), None)
+            gl = getattr(gm, "last", None) if gm else None
             mk = market_for(day, g["home"], g["away"], odds_cache)
             rec = {"version": VERSION, "gameId": g["id"], "gameDate": day, "start": g["start"],
                    "home": g["home"], "away": g["away"], "predictedAt": now.isoformat(timespec="seconds"),
@@ -167,6 +170,20 @@ def predict_upcoming(now, models, xg_games, last_roster, last_starter, goalies, 
                     rec["edge"] = {"home": round(eh, 4), "away": round(ea, 4)}
                     best = max((eh, "home"), (ea, "away"))
                     rec["tip"] = best[1] if best[0] >= EDGE_TIP else None
+            if gl:
+                from .goals import p_over_line
+                rec["goals"] = {"muHome": round(gl["mu"][0], 3), "muAway": round(gl["mu"][1], 3),
+                                "expTotal": round(gl["exp"], 2),
+                                "pOver": {str(L): round(p_over_line(gl["dist"], L)[0], 4) for L in (5.5, 6.5)}}
+                t = (mk or {}).get("total")
+                if t and abs(t["line"] - round(t["line"])) == 0.5:
+                    po = p_over_line(gl["dist"], t["line"])[0]
+                    eo, eu = po * t["decOver"] - 1, (1 - po) * t["decUnder"] - 1
+                    rec["goals"]["market"] = {"line": t["line"], "pOver": round(t["pOver"], 4),
+                                              "decOver": round(t["decOver"], 3), "decUnder": round(t["decUnder"], 3)}
+                    rec["goals"]["edge"] = {"over": round(eo, 4), "under": round(eu, 4)}
+                    best = max((eo, "over"), (eu, "under"))
+                    rec["goals"]["tip"] = best[1] if best[0] >= EDGE_TIP else None
             rec["sha"] = sha(rec)
             path = OUT / f"{day}.jsonl"
             hist = [r for r in read_jsonl(path) if r["gameId"] == g["id"]]
@@ -194,6 +211,12 @@ def finalize(games):
             last = pre[-1]
             out = {**last, "homeScore": g["homeScore"], "awayScore": g["awayScore"], "homeWin": g["homeWin"],
                    "finalizedAt": datetime.now(timezone.utc).isoformat(timespec="seconds")}
+            gq = last.get("goals") or {}
+            if gq.get("tip") and gq.get("market"):
+                tot = g["homeScore"] + g["awayScore"]
+                won_t = (tot > gq["market"]["line"]) == (gq["tip"] == "over")
+                dec_t = gq["market"]["decOver" if gq["tip"] == "over" else "decUnder"]
+                out["profitTotal"] = round(dec_t - 1 if won_t else -1.0, 3)
             if last.get("tip") and last.get("market"):
                 won = (last["tip"] == "home") == bool(g["homeWin"])
                 dec = last["market"]["decHome" if last["tip"] == "home" else "decAway"]
