@@ -31,7 +31,8 @@ def walk(games, models):
     rows = []
     for g in games:
         preds = {m.name: m.predict(g) for m in models}
-        rows.append({"g": g, "p": preds})
+        goals = {m.name: m.last for m in models if hasattr(m, "last") and isinstance(getattr(m, "last"), (dict, type(None)))}
+        rows.append({"g": g, "p": preds, "goals": goals})
         for m in models:
             m.update(g)
     return rows
@@ -114,6 +115,22 @@ def markdown(rep):
     if rep.get("v26Weights"):
         lines += ["", "## Naučené váhy kandidáta v2.6 – sestavy + minuty (poslední přepočet)", ""]
         lines += [f"- {k}: {v:+.4f}" for k, v in rep["v26Weights"].items()]
+    gr = rep.get("goals") or {}
+    if gr.get("overall"):
+        lines += ["", "## Počet gólů – víc/méně (goals-v1 proti průměru ligy)", "",
+                  "| Model | Zápasů | >5,5 log-loss / úspěšnost | >6,5 log-loss / úspěšnost | Chyba počtu gólů |",
+                  "|---|---|---|---|---|"]
+        for n, o in gr["overall"].items():
+            lines.append(f"| {n} | {o['games']} | {o['over5.5']['logLoss']} / {o['over5.5']['accuracy']*100:.1f} % | "
+                         f"{o['over6.5']['logLoss']} / {o['over6.5']['accuracy']*100:.1f} % | {o['maeTotal']} |")
+        o = next(iter(gr["overall"].values()))
+        lines.append(f"\nPodíl zápasů s víc než 5,5 gólu: {o['over5.5']['baseRate']*100:.1f} %, víc než 6,5: {o['over6.5']['baseRate']*100:.1f} %.")
+        lines += ["", "| Sezóna | " + " | ".join(f"{n} >5,5 LL" for n in gr["overall"]) + " |", "|---|" + "---|" * len(gr["overall"])]
+        for s_, d in gr["bySeason"].items():
+            lines.append(f"| {season_label(int(s_))} | " + " | ".join(str(d[n]["over5.5"]["logLoss"]) for n in gr["overall"]) + " |")
+    if rep.get("goalsWeights"):
+        lines += ["", "## Naučené váhy goals-v1 (Poisson, poslední přepočet)", ""]
+        lines += [f"- {k}: {v:+.4f}" for k, v in rep["goalsWeights"].items()]
     m = rep["result"]["market"]
     lines += ["", f"## Proti závěrečným kurzům ({m.get('matchedGames', 0)} zápasů s kurzem)", ""]
     if m.get("matchedGames"):
@@ -173,6 +190,8 @@ def main(argv=None):
         n_i = sum(1 for v in xg_games.values() if v.get("ixg"))
         print(f"sestavy: {n_r} zápasů se soupiskou, {n_i} s individuálním xG z {len(xg_games)}")
         models = build_models(xg_games)
+        from .goals import GoalsBaseline, GoalsV1
+        models += [GoalsBaseline(), GoalsV1(xg_games)]
     else:
         models = [M() for M in MODELS]
     names = [m.name for m in models]
@@ -186,6 +205,10 @@ def main(argv=None):
         inner = getattr(m, "m", None)
         if inner is not None and getattr(inner, "coef", None):
             coef = inner.coef
+    from .goals import evaluate_goals
+    goal_names = [m.name for m in models if m.name.startswith("goals_")]
+    goals_result = evaluate_goals(rows, goal_names, season_code(args.test_from)) if goal_names else {}
+    gcoef = next((m.gcoef for m in models if getattr(m, "name", "") == "goals_v1"), None)
     coef26 = next((m.coef for m in models if getattr(m, "name", "") == "core43se_v2_6_minuty"), None)
     coef25 = next((m.coef for m in models if getattr(m, "name", "") == "core43se_v2_5_sestavy"), None)
     coef23 = next((m.coef for m in models if getattr(m, "name", "") == "core43se_v2_3_styly"), None)
@@ -193,7 +216,7 @@ def main(argv=None):
     rep = {"version": BACKTEST_VERSION, "generatedAt": datetime.now(timezone.utc).isoformat(timespec="seconds"),
            "seasonsLoaded": sorted({season_label(g["season"]) for g in games}), "gamesLoaded": len(games),
            "testSeasons": f"{args.test_from}–{args.last + 1}", "models": names, "oddsReport": odds_report,
-           "xgReport": {season_label(k): v for k, v in xg_report.items()}, "v2Weights": coef, "v22Weights": coef22, "v23Weights": coef23, "v25Weights": coef25, "v26Weights": coef26,
+           "xgReport": {season_label(k): v for k, v in xg_report.items()}, "v2Weights": coef, "v22Weights": coef22, "v23Weights": coef23, "v25Weights": coef25, "v26Weights": coef26, "goals": goals_result, "goalsWeights": gcoef,
            "notes": ["core43se_v1_0_nogoalie = CORE 4.3 SE v1.0 bez brankáře (historická data brankářů přijdou v etapě 3)",
                      "elo538 = metodika FiveThirtyEight (K 6, domácí +50, přenos 70 %)"],
            "result": result}
