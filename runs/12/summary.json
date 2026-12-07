@@ -1,0 +1,2390 @@
+{
+ "version": "backtest-v2.8",
+ "generatedAt": "2026-12-07T09:51:35+00:00",
+ "seasonsLoaded": [
+  "2015-16",
+  "2016-17",
+  "2017-18",
+  "2018-19",
+  "2019-20",
+  "2020-21",
+  "2021-22",
+  "2022-23",
+  "2023-24",
+  "2024-25",
+  "2025-26",
+  "2026-27"
+ ],
+ "gamesLoaded": 13993,
+ "testSeasons": "2019–2027",
+ "models": [
+  "home_rate",
+  "core43se_v1_0_nogoalie",
+  "elo538",
+  "core43se_v2_kandidat",
+  "ensemble_v2_elo",
+  "core43se_v2_2_kandidat",
+  "core43se_v2_3_styly",
+  "core43se_v2_5_sestavy",
+  "core43se_v2_6_minuty",
+  "goals_baseline",
+  "goals_v1"
+ ],
+ "oddsReport": {
+  "2015-16": {
+   "sbr": 1321,
+   "espn": 0,
+   "used": 1321
+  },
+  "2016-17": {
+   "sbr": 1317,
+   "espn": 0,
+   "used": 1317
+  },
+  "2017-18": {
+   "sbr": 1355,
+   "espn": 0,
+   "used": 1355
+  },
+  "2018-19": {
+   "sbr": 1358,
+   "espn": 0,
+   "used": 1358
+  },
+  "2019-20": {
+   "sbr": 1080,
+   "espn": 0,
+   "used": 1080
+  },
+  "2020-21": {
+   "sbr": 0,
+   "espn": 896,
+   "used": 896
+  },
+  "2021-22": {
+   "sbr": 1401,
+   "espn": 1332,
+   "used": 1421
+  },
+  "2022-23": {
+   "sbr": 339,
+   "espn": 1330,
+   "used": 1330
+  },
+  "2023-24": {
+   "sbr": 0,
+   "espn": 1313,
+   "used": 1313
+  },
+  "2024-25": {
+   "sbr": 0,
+   "espn": 1328,
+   "used": 1328
+  },
+  "2025-26": {
+   "sbr": 0,
+   "espn": 1313,
+   "used": 1313
+  },
+  "2026-27": {
+   "sbr": 0,
+   "espn": 481,
+   "used": 481
+  }
+ },
+ "xgReport": {
+  "2018-19": {
+   "shots": 110227,
+   "goals": 7574,
+   "xg": 7400.1,
+   "auc": 0.7826
+  },
+  "2019-20": {
+   "shots": 93140,
+   "goals": 6448,
+   "xg": 6984.5,
+   "auc": 0.7767
+  },
+  "2020-21": {
+   "shots": 71311,
+   "goals": 5031,
+   "xg": 5227.1,
+   "auc": 0.7835
+  },
+  "2021-22": {
+   "shots": 113290,
+   "goals": 8150,
+   "xg": 8593.1,
+   "auc": 0.7714
+  },
+  "2022-23": {
+   "shots": 114088,
+   "goals": 8248,
+   "xg": 9058.9,
+   "auc": 0.7591
+  },
+  "2023-24": {
+   "shots": 114839,
+   "goals": 8086,
+   "xg": 8716.7,
+   "auc": 0.7619
+  },
+  "2024-25": {
+   "shots": 112237,
+   "goals": 7901,
+   "xg": 8289.9,
+   "auc": 0.767
+  },
+  "2025-26": {
+   "shots": 112091,
+   "goals": 8086,
+   "xg": 8769.4,
+   "auc": 0.7601
+  },
+  "2026-27": {
+   "shots": 40098,
+   "goals": 3016,
+   "xg": 3134.6,
+   "auc": 0.7583
+  }
+ },
+ "v2Weights": {
+  "intercept": 0.1254659161948961,
+  "elo": 0.4666119872870118,
+  "ev10": 0.5148954018968107,
+  "ev40": -0.16453743939239898,
+  "st40": 0.09891188024738119,
+  "goals40": -0.011158000104784974,
+  "goalie": 0.24809239992750629,
+  "b2b_home": -0.314717075180811,
+  "b2b_away": 0.3035448208272345
+ },
+ "v22Weights": {
+  "intercept": 0.12585064999606152,
+  "elo": 0.5111214536203303,
+  "ev10": 0.11401137244897597,
+  "ev40": -0.05513328080442947,
+  "st40": 0.09294885578609255,
+  "goals40": -0.002297261748434498,
+  "goalie": 0.28098848998604486,
+  "b2b_home": -0.31822446713484825,
+  "b2b_away": 0.3028890304984497,
+  "ev5": 0.2989696899239344,
+  "goals5": -0.056342836071427045,
+  "goals10": 0.01624385523611407,
+  "home_edge": -0.06063826702768221
+ },
+ "v23Weights": {
+  "intercept": 0.12525762426749854,
+  "elo": 0.46652627906368604,
+  "ev10": 0.5212238651088202,
+  "ev40": -0.17745955512339692,
+  "st40": 0.09995857150068638,
+  "goals40": -0.011125593920996114,
+  "goalie": 0.258674091356717,
+  "b2b_home": -0.31159969503497936,
+  "b2b_away": 0.3023228988268211,
+  "m_volume": -0.16836593583679527,
+  "m_danger": 0.01433099693182221,
+  "m_rush": 0.005054686729099418,
+  "m_quality": 0.17278055063986242
+ },
+ "v25Weights": {
+  "intercept": 0.12562249034642906,
+  "elo": 0.4183808981208133,
+  "ev10": 0.4054517352726218,
+  "ev40": -0.1632220884146517,
+  "st40": 0.053159621841543325,
+  "goals40": -0.018020778155343704,
+  "goalie": 0.2170981417357901,
+  "b2b_home": -0.31077677988583924,
+  "b2b_away": 0.3012963030215847,
+  "lineup_delta": 0.1688221799728672,
+  "lineup_raw": 0.2986688905002031
+ },
+ "v26Weights": {
+  "intercept": 0.12548065485583304,
+  "elo": 0.41783116791553643,
+  "ev10": 0.40322603729442297,
+  "ev40": -0.1656250036154209,
+  "st40": 0.04819364954455089,
+  "goals40": -0.01793030342803355,
+  "goalie": 0.21532209557007917,
+  "b2b_home": -0.3093964323142427,
+  "b2b_away": 0.30032156094081014,
+  "lineup_delta": 0.15769431502644687,
+  "lineup_raw": 0.30751038867285563,
+  "fwd_min_delta": -0.003880689081186247,
+  "def_min_delta": 0.03588250453435727
+ },
+ "goals": {
+  "overall": {
+   "goals_baseline": {
+    "games": 8991,
+    "over5.5": {
+     "logLoss": 0.6848,
+     "accuracy": 0.557,
+     "baseRate": 0.5643
+    },
+    "over6.5": {
+     "logLoss": 0.6883,
+     "accuracy": 0.5463,
+     "baseRate": 0.4536
+    },
+    "maeTotal": 1.853
+   },
+   "goals_v1": {
+    "games": 8991,
+    "over5.5": {
+     "logLoss": 0.6818,
+     "accuracy": 0.5621,
+     "baseRate": 0.5643
+    },
+    "over6.5": {
+     "logLoss": 0.6856,
+     "accuracy": 0.556,
+     "baseRate": 0.4536
+    },
+    "maeTotal": 1.842
+   }
+  },
+  "bySeason": {
+   "20192020": {
+    "goals_baseline": {
+     "games": 1082,
+     "over5.5": {
+      "logLoss": 0.6909,
+      "accuracy": 0.5342,
+      "baseRate": 0.5462
+     },
+     "over6.5": {
+      "logLoss": 0.688,
+      "accuracy": 0.561,
+      "baseRate": 0.439
+     },
+     "maeTotal": 1.823
+    },
+    "goals_v1": {
+     "games": 1082,
+     "over5.5": {
+      "logLoss": 0.6882,
+      "accuracy": 0.5397,
+      "baseRate": 0.5462
+     },
+     "over6.5": {
+      "logLoss": 0.6857,
+      "accuracy": 0.5628,
+      "baseRate": 0.439
+     },
+     "maeTotal": 1.825
+    }
+   },
+   "20202021": {
+    "goals_baseline": {
+     "games": 868,
+     "over5.5": {
+      "logLoss": 0.6942,
+      "accuracy": 0.4977,
+      "baseRate": 0.5219
+     },
+     "over6.5": {
+      "logLoss": 0.6723,
+      "accuracy": 0.6025,
+      "baseRate": 0.3975
+     },
+     "maeTotal": 1.82
+    },
+    "goals_v1": {
+     "games": 868,
+     "over5.5": {
+      "logLoss": 0.6917,
+      "accuracy": 0.5207,
+      "baseRate": 0.5219
+     },
+     "over6.5": {
+      "logLoss": 0.6709,
+      "accuracy": 0.6048,
+      "baseRate": 0.3975
+     },
+     "maeTotal": 1.814
+    }
+   },
+   "20212022": {
+    "goals_baseline": {
+     "games": 1312,
+     "over5.5": {
+      "logLoss": 0.6809,
+      "accuracy": 0.5617,
+      "baseRate": 0.577
+     },
+     "over6.5": {
+      "logLoss": 0.6906,
+      "accuracy": 0.5252,
+      "baseRate": 0.4726
+     },
+     "maeTotal": 1.873
+    },
+    "goals_v1": {
+     "games": 1312,
+     "over5.5": {
+      "logLoss": 0.6817,
+      "accuracy": 0.5602,
+      "baseRate": 0.577
+     },
+     "over6.5": {
+      "logLoss": 0.6917,
+      "accuracy": 0.532,
+      "baseRate": 0.4726
+     },
+     "maeTotal": 1.868
+    }
+   },
+   "20222023": {
+    "goals_baseline": {
+     "games": 1312,
+     "over5.5": {
+      "logLoss": 0.6755,
+      "accuracy": 0.5976,
+      "baseRate": 0.5976
+     },
+     "over6.5": {
+      "logLoss": 0.6944,
+      "accuracy": 0.5137,
+      "baseRate": 0.4878
+     },
+     "maeTotal": 1.839
+    },
+    "goals_v1": {
+     "games": 1312,
+     "over5.5": {
+      "logLoss": 0.6676,
+      "accuracy": 0.6006,
+      "baseRate": 0.5976
+     },
+     "over6.5": {
+      "logLoss": 0.6868,
+      "accuracy": 0.5511,
+      "baseRate": 0.4878
+     },
+     "maeTotal": 1.812
+    }
+   },
+   "20232024": {
+    "goals_baseline": {
+     "games": 1312,
+     "over5.5": {
+      "logLoss": 0.6837,
+      "accuracy": 0.5732,
+      "baseRate": 0.5732
+     },
+     "over6.5": {
+      "logLoss": 0.6899,
+      "accuracy": 0.5434,
+      "baseRate": 0.4566
+     },
+     "maeTotal": 1.861
+    },
+    "goals_v1": {
+     "games": 1312,
+     "over5.5": {
+      "logLoss": 0.6842,
+      "accuracy": 0.5694,
+      "baseRate": 0.5732
+     },
+     "over6.5": {
+      "logLoss": 0.6898,
+      "accuracy": 0.5381,
+      "baseRate": 0.4566
+     },
+     "maeTotal": 1.856
+    }
+   },
+   "20242025": {
+    "goals_baseline": {
+     "games": 1312,
+     "over5.5": {
+      "logLoss": 0.6899,
+      "accuracy": 0.5282,
+      "baseRate": 0.5373
+     },
+     "over6.5": {
+      "logLoss": 0.682,
+      "accuracy": 0.577,
+      "baseRate": 0.423
+     },
+     "maeTotal": 1.877
+    },
+    "goals_v1": {
+     "games": 1312,
+     "over5.5": {
+      "logLoss": 0.6875,
+      "accuracy": 0.5396,
+      "baseRate": 0.5373
+     },
+     "over6.5": {
+      "logLoss": 0.6775,
+      "accuracy": 0.5831,
+      "baseRate": 0.423
+     },
+     "maeTotal": 1.865
+    }
+   },
+   "20252026": {
+    "goals_baseline": {
+     "games": 1312,
+     "over5.5": {
+      "logLoss": 0.6838,
+      "accuracy": 0.5732,
+      "baseRate": 0.5732
+     },
+     "over6.5": {
+      "logLoss": 0.6932,
+      "accuracy": 0.5312,
+      "baseRate": 0.4688
+     },
+     "maeTotal": 1.846
+    },
+    "goals_v1": {
+     "games": 1312,
+     "over5.5": {
+      "logLoss": 0.677,
+      "accuracy": 0.5808,
+      "baseRate": 0.5732
+     },
+     "over6.5": {
+      "logLoss": 0.6891,
+      "accuracy": 0.5503,
+      "baseRate": 0.4688
+     },
+     "maeTotal": 1.829
+    }
+   },
+   "20262027": {
+    "goals_baseline": {
+     "games": 481,
+     "over5.5": {
+      "logLoss": 0.6807,
+      "accuracy": 0.5821,
+      "baseRate": 0.5821
+     },
+     "over6.5": {
+      "logLoss": 0.6935,
+      "accuracy": 0.5239,
+      "baseRate": 0.4761
+     },
+     "maeTotal": 1.898
+    },
+    "goals_v1": {
+     "games": 481,
+     "over5.5": {
+      "logLoss": 0.6794,
+      "accuracy": 0.578,
+      "baseRate": 0.5821
+     },
+     "over6.5": {
+      "logLoss": 0.6928,
+      "accuracy": 0.5218,
+      "baseRate": 0.4761
+     },
+     "maeTotal": 1.875
+    }
+   }
+  },
+  "market": {
+   "matchedGames": 5650,
+   "lines": {
+    "5.5": 2348,
+    "6.5": 3286,
+    "7.5": 15,
+    "8.5": 1
+   },
+   "market": {
+    "logLoss": 0.6908,
+    "accuracy": 0.5315,
+    "overRate": 0.4958,
+    "avgVig": 0.0451
+   },
+   "goals_baseline": {
+    "logLoss": 0.6952,
+    "accuracy": 0.5133
+   },
+   "goals_baseline betting": [
+    {
+     "edgeMin": 0.0,
+     "bets": 3557,
+     "hitRate": 0.499,
+     "profitUnits": -125.92,
+     "roi": -0.0354
+    },
+    {
+     "edgeMin": 0.02,
+     "bets": 2676,
+     "hitRate": 0.4966,
+     "profitUnits": -81.66,
+     "roi": -0.0305
+    },
+    {
+     "edgeMin": 0.03,
+     "bets": 2307,
+     "hitRate": 0.4907,
+     "profitUnits": -84.97,
+     "roi": -0.0368
+    },
+    {
+     "edgeMin": 0.05,
+     "bets": 1744,
+     "hitRate": 0.4845,
+     "profitUnits": -60.98,
+     "roi": -0.035
+    },
+    {
+     "edgeMin": 0.08,
+     "bets": 1151,
+     "hitRate": 0.4744,
+     "profitUnits": -43.09,
+     "roi": -0.0374
+    }
+   ],
+   "goals_v1": {
+    "logLoss": 0.6919,
+    "accuracy": 0.5292
+   },
+   "goals_v1 betting": [
+    {
+     "edgeMin": 0.0,
+     "bets": 3819,
+     "hitRate": 0.5127,
+     "profitUnits": -23.79,
+     "roi": -0.0062
+    },
+    {
+     "edgeMin": 0.02,
+     "bets": 3047,
+     "hitRate": 0.5169,
+     "profitUnits": 17.11,
+     "roi": 0.0056
+    },
+    {
+     "edgeMin": 0.03,
+     "bets": 2694,
+     "hitRate": 0.5193,
+     "profitUnits": 30.06,
+     "roi": 0.0112
+    },
+    {
+     "edgeMin": 0.05,
+     "bets": 2033,
+     "hitRate": 0.5278,
+     "profitUnits": 64.47,
+     "roi": 0.0317
+    },
+    {
+     "edgeMin": 0.08,
+     "bets": 1261,
+     "hitRate": 0.5163,
+     "profitUnits": 21.24,
+     "roi": 0.0168
+    }
+   ]
+  }
+ },
+ "goalsWeights": {
+  "intercept": 0.2618252623374413,
+  "is_home": 0.06580061125334191,
+  "att_ev10": 0.1449370204862232,
+  "att_ev40": 0.007816552352226516,
+  "def_ev10": 0.2846620058609598,
+  "def_ev40": -0.0646426541335784,
+  "att_pp": 0.13409498285230365,
+  "def_pk": 0.057313154347786346,
+  "gf40": 0.055571143020599595,
+  "ga40": 0.04835637173298894,
+  "opp_goalie": 0.2274029457809788,
+  "lineup_att": 0.18109719011992242,
+  "lineup_def": -0.04531667935473277,
+  "b2b_me": -0.06323993780954566,
+  "b2b_opp": 0.045298368817716705,
+  "league_gf": -0.1611675089584615
+ },
+ "notes": [
+  "core43se_v1_0_nogoalie = CORE 4.3 SE v1.0 bez brankáře (historická data brankářů přijdou v etapě 3)",
+  "elo538 = metodika FiveThirtyEight (K 6, domácí +50, přenos 70 %)"
+ ],
+ "result": {
+  "overall": {
+   "home_rate": {
+    "games": 8834,
+    "logLoss": 0.69086,
+    "brier": 0.24886,
+    "accuracy": 0.5351
+   },
+   "core43se_v1_0_nogoalie": {
+    "games": 8834,
+    "logLoss": 0.6782,
+    "brier": 0.24233,
+    "accuracy": 0.5754
+   },
+   "elo538": {
+    "games": 8834,
+    "logLoss": 0.66949,
+    "brier": 0.23849,
+    "accuracy": 0.5869
+   },
+   "core43se_v2_kandidat": {
+    "games": 8834,
+    "logLoss": 0.66188,
+    "brier": 0.23488,
+    "accuracy": 0.5943
+   },
+   "ensemble_v2_elo": {
+    "games": 8834,
+    "logLoss": 0.66402,
+    "brier": 0.23589,
+    "accuracy": 0.5925
+   },
+   "core43se_v2_2_kandidat": {
+    "games": 8834,
+    "logLoss": 0.6618,
+    "brier": 0.23485,
+    "accuracy": 0.5954
+   },
+   "core43se_v2_3_styly": {
+    "games": 8834,
+    "logLoss": 0.6619,
+    "brier": 0.2349,
+    "accuracy": 0.5929
+   },
+   "core43se_v2_5_sestavy": {
+    "games": 8834,
+    "logLoss": 0.66083,
+    "brier": 0.23437,
+    "accuracy": 0.5987
+   },
+   "core43se_v2_6_minuty": {
+    "games": 8834,
+    "logLoss": 0.66079,
+    "brier": 0.23436,
+    "accuracy": 0.5989
+   },
+   "goals_baseline": {
+    "games": 8834,
+    "logLoss": 0.69168,
+    "brier": 0.24926,
+    "accuracy": 0.5326
+   },
+   "goals_v1": {
+    "games": 8834,
+    "logLoss": 0.66955,
+    "brier": 0.23848,
+    "accuracy": 0.5883
+   }
+  },
+  "bySeason": {
+   "2019-20": {
+    "home_rate": {
+     "games": 1064,
+     "logLoss": 0.69158,
+     "brier": 0.24922,
+     "accuracy": 0.532
+    },
+    "core43se_v1_0_nogoalie": {
+     "games": 1064,
+     "logLoss": 0.6893,
+     "brier": 0.24771,
+     "accuracy": 0.5451
+    },
+    "elo538": {
+     "games": 1064,
+     "logLoss": 0.68211,
+     "brier": 0.24469,
+     "accuracy": 0.547
+    },
+    "core43se_v2_kandidat": {
+     "games": 1064,
+     "logLoss": 0.6792,
+     "brier": 0.24322,
+     "accuracy": 0.5573
+    },
+    "ensemble_v2_elo": {
+     "games": 1064,
+     "logLoss": 0.6796,
+     "brier": 0.24345,
+     "accuracy": 0.5564
+    },
+    "core43se_v2_2_kandidat": {
+     "games": 1064,
+     "logLoss": 0.67953,
+     "brier": 0.24339,
+     "accuracy": 0.563
+    },
+    "core43se_v2_3_styly": {
+     "games": 1064,
+     "logLoss": 0.67935,
+     "brier": 0.2433,
+     "accuracy": 0.5517
+    },
+    "core43se_v2_5_sestavy": {
+     "games": 1064,
+     "logLoss": 0.67978,
+     "brier": 0.24352,
+     "accuracy": 0.5564
+    },
+    "core43se_v2_6_minuty": {
+     "games": 1064,
+     "logLoss": 0.67998,
+     "brier": 0.24362,
+     "accuracy": 0.5498
+    },
+    "goals_baseline": {
+     "games": 1064,
+     "logLoss": 0.69403,
+     "brier": 0.25042,
+     "accuracy": 0.532
+    },
+    "goals_v1": {
+     "games": 1064,
+     "logLoss": 0.68811,
+     "brier": 0.24748,
+     "accuracy": 0.5479
+    }
+   },
+   "2020-21": {
+    "home_rate": {
+     "games": 851,
+     "logLoss": 0.6912,
+     "brier": 0.24903,
+     "accuracy": 0.5335
+    },
+    "core43se_v1_0_nogoalie": {
+     "games": 851,
+     "logLoss": 0.68298,
+     "brier": 0.24368,
+     "accuracy": 0.5687
+    },
+    "elo538": {
+     "games": 851,
+     "logLoss": 0.6641,
+     "brier": 0.23583,
+     "accuracy": 0.5993
+    },
+    "core43se_v2_kandidat": {
+     "games": 851,
+     "logLoss": 0.65879,
+     "brier": 0.23326,
+     "accuracy": 0.6099
+    },
+    "ensemble_v2_elo": {
+     "games": 851,
+     "logLoss": 0.66018,
+     "brier": 0.23393,
+     "accuracy": 0.6016
+    },
+    "core43se_v2_2_kandidat": {
+     "games": 851,
+     "logLoss": 0.65815,
+     "brier": 0.23295,
+     "accuracy": 0.6063
+    },
+    "core43se_v2_3_styly": {
+     "games": 851,
+     "logLoss": 0.6587,
+     "brier": 0.23321,
+     "accuracy": 0.6122
+    },
+    "core43se_v2_5_sestavy": {
+     "games": 851,
+     "logLoss": 0.65712,
+     "brier": 0.23239,
+     "accuracy": 0.6216
+    },
+    "core43se_v2_6_minuty": {
+     "games": 851,
+     "logLoss": 0.6566,
+     "brier": 0.23212,
+     "accuracy": 0.624
+    },
+    "goals_baseline": {
+     "games": 851,
+     "logLoss": 0.69255,
+     "brier": 0.2497,
+     "accuracy": 0.5335
+    },
+    "goals_v1": {
+     "games": 851,
+     "logLoss": 0.67683,
+     "brier": 0.24197,
+     "accuracy": 0.564
+    }
+   },
+   "2021-22": {
+    "home_rate": {
+     "games": 1289,
+     "logLoss": 0.6911,
+     "brier": 0.24898,
+     "accuracy": 0.5337
+    },
+    "core43se_v1_0_nogoalie": {
+     "games": 1289,
+     "logLoss": 0.65973,
+     "brier": 0.23362,
+     "accuracy": 0.6268
+    },
+    "elo538": {
+     "games": 1289,
+     "logLoss": 0.6541,
+     "brier": 0.23091,
+     "accuracy": 0.6268
+    },
+    "core43se_v2_kandidat": {
+     "games": 1289,
+     "logLoss": 0.6413,
+     "brier": 0.22477,
+     "accuracy": 0.6462
+    },
+    "ensemble_v2_elo": {
+     "games": 1289,
+     "logLoss": 0.64608,
+     "brier": 0.22703,
+     "accuracy": 0.6447
+    },
+    "core43se_v2_2_kandidat": {
+     "games": 1289,
+     "logLoss": 0.64206,
+     "brier": 0.22516,
+     "accuracy": 0.6478
+    },
+    "core43se_v2_3_styly": {
+     "games": 1289,
+     "logLoss": 0.64128,
+     "brier": 0.22475,
+     "accuracy": 0.647
+    },
+    "core43se_v2_5_sestavy": {
+     "games": 1289,
+     "logLoss": 0.63994,
+     "brier": 0.22423,
+     "accuracy": 0.6354
+    },
+    "core43se_v2_6_minuty": {
+     "games": 1289,
+     "logLoss": 0.63863,
+     "brier": 0.2236,
+     "accuracy": 0.647
+    },
+    "goals_baseline": {
+     "games": 1289,
+     "logLoss": 0.69156,
+     "brier": 0.2492,
+     "accuracy": 0.5322
+    },
+    "goals_v1": {
+     "games": 1289,
+     "logLoss": 0.66174,
+     "brier": 0.23464,
+     "accuracy": 0.6121
+    }
+   },
+   "2022-23": {
+    "home_rate": {
+     "games": 1293,
+     "logLoss": 0.69322,
+     "brier": 0.25003,
+     "accuracy": 0.5205
+    },
+    "core43se_v1_0_nogoalie": {
+     "games": 1293,
+     "logLoss": 0.66951,
+     "brier": 0.23841,
+     "accuracy": 0.5862
+    },
+    "elo538": {
+     "games": 1293,
+     "logLoss": 0.66513,
+     "brier": 0.23643,
+     "accuracy": 0.6025
+    },
+    "core43se_v2_kandidat": {
+     "games": 1293,
+     "logLoss": 0.65618,
+     "brier": 0.23222,
+     "accuracy": 0.6048
+    },
+    "ensemble_v2_elo": {
+     "games": 1293,
+     "logLoss": 0.65855,
+     "brier": 0.23334,
+     "accuracy": 0.6056
+    },
+    "core43se_v2_2_kandidat": {
+     "games": 1293,
+     "logLoss": 0.65591,
+     "brier": 0.23212,
+     "accuracy": 0.6009
+    },
+    "core43se_v2_3_styly": {
+     "games": 1293,
+     "logLoss": 0.6563,
+     "brier": 0.23228,
+     "accuracy": 0.6009
+    },
+    "core43se_v2_5_sestavy": {
+     "games": 1293,
+     "logLoss": 0.65467,
+     "brier": 0.2314,
+     "accuracy": 0.6079
+    },
+    "core43se_v2_6_minuty": {
+     "games": 1293,
+     "logLoss": 0.65513,
+     "brier": 0.2316,
+     "accuracy": 0.6071
+    },
+    "goals_baseline": {
+     "games": 1293,
+     "logLoss": 0.69511,
+     "brier": 0.25097,
+     "accuracy": 0.5112
+    },
+    "goals_v1": {
+     "games": 1293,
+     "logLoss": 0.66413,
+     "brier": 0.23591,
+     "accuracy": 0.5994
+    }
+   },
+   "2023-24": {
+    "home_rate": {
+     "games": 1293,
+     "logLoss": 0.69002,
+     "brier": 0.24844,
+     "accuracy": 0.5398
+    },
+    "core43se_v1_0_nogoalie": {
+     "games": 1293,
+     "logLoss": 0.67637,
+     "brier": 0.24157,
+     "accuracy": 0.5901
+    },
+    "elo538": {
+     "games": 1293,
+     "logLoss": 0.66309,
+     "brier": 0.23553,
+     "accuracy": 0.6009
+    },
+    "core43se_v2_kandidat": {
+     "games": 1293,
+     "logLoss": 0.65783,
+     "brier": 0.2331,
+     "accuracy": 0.5978
+    },
+    "ensemble_v2_elo": {
+     "games": 1293,
+     "logLoss": 0.65868,
+     "brier": 0.23347,
+     "accuracy": 0.6025
+    },
+    "core43se_v2_2_kandidat": {
+     "games": 1293,
+     "logLoss": 0.65612,
+     "brier": 0.23228,
+     "accuracy": 0.5971
+    },
+    "core43se_v2_3_styly": {
+     "games": 1293,
+     "logLoss": 0.65776,
+     "brier": 0.23308,
+     "accuracy": 0.5971
+    },
+    "core43se_v2_5_sestavy": {
+     "games": 1293,
+     "logLoss": 0.65639,
+     "brier": 0.23247,
+     "accuracy": 0.6118
+    },
+    "core43se_v2_6_minuty": {
+     "games": 1293,
+     "logLoss": 0.65662,
+     "brier": 0.23262,
+     "accuracy": 0.6118
+    },
+    "goals_baseline": {
+     "games": 1293,
+     "logLoss": 0.69125,
+     "brier": 0.24905,
+     "accuracy": 0.5383
+    },
+    "goals_v1": {
+     "games": 1293,
+     "logLoss": 0.66363,
+     "brier": 0.23566,
+     "accuracy": 0.5963
+    }
+   },
+   "2024-25": {
+    "home_rate": {
+     "games": 1292,
+     "logLoss": 0.68563,
+     "brier": 0.24625,
+     "accuracy": 0.5666
+    },
+    "core43se_v1_0_nogoalie": {
+     "games": 1292,
+     "logLoss": 0.67843,
+     "brier": 0.24267,
+     "accuracy": 0.5619
+    },
+    "elo538": {
+     "games": 1292,
+     "logLoss": 0.6648,
+     "brier": 0.23619,
+     "accuracy": 0.5921
+    },
+    "core43se_v2_kandidat": {
+     "games": 1292,
+     "logLoss": 0.6611,
+     "brier": 0.23462,
+     "accuracy": 0.5921
+    },
+    "ensemble_v2_elo": {
+     "games": 1292,
+     "logLoss": 0.6613,
+     "brier": 0.23463,
+     "accuracy": 0.5975
+    },
+    "core43se_v2_2_kandidat": {
+     "games": 1292,
+     "logLoss": 0.66118,
+     "brier": 0.23467,
+     "accuracy": 0.5975
+    },
+    "core43se_v2_3_styly": {
+     "games": 1292,
+     "logLoss": 0.66118,
+     "brier": 0.23465,
+     "accuracy": 0.5921
+    },
+    "core43se_v2_5_sestavy": {
+     "games": 1292,
+     "logLoss": 0.65951,
+     "brier": 0.23381,
+     "accuracy": 0.5929
+    },
+    "core43se_v2_6_minuty": {
+     "games": 1292,
+     "logLoss": 0.65959,
+     "brier": 0.23385,
+     "accuracy": 0.5952
+    },
+    "goals_baseline": {
+     "games": 1292,
+     "logLoss": 0.68492,
+     "brier": 0.2459,
+     "accuracy": 0.5666
+    },
+    "goals_v1": {
+     "games": 1292,
+     "logLoss": 0.66354,
+     "brier": 0.23549,
+     "accuracy": 0.6153
+    }
+   },
+   "2025-26": {
+    "home_rate": {
+     "games": 1292,
+     "logLoss": 0.69276,
+     "brier": 0.2498,
+     "accuracy": 0.5232
+    },
+    "core43se_v1_0_nogoalie": {
+     "games": 1292,
+     "logLoss": 0.69196,
+     "brier": 0.24882,
+     "accuracy": 0.5464
+    },
+    "elo538": {
+     "games": 1292,
+     "logLoss": 0.69319,
+     "brier": 0.24988,
+     "accuracy": 0.5402
+    },
+    "core43se_v2_kandidat": {
+     "games": 1292,
+     "logLoss": 0.68329,
+     "brier": 0.24521,
+     "accuracy": 0.5426
+    },
+    "ensemble_v2_elo": {
+     "games": 1292,
+     "logLoss": 0.68638,
+     "brier": 0.24664,
+     "accuracy": 0.5364
+    },
+    "core43se_v2_2_kandidat": {
+     "games": 1292,
+     "logLoss": 0.68441,
+     "brier": 0.24571,
+     "accuracy": 0.5488
+    },
+    "core43se_v2_3_styly": {
+     "games": 1292,
+     "logLoss": 0.68322,
+     "brier": 0.24517,
+     "accuracy": 0.5402
+    },
+    "core43se_v2_5_sestavy": {
+     "games": 1292,
+     "logLoss": 0.68238,
+     "brier": 0.24468,
+     "accuracy": 0.5557
+    },
+    "core43se_v2_6_minuty": {
+     "games": 1292,
+     "logLoss": 0.68303,
+     "brier": 0.245,
+     "accuracy": 0.5511
+    },
+    "goals_baseline": {
+     "games": 1292,
+     "logLoss": 0.69322,
+     "brier": 0.25004,
+     "accuracy": 0.5201
+    },
+    "goals_v1": {
+     "games": 1292,
+     "logLoss": 0.67749,
+     "brier": 0.24236,
+     "accuracy": 0.558
+    }
+   },
+   "2026-27": {
+    "home_rate": {
+     "games": 460,
+     "logLoss": 0.6929,
+     "brier": 0.24987,
+     "accuracy": 0.5217
+    },
+    "core43se_v1_0_nogoalie": {
+     "games": 460,
+     "logLoss": 0.68579,
+     "brier": 0.24569,
+     "accuracy": 0.5609
+    },
+    "elo538": {
+     "games": 460,
+     "logLoss": 0.67019,
+     "brier": 0.23883,
+     "accuracy": 0.5783
+    },
+    "core43se_v2_kandidat": {
+     "games": 460,
+     "logLoss": 0.65465,
+     "brier": 0.2312,
+     "accuracy": 0.6174
+    },
+    "ensemble_v2_elo": {
+     "games": 460,
+     "logLoss": 0.66062,
+     "brier": 0.23417,
+     "accuracy": 0.5913
+    },
+    "core43se_v2_2_kandidat": {
+     "games": 460,
+     "logLoss": 0.65358,
+     "brier": 0.23071,
+     "accuracy": 0.6087
+    },
+    "core43se_v2_3_styly": {
+     "games": 460,
+     "logLoss": 0.65478,
+     "brier": 0.23127,
+     "accuracy": 0.6174
+    },
+    "core43se_v2_5_sestavy": {
+     "games": 460,
+     "logLoss": 0.65546,
+     "brier": 0.23164,
+     "accuracy": 0.6261
+    },
+    "core43se_v2_6_minuty": {
+     "games": 460,
+     "logLoss": 0.65481,
+     "brier": 0.23136,
+     "accuracy": 0.6174
+    },
+    "goals_baseline": {
+     "games": 460,
+     "logLoss": 0.69121,
+     "brier": 0.24903,
+     "accuracy": 0.5174
+    },
+    "goals_v1": {
+     "games": 460,
+     "logLoss": 0.66154,
+     "brier": 0.23453,
+     "accuracy": 0.6152
+    }
+   }
+  },
+  "calibration": {
+   "home_rate": [
+    {
+     "from": 0.5,
+     "to": 0.6,
+     "games": 8834,
+     "predicted": 0.5419,
+     "actual": 0.5351
+    }
+   ],
+   "core43se_v1_0_nogoalie": [
+    {
+     "from": 0.0,
+     "to": 0.1,
+     "games": 8,
+     "predicted": 0.072,
+     "actual": 0.625
+    },
+    {
+     "from": 0.1,
+     "to": 0.2,
+     "games": 18,
+     "predicted": 0.15,
+     "actual": 0.2778
+    },
+    {
+     "from": 0.2,
+     "to": 0.3,
+     "games": 101,
+     "predicted": 0.2632,
+     "actual": 0.4851
+    },
+    {
+     "from": 0.3,
+     "to": 0.4,
+     "games": 661,
+     "predicted": 0.3642,
+     "actual": 0.3994
+    },
+    {
+     "from": 0.4,
+     "to": 0.5,
+     "games": 2840,
+     "predicted": 0.4578,
+     "actual": 0.4623
+    },
+    {
+     "from": 0.5,
+     "to": 0.6,
+     "games": 3625,
+     "predicted": 0.5461,
+     "actual": 0.5534
+    },
+    {
+     "from": 0.6,
+     "to": 0.7,
+     "games": 1346,
+     "predicted": 0.6374,
+     "actual": 0.6798
+    },
+    {
+     "from": 0.7,
+     "to": 0.8,
+     "games": 195,
+     "predicted": 0.7318,
+     "actual": 0.7128
+    },
+    {
+     "from": 0.8,
+     "to": 0.9,
+     "games": 32,
+     "predicted": 0.8434,
+     "actual": 0.75
+    },
+    {
+     "from": 0.9,
+     "to": 1.0,
+     "games": 8,
+     "predicted": 0.9369,
+     "actual": 0.875
+    }
+   ],
+   "elo538": [
+    {
+     "from": 0.2,
+     "to": 0.3,
+     "games": 18,
+     "predicted": 0.2847,
+     "actual": 0.2778
+    },
+    {
+     "from": 0.3,
+     "to": 0.4,
+     "games": 387,
+     "predicted": 0.3691,
+     "actual": 0.354
+    },
+    {
+     "from": 0.4,
+     "to": 0.5,
+     "games": 1633,
+     "predicted": 0.459,
+     "actual": 0.3968
+    },
+    {
+     "from": 0.5,
+     "to": 0.6,
+     "games": 3473,
+     "predicted": 0.5529,
+     "actual": 0.5145
+    },
+    {
+     "from": 0.6,
+     "to": 0.7,
+     "games": 2585,
+     "predicted": 0.6434,
+     "actual": 0.6217
+    },
+    {
+     "from": 0.7,
+     "to": 0.8,
+     "games": 723,
+     "predicted": 0.7331,
+     "actual": 0.7358
+    },
+    {
+     "from": 0.8,
+     "to": 0.9,
+     "games": 15,
+     "predicted": 0.8125,
+     "actual": 0.7333
+    }
+   ],
+   "core43se_v2_kandidat": [
+    {
+     "from": 0.1,
+     "to": 0.2,
+     "games": 18,
+     "predicted": 0.1791,
+     "actual": 0.2778
+    },
+    {
+     "from": 0.2,
+     "to": 0.3,
+     "games": 265,
+     "predicted": 0.2665,
+     "actual": 0.3132
+    },
+    {
+     "from": 0.3,
+     "to": 0.4,
+     "games": 918,
+     "predicted": 0.3603,
+     "actual": 0.3649
+    },
+    {
+     "from": 0.4,
+     "to": 0.5,
+     "games": 2180,
+     "predicted": 0.4556,
+     "actual": 0.4615
+    },
+    {
+     "from": 0.5,
+     "to": 0.6,
+     "games": 2816,
+     "predicted": 0.5493,
+     "actual": 0.5352
+    },
+    {
+     "from": 0.6,
+     "to": 0.7,
+     "games": 1837,
+     "predicted": 0.6444,
+     "actual": 0.6429
+    },
+    {
+     "from": 0.7,
+     "to": 0.8,
+     "games": 712,
+     "predicted": 0.7386,
+     "actual": 0.7542
+    },
+    {
+     "from": 0.8,
+     "to": 0.9,
+     "games": 88,
+     "predicted": 0.8202,
+     "actual": 0.8295
+    }
+   ],
+   "ensemble_v2_elo": [
+    {
+     "from": 0.1,
+     "to": 0.2,
+     "games": 1,
+     "predicted": 0.1929,
+     "actual": 0.0
+    },
+    {
+     "from": 0.2,
+     "to": 0.3,
+     "games": 88,
+     "predicted": 0.2746,
+     "actual": 0.25
+    },
+    {
+     "from": 0.3,
+     "to": 0.4,
+     "games": 635,
+     "predicted": 0.3618,
+     "actual": 0.3559
+    },
+    {
+     "from": 0.4,
+     "to": 0.5,
+     "games": 1975,
+     "predicted": 0.4563,
+     "actual": 0.4294
+    },
+    {
+     "from": 0.5,
+     "to": 0.6,
+     "games": 3252,
+     "predicted": 0.5506,
+     "actual": 0.5286
+    },
+    {
+     "from": 0.6,
+     "to": 0.7,
+     "games": 2143,
+     "predicted": 0.6444,
+     "actual": 0.6272
+    },
+    {
+     "from": 0.7,
+     "to": 0.8,
+     "games": 707,
+     "predicted": 0.7369,
+     "actual": 0.7638
+    },
+    {
+     "from": 0.8,
+     "to": 0.9,
+     "games": 33,
+     "predicted": 0.8155,
+     "actual": 0.8485
+    }
+   ],
+   "core43se_v2_2_kandidat": [
+    {
+     "from": 0.1,
+     "to": 0.2,
+     "games": 20,
+     "predicted": 0.1788,
+     "actual": 0.3
+    },
+    {
+     "from": 0.2,
+     "to": 0.3,
+     "games": 263,
+     "predicted": 0.2649,
+     "actual": 0.308
+    },
+    {
+     "from": 0.3,
+     "to": 0.4,
+     "games": 931,
+     "predicted": 0.3599,
+     "actual": 0.3555
+    },
+    {
+     "from": 0.4,
+     "to": 0.5,
+     "games": 2167,
+     "predicted": 0.4551,
+     "actual": 0.4642
+    },
+    {
+     "from": 0.5,
+     "to": 0.6,
+     "games": 2778,
+     "predicted": 0.549,
+     "actual": 0.5353
+    },
+    {
+     "from": 0.6,
+     "to": 0.7,
+     "games": 1867,
+     "predicted": 0.6445,
+     "actual": 0.6433
+    },
+    {
+     "from": 0.7,
+     "to": 0.8,
+     "games": 713,
+     "predicted": 0.7391,
+     "actual": 0.7504
+    },
+    {
+     "from": 0.8,
+     "to": 0.9,
+     "games": 95,
+     "predicted": 0.821,
+     "actual": 0.8421
+    }
+   ],
+   "core43se_v2_3_styly": [
+    {
+     "from": 0.1,
+     "to": 0.2,
+     "games": 16,
+     "predicted": 0.1766,
+     "actual": 0.25
+    },
+    {
+     "from": 0.2,
+     "to": 0.3,
+     "games": 263,
+     "predicted": 0.2656,
+     "actual": 0.3156
+    },
+    {
+     "from": 0.3,
+     "to": 0.4,
+     "games": 914,
+     "predicted": 0.3601,
+     "actual": 0.3654
+    },
+    {
+     "from": 0.4,
+     "to": 0.5,
+     "games": 2178,
+     "predicted": 0.4556,
+     "actual": 0.4633
+    },
+    {
+     "from": 0.5,
+     "to": 0.6,
+     "games": 2827,
+     "predicted": 0.5492,
+     "actual": 0.5341
+    },
+    {
+     "from": 0.6,
+     "to": 0.7,
+     "games": 1836,
+     "predicted": 0.6443,
+     "actual": 0.6416
+    },
+    {
+     "from": 0.7,
+     "to": 0.8,
+     "games": 711,
+     "predicted": 0.7386,
+     "actual": 0.7511
+    },
+    {
+     "from": 0.8,
+     "to": 0.9,
+     "games": 89,
+     "predicted": 0.8204,
+     "actual": 0.8427
+    }
+   ],
+   "core43se_v2_5_sestavy": [
+    {
+     "from": 0.1,
+     "to": 0.2,
+     "games": 20,
+     "predicted": 0.175,
+     "actual": 0.2
+    },
+    {
+     "from": 0.2,
+     "to": 0.3,
+     "games": 330,
+     "predicted": 0.2632,
+     "actual": 0.3121
+    },
+    {
+     "from": 0.3,
+     "to": 0.4,
+     "games": 957,
+     "predicted": 0.3586,
+     "actual": 0.3668
+    },
+    {
+     "from": 0.4,
+     "to": 0.5,
+     "games": 2167,
+     "predicted": 0.4552,
+     "actual": 0.4605
+    },
+    {
+     "from": 0.5,
+     "to": 0.6,
+     "games": 2615,
+     "predicted": 0.5501,
+     "actual": 0.5446
+    },
+    {
+     "from": 0.6,
+     "to": 0.7,
+     "games": 1849,
+     "predicted": 0.645,
+     "actual": 0.6301
+    },
+    {
+     "from": 0.7,
+     "to": 0.8,
+     "games": 768,
+     "predicted": 0.7394,
+     "actual": 0.7474
+    },
+    {
+     "from": 0.8,
+     "to": 0.9,
+     "games": 128,
+     "predicted": 0.8253,
+     "actual": 0.8438
+    }
+   ],
+   "core43se_v2_6_minuty": [
+    {
+     "from": 0.1,
+     "to": 0.2,
+     "games": 19,
+     "predicted": 0.1728,
+     "actual": 0.1579
+    },
+    {
+     "from": 0.2,
+     "to": 0.3,
+     "games": 324,
+     "predicted": 0.261,
+     "actual": 0.3148
+    },
+    {
+     "from": 0.3,
+     "to": 0.4,
+     "games": 954,
+     "predicted": 0.3575,
+     "actual": 0.3711
+    },
+    {
+     "from": 0.4,
+     "to": 0.5,
+     "games": 2163,
+     "predicted": 0.4547,
+     "actual": 0.4572
+    },
+    {
+     "from": 0.5,
+     "to": 0.6,
+     "games": 2631,
+     "predicted": 0.5501,
+     "actual": 0.5412
+    },
+    {
+     "from": 0.6,
+     "to": 0.7,
+     "games": 1834,
+     "predicted": 0.6448,
+     "actual": 0.6379
+    },
+    {
+     "from": 0.7,
+     "to": 0.8,
+     "games": 775,
+     "predicted": 0.7386,
+     "actual": 0.7368
+    },
+    {
+     "from": 0.8,
+     "to": 0.9,
+     "games": 134,
+     "predicted": 0.8252,
+     "actual": 0.8507
+    }
+   ],
+   "goals_baseline": [
+    {
+     "from": 0.4,
+     "to": 0.5,
+     "games": 370,
+     "predicted": 0.4886,
+     "actual": 0.5297
+    },
+    {
+     "from": 0.5,
+     "to": 0.6,
+     "games": 8429,
+     "predicted": 0.5401,
+     "actual": 0.5352
+    },
+    {
+     "from": 0.6,
+     "to": 0.7,
+     "games": 35,
+     "predicted": 0.6031,
+     "actual": 0.5714
+    }
+   ],
+   "goals_v1": [
+    {
+     "from": 0.2,
+     "to": 0.3,
+     "games": 6,
+     "predicted": 0.2893,
+     "actual": 0.0
+    },
+    {
+     "from": 0.3,
+     "to": 0.4,
+     "games": 198,
+     "predicted": 0.3719,
+     "actual": 0.2929
+    },
+    {
+     "from": 0.4,
+     "to": 0.5,
+     "games": 1840,
+     "predicted": 0.464,
+     "actual": 0.3962
+    },
+    {
+     "from": 0.5,
+     "to": 0.6,
+     "games": 4985,
+     "predicted": 0.5499,
+     "actual": 0.5388
+    },
+    {
+     "from": 0.6,
+     "to": 0.7,
+     "games": 1666,
+     "predicted": 0.6332,
+     "actual": 0.6843
+    },
+    {
+     "from": 0.7,
+     "to": 0.8,
+     "games": 137,
+     "predicted": 0.7261,
+     "actual": 0.8175
+    },
+    {
+     "from": 0.8,
+     "to": 0.9,
+     "games": 2,
+     "predicted": 0.8112,
+     "actual": 1.0
+    }
+   ]
+  },
+  "paired": {
+   "elo538 vs core43se_v1_0_nogoalie": {
+    "diff": -0.00871,
+    "low": -0.01248,
+    "high": -0.00488
+   },
+   "core43se_v2_kandidat vs core43se_v1_0_nogoalie": {
+    "diff": -0.01632,
+    "low": -0.02029,
+    "high": -0.01252
+   },
+   "ensemble_v2_elo vs core43se_v1_0_nogoalie": {
+    "diff": -0.01418,
+    "low": -0.01775,
+    "high": -0.01055
+   },
+   "core43se_v2_2_kandidat vs core43se_v1_0_nogoalie": {
+    "diff": -0.0164,
+    "low": -0.02051,
+    "high": -0.01233
+   },
+   "core43se_v2_3_styly vs core43se_v1_0_nogoalie": {
+    "diff": -0.0163,
+    "low": -0.02029,
+    "high": -0.01253
+   },
+   "core43se_v2_5_sestavy vs core43se_v1_0_nogoalie": {
+    "diff": -0.01737,
+    "low": -0.02153,
+    "high": -0.01349
+   },
+   "core43se_v2_6_minuty vs core43se_v1_0_nogoalie": {
+    "diff": -0.01741,
+    "low": -0.02166,
+    "high": -0.01346
+   },
+   "goals_baseline vs core43se_v1_0_nogoalie": {
+    "diff": 0.01348,
+    "low": 0.00925,
+    "high": 0.01772
+   },
+   "goals_v1 vs core43se_v1_0_nogoalie": {
+    "diff": -0.00865,
+    "low": -0.01218,
+    "high": -0.00491
+   },
+   "core43se_v2_kandidat vs elo538": {
+    "diff": -0.00761,
+    "low": -0.00994,
+    "high": -0.00523
+   },
+   "ensemble_v2_elo vs elo538": {
+    "diff": -0.00547,
+    "low": -0.00662,
+    "high": -0.00428
+   },
+   "core43se_v2_2_kandidat vs elo538": {
+    "diff": -0.00769,
+    "low": -0.01021,
+    "high": -0.00519
+   },
+   "core43se_v2_3_styly vs elo538": {
+    "diff": -0.00759,
+    "low": -0.00993,
+    "high": -0.00522
+   },
+   "core43se_v2_5_sestavy vs elo538": {
+    "diff": -0.00865,
+    "low": -0.01131,
+    "high": -0.00588
+   },
+   "core43se_v2_6_minuty vs elo538": {
+    "diff": -0.0087,
+    "low": -0.01142,
+    "high": -0.00585
+   },
+   "goals_baseline vs elo538": {
+    "diff": 0.0222,
+    "low": 0.01807,
+    "high": 0.0266
+   },
+   "goals_v1 vs elo538": {
+    "diff": 7e-05,
+    "low": -0.00305,
+    "high": 0.00314
+   },
+   "ensemble_v2_elo vs core43se_v2_kandidat": {
+    "diff": 0.00214,
+    "low": 0.00094,
+    "high": 0.00333
+   },
+   "core43se_v2_2_kandidat vs core43se_v2_kandidat": {
+    "diff": -8e-05,
+    "low": -0.00066,
+    "high": 0.0005
+   },
+   "core43se_v2_3_styly vs core43se_v2_kandidat": {
+    "diff": 2e-05,
+    "low": -7e-05,
+    "high": 0.00011
+   },
+   "core43se_v2_5_sestavy vs core43se_v2_kandidat": {
+    "diff": -0.00105,
+    "low": -0.00222,
+    "high": 8e-05
+   },
+   "core43se_v2_6_minuty vs core43se_v2_kandidat": {
+    "diff": -0.00109,
+    "low": -0.00226,
+    "high": 9e-05
+   },
+   "goals_baseline vs core43se_v2_kandidat": {
+    "diff": 0.0298,
+    "low": 0.02441,
+    "high": 0.0349
+   },
+   "goals_v1 vs core43se_v2_kandidat": {
+    "diff": 0.00767,
+    "low": 0.00445,
+    "high": 0.01091
+   }
+  },
+  "market": {
+   "matchedGames": 8831,
+   "market": {
+    "games": 8831,
+    "logLoss": 0.6592,
+    "brier": 0.23361,
+    "accuracy": 0.6065
+   },
+   "avgVig": 0.0357,
+   "home_rate": {
+    "games": 8831,
+    "logLoss": 0.69084,
+    "brier": 0.24885,
+    "accuracy": 0.5352
+   },
+   "home_rate betting": [
+    {
+     "edgeMin": 0.0,
+     "bets": 8831,
+     "hitRate": 0.399,
+     "profitUnits": -511.92,
+     "roi": -0.058
+    },
+    {
+     "edgeMin": 0.02,
+     "bets": 7662,
+     "hitRate": 0.3857,
+     "profitUnits": -464.72,
+     "roi": -0.0607
+    },
+    {
+     "edgeMin": 0.03,
+     "bets": 7128,
+     "hitRate": 0.3808,
+     "profitUnits": -422.96,
+     "roi": -0.0593
+    },
+    {
+     "edgeMin": 0.05,
+     "bets": 6052,
+     "hitRate": 0.3648,
+     "profitUnits": -427.32,
+     "roi": -0.0706
+    },
+    {
+     "edgeMin": 0.08,
+     "bets": 4506,
+     "hitRate": 0.3449,
+     "profitUnits": -333.84,
+     "roi": -0.0741
+    }
+   ],
+   "core43se_v1_0_nogoalie": {
+    "games": 8831,
+    "logLoss": 0.67828,
+    "brier": 0.24236,
+    "accuracy": 0.5752
+   },
+   "core43se_v1_0_nogoalie betting": [
+    {
+     "edgeMin": 0.0,
+     "bets": 8831,
+     "hitRate": 0.4254,
+     "profitUnits": -432.99,
+     "roi": -0.049
+    },
+    {
+     "edgeMin": 0.02,
+     "bets": 7020,
+     "hitRate": 0.4077,
+     "profitUnits": -401.94,
+     "roi": -0.0573
+    },
+    {
+     "edgeMin": 0.03,
+     "bets": 6188,
+     "hitRate": 0.394,
+     "profitUnits": -443.67,
+     "roi": -0.0717
+    },
+    {
+     "edgeMin": 0.05,
+     "bets": 4670,
+     "hitRate": 0.3863,
+     "profitUnits": -287.06,
+     "roi": -0.0615
+    },
+    {
+     "edgeMin": 0.08,
+     "bets": 2761,
+     "hitRate": 0.3694,
+     "profitUnits": -202.61,
+     "roi": -0.0734
+    }
+   ],
+   "elo538": {
+    "games": 8831,
+    "logLoss": 0.66956,
+    "brier": 0.23852,
+    "accuracy": 0.5868
+   },
+   "elo538 betting": [
+    {
+     "edgeMin": 0.0,
+     "bets": 8831,
+     "hitRate": 0.4672,
+     "profitUnits": -524.83,
+     "roi": -0.0594
+    },
+    {
+     "edgeMin": 0.02,
+     "bets": 6525,
+     "hitRate": 0.4599,
+     "profitUnits": -368.73,
+     "roi": -0.0565
+    },
+    {
+     "edgeMin": 0.03,
+     "bets": 5439,
+     "hitRate": 0.4512,
+     "profitUnits": -333.09,
+     "roi": -0.0612
+    },
+    {
+     "edgeMin": 0.05,
+     "bets": 3556,
+     "hitRate": 0.4319,
+     "profitUnits": -251.86,
+     "roi": -0.0708
+    },
+    {
+     "edgeMin": 0.08,
+     "bets": 1602,
+     "hitRate": 0.4126,
+     "profitUnits": -93.93,
+     "roi": -0.0586
+    }
+   ],
+   "core43se_v2_kandidat": {
+    "games": 8831,
+    "logLoss": 0.66197,
+    "brier": 0.23493,
+    "accuracy": 0.5942
+   },
+   "core43se_v2_kandidat betting": [
+    {
+     "edgeMin": 0.0,
+     "bets": 8831,
+     "hitRate": 0.5047,
+     "profitUnits": -275.49,
+     "roi": -0.0312
+    },
+    {
+     "edgeMin": 0.02,
+     "bets": 5415,
+     "hitRate": 0.5082,
+     "profitUnits": -114.63,
+     "roi": -0.0212
+    },
+    {
+     "edgeMin": 0.03,
+     "bets": 4062,
+     "hitRate": 0.5111,
+     "profitUnits": -74.8,
+     "roi": -0.0184
+    },
+    {
+     "edgeMin": 0.05,
+     "bets": 1986,
+     "hitRate": 0.5141,
+     "profitUnits": 0.09,
+     "roi": 0.0
+    },
+    {
+     "edgeMin": 0.08,
+     "bets": 513,
+     "hitRate": 0.5088,
+     "profitUnits": 13.72,
+     "roi": 0.0268
+    }
+   ],
+   "ensemble_v2_elo": {
+    "games": 8831,
+    "logLoss": 0.6641,
+    "brier": 0.23593,
+    "accuracy": 0.5923
+   },
+   "ensemble_v2_elo betting": [
+    {
+     "edgeMin": 0.0,
+     "bets": 8831,
+     "hitRate": 0.4771,
+     "profitUnits": -431.36,
+     "roi": -0.0488
+    },
+    {
+     "edgeMin": 0.02,
+     "bets": 5562,
+     "hitRate": 0.4689,
+     "profitUnits": -252.87,
+     "roi": -0.0455
+    },
+    {
+     "edgeMin": 0.03,
+     "bets": 4186,
+     "hitRate": 0.4668,
+     "profitUnits": -169.77,
+     "roi": -0.0406
+    },
+    {
+     "edgeMin": 0.05,
+     "bets": 2054,
+     "hitRate": 0.4489,
+     "profitUnits": -98.55,
+     "roi": -0.048
+    },
+    {
+     "edgeMin": 0.08,
+     "bets": 552,
+     "hitRate": 0.4275,
+     "profitUnits": -26.04,
+     "roi": -0.0472
+    }
+   ],
+   "core43se_v2_2_kandidat": {
+    "games": 8831,
+    "logLoss": 0.66189,
+    "brier": 0.23489,
+    "accuracy": 0.5953
+   },
+   "core43se_v2_2_kandidat betting": [
+    {
+     "edgeMin": 0.0,
+     "bets": 8831,
+     "hitRate": 0.5102,
+     "profitUnits": -174.05,
+     "roi": -0.0197
+    },
+    {
+     "edgeMin": 0.02,
+     "bets": 5705,
+     "hitRate": 0.5134,
+     "profitUnits": -59.93,
+     "roi": -0.0105
+    },
+    {
+     "edgeMin": 0.03,
+     "bets": 4348,
+     "hitRate": 0.5094,
+     "profitUnits": -99.33,
+     "roi": -0.0228
+    },
+    {
+     "edgeMin": 0.05,
+     "bets": 2230,
+     "hitRate": 0.5206,
+     "profitUnits": 20.87,
+     "roi": 0.0094
+    },
+    {
+     "edgeMin": 0.08,
+     "bets": 630,
+     "hitRate": 0.5159,
+     "profitUnits": 24.26,
+     "roi": 0.0385
+    }
+   ],
+   "core43se_v2_3_styly": {
+    "games": 8831,
+    "logLoss": 0.66199,
+    "brier": 0.23494,
+    "accuracy": 0.5928
+   },
+   "core43se_v2_3_styly betting": [
+    {
+     "edgeMin": 0.0,
+     "bets": 8831,
+     "hitRate": 0.5032,
+     "profitUnits": -285.09,
+     "roi": -0.0323
+    },
+    {
+     "edgeMin": 0.02,
+     "bets": 5448,
+     "hitRate": 0.5094,
+     "profitUnits": -96.92,
+     "roi": -0.0178
+    },
+    {
+     "edgeMin": 0.03,
+     "bets": 4076,
+     "hitRate": 0.5093,
+     "profitUnits": -83.68,
+     "roi": -0.0205
+    },
+    {
+     "edgeMin": 0.05,
+     "bets": 1996,
+     "hitRate": 0.5135,
+     "profitUnits": -1.19,
+     "roi": -0.0006
+    },
+    {
+     "edgeMin": 0.08,
+     "bets": 523,
+     "hitRate": 0.501,
+     "profitUnits": 7.43,
+     "roi": 0.0142
+    }
+   ],
+   "core43se_v2_5_sestavy": {
+    "games": 8831,
+    "logLoss": 0.66093,
+    "brier": 0.23442,
+    "accuracy": 0.5986
+   },
+   "core43se_v2_5_sestavy betting": [
+    {
+     "edgeMin": 0.0,
+     "bets": 8831,
+     "hitRate": 0.5256,
+     "profitUnits": -222.57,
+     "roi": -0.0252
+    },
+    {
+     "edgeMin": 0.02,
+     "bets": 5482,
+     "hitRate": 0.539,
+     "profitUnits": -76.77,
+     "roi": -0.014
+    },
+    {
+     "edgeMin": 0.03,
+     "bets": 4021,
+     "hitRate": 0.5451,
+     "profitUnits": -6.96,
+     "roi": -0.0017
+    },
+    {
+     "edgeMin": 0.05,
+     "bets": 1921,
+     "hitRate": 0.5539,
+     "profitUnits": 27.28,
+     "roi": 0.0142
+    },
+    {
+     "edgeMin": 0.08,
+     "bets": 436,
+     "hitRate": 0.5459,
+     "profitUnits": 12.74,
+     "roi": 0.0292
+    }
+   ],
+   "core43se_v2_6_minuty": {
+    "games": 8831,
+    "logLoss": 0.66089,
+    "brier": 0.2344,
+    "accuracy": 0.5988
+   },
+   "core43se_v2_6_minuty betting": [
+    {
+     "edgeMin": 0.0,
+     "bets": 8831,
+     "hitRate": 0.529,
+     "profitUnits": -155.92,
+     "roi": -0.0177
+    },
+    {
+     "edgeMin": 0.02,
+     "bets": 5486,
+     "hitRate": 0.5383,
+     "profitUnits": -79.71,
+     "roi": -0.0145
+    },
+    {
+     "edgeMin": 0.03,
+     "bets": 4059,
+     "hitRate": 0.542,
+     "profitUnits": -47.93,
+     "roi": -0.0118
+    },
+    {
+     "edgeMin": 0.05,
+     "bets": 1927,
+     "hitRate": 0.5558,
+     "profitUnits": 27.04,
+     "roi": 0.014
+    },
+    {
+     "edgeMin": 0.08,
+     "bets": 445,
+     "hitRate": 0.5663,
+     "profitUnits": 27.89,
+     "roi": 0.0627
+    }
+   ],
+   "goals_baseline": {
+    "games": 8831,
+    "logLoss": 0.69167,
+    "brier": 0.24926,
+    "accuracy": 0.5327
+   },
+   "goals_baseline betting": [
+    {
+     "edgeMin": 0.0,
+     "bets": 8831,
+     "hitRate": 0.4013,
+     "profitUnits": -491.22,
+     "roi": -0.0556
+    },
+    {
+     "edgeMin": 0.02,
+     "bets": 7671,
+     "hitRate": 0.3846,
+     "profitUnits": -503.85,
+     "roi": -0.0657
+    },
+    {
+     "edgeMin": 0.03,
+     "bets": 7119,
+     "hitRate": 0.3791,
+     "profitUnits": -466.6,
+     "roi": -0.0655
+    },
+    {
+     "edgeMin": 0.05,
+     "bets": 6033,
+     "hitRate": 0.3645,
+     "profitUnits": -439.01,
+     "roi": -0.0728
+    },
+    {
+     "edgeMin": 0.08,
+     "bets": 4482,
+     "hitRate": 0.3467,
+     "profitUnits": -315.89,
+     "roi": -0.0705
+    }
+   ],
+   "goals_v1": {
+    "games": 8831,
+    "logLoss": 0.66956,
+    "brier": 0.23848,
+    "accuracy": 0.5883
+   },
+   "goals_v1 betting": [
+    {
+     "edgeMin": 0.0,
+     "bets": 8831,
+     "hitRate": 0.4225,
+     "profitUnits": -433.97,
+     "roi": -0.0491
+    },
+    {
+     "edgeMin": 0.02,
+     "bets": 6867,
+     "hitRate": 0.4115,
+     "profitUnits": -251.56,
+     "roi": -0.0366
+    },
+    {
+     "edgeMin": 0.03,
+     "bets": 5965,
+     "hitRate": 0.4028,
+     "profitUnits": -229.69,
+     "roi": -0.0385
+    },
+    {
+     "edgeMin": 0.05,
+     "bets": 4315,
+     "hitRate": 0.3866,
+     "profitUnits": -148.3,
+     "roi": -0.0344
+    },
+    {
+     "edgeMin": 0.08,
+     "bets": 2366,
+     "hitRate": 0.3736,
+     "profitUnits": -30.15,
+     "roi": -0.0127
+    }
+   ]
+  }
+ }
+}

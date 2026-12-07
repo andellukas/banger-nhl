@@ -1,6 +1,6 @@
 {
- "version": "backtest-v2.7",
- "generatedAt": "2026-12-07T09:37:08+00:00",
+ "version": "backtest-v2.8",
+ "generatedAt": "2026-12-07T09:51:35+00:00",
  "seasonsLoaded": [
   "2015-16",
   "2016-17",
@@ -88,8 +88,8 @@
   },
   "2026-27": {
    "sbr": 0,
-   "espn": 475,
-   "used": 475
+   "espn": 481,
+   "used": 481
   }
  },
  "xgReport": {
@@ -489,6 +489,103 @@
      "maeTotal": 1.875
     }
    }
+  },
+  "market": {
+   "matchedGames": 5650,
+   "lines": {
+    "5.5": 2348,
+    "6.5": 3286,
+    "7.5": 15,
+    "8.5": 1
+   },
+   "market": {
+    "logLoss": 0.6908,
+    "accuracy": 0.5315,
+    "overRate": 0.4958,
+    "avgVig": 0.0451
+   },
+   "goals_baseline": {
+    "logLoss": 0.6952,
+    "accuracy": 0.5133
+   },
+   "goals_baseline betting": [
+    {
+     "edgeMin": 0.0,
+     "bets": 3557,
+     "hitRate": 0.499,
+     "profitUnits": -125.92,
+     "roi": -0.0354
+    },
+    {
+     "edgeMin": 0.02,
+     "bets": 2676,
+     "hitRate": 0.4966,
+     "profitUnits": -81.66,
+     "roi": -0.0305
+    },
+    {
+     "edgeMin": 0.03,
+     "bets": 2307,
+     "hitRate": 0.4907,
+     "profitUnits": -84.97,
+     "roi": -0.0368
+    },
+    {
+     "edgeMin": 0.05,
+     "bets": 1744,
+     "hitRate": 0.4845,
+     "profitUnits": -60.98,
+     "roi": -0.035
+    },
+    {
+     "edgeMin": 0.08,
+     "bets": 1151,
+     "hitRate": 0.4744,
+     "profitUnits": -43.09,
+     "roi": -0.0374
+    }
+   ],
+   "goals_v1": {
+    "logLoss": 0.6919,
+    "accuracy": 0.5292
+   },
+   "goals_v1 betting": [
+    {
+     "edgeMin": 0.0,
+     "bets": 3819,
+     "hitRate": 0.5127,
+     "profitUnits": -23.79,
+     "roi": -0.0062
+    },
+    {
+     "edgeMin": 0.02,
+     "bets": 3047,
+     "hitRate": 0.5169,
+     "profitUnits": 17.11,
+     "roi": 0.0056
+    },
+    {
+     "edgeMin": 0.03,
+     "bets": 2694,
+     "hitRate": 0.5193,
+     "profitUnits": 30.06,
+     "roi": 0.0112
+    },
+    {
+     "edgeMin": 0.05,
+     "bets": 2033,
+     "hitRate": 0.5278,
+     "profitUnits": 64.47,
+     "roi": 0.0317
+    },
+    {
+     "edgeMin": 0.08,
+     "bets": 1261,
+     "hitRate": 0.5163,
+     "profitUnits": 21.24,
+     "roi": 0.0168
+    }
+   ]
   }
  },
  "goalsWeights": {
@@ -1807,91 +1904,91 @@
    }
   },
   "market": {
-   "matchedGames": 8825,
+   "matchedGames": 8831,
    "market": {
-    "games": 8825,
-    "logLoss": 0.65922,
+    "games": 8831,
+    "logLoss": 0.6592,
     "brier": 0.23361,
     "accuracy": 0.6065
    },
    "avgVig": 0.0357,
    "home_rate": {
-    "games": 8825,
-    "logLoss": 0.69086,
-    "brier": 0.24886,
-    "accuracy": 0.5351
+    "games": 8831,
+    "logLoss": 0.69084,
+    "brier": 0.24885,
+    "accuracy": 0.5352
    },
    "home_rate betting": [
     {
      "edgeMin": 0.0,
-     "bets": 8825,
-     "hitRate": 0.3992,
-     "profitUnits": -508.32,
-     "roi": -0.0576
+     "bets": 8831,
+     "hitRate": 0.399,
+     "profitUnits": -511.92,
+     "roi": -0.058
     },
     {
      "edgeMin": 0.02,
-     "bets": 7659,
+     "bets": 7662,
      "hitRate": 0.3857,
-     "profitUnits": -464.12,
-     "roi": -0.0606
+     "profitUnits": -464.72,
+     "roi": -0.0607
     },
     {
      "edgeMin": 0.03,
-     "bets": 7125,
+     "bets": 7128,
      "hitRate": 0.3808,
-     "profitUnits": -422.36,
+     "profitUnits": -422.96,
      "roi": -0.0593
     },
     {
      "edgeMin": 0.05,
-     "bets": 6050,
+     "bets": 6052,
      "hitRate": 0.3648,
-     "profitUnits": -427.72,
-     "roi": -0.0707
+     "profitUnits": -427.32,
+     "roi": -0.0706
     },
     {
      "edgeMin": 0.08,
-     "bets": 4504,
-     "hitRate": 0.3448,
-     "profitUnits": -334.24,
-     "roi": -0.0742
+     "bets": 4506,
+     "hitRate": 0.3449,
+     "profitUnits": -333.84,
+     "roi": -0.0741
     }
    ],
    "core43se_v1_0_nogoalie": {
-    "games": 8825,
-    "logLoss": 0.67833,
-    "brier": 0.24239,
-    "accuracy": 0.5751
+    "games": 8831,
+    "logLoss": 0.67828,
+    "brier": 0.24236,
+    "accuracy": 0.5752
    },
    "core43se_v1_0_nogoalie betting": [
     {
      "edgeMin": 0.0,
-     "bets": 8825,
+     "bets": 8831,
      "hitRate": 0.4254,
-     "profitUnits": -433.06,
-     "roi": -0.0491
+     "profitUnits": -432.99,
+     "roi": -0.049
     },
     {
      "edgeMin": 0.02,
-     "bets": 7017,
-     "hitRate": 0.4076,
-     "profitUnits": -403.36,
-     "roi": -0.0575
+     "bets": 7020,
+     "hitRate": 0.4077,
+     "profitUnits": -401.94,
+     "roi": -0.0573
     },
     {
      "edgeMin": 0.03,
-     "bets": 6185,
-     "hitRate": 0.3939,
-     "profitUnits": -445.09,
-     "roi": -0.072
+     "bets": 6188,
+     "hitRate": 0.394,
+     "profitUnits": -443.67,
+     "roi": -0.0717
     },
     {
      "edgeMin": 0.05,
-     "bets": 4668,
-     "hitRate": 0.386,
-     "profitUnits": -289.48,
-     "roi": -0.062
+     "bets": 4670,
+     "hitRate": 0.3863,
+     "profitUnits": -287.06,
+     "roi": -0.0615
     },
     {
      "edgeMin": 0.08,
@@ -1902,82 +1999,82 @@
     }
    ],
    "elo538": {
-    "games": 8825,
-    "logLoss": 0.6696,
-    "brier": 0.23854,
-    "accuracy": 0.5867
+    "games": 8831,
+    "logLoss": 0.66956,
+    "brier": 0.23852,
+    "accuracy": 0.5868
    },
    "elo538 betting": [
     {
      "edgeMin": 0.0,
-     "bets": 8825,
+     "bets": 8831,
      "hitRate": 0.4672,
-     "profitUnits": -524.74,
-     "roi": -0.0595
+     "profitUnits": -524.83,
+     "roi": -0.0594
     },
     {
      "edgeMin": 0.02,
-     "bets": 6520,
-     "hitRate": 0.4598,
-     "profitUnits": -369.64,
-     "roi": -0.0567
+     "bets": 6525,
+     "hitRate": 0.4599,
+     "profitUnits": -368.73,
+     "roi": -0.0565
     },
     {
      "edgeMin": 0.03,
-     "bets": 5434,
-     "hitRate": 0.451,
-     "profitUnits": -334.0,
-     "roi": -0.0615
+     "bets": 5439,
+     "hitRate": 0.4512,
+     "profitUnits": -333.09,
+     "roi": -0.0612
     },
     {
      "edgeMin": 0.05,
-     "bets": 3553,
-     "hitRate": 0.4317,
-     "profitUnits": -253.01,
-     "roi": -0.0712
+     "bets": 3556,
+     "hitRate": 0.4319,
+     "profitUnits": -251.86,
+     "roi": -0.0708
     },
     {
      "edgeMin": 0.08,
-     "bets": 1600,
-     "hitRate": 0.4119,
-     "profitUnits": -96.07,
-     "roi": -0.06
+     "bets": 1602,
+     "hitRate": 0.4126,
+     "profitUnits": -93.93,
+     "roi": -0.0586
     }
    ],
    "core43se_v2_kandidat": {
-    "games": 8825,
-    "logLoss": 0.66199,
+    "games": 8831,
+    "logLoss": 0.66197,
     "brier": 0.23493,
-    "accuracy": 0.5941
+    "accuracy": 0.5942
    },
    "core43se_v2_kandidat betting": [
     {
      "edgeMin": 0.0,
-     "bets": 8825,
-     "hitRate": 0.5048,
-     "profitUnits": -273.66,
-     "roi": -0.031
+     "bets": 8831,
+     "hitRate": 0.5047,
+     "profitUnits": -275.49,
+     "roi": -0.0312
     },
     {
      "edgeMin": 0.02,
-     "bets": 5411,
+     "bets": 5415,
      "hitRate": 0.5082,
-     "profitUnits": -114.8,
+     "profitUnits": -114.63,
      "roi": -0.0212
     },
     {
      "edgeMin": 0.03,
-     "bets": 4059,
-     "hitRate": 0.5112,
-     "profitUnits": -73.57,
-     "roi": -0.0181
+     "bets": 4062,
+     "hitRate": 0.5111,
+     "profitUnits": -74.8,
+     "roi": -0.0184
     },
     {
      "edgeMin": 0.05,
-     "bets": 1985,
-     "hitRate": 0.5139,
-     "profitUnits": -0.68,
-     "roi": -0.0003
+     "bets": 1986,
+     "hitRate": 0.5141,
+     "profitUnits": 0.09,
+     "roi": 0.0
     },
     {
      "edgeMin": 0.08,
@@ -1988,39 +2085,39 @@
     }
    ],
    "ensemble_v2_elo": {
-    "games": 8825,
-    "logLoss": 0.66413,
-    "brier": 0.23594,
+    "games": 8831,
+    "logLoss": 0.6641,
+    "brier": 0.23593,
     "accuracy": 0.5923
    },
    "ensemble_v2_elo betting": [
     {
      "edgeMin": 0.0,
-     "bets": 8825,
+     "bets": 8831,
      "hitRate": 0.4771,
-     "profitUnits": -431.27,
-     "roi": -0.0489
+     "profitUnits": -431.36,
+     "roi": -0.0488
     },
     {
      "edgeMin": 0.02,
-     "bets": 5556,
+     "bets": 5562,
      "hitRate": 0.4689,
-     "profitUnits": -252.78,
+     "profitUnits": -252.87,
      "roi": -0.0455
     },
     {
      "edgeMin": 0.03,
-     "bets": 4181,
-     "hitRate": 0.4666,
-     "profitUnits": -170.68,
-     "roi": -0.0408
+     "bets": 4186,
+     "hitRate": 0.4668,
+     "profitUnits": -169.77,
+     "roi": -0.0406
     },
     {
      "edgeMin": 0.05,
-     "bets": 2051,
-     "hitRate": 0.4486,
-     "profitUnits": -99.72,
-     "roi": -0.0486
+     "bets": 2054,
+     "hitRate": 0.4489,
+     "profitUnits": -98.55,
+     "roi": -0.048
     },
     {
      "edgeMin": 0.08,
@@ -2031,39 +2128,39 @@
     }
    ],
    "core43se_v2_2_kandidat": {
-    "games": 8825,
-    "logLoss": 0.6619,
-    "brier": 0.2349,
-    "accuracy": 0.5952
+    "games": 8831,
+    "logLoss": 0.66189,
+    "brier": 0.23489,
+    "accuracy": 0.5953
    },
    "core43se_v2_2_kandidat betting": [
     {
      "edgeMin": 0.0,
-     "bets": 8825,
-     "hitRate": 0.5103,
-     "profitUnits": -173.86,
+     "bets": 8831,
+     "hitRate": 0.5102,
+     "profitUnits": -174.05,
      "roi": -0.0197
     },
     {
      "edgeMin": 0.02,
-     "bets": 5700,
-     "hitRate": 0.5135,
-     "profitUnits": -59.1,
-     "roi": -0.0104
+     "bets": 5705,
+     "hitRate": 0.5134,
+     "profitUnits": -59.93,
+     "roi": -0.0105
     },
     {
      "edgeMin": 0.03,
-     "bets": 4344,
+     "bets": 4348,
      "hitRate": 0.5094,
-     "profitUnits": -99.5,
-     "roi": -0.0229
+     "profitUnits": -99.33,
+     "roi": -0.0228
     },
     {
      "edgeMin": 0.05,
-     "bets": 2227,
-     "hitRate": 0.5204,
-     "profitUnits": 19.7,
-     "roi": 0.0088
+     "bets": 2230,
+     "hitRate": 0.5206,
+     "profitUnits": 20.87,
+     "roi": 0.0094
     },
     {
      "edgeMin": 0.08,
@@ -2074,39 +2171,39 @@
     }
    ],
    "core43se_v2_3_styly": {
-    "games": 8825,
-    "logLoss": 0.66201,
-    "brier": 0.23495,
-    "accuracy": 0.5927
+    "games": 8831,
+    "logLoss": 0.66199,
+    "brier": 0.23494,
+    "accuracy": 0.5928
    },
    "core43se_v2_3_styly betting": [
     {
      "edgeMin": 0.0,
-     "bets": 8825,
-     "hitRate": 0.5033,
-     "profitUnits": -283.26,
-     "roi": -0.0321
+     "bets": 8831,
+     "hitRate": 0.5032,
+     "profitUnits": -285.09,
+     "roi": -0.0323
     },
     {
      "edgeMin": 0.02,
-     "bets": 5444,
+     "bets": 5448,
      "hitRate": 0.5094,
-     "profitUnits": -97.09,
+     "profitUnits": -96.92,
      "roi": -0.0178
     },
     {
      "edgeMin": 0.03,
-     "bets": 4073,
-     "hitRate": 0.5095,
-     "profitUnits": -82.45,
-     "roi": -0.0202
+     "bets": 4076,
+     "hitRate": 0.5093,
+     "profitUnits": -83.68,
+     "roi": -0.0205
     },
     {
      "edgeMin": 0.05,
-     "bets": 1995,
-     "hitRate": 0.5133,
-     "profitUnits": -1.96,
-     "roi": -0.001
+     "bets": 1996,
+     "hitRate": 0.5135,
+     "profitUnits": -1.19,
+     "roi": -0.0006
     },
     {
      "edgeMin": 0.08,
@@ -2117,50 +2214,50 @@
     }
    ],
    "core43se_v2_5_sestavy": {
-    "games": 8825,
+    "games": 8831,
     "logLoss": 0.66093,
     "brier": 0.23442,
-    "accuracy": 0.5985
+    "accuracy": 0.5986
    },
    "core43se_v2_5_sestavy betting": [
     {
      "edgeMin": 0.0,
-     "bets": 8825,
-     "hitRate": 0.5258,
-     "profitUnits": -219.98,
-     "roi": -0.0249
+     "bets": 8831,
+     "hitRate": 0.5256,
+     "profitUnits": -222.57,
+     "roi": -0.0252
     },
     {
      "edgeMin": 0.02,
-     "bets": 5478,
-     "hitRate": 0.5391,
-     "profitUnits": -76.19,
-     "roi": -0.0139
+     "bets": 5482,
+     "hitRate": 0.539,
+     "profitUnits": -76.77,
+     "roi": -0.014
     },
     {
      "edgeMin": 0.03,
-     "bets": 4019,
-     "hitRate": 0.5452,
-     "profitUnits": -6.72,
+     "bets": 4021,
+     "hitRate": 0.5451,
+     "profitUnits": -6.96,
      "roi": -0.0017
     },
     {
      "edgeMin": 0.05,
-     "bets": 1920,
-     "hitRate": 0.5542,
-     "profitUnits": 28.28,
-     "roi": 0.0147
+     "bets": 1921,
+     "hitRate": 0.5539,
+     "profitUnits": 27.28,
+     "roi": 0.0142
     },
     {
      "edgeMin": 0.08,
-     "bets": 435,
-     "hitRate": 0.5471,
-     "profitUnits": 13.74,
-     "roi": 0.0316
+     "bets": 436,
+     "hitRate": 0.5459,
+     "profitUnits": 12.74,
+     "roi": 0.0292
     }
    ],
    "core43se_v2_6_minuty": {
-    "games": 8825,
+    "games": 8831,
     "logLoss": 0.66089,
     "brier": 0.2344,
     "accuracy": 0.5988
@@ -2168,31 +2265,31 @@
    "core43se_v2_6_minuty betting": [
     {
      "edgeMin": 0.0,
-     "bets": 8825,
-     "hitRate": 0.5292,
-     "profitUnits": -153.33,
-     "roi": -0.0174
+     "bets": 8831,
+     "hitRate": 0.529,
+     "profitUnits": -155.92,
+     "roi": -0.0177
     },
     {
      "edgeMin": 0.02,
-     "bets": 5482,
+     "bets": 5486,
      "hitRate": 0.5383,
-     "profitUnits": -79.13,
-     "roi": -0.0144
+     "profitUnits": -79.71,
+     "roi": -0.0145
     },
     {
      "edgeMin": 0.03,
-     "bets": 4057,
+     "bets": 4059,
      "hitRate": 0.542,
-     "profitUnits": -47.7,
+     "profitUnits": -47.93,
      "roi": -0.0118
     },
     {
      "edgeMin": 0.05,
-     "bets": 1926,
-     "hitRate": 0.5561,
-     "profitUnits": 28.04,
-     "roi": 0.0146
+     "bets": 1927,
+     "hitRate": 0.5558,
+     "profitUnits": 27.04,
+     "roi": 0.014
     },
     {
      "edgeMin": 0.08,
@@ -2203,89 +2300,89 @@
     }
    ],
    "goals_baseline": {
-    "games": 8825,
+    "games": 8831,
     "logLoss": 0.69167,
     "brier": 0.24926,
-    "accuracy": 0.5326
+    "accuracy": 0.5327
    },
    "goals_baseline betting": [
     {
      "edgeMin": 0.0,
-     "bets": 8825,
-     "hitRate": 0.4014,
-     "profitUnits": -489.64,
-     "roi": -0.0555
+     "bets": 8831,
+     "hitRate": 0.4013,
+     "profitUnits": -491.22,
+     "roi": -0.0556
     },
     {
      "edgeMin": 0.02,
-     "bets": 7665,
+     "bets": 7671,
      "hitRate": 0.3846,
-     "profitUnits": -502.27,
-     "roi": -0.0655
+     "profitUnits": -503.85,
+     "roi": -0.0657
     },
     {
      "edgeMin": 0.03,
-     "bets": 7114,
-     "hitRate": 0.3793,
-     "profitUnits": -464.0,
-     "roi": -0.0652
+     "bets": 7119,
+     "hitRate": 0.3791,
+     "profitUnits": -466.6,
+     "roi": -0.0655
     },
     {
      "edgeMin": 0.05,
-     "bets": 6030,
+     "bets": 6033,
      "hitRate": 0.3645,
-     "profitUnits": -438.41,
-     "roi": -0.0727
+     "profitUnits": -439.01,
+     "roi": -0.0728
     },
     {
      "edgeMin": 0.08,
-     "bets": 4480,
+     "bets": 4482,
      "hitRate": 0.3467,
-     "profitUnits": -316.29,
-     "roi": -0.0706
+     "profitUnits": -315.89,
+     "roi": -0.0705
     }
    ],
    "goals_v1": {
-    "games": 8825,
+    "games": 8831,
     "logLoss": 0.66956,
     "brier": 0.23848,
-    "accuracy": 0.5882
+    "accuracy": 0.5883
    },
    "goals_v1 betting": [
     {
      "edgeMin": 0.0,
-     "bets": 8825,
-     "hitRate": 0.4224,
-     "profitUnits": -433.79,
-     "roi": -0.0492
+     "bets": 8831,
+     "hitRate": 0.4225,
+     "profitUnits": -433.97,
+     "roi": -0.0491
     },
     {
      "edgeMin": 0.02,
-     "bets": 6863,
+     "bets": 6867,
      "hitRate": 0.4115,
-     "profitUnits": -251.61,
-     "roi": -0.0367
+     "profitUnits": -251.56,
+     "roi": -0.0366
     },
     {
      "edgeMin": 0.03,
-     "bets": 5962,
-     "hitRate": 0.4029,
-     "profitUnits": -229.09,
-     "roi": -0.0384
+     "bets": 5965,
+     "hitRate": 0.4028,
+     "profitUnits": -229.69,
+     "roi": -0.0385
     },
     {
      "edgeMin": 0.05,
-     "bets": 4312,
+     "bets": 4315,
      "hitRate": 0.3866,
-     "profitUnits": -147.7,
-     "roi": -0.0343
+     "profitUnits": -148.3,
+     "roi": -0.0344
     },
     {
      "edgeMin": 0.08,
-     "bets": 2365,
-     "hitRate": 0.3738,
-     "profitUnits": -29.15,
-     "roi": -0.0123
+     "bets": 2366,
+     "hitRate": 0.3736,
+     "profitUnits": -30.15,
+     "roi": -0.0127
     }
    ]
   }
