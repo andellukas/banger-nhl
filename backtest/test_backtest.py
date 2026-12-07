@@ -179,3 +179,17 @@ class TestEspnSummary(unittest.TestCase):
         teams, o = parse_espn_summary(data)
         self.assertEqual(teams, {"home": "NJD", "away": "UTA"})
         self.assertTrue(0.52 < o["pHome"] < 0.55)
+
+
+def test_standings_body_a_poradi():
+    """shadow-v1.5: tabulka z odehraných zápasů – 2 body výhra, 1 bod prohra v prodloužení / nájezdech."""
+    from datetime import datetime, timezone
+    from backtest.shadow import standings
+    g = lambda d, h, a, hg, ag, hw, p, s=20262027: dict(season=s, start=d, home=h, away=a, homeGoals=hg, awayGoals=ag, homeWin=hw, period=p)
+    st = standings([g("2026-10-10T23:00:00Z", "BOS", "TOR", 3, 2, 1, "REG"), g("2026-10-11T23:00:00Z", "TOR", "BOS", 2, 2, 1, "SO"),
+                    g("2026-10-12T23:00:00Z", "MTL", "BOS", 2, 3, 0, "OT"), g("2026-01-12T23:00:00Z", "MTL", "BOS", 9, 3, 1, "REG", 20252026)],
+                   datetime.now(timezone.utc))
+    t = {r["team"]: r for r in st["teams"]}
+    assert [r["team"] for r in st["teams"]] == ["BOS", "TOR", "MTL"]          # stará sezóna se nepočítá
+    assert (t["BOS"]["pts"], t["BOS"]["w"], t["BOS"]["otl"], t["BOS"]["form"]) == (5, 2, 1, "VPV")
+    assert (t["TOR"]["pts"], t["MTL"]["pts"], t["MTL"]["otl"]) == (2, 1, 1)

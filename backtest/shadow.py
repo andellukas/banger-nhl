@@ -25,7 +25,7 @@ from core43se import engine as E
 from .history import ET, load_seasons, season_code
 from .odds import parse_espn_day
 
-VERSION = "shadow-v1.4"
+VERSION = "shadow-v1.5"   # v1.5: + data/shadow/standings.json (tabulka z odehraných zápasů, nic jiného se nemění)
 STATE = Path(__file__).resolve().parent / "cache" / "shadow_state.pkl"
 OUT = Path(__file__).resolve().parent.parent / "data" / "shadow"
 MODELS = ("core43se_v2_kandidat", "core43se_v2_5_sestavy")
@@ -262,6 +262,47 @@ def state_fresh(st, now):
     return now - saved < STATE_MAX_AGE and EXPECTED_MODELS <= names
 
 
+def standings(games, now):
+    """Tabulka aktuální základní části spočítaná z odehraných zápasů (stejná pravidla jako NHL):
+    výhra 2 body, prohra v prodloužení / nájezdech 1 bod; góly bez vítězného nájezdu.
+    Pořadí: body, procento bodů, výhry v základní hrací době, výhry bez nájezdů, rozdíl skóre."""
+    if not games:
+        return None
+    season = max(g["season"] for g in games)
+    t = {}
+    for g in sorted((g for g in games if g["season"] == season), key=lambda g: g["start"]):
+        for me, op, mg, og, win in ((g["home"], g["away"], g["homeGoals"], g["awayGoals"], g["homeWin"]),
+                                    (g["away"], g["home"], g["awayGoals"], g["homeGoals"], 1 - g["homeWin"])):
+            r = t.setdefault(me, {"team": me, "gp": 0, "w": 0, "l": 0, "otl": 0, "pts": 0, "rw": 0, "row": 0, "gf": 0, "ga": 0, "form": []})
+            r["gp"] += 1; r["gf"] += mg; r["ga"] += og
+            if win:
+                r["w"] += 1; r["pts"] += 2
+                r["rw"] += g["period"] == "REG"; r["row"] += g["period"] != "SO"
+                r["form"].append("V")
+            elif g["period"] in ("OT", "SO"):
+                r["otl"] += 1; r["pts"] += 1; r["form"].append("P")
+            else:
+                r["l"] += 1; r["form"].append("P")
+    rows = []
+    for r in t.values():
+        r["form"] = "".join(r["form"][-10:])        # posledních 10: V = výhra, P = prohra
+        r["ptsPct"] = round(r["pts"] / (2 * r["gp"]), 3) if r["gp"] else 0
+        rows.append(r)
+    rows.sort(key=lambda r: (-r["pts"], -r["ptsPct"], -r["rw"], -r["row"], -(r["gf"] - r["ga"]), r["team"]))
+    return {"season": season, "version": VERSION, "updatedAt": now.strftime("%Y-%m-%dT%H:%M:%SZ"),
+            "source": "výsledky NHL (api-web.nhle.com), spočítáno BANGERem", "teams": rows}
+
+
+def write_standings(games, now):
+    try:                              # tabulka je jen doplněk – chyba nesmí zastavit stínové tipy
+        st = standings(games, now)
+        if st:
+            OUT.mkdir(parents=True, exist_ok=True)
+            (OUT / "standings.json").write_text(json.dumps(st, ensure_ascii=False, indent=1), encoding="utf-8")
+    except Exception as err:          # noqa: BLE001
+        print(f"tabulka: {type(err).__name__}: {err}")
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--goalies")
@@ -290,6 +331,7 @@ def main(argv=None):
         return 0
     models, xg_games, last_roster, last_starter, games = build(now)
     added = finalize(games)
+    write_standings(games, now)
     written = predict_upcoming(now, models, xg_games, last_roster, last_starter,
                                load_json(args.goalies), load_json(args.lineups), load_json(args.rosters))
     print(f"shadow: {written} nových tipů, {added} vyhodnocených zápasů")
