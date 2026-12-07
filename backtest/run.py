@@ -128,6 +128,21 @@ def markdown(rep):
         lines += ["", "| Sezóna | " + " | ".join(f"{n} >5,5 LL" for n in gr["overall"]) + " |", "|---|" + "---|" * len(gr["overall"])]
         for s_, d in gr["bySeason"].items():
             lines.append(f"| {season_label(int(s_))} | " + " | ".join(str(d[n]["over5.5"]["logLoss"]) for n in gr["overall"]) + " |")
+    gm = gr.get("market") or {}
+    if gm.get("matchedGames"):
+        mk = gm["market"]
+        lines += ["", f"### Góly proti kurzům sázkovek ({gm['matchedGames']} zápasů s poločíselnou čárou; čáry {gm.get('lines')})", "",
+                  f"- Trh (bez marže): log-loss {mk['logLoss']}, úspěšnost {mk['accuracy']*100:.1f} %, over padl v {mk['overRate']*100:.1f} %, marže {mk['avgVig']*100:.1f} %"]
+        for n in gr["overall"]:
+            lines.append(f"- {n}: log-loss {gm[n]['logLoss']}, úspěšnost {gm[n]['accuracy']*100:.1f} %")
+        lines += ["", "| Model | Min. výhoda | Sázek | Úspěšnost | Zisk (j.) | ROI |", "|---|---|---|---|---|---|"]
+        for n in gr["overall"]:
+            for b in gm[f"{n} betting"]:
+                roi = f"{b['roi']*100:.1f} %" if b["roi"] is not None else "–"
+                hit = f"{b['hitRate']*100:.1f} %" if b["hitRate"] is not None else "–"
+                lines.append(f"| {n} | {b['edgeMin']*100:.0f} % | {b['bets']} | {hit} | {b['profitUnits']} | {roi} |")
+    elif gr.get("overall"):
+        lines.append("\nKurzy na počet gólů se nepodařilo spárovat.")
     if rep.get("goalsWeights"):
         lines += ["", "## Naučené váhy goals-v1 (Poisson, poslední přepočet)", ""]
         lines += [f"- {k}: {v:+.4f}" for k, v in rep["goalsWeights"].items()]
@@ -207,7 +222,7 @@ def main(argv=None):
             coef = inner.coef
     from .goals import evaluate_goals
     goal_names = [m.name for m in models if m.name.startswith("goals_")]
-    goals_result = evaluate_goals(rows, goal_names, season_code(args.test_from)) if goal_names else {}
+    goals_result = evaluate_goals(rows, goal_names, season_code(args.test_from), odds) if goal_names else {}
     gcoef = next((m.gcoef for m in models if getattr(m, "name", "") == "goals_v1"), None)
     coef26 = next((m.coef for m in models if getattr(m, "name", "") == "core43se_v2_6_minuty"), None)
     coef25 = next((m.coef for m in models if getattr(m, "name", "") == "core43se_v2_5_sestavy"), None)

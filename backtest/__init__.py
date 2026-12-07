@@ -14,6 +14,7 @@ shadow-v1.0 (backtest/shadow.py): stínové živé tipy v2 a v2.5 s kurzem, na v
 shadow-v1.2: řetěz běhů jako live.yml (cron GitHubu je nespolehlivý) + pojistka shadow-watchdog.yml.
 shadow-v1.1: rychlý přepočet tipů každých 15 min v herním okně z uloženého modelu.
 backtest-v2.7: model počtu gólů goals-v1 (Poisson nad stavem v2.5, víc/méně 5,5 a 6,5) proti průměru ligy.
+backtest-v2.8: kurzy na počet gólů (ESPN) a srovnání goals-v1 s trhem + simulace sázek víc/méně.
 Nic z tohoto balíčku nemění živou predikci ani archiv.
 """
-BACKTEST_VERSION = "backtest-v2.7"
+BACKTEST_VERSION = "backtest-v2.8"

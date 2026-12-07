@@ -162,9 +162,29 @@ def parse_espn_day(data, day):
         if dh and da:
             p, vig = no_vig(dh, da)
             if 0 < vig < 0.15:
-                out[(day, teams["home"], teams["away"])] = {"pHome": p, "decHome": dh, "decAway": da, "vig": vig,
-                                                           "source": "espn:" + str((o.get("provider") or {}).get("name", ""))}
+                rec = {"pHome": p, "decHome": dh, "decAway": da, "vig": vig,
+                       "source": "espn:" + str((o.get("provider") or {}).get("name", ""))}
+                tot = _totals(o)
+                if tot:
+                    rec["total"] = tot
+                out[(day, teams["home"], teams["away"])] = rec
     return out
+
+
+def _totals(o):
+    """Kurz na počet gólů z položky ESPN (pickcenter / core): čára, kurzy over/under, P(over) bez marže."""
+    line = o.get("overUnder")
+    do, du = american_to_dec(o.get("overOdds")), american_to_dec(o.get("underOdds"))
+    try:
+        line = float(line)
+    except (TypeError, ValueError):
+        return None
+    if not (do and du) or line <= 0:
+        return None
+    p, vig = no_vig(do, du)
+    if not 0 < vig < 0.12:
+        return None
+    return {"line": line, "decOver": do, "decUnder": du, "pOver": p, "vig": vig}
 
 
 def parse_espn_summary(data):
@@ -180,8 +200,12 @@ def parse_espn_summary(data):
         if dh and da and "home" in teams and "away" in teams:
             p, vig = no_vig(dh, da)
             if 0 < vig < 0.15:
-                return teams, {"pHome": p, "decHome": dh, "decAway": da, "vig": vig,
-                               "source": "espn:" + str((o.get("provider") or {}).get("name", ""))}
+                out = {"pHome": p, "decHome": dh, "decAway": da, "vig": vig,
+                       "source": "espn:" + str((o.get("provider") or {}).get("name", ""))}
+                tot = _totals(o)
+                if tot:
+                    out["total"] = tot
+                return teams, out
     return teams, None
 
 
@@ -222,13 +246,17 @@ def parse_espn_core(data):
         if dh and da:
             p, vig = no_vig(dh, da)
             if 0 < vig < CORE_MAX_VIG:
-                return {"pHome": p, "decHome": dh, "decAway": da, "vig": vig, "source": "espn-core:" + book}
+                out = {"pHome": p, "decHome": dh, "decAway": da, "vig": vig, "source": "espn-core:" + book}
+                tot = _totals(it)
+                if tot:
+                    out["total"] = tot
+                return out
     return None
 
 
 def load_espn_season(y0, days):
     CACHE.mkdir(parents=True, exist_ok=True)
-    path = CACHE / f"odds_espn2_{y0}.json"
+    path = CACHE / f"odds_espn3_{y0}.json"
     if path.exists():
         raw = json.loads(path.read_text(encoding="utf-8"))
         return {tuple(k.split("|")): v for k, v in raw.items()}

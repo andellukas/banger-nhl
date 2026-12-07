@@ -36,15 +36,18 @@ def pois(mu):
     return out
 
 
-def score_probs(mu_h, mu_a):
-    """P(celkem > čára) pro LINES, P(výhra domácích), očekávaný počet gólů (konečné skóre)."""
+def score_probs(mu_h, mu_a, with_dist=False):
+    """P(celkem > čára) pro LINES, P(výhra domácích), očekávaný počet gólů (konečné skóre)
+    a volitelně rozdělení konečného počtu gólů dist[k] = P(celkem = k)."""
     ph, pa = pois(mu_h), pois(mu_a)
     over = {L: 0.0 for L in LINES}
+    dist = [0.0] * (2 * MAXG + 2)
     win = tie = 0.0
     for i, x in enumerate(ph):
         for j, y in enumerate(pa):
             p = x * y
             tot = i + j + (1 if i == j else 0)
+            dist[tot] += p
             for L in LINES:
                 if tot > L:
                     over[L] += p
@@ -53,7 +56,17 @@ def score_probs(mu_h, mu_a):
             elif i == j:
                 tie += p
     share = mu_h / (mu_h + mu_a) if mu_h + mu_a > 0 else 0.5
+    if with_dist:
+        return over, win + tie * share, mu_h + mu_a + tie, dist
     return over, win + tie * share, mu_h + mu_a + tie
+
+
+def p_over_line(dist, line):
+    """P(over) a P(under) pro libovolnou čáru; u celé čáry je remíza (vrácení sázky) vyřazena."""
+    po = sum(p for k, p in enumerate(dist) if k > line)
+    pu = sum(p for k, p in enumerate(dist) if k < line)
+    s = po + pu
+    return (po / s, pu / s) if s > 0 else (0.5, 0.5)
 
 
 class GoalsV1(Core43SEv25):
@@ -109,8 +122,8 @@ class GoalsV1(Core43SEv25):
         if f is None or self.gmodel is None:
             return None
         mu_h, mu_a = (float(x) for x in self.gmodel.predict([f[0], f[1]]))
-        over, p_home, exp_tot = score_probs(mu_h, mu_a)
-        self.last = {"mu": (mu_h, mu_a), "over": over, "exp": exp_tot}
+        over, p_home, exp_tot, dist = score_probs(mu_h, mu_a, with_dist=True)
+        self.last = {"mu": (mu_h, mu_a), "over": over, "exp": exp_tot, "dist": dist}
         return p_home
 
     def _gfit(self):
@@ -147,8 +160,8 @@ class GoalsBaseline:
         if self.n < 600:
             self.last = None
             return None
-        over, p_home, exp_tot = score_probs(self.h, self.a)
-        self.last = {"mu": (self.h, self.a), "over": over, "exp": exp_tot}
+        over, p_home, exp_tot, dist = score_probs(self.h, self.a, with_dist=True)
+        self.last = {"mu": (self.h, self.a), "over": over, "exp": exp_tot, "dist": dist}
         return p_home
 
     def update(self, g):
@@ -158,7 +171,56 @@ class GoalsBaseline:
         self.n += 1
 
 
-def evaluate_goals(rows, names, test_from_code):
+EDGES = (0.0, 0.02, 0.03, 0.05, 0.08)
+
+
+def evaluate_goals_market(test, names, odds):
+    """Srovnání s kurzy sázkovek na počet gólů (jen poločíselné čáry, aby nebyla vratka) + simulace sázek."""
+    matched = []
+    for r in test:
+        o = odds.get((r["g"]["date"], r["g"]["home"], r["g"]["away"])) or {}
+        t = o.get("total")
+        if t and abs(t["line"] - round(t["line"])) == 0.5:
+            matched.append((r, t))
+    out = {"matchedGames": len(matched)}
+    if not matched:
+        return out
+    lines_seen = {}
+    for _, t in matched:
+        lines_seen[t["line"]] = lines_seen.get(t["line"], 0) + 1
+    out["lines"] = dict(sorted(lines_seen.items()))
+
+    def ll(pairs):
+        return round(-sum(math.log(min(max(p, 1e-6), 1 - 1e-6)) if y else math.log(min(max(1 - p, 1e-6), 1 - 1e-6))
+                          for p, y in pairs) / len(pairs), 4)
+
+    ys = [(r["g"]["homeScore"] + r["g"]["awayScore"]) > t["line"] for r, t in matched]
+    out["market"] = {"logLoss": ll([(t["pOver"], y) for (_, t), y in zip(matched, ys)]),
+                     "accuracy": round(sum((t["pOver"] > 0.5) == y for (_, t), y in zip(matched, ys)) / len(ys), 4),
+                     "overRate": round(sum(ys) / len(ys), 4), "avgVig": round(sum(t["vig"] for _, t in matched) / len(matched), 4)}
+    for n in names:
+        pm = [p_over_line(r["goals"][n]["dist"], t["line"])[0] for r, t in matched]
+        out[n] = {"logLoss": ll(list(zip(pm, ys))), "accuracy": round(sum((p > 0.5) == y for p, y in zip(pm, ys)) / len(ys), 4)}
+        bets = []
+        for e in EDGES:
+            n_b = won = 0
+            prof = 0.0
+            for (r, t), p, y in zip(matched, pm, ys):
+                eo, eu = p * t["decOver"] - 1, (1 - p) * t["decUnder"] - 1
+                side = "over" if eo >= eu else "under"
+                if max(eo, eu) <= e:
+                    continue
+                n_b += 1
+                win = y if side == "over" else not y
+                won += win
+                prof += (t["decOver"] if side == "over" else t["decUnder"]) - 1 if win else -1
+            bets.append({"edgeMin": e, "bets": n_b, "hitRate": round(won / n_b, 4) if n_b else None,
+                         "profitUnits": round(prof, 2), "roi": round(prof / n_b, 4) if n_b else None})
+        out[f"{n} betting"] = bets
+    return out
+
+
+def evaluate_goals(rows, names, test_from_code, odds=None):
     """Log-loss a úspěšnost P(víc než čára) + průměrná chyba počtu gólů, celkem a po sezónách."""
     test = [r for r in rows if r["g"]["season"] >= test_from_code and all(r.get("goals", {}).get(n) for n in names)]
     if not test:
@@ -184,4 +246,6 @@ def evaluate_goals(rows, names, test_from_code):
     for s in sorted({r["g"]["season"] for r in test}):
         sel = [r for r in test if r["g"]["season"] == s]
         res["bySeason"][str(s)] = {n: summ(sel, n) for n in names}
+    if odds:
+        res["market"] = evaluate_goals_market(test, names, odds)
     return res
