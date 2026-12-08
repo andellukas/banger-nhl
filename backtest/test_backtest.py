@@ -193,3 +193,42 @@ def test_standings_body_a_poradi():
     assert [r["team"] for r in st["teams"]] == ["BOS", "TOR", "MTL"]          # stará sezóna se nepočítá
     assert (t["BOS"]["pts"], t["BOS"]["w"], t["BOS"]["otl"], t["BOS"]["form"]) == (5, 2, 1, "VPV")
     assert (t["TOR"]["pts"], t["MTL"]["pts"], t["MTL"]["otl"]) == (2, 1, 1)
+
+
+def test_strelci_scorers_v1():
+    """backtest-v2.9 / shadow-v1.6: šance na gól se učí jen z minulosti a celá sestava dá dohromady očekávané góly týmu."""
+    import math
+    import random
+    from backtest.scorers import ScorersV1, evaluate_scorers, scored, walk_scorers
+    from backtest.shadow import scorer_tips
+    rnd = random.Random(3)
+    hvezda, ostatni = "1", [str(i) for i in range(2, 19)]
+    xg, rows = {}, []
+    for i in range(300):
+        gid = 1000 + i
+        ro = {"h": [int(hvezda)] + [int(x) for x in ostatni], "a": list(range(100, 118))}
+        ig = {}
+        if rnd.random() < 0.6:
+            ig[hvezda] = 1                                   # hvězda dává gól v 60 % zápasů
+        for _ in range(2):
+            ig[str(rnd.choice(ostatni + [str(x) for x in range(100, 118)]))] = 1
+        xg[gid] = {"roster": ro, "igoal": ig, "ixg": {hvezda: 0.55, "2": 0.1},
+                   "toi": {"h": {"F": {hvezda: 1100}, "D": {"18": 1300}}, "a": {"F": {}, "D": {}}}}
+        rows.append({"g": {"id": gid, "season": 20232024 if i < 150 else 20242025, "homeScore": 3, "awayScore": 2},
+                     "goals": {"goals_v1": {"mu": (3.2, 2.8)}}})
+    m = ScorersV1(xg)
+    prvni = m.predict(rows[0]["g"], (3.2, 2.8))["h"]
+    assert abs(prvni[hvezda] - prvni["2"]) < 1e-9                   # bez historie jsou si útočníci rovni
+    for r in rows[:200]:
+        m.update(r["g"])
+    p = m.predict(rows[200]["g"], (3.2, 2.8))["h"]
+    assert p[hvezda] > 0.35 > p["3"]                                  # hvězdu se model naučil
+    assert abs(sum(-math.log(1 - x) for x in p.values()) - 3.2) < 1e-6   # součet λ = očekávané góly týmu
+    assert m.pos["18"] == "D"
+    assert scored(xg, 1000) == set(xg[1000]["igoal"])
+    res = evaluate_scorers(walk_scorers(rows, xg), 20242025)
+    o = res["overall"]
+    assert o["scorers_v1"]["logLoss"] < o["jen_pozice"]["logLoss"]
+    assert 0 <= res["top1"] <= 1 and res["kalibrace"]
+    tips = scorer_tips(m, [int(hvezda), 2, 3], 3.0, {1: "Hvězda"}, top=2)
+    assert tips[0][:2] == [1, "Hvězda"] and len(tips) == 2

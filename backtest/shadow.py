@@ -25,7 +25,7 @@ from core43se import engine as E
 from .history import ET, load_seasons, season_code
 from .odds import parse_espn_day
 
-VERSION = "shadow-v1.5"   # v1.5: + data/shadow/standings.json (tabulka z odehraných zápasů, nic jiného se nemění)
+VERSION = "shadow-v1.6"   # v1.6: + tipy na střelce (scorers-v1) a po zápase skuteční střelci; v1.5: + data/shadow/standings.json (tabulka z odehraných zápasů, nic jiného se nemění)
 STATE = Path(__file__).resolve().parent / "cache" / "shadow_state.pkl"
 OUT = Path(__file__).resolve().parent.parent / "data" / "shadow"
 MODELS = ("core43se_v2_kandidat", "core43se_v2_5_sestavy")
@@ -80,18 +80,31 @@ def build(now, first=2015, xg_first=2017):
             if gid in xg_games:
                 xg_games[gid]["toi"] = t
     models = [Core43SEv2(xg_games), Core43SEv25(xg_games), GoalsV1(xg_games)]
+    from .scorers import ScorersV1
+    scorer = ScorersV1(xg_games)
     last_roster, last_starter = {}, {}
     for g in games:
         for m in models:
             m.predict(g)
             m.update(g)
+        try:
+            scorer.update(g)
+        except Exception as err:      # noqa: BLE001 – střelci nesmí zastavit tipy
+            print(f"střelci {g['id']}: {type(err).__name__}")
         x = xg_games.get(g["id"]) or {}
         for team, side, st in ((g["home"], "h", "home"), (g["away"], "a", "away")):
             if x.get("roster"):
                 last_roster[team] = x["roster"][side]
             if (x.get("starters") or {}).get(st):
                 last_starter[team] = x["starters"][st]
-    return models, xg_games, last_roster, last_starter, games
+    return models, xg_games, last_roster, last_starter, games, scorer
+
+
+def scorer_tips(scorer, ids, mu, names, top=5):
+    """Nejpravděpodobnější střelci jedné strany: [[ID, jméno, šance], ...]."""
+    pr = scorer.probs(ids, mu)
+    best = sorted(pr.items(), key=lambda kv: -kv[1])[:top]
+    return [[int(pid), names.get(int(pid), ""), round(p, 3)] for pid, p in best]
 
 
 def market_for(day, home, away, cache):
@@ -122,8 +135,9 @@ def append(path, rec):
         fh.write(json.dumps(rec, ensure_ascii=False) + "\n")
 
 
-def predict_upcoming(now, models, xg_games, last_roster, last_starter, goalies, lineups, rosters):
+def predict_upcoming(now, models, xg_games, last_roster, last_starter, goalies, lineups, rosters, scorer=None):
     d0 = now.astimezone(ET).date()
+    id_name = {int(i): n for t in (rosters.get("teams") or {}).values() for n, i in (t.get("playerIds") or {}).items()}
     written, odds_cache = 0, {}
     starters = goalies.get("teams") or {}
     for day in (d0.isoformat(), (d0 + timedelta(days=1)).isoformat()):
@@ -185,6 +199,14 @@ def predict_upcoming(now, models, xg_games, last_roster, last_starter, goalies, 
                     rec["goals"]["edge"] = {"over": round(eo, 4), "under": round(eu, 4)}
                     best = max((eo, "over"), (eu, "under"))
                     rec["goals"]["tip"] = best[1] if best[0] >= EDGE_TIP else None
+            if scorer is not None:
+                try:
+                    mu = gl["mu"] if gl else (None, None)
+                    rec["scorers"] = {"model": "scorers-v1",
+                                      g["home"]: scorer_tips(scorer, lineup["h"], mu[0], id_name),
+                                      g["away"]: scorer_tips(scorer, lineup["a"], mu[1], id_name)}
+                except Exception as err:  # noqa: BLE001
+                    print(f"střelci {g['id']}: {type(err).__name__}")
             rec["sha"] = sha(rec)
             path = OUT / f"{day}.jsonl"
             hist = [r for r in read_jsonl(path) if r["gameId"] == g["id"]]
@@ -194,7 +216,7 @@ def predict_upcoming(now, models, xg_games, last_roster, last_starter, goalies, 
     return written
 
 
-def finalize(games):
+def finalize(games, xg_games=None):
     """Výsledky: poslední tip uložený před začátkem zápasu + konečné skóre."""
     res_path = OUT / "results.jsonl"
     done = {r["gameId"] for r in read_jsonl(res_path)}
@@ -212,6 +234,9 @@ def finalize(games):
             last = pre[-1]
             out = {**last, "homeScore": g["homeScore"], "awayScore": g["awayScore"], "homeWin": g["homeWin"],
                    "finalizedAt": datetime.now(timezone.utc).isoformat(timespec="seconds")}
+            if xg_games is not None and gid in xg_games:          # v1.6: kdo dal gól
+                from .scorers import scored
+                out["scorersActual"] = sorted(int(x) for x in scored(xg_games, gid))
             gq = last.get("goals") or {}
             if gq.get("tip") and gq.get("market"):
                 tot = g["homeScore"] + g["awayScore"]
@@ -228,12 +253,12 @@ def finalize(games):
     return added
 
 
-def save_state(models, last_roster, last_starter):
+def save_state(models, last_roster, last_starter, scorer=None):
     import pickle
-    for m in models:
+    for m in models + ([scorer] if scorer is not None else []):
         m.xg = {}                     # historická xG data se do stavu neukládají (velikost)
     STATE.parent.mkdir(parents=True, exist_ok=True)
-    STATE.write_bytes(pickle.dumps({"models": models, "last_roster": last_roster,
+    STATE.write_bytes(pickle.dumps({"models": models, "last_roster": last_roster, "scorer": scorer,
                                     "last_starter": last_starter, "savedAt": datetime.now(timezone.utc).isoformat()}))
 
 
@@ -326,16 +351,17 @@ def main(argv=None):
         for m in st["models"]:
             m.xg = xg_games
         written = predict_upcoming(now, st["models"], xg_games, st["last_roster"], st["last_starter"],
-                                   load_json(args.goalies), load_json(args.lineups), load_json(args.rosters))
+                                   load_json(args.goalies), load_json(args.lineups), load_json(args.rosters),
+                                   st.get("scorer"))
         print(f"shadow light (model z {st['savedAt']}): {written} nových tipů")
         return 0
-    models, xg_games, last_roster, last_starter, games = build(now)
-    added = finalize(games)
+    models, xg_games, last_roster, last_starter, games, scorer = build(now)
+    added = finalize(games, xg_games)
     write_standings(games, now)
     written = predict_upcoming(now, models, xg_games, last_roster, last_starter,
-                               load_json(args.goalies), load_json(args.lineups), load_json(args.rosters))
+                               load_json(args.goalies), load_json(args.lineups), load_json(args.rosters), scorer)
     print(f"shadow: {written} nových tipů, {added} vyhodnocených zápasů")
-    save_state(models, last_roster, last_starter)
+    save_state(models, last_roster, last_starter, scorer)
     return 0
 
 

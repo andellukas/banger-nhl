@@ -167,6 +167,8 @@ def markdown(rep):
               "|---|" + "---|" * len(names)]
     for s, d in rep["result"]["bySeason"].items():
         lines.append(f"| {s} | " + " | ".join(f"{d[n]['logLoss']} / {d[n]['accuracy']*100:.1f} %" for n in names) + " |")
+    from .scorers import markdown as sc_md
+    lines += sc_md(rep.get("scorers") or {})
     return "\n".join(lines) + "\n"
 
 
@@ -224,6 +226,13 @@ def main(argv=None):
     goal_names = [m.name for m in models if m.name.startswith("goals_")]
     goals_result = evaluate_goals(rows, goal_names, season_code(args.test_from), odds) if goal_names else {}
     gcoef = next((m.gcoef for m in models if getattr(m, "name", "") == "goals_v1"), None)
+    sc_result = {}
+    if args.xg_first:                 # backtest-v2.9: tipy na střelce
+        try:
+            from .scorers import evaluate_scorers, walk_scorers
+            sc_result = evaluate_scorers(walk_scorers(rows, xg_games), season_code(args.test_from))
+        except Exception as err:      # noqa: BLE001 – střelci nesmí shodit zbytek testu
+            print(f"střelci: {type(err).__name__}: {err}")
     coef26 = next((m.coef for m in models if getattr(m, "name", "") == "core43se_v2_6_minuty"), None)
     coef25 = next((m.coef for m in models if getattr(m, "name", "") == "core43se_v2_5_sestavy"), None)
     coef23 = next((m.coef for m in models if getattr(m, "name", "") == "core43se_v2_3_styly"), None)
@@ -231,7 +240,7 @@ def main(argv=None):
     rep = {"version": BACKTEST_VERSION, "generatedAt": datetime.now(timezone.utc).isoformat(timespec="seconds"),
            "seasonsLoaded": sorted({season_label(g["season"]) for g in games}), "gamesLoaded": len(games),
            "testSeasons": f"{args.test_from}–{args.last + 1}", "models": names, "oddsReport": odds_report,
-           "xgReport": {season_label(k): v for k, v in xg_report.items()}, "v2Weights": coef, "v22Weights": coef22, "v23Weights": coef23, "v25Weights": coef25, "v26Weights": coef26, "goals": goals_result, "goalsWeights": gcoef,
+           "xgReport": {season_label(k): v for k, v in xg_report.items()}, "v2Weights": coef, "v22Weights": coef22, "v23Weights": coef23, "v25Weights": coef25, "v26Weights": coef26, "goals": goals_result, "goalsWeights": gcoef, "scorers": sc_result,
            "notes": ["core43se_v1_0_nogoalie = CORE 4.3 SE v1.0 bez brankáře (historická data brankářů přijdou v etapě 3)",
                      "elo538 = metodika FiveThirtyEight (K 6, domácí +50, přenos 70 %)"],
            "result": result}

@@ -62,6 +62,7 @@ def score_seasons(shots_by_season: dict[int, dict]) -> tuple[dict, dict]:
         per = defaultdict(lambda: defaultdict(float))
         gk = defaultdict(dict)
         ixg = defaultdict(dict)
+        igoal = defaultdict(dict)
         for (gid, sh), p in zip(flat, probs):
             side = "h" if sh["h"] else "a"
             own, opp = sh["own"], sh["opp"]
@@ -76,6 +77,9 @@ def score_seasons(shots_by_season: dict[int, dict]) -> tuple[dict, dict]:
             if sh.get("sh"):                       # individuální xG střelce (hodnota hráče v útoku)
                 ix = ixg[gid].setdefault(str(sh["sh"]), 0.0)
                 ixg[gid][str(sh["sh"])] = ix + p
+                if sh["goal"]:                     # góly hráčů (tipy na střelce, scorers_v1)
+                    ig = igoal[gid].setdefault(str(sh["sh"]), 0)
+                    igoal[gid][str(sh["sh"])] = ig + 1
             if state == "ev":                      # styl hry 5 na 5: objem, nebezpečné šance, rychlé útoky
                 g[f"{side}_ev_sf"] += 1
                 g[f"{side}_ev_hd"] += int(p >= 0.15)
@@ -91,4 +95,5 @@ def score_seasons(shots_by_season: dict[int, dict]) -> tuple[dict, dict]:
             games[gid]["starters"] = test[gid].get("starters", {})
             games[gid]["goalies"] = gk.get(gid, {})
             games[gid]["ixg"] = ixg.get(gid, {})
+            games[gid]["igoal"] = igoal.get(gid, {})
     return games, report
