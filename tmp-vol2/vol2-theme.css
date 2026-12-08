@@ -139,6 +139,6 @@ html body:not(#v2a):not(#v2b) #dashTeamRows .dash-team-gp{color:#a8cadc!importan
 
 /* VOL2 naplno (design-v2.2): vyšší řádky lídrů s větší fotkou a o něco vyšší týmy jako ve VOL2 */
 html body:not(#v2a):not(#v2b):not(#v2c) #dashPlayerRows .dash-leader-row{min-height:56px!important;height:auto!important;max-height:none!important;padding-top:3px!important;padding-bottom:3px!important;align-items:center!important}
-html body:not(#v2a):not(#v2b):not(#v2c) #dashPlayerRows .dash-portrait{width:50px!important;height:50px!important;object-fit:cover;object-position:top;border-radius:8px}
+html body:not(#v2a):not(#v2b):not(#v2c) #dashPlayerRows .dash-leader-row .dash-portrait{width:50px!important;height:50px!important;min-width:50px!important;max-width:50px!important;flex:0 0 50px!important;object-fit:cover!important;object-position:center top!important;border-radius:8px}
 html body:not(#v2a):not(#v2b):not(#v2c) #dashPlayerRows .dash-player{font-weight:850!important}
 html body:not(#v2a):not(#v2b):not(#v2c) #dashTeamRows .dash-row-button{min-height:48px!important;height:auto!important;max-height:none!important}
