@@ -1,4 +1,4 @@
-/* BANGER NHL LIVE – vzhled VOL2 (design-v2.0, 8. 12. 2026)
+/* BANGER NHL LIVE – vzhled VOL2 (design-v2.2, 8. 12. 2026)
    Petrův nový vzhled z banger-nhl-live-vol2 přenesený na původní aplikaci.
    Mění se jen vzhled: navigace, funkce, data a HTML zůstávají beze změny.
    Vrácení: v index.html smazat jeden řádek <link … styles/vol2-theme.css>. */
@@ -83,7 +83,8 @@ html body:not(#v2a):not(#v2b) .analyst-list>.analyst-list-card .btn[data-analyze
 html body:not(#v2a):not(#v2b) .analyst-list>.analyst-list-card .btn[data-game]{grid-column:2}
 @media (min-width:760px){html body:not(#v2a):not(#v2b) .analyst-list{grid-template-columns:1fr 1fr!important}html body:not(#v2a):not(#v2b) .analyst-list::before{grid-column:1/-1}}
 
-/* řádky zápasů pod sebou jako ve VOL2: čas vlevo, kluby a VS uprostřed */
+/* řádky zápasů pod sebou jako ve VOL2 – jen na širší obrazovce; na mobilu zůstává Petrovo kompaktní rozložení (testy 40–46 px) */
+@media (min-width:761px){
 html body:not(#v2a):not(#v2b) .dash-game-grid{grid-template-columns:1fr!important;gap:7px!important}
 html body:not(#v2a):not(#v2b) .dash-game{display:grid!important;grid-template-columns:64px minmax(0,1fr) 12px!important;align-items:center!important;
   gap:8px!important;min-height:62px!important;padding:7px 9px!important;border-radius:13px!important}
@@ -96,10 +97,12 @@ html body:not(#v2a):not(#v2b) .dash-game-hint{grid-column:3;grid-row:1;position:
 html body:not(#v2a):not(#v2b) .dash-game-hint{align-self:center!important;transform:none!important;top:auto!important;right:auto!important}
 html body:not(#v2a):not(#v2b) .dash-game-teams>strong{background:none!important;border:0!important;box-shadow:none!important;padding:0 4px!important;
   font-style:italic;font-weight:950;font-size:21px!important;color:#f1faff;text-shadow:0 2px 2px #02060e;letter-spacing:-.03em}
-html body:not(#v2a):not(#v2b) .dash-game-teams img{width:40px!important;height:40px!important;filter:drop-shadow(0 1px 1px #0009)}
+html body:not(#v2a):not(#v2b) .dash-game-teams img{width:46px!important;height:46px!important;filter:drop-shadow(0 1px 1px #0009)}
 html body:not(#v2a):not(#v2b) .dash-game-teams b{font-weight:900}
 html body:not(#v2a):not(#v2b) .dash-panel{align-content:start!important}
 html body:not(#v2a):not(#v2b) .dash-panel .dash-row{min-height:0!important;height:auto!important;padding-top:8px!important;padding-bottom:8px!important}
+
+}
 
 /* karty v sekci Zápasy: stejné tlumené panely jako řádky VOL2 */
 html body:not(#v2a):not(#v2b) #content .game{border:1px solid var(--v2-line)!important;border-radius:16px!important;
@@ -108,3 +111,28 @@ html body:not(#v2a):not(#v2b) #content .game{border:1px solid var(--v2-line)!imp
 html body:not(#v2a):not(#v2b) #content .game:hover{border-color:#83bdd2!important}
 html body:not(#v2a):not(#v2b) #content .metric{border:1px solid var(--v2-edge)!important;border-radius:16px!important;
   background:linear-gradient(110deg,#071a2ce6,#041221f0 55%,#092237e6)!important;box-shadow:inset 0 1px 1px #e1fbff99,0 6px 18px #0006!important}
+
+/* ---------- design-v2.2: věrnější VOL2 i na mobilu (výšky řádků zůstávají v Petrových mezích 40–46 px) ---------- */
+/* VS a čas zápasu jako ve VOL2 na všech šířkách */
+html body:not(#v2a):not(#v2b) .dash-game-teams>strong{background:none!important;border:0!important;box-shadow:none!important;padding:0 2px!important;
+  font-style:italic;font-weight:950;color:#f1faff;text-shadow:0 2px 2px #02060e;letter-spacing:-.03em}
+html body:not(#v2a):not(#v2b) .dash-game-state{border:1px solid #78cde5!important;border-radius:7px!important;
+  background:linear-gradient(155deg,#123b50,#081f32)!important;box-shadow:inset 0 1px #b1e6f52b!important;color:#a9d8e9!important;font-weight:750!important}
+html body:not(#v2a):not(#v2b) .dash-game-live .dash-game-state{color:#a1ffe3!important;border-color:#76efc8!important}
+html body:not(#v2a):not(#v2b) .dash-game-teams b{font-weight:850}
+
+/* lídři a nejlepší týmy: tónování barvou klubu, medailové pořadí 1–3, body bez rámečku */
+html body:not(#v2a):not(#v2b) #dashPlayerRows .dash-leader-row,html body:not(#v2a):not(#v2b) #dashTeamRows .dash-row-button{
+  background:linear-gradient(180deg,#c1eaff0b,transparent 55%,#020b151e),linear-gradient(108deg,color-mix(in srgb,var(--dash-club,#21455c) 32%,#0b1d2e),#0b1d2e 65%,#0b1d2e)!important;
+  border:1px solid #4d7a90!important;border-radius:10px!important;box-shadow:inset 0 1px 1px #d5f3ff40,0 2px 5px #0006!important}
+html body:not(#v2a):not(#v2b) :is(#dashPlayerRows .dash-leader-row,#dashTeamRows .dash-row-button):nth-child(1){border-color:#d6b253!important}
+html body:not(#v2a):not(#v2b) :is(#dashPlayerRows .dash-leader-row,#dashTeamRows .dash-row-button):nth-child(2){border-color:#aebfca!important}
+html body:not(#v2a):not(#v2b) :is(#dashPlayerRows .dash-leader-row,#dashTeamRows .dash-row-button):nth-child(3){border-color:#bc8259!important}
+html body:not(#v2a):not(#v2b) :is(#dashPlayerRows,#dashTeamRows) .dash-position{display:inline-grid!important;place-items:center;min-width:24px;height:25px;
+  border-radius:7px!important;border:1px solid #43677d!important;background:#102b3b!important;color:#f8fcff!important;font-weight:900!important;box-shadow:none!important}
+html body:not(#v2a):not(#v2b) :is(#dashPlayerRows .dash-leader-row,#dashTeamRows .dash-row-button):nth-child(1) .dash-position{background:linear-gradient(155deg,#b99a39,#49340b 70%)!important;border-color:#e9d084!important}
+html body:not(#v2a):not(#v2b) :is(#dashPlayerRows .dash-leader-row,#dashTeamRows .dash-row-button):nth-child(2) .dash-position{background:linear-gradient(155deg,#a0b1bc,#344755 70%)!important;border-color:#dfedf5!important}
+html body:not(#v2a):not(#v2b) :is(#dashPlayerRows .dash-leader-row,#dashTeamRows .dash-row-button):nth-child(3) .dash-position{background:linear-gradient(155deg,#bb8051,#4c2817 70%)!important;border-color:#e6ad7d!important}
+html body:not(#v2a):not(#v2b) :is(#dashPlayerRows .dash-leader-row,#dashTeamRows .dash-row-button)>b{background:none!important;border:0!important;box-shadow:none!important;
+  padding:0 2px!important;color:#f1faff!important;font-weight:950!important;font-size:19px!important;text-shadow:0 1px 2px #0009}
+html body:not(#v2a):not(#v2b) #dashTeamRows .dash-team-gp{color:#a8cadc!important}
