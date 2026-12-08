@@ -25,8 +25,9 @@ LEAGUE_GF = 3.0
 class ScorersV1:
     name = "scorers_v1"
 
-    def __init__(self, xg_games: dict):
+    def __init__(self, xg_games: dict, sharp=1.0, prior_games=PRIOR_GAMES, w_goals=W_GOALS):
         self.xg = xg_games
+        self.sharp, self.prior_games, self.w_goals = sharp, prior_games, w_goals
         self.p = {}                                   # hráč -> [zápasy, góly, xG] (s útlumem)
         self.pos = {}                                 # hráč -> "F" / "D"
         self.pos_rate = {"F": 0.30, "D": 0.09}        # průměrné góly na zápas podle pozice (EWMA)
@@ -41,15 +42,17 @@ class ScorersV1:
             return pr
         if mode == "gpg":                              # naivní: jen góly na zápas
             return (gl + 1.0 * pr) / (gp + 1.0)
-        est = W_GOALS * gl + (1 - W_GOALS) * ix
-        return (est + PRIOR_GAMES * pr) / (gp + PRIOR_GAMES)
+        w, k = getattr(self, "w_goals", W_GOALS), getattr(self, "prior_games", PRIOR_GAMES)
+        est = w * gl + (1 - w) * ix
+        return (est + k * pr) / (gp + k)
 
     def probs(self, ids, mu=None, mode="v1"):
         """ids: bruslaři jedné strany; mu: očekávané góly týmu. Vrátí {hráč: P(aspoň 1 gól)}."""
         ids = [str(i) for i in ids if i]
         if not ids:
             return {}
-        r = {i: max(self.rate(i, mode), 1e-4) for i in ids}
+        sh = getattr(self, "sharp", 1.0) if mode == "v1" else 1.0
+        r = {i: max(self.rate(i, mode), 1e-4) ** sh for i in ids}
         tot = sum(r.values())
         mu = mu if mu and mu > 0 else self.league_gf
         return {i: 1 - math.exp(-r[i] * mu / tot) for i in ids}
@@ -98,9 +101,14 @@ def scored(xg_games, gid):
     return {k for k, v in ((xg_games.get(gid) or {}).get("igoal") or {}).items() if v > 0}
 
 
+VARIANTS = {"v1.1_ostrejsi": dict(sharp=1.25), "v1.1_mene_stazeni": dict(prior_games=6.0),
+            "v1.1_oboje": dict(sharp=1.2, prior_games=6.0)}
+
+
 def walk_scorers(rows, xg_games):
-    """rows z run.walk (s goals_v1 v r["goals"]). Vrátí řádky hráč-zápas: (sezóna, gid, hráč, p_v1, p_pos, p_gpg, y)."""
+    """rows z run.walk (s goals_v1 v r["goals"]). Vrátí řádky hráč-zápas: (sezóna, gid, hráč, p_v1, p_pos, p_gpg, y, {varianta: p})."""
     m = ScorersV1(xg_games)
+    var = {n: ScorersV1(xg_games, **kw) for n, kw in VARIANTS.items()}
     out = []
     for r in rows:
         g = r["g"]
@@ -109,11 +117,15 @@ def walk_scorers(rows, xg_games):
         pv = m.predict(g, mu)
         if pv:
             pp, pg = m.predict(g, mu, "pos"), m.predict(g, mu, "gpg")
+            pvar = {n: vm.predict(g, mu) for n, vm in var.items()}
             y = scored(xg_games, g["id"])
             for side in ("h", "a"):
                 for pid, p in pv[side].items():
-                    out.append((g["season"], g["id"], pid, p, pp[side][pid], pg[side][pid], int(pid in y)))
+                    out.append((g["season"], g["id"], pid, p, pp[side][pid], pg[side][pid], int(pid in y),
+                                {n: pvar[n][side][pid] for n in var}))
         m.update(g)
+        for vm in var.values():
+            vm.update(g)
     return out
 
 
@@ -132,6 +144,13 @@ def evaluate_scorers(prow, test_from_code):
                 ll -= math.log(p if r[6] else 1 - p)
                 br += (p - r[6]) ** 2
             res[n] = {"logLoss": round(ll / len(sel), 5), "brier": round(br / len(sel), 5)}
+        for n in (sel[0][7] if len(sel[0]) > 7 else {}):
+            ll = br = 0.0
+            for r in sel:
+                p = min(max(r[7][n], 1e-6), 1 - 1e-6)
+                ll -= math.log(p if r[6] else 1 - p)
+                br += (p - r[6]) ** 2
+            res[n] = {"logLoss": round(ll / len(sel), 5), "brier": round(br / len(sel), 5)}
         return res
 
     out = {"overall": summ(test), "bySeason": {}}
@@ -146,6 +165,16 @@ def evaluate_scorers(prow, test_from_code):
                         "predpoved": round(sum(r[3] for r in sel) / len(sel), 4),
                         "skutecnost": round(sum(r[6] for r in sel) / len(sel), 4)})
     out["kalibrace"] = cal
+    out["kalibraceVarianty"] = {}
+    for n in (test[0][7] if len(test[0]) > 7 else {}):
+        cv = []
+        for lo, hi in zip(bins, bins[1:]):
+            sel = [r for r in test if lo <= r[7][n] < hi]
+            if sel:
+                cv.append({"pasmo": f"{int(lo*100)}–{int(min(hi,1)*100)} %", "n": len(sel),
+                           "predpoved": round(sum(r[7][n] for r in sel) / len(sel), 4),
+                           "skutecnost": round(sum(r[6] for r in sel) / len(sel), 4)})
+        out["kalibraceVarianty"][n] = cv
     by_game = {}
     for r in test:
         by_game.setdefault(r[1], []).append(r)
@@ -164,13 +193,15 @@ def markdown(res):
     lines = ["", "## Tipy na střelce (scorers-v1)", "",
              f"Hráč-zápasů: {o['hracZapasu']}, hráč dal gól v {o['golPodil']*100:.1f} % případů. Nižší = lepší.", "",
              "| Model | Log-loss | Brier |", "|---|---|---|"]
-    for n in ("scorers_v1", "jen_pozice", "jen_goly_na_zapas"):
+    for n in ("scorers_v1", "jen_pozice", "jen_goly_na_zapas") + tuple(k for k in o if k.startswith("v1.1")):
         lines.append(f"| {n} | {o[n]['logLoss']} | {o[n]['brier']} |")
     lines += ["", f"Nejpravděpodobnější střelec zápasu skóroval v {res['top1']*100:.1f} % z {res['zapasu']} zápasů, "
               f"aspoň jeden z top 3 v {res['top3']*100:.1f} %.", "", "| Pásmo | Hráč-zápasů | Předpověď | Skutečnost |",
               "|---|---|---|---|"]
     for c in res["kalibrace"]:
         lines.append(f"| {c['pasmo']} | {c['n']} | {c['predpoved']*100:.1f} % | {c['skutecnost']*100:.1f} % |")
+    for n, cv in (res.get("kalibraceVarianty") or {}).items():
+        lines += ["", f"Kalibrace {n}: " + ", ".join(f"{c['pasmo']} {c['predpoved']*100:.1f} → {c['skutecnost']*100:.1f} %" for c in cv)]
     lines += ["", "| Sezóna | v1 log-loss | jen pozice | jen góly/zápas |", "|---|---|---|---|"]
     for s, v in res["bySeason"].items():
         lines.append(f"| {s} | {v['scorers_v1']['logLoss']} | {v['jen_pozice']['logLoss']} | {v['jen_goly_na_zapas']['logLoss']} |")

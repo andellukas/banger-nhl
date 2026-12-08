@@ -18,7 +18,8 @@ shadow-v1.1: rychlý přepočet tipů každých 15 min v herním okně z uložen
 backtest-v2.7: model počtu gólů goals-v1 (Poisson nad stavem v2.5, víc/méně 5,5 a 6,5) proti průměru ligy.
 backtest-v2.8: kurzy na počet gólů (ESPN) a srovnání goals-v1 s trhem + simulace sázek víc/méně.
 backtest-v2.9: tipy na střelce scorers-v1 (šance hráče na gól) proti srovnání jen podle pozice a jen podle gólů na zápas.
+backtest-v2.10: varianty tipů na střelce (ostřejší rozdělení, menší stažení k průměru) kvůli kalibraci u nejlepších střelců.
 shadow-v1.6: stínové tipy na střelce u každého zápasu a po zápase skuteční střelci.
 Nic z tohoto balíčku nemění živou predikci ani archiv.
 """
-BACKTEST_VERSION = "backtest-v2.9"
+BACKTEST_VERSION = "backtest-v2.10"
