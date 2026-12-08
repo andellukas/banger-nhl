@@ -1,4 +1,4 @@
-/* BANGER aplikace (app-v0.8) – doplněk ke společnému /styl.css z veřejných stránek (web-gen-v0.5).
+/* BANGER aplikace (app-v0.12: vzhled kritiky v2, app-v0.8) – doplněk ke společnému /styl.css z veřejných stránek (web-gen-v0.5).
    Stejné barvy podle významu: zlatá = koupit, zelená = tip, ledová = odkaz, bílá = odpověď, šedá = doplněk. */
 [hidden]{display:none!important}
 button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0}
@@ -6,12 +6,15 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
 .uzky{max-width:640px}
 
 /* hlavička: v aplikaci místo pilulek spodní lišta */
-.hdr .tabs-w{display:none}
-.menu a.on{color:var(--text);box-shadow:inset 0 -2px 0 var(--ice)}
+@media (max-width:719px){.hdr .menu{display:none}.hdr .top{padding-bottom:12px}}
+.menu a.on{color:var(--text);font-weight:600;border-bottom-color:var(--ice)}
+.duel-a{grid-area:d;display:block}
+.m .goly{grid-column:1 / -1}
+.hero .lock{margin-top:16px}
 
 /* spodní lišta pro palec (jen mobil) */
 .tabbar{position:fixed;left:0;right:0;bottom:0;z-index:20;display:grid;grid-template-columns:repeat(4,1fr);
-  padding:6px 4px calc(6px + env(safe-area-inset-bottom));background:rgba(8,12,20,.96);backdrop-filter:blur(10px);border-top:1px solid var(--line)}
+  padding:6px 4px calc(6px + env(safe-area-inset-bottom));background:#08131ef5;border-top:1px solid var(--line)}
 .tabbar a{display:flex;flex-direction:column;align-items:center;gap:2px;min-height:48px;justify-content:center;color:var(--mute);font-size:11px;font-weight:600}
 .tabbar a.on{color:var(--ice)}
 @media (min-width:720px){.tabbar{display:none}body{padding-bottom:0}}
@@ -33,7 +36,7 @@ button.lock{width:100%;text-align:left;color:var(--text);font-size:13.5px}
 .hero button.lock{margin-top:14px}
 .goly{grid-column:1 / -1;display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:10px;padding:10px 12px;border-radius:12px;background:var(--card2);border:1px solid var(--line2);font-size:13.5px;color:var(--sub)}
 .goly b{color:var(--text)}
-.goly .k{color:var(--mute);font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;align-self:center}
+.goly b{color:var(--text)}
 
 /* účet */
 .ucet-info{margin-top:14px}
@@ -61,7 +64,7 @@ button.lock{width:100%;text-align:left;color:var(--text);font-size:13.5px}
 .plan .c{color:var(--sub);font-size:13.5px}
 .plan .btn-line{grid-column:2;grid-row:1 / span 2}
 .plan.doporuc{border-color:var(--goldline);background:linear-gradient(180deg,var(--goldbg),var(--card))}
-.plan .stit{grid-column:1 / -1;justify-self:start;margin-bottom:4px;padding:3px 8px;border-radius:999px;background:rgba(245,184,61,.14);color:var(--gold);font-size:11.5px;font-weight:700}
+.plan .stit{grid-column:1 / -1;justify-self:start;margin-bottom:2px;color:var(--gold);font-size:14px;font-weight:600}
 .pozn{margin:10px 0 0;color:var(--mute);font-size:13px}
 .akce{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
 
@@ -76,7 +79,7 @@ button.lock{width:100%;text-align:left;color:var(--text);font-size:13.5px}
 .msg.e{background:#1A0F10;border:1px solid #4A2226;color:var(--red)}
 .ask{display:flex;gap:8px}
 button.lock > span:not(.go){flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:clip}
-@media (max-width:719px){.hero h2{font-size:36px}.sec-h{flex-wrap:wrap}}
+
 
 /* Tip dne e-mailem (app-v0.7) */
 .prepinac{display:flex;gap:12px;align-items:flex-start;margin-top:12px;cursor:pointer}
@@ -90,19 +93,19 @@ button.lock > span:not(.go){flex:1;min-width:0;white-space:nowrap;overflow:hidde
 .zprava b{display:inline;font-size:inherit;font-weight:700}
 
 /* přepínač dnů Včera / Dnes / Zítra (app-v0.7, kritika E2/A5) */
-.dny-prepinac{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;margin-top:22px;padding:4px;border-radius:14px;background:var(--bg2);border:1px solid var(--line)}
-.dny-prepinac button{min-height:44px;border-radius:10px;color:var(--sub);font-weight:600;font-size:15px}
-.dny-prepinac button small{display:block;font-size:11px;font-weight:500;color:var(--mute)}
+.dny-prepinac{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;margin-top:36px;padding:4px;border-radius:10px;background:var(--bg2);border:1px solid var(--line)}
+.dny-prepinac button{min-height:48px;border-radius:7px;color:var(--sub);font-weight:600;font-size:15px}
+.dny-prepinac button small{display:block;font-size:13px;font-weight:400;color:var(--mute)}
 .dny-prepinac button[aria-selected=true]{background:var(--card2);color:var(--text);box-shadow:inset 0 -2px 0 var(--ice)}
 .dny-prepinac button:focus-visible{outline:2px solid var(--ice);outline-offset:1px}
 #dny .sec:first-child{margin-top:16px}
-.prazdno{margin-top:16px;padding:24px 20px;border-radius:var(--r);background:var(--card);border:1px dashed var(--line2);text-align:center}
+.prazdno{margin-top:16px;padding:20px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .prazdno p{margin:0 0 12px;color:var(--sub)}
 /* shrnutí nákupu (kritika D5) */
 .sheet{position:fixed;inset:0;z-index:40;display:flex;align-items:flex-end;justify-content:center;background:rgba(4,7,12,.72)}
 .sheet-in{width:100%;max-width:480px;display:grid;gap:10px;padding:22px 20px calc(22px + env(safe-area-inset-bottom));border-radius:22px 22px 0 0;background:var(--card);border:1px solid var(--line2)}
 @media (min-width:720px){.sheet{align-items:center}.sheet-in{border-radius:22px}}
-.sheet-in .k{margin:0;color:var(--mute);font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.sheet-in .k{margin:0;color:var(--sub);font-size:14px}
 .sheet-in h2{margin:0;font-size:28px}
 .sheet-in .cena{margin:0;font-size:22px;font-weight:800}
 .sheet-in .pozn{margin:0}
@@ -115,9 +118,14 @@ button.lock > span:not(.go){flex:1;min-width:0;white-space:nowrap;overflow:hidde
 .plan .stit{margin-bottom:6px}
 .plan .btn-line{grid-column:2;grid-row:1 / span 3;align-self:center}
 
-/* vzhled VOL2 (app-v0.11): spodní lišta jako v Petrově VOL2 */
-.tabbar{background:linear-gradient(180deg,#0d2638f5,#071624fa);border-top:1px solid #69c5df;border-radius:18px 18px 0 0;box-shadow:inset 0 1px 2px #c6f7ff70,0 -6px 18px #0007}
-.tabbar a{border-radius:12px;margin:0 3px}
-.tabbar a.on{color:#fff;background:#18576c;box-shadow:inset 0 0 12px #63e3e32e,0 0 10px #6de0f12b;outline:1px solid #94edf5}
-.dny-prepinac{border-color:var(--v2-edge,#83c9df)!important;background:linear-gradient(110deg,#0b2236f0,#06162af5)!important}
-.dny-prepinac button[aria-selected="true"]{background:#18576c!important;color:#fff!important;box-shadow:inset 0 0 12px #63e3e32e,0 0 10px #6de0f12b!important;outline:1px solid #94edf5}
+/* spodní lišta a přepínač dnů: klidné, aktivní položka bílá s linkou (app-v0.12) */
+.tabbar a.on{color:var(--text);box-shadow:inset 0 2px 0 var(--ice)}
+.dny-prepinac button[aria-selected=true]{background:var(--text);color:var(--bg);box-shadow:none}
+.dny-prepinac button[aria-selected=true] small{color:#3b5164}
+
+/* zamčené góly: jedno tlačítko v Tipu dne (app-v0.12) */
+button.lock{display:flex;align-items:center;gap:10px;min-height:48px;padding:0 14px;border-radius:8px;border:1px solid var(--goldline);background:var(--goldbg);font-size:15px}
+button.lock .ico{color:var(--gold);flex:none}
+button.lock .go{margin-left:auto;color:var(--gold);font-weight:600;white-space:nowrap}
+.goly{border-radius:8px}
+.tile{padding:16px;border-radius:var(--r);background:var(--card);border:1px solid var(--line)}

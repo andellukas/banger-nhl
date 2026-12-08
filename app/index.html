@@ -3,20 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>BANGER – tipy na NHL dnes</title><meta name="claude:search" content="Náhled webu BANGER NHL: tipy modelu CORE 4.3 SE na zápasy NHL, šance na výhru, čeští hráči, tabulka a výsledky tipů. Tmavý hokejový vzhled s ledem a klubovými barvami.">
+<title>BANGER – tipy na NHL dnes</title>
 <meta name="description" content="Dnešní zápasy NHL se šancí na výhru a jedním jasným tipem. Tipy uložené před zápasem, veřejně vyhodnocené včetně proher.">
 <meta name="theme-color" content="#080C14">
 <link rel="manifest" href="../app/manifest.webmanifest">
 <link rel="icon" href="../app/ikona-192.png">
 <link rel="apple-touch-icon" href="../app/ikona-192.png">
-<link rel="preload" href="../fonty/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../styl.css?v=app-v0.11">
-<link rel="stylesheet" href="../app/app.css?v=app-v0.11">
+<link rel="preload" href="../fonty/archivo-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../styl.css?v=app-v0.12">
+<link rel="stylesheet" href="../app/app.css?v=app-v0.12">
 </head>
 <body>
-<!-- BANGER aplikace app-v0.11 – vzhled a texty převzaté z veřejných stránek (web-gen-v0.5) podle docs/UX_KRITIKA.md -->
+<!-- BANGER aplikace app-v0.12 – vzhled a texty stejné jako web (web-gen-v1.5), kritika v2 v docs/UX_KRITIKA.md -->
 <header class="hdr"><div class="wrap top">
- <a href="../app/index.html" class="logo" aria-label="BANGER – aplikace"><b>BANGER</b><span>NHL TIPY</span></a>
+ <a href="../app/index.html" class="logo" aria-label="BANGER, tipy na NHL – aplikace">BANGER <span>tipy na NHL</span></a>
  <nav class="menu" aria-label="Hlavní menu">
   <a href="#zapasy" data-view="zapasy">Tipy dnes</a><a href="../vysledky.html">Výsledky</a><a href="#asistent" data-view="asistent">Asistent</a><a href="#ucet" data-view="ucet">Účet</a>
  </nav>
@@ -24,7 +24,7 @@
 </div></header>
 
 <main id="v-zapasy"><div class="wrap">
- <h1 class="lead-h disp" id="nadpis">Tipy na NHL dnes</h1>
+ <h1 class="lead-h" id="nadpis">Tipy na NHL dnes</h1>
  <p class="lead-p">Šance na výhru u každého zápasu a jeden jasný tip. Každý tip se uloží předem a ukazujeme i ty, které nevyšly.</p>
  <div id="vcera"></div>
  <div id="hero"><div class="nacitam hero-sk" aria-hidden="true"></div></div>
@@ -32,23 +32,19 @@
  <div class="dny-prepinac" id="prepinac" role="tablist" aria-label="Den"></div>
  <div id="dny"></div>
  <section class="sec" id="duvera" hidden>
-  <div class="sec-h"><h2>Vyplatí se to?</h2><a class="lnk" href="../vysledky.html">Všechny výsledky</a></div>
-  <div class="trust">
-   <div class="tile"><b class="num">59,9 %</b><span>trefených vítězů</span><small>zpětný test, 8 828 zápasů 2019–2026</small></div>
-   <div class="tile"><b class="num" id="bVyslo">–</b><span>tipů vyšlo naživo</span><small>od 6. 12. 2026, vzorek je zatím malý</small></div>
-   <div class="tile"><b class="num" id="bKc">–</b><span>kdo sázel 100 Kč na každý tip</span><small>poctivě, včetně proher</small></div>
-   <div class="tile"><b class="num">100 %</b><span>tipů uložených předem</span><small>nejdou dodatečně změnit</small></div>
-  </div>
+  <div class="sec-h"><h2>Vyplatí se to?</h2></div>
+  <div class="text"><p>Ve zpětném testu na 8 828 zápasech let 2019–2026 model trefil vítěze v 59,9 % případů. Naživo tipujeme od 6. 12. 2026: vyšlo <b class="num" id="bVyslo">–</b> tipů a kdo by vsadil 100 Kč na každý, má <b class="num" id="bKc">–</b>. Vzorek je zatím malý.</p>
+  <p>Každý tip ukládáme před zápasem a nejde ho změnit. <a class="lnk" href="../vysledky.html">Všechny výsledky včetně proher</a></p></div>
  </section>
  <section class="offer" id="nabidka">
-  <div><h2 class="disp">Tipy na góly a AI asistent</h2>
-   <ul><li>Víc nebo méně gólů u každého zápasu</li><li>Český AI asistent nad daty BANGERu</li><li>Upozornění, když se potvrdí brankář</li></ul></div>
-  <div><button class="btn-gold" type="button" id="hlavniTlacitko">Vyzkoušet zdarma</button><div class="note" id="hlavniPozn">Bez karty. Pak od [CENA] Kč, zrušíš kdykoli.</div></div>
+  <h2>Tipy na góly a AI asistent</h2>
+  <p>U každého zápasu uvidíš, kolik gólů padne a jestli víc nebo méně. Asistent odpoví na otázky k dnešním zápasům jen z dat BANGERu. Dáme ti vědět, když se potvrdí brankář.</p>
+  <button class="btn-gold" type="button" id="hlavniTlacitko">Vyzkoušet zdarma</button><p class="pozn" id="hlavniPozn">Bez karty, zrušíš kdykoli.</p>
  </section>
 </div></main>
 
 <main id="v-asistent" hidden><div class="wrap uzky">
- <h1 class="lead-h disp">AI asistent</h1>
+ <h1 class="lead-h">AI asistent</h1>
  <p class="lead-p">Ptej se na dnešní zápasy. Odpovídá jen z dat BANGERu, a když něco neví, řekne to. <span id="aiCenaText">První dotaz máš zdarma, pak jeden dotaz = 1 kredit.</span></p>
  <div class="vzory" id="vzory">
   <button type="button" class="chip">Který dnešní zápas je nejvyrovnanější?</button>
@@ -64,7 +60,7 @@
 </div></main>
 
 <main id="v-ucet" hidden><div class="wrap uzky">
- <h1 class="lead-h disp">Účet</h1>
+ <h1 class="lead-h">Účet</h1>
  <div id="prihlasen" hidden>
   <div class="tile ucet-info">
    <div class="row"><span>E-mail</span><b id="uEmail"></b></div>
@@ -95,7 +91,7 @@
 <div class="sheet" id="nakup" hidden role="dialog" aria-modal="true" aria-labelledby="nakupNazev">
  <div class="sheet-in">
   <p class="k">Shrnutí nákupu</p>
-  <h2 class="disp" id="nakupNazev"></h2>
+  <h2 id="nakupNazev"></h2>
   <p class="cena num" id="nakupCena"></p>
   <p class="pozn" id="nakupPozn"></p>
   <label class="souhlas" for="hnedSouhlas" id="hnedBox"><input type="checkbox" id="hnedSouhlas"> <span id="hnedText"></span></label>
@@ -105,9 +101,9 @@
  </div>
 </div>
 <footer><div class="wrap">
- <div>BANGER – české tipy na NHL. Dělají <b>Lukáš Anděl</b> (AxisLab Systems) a <b>Petr Malát</b>.</div>
- <div><a href="../">Web</a> · <a href="../jak-to-funguje.html">Jak to funguje</a> · <a href="../vysledky.html">Výsledky tipů</a> · <a href="../obchodni-podminky.html">Obchodní podmínky</a> · <a href="../ochrana-osobnich-udaju.html">Osobní údaje</a> · <a href="../odpovedne-hrani.html">Odpovědné hraní 18+</a></div>
- <div>Šance jsou odhad, ne jistota. Sázení jen pro 18+, hrajte s rozumem. BANGER není spojen s NHL ani se sázkovými kancelářemi.</div>
+ <nav class="f-odkazy" aria-label="Další stránky"><a href="../index.html">Web</a><a href="../jak-to-funguje.html">Jak to funguje</a><a href="../vysledky.html">Výsledky tipů</a><a href="../obchodni-podminky.html">Obchodní podmínky</a><a href="../ochrana-osobnich-udaju.html">Osobní údaje</a><a href="../odpovedne-hrani.html">Odpovědné hraní 18+</a></nav>
+ <p>Šance jsou odhad, ne jistota. Sázení je jen pro dospělé, hrajte s rozumem. BANGER není spojený s NHL ani se sázkovými kancelářemi.</p>
+ <p>BANGER dělají Lukáš Anděl (AxisLab Systems) a Petr Malát.</p>
 </div></footer>
 <nav class="tabbar" aria-label="Hlavní menu">
  <a href="#zapasy" data-view="zapasy"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M4 10h16M9 3v4M15 3v4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>Tipy</a>
@@ -115,6 +111,6 @@
  <a href="#asistent" data-view="asistent"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 6h14v9H10l-4 3v-3H5z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Asistent</a>
  <a href="#ucet" data-view="ucet"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="9" r="3.5" stroke="currentColor" stroke-width="1.6"/><path d="M5 20c1.2-3.5 4-5 7-5s5.8 1.5 7 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>Účet</a>
 </nav>
-<script src="../app/app.js?v=app-v0.11" defer></script>
+<script src="../app/app.js?v=app-v0.12" defer></script>
 </body>
 </html>

@@ -12,7 +12,7 @@
 - **Model ověřený na 8 828 zápasech NHL (2019–2026)** zpětným testem walk-forward (každý zápas předpovězen jen
   z dřívějších dat): CORE 4.3 SE v2.5 trefil vítěze v 59,9 % zápasů, log-loss 0,661.
 - **Model vidí sestavu:** pozná, kdo za tým skutečně nastoupí, a když chybí opora, tip upraví.
-- **AI asistent nad vlastními daty NHL v češtině** – odpovídá jen z dat BANGERu, nevymýšlí.
+- **AI asistent nad vlastními daty NHL v češtině** (připravujeme) – bude odpovídat jen z dat BANGERu.
 
 ## Jak model funguje (metodika AxisLab Systems, CORE 4.3 SE v2.5)
 
@@ -41,7 +41,6 @@
   - [Model počtu gólů](https://banger.cz/metodika/model-golu.html)
   - [Poctivé měření: tipy uložené předem](https://banger.cz/metodika/poctive-mereni.html)
   - [Co jsme zkusili a nefungovalo](https://banger.cz/metodika/co-jsme-zkusili.html)
-- [AI průvodce NHL v češtině (připravujeme)](https://banger.cz/asistent.html)
 - [Týmy NHL](https://banger.cz/tymy/)
 - [Data ke stažení – historie tipů (CSV)](https://banger.cz/data/tipy.csv), [JSON](https://banger.cz/data/tipy.json)
 - [Data dnešních zápasů (JSON)](https://banger.cz/data/dnes.json)
