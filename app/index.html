@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>BANGER – tipy na NHL dnes</title>
+<meta name="description" content="Dnešní zápasy NHL se šancí na výhru a jedním jasným tipem. Tipy uložené před zápasem, veřejně vyhodnocené včetně proher.">
+<meta name="theme-color" content="#080C14">
+<link rel="manifest" href="../app/manifest.webmanifest">
+<link rel="icon" href="../app/ikona-192.png">
+<link rel="apple-touch-icon" href="../app/ikona-192.png">
+<link rel="preload" href="../fonty/archivo-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../styl.css?v=app-v0.13">
+<link rel="stylesheet" href="../app/app.css?v=app-v0.13">
+</head>
+<body>
+<!-- BANGER aplikace app-v0.13 – vzhled a texty stejné jako web (web-gen-v1.5), kritika v2 v docs/UX_KRITIKA.md -->
+<header class="hdr"><div class="wrap top">
+ <a href="../app/index.html" class="logo" aria-label="BANGER, tipy na NHL – aplikace">BANGER <span>tipy na NHL</span></a>
+ <nav class="menu" aria-label="Hlavní menu">
+  <a href="#zapasy" data-view="zapasy">Tipy dnes</a><a href="../vysledky.html">Výsledky</a><a href="#asistent" data-view="asistent">Asistent</a><a href="#ucet" data-view="ucet">Účet</a>
+ </nav>
+ <a href="#ucet" class="btn-app" data-view="ucet" id="hdrUcet">Přihlásit</a>
+</div></header>
+
+<main id="v-zapasy"><div class="wrap">
+ <h1 class="lead-h" id="nadpis">Tipy na NHL dnes</h1>
+ <p class="lead-p">Šance na výhru u každého zápasu a jeden jasný tip. Každý tip se uloží předem a ukazujeme i ty, které nevyšly.</p>
+ <div id="vcera"></div>
+ <div id="hero"><div class="nacitam hero-sk" aria-hidden="true"></div></div>
+ <p class="stav" id="stav" role="status">Načítám zápasy…</p>
+ <div class="dny-prepinac" id="prepinac" role="tablist" aria-label="Den"></div>
+ <div id="dny"></div>
+ <section class="sec" id="duvera" hidden>
+  <div class="sec-h"><h2>Vyplatí se to?</h2></div>
+  <div class="text"><p>Ve zpětném testu na 8 828 zápasech let 2019–2026 model trefil vítěze v 59,9 % případů. Naživo tipujeme od 6. 12. 2026: vyšlo <b class="num" id="bVyslo">–</b> tipů a kdo by vsadil 100 Kč na každý, má <b class="num" id="bKc">–</b>. Vzorek je zatím malý.</p>
+  <p>Každý tip ukládáme před zápasem a nejde ho změnit. <a class="lnk" href="../vysledky.html">Všechny výsledky včetně proher</a></p></div>
+ </section>
+ <section class="offer" id="nabidka">
+  <h2>Tipy na góly a AI asistent</h2>
+  <p>U každého zápasu uvidíš, kolik gólů padne a jestli víc nebo méně. Asistent odpoví na otázky k dnešním zápasům jen z dat BANGERu. Dáme ti vědět, když se potvrdí brankář.</p>
+  <button class="btn-gold" type="button" id="hlavniTlacitko">Vyzkoušet zdarma</button><p class="pozn" id="hlavniPozn">Bez karty, zrušíš kdykoli.</p>
+ </section>
+</div></main>
+
+<main id="v-asistent" hidden><div class="wrap uzky">
+ <h1 class="lead-h">AI asistent</h1>
+ <p class="lead-p">Ptej se na dnešní zápasy. Odpovídá jen z dat BANGERu, a když něco neví, řekne to. <span id="aiCenaText">První dotaz máš zdarma, pak jeden dotaz = 1 kredit.</span></p>
+ <div class="vzory" id="vzory">
+  <button type="button" class="chip">Který dnešní zápas je nejvyrovnanější?</button>
+  <button type="button" class="chip">Kdo dnes chytá za Tampu?</button>
+  <button type="button" class="chip">Hraje dnes někdo z Čechů?</button>
+ </div>
+ <div class="chat" id="chat" aria-live="polite"></div>
+ <form class="ask" id="askForm">
+  <label class="sr" for="otazka">Otázka</label>
+  <input id="otazka" maxlength="500" placeholder="Napiš otázku…" autocomplete="off">
+  <button class="btn-line" type="submit">Zeptat se</button>
+ </form>
+</div></main>
+
+<main id="v-ucet" hidden><div class="wrap uzky">
+ <h1 class="lead-h">Účet</h1>
+ <div id="prihlasen" hidden>
+  <div class="tile ucet-info">
+   <div class="row"><span>E-mail</span><b id="uEmail"></b></div>
+   <div class="row"><span>Kredit</span><b class="num" id="uKredit">0</b></div>
+   <div class="row"><span>Premium</span><b id="uPremium">ne</b></div>
+  </div>
+  <label class="prepinac tile" for="tipEmail"><input type="checkbox" id="tipEmail"><span><b>Tip dne e-mailem</b><small>Zdarma. Odpoledne v den zápasu, nejvýš jeden e-mail denně. Odhlásíš se jedním klepnutím.</small></span></label>
+  <p class="zprava" id="uvitani" hidden></p>
+  <section class="sec"><div class="sec-h"><h2>Ceník</h2></div>
+   <div class="cenik" id="produkty"></div>
+   <p class="pozn" id="plat-info"></p>
+  </section>
+  <div class="akce"><button class="btn-line" id="zrusit" type="button" hidden>Zrušit předplatné</button><button class="btn-line" id="odhlasit" type="button">Odhlásit</button></div>
+ </div>
+ <form class="tile form" id="loginForm">
+  <div class="tabs2"><button type="button" data-rezim="register" class="on">Nový účet</button><button type="button" data-rezim="login">Přihlásit</button></div>
+  <p class="zprava" id="loginUvod">Po registraci dostaneš <b id="uvitaciKredity">3</b> kredity zdarma na tipy na góly. Bez karty.</p>
+  <label for="email">E-mail</label><input id="email" type="email" autocomplete="email" required>
+  <label for="heslo">Heslo</label><input id="heslo" type="password" autocomplete="new-password" minlength="8" required>
+  <p class="hint" id="hesloHint">Aspoň 8 znaků.</p>
+  <label class="souhlas" id="regSouhlasBox" for="regSouhlas"><input type="checkbox" id="regSouhlas"> <span>Je mi 18 let a souhlasím s <a class="lnk" href="../obchodni-podminky.html" target="_blank">obchodními podmínkami</a>. <a class="lnk" href="../ochrana-osobnich-udaju.html" target="_blank">Jak chráníme tvoje údaje</a>.</span></label>
+  <label class="souhlas" id="regTipBox" for="regTip"><input type="checkbox" id="regTip"> Posílej mi Tip dne e-mailem (zdarma, kdykoli odhlásím)</label>
+  <button class="btn-gold" type="submit" id="loginBtn">Založit účet zdarma</button>
+  <p class="err" id="loginErr" role="alert"></p>
+ </form>
+</div></main>
+
+<div class="sheet" id="nakup" hidden role="dialog" aria-modal="true" aria-labelledby="nakupNazev">
+ <div class="sheet-in">
+  <p class="k">Shrnutí nákupu</p>
+  <h2 id="nakupNazev"></h2>
+  <p class="cena num" id="nakupCena"></p>
+  <p class="pozn" id="nakupPozn"></p>
+  <label class="souhlas" for="hnedSouhlas" id="hnedBox"><input type="checkbox" id="hnedSouhlas"> <span id="hnedText"></span></label>
+  <button class="btn-gold" type="button" id="nakupPlatit">Zaplatit</button>
+  <button class="btn-line" type="button" id="nakupZpet">Zpět</button>
+  <p class="pozn">Platba přes GoPay: karta, Apple Pay, Google Pay nebo převod. Po zaplacení se vrátíš rovnou k tipu.</p>
+ </div>
+</div>
+<footer><div class="wrap">
+ <nav class="f-odkazy" aria-label="Další stránky"><a href="../index.html">Web</a><a href="../jak-to-funguje.html">Jak to funguje</a><a href="../vysledky.html">Výsledky tipů</a><a href="../obchodni-podminky.html">Obchodní podmínky</a><a href="../ochrana-osobnich-udaju.html">Osobní údaje</a><a href="../odpovedne-hrani.html">Odpovědné hraní 18+</a></nav>
+ <p>Šance jsou odhad, ne jistota. Sázení je jen pro dospělé, hrajte s rozumem. BANGER není spojený s NHL ani se sázkovými kancelářemi.</p>
+ <p>BANGER dělají Lukáš Anděl (AxisLab Systems) a Petr Malát.</p>
+</div></footer>
+<nav class="tabbar" aria-label="Hlavní menu">
+ <a href="#zapasy" data-view="zapasy"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M4 10h16M9 3v4M15 3v4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>Tipy</a>
+ <a href="../vysledky.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19V9M12 19V5M19 19v-7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Výsledky</a>
+ <a href="#asistent" data-view="asistent"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 6h14v9H10l-4 3v-3H5z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Asistent</a>
+ <a href="#ucet" data-view="ucet"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="9" r="3.5" stroke="currentColor" stroke-width="1.6"/><path d="M5 20c1.2-3.5 4-5 7-5s5.8 1.5 7 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>Účet</a>
+</nav>
+<script src="../app/app.js?v=app-v0.13" defer></script>
+</body>
+</html>

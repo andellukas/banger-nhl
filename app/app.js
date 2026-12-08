@@ -1,0 +1,465 @@
+// BANGER aplikace – app-v0.11 (vzhled VOL2: stadion, ledové panely, barvy klubů; app-v0.10 věta u Tipu dne bez skloňování názvu týmu; app-v0.9 menší písma jen s českými znaky; app-v0.8 první dotaz na průvodce zdarma; app-v0.7 přepínač Včera/Dnes/Zítra, prázdný večer, shrnutí nákupu a návrat na zápas po platbě; app-v0.6 souhlas 18+ a s podmínkami, souhlas s okamžitým dodáním před platbou; app-v0.5 písma u webu; app-v0.4 Tip dne e-mailem; app-v0.3 asistent si pamatuje poslední 2 výměny)
+// Vzhled, karta zápasu a texty převzaté z veřejných stránek (web-gen-v0.5) podle docs/UX_KRITIKA.md:
+// nahoře Včera → Tip dne → zápasy (max. 3 údaje na kartě) → jedno zlaté tlačítko; góly zamčené přímo na kartě.
+// Data: /data/dnes.json (generátor), účet a kredity: /api/*.php (server-v0.3).
+// Všechna data se vkládají přes textContent, nikdy jako HTML.
+'use strict';
+const VERZE = 'app-v0.11';
+const PRAHA = 'Europe/Prague';
+const $ = (s) => document.querySelector(s);
+const st = { historie: [], data: null, ja: null, nabidka: [], baliky: {}, produkty: [], platbyZapnute: false, uvitaci: 3, rezim: 'register', cil: null, zvyrazni: null, den: null, zpet: null, nakup: null };
+
+const ZAMEK = '<svg class="ico" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.5" stroke="currentColor" stroke-width="1.5"/><path d="M5.5 7V5a2.5 2.5 0 015 0v2" stroke="currentColor" stroke-width="1.5"/></svg>';
+
+function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+function pct(p) { return Math.round(p * 100) + '\u00a0%'; }
+function kurz(x) { return x ? x.toFixed(2).replace('.', ',') : '–'; }
+function cislo(x) { return String(x).replace('.', ','); }
+function prahaDatum(iso) { return new Intl.DateTimeFormat('en-CA', { timeZone: PRAHA }).format(new Date(iso)); }
+function dnesPraha() { return prahaDatum(new Date().toISOString()); }
+function posunDen(d, n) { return new Date(Date.parse(d + 'T12:00:00Z') + n * 864e5).toISOString().slice(0, 10); }
+function kc(sto) { return (sto > 0 ? '+' : sto < 0 ? '−' : '') + Math.abs(sto).toLocaleString('cs-CZ') + ' Kč'; }
+const DNY = ['neděle', 'pondělí', 'úterý', 'středa', 'čtvrtek', 'pátek', 'sobota'];
+function denSlovy(d) {
+  const dnes = dnesPraha();
+  if (d === dnes) return 'Dnes večer a v noci';
+  if (d === posunDen(dnes, 1)) return 'Zítra večer a v noci';
+  const x = new Date(d + 'T12:00:00Z'); const n = DNY[x.getUTCDay()];
+  return `${n.charAt(0).toUpperCase() + n.slice(1)} ${x.getUTCDate()}. ${x.getUTCMonth() + 1}.`;
+}
+const tipKdo = (z) => (z.tip === 'home' ? z.home : z.tip === 'away' ? z.away : null);
+const kratce = (z, t) => (t === z.home ? z.homeShort : z.awayShort);
+const hotovo = (z) => z.homeScore != null;
+const hraje = (z) => !hotovo(z) && z.start <= new Date().toISOString();   // začal, výsledek ještě nemáme
+
+async function api(cesta, telo) {
+  const opt = telo === undefined ? { credentials: 'same-origin' }
+    : { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(telo) };
+  try {
+    const r = await fetch('../api/' + cesta, opt);
+    const j = await r.json().catch(() => ({}));
+    return { ok: r.ok, status: r.status, ...j };
+  } catch (e) { return { ok: false, status: 0, error: 'offline' }; }
+}
+
+const CHYBY = {
+  bad_login: 'Špatný e-mail nebo heslo.', email_taken: 'Tento e-mail už má účet. Přihlas se.',
+  weak_password: 'Heslo musí mít aspoň 8 znaků.', bad_email: 'Zkontroluj e-mail.', too_many_attempts: 'Moc pokusů. Zkus to za 15 minut.',
+  not_enough_credits: 'Nemáš dost kreditu. Dobij si ho v Účtu.', login_required: 'Nejdřív se přihlas.',
+  ai_unavailable: 'Asistent teď neodpovídá. Kredit jsme ti vrátili.', rate_limited: 'Moc dotazů za hodinu. Zkus to později.',
+  payments_disabled: 'Platby zatím nejsou zapnuté.', gateway_error: 'Platební brána teď neodpovídá. Zkus to za chvíli.',
+  already_premium: 'Premium už máš.', offline: 'Nejsi připojený k internetu.', server_not_configured: 'Server zatím není nastavený.',
+  not_found: 'Tipy na tento večer ještě nejsou hotové.',
+  consent_required: 'Nejdřív zaškrtni souhlas.',
+  monthly_limit: 'Tento měsíc už jsi vyčerpal dotazy na průvodce. Další půjdou zase od 1. dne příštího měsíce.',
+};
+const chyba = (r) => CHYBY[r.error] || 'Něco se nepovedlo. Zkus to znovu.';
+
+// ---------- data ----------
+
+async function nactiZapasy() {
+  try {
+    const r = await fetch('../data/dnes.json', { cache: 'no-cache' });
+    if (!r.ok) throw new Error(r.status);
+    st.data = await r.json();
+    $('#stav').textContent = '';
+  } catch (e) {
+    if (!st.data) { st.data = { zapasy: [], vcera: {} }; $('#stav').textContent = 'Zápasy se nepodařilo načíst. Zkontroluj připojení, zkusíme to znovu za chvíli.'; }
+  }
+  kresli();
+}
+
+function golyZBaliku() {
+  const out = {};
+  for (const b of Object.values(st.baliky)) for (const g of (b.content || [])) out[g.gameId] = g;
+  return out;
+}
+const balikNaDen = (d) => st.nabidka.find((b) => b.game_date === d);
+
+// ---------- kreslení hlavní obrazovky ----------
+
+function kresli() {
+  const d = st.data; if (!d) return;
+  const gol = golyZBaliku();
+  // včera
+  const vb = $('#vcera'); vb.textContent = '';
+  const vz = (d.vcera && d.vcera.zapasy) || [];
+  if (vz.length) {   // app-v0.12: věta místo pruhu se štítkem
+    const p = el('p', 'vcera'); p.appendChild(el('b', '', 'Včera '));
+    const tipy = vz.filter((z) => z.tip);
+    if (!tipy.length) p.append('jsme netipovali');
+    tipy.forEach((z, i) => {
+      const t = tipKdo(z); const ok = (z.homeWin ? z.home : z.away) === t;
+      p.append(`${i ? ', ' : ''}tip ${kratce(z, t)} `); p.appendChild(el('span', ok ? 'ok' : 'ko', ok ? 'vyšel' : 'nevyšel'));
+    });
+    const favOk = vz.filter((z) => (z.pHome >= 0.5) === !!z.homeWin).length;
+    p.append(`. Favorit vyhrál v ${favOk} z ${vz.length} zápasů. `);
+    const a = el('a', 'lnk', 'Ukázat včerejšek'); a.href = '#';
+    a.addEventListener('click', (e) => { e.preventDefault(); st.den = 'vcera'; kresli(); $('#prepinac').scrollIntoView({ block: 'start', behavior: 'smooth' }); });
+    p.appendChild(a); vb.appendChild(p);
+  }
+  // tip dne
+  const hb = $('#hero'); hb.textContent = '';
+  const ted = new Date().toISOString();
+  const budouci = d.zapasy.filter((z) => !hotovo(z));
+  const h = d.zapasy.find((z) => z.gameId === d.tipDne && z.start > ted);
+  if (h) hb.appendChild(hero(h, true, gol[h.gameId]));
+  else {
+    const zbyva = budouci.filter((z) => z.start > ted);
+    if (zbyva.length) hb.appendChild(hero(zbyva.reduce((a, b) => (b.favP > a.favP ? b : a)), false, null));
+  }
+  // dny: přepínač Včera / Dnes / Zítra (kritika E2, A5)
+  const dnes = dnesPraha(), zitra = posunDen(dnes, 1);
+  const vz2 = (d.vcera && d.vcera.zapasy) || [];
+  const naDen = (k) => (k === 'vcera' ? vz2 : d.zapasy.filter((z) => z.gameDate === k));
+  const volby = [];
+  if (vz2.length) volby.push(['vcera', 'Včera']);
+  volby.push([dnes, 'Dnes'], [zitra, 'Zítra']);
+  if (st.cil) {   // odkaz na konkrétní zápas → přepnout na jeho den
+    const c = d.zapasy.find((z) => z.slug === st.cil);
+    if (c) st.den = c.gameDate; else if (vz2.some((z) => z.slug === st.cil)) st.den = 'vcera';
+  }
+  if (!st.den || !volby.some(([k]) => k === st.den)) {
+    const zbyvaDnes = naDen(dnes).some((z) => !hotovo(z));
+    st.den = zbyvaDnes || !naDen(zitra).length ? dnes : zitra;
+  }
+  const pr = $('#prepinac'); pr.textContent = '';
+  for (const [k, t] of volby) {
+    const b = el('button'); b.type = 'button'; b.setAttribute('role', 'tab'); b.dataset.den = k;
+    b.setAttribute('aria-selected', String(k === st.den));
+    const n = naDen(k).length;
+    b.append(t); b.appendChild(el('small', '', n ? `${n} ${n === 1 ? 'zápas' : n < 5 ? 'zápasy' : 'zápasů'}` : 'nehraje se'));
+    b.addEventListener('click', () => { st.den = k; st.zvyrazni = null; kresli(); });
+    pr.appendChild(b);
+  }
+  const db = $('#dny'); db.textContent = '';
+  const zz = naDen(st.den).slice().sort((a, b) => a.start.localeCompare(b.start));
+  if (zz.length) {
+    const sec = el('section', 'sec');
+    const hh = el('div', 'sec-h'); hh.appendChild(el('h2', '', st.den === 'vcera' ? 'Včera, jak to dopadlo' : denSlovy(st.den)));
+    const pz = el('span', 'meta', 'náš čas');
+    hh.appendChild(pz); sec.appendChild(hh);
+    const list = el('div', 'list');
+    for (const z of zz) list.appendChild(karta(z, gol[z.gameId]));
+    sec.appendChild(list); db.appendChild(sec);
+  } else if (st.data.vytvoreno) {   // prázdný večer (kritika E4)
+    const p = el('div', 'prazdno');
+    if (st.den === dnes) {
+      p.appendChild(el('p', '', 'Dnes se v NHL nehraje.'));
+      if (naDen(zitra).length) { const b = el('button', 'btn-line', 'Zápasy zítra'); b.type = 'button'; b.addEventListener('click', () => { st.den = zitra; kresli(); }); p.appendChild(b); }
+    } else p.appendChild(el('p', '', 'Na zítřek zatím tipy nemáme. Přidáváme je den až dva předem.'));
+    db.appendChild(p);
+  }
+  const dny = [...new Set(d.zapasy.map((z) => z.gameDate))];
+  $('#nadpis').textContent = dny.includes(dnes) ? 'Tipy na NHL dnes' : 'Tipy na NHL';
+  // důvěra
+  const b = d.bilance;
+  if (b) {
+    $('#duvera').hidden = false;
+    $('#bVyslo').textContent = `${b.vyslo} z ${b.tipu}`;
+    $('#bKc').textContent = kc(b.kc_na_100);
+  }
+  if (st.cil) ukazCil();
+}
+
+function hero(z, jeTip, goly) {   // app-v0.12: stejný Tip dne jako web (web-gen-v1.5)
+  const t = jeTip ? tipKdo(z) : z.fav;
+  const p = t === z.home ? z.pHome : 1 - z.pHome;
+  const s = el('section', 'hero' + (jeTip ? ' s-tipem' : ''));
+  const kdy = (z.gameDate === dnesPraha() ? 'dnes ' : z.gameDate === posunDen(dnesPraha(), 1) ? 'zítra ' : '') + z.cas;
+  s.appendChild(el('p', 'kdy', jeTip ? `Tip dne, ${kdy}` : `Nejbližší večer, ${kdy}`));
+  s.appendChild(el('h2', 'hl', jeTip ? `${kratce(z, t)} vyhraje` : 'Dnes bez tipu'));
+  if (!jeTip) s.appendChild(el('p', 'why', `Žádná sázka se podle modelu nevyplatí. Radši nic než tip pro tip. Největší favorit je ${kratce(z, t)} se šancí ${pct(p)}.`));
+  s.appendChild(duel(z, true));
+  if (jeTip) {
+    const w = el('p', 'why', `Model dává týmu ${kratce(z, t)} šanci ${pct(p)}. Sázka se vyplatí od kurzu `);
+    w.appendChild(el('b', 'num', kurz(z.vyplatiOd))); w.append(', sázkové kanceláře tuhle šanci podceňují.'); s.appendChild(w);
+  }
+  const ch = cesi(z); if (ch.childNodes.length) { const f = el('p', 'x'); f.appendChild(ch); s.appendChild(f); }
+  const g = golyRadek(z, goly, true); if (g) s.appendChild(g);
+  const a = el('a', 'lnk', jeTip ? 'Proč tenhle tip' : 'Detail zápasu'); a.href = z.url; s.appendChild(a);
+  return s;
+}
+
+function cesi(z) {
+  const f = document.createDocumentFragment();
+  for (const c of (z.cesi || [])) {
+    const s = el('span', 'chip'); const i = el('i', 'cz'); i.setAttribute('aria-hidden', 'true'); s.appendChild(i);
+    s.append((c.brankar ? 'Chytá ' : '') + c.jmeno); f.appendChild(s);
+  }
+  return f;
+}
+
+// barvy klubů (vzhled VOL2, app-v0.11)
+const BARVY = {"ANA":"#f47a38","BOS":"#ffb81c","BUF":"#003087","CAR":"#ce1126","CBJ":"#002654","CGY":"#c8102e","CHI":"#cf0a2c","COL":"#6f263d","DAL":"#006847","DET":"#ce1126","EDM":"#ff4c00","FLA":"#c8102e","LAK":"#a2aaad","MIN":"#154734","MTL":"#af1e2d","NJD":"#ce1126","NSH":"#ffb81c","NYI":"#00539b","NYR":"#0038a8","OTT":"#c52032","PHI":"#f74902","PIT":"#fcb514","SEA":"#99d9d9","SJS":"#006d75","STL":"#002f87","TBL":"#002868","TOR":"#00205b","UTA":"#71afe5","VAN":"#00843d","VGK":"#b4975a","WPG":"#004c97","WSH":"#c8102e"};
+
+// pruh šancí jako na webu: hosté vlevo, domácí vpravo, favorit světlý (app-v0.12)
+function duel(z, velky) {
+  const ph = Math.round(z.pHome * 100), hf = z.pHome >= 0.5;
+  const t = tipKdo(z);
+  const d = el('span', 'duel' + (velky ? ' velky' : '') + (hf ? ' hf' : ' af') + (t === z.away ? ' ta' : t === z.home ? ' th' : '')); d.style.setProperty('--w', `${100 - ph}%`);
+  const sw = (t) => { const i = el('i', 'sw'); i.style.setProperty('--c', BARVY[t] || '#4d7a90'); return i; };
+  const an = el('span', 'an'); an.appendChild(sw(z.away)); an.append(z.awayShort); d.appendChild(an);
+  d.appendChild(el('b', 'ap num', `${100 - ph}\u00a0%`));
+  const bar = el('span', 'bar'); bar.setAttribute('aria-hidden', 'true'); bar.appendChild(el('i', 'a')); bar.appendChild(el('i', 'h')); d.appendChild(bar);
+  d.appendChild(el('b', 'hp num', `${ph}\u00a0%`));
+  const hn = el('span', 'hn', z.homeShort); hn.appendChild(sw(z.home)); d.appendChild(hn);
+  return d;
+}
+
+function karta(z, goly) {
+  const t = tipKdo(z), hot = hotovo(z);
+  const k = el('article', 'm' + (t && !hot ? ' s-tipem' : '') + (z.slug === st.zvyrazni ? ' cil' : '')); k.dataset.slug = z.slug;
+  k.style.setProperty('--away', BARVY[z.away] || '#21455c'); k.style.setProperty('--home', BARVY[z.home] || '#21455c');   // barvy klubů VOL2 (app-v0.13)
+  k.appendChild(el('span', 't num', hot ? `Konec ${z.awayScore}:${z.homeScore}` : hraje(z) ? `${z.cas}, hraje se` : z.cas));
+  if (t && !hot) k.appendChild(el('span', 'tip', `Tip ${kratce(z, t)}${hraje(z) ? '' : `, od kurzu ${kurz(z.vyplatiOd)}`}`));
+  if (t && hot) { const ok = (z.homeWin ? z.home : z.away) === t; k.appendChild(el('span', ok ? 'ok' : 'ko', ok ? 'Tip vyšel' : 'Tip nevyšel')); }
+  const a = el('a', 'duel-a'); a.href = z.url; a.setAttribute('aria-label', `${z.awayName} – ${z.homeName}, detail zápasu`); a.appendChild(duel(z, false)); k.appendChild(a);
+  const x = el('span', 'x'); x.appendChild(cesi(z)); if (x.childNodes.length) k.appendChild(x);
+  const g = golyRadek(z, goly, false); if (g) k.appendChild(g);
+  return k;
+}
+
+// Řádek gólů: odemčeno → jednoduchá věta; zamčeno → rozmazaný řádek se zlatou výzvou (jediný nákupní prvek na kartě).
+function golyRadek(z, goly, zamekOk) {
+  if (!z.hasGoals || (!goly && (hotovo(z) || hraje(z)))) return null;   // zamčené tipy se po začátku zápasu už nenabízejí
+  if (!goly && !zamekOk) return null;   // app-v0.12: zamčená nabídka jen jednou na stránce (kritika v2), ne u každého zápasu
+  if (goly) {
+    const d = el('div', 'goly'); d.appendChild(el('b', '', 'Góly: '));
+    const v = (goly.sance_vic_nez || {})['5.5'];
+    if (v != null) {
+      const s = el('span', '', v >= 0.5 ? 'Spíš víc než 5,5 gólu, ' : 'Spíš méně než 5,5 gólu, ');
+      s.appendChild(el('b', 'num', pct(v >= 0.5 ? v : 1 - v))); d.appendChild(s);
+    }
+    if (goly.ocekavane_goly != null) { const s = el('span', '', 'čekáme '); s.appendChild(el('b', 'num', cislo(goly.ocekavane_goly))); s.append(' gólu'); d.appendChild(s); }
+    return d;
+  }
+  const b = balikNaDen(z.gameDate);
+  const btn = el('button', 'lock'); btn.type = 'button';
+  btn.innerHTML = ZAMEK;   // jen pevná ikona, žádná data
+  btn.appendChild(el('span', '', 'Tipy na góly'));
+  let text = 'Vyzkoušet zdarma';
+  if (st.ja) text = st.ja.premium ? 'Zobrazit' : `Odemknout za ${b ? b.price_credits : 1} kr.`;
+  btn.appendChild(el('span', 'go', text));
+  btn.setAttribute('aria-label', `Tipy na góly ${z.awayShort} – ${z.homeShort}: ${text}`);
+  btn.addEventListener('click', () => odemkniDen(z, btn));
+  return btn;
+}
+
+async function odemkniDen(z, btn) {
+  if (!st.ja) { st.cil = z.slug; prepni('ucet'); nastavRezim('register'); return; }
+  const b = balikNaDen(z.gameDate);
+  if (!b) { btn.querySelector('.go').textContent = CHYBY.not_found; return; }
+  btn.disabled = true;
+  const r = await api('unlock.php', { slug: b.slug });
+  btn.disabled = false;
+  if (!r.ok) { btn.querySelector('.go').textContent = chyba(r); if (r.error === 'not_enough_credits') { st.zpet = z.slug; setTimeout(() => prepni('ucet'), 1200); } return; }
+  st.baliky[b.slug] = r.pack; st.cil = z.slug;
+  kresli(); nactiMe();
+}
+
+function ukazCil() {
+  const k = document.querySelector(`.m[data-slug="${CSS.escape(st.cil)}"]`);
+  if (!k || $('#v-zapasy').hidden) return;
+  st.zvyrazni = st.cil; st.cil = null;
+  document.querySelectorAll('.m.cil').forEach((x) => x.classList.remove('cil'));
+  k.classList.add('cil'); k.scrollIntoView({ block: 'center', behavior: 'smooth' });
+}
+
+// ---------- placené sady ----------
+
+async function nactiBaliky() {
+  const r = await api('packs.php');
+  st.nabidka = r.ok ? r.packs : [];
+  for (const b of st.nabidka.filter((x) => x.unlocked)) {   // Premium: sada se odemkne klepnutím zdarma
+    if (st.baliky[b.slug]) continue;
+    const u = await api('unlock.php', { slug: b.slug });
+    if (u.ok) st.baliky[b.slug] = u.pack;
+  }
+  kresli();
+}
+
+// ---------- účet ----------
+
+async function nactiMe() {
+  const r = await api('me.php');
+  st.ja = r.ok ? r : null;
+  $('#prihlasen').hidden = !st.ja; $('#loginForm').hidden = !!st.ja;
+  $('#hdrUcet').textContent = st.ja ? `Kredit ${st.ja.credits}` : 'Přihlásit';
+  if (st.ja) {
+    $('#uEmail').textContent = st.ja.email; $('#uKredit').textContent = st.ja.credits;
+    $('#uPremium').textContent = st.ja.premium && st.ja.premium_until ? 'ano, do ' + new Date(st.ja.premium_until.replace(' ', 'T')).toLocaleDateString('cs-CZ') : 'ne';
+    $('#zrusit').hidden = !st.ja.premium;
+    $('#tipEmail').checked = !!st.ja.tip_dne_email;
+    $('#aiCenaText').textContent = st.ja.ai_free_left > 0 ? `Máš ${st.ja.ai_free_left === 1 ? 'první dotaz' : st.ja.ai_free_left + ' dotazy'} zdarma, pak jeden dotaz = 1 kredit.` : 'Jeden dotaz = 1 kredit.';
+  }
+  nastavNabidku();
+}
+
+function nastavNabidku() {
+  const btn = $('#hlavniTlacitko'), pozn = $('#hlavniPozn');
+  $('#nabidka').hidden = !!(st.ja && st.ja.premium);
+  const cena = (st.produkty.find((p) => p.monthly) || {}).price_czk;
+  const cenaTxt = cena > 0 ? `${cena.toLocaleString('cs-CZ')} Kč` : '';   // app-v0.12: bez ceny se cena neukazuje (dřív „[CENA]“)
+  if (!st.ja) {
+    btn.textContent = 'Vyzkoušet zdarma';
+    pozn.textContent = `${st.uvitaci} kredity zdarma po registraci. Bez karty${cenaTxt ? `, pak od ${cenaTxt} měsíčně` : ''}, zrušíš kdykoli.`;
+  } else {
+    btn.textContent = 'Odemknout Premium';
+    pozn.textContent = `${cenaTxt ? `${cenaTxt} měsíčně, ` : ''}tipy na góly každý den v ceně. Zrušíš kdykoli.`;
+  }
+}
+
+const PLANY = { den: 'Jen na dnešek', mesic: 'Nejvíc lidí volí', sezona: 'Vyjde nejlevněji' };
+async function nactiProdukty() {
+  const r = await api('products.php');
+  if (!r.ok) return;
+  st.produkty = r.products; st.platbyZapnute = r.payments_enabled;
+  if (r.welcome_credits != null) { st.uvitaci = r.welcome_credits; $('#uvitaciKredity').textContent = r.welcome_credits; $('#loginUvod').hidden = !(r.welcome_credits > 0); }
+  const box = $('#produkty'); box.textContent = '';
+  for (const p of st.produkty) {
+    const d = el('div', 'plan' + (p.plan === 'mesic' ? ' doporuc' : ''));
+    if (PLANY[p.plan]) d.appendChild(el('span', 'stit', PLANY[p.plan]));
+    d.appendChild(el('b', '', p.title));
+    d.appendChild(el('span', 'c num', (p.price_czk > 0 ? `${p.price_czk.toLocaleString('cs-CZ')} Kč` : 'cenu doplníme') + (p.monthly ? ' měsíčně' : '')
+      + (p.plan === 'sezona' && p.price_czk > 0 ? `, vychází na ${Math.round(p.price_czk / 8).toLocaleString('cs-CZ')} Kč měsíčně` : '')));   // ukotvení ceny (kritika D2), sezóna ≈ 8 měsíců
+    const btn = el('button', 'btn-line', 'Koupit'); btn.type = 'button';
+    btn.disabled = !(p.price_czk > 0 && st.platbyZapnute);
+    btn.addEventListener('click', () => zaplat(p.product));
+    d.appendChild(btn); box.appendChild(d);
+  }
+  $('#plat-info').textContent = st.platbyZapnute ? 'Platba kartou, Apple Pay, Google Pay nebo převodem přes GoPay.' : 'Platby zatím nejsou zapnuté.';
+  nastavNabidku();
+}
+
+// Shrnutí před platbou (kritika D5): co kupuju, za kolik, jak zruším – a zákonný souhlas s okamžitým dodáním.
+function zaplat(produkt) {
+  if (!st.ja) { prepni('ucet'); return; }
+  const p = st.produkty.find((x) => x.product === produkt); if (!p) return;
+  st.nakup = p;
+  const prem = !!(p.monthly || p.plan === 'sezona' || p.plan === 'mesic');
+  $('#nakupNazev').textContent = p.title;
+  $('#nakupCena').textContent = `${p.price_czk.toLocaleString('cs-CZ')} Kč` + (p.monthly ? ' měsíčně' : '');
+  $('#nakupPozn').textContent = p.monthly ? 'Obnovuje se každý měsíc. Zrušíš kdykoli v Účtu jedním klepnutím, další platba se pak už nestrhne.'
+    : p.plan === 'sezona' ? `Jednorázová platba, nic se neobnovuje. Vychází zhruba na ${Math.round(p.price_czk / 8).toLocaleString('cs-CZ')} Kč měsíčně.`
+    : 'Jednorázová platba, nic se neobnovuje.';
+  $('#hnedText').textContent = prem ? 'Chci Premium hned po zaplacení. Když do 14 dnů odstoupím, vrátíte mi poměrnou část.'
+    : 'Chci tipy hned po zaplacení a beru na vědomí, že tím ztrácím právo odstoupit do 14 dnů.';
+  $('#hnedSouhlas').checked = false; $('#nakupPlatit').disabled = true;
+  $('#nakupPlatit').textContent = `Zaplatit ${p.price_czk.toLocaleString('cs-CZ')} Kč`;
+  $('#nakup').hidden = false; $('#hnedSouhlas').focus();
+}
+function zavriNakup() { $('#nakup').hidden = true; st.nakup = null; }
+async function potvrdNakup() {
+  if (!st.nakup || !$('#hnedSouhlas').checked) return;   // zákon: výslovná žádost o okamžité dodání
+  $('#nakupPlatit').disabled = true;
+  const r = await api('pay.php', { product: st.nakup.product, digital_now: true, zpet: st.zpet || undefined });
+  if (r.ok && r.gw_url) { location.href = r.gw_url; return; }
+  zavriNakup(); $('#plat-info').textContent = chyba(r);
+}
+
+function nastavRezim(rezim) {
+  st.rezim = rezim;
+  document.querySelectorAll('.tabs2 button').forEach((x) => x.classList.toggle('on', x.dataset.rezim === rezim));
+  $('#loginBtn').textContent = rezim === 'login' ? 'Přihlásit' : 'Založit účet zdarma';
+  $('#hesloHint').hidden = rezim === 'login';
+  $('#regTipBox').hidden = rezim === 'login';
+  $('#regSouhlasBox').hidden = rezim === 'login';
+  $('#regSouhlas').required = rezim !== 'login';
+  $('#loginUvod').hidden = rezim === 'login' || !(st.uvitaci > 0);
+  $('#heslo').autocomplete = rezim === 'login' ? 'current-password' : 'new-password';
+}
+
+function nastavLogin() {
+  document.querySelectorAll('.tabs2 button').forEach((b) => b.addEventListener('click', () => nastavRezim(b.dataset.rezim)));
+  $('#loginForm').addEventListener('submit', async (e) => {
+    e.preventDefault(); $('#loginErr').textContent = '';
+    const nova = st.rezim === 'register';
+    const telo = { email: $('#email').value, password: $('#heslo').value };
+    if (nova) Object.assign(telo, { adult: $('#regSouhlas').checked, terms: $('#regSouhlas').checked });
+    const r = await api(nova ? 'register.php' : 'login.php', telo);
+    if (!r.ok) { $('#loginErr').textContent = chyba(r); return; }
+    $('#heslo').value = '';
+    if (nova && $('#regTip').checked) await api('email-prefs.php', { tip_dne: true });   // souhlas jen zaškrtnutím, nikdy předvyplněný
+    await nactiMe(); await nactiBaliky();
+    const u = $('#uvitani');
+    if (nova && r.welcome_credits > 0) { u.hidden = false; u.textContent = `Vítej! Máš ${r.welcome_credits} kredity zdarma. Klepni na zámek u gólů a tipy se ukážou.`; }
+    if (st.cil) prepni('zapasy');
+  });
+  $('#hnedSouhlas').addEventListener('change', (e) => { $('#nakupPlatit').disabled = !e.target.checked; });
+  $('#nakupPlatit').addEventListener('click', potvrdNakup);
+  $('#nakupZpet').addEventListener('click', zavriNakup);
+  $('#nakup').addEventListener('click', (e) => { if (e.target.id === 'nakup') zavriNakup(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('#nakup').hidden) zavriNakup(); });
+  $('#tipEmail').addEventListener('change', async (e) => {
+    const r = await api('email-prefs.php', { tip_dne: e.target.checked });
+    if (!r.ok) { e.target.checked = !e.target.checked; $('#plat-info').textContent = chyba(r); }
+  });
+  $('#odhlasit').addEventListener('click', async () => { await api('logout.php', {}); st.baliky = {}; $('#uvitani').hidden = true; await nactiMe(); kresli(); });
+  $('#zrusit').addEventListener('click', async () => {
+    if (!potvrd()) return;
+    const r = await api('premium-cancel.php', {});
+    $('#plat-info').textContent = r.ok ? 'Další platby jsou zrušené. Premium ti doběhne do konce zaplaceného období.' : chyba(r);
+  });
+  $('#hlavniTlacitko').addEventListener('click', () => {
+    if (!st.ja) { prepni('ucet'); nastavRezim('register'); return; }
+    st.zpet = st.zvyrazni || null;
+    prepni('ucet'); setTimeout(() => $('#produkty').scrollIntoView({ block: 'center' }), 60);   // platba vždy přes ceník a shrnutí
+  });
+}
+// Potvrzení bez blokujícího okna prohlížeče: první klepnutí jen ukáže výzvu, druhé potvrdí.
+function potvrd() {
+  const b = $('#zrusit');
+  if (b.dataset.potvrd === '1') { b.dataset.potvrd = ''; b.textContent = 'Zrušit předplatné'; return true; }
+  b.dataset.potvrd = '1'; b.textContent = 'Opravdu zrušit? Klepni znovu'; return false;
+}
+
+// ---------- asistent ----------
+
+async function zeptejSe(q) {
+  if (!q) return;
+  if (!st.ja) { prepni('ucet'); nastavRezim('register'); return; }
+  const chat = $('#chat');
+  chat.appendChild(el('div', 'msg q', q)); $('#otazka').value = '';
+  const cekej = el('div', 'msg a', 'Přemýšlím…'); chat.appendChild(cekej);
+  const r = await api('ai.php', { question: q, history: st.historie.slice(-2) });   // poslední 2 výměny, ať jde navázat
+  cekej.className = 'msg ' + (r.ok ? 'a' : 'e'); cekej.textContent = r.ok ? r.answer : chyba(r);
+  if (r.ok) st.historie.push({ q, a: r.answer });
+  nactiMe();
+}
+function nastavAsistent() {
+  $('#askForm').addEventListener('submit', (e) => { e.preventDefault(); zeptejSe($('#otazka').value.trim()); });
+  document.querySelectorAll('#vzory .chip').forEach((b) => b.addEventListener('click', () => zeptejSe(b.textContent)));
+}
+
+// ---------- přepínání obrazovek ----------
+
+function prepni(v) {
+  for (const k of ['zapasy', 'asistent', 'ucet']) $('#v-' + k).hidden = k !== v;
+  document.querySelectorAll('.menu [data-view], .tabbar [data-view]').forEach((a) => a.classList.toggle('on', a.dataset.view === v));
+  if (location.hash !== '#' + v) history.replaceState(null, '', location.pathname + location.search + '#' + v);
+  window.scrollTo(0, 0);
+  if (v === 'zapasy' && st.cil) setTimeout(ukazCil, 50);
+}
+function nastavMenu() {
+  document.querySelectorAll('[data-view]').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); prepni(a.dataset.view); }));
+  const h = location.hash.slice(1);
+  const q = new URLSearchParams(location.search).get('zapas');   // odkaz z veřejné stránky: /app/?zapas=<slug>#goly
+  if (q && /^[a-z0-9-]{5,80}$/.test(q)) st.cil = q;
+  prepni(['asistent', 'ucet'].includes(h) ? h : 'zapasy');
+}
+
+// ---------- start ----------
+
+document.addEventListener('DOMContentLoaded', async () => {
+  nastavMenu(); nastavLogin(); nastavAsistent(); nastavRezim('register');
+  await Promise.all([nactiZapasy(), nactiMe(), nactiProdukty()]);
+  await nactiBaliky();
+  if (new URLSearchParams(location.search).has('platba')) {   // návrat z GoPay: rovnou na zápas, u kterého člověk kupoval
+    const dekuj = 'Děkujeme. Platbu ověřujeme u GoPay, kredit se připíše do minuty.';
+    if (st.zvyrazni || st.cil) $('#stav').textContent = dekuj; else { prepni('ucet'); $('#plat-info').textContent = dekuj; }
+    for (const ms of [3000, 8000, 20000]) setTimeout(async () => { await nactiMe(); await nactiBaliky(); }, ms);
+  }
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('../app/sw.js').catch(() => {});
+  setInterval(async () => { await nactiZapasy(); }, 5 * 60 * 1000);   // data se mění po každém běhu modelu
+});
