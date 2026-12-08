@@ -82,3 +82,14 @@ html body:not(#v2a):not(#v2b) .analyst-list-card .btn{grid-column:2;margin:0!imp
 html body:not(#v2a):not(#v2b) .analyst-list-card .btn[data-analyze]{grid-row:1;border-color:#94edf5!important;background:#18576c!important;box-shadow:inset 0 0 12px #63e3e32e}
 html body:not(#v2a):not(#v2b) .analyst-list-card .btn[data-game]{grid-row:2}
 @media (min-width:760px){html body:not(#v2a):not(#v2b) .analyst-list{grid-template-columns:1fr 1fr!important}html body:not(#v2a):not(#v2b) .analyst-list::before{grid-column:1/-1}}
+
+/* řádky zápasů pod sebou jako ve VOL2: čas vlevo, kluby a VS uprostřed */
+html body:not(#v2a):not(#v2b) .dash-game-grid{grid-template-columns:1fr!important;gap:7px!important}
+html body:not(#v2a):not(#v2b) .dash-game{display:grid!important;grid-template-columns:64px minmax(0,1fr) 12px!important;align-items:center!important;
+  gap:8px!important;min-height:62px!important;padding:7px 9px!important;border-radius:13px!important}
+html body:not(#v2a):not(#v2b) .dash-game-state{grid-column:1;grid-row:1;justify-self:stretch;text-align:center;padding:6px 2px!important;
+  border:1px solid #78cde5;border-radius:8px;background:linear-gradient(155deg,#123b50,#081f32)!important;box-shadow:inset 0 1px #b1e6f52b;
+  font-size:11px!important;line-height:1.1;white-space:nowrap;position:static!important}
+html body:not(#v2a):not(#v2b) .dash-game-live .dash-game-state{color:#a1ffe3;border-color:#76efc8}
+html body:not(#v2a):not(#v2b) .dash-game-teams{grid-column:2;grid-row:1}
+html body:not(#v2a):not(#v2b) .dash-game-hint{grid-column:3;grid-row:1;position:static!important;margin:0!important;color:#9fc3d6}
