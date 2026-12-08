@@ -20,6 +20,7 @@ backtest-v2.8: kurzy na počet gólů (ESPN) a srovnání goals-v1 s trhem + sim
 backtest-v2.9: tipy na střelce scorers-v1 (šance hráče na gól) proti srovnání jen podle pozice a jen podle gólů na zápas.
 backtest-v2.10: varianty tipů na střelce (ostřejší rozdělení, menší stažení k průměru) kvůli kalibraci u nejlepších střelců.
 backtest-v2.11 / shadow-v1.7: scorers-v1.1 (ostřejší rozdělení 1,2, stažení 6 zápasů) – vybráno z variant v2.10.
+shadow-v1.8: tipy na střelce se zapíšou i k zápasům, které už mají uložený tip (jinak by čekaly na změnu sestavy nebo kurzu).
 shadow-v1.6: stínové tipy na střelce u každého zápasu a po zápase skuteční střelci.
 Nic z tohoto balíčku nemění živou predikci ani archiv.
 """

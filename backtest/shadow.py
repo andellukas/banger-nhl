@@ -25,7 +25,7 @@ from core43se import engine as E
 from .history import ET, load_seasons, season_code
 from .odds import parse_espn_day
 
-VERSION = "shadow-v1.7"   # v1.7: tipy na střelce scorers-v1.1; v1.6: + tipy na střelce (scorers-v1) a po zápase skuteční střelci; v1.5: + data/shadow/standings.json (tabulka z odehraných zápasů, nic jiného se nemění)
+VERSION = "shadow-v1.8"   # v1.8: tipy na střelce se zapíšou i k zápasům, které už tip mají; v1.7: tipy na střelce scorers-v1.1; v1.6: + tipy na střelce (scorers-v1) a po zápase skuteční střelci; v1.5: + data/shadow/standings.json (tabulka z odehraných zápasů, nic jiného se nemění)
 STATE = Path(__file__).resolve().parent / "cache" / "shadow_state.pkl"
 OUT = Path(__file__).resolve().parent.parent / "data" / "shadow"
 MODELS = ("core43se_v2_kandidat", "core43se_v2_5_sestavy")
@@ -211,7 +211,8 @@ def predict_upcoming(now, models, xg_games, last_roster, last_starter, goalies, 
             rec["sha"] = sha(rec)
             path = OUT / f"{day}.jsonl"
             hist = [r for r in read_jsonl(path) if r["gameId"] == g["id"]]
-            if not hist or hist[-1]["sha"] != rec["sha"] or hist[-1].get("market") != rec.get("market"):
+            if (not hist or hist[-1]["sha"] != rec["sha"] or hist[-1].get("market") != rec.get("market")
+                    or (rec.get("scorers") and not hist[-1].get("scorers"))):   # v1.8: první tip na střelce se zapíše hned
                 append(path, rec)
                 written += 1
     return written
