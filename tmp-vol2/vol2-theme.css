@@ -56,7 +56,7 @@ html body:not(#v2a):not(#v2b) #corePerformancePanel{padding:14px!important;margi
 html body:not(#v2a):not(#v2b) #corePerformancePanel>p{color:var(--v2-muted)}
 html body:not(#v2a):not(#v2b) #corePerformancePanel table{border-collapse:separate;border-spacing:0 6px;width:100%}
 html body:not(#v2a):not(#v2b) #corePerformancePanel thead th{background:none!important;color:#8fd6ea;font-size:11px;letter-spacing:.6px;text-transform:uppercase;border:0!important}
-html body:not(#v2a):not(#v2b) #corePerformancePanel tbody tr td{background:linear-gradient(110deg,#0e2a3f,#0a1d2e)!important;border-top:1px solid #4d7a90;border-bottom:1px solid #4d7a90}
+html body:not(#v2a):not(#v2b) #corePerformancePanel tbody tr td{background:#0d2436!important;box-shadow:none!important;padding-top:10px!important;padding-bottom:10px!important;border-top:1px solid #4d7a90;border-bottom:1px solid #4d7a90}
 html body:not(#v2a):not(#v2b) #corePerformancePanel tbody tr td:first-child{border-left:1px solid #4d7a90;border-radius:11px 0 0 11px}
 html body:not(#v2a):not(#v2b) #corePerformancePanel tbody tr td:last-child{border-right:1px solid #4d7a90;border-radius:0 11px 11px 0}
 html body:not(#v2a):not(#v2b) #corePerformancePanel .core-best{color:#8dffdb!important}
