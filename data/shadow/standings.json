@@ -1,7 +1,7 @@
 {
  "season": 20262027,
  "version": "shadow-v1.5",
- "updatedAt": "2026-12-08T02:13:38Z",
+ "updatedAt": "2026-12-08T04:14:59Z",
  "source": "výsledky NHL (api-web.nhle.com), spočítáno BANGERem",
  "teams": [
   {
@@ -33,6 +33,20 @@
    "ptsPct": 0.81
   },
   {
+   "team": "NJD",
+   "gp": 31,
+   "w": 23,
+   "l": 8,
+   "otl": 0,
+   "pts": 46,
+   "rw": 17,
+   "row": 21,
+   "gf": 125,
+   "ga": 90,
+   "form": "PPVVVVVVVV",
+   "ptsPct": 0.742
+  },
+  {
    "team": "EDM",
    "gp": 32,
    "w": 21,
@@ -45,20 +59,6 @@
    "ga": 91,
    "form": "VPPPPPVVVV",
    "ptsPct": 0.719
-  },
-  {
-   "team": "NJD",
-   "gp": 30,
-   "w": 22,
-   "l": 8,
-   "otl": 0,
-   "pts": 44,
-   "rw": 16,
-   "row": 20,
-   "gf": 116,
-   "ga": 88,
-   "form": "VPPVVVVVVV",
-   "ptsPct": 0.733
   },
   {
    "team": "COL",
@@ -117,6 +117,20 @@
    "ptsPct": 0.655
   },
   {
+   "team": "TBL",
+   "gp": 29,
+   "w": 17,
+   "l": 9,
+   "otl": 3,
+   "pts": 37,
+   "rw": 15,
+   "row": 17,
+   "gf": 93,
+   "ga": 84,
+   "form": "PVVPPPVVPP",
+   "ptsPct": 0.638
+  },
+  {
    "team": "FLA",
    "gp": 30,
    "w": 17,
@@ -143,20 +157,6 @@
    "ga": 84,
    "form": "PPVVPVPVPP",
    "ptsPct": 0.617
-  },
-  {
-   "team": "TBL",
-   "gp": 28,
-   "w": 17,
-   "l": 9,
-   "otl": 2,
-   "pts": 36,
-   "rw": 15,
-   "row": 17,
-   "gf": 91,
-   "ga": 82,
-   "form": "VPVVPPPVVP",
-   "ptsPct": 0.643
   },
   {
    "team": "BOS",
@@ -244,17 +244,17 @@
   },
   {
    "team": "NYR",
-   "gp": 29,
+   "gp": 30,
    "w": 15,
-   "l": 12,
+   "l": 13,
    "otl": 2,
    "pts": 32,
    "rw": 15,
    "row": 15,
-   "gf": 85,
-   "ga": 82,
-   "form": "VVVPPPVPVP",
-   "ptsPct": 0.552
+   "gf": 87,
+   "ga": 91,
+   "form": "VVPPPVPVPP",
+   "ptsPct": 0.533
   },
   {
    "team": "BUF",
@@ -327,6 +327,20 @@
    "ptsPct": 0.519
   },
   {
+   "team": "CBJ",
+   "gp": 28,
+   "w": 13,
+   "l": 14,
+   "otl": 1,
+   "pts": 27,
+   "rw": 7,
+   "row": 10,
+   "gf": 68,
+   "ga": 83,
+   "form": "PVVPPPVVVV",
+   "ptsPct": 0.482
+  },
+  {
    "team": "TOR",
    "gp": 31,
    "w": 11,
@@ -395,20 +409,6 @@
    "ga": 106,
    "form": "PVVVPVPPPP",
    "ptsPct": 0.406
-  },
-  {
-   "team": "CBJ",
-   "gp": 27,
-   "w": 12,
-   "l": 14,
-   "otl": 1,
-   "pts": 25,
-   "rw": 7,
-   "row": 10,
-   "gf": 66,
-   "ga": 81,
-   "form": "PPVVPPPVVV",
-   "ptsPct": 0.463
   },
   {
    "team": "PIT",
