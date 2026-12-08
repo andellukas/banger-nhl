@@ -15,17 +15,18 @@ from __future__ import annotations
 
 import math
 
-VERSION = "scorers-v1"
+VERSION = "scorers-v1.1"   # v1.1: ostřejší rozdělení (λ^1,2) a menší stažení k průměru (6 zápasů) – lepší kalibrace u nejlepších střelců
 DECAY = 0.99          # váha starších zápasů hráče
-PRIOR_GAMES = 12.0    # kolik „průměrných zápasů“ přidáme každému hráči (stažení k průměru pozice)
+PRIOR_GAMES = 6.0    # kolik „průměrných zápasů“ přidáme každému hráči (stažení k průměru pozice)
 W_GOALS = 0.35        # podíl skutečných gólů v tempu (zbytek je xG)
+SHARP = 1.2           # tempa hráčů se umocní na 1,2 – výraznější rozdíl mezi hvězdou a ostatními
 LEAGUE_GF = 3.0
 
 
 class ScorersV1:
     name = "scorers_v1"
 
-    def __init__(self, xg_games: dict, sharp=1.0, prior_games=PRIOR_GAMES, w_goals=W_GOALS):
+    def __init__(self, xg_games: dict, sharp=SHARP, prior_games=PRIOR_GAMES, w_goals=W_GOALS):
         self.xg = xg_games
         self.sharp, self.prior_games, self.w_goals = sharp, prior_games, w_goals
         self.p = {}                                   # hráč -> [zápasy, góly, xG] (s útlumem)
@@ -101,8 +102,7 @@ def scored(xg_games, gid):
     return {k for k, v in ((xg_games.get(gid) or {}).get("igoal") or {}).items() if v > 0}
 
 
-VARIANTS = {"v1.1_ostrejsi": dict(sharp=1.25), "v1.1_mene_stazeni": dict(prior_games=6.0),
-            "v1.1_oboje": dict(sharp=1.2, prior_games=6.0)}
+VARIANTS = {"v1.0_puvodni": dict(sharp=1.0, prior_games=12.0)}   # srovnání s první verzí
 
 
 def walk_scorers(rows, xg_games):
@@ -190,10 +190,10 @@ def markdown(res):
     if not res:
         return []
     o = res["overall"]
-    lines = ["", "## Tipy na střelce (scorers-v1)", "",
+    lines = ["", "## Tipy na střelce (scorers-v1.1)", "",
              f"Hráč-zápasů: {o['hracZapasu']}, hráč dal gól v {o['golPodil']*100:.1f} % případů. Nižší = lepší.", "",
              "| Model | Log-loss | Brier |", "|---|---|---|"]
-    for n in ("scorers_v1", "jen_pozice", "jen_goly_na_zapas") + tuple(k for k in o if k.startswith("v1.1")):
+    for n in ("scorers_v1", "jen_pozice", "jen_goly_na_zapas") + tuple(k for k in o if k.startswith("v1.")):
         lines.append(f"| {n} | {o[n]['logLoss']} | {o[n]['brier']} |")
     lines += ["", f"Nejpravděpodobnější střelec zápasu skóroval v {res['top1']*100:.1f} % z {res['zapasu']} zápasů, "
               f"aspoň jeden z top 3 v {res['top3']*100:.1f} %.", "", "| Pásmo | Hráč-zápasů | Předpověď | Skutečnost |",

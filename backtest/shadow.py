@@ -25,7 +25,7 @@ from core43se import engine as E
 from .history import ET, load_seasons, season_code
 from .odds import parse_espn_day
 
-VERSION = "shadow-v1.6"   # v1.6: + tipy na střelce (scorers-v1) a po zápase skuteční střelci; v1.5: + data/shadow/standings.json (tabulka z odehraných zápasů, nic jiného se nemění)
+VERSION = "shadow-v1.7"   # v1.7: tipy na střelce scorers-v1.1; v1.6: + tipy na střelce (scorers-v1) a po zápase skuteční střelci; v1.5: + data/shadow/standings.json (tabulka z odehraných zápasů, nic jiného se nemění)
 STATE = Path(__file__).resolve().parent / "cache" / "shadow_state.pkl"
 OUT = Path(__file__).resolve().parent.parent / "data" / "shadow"
 MODELS = ("core43se_v2_kandidat", "core43se_v2_5_sestavy")
@@ -202,7 +202,8 @@ def predict_upcoming(now, models, xg_games, last_roster, last_starter, goalies, 
             if scorer is not None:
                 try:
                     mu = gl["mu"] if gl else (None, None)
-                    rec["scorers"] = {"model": "scorers-v1",
+                    from .scorers import VERSION as SC_VERSION
+                    rec["scorers"] = {"model": SC_VERSION,
                                       g["home"]: scorer_tips(scorer, lineup["h"], mu[0], id_name),
                                       g["away"]: scorer_tips(scorer, lineup["a"], mu[1], id_name)}
                 except Exception as err:  # noqa: BLE001
