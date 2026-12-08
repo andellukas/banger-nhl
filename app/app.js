@@ -168,12 +168,12 @@ function hero(z, jeTip, goly) {   // app-v0.12: stejný Tip dne jako web (web-ge
   const s = el('section', 'hero' + (jeTip ? ' s-tipem' : ''));
   const kdy = (z.gameDate === dnesPraha() ? 'dnes ' : z.gameDate === posunDen(dnesPraha(), 1) ? 'zítra ' : '') + z.cas;
   s.appendChild(el('p', 'kdy', jeTip ? `Tip dne, ${kdy}` : `Nejbližší večer, ${kdy}`));
-  s.appendChild(el('h2', 'hl', jeTip ? `${kratce(z, t)} vyhraje` : 'Dnes bez tipu'));
+  s.appendChild(el('h2', 'hl', jeTip ? (p >= 0.5 ? `${kratce(z, t)} vyhraje` : `Vsaď na ${kratce(z, t)}`) : 'Dnes bez tipu'));   // app-v0.14: outsider ≠ „vyhraje“
   if (!jeTip) s.appendChild(el('p', 'why', `Žádná sázka se podle modelu nevyplatí. Radši nic než tip pro tip. Největší favorit je ${kratce(z, t)} se šancí ${pct(p)}.`));
   s.appendChild(duel(z, true));
   if (jeTip) {
-    const w = el('p', 'why', `Model dává týmu ${kratce(z, t)} šanci ${pct(p)}. Sázka se vyplatí od kurzu `);
-    w.appendChild(el('b', 'num', kurz(z.vyplatiOd))); w.append(', sázkové kanceláře tuhle šanci podceňují.'); s.appendChild(w);
+    const w = el('p', 'why', (p < 0.5 ? `${kratce(z, t)} je outsider, model mu dává jen ${pct(p)}. Sázkovka ale za jeho výhru platí víc, než by měla, a dlouhodobě se taková sázka vyplatí. ` : `Model dává týmu ${kratce(z, t)} šanci ${pct(p)}. `) + 'Vyplatí se od kurzu ');
+    w.appendChild(el('b', 'num', kurz(z.vyplatiOd))); w.append('.'); s.appendChild(w);
   }
   const ch = cesi(z); if (ch.childNodes.length) { const f = el('p', 'x'); f.appendChild(ch); s.appendChild(f); }
   const g = golyRadek(z, goly, true); if (g) s.appendChild(g);
@@ -212,7 +212,7 @@ function karta(z, goly) {
   const k = el('article', 'm' + (t && !hot ? ' s-tipem' : '') + (z.slug === st.zvyrazni ? ' cil' : '')); k.dataset.slug = z.slug;
   k.style.setProperty('--away', BARVY[z.away] || '#21455c'); k.style.setProperty('--home', BARVY[z.home] || '#21455c');   // barvy klubů VOL2 (app-v0.13)
   k.appendChild(el('span', 't num', hot ? `Konec ${z.awayScore}:${z.homeScore}` : hraje(z) ? `${z.cas}, hraje se` : z.cas));
-  if (t && !hot) k.appendChild(el('span', 'tip', `Tip ${kratce(z, t)}${hraje(z) ? '' : `, od kurzu ${kurz(z.vyplatiOd)}`}`));
+  if (t && !hot) k.appendChild(el('span', 'tip', `Tip ${kratce(z, t)}${((t === z.home ? z.pHome : 1 - z.pHome) < 0.5) ? ' (outsider)' : ''}${hraje(z) ? '' : `, od kurzu ${kurz(z.vyplatiOd)}`}`));
   if (t && hot) { const ok = (z.homeWin ? z.home : z.away) === t; k.appendChild(el('span', ok ? 'ok' : 'ko', ok ? 'Tip vyšel' : 'Tip nevyšel')); }
   const a = el('a', 'duel-a'); a.href = z.url; a.setAttribute('aria-label', `${z.awayName} – ${z.homeName}, detail zápasu`); a.appendChild(duel(z, false)); k.appendChild(a);
   const x = el('span', 'x'); x.appendChild(cesi(z)); if (x.childNodes.length) k.appendChild(x);
