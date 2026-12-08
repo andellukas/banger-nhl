@@ -1,6 +1,6 @@
-# Zpětný test BANGER – backtest-v2.9
+# Zpětný test BANGER – backtest-v2.10
 
-Vytvořeno 2026-12-08T11:10:02+00:00. Zápasy základní části 2019–2027, walk-forward (každá predikce jen z dřívějších dat).
+Vytvořeno 2026-12-08T11:46:38+00:00. Zápasy základní části 2019–2027, walk-forward (každá predikce jen z dřívějších dat).
 
 Log-loss: nižší = lepší (hod mincí 0,693). Úspěšnost = trefený vítěz.
 
@@ -290,6 +290,9 @@ Hráč-zápasů: 323740, hráč dal gól v 15.1 % případů. Nižší = lepší
 | scorers_v1 | 0.39216 | 0.11975 |
 | jen_pozice | 0.40881 | 0.12448 |
 | jen_goly_na_zapas | 0.39479 | 0.11988 |
+| v1.1_ostrejsi | 0.3921 | 0.11954 |
+| v1.1_mene_stazeni | 0.3917 | 0.11962 |
+| v1.1_oboje | 0.39178 | 0.11949 |
 
 Nejpravděpodobnější střelec zápasu skóroval v 37.8 % z 8995 zápasů, aspoň jeden z top 3 v 72.4 %.
 
@@ -300,6 +303,12 @@ Nejpravděpodobnější střelec zápasu skóroval v 37.8 % z 8995 zápasů, asp
 | 20–30 % | 70754 | 24.1 % | 26.4 % |
 | 30–40 % | 12453 | 32.9 % | 38.4 % |
 | 40–50 % | 352 | 41.9 % | 50.0 % |
+
+Kalibrace v1.1_ostrejsi: 0–10 % 5.3 → 6.5 %, 10–20 % 14.7 → 14.3 %, 20–30 % 24.4 → 24.8 %, 30–40 % 33.6 → 34.7 %, 40–50 % 42.8 → 43.1 %, 50–100 % 51.7 → 58.2 %
+
+Kalibrace v1.1_mene_stazeni: 0–10 % 6.0 → 6.0 %, 10–20 % 14.7 → 14.0 %, 20–30 % 24.2 → 25.9 %, 30–40 % 33.0 → 37.8 %, 40–50 % 42.0 → 48.1 %, 50–100 % 50.2 → 0.0 %
+
+Kalibrace v1.1_oboje: 0–10 % 5.5 → 6.5 %, 10–20 % 14.6 → 14.4 %, 20–30 % 24.5 → 24.8 %, 30–40 % 33.6 → 34.6 %, 40–50 % 42.8 → 43.2 %, 50–100 % 51.8 → 55.8 %
 
 | Sezóna | v1 log-loss | jen pozice | jen góly/zápas |
 |---|---|---|---|

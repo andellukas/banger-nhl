@@ -1,6 +1,6 @@
 {
- "version": "backtest-v2.9",
- "generatedAt": "2026-12-08T11:10:02+00:00",
+ "version": "backtest-v2.10",
+ "generatedAt": "2026-12-08T11:46:38+00:00",
  "seasonsLoaded": [
   "2015-16",
   "2016-17",
@@ -621,6 +621,18 @@
    "jen_goly_na_zapas": {
     "logLoss": 0.39479,
     "brier": 0.11988
+   },
+   "v1.1_ostrejsi": {
+    "logLoss": 0.3921,
+    "brier": 0.11954
+   },
+   "v1.1_mene_stazeni": {
+    "logLoss": 0.3917,
+    "brier": 0.11962
+   },
+   "v1.1_oboje": {
+    "logLoss": 0.39178,
+    "brier": 0.11949
    }
   },
   "bySeason": {
@@ -638,6 +650,18 @@
     "jen_goly_na_zapas": {
      "logLoss": 0.39617,
      "brier": 0.11938
+    },
+    "v1.1_ostrejsi": {
+     "logLoss": 0.39114,
+     "brier": 0.11874
+    },
+    "v1.1_mene_stazeni": {
+     "logLoss": 0.39082,
+     "brier": 0.11878
+    },
+    "v1.1_oboje": {
+     "logLoss": 0.39087,
+     "brier": 0.11868
     }
    },
    "20202021": {
@@ -654,6 +678,18 @@
     "jen_goly_na_zapas": {
      "logLoss": 0.38866,
      "brier": 0.11699
+    },
+    "v1.1_ostrejsi": {
+     "logLoss": 0.38423,
+     "brier": 0.11642
+    },
+    "v1.1_mene_stazeni": {
+     "logLoss": 0.38402,
+     "brier": 0.11646
+    },
+    "v1.1_oboje": {
+     "logLoss": 0.38402,
+     "brier": 0.11639
     }
    },
    "20212022": {
@@ -670,6 +706,18 @@
     "jen_goly_na_zapas": {
      "logLoss": 0.39561,
      "brier": 0.12028
+    },
+    "v1.1_ostrejsi": {
+     "logLoss": 0.3929,
+     "brier": 0.11993
+    },
+    "v1.1_mene_stazeni": {
+     "logLoss": 0.39281,
+     "brier": 0.12015
+    },
+    "v1.1_oboje": {
+     "logLoss": 0.3925,
+     "brier": 0.11986
     }
    },
    "20222023": {
@@ -686,6 +734,18 @@
     "jen_goly_na_zapas": {
      "logLoss": 0.39926,
      "brier": 0.12194
+    },
+    "v1.1_ostrejsi": {
+     "logLoss": 0.39679,
+     "brier": 0.12156
+    },
+    "v1.1_mene_stazeni": {
+     "logLoss": 0.39655,
+     "brier": 0.12166
+    },
+    "v1.1_oboje": {
+     "logLoss": 0.39645,
+     "brier": 0.12151
     }
    },
    "20232024": {
@@ -702,6 +762,18 @@
     "jen_goly_na_zapas": {
      "logLoss": 0.39438,
      "brier": 0.11984
+    },
+    "v1.1_ostrejsi": {
+     "logLoss": 0.39197,
+     "brier": 0.11951
+    },
+    "v1.1_mene_stazeni": {
+     "logLoss": 0.39151,
+     "brier": 0.11958
+    },
+    "v1.1_oboje": {
+     "logLoss": 0.39176,
+     "brier": 0.11949
     }
    },
    "20242025": {
@@ -718,6 +790,18 @@
     "jen_goly_na_zapas": {
      "logLoss": 0.38961,
      "brier": 0.11846
+    },
+    "v1.1_ostrejsi": {
+     "logLoss": 0.38831,
+     "brier": 0.11835
+    },
+    "v1.1_mene_stazeni": {
+     "logLoss": 0.38786,
+     "brier": 0.11843
+    },
+    "v1.1_oboje": {
+     "logLoss": 0.38793,
+     "brier": 0.11828
     }
    },
    "20252026": {
@@ -734,6 +818,18 @@
     "jen_goly_na_zapas": {
      "logLoss": 0.3959,
      "brier": 0.12044
+    },
+    "v1.1_ostrejsi": {
+     "logLoss": 0.39399,
+     "brier": 0.12028
+    },
+    "v1.1_mene_stazeni": {
+     "logLoss": 0.39337,
+     "brier": 0.12032
+    },
+    "v1.1_oboje": {
+     "logLoss": 0.39365,
+     "brier": 0.12023
     }
    },
    "20262027": {
@@ -750,6 +846,18 @@
     "jen_goly_na_zapas": {
      "logLoss": 0.40049,
      "brier": 0.12189
+    },
+    "v1.1_ostrejsi": {
+     "logLoss": 0.39896,
+     "brier": 0.12171
+    },
+    "v1.1_mene_stazeni": {
+     "logLoss": 0.39767,
+     "brier": 0.12163
+    },
+    "v1.1_oboje": {
+     "logLoss": 0.39854,
+     "brier": 0.12165
     }
    }
   },
@@ -785,6 +893,122 @@
     "skutecnost": 0.5
    }
   ],
+  "kalibraceVarianty": {
+   "v1.1_ostrejsi": [
+    {
+     "pasmo": "0–10 %",
+     "n": 119369,
+     "predpoved": 0.053,
+     "skutecnost": 0.0645
+    },
+    {
+     "pasmo": "10–20 %",
+     "n": 116412,
+     "predpoved": 0.1466,
+     "skutecnost": 0.1426
+    },
+    {
+     "pasmo": "20–30 %",
+     "n": 63281,
+     "predpoved": 0.2442,
+     "skutecnost": 0.2483
+    },
+    {
+     "pasmo": "30–40 %",
+     "n": 22162,
+     "predpoved": 0.3361,
+     "skutecnost": 0.3471
+    },
+    {
+     "pasmo": "40–50 %",
+     "n": 2461,
+     "predpoved": 0.4278,
+     "skutecnost": 0.4315
+    },
+    {
+     "pasmo": "50–100 %",
+     "n": 55,
+     "predpoved": 0.5174,
+     "skutecnost": 0.5818
+    }
+   ],
+   "v1.1_mene_stazeni": [
+    {
+     "pasmo": "0–10 %",
+     "n": 106503,
+     "predpoved": 0.0602,
+     "skutecnost": 0.0597
+    },
+    {
+     "pasmo": "10–20 %",
+     "n": 132160,
+     "predpoved": 0.1468,
+     "skutecnost": 0.1402
+    },
+    {
+     "pasmo": "20–30 %",
+     "n": 69896,
+     "predpoved": 0.2425,
+     "skutecnost": 0.2593
+    },
+    {
+     "pasmo": "30–40 %",
+     "n": 14638,
+     "predpoved": 0.3304,
+     "skutecnost": 0.3776
+    },
+    {
+     "pasmo": "40–50 %",
+     "n": 541,
+     "predpoved": 0.4204,
+     "skutecnost": 0.4806
+    },
+    {
+     "pasmo": "50–100 %",
+     "n": 2,
+     "predpoved": 0.5024,
+     "skutecnost": 0.0
+    }
+   ],
+   "v1.1_oboje": [
+    {
+     "pasmo": "0–10 %",
+     "n": 122099,
+     "predpoved": 0.0546,
+     "skutecnost": 0.0648
+    },
+    {
+     "pasmo": "10–20 %",
+     "n": 113382,
+     "predpoved": 0.146,
+     "skutecnost": 0.144
+    },
+    {
+     "pasmo": "20–30 %",
+     "n": 63006,
+     "predpoved": 0.2446,
+     "skutecnost": 0.2475
+    },
+    {
+     "pasmo": "30–40 %",
+     "n": 22666,
+     "predpoved": 0.3363,
+     "skutecnost": 0.3457
+    },
+    {
+     "pasmo": "40–50 %",
+     "n": 2535,
+     "predpoved": 0.4278,
+     "skutecnost": 0.4323
+    },
+    {
+     "pasmo": "50–100 %",
+     "n": 52,
+     "predpoved": 0.5178,
+     "skutecnost": 0.5577
+    }
+   ]
+  },
   "top1": 0.3775,
   "top3": 0.724,
   "zapasu": 8995
