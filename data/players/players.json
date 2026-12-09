@@ -1,0 +1,877 @@
+{
+ "version": "players-v1.0",
+ "updatedAt": "2026-12-09T18:00:45Z",
+ "zdroj": "NHL (api-web.nhle.com), veřejná data",
+ "hraci": {
+  "8477956": {
+   "id": 8477956,
+   "jmeno": "David Pastrnak",
+   "tym": "BOS",
+   "pozice": "R",
+   "brankar": false,
+   "zapasy": 27,
+   "goly": 11,
+   "asistence": 22,
+   "body": 33,
+   "plus_minus": 2,
+   "poslednich5": [
+    {
+     "datum": "2026-12-08",
+     "souper": "FLA",
+     "doma": false,
+     "goly": 0,
+     "asistence": 0,
+     "body": 0,
+     "cas": "20:13"
+    },
+    {
+     "datum": "2026-12-05",
+     "souper": "DET",
+     "doma": true,
+     "goly": 0,
+     "asistence": 1,
+     "body": 1,
+     "cas": "19:16"
+    },
+    {
+     "datum": "2026-11-27",
+     "souper": "TOR",
+     "doma": true,
+     "goly": 0,
+     "asistence": 0,
+     "body": 0,
+     "cas": "5:50"
+    },
+    {
+     "datum": "2026-11-25",
+     "souper": "WPG",
+     "doma": true,
+     "goly": 0,
+     "asistence": 1,
+     "body": 1,
+     "cas": "17:34"
+    },
+    {
+     "datum": "2026-11-21",
+     "souper": "WSH",
+     "doma": true,
+     "goly": 1,
+     "asistence": 2,
+     "body": 3,
+     "cas": "20:00"
+    }
+   ]
+  },
+  "8478401": {
+   "id": 8478401,
+   "jmeno": "Pavel Zacha",
+   "tym": "BOS",
+   "pozice": "C",
+   "brankar": false,
+   "zapasy": 28,
+   "goly": 7,
+   "asistence": 14,
+   "body": 21,
+   "plus_minus": -1,
+   "poslednich5": [
+    {
+     "datum": "2026-12-08",
+     "souper": "FLA",
+     "doma": false,
+     "goly": 0,
+     "asistence": 1,
+     "body": 1,
+     "cas": "20:38"
+    },
+    {
+     "datum": "2026-12-05",
+     "souper": "DET",
+     "doma": true,
+     "goly": 0,
+     "asistence": 0,
+     "body": 0,
+     "cas": "19:31"
+    },
+    {
+     "datum": "2026-12-01",
+     "souper": "COL",
+     "doma": true,
+     "goly": 0,
+     "asistence": 0,
+     "body": 0,
+     "cas": "18:38"
+    },
+    {
+     "datum": "2026-11-29",
+     "souper": "VAN",
+     "doma": true,
+     "goly": 1,
+     "asistence": 1,
+     "body": 2,
+     "cas": "20:44"
+    },
+    {
+     "datum": "2026-11-27",
+     "souper": "TOR",
+     "doma": true,
+     "goly": 0,
+     "asistence": 0,
+     "body": 0,
+     "cas": "19:40"
+    }
+   ]
+  },
+  "8480039": {
+   "id": 8480039,
+   "jmeno": "Martin Necas",
+   "tym": "COL",
+   "pozice": "C",
+   "brankar": false,
+   "zapasy": 27,
+   "goly": 12,
+   "asistence": 19,
+   "body": 31,
+   "plus_minus": 12,
+   "poslednich5": [
+    {
+     "datum": "2026-12-08",
+     "souper": "STL",
+     "doma": false,
+     "goly": 1,
+     "asistence": 0,
+     "body": 1,
+     "cas": "16:17"
+    },
+    {
+     "datum": "2026-12-07",
+     "souper": "NYI",
+     "doma": false,
+     "goly": 0,
+     "asistence": 0,
+     "body": 0,
+     "cas": "21:53"
+    },
+    {
+     "datum": "2026-12-05",
+     "souper": "NYR",
+     "doma": false,
+     "goly": 0,
+     "asistence": 1,
+     "body": 1,
+     "cas": "23:11"
+    },
+    {
+     "datum": "2026-11-25",
+     "souper": "MTL",
+     "doma": true,
+     "goly": 1,
+     "asistence": 2,
+     "body": 3,
+     "cas": "20:04"
+    },
+    {
+     "datum": "2026-11-19",
+     "souper": "ANA",
+     "doma": true,
+     "goly": 0,
+     "asistence": 2,
+     "body": 2,
+     "cas": "15:55"
+    }
+   ]
+  },
+  "8476881": {
+   "id": 8476881,
+   "jmeno": "Tomas Hertl",
+   "tym": "VGK",
+   "pozice": "C",
+   "brankar": false,
+   "zapasy": 32,
+   "goly": 12,
+   "asistence": 13,
+   "body": 25,
+   "plus_minus": 5,
+   "poslednich5": [
+    {
+     "datum": "2026-12-08",
+     "souper": "MTL",
+     "doma": false,
+     "goly": 0,
+     "asistence": 0,
+     "body": 0,
+     "cas": "19:01"
+    },
+    {
+     "datum": "2026-12-05",
+     "souper": "WPG",
+     "doma": true,
+     "goly": 1,
+     "asistence": 0,
+     "body": 1,
+     "cas": "16:10"
+    },
+    {
+     "datum": "2026-12-03",
+     "souper": "UTA",
+     "doma": true,
+     "goly": 0,
+     "asistence": 0,
+     "body": 0,
+     "cas": "15:08"
+    },
+    {
+     "datum": "2026-12-01",
+     "souper": "LAK",
+     "doma": false,
+     "goly": 0,
+     "asistence": 2,
+     "body": 2,
+     "cas": "19:09"
+    },
+    {
+     "datum": "2026-11-28",
+     "souper": "MTL",
+     "doma": true,
+     "goly": 1,
+     "asistence": 0,
+     "body": 1,
+     "cas": "15:39"
+    }
+   ]
+  },
+  "8476292": {
+   "id": 8476292,
+   "jmeno": "Ondrej Palat",
+   "tym": "NYI",
+   "pozice": "L",
+   "brankar": false,
+   "zapasy": 30,
+   "goly": 4,
+   "asistence": 3,
+   "body": 7,
+   "plus_minus": -4,
+   "poslednich5": [
+    {
+     "datum": "2026-12-07",
+     "souper": "COL",
+     "doma": true,
+     "goly": 0,
+     "asistence": 0,
+     "body": 0,
+     "cas": "13:02"
+    },
+    {
+     "datum": "2026-12-04",
+     "souper": "SJS",
+     "doma": true,
+     "goly": 0,
+     "asistence": 0,
+     "body": 0,
+     "cas": "14:47"
+    },
+    {
+     "datum": "2026-12-03",
+     "souper": "PHI",
+     "doma": false,
+     "goly": 0,
+     "asistence": 0,
+     "body": 0,
+     "cas": "10:31"
+    },
+    {
+     "datum": "2026-12-01",
+     "souper": "FLA",
+     "doma": true,
+     "goly": 0,
+     "asistence": 0,
+     "body": 0,
+     "cas": "14:33"
+    },
+    {
+     "datum": "2026-11-28",
+     "souper": "PHI",
+     "doma": false,
+     "goly": 0,
+     "asistence": 0,
+     "body": 0,
+     "cas": "13:00"
+    }
+   ]
+  },
+  "8479425": {
+   "id": 8479425,
+   "jmeno": "Filip Hronek",
+   "tym": "VAN",
+   "pozice": "D",
+   "brankar": false,
+   "zapasy": 33,
+   "goly": 3,
+   "asistence": 20,
+   "body": 23,
+   "plus_minus": -15,
+   "poslednich5": [
+    {
+     "datum": "2026-12-07",
+     "souper": "WSH",
+     "doma": true,
+     "goly": 1,
+     "asistence": 0,
+     "body": 1,
+     "cas": "27:08"
+    },
+    {
+     "datum": "2026-12-05",
+     "souper": "DAL",
+     "doma": true,
+     "goly": 0,
+     "asistence": 2,
+     "body": 2,
+     "cas": "26:03"
+    },
+    {
+     "datum": "2026-12-04",
+     "souper": "BUF",
+     "doma": true,
+     "goly": 0,
+     "asistence": 1,
+     "body": 1,
+     "cas": "26:17"
+    },
+    {
+     "datum": "2026-12-01",
+     "souper": "WSH",
+     "doma": false,
+     "goly": 0,
+     "asistence": 0,
+     "body": 0,
+     "cas": "30:00"
+    },
+    {
+     "datum": "2026-11-29",
+     "souper": "BOS",
+     "doma": false,
+     "goly": 0,
+     "asistence": 1,
+     "body": 1,
+     "cas": "33:37"
+    }
+   ]
+  },
+  "8480078": {
+   "id": 8480078,
+   "jmeno": "Filip Chytil",
+   "tym": "VAN",
+   "pozice": "C",
+   "brankar": false,
+   "zapasy": 15,
+   "goly": 4,
+   "asistence": 3,
+   "body": 7,
+   "plus_minus": 1,
+   "poslednich5": [
+    {
+     "datum": "2026-11-27",
+     "souper": "PHI",
+     "doma": false,
+     "goly": 0,
+     "asistence": 0,
+     "body": 0,
+     "cas": "5:16"
+    },
+    {
+     "datum": "2026-11-25",
+     "souper": "DET",
+     "doma": false,
+     "goly": 0,
+     "asistence": 0,
+     "body": 0,
+     "cas": "18:09"
+    },
+    {
+     "datum": "2026-11-22",
+     "souper": "CHI",
+     "doma": true,
+     "goly": 1,
+     "asistence": 0,
+     "body": 1,
+     "cas": "16:41"
+    },
+    {
+     "datum": "2026-11-21",
+     "souper": "MIN",
+     "doma": true,
+     "goly": 0,
+     "asistence": 1,
+     "body": 1,
+     "cas": "21:24"
+    },
+    {
+     "datum": "2026-11-19",
+     "souper": "SEA",
+     "doma": false,
+     "goly": 0,
+     "asistence": 0,
+     "body": 0,
+     "cas": "21:52"
+    }
+   ]
+  },
+  "8475462": {
+   "id": 8475462,
+   "jmeno": "Radko Gudas",
+   "tym": "FLA",
+   "pozice": "D",
+   "brankar": false,
+   "zapasy": 21,
+   "goly": 0,
+   "asistence": 1,
+   "body": 1,
+   "plus_minus": -4,
+   "poslednich5": [
+    {
+     "datum": "2026-12-05",
+     "souper": "MTL",
+     "doma": false,
+     "goly": 0,
+     "asistence": 0,
+     "body": 0,
+     "cas": "6:22"
+    },
+    {
+     "datum": "2026-12-03",
+     "souper": "TOR",
+     "doma": false,
+     "goly": 0,
+     "asistence": 0,
+     "body": 0,
+     "cas": "12:47"
+    },
+    {
+     "datum": "2026-12-01",
+     "souper": "NYI",
+     "doma": false,
+     "goly": 0,
+     "asistence": 0,
+     "body": 0,
+     "cas": "13:48"
+    },
+    {
+     "datum": "2026-11-27",
+     "souper": "WSH",
+     "doma": false,
+     "goly": 0,
+     "asistence": 0,
+     "body": 0,
+     "cas": "12:20"
+    },
+    {
+     "datum": "2026-11-25",
+     "souper": "OTT",
+     "doma": true,
+     "goly": 0,
+     "asistence": 0,
+     "body": 0,
+     "cas": "13:33"
+    }
+   ]
+  },
+  "8483468": {
+   "id": 8483468,
+   "jmeno": "Jiri Kulich",
+   "tym": "BUF",
+   "pozice": "C",
+   "brankar": false,
+   "zapasy": 22,
+   "goly": 6,
+   "asistence": 6,
+   "body": 12,
+   "plus_minus": 5,
+   "poslednich5": [
+    {
+     "datum": "2026-12-06",
+     "souper": "SEA",
+     "doma": false,
+     "goly": 0,
+     "asistence": 0,
+     "body": 0,
+     "cas": "16:37"
+    },
+    {
+     "datum": "2026-12-04",
+     "souper": "VAN",
+     "doma": false,
+     "goly": 0,
+     "asistence": 1,
+     "body": 1,
+     "cas": "17:17"
+    },
+    {
+     "datum": "2026-12-03",
+     "souper": "CGY",
+     "doma": false,
+     "goly": 0,
+     "asistence": 1,
+     "body": 1,
+     "cas": "15:52"
+    },
+    {
+     "datum": "2026-12-01",
+     "souper": "EDM",
+     "doma": false,
+     "goly": 0,
+     "asistence": 0,
+     "body": 0,
+     "cas": "18:36"
+    },
+    {
+     "datum": "2026-11-27",
+     "souper": "PIT",
+     "doma": true,
+     "goly": 1,
+     "asistence": 0,
+     "body": 1,
+     "cas": "17:17"
+    }
+   ]
+  },
+  "8483460": {
+   "id": 8483460,
+   "jmeno": "David Jiricek",
+   "tym": "PHI",
+   "pozice": "D",
+   "brankar": false,
+   "zapasy": 11,
+   "goly": 0,
+   "asistence": 2,
+   "body": 2,
+   "plus_minus": -3,
+   "poslednich5": [
+    {
+     "datum": "2026-11-27",
+     "souper": "VAN",
+     "doma": true,
+     "goly": 0,
+     "asistence": 1,
+     "body": 1,
+     "cas": "9:39"
+    },
+    {
+     "datum": "2026-11-09",
+     "souper": "VAN",
+     "doma": false,
+     "goly": 0,
+     "asistence": 0,
+     "body": 0,
+     "cas": "13:23"
+    },
+    {
+     "datum": "2026-10-19",
+     "souper": "COL",
+     "doma": true,
+     "goly": 0,
+     "asistence": 0,
+     "body": 0,
+     "cas": "9:20"
+    },
+    {
+     "datum": "2026-10-17",
+     "souper": "OTT",
+     "doma": true,
+     "goly": 0,
+     "asistence": 0,
+     "body": 0,
+     "cas": "14:08"
+    },
+    {
+     "datum": "2026-10-15",
+     "souper": "DET",
+     "doma": false,
+     "goly": 0,
+     "asistence": 0,
+     "body": 0,
+     "cas": "15:29"
+    }
+   ]
+  },
+  "8483609": {
+   "id": 8483609,
+   "jmeno": "Adam Klapka",
+   "tym": "CGY",
+   "pozice": "R",
+   "brankar": false,
+   "zapasy": 32,
+   "goly": 4,
+   "asistence": 6,
+   "body": 10,
+   "plus_minus": -10,
+   "poslednich5": [
+    {
+     "datum": "2026-12-08",
+     "souper": "NSH",
+     "doma": true,
+     "goly": 0,
+     "asistence": 0,
+     "body": 0,
+     "cas": "13:05"
+    },
+    {
+     "datum": "2026-12-05",
+     "souper": "WSH",
+     "doma": true,
+     "goly": 0,
+     "asistence": 0,
+     "body": 0,
+     "cas": "16:01"
+    },
+    {
+     "datum": "2026-12-03",
+     "souper": "BUF",
+     "doma": true,
+     "goly": 0,
+     "asistence": 0,
+     "body": 0,
+     "cas": "16:10"
+    },
+    {
+     "datum": "2026-12-01",
+     "souper": "DET",
+     "doma": false,
+     "goly": 0,
+     "asistence": 0,
+     "body": 0,
+     "cas": "17:25"
+    },
+    {
+     "datum": "2026-11-28",
+     "souper": "NYR",
+     "doma": false,
+     "goly": 0,
+     "asistence": 0,
+     "body": 0,
+     "cas": "11:34"
+    }
+   ]
+  },
+  "8483766": {
+   "id": 8483766,
+   "jmeno": "David Spacek",
+   "tym": "MIN",
+   "pozice": "D",
+   "brankar": false,
+   "zapasy": 17,
+   "goly": 0,
+   "asistence": 3,
+   "body": 3,
+   "plus_minus": -1,
+   "poslednich5": [
+    {
+     "datum": "2026-12-01",
+     "souper": "ANA",
+     "doma": false,
+     "goly": 0,
+     "asistence": 1,
+     "body": 1,
+     "cas": "10:50"
+    },
+    {
+     "datum": "2026-11-29",
+     "souper": "CHI",
+     "doma": false,
+     "goly": 0,
+     "asistence": 0,
+     "body": 0,
+     "cas": "14:27"
+    },
+    {
+     "datum": "2026-11-27",
+     "souper": "COL",
+     "doma": true,
+     "goly": 0,
+     "asistence": 0,
+     "body": 0,
+     "cas": "10:18"
+    },
+    {
+     "datum": "2026-11-25",
+     "souper": "UTA",
+     "doma": true,
+     "goly": 0,
+     "asistence": 0,
+     "body": 0,
+     "cas": "9:56"
+    },
+    {
+     "datum": "2026-11-23",
+     "souper": "SJS",
+     "doma": false,
+     "goly": 0,
+     "asistence": 0,
+     "body": 0,
+     "cas": "12:33"
+    }
+   ]
+  },
+  "8480843": {
+   "id": 8480843,
+   "jmeno": "Lukas Dostal",
+   "tym": "ANA",
+   "pozice": "G",
+   "brankar": true,
+   "zapasy": 18,
+   "vyhry": 6,
+   "uspesnost": 0.847255,
+   "prumer_golu": 4.053911,
+   "nuly": 0,
+   "poslednich5": [
+    {
+     "datum": "2026-12-08",
+     "souper": "OTT",
+     "doma": false,
+     "chytal": 0.705882,
+     "golu": 5,
+     "rozhodnuti": "L"
+    },
+    {
+     "datum": "2026-12-06",
+     "souper": "WPG",
+     "doma": true,
+     "chytal": 0.88,
+     "golu": 3,
+     "rozhodnuti": "W"
+    },
+    {
+     "datum": "2026-12-04",
+     "souper": "SEA",
+     "doma": true,
+     "chytal": 0.75,
+     "golu": 4,
+     "rozhodnuti": "W"
+    },
+    {
+     "datum": "2026-11-28",
+     "souper": "LAK",
+     "doma": false,
+     "chytal": 0.84375,
+     "golu": 5,
+     "rozhodnuti": "L"
+    },
+    {
+     "datum": "2026-11-23",
+     "souper": "SEA",
+     "doma": false,
+     "chytal": 0.857143,
+     "golu": 3,
+     "rozhodnuti": "L"
+    }
+   ]
+  },
+  "8478872": {
+   "id": 8478872,
+   "jmeno": "Karel Vejmelka",
+   "tym": "UTA",
+   "pozice": "G",
+   "brankar": true,
+   "zapasy": 21,
+   "vyhry": 10,
+   "uspesnost": 0.875486,
+   "prumer_golu": 3.173742,
+   "nuly": 3,
+   "poslednich5": [
+    {
+     "datum": "2026-12-05",
+     "souper": "LAK",
+     "doma": false,
+     "chytal": 0.888889,
+     "golu": 4,
+     "rozhodnuti": "L"
+    },
+    {
+     "datum": "2026-12-02",
+     "souper": "WPG",
+     "doma": true,
+     "chytal": 0.84375,
+     "golu": 5,
+     "rozhodnuti": "W"
+    },
+    {
+     "datum": "2026-11-30",
+     "souper": "MTL",
+     "doma": true,
+     "chytal": 1.0,
+     "golu": 0,
+     "rozhodnuti": "W"
+    },
+    {
+     "datum": "2026-11-27",
+     "souper": "NSH",
+     "doma": false,
+     "chytal": 0.761905,
+     "golu": 5,
+     "rozhodnuti": "W"
+    },
+    {
+     "datum": "2026-11-25",
+     "souper": "MIN",
+     "doma": false,
+     "chytal": 0.88,
+     "golu": 3,
+     "rozhodnuti": "W"
+    }
+   ]
+  },
+  "8482487": {
+   "id": 8482487,
+   "jmeno": "Jakub Dobes",
+   "tym": "MTL",
+   "pozice": "G",
+   "brankar": true,
+   "zapasy": 12,
+   "vyhry": 4,
+   "uspesnost": 0.861017,
+   "prumer_golu": 3.470818,
+   "nuly": 0,
+   "poslednich5": [
+    {
+     "datum": "2026-12-06",
+     "souper": "OTT",
+     "doma": true,
+     "chytal": 0.888889,
+     "golu": 2,
+     "rozhodnuti": "L"
+    },
+    {
+     "datum": "2026-11-28",
+     "souper": "VGK",
+     "doma": false,
+     "chytal": 0.736842,
+     "golu": 5,
+     "rozhodnuti": "L"
+    },
+    {
+     "datum": "2026-11-23",
+     "souper": "LAK",
+     "doma": true,
+     "chytal": 0.909091,
+     "golu": 2,
+     "rozhodnuti": "L"
+    },
+    {
+     "datum": "2026-11-19",
+     "souper": "CAR",
+     "doma": false,
+     "chytal": 0.962963,
+     "golu": 1,
+     "rozhodnuti": "W"
+    },
+    {
+     "datum": "2026-11-14",
+     "souper": "COL",
+     "doma": true,
+     "chytal": 0.884615,
+     "golu": 3,
+     "rozhodnuti": "L"
+    }
+   ]
+  }
+ }
+}
