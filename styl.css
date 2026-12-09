@@ -327,3 +327,7 @@ body{background:radial-gradient(ellipse at 12% 6%,#27648340,transparent 28%),rad
 .poradi.m2{background:linear-gradient(155deg,#a0b1bc,#344755 70%);border-color:#dfedf5}
 .poradi.m3{background:linear-gradient(155deg,#bb8051,#4c2817 70%);border-color:#e6ad7d}
 @media (min-width:560px){.sec .seznam{grid-template-columns:1fr 1fr}}
+/* web-gen-v1.17: zamčený odhad gólů u zápasu */
+.lock-ukazka{display:flex;align-items:center;gap:10px;margin:12px 0 6px;padding:12px 14px;border:1px dashed #e9c45e80;border-radius:10px;color:var(--gold);font-weight:600}
+.lock-ukazka .blur{filter:blur(5px);user-select:none;color:var(--text)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
