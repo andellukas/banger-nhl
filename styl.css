@@ -251,7 +251,7 @@ footer p{margin:10px 0 0;max-width:62ch}
 
 /* ============ BARVY A PLOCHY VOL2 (web-gen-v1.7) ============
    Petr i Lukáš: barvy mají zůstat jako ve VOL2 (stadion, ledové panely, barvy klubů, zlatý Tip dne, medaile).
-   Měníme jen písmo, rozvržení a přehlednost. Obrázky jsou u webu (/obrazky). */
+   Měníme jen písmo, rozvržení a přehlednost. Obrázky jsou u webu (./obrazky). */
 :root{--bg:#060e19;--raise:#0c1e2f;--card:#0c1e2f;--card2:#10293b;--line:#2c5068;--line2:#4d7a90;
   --ice:#83e5fa;--sub:#a9c4d4;--mute:#8aa6b8;--body:#cfe0ea;--gold:#e7c76a;--v2-edge:#83c9df;--v2-row:#568399}
 html{background:#050e19}
