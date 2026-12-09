@@ -4,7 +4,7 @@
 // Data: /data/dnes.json (generátor), účet a kredity: /api/*.php (server-v0.3).
 // Všechna data se vkládají přes textContent, nikdy jako HTML.
 'use strict';
-const VERZE = 'app-v0.23';
+const VERZE = 'app-v0.24';
 const PRAHA = 'Europe/Prague';
 const $ = (s) => document.querySelector(s);
 const st = { historie: [], data: null, ja: null, nabidka: [], baliky: {}, produkty: [], platbyZapnute: false, uvitaci: 3, rezim: 'register', cil: null, zvyrazni: null, den: null, zpet: null, nakup: null };
@@ -269,7 +269,7 @@ function golyRadek(z, goly, zamekOk) {
 }
 
 async function odemkniDen(z, btn) {
-  if (!st.ja) { st.cil = z.slug; prepni('ucet'); nastavRezim('register'); return; }
+  if (!st.ja) { st.cil = z.slug; st.golyCil = z.slug; prepni('ucet'); nastavRezim('register'); return; }   // app-v0.24: po registraci góly rovnou odemknout (dřív se vrátil na kartu bez zámku)
   const b = balikNaDen(z.gameDate);
   if (!b) { btn.querySelector('.go').textContent = CHYBY.not_found; return; }
   btn.disabled = true;
@@ -310,8 +310,9 @@ function ukazCil() {
   const k = document.querySelector(`.m[data-slug="${CSS.escape(st.cil)}"]`);
   if (!k || $('#v-zapasy').hidden) return;
   st.zvyrazni = st.cil; st.cil = null;
-  document.querySelectorAll('.m.cil').forEach((x) => x.classList.remove('cil'));
-  k.classList.add('cil'); k.scrollIntoView({ block: 'center', behavior: 'smooth' });
+  kresli();   // app-v0.24: znovu vykreslit, ať zvýrazněná karta má zámek gólů a hlídání brankářů
+  const k2 = document.querySelector(`.m[data-slug="${CSS.escape(st.zvyrazni)}"]`) || k;
+  k2.scrollIntoView({ block: 'center', behavior: 'smooth' });
 }
 
 // ---------- placené sady ----------

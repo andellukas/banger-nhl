@@ -141,3 +141,9 @@ button.lock .go{margin-left:auto;color:var(--gold);font-weight:600;white-space:n
 .hlidat::before{content:"";width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 1.5a4 4 0 0 0-4 4v2.8L2.7 10.6c-.3.5 0 1.1.6 1.1h9.4c.6 0 .9-.6.6-1.1L12 8.3V5.5a4 4 0 0 0-4-4zM6.3 12.8a1.8 1.8 0 0 0 3.4 0z'../%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 1.5a4 4 0 0 0-4 4v2.8L2.7 10.6c-.3.5 0 1.1.6 1.1h9.4c.6 0 .9-.6.6-1.1L12 8.3V5.5a4 4 0 0 0-4-4zM6.3 12.8a1.8 1.8 0 0 0 3.4 0z'../%3E%3C/svg%3E") center/contain no-repeat}
 .hlidat.on{border-color:#63d59766;color:#63d597}
 .m>.lock,.m>.hlidat,.m>.goly{grid-column:1 / -1;min-width:0}   /* app-v0.23: zámek a hlídání přes celou šířku karty (dřív přetékalo do strany) */
+/* app-v0.24: tablet a počítač – zápasy jako na webu (jeden řádek na zápas); od 1 100 px boční sloupec s nabídkou (stejně jako web) */
+@media (min-width:1100px){
+  .bok{display:flex;flex-direction:column;gap:18px}
+  .bok #nabidka{order:-1}
+  .bok .sec{margin-top:0}
+}

@@ -10,11 +10,11 @@
 <link rel="icon" href="../app/ikona-192.png">
 <link rel="apple-touch-icon" href="../app/ikona-192.png">
 <link rel="preload" href="../fonty/archivo-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../styl.css?v=app-v0.23">
-<link rel="stylesheet" href="../app/app.css?v=app-v0.23">
+<link rel="stylesheet" href="../styl.css?v=app-v0.24">
+<link rel="stylesheet" href="../app/app.css?v=app-v0.24">
 </head>
-<body>
-<!-- BANGER aplikace app-v0.23 – vzhled a texty stejné jako web (web-gen-v1.5), kritika v2 v docs/UX_KRITIKA.md -->
+<body class="sirsi">
+<!-- BANGER aplikace app-v0.24 – vzhled a texty stejné jako web (web-gen-v1.5), kritika v2 v docs/UX_KRITIKA.md -->
 <header class="hdr"><div class="wrap top">
  <a href="../app/index.html" class="logo" aria-label="BANGER, tipy na NHL – aplikace">BANGER <span>tipy na NHL</span></a>
  <nav class="menu" aria-label="Hlavní menu">
@@ -23,7 +23,7 @@
  <a href="#ucet" class="btn-app" data-view="ucet" id="hdrUcet">Přihlásit</a>
 </div></header>
 
-<main id="v-zapasy"><div class="wrap">
+<main id="v-zapasy"><div class="wrap"><div class="dva-sl"><div class="hl-sl">
  <h1 class="lead-h" id="nadpis">Tipy na NHL dnes</h1>
  <p class="lead-p" id="podnadpis">Tip dáváme jen tam, kde se sázka vyplatí.</p>
  <div id="hero"><div class="nacitam hero-sk" aria-hidden="true"></div></div>
@@ -32,6 +32,7 @@
  <p class="stav" id="stav" role="status">Načítám zápasy…</p>
  <div class="dny-prepinac" id="prepinac" role="tablist" aria-label="Den"></div>
  <div id="dny"></div>
+ </div><aside class="bok">
  <section class="sec" id="duvera" hidden>
   <div class="sec-h"><h2>Vyplatí se to?</h2></div>
   <div class="text"><p>Zatím to nevíme jistě, tipujeme teprve od 6. 12. 2026. Vyšlo <b class="num" id="bVyslo">–</b> tipů. Kdo by vsadil 100 Kč na každý, má teď <b class="num" id="bKc">–</b>. Jestli se to vyplatí, ukáže až víc tipů.</p>
@@ -44,6 +45,7 @@
   <p>U každého zápasu uvidíš, kolik gólů padne a jestli víc nebo méně. Když se potvrdí brankář, odhad hned přepočítáme.</p>
   <button class="btn-gold" type="button" id="hlavniTlacitko">Vyzkoušet zdarma</button><p class="pozn" id="hlavniPozn">Bez karty, zrušíš kdykoli.</p>
  </section>
+ </aside></div>
 </div></main>
 
 <main id="v-asistent" hidden><div class="wrap uzky">
@@ -114,6 +116,6 @@
  <a href="#asistent" data-view="asistent" hidden><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 6h14v9H10l-4 3v-3H5z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Asistent</a>
  <a href="#ucet" data-view="ucet"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="9" r="3.5" stroke="currentColor" stroke-width="1.6"/><path d="M5 20c1.2-3.5 4-5 7-5s5.8 1.5 7 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>Účet</a>
 </nav>
-<script src="../app/app.js?v=app-v0.23" defer></script>
+<script src="../app/app.js?v=app-v0.24" defer></script>
 </body>
 </html>
