@@ -4,7 +4,7 @@
 // Data: /data/dnes.json (generátor), účet a kredity: /api/*.php (server-v0.3).
 // Všechna data se vkládají přes textContent, nikdy jako HTML.
 'use strict';
-const VERZE = 'app-v0.26';
+const VERZE = 'app-v0.27';
 const PRAHA = 'Europe/Prague';
 const $ = (s) => document.querySelector(s);
 const st = { historie: [], data: null, ja: null, nabidka: [], baliky: {}, produkty: [], platbyZapnute: false, uvitaci: 3, rezim: 'register', cil: null, zvyrazni: null, den: null, zpet: null, nakup: null };
@@ -432,7 +432,7 @@ function nastavLogin() {
     if (nova && $('#regTip').checked) await api('email-prefs.php', { tip_dne: true });   // souhlas jen zaškrtnutím, nikdy předvyplněný
     await nactiMe(); await nactiBaliky();
     const u = $('#uvitani');
-    if (nova && r.welcome_credits > 0) { u.hidden = false; u.textContent = `Vítej! Máš ${r.welcome_credits} kredity zdarma. Klepni na zámek u gólů a tipy se ukážou.`; }
+    if (nova && r.welcome_credits > 0) { u.hidden = false; $('#uvitaniText').textContent = `Vítej! Máš ${r.welcome_credits} kredity zdarma, každý odemkne tipy na góly na jeden večer.`; }   // app-v0.27: tlačítko rovnou k tipům
     if (st.cil) prepni('zapasy');
     if (nova && st.hlidatCil) {   // app-v0.23: registrace z „Dát vědět“ → hlídání rovnou zapnout
       const z = (st.data?.zapasy || []).find((x) => x.slug === st.hlidatCil);
@@ -444,6 +444,7 @@ function nastavLogin() {
       if (z && !hotovo(z) && !hraje(z)) { const b = document.createElement('button'); b.appendChild(el('span', 'go', '')); await odemkniDen(z, b); u.hidden = true; }
     }
   });
+  $('#uvitaniBtn').addEventListener('click', () => { $('#uvitani').hidden = true; prepni('zapasy'); window.scrollTo({ top: 0, behavior: 'smooth' }); });
   $('#hnedSouhlas').addEventListener('change', (e) => { $('#nakupPlatit').disabled = !e.target.checked; });
   $('#nakupPlatit').addEventListener('click', potvrdNakup);
   $('#nakupZpet').addEventListener('click', zavriNakup);
