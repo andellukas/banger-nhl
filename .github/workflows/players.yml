@@ -1,0 +1,50 @@
+name: BANGER hráči (statistiky)
+
+# players-v1.0 (9. 12. 2026): čísla českých hráčů (sezóna + posledních 5 zápasů) pro stránky hráčů na webu.
+# Ukládá jen do data/players/ na větvi shadow-data (stínový běh sahá jen na data/shadow/, nekříží se).
+# Živou appku, web ani stínové tipy nemění.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 */6 * * *'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: banger-players
+  cancel-in-progress: false
+
+jobs:
+  players:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Soupisky (jen čtení z live-data) a minulá čísla
+        run: |
+          mkdir -p /tmp/live /tmp/players
+          git fetch -q --depth 1 origin live-data && git show FETCH_HEAD:nhl_rosters.json > /tmp/live/nhl_rosters.json
+          if git fetch -q --depth 1 origin shadow-data; then git show FETCH_HEAD:data/players/players.json > /tmp/players/players.json 2>/dev/null || true; fi
+      - name: Statistiky hráčů
+        run: python scripts/update_player_stats.py --rosters /tmp/live/nhl_rosters.json --out /tmp/players/players.json
+      - name: Uložit do shadow-data
+        run: |
+          set -e
+          git config user.name "Lukáš Anděl"
+          git config user.email "info@vyskovepraceandel.cz"
+          for i in 1 2 3 4; do
+            git fetch -q origin shadow-data
+            git checkout -q -B shadow-data FETCH_HEAD
+            mkdir -p data/players && cp /tmp/players/players.json data/players/players.json
+            git add data/players/players.json
+            git commit -q -m "hráči $(date -u +%Y-%m-%dT%H:%MZ)" || { echo "beze změny"; exit 0; }
+            git push -q origin shadow-data && exit 0
+            sleep 7
+          done
+          exit 1
