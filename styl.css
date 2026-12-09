@@ -359,3 +359,7 @@ body{background:radial-gradient(ellipse at 12% 6%,#27648340,transparent 28%),rad
 @media (max-width:359px){.stat5 dd{font-size:18px}}
 .stat5 dd small{font-size:.6em;margin-left:1px}
 .stat5 dd{font-size:clamp(17px,5.4vw,22px)}
+@media (min-width:1100px){
+  .bok .co-dal{margin-top:0;padding:18px;border:1px solid var(--v2-edge,var(--line));border-radius:13px;background:#ffffff06}
+  .bok .co-dal .sec-h{margin-top:0}
+}
