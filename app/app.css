@@ -142,7 +142,7 @@ button.lock .go{margin-left:auto;color:var(--gold);font-weight:600;white-space:n
 .hlidat.on{border-color:#63d59766;color:#63d597}
 .m>.lock,.m>.hlidat,.m>.goly{grid-column:1 / -1;min-width:0}   /* app-v0.23: zámek a hlídání přes celou šířku karty (dřív přetékalo do strany) */
 /* app-v0.24: tablet a počítač – zápasy jako na webu (jeden řádek na zápas); od 1 100 px boční sloupec s nabídkou (stejně jako web) */
-@media (min-width:1100px){
+@media (min-width:1000px){
   .bok{display:flex;flex-direction:column;gap:18px}
   .bok #nabidka{order:-1}
   .bok .sec{margin-top:0}
