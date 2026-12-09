@@ -4,7 +4,7 @@
 // Data: /data/dnes.json (generátor), účet a kredity: /api/*.php (server-v0.3).
 // Všechna data se vkládají přes textContent, nikdy jako HTML.
 'use strict';
-const VERZE = 'app-v0.11';
+const VERZE = 'app-v0.19';
 const PRAHA = 'Europe/Prague';
 const $ = (s) => document.querySelector(s);
 const st = { historie: [], data: null, ja: null, nabidka: [], baliky: {}, produkty: [], platbyZapnute: false, uvitaci: 3, rezim: 'register', cil: null, zvyrazni: null, den: null, zpet: null, nakup: null };
@@ -84,7 +84,7 @@ function kdyAkt(iso) {
   if (!iso) return 'neznámo';
   const t = new Date(iso), f = new Intl.DateTimeFormat('cs-CZ', { timeZone: 'Europe/Prague', day: 'numeric', month: 'numeric', hour: 'numeric', minute: '2-digit' });
   const p = Object.fromEntries(f.formatToParts(t).map((x) => [x.type, x.value]));
-  return `${p.day}. ${p.month}. v ${p.hour}:${p.minute}`;
+  return `${p.day}. ${p.month}. ${['2','3','4','12','13','14'].includes(p.hour) ? 've' : 'v'} ${p.hour}:${p.minute}`;   // app-v0.19: „ve 3:30“
 }
 
 function kresli() {
@@ -184,8 +184,8 @@ function hero(z, jeTip, goly) {   // app-v0.12: stejný Tip dne jako web (web-ge
   const s = el('section', 'hero' + (jeTip ? ' s-tipem' : ''));
   const kdy = (z.gameDate === dnesPraha() ? 'dnes ' : z.gameDate === posunDen(dnesPraha(), 1) ? 'zítra ' : '') + z.cas;
   s.appendChild(el('p', 'kdy', jeTip ? `Tip dne, ${kdy}` : `Nejbližší večer, ${kdy}`));
-  s.appendChild(el('h2', 'hl', jeTip ? `Vsaď na tým ${kratce(z, t)}` : 'Dnes bez tipu'));   // app-v0.17: vždy „Vsaď na“, „vyhraje“ slibovalo jistotu
-  if (!jeTip) s.appendChild(el('p', 'why', `Žádná sázka se podle modelu nevyplatí. Radši nic než tip pro tip. Největší favorit je ${kratce(z, t)} se šancí ${pct(p)}.`));
+  s.appendChild(el('h2', 'hl', jeTip ? `Vsaď na tým ${kratce(z, t)}` : 'Zatím bez tipu'));   // app-v0.19: „Dnes“ mátlo, když nejbližší favorit hraje zítra   // app-v0.17: vždy „Vsaď na“, „vyhraje“ slibovalo jistotu
+  if (!jeTip) s.appendChild(el('p', 'why', `Na nejbližší zápasy se podle našeho výpočtu žádná sázka nevyplatí. Radši nic než tip pro tip. Největší favorit je ${kratce(z, t)} se šancí ${pct(p)}.`));
   s.appendChild(duel(z, true));
   if (jeTip) {
     const w = el('p', 'why', (p < 0.5 ? `${kratce(z, t)} je outsider, náš výpočet mu dává jen ${pct(p)}. Sázkovka ale za jeho výhru platí víc, než by měla, a dlouhodobě se taková sázka vyplatí. ` : `Náš výpočet dává týmu ${kratce(z, t)} šanci ${pct(p)}. `) + 'Vyplatí se od kurzu ');
