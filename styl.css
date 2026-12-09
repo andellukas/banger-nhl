@@ -347,3 +347,15 @@ body{background:radial-gradient(ellipse at 12% 6%,#27648340,transparent 28%),rad
   .sirsi .lead-h{font-size:52px}
   .sirsi .hl-sl>.hero:first-child,.sirsi .hl-sl .hero{margin-top:0}
 }
+/* web-gen-v2.1: posledních 5 zápasů hráče */
+.posl5{list-style:none;margin:8px 0 0;padding:0}
+.posl5 li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--line);color:var(--body)}
+.posl5 li:first-child{border-top:0}
+.sec h3{font-size:17px;margin:20px 0 0}
+.stat5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:12px 0 0}
+.stat5>div{display:flex;flex-direction:column-reverse;align-items:center;justify-content:flex-end;gap:2px;padding:12px 4px;border:1px solid var(--line);border-radius:10px;background:#ffffff08;text-align:center}
+.stat5 dd{margin:0;font-size:22px;font-weight:700;color:var(--text);line-height:1.1;white-space:nowrap}
+.stat5 dt{font-size:12px;color:var(--sub);line-height:1.2}
+@media (max-width:359px){.stat5 dd{font-size:18px}}
+.stat5 dd small{font-size:.6em;margin-left:1px}
+.stat5 dd{font-size:clamp(17px,5.4vw,22px)}
