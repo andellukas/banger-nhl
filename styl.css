@@ -187,6 +187,14 @@ main{padding:26px 0 56px}
 .offer p{margin:8px 0 16px;color:var(--body);max-width:58ch}
 .btn-gold{display:flex;align-items:center;justify-content:center;min-height:50px;padding:0 22px;border-radius:10px;background:var(--gold);color:#1b1404;font-size:16px;font-weight:700}
 .btn-gold:hover{background:#f2d27a}
+.dal{margin:18px 0 6px}
+.btn-ice{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:10px;border:1px solid var(--ice);color:var(--ice);font-weight:600;font-size:16px}
+.btn-ice::after{content:"→";margin-left:8px}
+.btn-ice:hover{background:#8fd9f01a}
+.co-dal .hl2{font-size:21px;font-weight:700;margin:4px 0 2px;color:var(--gold)}
+.co-dal .sub{margin:4px 0}
+.co-dal .mini{margin-top:14px;font-size:14px}
+.answer+.text{margin-top:14px}
 
 /* časté otázky */
 .faq{border-bottom:1px solid var(--line)}

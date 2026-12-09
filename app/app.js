@@ -4,7 +4,7 @@
 // Data: /data/dnes.json (generátor), účet a kredity: /api/*.php (server-v0.3).
 // Všechna data se vkládají přes textContent, nikdy jako HTML.
 'use strict';
-const VERZE = 'app-v0.19';
+const VERZE = 'app-v0.20';
 const PRAHA = 'Europe/Prague';
 const $ = (s) => document.querySelector(s);
 const st = { historie: [], data: null, ja: null, nabidka: [], baliky: {}, produkty: [], platbyZapnute: false, uvitaci: 3, rezim: 'register', cil: null, zvyrazni: null, den: null, zpet: null, nakup: null };
@@ -120,7 +120,8 @@ function kresli() {
   const h = d.zapasy.find((z) => z.gameId === d.tipDne && z.start > ted);
   if (h) hb.appendChild(hero(h, true, gol[h.gameId]));
   else {
-    const zbyva = budouci.filter((z) => z.start > ted);
+    let zbyva = budouci.filter((z) => z.start > ted);
+    if (zbyva.length) { const prvni = zbyva.map((z) => z.gameDate).sort()[0]; zbyva = zbyva.filter((z) => z.gameDate === prvni); }   // app-v0.20: nejbližší večer
     if (zbyva.length) hb.appendChild(hero(zbyva.reduce((a, b) => (b.favP > a.favP ? b : a)), false, null));
   }
   // dny: přepínač Včera / Dnes / Zítra (kritika E2, A5)
@@ -170,7 +171,7 @@ function kresli() {
   $('#nadpis').textContent = dny.includes(dnes) ? 'Tipy na NHL dnes' : 'Tipy na NHL';
   // důvěra
   const b = d.bilance;
-  if (b) {
+  if (b && b.tipu >= 30) {   // app-v0.20: čísla až od 30 tipů, malý vzorek mate
     $('#duvera').hidden = false;
     $('#bVyslo').textContent = `${b.vyslo} z ${b.tipu}`;
     $('#bKc').textContent = kc(b.kc_na_100);
@@ -183,9 +184,9 @@ function hero(z, jeTip, goly) {   // app-v0.12: stejný Tip dne jako web (web-ge
   const p = t === z.home ? z.pHome : 1 - z.pHome;
   const s = el('section', 'hero' + (jeTip ? ' s-tipem' : ''));
   const kdy = (z.gameDate === dnesPraha() ? 'dnes ' : z.gameDate === posunDen(dnesPraha(), 1) ? 'zítra ' : '') + z.cas;
-  s.appendChild(el('p', 'kdy', jeTip ? `Tip dne, ${kdy}` : `Nejbližší večer, ${kdy}`));
-  s.appendChild(el('h2', 'hl', jeTip ? `Vsaď na tým ${kratce(z, t)}` : 'Zatím bez tipu'));   // app-v0.19: „Dnes“ mátlo, když nejbližší favorit hraje zítra   // app-v0.17: vždy „Vsaď na“, „vyhraje“ slibovalo jistotu
-  if (!jeTip) s.appendChild(el('p', 'why', `Na nejbližší zápasy se podle našeho výpočtu žádná sázka nevyplatí. Radši nic než tip pro tip. Největší favorit je ${kratce(z, t)} se šancí ${pct(p)}.`));
+  s.appendChild(el('p', 'kdy', jeTip ? `Tip dne, ${kdy}` : `Favorit, ${kdy}`));
+  s.appendChild(el('h2', 'hl', jeTip ? `Vsaď na tým ${kratce(z, t)}` : kratce(z, t)));   // app-v0.20: bez tipu nadějně, ne „bez tipu“   // app-v0.19: „Dnes“ mátlo, když nejbližší favorit hraje zítra   // app-v0.17: vždy „Vsaď na“, „vyhraje“ slibovalo jistotu
+  if (!jeTip) s.appendChild(el('p', 'why', 'Sázkovky tenhle večer odhadly dobře, výhoda pro tebe tu zatím není. Šance přepočítáváme každou hodinu. Jakmile se výhoda objeví, dáme tip.'));
   s.appendChild(duel(z, true));
   if (jeTip) {
     const w = el('p', 'why', (p < 0.5 ? `${kratce(z, t)} je outsider, náš výpočet mu dává jen ${pct(p)}. Sázkovka ale za jeho výhru platí víc, než by měla, a dlouhodobě se taková sázka vyplatí. ` : `Náš výpočet dává týmu ${kratce(z, t)} šanci ${pct(p)}. `) + 'Vyplatí se od kurzu ');
