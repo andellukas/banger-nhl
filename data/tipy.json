@@ -1,6 +1,6 @@
 {
  "model": "CORE 4.3 SE v2.5",
- "generator": "web-gen-v2.8",
+ "generator": "web-gen-v2.9",
  "tipy": [
   {
    "gameId": 2026020476,
@@ -20,6 +20,10 @@
    "awayScore": 2,
    "homeWin": 1,
    "profit": null,
+   "golyTip": null,
+   "golySance": null,
+   "golyCelkem": null,
+   "golyVysel": null,
    "url": "../zapas/2026-12-06-san-jose-pittsburgh.html"
   },
   {
@@ -40,6 +44,10 @@
    "awayScore": 4,
    "homeWin": 1,
    "profit": null,
+   "golyTip": null,
+   "golySance": null,
+   "golyCelkem": null,
+   "golyVysel": null,
    "url": "../zapas/2026-12-06-nashville-st-louis.html"
   },
   {
@@ -60,6 +68,10 @@
    "awayScore": 4,
    "homeWin": 0,
    "profit": null,
+   "golyTip": null,
+   "golySance": null,
+   "golyCelkem": null,
+   "golyVysel": null,
    "url": "../zapas/2026-12-06-edmonton-chicago.html"
   },
   {
@@ -80,6 +92,10 @@
    "awayScore": 2,
    "homeWin": 0,
    "profit": -1.0,
+   "golyTip": null,
+   "golySance": null,
+   "golyCelkem": null,
+   "golyVysel": null,
    "url": "../zapas/2026-12-06-ottawa-montreal.html"
   },
   {
@@ -100,6 +116,10 @@
    "awayScore": 3,
    "homeWin": 1,
    "profit": 0.676,
+   "golyTip": null,
+   "golySance": null,
+   "golyCelkem": null,
+   "golyVysel": null,
    "url": "../zapas/2026-12-06-winnipeg-anaheim.html"
   },
   {
@@ -120,6 +140,10 @@
    "awayScore": 3,
    "homeWin": 1,
    "profit": null,
+   "golyTip": null,
+   "golySance": null,
+   "golyCelkem": null,
+   "golyVysel": null,
    "url": "../zapas/2026-12-06-buffalo-seattle.html"
   },
   {
@@ -140,6 +164,10 @@
    "awayScore": 2,
    "homeWin": 0,
    "profit": null,
+   "golyTip": "mene_5_5",
+   "golySance": 0.518,
+   "golyCelkem": 3,
+   "golyVysel": 1,
    "url": "../zapas/2026-12-07-colorado-ny-islanders.html"
   },
   {
@@ -160,6 +188,10 @@
    "awayScore": 9,
    "homeWin": 0,
    "profit": null,
+   "golyTip": "mene_5_5",
+   "golySance": 0.5072,
+   "golyCelkem": 11,
+   "golyVysel": 0,
    "url": "../zapas/2026-12-07-new-jersey-ny-rangers.html"
   },
   {
@@ -180,6 +212,10 @@
    "awayScore": 3,
    "homeWin": 0,
    "profit": -1.0,
+   "golyTip": "mene_5_5",
+   "golySance": 0.5561,
+   "golyCelkem": 5,
+   "golyVysel": 1,
    "url": "../zapas/2026-12-07-columbus-tampa-bay.html"
   },
   {
@@ -200,6 +236,10 @@
    "awayScore": 4,
    "homeWin": 0,
    "profit": null,
+   "golyTip": "vic_5_5",
+   "golySance": 0.5386,
+   "golyCelkem": 6,
+   "golyVysel": 1,
    "url": "../zapas/2026-12-07-washington-vancouver.html"
   },
   {
@@ -220,6 +260,10 @@
    "awayScore": 0,
    "homeWin": 1,
    "profit": null,
+   "golyTip": "vic_5_5",
+   "golySance": 0.56,
+   "golyCelkem": 6,
+   "golyVysel": 1,
    "url": "../zapas/2026-12-08-ny-rangers-carolina.html"
   },
   {
@@ -240,6 +284,10 @@
    "awayScore": 3,
    "homeWin": 1,
    "profit": null,
+   "golyTip": "vic_5_5",
+   "golySance": 0.5131,
+   "golyCelkem": 10,
+   "golyVysel": 1,
    "url": "../zapas/2026-12-08-boston-florida.html"
   },
   {
@@ -260,6 +308,10 @@
    "awayScore": 5,
    "homeWin": 0,
    "profit": null,
+   "golyTip": "mene_5_5",
+   "golySance": 0.5053,
+   "golyCelkem": 8,
+   "golyVysel": 0,
    "url": "../zapas/2026-12-08-vegas-montreal.html"
   },
   {
@@ -280,6 +332,10 @@
    "awayScore": 1,
    "homeWin": 1,
    "profit": null,
+   "golyTip": "vic_5_5",
+   "golySance": 0.5257,
+   "golyCelkem": 7,
+   "golyVysel": 1,
    "url": "../zapas/2026-12-08-anaheim-ottawa.html"
   },
   {
@@ -300,6 +356,10 @@
    "awayScore": 3,
    "homeWin": 1,
    "profit": null,
+   "golyTip": "vic_5_5",
+   "golySance": 0.534,
+   "golyCelkem": 7,
+   "golyVysel": 1,
    "url": "../zapas/2026-12-08-philadelphia-winnipeg.html"
   },
   {
@@ -320,6 +380,10 @@
    "awayScore": 3,
    "homeWin": 1,
    "profit": null,
+   "golyTip": "vic_5_5",
+   "golySance": 0.5437,
+   "golyCelkem": 8,
+   "golyVysel": 1,
    "url": "../zapas/2026-12-08-chicago-pittsburgh.html"
   },
   {
@@ -340,6 +404,10 @@
    "awayScore": 5,
    "homeWin": 1,
    "profit": null,
+   "golyTip": "vic_5_5",
+   "golySance": 0.5114,
+   "golyCelkem": 11,
+   "golyVysel": 1,
    "url": "../zapas/2026-12-08-nashville-calgary.html"
   },
   {
@@ -360,6 +428,10 @@
    "awayScore": 5,
    "homeWin": 0,
    "profit": null,
+   "golyTip": "mene_5_5",
+   "golySance": 0.553,
+   "golyCelkem": 6,
+   "golyVysel": 0,
    "url": "../zapas/2026-12-08-edmonton-minnesota.html"
   },
   {
@@ -380,6 +452,10 @@
    "awayScore": 2,
    "homeWin": 1,
    "profit": -1.0,
+   "golyTip": "vic_5_5",
+   "golySance": 0.5309,
+   "golyCelkem": 7,
+   "golyVysel": 1,
    "url": "../zapas/2026-12-08-colorado-st-louis.html"
   },
   {
@@ -400,6 +476,10 @@
    "awayScore": 4,
    "homeWin": 1,
    "profit": null,
+   "golyTip": "vic_5_5",
+   "golySance": 0.5215,
+   "golyCelkem": 9,
+   "golyVysel": 1,
    "url": "../zapas/2026-12-08-seattle-san-jose.html"
   },
   {
@@ -420,6 +500,10 @@
    "awayScore": null,
    "homeWin": null,
    "profit": null,
+   "golyTip": null,
+   "golySance": null,
+   "golyCelkem": null,
+   "golyVysel": null,
    "url": "../zapas/2026-12-09-detroit-new-jersey.html"
   },
   {
@@ -440,6 +524,10 @@
    "awayScore": null,
    "homeWin": null,
    "profit": null,
+   "golyTip": null,
+   "golySance": null,
+   "golyCelkem": null,
+   "golyVysel": null,
    "url": "../zapas/2026-12-09-toronto-dallas.html"
   },
   {
@@ -460,6 +548,10 @@
    "awayScore": null,
    "homeWin": null,
    "profit": null,
+   "golyTip": null,
+   "golySance": null,
+   "golyCelkem": null,
+   "golyVysel": null,
    "url": "../zapas/2026-12-09-san-jose-los-angeles.html"
   },
   {
@@ -480,6 +572,10 @@
    "awayScore": null,
    "homeWin": null,
    "profit": null,
+   "golyTip": null,
+   "golySance": null,
+   "golyCelkem": null,
+   "golyVysel": null,
    "url": "../zapas/2026-12-10-edmonton-buffalo.html"
   },
   {
@@ -500,6 +596,10 @@
    "awayScore": null,
    "homeWin": null,
    "profit": null,
+   "golyTip": null,
+   "golySance": null,
+   "golyCelkem": null,
+   "golyVysel": null,
    "url": "../zapas/2026-12-10-minnesota-columbus.html"
   },
   {
@@ -520,6 +620,10 @@
    "awayScore": null,
    "homeWin": null,
    "profit": null,
+   "golyTip": null,
+   "golySance": null,
+   "golyCelkem": null,
+   "golyVysel": null,
    "url": "../zapas/2026-12-10-pittsburgh-florida.html"
   },
   {
@@ -540,6 +644,10 @@
    "awayScore": null,
    "homeWin": null,
    "profit": null,
+   "golyTip": null,
+   "golySance": null,
+   "golyCelkem": null,
+   "golyVysel": null,
    "url": "../zapas/2026-12-10-anaheim-montreal.html"
   },
   {
@@ -560,6 +668,10 @@
    "awayScore": null,
    "homeWin": null,
    "profit": null,
+   "golyTip": null,
+   "golySance": null,
+   "golyCelkem": null,
+   "golyVysel": null,
    "url": "../zapas/2026-12-10-calgary-ny-islanders.html"
   },
   {
@@ -580,6 +692,10 @@
    "awayScore": null,
    "homeWin": null,
    "profit": null,
+   "golyTip": null,
+   "golySance": null,
+   "golyCelkem": null,
+   "golyVysel": null,
    "url": "../zapas/2026-12-10-vegas-ottawa.html"
   },
   {
@@ -600,6 +716,10 @@
    "awayScore": null,
    "homeWin": null,
    "profit": null,
+   "golyTip": null,
+   "golySance": null,
+   "golyCelkem": null,
+   "golyVysel": null,
    "url": "../zapas/2026-12-10-boston-tampa-bay.html"
   },
   {
@@ -620,6 +740,10 @@
    "awayScore": null,
    "homeWin": null,
    "profit": null,
+   "golyTip": null,
+   "golySance": null,
+   "golyCelkem": null,
+   "golyVysel": null,
    "url": "../zapas/2026-12-10-chicago-winnipeg.html"
   },
   {
@@ -640,6 +764,10 @@
    "awayScore": null,
    "homeWin": null,
    "profit": null,
+   "golyTip": null,
+   "golySance": null,
+   "golyCelkem": null,
+   "golyVysel": null,
    "url": "../zapas/2026-12-10-st-louis-utah.html"
   },
   {
@@ -660,6 +788,10 @@
    "awayScore": null,
    "homeWin": null,
    "profit": null,
+   "golyTip": null,
+   "golySance": null,
+   "golyCelkem": null,
+   "golyVysel": null,
    "url": "../zapas/2026-12-10-nashville-vancouver.html"
   },
   {
@@ -680,6 +812,10 @@
    "awayScore": null,
    "homeWin": null,
    "profit": null,
+   "golyTip": null,
+   "golySance": null,
+   "golyCelkem": null,
+   "golyVysel": null,
    "url": "../zapas/2026-12-10-washington-seattle.html"
   }
  ]
