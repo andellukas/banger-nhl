@@ -4,7 +4,7 @@
 // Data: /data/dnes.json (generátor), účet a kredity: /api/*.php (server-v0.3).
 // Všechna data se vkládají přes textContent, nikdy jako HTML.
 'use strict';
-const VERZE = 'app-v0.28';
+const VERZE = 'app-v0.29';
 const PRAHA = 'Europe/Prague';
 const $ = (s) => document.querySelector(s);
 const st = { historie: [], data: null, ja: null, nabidka: [], baliky: {}, produkty: [], platbyZapnute: false, uvitaci: 3, rezim: 'register', cil: null, zvyrazni: null, den: null, zpet: null, nakup: null };
@@ -64,7 +64,7 @@ async function nactiZapasy() {
     st.data = await r.json();
     $('#stav').textContent = '';
   } catch (e) {
-    if (!st.data) { st.data = { zapasy: [], vcera: {} }; $('#stav').textContent = 'Zápasy se nepodařilo načíst. Zkontroluj připojení, zkusíme to znovu za chvíli.'; }
+    if (!st.data) { st.data = { zapasy: [], vcera: {}, nenacteno: true }; $('#stav').textContent = 'Zápasy se nepodařilo načíst. Zkontroluj připojení, zkusíme to znovu za chvíli.'; }
   }
   kresli();
 }
@@ -89,6 +89,10 @@ function kdyAkt(iso) {
 
 function kresli() {
   const d = st.data; if (!d) return;
+  // app-v0.29: bez dat (žádné připojení) jen jedna jasná zpráva, ne „zpožďují se“ + „nehraje se“ zároveň
+  ['#vcera', '#hero', '#dny', '#prepinac'].forEach((x) => { const e = $(x); if (e) e.hidden = !!d.nenacteno; });
+  document.querySelector('#v-zapasy .legenda').hidden = !!d.nenacteno;
+  if (d.nenacteno) return;
   const gol = golyZBaliku();
   // včera
   const vb = $('#vcera'); vb.textContent = '';

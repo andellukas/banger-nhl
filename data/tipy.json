@@ -1,6 +1,6 @@
 {
  "model": "CORE 4.3 SE v2.5",
- "generator": "web-gen-v3.0",
+ "generator": "web-gen-v3.1",
  "tipy": [
   {
    "gameId": 2026020476,
@@ -488,14 +488,14 @@
    "start": "2026-12-10T00:00:00Z",
    "home": "NJD",
    "away": "DET",
-   "predictedAt": "2026-12-09T20:03:11+00:00",
+   "predictedAt": "2026-12-09T22:34:40+00:00",
    "version": "shadow-v1.8",
    "tip": null,
    "sha": "6c00217df1ec150b",
    "pHome": 0.6633,
-   "marketPHome": 0.6369,
-   "decHome": 1.505,
-   "decAway": 2.64,
+   "marketPHome": 0.6225,
+   "decHome": 1.541,
+   "decAway": 2.54,
    "homeScore": null,
    "awayScore": null,
    "homeWin": null,
