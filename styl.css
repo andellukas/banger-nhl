@@ -331,3 +331,4 @@ body{background:radial-gradient(ellipse at 12% 6%,#27648340,transparent 28%),rad
 .lock-ukazka{display:flex;align-items:center;gap:10px;margin:12px 0 6px;padding:12px 14px;border:1px dashed #e9c45e80;border-radius:10px;color:var(--gold);font-weight:600}
 .lock-ukazka .blur{filter:blur(5px);user-select:none;color:var(--text)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.doplnit{background:#e9c45e33;color:var(--gold);padding:0 4px;border-radius:4px}
