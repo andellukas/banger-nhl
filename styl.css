@@ -332,3 +332,18 @@ body{background:radial-gradient(ellipse at 12% 6%,#27648340,transparent 28%),rad
 .lock-ukazka .blur{filter:blur(5px);user-select:none;color:var(--text)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .doplnit{background:#e9c45e33;color:var(--gold);padding:0 4px;border-radius:4px}
+/* web-gen-v2.0: počítač – dva sloupce (hlavní obsah + boční sloupec s nabídkou), mobil beze změny */
+.jen-pc{display:none}
+@media (min-width:1100px){
+  .sirsi{--max:1180px}
+  .dva-sl{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:0 48px;align-items:start}
+  .bok{position:sticky;top:20px;padding-top:8px}
+  .bok .offer{margin-top:0}
+  .bok .offer h2{font-size:22px}
+  .bok .btn-gold{display:flex}
+  .bok .vcera{margin:0 0 18px;padding:14px 16px;border:1px solid var(--line);border-radius:12px}
+  .bok .sec{margin-top:24px}
+  .jen-pc{display:block}.jen-mob{display:none}
+  .sirsi .lead-h{font-size:52px}
+  .sirsi .hl-sl>.hero:first-child,.sirsi .hl-sl .hero{margin-top:0}
+}
