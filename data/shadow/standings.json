@@ -1,7 +1,7 @@
 {
  "season": 20262027,
  "version": "shadow-v1.8",
- "updatedAt": "2026-12-09T04:11:47Z",
+ "updatedAt": "2026-12-09T06:12:46Z",
  "source": "výsledky NHL (api-web.nhle.com), spočítáno BANGERem",
  "teams": [
   {
@@ -257,6 +257,20 @@
    "ptsPct": 0.516
   },
   {
+   "team": "SEA",
+   "gp": 29,
+   "w": 14,
+   "l": 12,
+   "otl": 3,
+   "pts": 31,
+   "rw": 11,
+   "row": 12,
+   "gf": 94,
+   "ga": 103,
+   "form": "PVPVPPVPVP",
+   "ptsPct": 0.534
+  },
+  {
    "team": "BUF",
    "gp": 30,
    "w": 13,
@@ -269,6 +283,20 @@
    "ga": 100,
    "form": "PVPVVPPVVP",
    "ptsPct": 0.517
+  },
+  {
+   "team": "SJS",
+   "gp": 34,
+   "w": 14,
+   "l": 17,
+   "otl": 3,
+   "pts": 31,
+   "rw": 6,
+   "row": 11,
+   "gf": 90,
+   "ga": 130,
+   "form": "VPPVPPPVPV",
+   "ptsPct": 0.456
   },
   {
    "team": "WSH",
@@ -285,20 +313,6 @@
    "ptsPct": 0.536
   },
   {
-   "team": "SEA",
-   "gp": 28,
-   "w": 14,
-   "l": 12,
-   "otl": 2,
-   "pts": 30,
-   "rw": 11,
-   "row": 12,
-   "gf": 90,
-   "ga": 98,
-   "form": "VPVPVPPVPV",
-   "ptsPct": 0.536
-  },
-  {
    "team": "ANA",
    "gp": 32,
    "w": 14,
@@ -311,20 +325,6 @@
    "ga": 123,
    "form": "PPPVPPPVVP",
    "ptsPct": 0.469
-  },
-  {
-   "team": "SJS",
-   "gp": 33,
-   "w": 13,
-   "l": 17,
-   "otl": 3,
-   "pts": 29,
-   "rw": 6,
-   "row": 10,
-   "gf": 85,
-   "ga": 126,
-   "form": "PVPPVPPPVP",
-   "ptsPct": 0.439
   },
   {
    "team": "CGY",
