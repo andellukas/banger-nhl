@@ -4,7 +4,7 @@
 // Data: /data/dnes.json (generátor), účet a kredity: /api/*.php (server-v0.3).
 // Všechna data se vkládají přes textContent, nikdy jako HTML.
 'use strict';
-const VERZE = 'app-v0.22';
+const VERZE = 'app-v0.23';
 const PRAHA = 'Europe/Prague';
 const $ = (s) => document.querySelector(s);
 const st = { historie: [], data: null, ja: null, nabidka: [], baliky: {}, produkty: [], platbyZapnute: false, uvitaci: 3, rezim: 'register', cil: null, zvyrazni: null, den: null, zpet: null, nakup: null };
@@ -196,6 +196,7 @@ function hero(z, jeTip, goly) {   // app-v0.12: stejný Tip dne jako web (web-ge
   }
   const ch = cesi(z); if (ch.childNodes.length) { const f = el('p', 'x'); f.appendChild(ch); s.appendChild(f); }
   const g = golyRadek(z, goly, true); if (g) s.appendChild(g);
+  const hb = hlidejTlacitko(z); if (hb) s.appendChild(hb);
   const outs = jeTip && p < 0.5;   // app-v0.15: u outsidera odkaz na vysvětlení
   const a = el('a', 'lnk', outs ? 'Proč sázet na outsidera' : jeTip ? 'Proč tenhle tip' : 'Detail zápasu'); a.href = outs ? '../jak-to-funguje.html#outsider' : z.url; s.appendChild(a);
   return s;
@@ -236,7 +237,8 @@ function karta(z, goly) {
   if (t && hot) { const ok = (z.homeWin ? z.home : z.away) === t; k.appendChild(el('span', ok ? 'ok' : 'ko', ok ? 'Tip vyšel' : 'Tip nevyšel')); }
   const a = el('a', 'duel-a'); a.href = z.url; a.setAttribute('aria-label', `${z.awayName} – ${z.homeName}, detail zápasu`); a.appendChild(duel(z, false)); k.appendChild(a);
   const x = el('span', 'x'); x.appendChild(cesi(z)); if (x.childNodes.length) k.appendChild(x);
-  const g = golyRadek(z, goly, z.slug === st.zvyrazni || z.slug === st.golyCil); if (g) k.appendChild(g);   // app-v0.21: u zápasu, ze kterého člověk přišel odemknout góly, zámek vždy
+  const g = golyRadek(z, goly, z.slug === st.zvyrazni || z.slug === st.golyCil); if (g) k.appendChild(g);
+  if (z.slug === st.zvyrazni || z.slug === st.hlidatCil) { const hb = hlidejTlacitko(z); if (hb) k.appendChild(hb); }   // app-v0.23   // app-v0.21: u zápasu, ze kterého člověk přišel odemknout góly, zámek vždy
   return k;
 }
 
@@ -276,6 +278,32 @@ async function odemkniDen(z, btn) {
   if (!r.ok) { btn.querySelector('.go').textContent = chyba(r); if (r.error === 'not_enough_credits') { st.zpet = z.slug; setTimeout(() => prepni('ucet'), 1200); } return; }
   st.baliky[b.slug] = r.pack; st.cil = z.slug;
   kresli(); nactiMe();
+}
+
+// ---------- hlídání brankářů (app-v0.23, server-v0.11) ----------
+function obaPotvrzeni(z) { const b = z.brankari || {}; return b[z.home]?.stav === 'confirmed' && b[z.away]?.stav === 'confirmed'; }
+
+function hlidejTlacitko(z) {
+  if (hotovo(z) || hraje(z) || obaPotvrzeni(z)) return null;
+  const on = !!st.ja?.hlidam?.includes(z.slug);
+  const b = el('button', 'hlidat' + (on ? ' on' : ''), on ? 'Hlídám brankáře, pošlu e-mail' : 'Dát vědět e-mailem, až se potvrdí brankáři'); b.type = 'button';
+  b.setAttribute('aria-pressed', on ? 'true' : 'false');
+  b.addEventListener('click', () => hlidej(z, b));
+  return b;
+}
+
+async function hlidej(z, b) {
+  if (!st.ja) {
+    st.cil = z.slug; st.hlidatCil = z.slug; prepni('ucet'); nastavRezim('register');
+    const p = $('#loginUvod'); p.hidden = false; p.textContent = `Založ si účet zdarma a pošleme ti e-mail, jakmile budou u zápasu ${z.awayShort} – ${z.homeShort} potvrzení brankáři.`;
+    return;
+  }
+  const on = !st.ja.hlidam?.includes(z.slug);
+  b.disabled = true;
+  const r = await api('watch.php', { slug: z.slug, on });
+  b.disabled = false;
+  if (!r.ok) { b.textContent = r.error === 'already_confirmed' ? 'Brankáři už jsou potvrzení' : r.error === 'too_many' ? 'Hlídáš už 20 zápasů' : chyba(r); return; }
+  st.ja.hlidam = r.hlidam || []; kresli();
 }
 
 function ukazCil() {
@@ -405,6 +433,10 @@ function nastavLogin() {
     const u = $('#uvitani');
     if (nova && r.welcome_credits > 0) { u.hidden = false; u.textContent = `Vítej! Máš ${r.welcome_credits} kredity zdarma. Klepni na zámek u gólů a tipy se ukážou.`; }
     if (st.cil) prepni('zapasy');
+    if (nova && st.hlidatCil) {   // app-v0.23: registrace z „Dát vědět“ → hlídání rovnou zapnout
+      const z = (st.data?.zapasy || []).find((x) => x.slug === st.hlidatCil);
+      if (z) { const r2 = await api('watch.php', { slug: z.slug, on: true }); if (r2.ok) st.ja.hlidam = r2.hlidam; st.cil = z.slug; prepni('zapasy'); kresli(); u.hidden = true; }
+    }
     if (nova && st.golyCil) {   // app-v0.21: přišel z webu „Odemknout góly“ → po registraci rovnou ukázat góly toho zápasu
       const z = (st.data?.zapasy || []).find((x) => x.slug === st.golyCil); st.golyCil = null;
       if (z) { st.cil = z.slug; prepni('zapasy'); }
@@ -470,7 +502,7 @@ function nastavMenu() {
   document.querySelectorAll('[data-view]').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); prepni(a.dataset.view); }));
   const h = location.hash.slice(1);
   const q = new URLSearchParams(location.search).get('zapas');   // odkaz z veřejné stránky: /app/?zapas=<slug>#goly
-  if (q && /^[a-z0-9-]{5,80}$/.test(q)) { st.cil = q; if (h === 'goly') st.golyCil = q; }
+  if (q && /^[a-z0-9-]{5,80}$/.test(q)) { st.cil = q; if (h === 'goly') st.golyCil = q; if (h === 'brankari') st.hlidatCil = q; }
   prepni(h === 'ucet' ? h : 'zapasy');   // app-v0.17: asistent skrytý, dokud nebude klíč k AI
 }
 
@@ -490,6 +522,11 @@ document.addEventListener('DOMContentLoaded', async () => {
     prepni('ucet'); nastavRezim('register');
     if (z) { const p = $('#loginUvod'); p.hidden = false; p.textContent = `Založ si účet zdarma a hned uvidíš, kolik gólů čekáme v zápase ${z.awayShort} – ${z.homeShort}. Dostaneš ${st.uvitaci || 3} kredity, bez karty.`; }
   } else if (st.golyCil) { st.cil = st.golyCil; prepni('zapasy'); }
+  if (st.hlidatCil) {   // app-v0.23: z webu „Dát mi vědět“ – bez účtu registrace s důvodem, s účtem rovnou k zápasu s tlačítkem
+    const z = (st.data?.zapasy || []).find((x) => x.slug === st.hlidatCil);
+    if (!st.ja && z) { prepni('ucet'); nastavRezim('register'); const p = $('#loginUvod'); p.hidden = false; p.textContent = `Založ si účet zdarma a pošleme ti e-mail, jakmile budou u zápasu ${z.awayShort} – ${z.homeShort} potvrzení brankáři.`; }
+    else if (z) { st.cil = z.slug; prepni('zapasy'); kresli(); }
+  }
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('../app/sw.js').catch(() => {});
   setInterval(async () => { await nactiZapasy(); }, 5 * 60 * 1000);   // data se mění po každém běhu modelu
 });

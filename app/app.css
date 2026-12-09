@@ -136,3 +136,8 @@ button.lock .go{margin-left:auto;color:var(--gold);font-weight:600;white-space:n
 .ucet-info .row{border:0;border-top:1px solid var(--line);border-radius:0;background:none;box-shadow:none;padding:10px 0;min-height:0}
 .ucet-info .row:first-child{border-top:0}
 .plan .btn-gold.maly{grid-column:2;grid-row:1 / span 3;align-self:center;min-height:44px;padding:0 18px;font-size:15px;display:inline-flex}
+/* app-v0.23: hlídání brankářů */
+.hlidat{display:flex;align-items:center;gap:8px;width:100%;min-height:44px;margin-top:10px;padding:0 14px;border:1px solid var(--line2,#2a3a52);border-radius:10px;background:none;color:var(--ice,#8fd9f0);font:inherit;font-size:14.5px;font-weight:600;text-align:left;cursor:pointer}
+.hlidat::before{content:"";width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 1.5a4 4 0 0 0-4 4v2.8L2.7 10.6c-.3.5 0 1.1.6 1.1h9.4c.6 0 .9-.6.6-1.1L12 8.3V5.5a4 4 0 0 0-4-4zM6.3 12.8a1.8 1.8 0 0 0 3.4 0z'../%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 1.5a4 4 0 0 0-4 4v2.8L2.7 10.6c-.3.5 0 1.1.6 1.1h9.4c.6 0 .9-.6.6-1.1L12 8.3V5.5a4 4 0 0 0-4-4zM6.3 12.8a1.8 1.8 0 0 0 3.4 0z'../%3E%3C/svg%3E") center/contain no-repeat}
+.hlidat.on{border-color:#63d59766;color:#63d597}
+.m>.lock,.m>.hlidat,.m>.goly{grid-column:1 / -1;min-width:0}   /* app-v0.23: zámek a hlídání přes celou šířku karty (dřív přetékalo do strany) */
