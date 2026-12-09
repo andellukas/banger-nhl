@@ -1,0 +1,134 @@
+/* BANGER aplikace (app-v0.13: opravy z kritiky v3; app-v0.12: vzhled kritiky v2, app-v0.8) – doplněk ke společnému /styl.css z veřejných stránek (web-gen-v0.5).
+   Stejné barvy podle významu: zlatá = koupit, zelená = tip, ledová = odkaz, bílá = odpověď, šedá = doplněk. */
+[hidden]{display:none!important}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0}
+body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
+.uzky{max-width:640px}
+
+/* hlavička: v aplikaci místo pilulek spodní lišta */
+@media (max-width:719px){.hdr .menu{display:none}.hdr .top{padding-bottom:12px}}
+.menu a.on{color:var(--text);font-weight:600;border-bottom-color:var(--ice)}
+.duel-a{grid-area:d;display:block}
+.m .goly{grid-column:1 / -1}
+.hero .lock{margin-top:16px}
+
+/* spodní lišta pro palec (jen mobil) */
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:20;display:grid;grid-template-columns:repeat(3,1fr);
+  padding:6px 4px calc(6px + env(safe-area-inset-bottom));background:#08131ef5;border-top:1px solid var(--line)}
+.tabbar a{display:flex;flex-direction:column;align-items:center;gap:2px;min-height:48px;justify-content:center;color:var(--mute);font-size:12px;font-weight:600}
+.tabbar a.on{color:var(--ice)}
+@media (min-width:720px){.tabbar{display:none}body{padding-bottom:0}}
+
+/* stav načítání */
+.stav{margin:14px 0 0;color:var(--mute);font-size:13px}
+.stav:empty{display:none}
+.nacitam{border-radius:22px;background:linear-gradient(90deg,var(--card) 0%,var(--card2) 50%,var(--card) 100%);background-size:200% 100%;animation:sk 1.4s linear infinite}
+.hero-sk{height:190px;margin-top:16px}
+@keyframes sk{to{background-position:-200% 0}}
+@media (prefers-reduced-motion:reduce){.nacitam{animation:none}}
+
+/* karta zápasu: celá karta vede na detail, zámek gólů je samostatné tlačítko */
+.m{position:relative}
+.m a.z::after{content:"";position:absolute;inset:0;border-radius:inherit}
+.m .x,.m .lock,.m .goly{position:relative;z-index:1}
+.m.cil{border-color:var(--gold);box-shadow:0 0 0 2px rgba(245,184,61,.25)}
+button.lock{width:100%;text-align:left;color:var(--text);font-size:13.5px}
+.hero button.lock{margin-top:14px}
+.goly{grid-column:1 / -1;display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:10px;padding:10px 12px;border-radius:12px;background:var(--card2);border:1px solid var(--line2);font-size:13.5px;color:var(--sub)}
+.goly b{color:var(--text)}
+.goly b{color:var(--text)}
+
+/* účet */
+.ucet-info{margin-top:14px}
+.ucet-info .row{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid var(--line);color:var(--sub);font-size:14px}
+.ucet-info .row:first-child{border-top:0;padding-top:0}
+.ucet-info .row b{display:inline;font-size:15px;font-weight:700;color:var(--text)}
+.zprava{margin:14px 0 0;padding:12px 14px;border-radius:12px;background:var(--greenbg);border:1px solid var(--greenline);font-size:14px}
+.form .zprava{margin:0 0 4px}
+.form{display:grid;gap:8px;margin-top:14px}
+.form label{font-size:13px;color:var(--sub);margin-top:4px}
+.form input,.ask input{width:100%;min-height:48px;padding:0 14px;border-radius:12px;border:1px solid var(--line2);background:var(--bg2);color:var(--text);font:inherit;font-size:16px}
+.form input:focus,.ask input:focus{outline:2px solid var(--ice);outline-offset:1px}
+.form .btn-gold{margin-top:8px}
+.tabs2{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:6px}
+.tabs2 button{min-height:44px;border-radius:10px;background:var(--bg2);color:var(--sub);font-weight:600}
+.tabs2 button.on{background:var(--card2);color:var(--text);box-shadow:inset 0 -2px 0 var(--ice)}
+.hint{margin:0;font-size:12px;color:var(--mute)}
+.err{margin:4px 0 0;min-height:1em;color:var(--red);font-size:13px}
+.btn-line{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--line2);color:var(--text);font-weight:600}
+.btn-line:hover{border-color:var(--ice)}
+.btn-line:disabled,.btn-gold:disabled{opacity:.45;cursor:default}
+.cenik{display:grid;gap:10px}
+.plan{display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 12px;padding:14px 16px;border-radius:var(--r);background:var(--card);border:1px solid var(--line)}
+.plan b{font-size:16px}
+.plan .c{color:var(--sub);font-size:13.5px}
+.plan .btn-line{grid-column:2;grid-row:1 / span 2}
+.plan.doporuc{border-color:var(--goldline);background:linear-gradient(180deg,var(--goldbg),var(--card))}
+.plan .stit{grid-column:1 / -1;justify-self:start;margin-bottom:2px;color:var(--gold);font-size:14px;font-weight:600}
+.pozn{margin:10px 0 0;color:var(--mute);font-size:13px}
+.akce{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+
+/* asistent */
+.vzory{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.vzory .chip{cursor:pointer}
+.vzory .chip:hover{border-color:var(--ice)}
+.chat{display:grid;gap:10px;margin:16px 0 12px}
+.msg{padding:12px 14px;border-radius:14px;line-height:1.5;font-size:14.5px;white-space:pre-wrap}
+.msg.q{justify-self:end;max-width:85%;background:var(--card2);color:var(--text)}
+.msg.a{background:var(--card);border:1px solid var(--line)}
+.msg.e{background:#1A0F10;border:1px solid #4A2226;color:var(--red)}
+.ask{display:flex;gap:8px}
+button.lock > span:not(.go){flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:clip}
+
+
+/* Tip dne e-mailem (app-v0.7) */
+.prepinac{display:flex;gap:12px;align-items:flex-start;margin-top:12px;cursor:pointer}
+.prepinac input,.souhlas input{width:22px;height:22px;flex:none;margin:1px 0 0;accent-color:var(--ice)}
+.prepinac span{display:grid;gap:2px}
+.prepinac small{color:var(--mute);font-size:13px}
+.souhlas{display:flex;gap:10px;align-items:center;font-size:14px;color:var(--sub);cursor:pointer;margin-top:4px}
+.souhlas{align-items:flex-start;line-height:1.45}
+.souhlas.chybi{color:var(--red)}
+#hnedBox{margin:0 0 12px}
+.zprava b{display:inline;font-size:inherit;font-weight:700}
+
+/* přepínač dnů Včera / Dnes / Zítra (app-v0.7, kritika E2/A5) */
+.dny-prepinac{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;margin-top:36px;padding:4px;border-radius:10px;background:var(--bg2);border:1px solid var(--line)}
+.dny-prepinac button{min-height:48px;border-radius:7px;color:var(--sub);font-weight:600;font-size:15px}
+.dny-prepinac button small{display:block;font-size:14px;font-weight:400;color:var(--mute)}
+.dny-prepinac button[aria-selected=true]{background:var(--card2);color:var(--text);box-shadow:inset 0 -2px 0 var(--ice)}
+.dny-prepinac button:focus-visible{outline:2px solid var(--ice);outline-offset:1px}
+#dny .sec:first-child{margin-top:16px}
+.prazdno{margin-top:16px;padding:20px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.prazdno p{margin:0 0 12px;color:var(--sub)}
+/* shrnutí nákupu (kritika D5) */
+.sheet{position:fixed;inset:0;z-index:40;display:flex;align-items:flex-end;justify-content:center;background:rgba(4,7,12,.72)}
+.sheet-in{width:100%;max-width:480px;display:grid;gap:10px;padding:22px 20px calc(22px + env(safe-area-inset-bottom));border-radius:22px 22px 0 0;background:var(--card);border:1px solid var(--line2)}
+@media (min-width:720px){.sheet{align-items:center}.sheet-in{border-radius:22px}}
+.sheet-in .k{margin:0;color:var(--sub);font-size:14px}
+.sheet-in h2{margin:0;font-size:28px}
+.sheet-in .cena{margin:0;font-size:22px;font-weight:800}
+.sheet-in .pozn{margin:0}
+.prepinac b{display:block;font-family:inherit;font-size:15.5px;font-weight:700;letter-spacing:0;color:var(--text)}
+.ucet-info .row{align-items:baseline}
+.ucet-info .row b{font-family:inherit;letter-spacing:0}
+/* ceník: vlevo štítek, název, cena; vpravo tlačítko (app-v0.7) */
+.plan{grid-template-columns:1fr auto;gap:2px 14px}
+.plan .stit,.plan b,.plan .c{grid-column:1}
+.plan .stit{margin-bottom:6px}
+.plan .btn-line{grid-column:2;grid-row:1 / span 3;align-self:center}
+
+/* spodní lišta a přepínač dnů: klidné, aktivní položka bílá s linkou (app-v0.12) */
+.tabbar a.on{color:var(--text);box-shadow:inset 0 2px 0 var(--ice)}
+.dny-prepinac button[aria-selected=true]{background:var(--text);color:var(--bg);box-shadow:none}
+.dny-prepinac button[aria-selected=true] small{color:#3b5164}
+
+/* zamčené góly: jedno tlačítko v Tipu dne (app-v0.12) */
+button.lock{display:flex;align-items:center;gap:10px;min-height:48px;padding:0 14px;border-radius:8px;border:1px solid var(--goldline);background:var(--goldbg);font-size:15px}
+button.lock .ico{color:var(--gold);flex:none}
+button.lock .go{margin-left:auto;color:var(--gold);font-weight:600;white-space:nowrap}
+.goly{border-radius:8px}
+.tile{padding:16px;border-radius:var(--r);background:var(--card);border:1px solid var(--line)}
+
+/* skryté položky menu (asistent do spuštění AI, app-v0.17) */
+.tabbar a[hidden],.menu a[hidden]{display:none}

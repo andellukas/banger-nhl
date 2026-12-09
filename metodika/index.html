@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Metodika tipů na NHL – jak BANGER počítá šance | BANGER</title>
+<meta name="description" content="Otevřená metodika modelu BANGER: vlastní xG, brankáři GSAx, síla sestavy, férový kurz, model gólů a poctivé měření včetně toho, co nefungovalo.">
+<link rel="canonical" href="https://banger.cz/metodika/">
+<meta name="theme-color" content="#08131e">
+<meta property="og:type" content="website"><meta property="og:title" content="Metodika tipů na NHL – jak BANGER počítá šance | BANGER">
+<meta property="og:description" content="Otevřená metodika modelu BANGER: vlastní xG, brankáři GSAx, síla sestavy, férový kurz, model gólů a poctivé měření včetně toho, co nefungovalo."><meta property="og:url" content="https://banger.cz/metodika/"><meta property="og:locale" content="cs_CZ">
+<link rel="preload" href="../fonty/archivo-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../styl.css?v=web-gen-v1.12">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://banger.cz/#org", "name": "BANGER", "alternateName": "BANGER NHL", "url": "https://banger.cz/", "founder": [{"@id": "https://banger.cz/#lukas"}, {"@id": "https://banger.cz/#petr"}], "areaServed": "CZ", "inLanguage": "cs"}, {"@type": "Person", "@id": "https://banger.cz/#lukas", "name": "Lukáš Anděl", "jobTitle": "vývojář, AxisLab Systems"}, {"@type": "Person", "@id": "https://banger.cz/#petr", "name": "Petr Malát"}, {"@type": "WebSite", "@id": "https://banger.cz/#web", "url": "https://banger.cz/", "name": "BANGER – tipy na NHL", "inLanguage": "cs", "publisher": {"@id": "https://banger.cz/#org"}}, {"@type": "CollectionPage", "@id": "https://banger.cz/metodika/#metodika", "name": "Metodika BANGER", "inLanguage": "cs", "hasPart": [{"@id": "https://banger.cz/metodika/kvalita-strel-xg.html#a"}, {"@id": "https://banger.cz/metodika/brankari-gsax.html#a"}, {"@id": "https://banger.cz/metodika/sila-sestavy.html#a"}, {"@id": "https://banger.cz/metodika/unava-elo.html#a"}, {"@id": "https://banger.cz/metodika/uceni-bez-podvadeni.html#a"}, {"@id": "https://banger.cz/metodika/ferovy-kurz-a-vyhoda.html#a"}, {"@id": "https://banger.cz/metodika/model-golu.html#a"}, {"@id": "https://banger.cz/metodika/poctive-mereni.html#a"}, {"@id": "https://banger.cz/metodika/co-jsme-zkusili.html#a"}]}]}</script>
+</head>
+<body>
+<header class="hdr"><div class="wrap top">
+ <a href="../index.html" class="logo" aria-label="BANGER, tipy na NHL – úvod">BANGER <span>tipy na NHL</span></a>
+ <a href="../app/index.html" class="btn-app">Aplikace</a>
+ <nav class="menu" aria-label="Hlavní menu"><a href="../index.html">Tipy</a><a href="../cesi-v-nhl.html">Češi</a><a href="../kdo-chyta-dnes.html">Brankáři</a><a href="../vysledky.html">Výsledky</a><a href="../jak-to-funguje.html" aria-current=page>Jak to funguje</a></nav>
+</div></header>
+<main><div class="wrap">
+<nav class="crumb"><a href="../index.html">Tipy NHL</a> / Metodika</nav>
+<h1 class="lead-h">Metodika BANGER</h1>
+<div class="answer"><p><b>Celý postup je veřejný.</b> Popisujeme, z čeho model počítá, jak ho měříme, jak přesný je proti sázkovým kancelářím a co jsme zkusili a nefungovalo. Na českých tipových webech jsme tak podrobnou otevřenou metodiku nenašli.</p></div>
+<section class="sec"><div class="sec-h"><h2>Části metodiky</h2></div><div class="rows"><a class="row" href="../metodika/kvalita-strel-xg.html"><span class="hl2">Kvalita šancí: vlastní xG model</span><span class="sub">Každou střelu v NHL od roku 2019 ohodnotíme pravděpodobností, že z ní padne gól. Tak poznáme tým, který si vytváří šance, i když zrovna nedává góly.</span></a><a class="row" href="../metodika/brankari-gsax.html"><span class="hl2">Brankáři: góly chycené navíc (GSAx)</span><span class="sub">U každého brankáře počítáme, kolik gólů chytil navíc oproti tomu, kolik by podle kvality střel chytil průměrný brankář. A sledujeme, kdo dnes opravdu chytá.</span></a><a class="row" href="../metodika/sila-sestavy.html"><span class="hl2">Síla sestavy: kdo opravdu nastoupí</span><span class="sub">Model zná dnešní sestavu a hodnotu každého hráče z jeho vlastních šancí. Když chybí opora, šance týmu se hned přepočítá.</span></a><a class="row" href="../metodika/unava-elo.html"><span class="hl2">Únava, domácí led a Elo</span><span class="sub">Druhý zápas za dva dny, cestování a domácí prostředí mění šance. Elo hodnocení k tomu přidává dlouhodobou formu týmu.</span></a><a class="row" href="../metodika/uceni-bez-podvadeni.html"><span class="hl2">Učení jen z minulosti (walk-forward)</span><span class="sub">Model se nikdy neučí z budoucnosti. Každý zápas v testu předpovídáme jen z toho, co bylo známo před ním. Proto čísla z testů odpovídají skutečnosti.</span></a><a class="row" href="../metodika/ferovy-kurz-a-vyhoda.html"><span class="hl2">Férový kurz a kdy tipujeme</span><span class="sub">Ze šance spočítáme férový kurz, tedy kurz bez marže sázkovky. Tip dáme jen tam, kde sázkovka nabízí výrazně víc. Proto u většiny zápasů tip není.</span></a><a class="row" href="../metodika/model-golu.html"><span class="hl2">Model počtu gólů</span><span class="sub">Pro sázky na víc nebo méně gólů máme samostatný model. Počítá, kolik gólů dá každý tým, a z toho šanci na víc než 5,5 a 6,5 gólu.</span></a><a class="row" href="../metodika/poctive-mereni.html"><span class="hl2">Poctivé měření: tipy uložené předem</span><span class="sub">Každý tip se uloží před zápasem i s časem a kurzem a dostane kontrolní kód. Nejde ho dodatečně změnit ani smazat. Ukazujeme všechny tipy, i ty, které nevyšly.</span></a><a class="row" href="../metodika/co-jsme-zkusili.html"><span class="hl2">Co jsme zkusili a nefungovalo</span><span class="sub">Každý nápad testujeme na historii. Když nezlepší přesnost, do modelu nejde. Tady je seznam, i s tím, co nevyšlo.</span></a></div></section>
+<p class="pozn">Přesnost modelu a srovnání se sázkovkami najdeš na stránce <a class="lnk" href="../jak-to-funguje.html">Jak to funguje</a>.</p>
+</div></main>
+<footer><div class="wrap">
+ <nav class="f-odkazy" aria-label="Další stránky"><a href="../nhl-tabulka.html">Tabulka NHL</a><a href="../tymy/index.html">Týmy NHL</a><a href="../kdo-chyta-dnes.html">Kdo chytá dnes</a><a href="../metodika/index.html">Metodika</a><a href="../data/tipy.csv">Data ke stažení</a><a href="../llms.txt">Pro AI</a></nav>
+ <p>Šance jsou odhad, ne jistota. Sázení je jen pro dospělé, hrajte s rozumem. BANGER není spojený s NHL ani se sázkovými kancelářemi.</p>
+ <p>BANGER dělají Lukáš Anděl (AxisLab Systems) a Petr Malát.</p>
+</div></footer>
+</body>
+</html>

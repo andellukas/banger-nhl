@@ -1,0 +1,321 @@
+/* BANGER – vzhled webu a appky, web-gen-v1.7 (8. 12. 2026; v1.6 = opravy z kritiky v3, v1.7 = zpět barvy a plochy Petrova VOL2).
+   Stupnice písma (v1.6): 14 popisek / 16 text / 19 zvýraznění / 24 nadpis sekce / 34–46 nadpis stránky / 56–72 Tip dne.
+   Kritika v2 (docs/UX_KRITIKA.md): pryč se stejnými krabičkami, štítky VELKÝMI PÍSMENY, kurzívou, přechody, šipkami a pevným pozadím.
+   Zásady: obsah jako seznam oddělený linkou, ne karty. Jedna výrazná věc = velký titulek Tipu dne a pruh šancí.
+   Barvy podle významu: zlatá = tip a koupit, ledová = odkaz, zelená/červená = vyšel/nevyšel, bílá = favorit.
+   Písmo: Archivo (jedna rodina, šířka 100 % pro text, 112–125 % pro nadpisy), u webu, licence SIL OFL 1.1 (fonty/OFL-Archivo.txt), Fontsource 5.3.1. */
+@font-face{font-family:Archivo;font-style:normal;font-display:swap;font-weight:100 900;font-stretch:62% 125%;src:url(./fonty/archivo-latin-ext-standard-normal.woff2) format("woff2-variations");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Archivo;font-style:normal;font-display:swap;font-weight:100 900;font-stretch:62% 125%;src:url(./fonty/archivo-latin-standard-normal.woff2) format("woff2-variations");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+
+:root{
+  --bg:#08131e; --raise:#0d1d2b; --line:#1d3346; --line2:#2d4b61;
+  --text:#edf3f8; --body:#d2dfe9; --sub:#a8bdcc; --mute:#8aa0b1;      /* kontrast na pozadí: text 16:1, sub 9:1, mute 6,4:1 */
+  --ice:#8fd9f0; --gold:#e9c45e; --green:#63d597; --red:#ff8a8a;
+  --max:800px;
+  /* pro appku (app.css) */
+  --card:var(--raise); --card2:#12283a; --bg2:#0b1825; --r:10px;
+  --goldbg:#1c160a; --goldline:#4d3d16; --greenbg:#0c2018; --greenline:#215c40;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:400 16px/1.55 Archivo,system-ui,-apple-system,"Segoe UI",sans-serif;font-stretch:100%;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--ice);outline-offset:2px;border-radius:2px}
+.num{font-variant-numeric:tabular-nums}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 18px}
+h1,h2,h3{margin:0;line-height:1.15;font-weight:700}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.sub{color:var(--sub)}
+.ok{color:var(--green);font-weight:600}.ko{color:var(--red);font-weight:600}
+abbr{text-decoration:none}
+
+/* hlavička: logo, appka, pod tím všech pět položek menu vždy viditelných */
+.hdr{border-bottom:1px solid var(--line);background:var(--bg)}
+.hdr .top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;padding-top:14px}
+.logo{font-weight:800;font-stretch:125%;font-size:22px;letter-spacing:.01em}
+.logo span{margin-left:6px;font-weight:400;font-stretch:100%;font-size:14px;letter-spacing:0;color:var(--sub)}
+.btn-app{display:inline-flex;align-items:center;min-height:38px;padding:0 14px;border-radius:8px;border:1px solid var(--line2);font-size:14px;font-weight:600}
+.btn-app:hover{border-color:var(--ice)}
+.menu{flex:1 0 100%;display:flex;justify-content:space-between;gap:4px;margin-top:10px}
+.menu a{padding:10px 0 11px;color:var(--sub);font-size:14px;font-weight:500;border-bottom:2px solid transparent;white-space:nowrap}
+.menu a:hover{color:var(--text)}
+.menu a[aria-current],.menu a.on{color:var(--text);font-weight:600;border-bottom-color:var(--ice)}
+.tabs-w,.tabs{display:none}
+
+/* úvod stránky */
+main{padding:26px 0 56px}
+.crumb{font-size:14px;color:var(--sub);margin-bottom:10px}
+.crumb a{color:var(--ice);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.lead-h{font-size:34px;font-weight:800;font-stretch:118%;line-height:1.05;letter-spacing:-.01em;text-wrap:balance}
+.lead-p{margin:10px 0 0;color:var(--sub);font-size:16px;max-width:60ch}
+.lnk{color:var(--ice);font-weight:600;text-decoration:underline;text-decoration-color:#8fd9f055;text-underline-offset:3px}
+.lnk:hover{text-decoration-color:var(--ice)}
+
+/* sekce */
+.sec{margin-top:56px}
+.sec-h{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 14px;margin-bottom:6px}
+.sec-h h2{font-size:24px;font-stretch:112%}
+.sec-h a{font-size:16px;display:inline-flex;align-items:center;min-height:44px}
+.meta{color:var(--mute);font-size:14px}
+.text,p.text{margin:6px 0 0;color:var(--body);max-width:62ch}
+.text p{margin:0 0 10px}
+.text b{color:var(--text)}
+.body-list{padding-left:20px;display:grid;gap:6px}
+.pozn{margin:14px 0 0;color:var(--mute);font-size:14px;max-width:62ch}
+
+/* Tip dne / hlavní odpověď zápasu: jediné výrazné místo stránky */
+.hero{margin-top:28px;padding-top:18px;border-top:3px solid var(--line2)}
+.hero.s-tipem{border-top-color:var(--gold)}
+.hero .kdy{margin:0;color:var(--sub);font-size:16px}
+.hero.s-tipem .kdy{color:var(--gold);font-weight:600}
+.hero .hl{margin:4px 0 18px;font-size:clamp(34px,9.6vw,68px);font-weight:800;font-stretch:125%;line-height:.98;letter-spacing:-.015em;text-wrap:balance}
+.hero .why,.hero .odp{margin:16px 0 0;color:var(--body);max-width:58ch}
+.hero .odp{margin:0 0 16px;font-size:17px;line-height:1.45;color:var(--text)}
+.hero .why b,.hero .odp b{color:var(--text)}
+.hero .x{margin:12px 0 0}
+.hero>.lnk{display:inline-flex;align-items:center;min-height:44px;margin-top:6px}
+
+/* pruh šancí: hosté vlevo, domácí vpravo, favorit světlý */
+.duel{display:grid;grid-template-columns:auto auto 1fr auto auto;grid-template-areas:"an ap . hp hn" "bar bar bar bar bar";align-items:baseline;gap:6px 8px;width:100%}
+.duel.velky{grid-template-columns:1fr auto 1fr;grid-template-areas:"an . hn" "bar bar bar" "ap . hp"}
+.duel .an{grid-area:an}.duel .hn{grid-area:hn;text-align:right;justify-self:end}
+.duel .ap{grid-area:ap}.duel .hp{grid-area:hp;text-align:right}
+.duel .an,.duel .hn{font-size:16px;font-weight:500;color:var(--sub);min-width:0}
+.duel .ap,.duel .hp{font-size:16px;font-weight:500;color:var(--sub)}
+.duel.af .an,.duel.hf .hn,.duel.af .ap,.duel.hf .hp{color:var(--text);font-weight:700}
+.duel .bar{grid-area:bar;display:flex;gap:2px;height:6px}
+.duel .bar i{display:block;border-radius:3px;background:var(--line2)}
+.duel .bar .a{width:var(--w)}.duel .bar .h{flex:1}
+.duel.af .bar .a,.duel.hf .bar .h{background:var(--text)}
+.duel.ta .bar .a,.duel.th .bar .h{background:var(--gold)}
+.duel.ta .an,.duel.ta .ap,.duel.th .hn,.duel.th .hp{color:var(--gold)}
+.m .sw{display:none}
+.sw{display:inline-block;width:9px;height:9px;border-radius:2px;background:var(--c);box-shadow:0 0 0 1px #ffffff40;margin:0 7px 1px 0;vertical-align:middle}
+.hn .sw{margin:0 0 1px 7px}
+.duel.velky .an,.duel.velky .hn{font-size:19px}
+.duel.velky .ap,.duel.velky .hp{font-size:19px;line-height:1}
+.duel.velky.ta .ap,.duel.velky.th .hp,.duel.velky.af:not(.ta):not(.th) .ap,.duel.velky.hf:not(.ta):not(.th) .hp{font-size:34px;font-weight:800;font-stretch:112%}
+.duel.velky .bar{height:10px}.duel.velky .bar i{border-radius:5px}
+
+/* seznam zápasů: řádky oddělené linkou, žádné karty */
+.list{border-top:1px solid var(--line)}
+.m{display:grid;grid-template-columns:1fr auto;grid-template-areas:"t s" "d d" "x x";align-items:baseline;gap:4px 12px;padding:12px 0 14px;border-bottom:1px solid var(--line)}
+.m:hover{background:linear-gradient(90deg,transparent,#ffffff06 20%,#ffffff06 80%,transparent)}
+.m .t{grid-area:t;color:var(--sub);font-size:14px}
+.m>.tip,.m>.ok,.m>.ko{grid-area:s;font-size:14px;text-align:right}
+.m>.tip{color:var(--gold);font-weight:600}
+.m .duel{grid-area:d}
+.m .x{grid-area:x}
+.m.s-tipem,.row.s-tipem{box-shadow:inset 3px 0 0 var(--gold);padding-left:12px}
+
+/* Češi u zápasu */
+.x{display:flex;flex-wrap:wrap;gap:4px 14px;color:var(--sub);font-size:14px}
+.chip{display:inline-flex;align-items:center;gap:6px}
+.cz{display:inline-block;width:16px;height:11px;border-radius:2px;background:linear-gradient(180deg,#fff 0 50%,#D7141A 50% 100%);position:relative;overflow:hidden;flex:none;box-shadow:0 0 0 1px #ffffff30;vertical-align:-1px}
+.cz::before{content:"";position:absolute;left:0;top:0;border-style:solid;border-width:5.5px 0 5.5px 8px;border-color:transparent transparent transparent #11457E}
+.gk .cz,.row .cz{margin-right:6px}
+
+/* výpadek dat: web neukáže prázdno (web-gen-v1.10) */
+.vypadek{margin:20px 0 0;padding:12px 16px;border:1px solid #d6b253;border-radius:12px;background:#1c160ae6;color:var(--body);font-size:16px}
+.vypadek b{color:var(--gold)}
+
+/* vysvětlivka pro nováčka nad seznamem zápasů (web-gen-v1.11) */
+.legenda{margin:28px 0 -28px;color:var(--sub);font-size:14px;max-width:60ch}
+
+/* včera */
+.vcera{margin:24px 0 0;color:var(--body);font-size:16px}
+.vcera b{color:var(--text)}
+
+/* odpověď nahoře na podstránkách */
+.answer{margin-top:22px;padding-left:16px;border-left:3px solid var(--line2)}
+.answer p{margin:0;font-size:17px;line-height:1.5;color:var(--body);max-width:60ch}
+.answer p b{color:var(--text)}
+.answer .x{margin-top:10px}
+.stav-tymu{margin:14px 0 0;color:var(--body);max-width:62ch}
+
+/* údaje zápasu, metodika: popisek a hodnota */
+.udaje{margin:24px 0 0;border-top:1px solid var(--line)}
+.udaje>div{display:grid;gap:2px 18px;padding:12px 0;border-bottom:1px solid var(--line)}
+.udaje dt{color:var(--sub);font-size:14px;font-weight:600}
+.udaje dd{margin:0;color:var(--body)}
+.udaje dd b{color:var(--text)}
+.udaje.cisla dt{font-size:19px;font-weight:800;font-stretch:112%;color:var(--text)}
+.gk{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.gk li{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.stav{color:var(--mute);font-size:14px;white-space:nowrap}
+.stav.pot{color:var(--green);font-weight:600}
+.stav.pot::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--green);margin-right:6px;vertical-align:1px}
+.gk-zapas{padding:14px 0;border-bottom:1px solid var(--line)}
+.gk-zapas:first-of-type{border-top:1px solid var(--line)}
+.gk-zapas>a{display:block;margin-bottom:8px;font-weight:600}
+.gk-zapas>a:hover{color:var(--ice)}
+.res{margin-top:18px;padding:10px 14px;border-left:3px solid;font-weight:600}
+.res.ok{border-color:var(--green);background:#63d59712;color:var(--text)}
+.res.ko{border-color:var(--red);background:#ff8a8a12;color:var(--text)}
+
+/* řádky (Češi, metodika) a jednoduché seznamy odkazů */
+.rows{border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:1fr auto;gap:2px 14px;padding:13px 0;border-bottom:1px solid var(--line)}
+.row .hl2{font-size:19px;font-weight:600}
+.row .sub{grid-column:1;font-size:14px}
+.row .pr{grid-column:2;grid-row:1 / span 2;align-self:center;text-align:right;color:var(--sub);font-size:14px}
+.row .pr b{display:block;color:var(--text);font-size:19px;font-weight:700}
+.row .pr b.ok{color:var(--green)}.row .pr b.ko{color:var(--red)}
+.row:hover .hl2{color:var(--ice)}
+.seznam{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.seznam li{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid var(--line)}
+.seznam a{flex:1;display:flex;align-items:center;min-height:48px;color:var(--ice);font-weight:500}
+.seznam a:hover{text-decoration:underline;text-underline-offset:3px}
+.seznam span{color:var(--mute);font-size:14px}
+
+.vic{margin-top:8px}
+.vic summary{cursor:pointer;display:flex;align-items:center;min-height:48px;color:var(--ice);font-weight:600}
+.vic[open] summary{margin-bottom:4px}
+
+/* přesnost: porovnání */
+.porov{list-style:none;margin:12px 0 14px;padding:0;display:grid;gap:10px;max-width:560px}
+.porov li{display:grid;grid-template-columns:9.5em 1fr 4em;align-items:center;gap:12px;color:var(--sub);font-size:16px}
+.porov li b{text-align:right;color:var(--sub);font-weight:600}
+.porov .pr-bar{height:8px;border-radius:4px;background:var(--line)}
+.porov .pr-bar i{display:block;height:100%;width:calc(var(--v) * 1%);border-radius:4px;background:var(--line2)}
+.porov li.nas,.porov li.nas b{color:var(--text);font-weight:700}
+.porov li.nas .pr-bar i{background:var(--text)}
+
+/* nabídka: jedna na stránku, klidná */
+.offer{margin-top:44px;padding-top:22px;border-top:1px solid var(--line)}
+.offer h2{font-size:24px;font-stretch:112%}
+.offer p{margin:8px 0 16px;color:var(--body);max-width:58ch}
+.btn-gold{display:flex;align-items:center;justify-content:center;min-height:50px;padding:0 22px;border-radius:10px;background:var(--gold);color:#1b1404;font-size:16px;font-weight:700}
+.btn-gold:hover{background:#f2d27a}
+
+/* časté otázky */
+.faq{border-bottom:1px solid var(--line)}
+.faq details{border-top:1px solid var(--line)}
+.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;padding:14px 0;font-weight:600}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--ice);font-weight:400;font-size:19px;line-height:1}
+.faq details[open] summary::after{content:"−"}
+.faq p{margin:0 0 16px;color:var(--body);max-width:62ch}
+
+/* tabulky */
+.scroll{overflow-x:auto}
+.tbl{width:100%;border-collapse:collapse;font-size:16px}
+.tbl th{text-align:left;font-weight:600;color:var(--sub);font-size:14px;padding:8px;border-bottom:1px solid var(--line2)}
+.tbl td{padding:10px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+.tbl td.r,.tbl th.r{text-align:right}
+.tbl b{font-weight:700}
+.tbl .lnk{text-decoration:none}
+.tab td:first-child{width:34px}
+.tab .forma{display:flex;gap:3px}
+.tab .forma i{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:4px;font-style:normal;font-size:14px;font-weight:700}
+.tab .forma i.ok{background:#63d5971f;color:var(--green)}
+.tab .forma i.ko{background:#ff8a8a1f;color:var(--red)}
+@media (max-width:719px){.tbl .hm{display:none}.tbl td:nth-child(2){white-space:normal}.tbl td,.tbl th{padding:10px 5px}}
+
+footer{border-top:1px solid var(--line);padding:26px 0 48px;color:var(--mute);font-size:14px}
+footer p{margin:10px 0 0;max-width:62ch}
+.f-odkazy{display:grid;grid-template-columns:1fr 1fr;gap:0 20px}
+.f-odkazy a{display:flex;align-items:center;min-height:44px}
+.f-odkazy a{color:var(--sub);text-decoration:underline;text-decoration-color:#a8bdcc40;text-underline-offset:3px}
+.f-odkazy a:hover{color:var(--text)}
+
+@media (max-width:359px){.logo span{display:none}.menu a{font-size:14px}}
+@media (max-width:399px){.tab .forma i:nth-child(-n+2){display:none}}
+@media (min-width:560px){
+  .f-odkazy{display:flex;flex-wrap:wrap;gap:0 24px}
+  .udaje>div{grid-template-columns:150px 1fr}
+  .seznam.dva,.sec .seznam{columns:2;column-gap:32px;border-top:0}
+  .sec .seznam li{break-inside:avoid}
+  .sec .seznam li:first-child{border-top:1px solid var(--line)}
+  .btn-gold{display:inline-flex}
+}
+@media (min-width:720px){
+  main{padding-top:36px}
+  .lead-h{font-size:46px}
+  .answer p,.hero .odp{font-size:19px}
+  .menu{flex:0 1 auto;order:2;margin:0 0 0 auto;gap:24px;justify-content:flex-end}
+  .menu a{padding:18px 0 19px}
+  .hdr .top{flex-wrap:nowrap;gap:24px;padding-top:0}
+  .btn-app{order:3}
+  /* řádek zápasu na jeden řádek: čas | pruh | tip */
+  .m{grid-template-columns:84px 1fr 210px;grid-template-areas:"t d s" ". x x";align-items:center;padding:12px 8px 12px 0}
+  .m.s-tipem{padding-left:12px;grid-template-columns:72px 1fr 210px}
+  .m .duel:not(.velky){grid-template-columns:minmax(0,1fr) 40px 120px 40px minmax(0,1fr);grid-template-areas:"an ap bar hp hn";gap:10px}
+  .m .duel:not(.velky) .an,.m .duel:not(.velky) .hn{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .m .duel:not(.velky) .an{text-align:right;justify-self:end}
+  .m .duel:not(.velky) .ap{text-align:right}
+  .m .duel:not(.velky) .hp{text-align:left}
+  .m .duel:not(.velky) .hn{text-align:left;justify-self:start}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* ============ BARVY A PLOCHY VOL2 (web-gen-v1.7) ============
+   Petr i Lukáš: barvy mají zůstat jako ve VOL2 (stadion, ledové panely, barvy klubů, zlatý Tip dne, medaile).
+   Měníme jen písmo, rozvržení a přehlednost. Obrázky jsou u webu (/obrazky). */
+:root{--bg:#060e19;--raise:#0c1e2f;--card:#0c1e2f;--card2:#10293b;--line:#2c5068;--line2:#4d7a90;
+  --ice:#83e5fa;--sub:#a9c4d4;--mute:#8aa6b8;--body:#cfe0ea;--gold:#e7c76a;--v2-edge:#83c9df;--v2-row:#568399}
+html{background:#050e19}
+body{background:radial-gradient(ellipse at 12% 6%,#27648340,transparent 28%),radial-gradient(ellipse at 94% 36%,#124c6940,transparent 25%),linear-gradient(180deg,#071827,#050e19);background-repeat:no-repeat;min-height:100vh}
+
+/* hlavička se stadionem */
+.hdr{background:linear-gradient(90deg,#030d1ae6 0%,#06132199 45%,#04101ecc 100%),url(./obrazky/rink-banner.svg) center 40%/cover;
+  border-bottom:1px solid #69c5df;box-shadow:inset 0 -2px 3px #72c9e640,0 4px 14px #0008}
+.logo{text-shadow:0 2px 6px #000}
+.logo span{color:#ff6983;font-weight:600;text-shadow:0 1px 3px #000}
+.btn-app{background:linear-gradient(145deg,#193c56,#0d263b);border-color:#407d9b}
+.btn-app:hover{border-color:#94edf5}
+.menu a{color:#cfe6f1;text-shadow:0 1px 2px #000}
+.menu a[aria-current],.menu a.on{color:#fff;border-bottom-color:#94edf5;box-shadow:0 6px 10px -8px #6de0f1}
+
+/* ledové panely: odpověď, údaje, nabídka */
+.answer,.udaje,.offer,.stav-tymu{border:1px solid var(--v2-edge);border-radius:13px;
+  background:linear-gradient(110deg,#0b2236f0,#06162af5 55%,#0c2a40f0),url(./obrazky/stadium-ice.webp) center/cover;
+  box-shadow:inset 0 1px 1px #e1fbff70,inset 0 -1px 2px #79e7ff40,0 6px 16px #0006}
+.answer{padding:16px 18px}
+.stav-tymu{padding:12px 16px}
+.udaje{padding:0 16px}
+.udaje>div:last-child{border-bottom:0}
+.offer{padding:22px 20px}
+.sec-h{padding-bottom:6px;border-bottom:1px solid #6dc2dc50;text-shadow:0 1px 3px #031221cc}
+
+/* Tip dne a hlavní odpověď zápasu: panel VOL2, zlatý pro tip */
+.hero{padding:20px 18px;border:1px solid var(--v2-edge);border-radius:16px;
+  background:linear-gradient(110deg,#0b2236f5,#06162af8 60%),url(./obrazky/stadium-ice.webp) center/cover;
+  box-shadow:inset 0 1px 1px #e1fbff70,inset 0 -1px 2px #79e7ff40,0 8px 20px #0007}
+.hero.s-tipem{border-color:#d6b253;background:radial-gradient(120% 140% at 100% 0%,#3a2d0f99 0%,transparent 55%),linear-gradient(110deg,#0b2236f5,#06162af8 60%),url(./obrazky/stadium-ice.webp) center/cover;
+  box-shadow:inset 0 1px 1px #ffe7a080,inset 0 -1px 2px #d6b25355,0 0 14px #d6b25322,0 8px 20px #0007}
+.hero .hl{text-shadow:0 2px 6px #000}
+
+/* zápasy: panely s tlumenými barvami klubů, mezi nimi mezera */
+.list{border-top:0;display:grid;gap:8px}
+.m{--a:color-mix(in srgb,var(--away,#21455c) 40%,#0b1c2b);--h:color-mix(in srgb,var(--home,#21455c) 40%,#0b1c2b);
+  padding:12px 14px 14px;border:1px solid var(--v2-row);border-radius:13px;
+  background:linear-gradient(180deg,#c1eaff0b,transparent 55%,#020b151e),linear-gradient(108deg,var(--a),#0b1d2e 43%,#0b1d2e 57%,var(--h));
+  box-shadow:inset 0 1px 1px #d5f3ff48,0 2px 5px #0006}
+.m:hover{border-color:#83bdd2;background:linear-gradient(180deg,#c1eaff14,transparent 55%,#020b151e),linear-gradient(108deg,var(--a),#0b1d2e 43%,#0b1d2e 57%,var(--h))}
+.m.s-tipem{padding-left:14px;border-color:#d6b253;box-shadow:inset 0 1px 1px #ffe7a060,0 0 10px #d6b25322,0 2px 5px #0006}
+.m .duel .an,.m .duel .hn,.m .duel b{text-shadow:0 1px 2px #0009}
+.duel .bar i{background:#ffffff2e}
+.duel.af .bar .a,.duel.hf .bar .h{background:#f2f8fc}
+.duel.ta .bar .a,.duel.th .bar .h{background:var(--gold)}
+
+/* řádky (Češi, výsledky, metodika) a seznamy odkazů jako panely VOL2 */
+.rows{border-top:0;display:grid;gap:8px}
+.row,.seznam li,.gk-zapas{border:1px solid var(--v2-row);border-radius:12px;padding-left:14px;padding-right:14px;
+  background:linear-gradient(110deg,#0b2236e6,#06162af0 55%,#0c2a40e6);box-shadow:inset 0 1px 1px #d5f3ff30,0 2px 5px #0005}
+.row.s-tipem{border-color:#d6b253;box-shadow:inset 0 1px 1px #ffe7a050,0 2px 5px #0005}
+.seznam{border-top:0;display:grid;gap:8px}
+.sec .seznam{display:grid;columns:auto}
+.sec .seznam li:first-child{border-top:1px solid var(--v2-row)}
+.gk-zapas{margin-bottom:8px}
+.gk-zapas:first-of-type{border-top:1px solid var(--v2-row)}
+.faq details{border-top-color:#2c506899}
+
+/* tabulka NHL: medaile pro 1.–3. místo */
+.tbl{background:linear-gradient(110deg,#0b2236e6,#06162af0);border:1px solid var(--v2-edge);border-radius:13px;border-collapse:separate;border-spacing:0;overflow:hidden}
+.tbl tr:last-child td{border-bottom:0}
+.poradi{display:inline-flex;align-items:center;justify-content:center;min-width:26px;height:25px;padding:0 4px;border-radius:7px;border:1px solid #43677d;background:#102b3b;color:#f8fcff;font-weight:800;font-size:14px}
+.poradi.m1{background:linear-gradient(155deg,#b99a39,#49340b 70%);border-color:#e9d084}
+.poradi.m2{background:linear-gradient(155deg,#a0b1bc,#344755 70%);border-color:#dfedf5}
+.poradi.m3{background:linear-gradient(155deg,#bb8051,#4c2817 70%);border-color:#e6ad7d}
+@media (min-width:560px){.sec .seznam{grid-template-columns:1fr 1fr}}
