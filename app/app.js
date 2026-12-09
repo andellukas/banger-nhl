@@ -4,7 +4,7 @@
 // Data: /data/dnes.json (generátor), účet a kredity: /api/*.php (server-v0.3).
 // Všechna data se vkládají přes textContent, nikdy jako HTML.
 'use strict';
-const VERZE = 'app-v0.27';
+const VERZE = 'app-v0.28';
 const PRAHA = 'Europe/Prague';
 const $ = (s) => document.querySelector(s);
 const st = { historie: [], data: null, ja: null, nabidka: [], baliky: {}, produkty: [], platbyZapnute: false, uvitaci: 3, rezim: 'register', cil: null, zvyrazni: null, den: null, zpet: null, nakup: null };
@@ -109,6 +109,7 @@ function kresli() {
     });
     const favOk = vz.filter((z) => (z.pHome >= 0.5) === !!z.homeWin).length;
     p.append(`. Favorit vyhrál v ${favOk} z ${vz.length} zápasů. `);
+    const gv = d.vcera.goly; if (gv && gv.tipu) p.append(`Tipy na góly vyšly v ${gv.vyslo} z ${gv.tipu}. `);   // app-v0.28
     const a = el('a', 'lnk', 'Ukázat včerejšek'); a.href = '#';
     a.addEventListener('click', (e) => { e.preventDefault(); st.den = 'vcera'; kresli(); $('#prepinac').scrollIntoView({ block: 'start', behavior: 'smooth' }); });
     p.appendChild(a); vb.appendChild(p);

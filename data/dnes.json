@@ -1,6 +1,6 @@
 {
  "model": "CORE 4.3 SE v2.5",
- "vytvoreno": "2026-12-09T20:47:49Z",
+ "vytvoreno": "2026-12-09T21:00:59Z",
  "tipDne": 2026020509,
  "aktualizace": "2026-12-09T17:46:29Z",
  "zapasy": [
@@ -1158,7 +1158,11 @@
      }
     }
    }
-  ]
+  ],
+  "goly": {
+   "vyslo": 8,
+   "tipu": 10
+  }
  },
  "bilance": {
   "tipu": 4,
