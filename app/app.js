@@ -177,7 +177,8 @@ function hero(z, jeTip, goly) {   // app-v0.12: stejný Tip dne jako web (web-ge
   }
   const ch = cesi(z); if (ch.childNodes.length) { const f = el('p', 'x'); f.appendChild(ch); s.appendChild(f); }
   const g = golyRadek(z, goly, true); if (g) s.appendChild(g);
-  const a = el('a', 'lnk', jeTip ? 'Proč tenhle tip' : 'Detail zápasu'); a.href = z.url; s.appendChild(a);
+  const outs = jeTip && p < 0.5;   // app-v0.15: u outsidera odkaz na vysvětlení
+  const a = el('a', 'lnk', outs ? 'Proč sázet na outsidera' : jeTip ? 'Proč tenhle tip' : 'Detail zápasu'); a.href = outs ? '../jak-to-funguje.html#outsider' : z.url; s.appendChild(a);
   return s;
 }
 
