@@ -993,3 +993,10 @@ main{padding-bottom:28px}footer{margin-top:20px}
 @media (max-width:719px){.vypadek{margin:10px 0 0;padding:7px 12px;font-size:13px;line-height:1.35;border-radius:10px}.vypadek .dl{display:none}}
 @media (max-width:719px){.vypadek+.hero,.vypadek~.hero{margin-top:8px}.vypadek{margin-top:6px}}
 @media (min-width:720px){.udaje>div:has(.gk){grid-template-columns:1fr}.udaje .gk li{max-width:520px}}
+
+/* web-gen-v6.18: výsledky – výhra září (zeleně), prohra je vidět, ale klidně (šedá částka, tlumený štítek) – Lukáš 10. 12. */
+.skup .r .v b.ko{color:var(--sub);font-weight:650}
+.skup .r .v .pill.ko{background:#ffffff0a;border-color:#ffffff1f;color:var(--mute)}
+.skup .r .v b.ok{color:var(--tip);text-shadow:0 0 18px #3fe08a55}
+.skup .r .v .pill.ok{background:#3fe08a1f;border-color:#3fe08a66;color:var(--tip)}
+.skup .gol.ko{color:var(--mute)!important;border-color:#ffffff24!important;background:#ffffff08!important;box-shadow:none!important}
