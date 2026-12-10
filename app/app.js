@@ -4,7 +4,7 @@
 // Data: /data/dnes.json (generátor), účet a kredity: /api/*.php (server-v0.3).
 // Všechna data se vkládají přes textContent, nikdy jako HTML.
 'use strict';
-const VERZE = 'app-v0.41';
+const VERZE = 'app-v0.42';
 const PRAHA = 'Europe/Prague';
 const $ = (s) => document.querySelector(s);
 const st = { historie: [], data: null, ja: null, nabidka: [], baliky: {}, produkty: [], platbyZapnute: false, uvitaci: 3, rezim: 'register', cil: null, zvyrazni: null, den: null, zpet: null, nakup: null };
@@ -92,18 +92,44 @@ function kdyAkt(iso) {
 // ---------- chování jako aplikace (app-v0.38, Lukáš 10. 12.) ----------
 // 1) první obrazovka končí přesně nad spodní lištou, žádný useknutý řádek
 function dorovnejObrazovku() {
+  // app-v0.42 (Lukáš 10. 12. 16:21, „špatná práce s místem“): volné místo se už nedává do dvou děr kolem boxu,
+  // ale stejně jako na webu (web-gen-v4.2): box se trochu nadechne a mezery hlavička→nadpis, nadpis→box, box→Včera jsou stejné.
+  const MEZ_MAX = 36, BOX_MAX = 32, DOLE = 14;
   const hero = document.querySelector('#hero .hero'), vcera = document.querySelector('#vcera .vcera'), dalsi = document.querySelector('#v-zapasy .legenda');
-  [hero, vcera, dalsi].forEach((e) => { if (e) e.style.marginTop = ''; });
+  const nadpis = document.querySelector('#v-zapasy h1'), obal = document.querySelector('#v-zapasy');
+  [hero, vcera, dalsi].forEach((e) => { if (e) { e.style.marginTop = ''; e.style.paddingTop = ''; e.style.paddingBottom = ''; } });
+  if (obal) obal.style.paddingTop = '';
   if (!window.matchMedia('(max-width:719px)').matches || !hero || window.scrollY > 40 || $('#v-zapasy').hidden) return;
   const lis = document.querySelector('.tabbar'), dno = lis && getComputedStyle(lis).display !== 'none' ? lis.getBoundingClientRect().top : innerHeight;
-  const konec = vcera || hero, dole = konec.getBoundingClientRect().bottom;
-  if (vcera && dole > dno - 8) { vcera.style.marginTop = Math.max(0, dno - hero.getBoundingClientRect().bottom) + 24 + 'px'; return; }
-  const volno = dno - dole - 12;
-  if (dalsi) dalsi.style.marginTop = Math.max(40, dno - dole + 24) + 'px';   // další obsah vždy až pod lištou
+  const r = (e) => e.getBoundingClientRect(), cs = (e, k) => parseFloat(getComputedStyle(e)[k]) || 0;
+  // Včera se nevejde celé → celé až pod lištu a místo se rozdělí jen mezi nadpis a box (žádná prázdná plocha pod boxem)
+  const vejde = vcera && r(vcera).bottom <= dno - 8, konec = vejde ? vcera : hero;
+  let volno = dno - r(konec).bottom - DOLE;
+  if (vcera && !vejde) vcera.style.marginTop = Math.max(0, dno - r(hero).bottom) + 24 + 'px';
+  else if (dalsi) dalsi.style.marginTop = Math.max(40, dno - r(konec).bottom + 24) + 'px';   // další obsah vždy až pod lištou
   if (volno <= 0) return;
-  hero.style.marginTop = (parseFloat(getComputedStyle(hero).marginTop) + volno / 2) + 'px';
-  if (vcera) vcera.style.marginTop = (parseFloat(getComputedStyle(vcera).marginTop) + volno / 2) + 'px';
-  if (dalsi) dalsi.style.marginTop = '40px';
+  if (dalsi && vejde) dalsi.style.marginTop = '40px';
+  let box = Math.min(BOX_MAX, Math.round(volno / 3)); volno -= box;
+  const hdr = document.querySelector('.hdr'), hdrDole = hdr ? r(hdr).bottom : 0;
+  const m = [];
+  if (nadpis && obal) m.push({ e: obal, k: 'paddingTop', v: r(nadpis).top - hdrDole });
+  m.push({ e: hero, k: 'marginTop', v: r(hero).top - (nadpis ? r(nadpis).bottom : hdrDole) });
+  if (vejde) m.push({ e: vcera, k: 'marginTop', v: r(vcera).top - r(hero).bottom });
+  const n = m.length; let cil = Math.max(...m.map((x) => x.v));
+  const potreba = m.reduce((s, x) => s + (cil - x.v), 0);
+  if (potreba > volno) {
+    const ser = m.map((x) => x.v).sort((p, q) => p - q); let zbyva = volno; cil = ser[0];
+    for (let i = 0; i < n; i++) { const h = i < n - 1 ? ser[i + 1] : Infinity, krok = Math.min(h - cil, zbyva / (i + 1)); cil += krok; zbyva -= krok * (i + 1); if (zbyva <= 0.5) break; }
+    volno = 0;
+  } else {
+    volno -= potreba;
+    const nahoru = Math.min(volno / n, Math.max(0, MEZ_MAX - cil)); cil += nahoru; volno -= nahoru * n;
+    if (volno > 0) { const navic = Math.min(BOX_MAX, volno / 2); box += navic; volno -= navic; cil += volno / n; }
+  }
+  m.forEach((x) => { x.e.style[x.k] = cs(x.e, x.k) + Math.max(0, cil - x.v) + 'px'; });
+  if (vcera && !vejde) vcera.style.marginTop = Math.max(0, dno - r(hero).bottom) + 24 + 'px';   // po nadechnutí boxu znovu spočítat
+  hero.style.paddingTop = cs(hero, 'paddingTop') + box / 2 + 'px';
+  hero.style.paddingBottom = cs(hero, 'paddingBottom') + box / 2 + 'px';
 }
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => dorovnejObrazovku());
 window.addEventListener('resize', () => { clearTimeout(dorovnejObrazovku.t); dorovnejObrazovku.t = setTimeout(dorovnejObrazovku, 150); });

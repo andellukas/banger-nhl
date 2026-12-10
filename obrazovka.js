@@ -1,4 +1,4 @@
-/* BANGER – chování jako aplikace na mobilu (web-gen-v3.8–v4.0, Lukáš 10. 12. 2026)
+/* BANGER – chování jako aplikace na mobilu (web-gen-v3.8–v4.2, Lukáš 10. 12. 2026)
    1) První obrazovka úvodu končí přesně na spodním okraji displeje (žádný useknutý řádek), další obsah až po posunutí.
    2) Přejetí prstem doleva/doprava přepne na další/předchozí záložku menu, obsah jede s prstem.
    Jen mobil (do 719 px), bez knihoven; respektuje „omezit pohyb“. */
@@ -7,24 +7,62 @@
   var klid = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // ---------- 1) první obrazovka ----------
+  // web-gen-v4.2 (Lukáš 10. 12. 16:21: „nahoře natlačené, pak mezera jako kráva, box, mezera, a dole zase natlačené“):
+  // volné místo už nejde do dvou velkých děr kolem boxu. Rozdělí se jako v profi appce:
+  //  a) box Tip dne trochu „nadechne“ (větší vnitřní okraj),
+  //  b) mezery hlavička→nadpis, text→box a box→Včera se srovnají na STEJNOU velikost (stejný rytmus),
+  //  c) co zbyde nad strop mezer: box ještě trochu, zbytek zase rovnoměrně do mezer; dole pod Včera stejný okraj jako po stranách.
+  var MEZ_MAX = 36, BOX_MAX = 32, DOLE = 16;
   function dorovnej() {
-    var hero = document.querySelector('main .hero'), vcera = document.querySelector('main .vcera.jen-mob');
-    [hero, vcera].forEach(function (e) { if (e) e.style.marginTop = ''; });
+    var main = document.querySelector('main'), hero = document.querySelector('main .hero'), vcera = document.querySelector('main .vcera.jen-mob');
+    var lead = document.querySelector('main .lead-p') || document.querySelector('main .lead-h');
+    [hero, vcera].forEach(function (e) { if (e) { e.style.marginTop = ''; e.style.paddingTop = ''; e.style.paddingBottom = ''; } });
+    if (main) main.style.paddingTop = '';
     var dalsi = document.querySelector('main .legenda');
     if (dalsi) dalsi.style.marginTop = '';
-    if (!mobil() || !hero || !vcera || window.scrollY > 40) return;   // jen úvod (má řádek Včera), podstránky nechat přirozeně
-    var vh = window.innerHeight, konec = vcera || hero;
-    var dole = konec.getBoundingClientRect().bottom + window.scrollY;
-    if (vcera && dole > vh - 8) {            // „Včera“ se nevejde celé → celé až pod okraj
-      vcera.style.marginTop = Math.max(0, vh - (hero.getBoundingClientRect().bottom + window.scrollY)) + 24 + 'px';
+    if (!mobil() || !hero || !vcera || !lead || !main || window.scrollY > 40) return;   // jen úvod (má řádek Včera), podstránky nechat přirozeně
+    var vh = window.innerHeight, y = window.scrollY, r = function (e) { return e.getBoundingClientRect(); };
+    var dole = r(vcera).bottom + y;
+    if (dole > vh - 8) {                      // „Včera“ se nevejde celé → celé až pod okraj
+      vcera.style.marginTop = Math.max(0, vh - (r(hero).bottom + y)) + 24 + 'px';
       return;
     }
-    var volno = vh - dole - 12;               // místo, které zbývá do spodního okraje
-    if (dalsi) dalsi.style.marginTop = Math.max(40, vh - dole + 24) + 'px';   // další obsah vždy až pod okrajem
-    if (volno <= 0) return;
-    hero.style.marginTop = (parseFloat(getComputedStyle(hero).marginTop) + volno / 2) + 'px';
-    if (vcera) vcera.style.marginTop = (parseFloat(getComputedStyle(vcera).marginTop) + volno / 2) + 'px';
     if (dalsi) dalsi.style.marginTop = '40px';
+    var volno = vh - dole - DOLE;             // místo do spodního okraje (dole nechat stejný okraj jako po stranách)
+    if (volno <= 0) return;
+    var cs = function (e, k) { return parseFloat(getComputedStyle(e)[k]) || 0; };
+    // a) box se nadechne: nejvýš BOX_MAX, nejvýš třetina volného místa
+    var box = Math.min(BOX_MAX, Math.round(volno / 3)); volno -= box;
+    // b) tři mezery na stejnou velikost (vodní hladina: nejdřív se zvětší ty nejmenší)
+    var hdr = document.querySelector('.hdr'), hdrDole = hdr ? r(hdr).bottom + y : 0;
+    var m = [
+      { k: 'pad', v: r(main.querySelector('h1') || lead).top + y - hdrDole },
+      { k: 'hero', v: r(hero).top - r(lead).bottom },
+      { k: 'vcera', v: r(vcera).top - r(hero).bottom }
+    ];
+    var cil = Math.max.apply(null, m.map(function (x) { return x.v; }));
+    var potreba = m.reduce(function (s, x) { return s + (cil - x.v); }, 0);
+    if (potreba > volno) {                    // nestačí na srovnání s největší → najít společnou hladinu
+      var serazene = m.map(function (x) { return x.v; }).sort(function (p, q) { return p - q; }), zbyva = volno, i = 0;
+      cil = serazene[0];
+      for (i = 0; i < 3; i++) {
+        var dalsiH = i < 2 ? serazene[i + 1] : Infinity, krok = Math.min(dalsiH - cil, zbyva / (i + 1));
+        cil += krok; zbyva -= krok * (i + 1); if (zbyva <= 0.5) break;
+      }
+      volno = 0;
+    } else {
+      volno -= potreba;
+      var nahoru = Math.min(volno / 3, Math.max(0, MEZ_MAX - cil)); cil += nahoru; volno -= nahoru * 3;
+      if (volno > 0) {                        // c) velký displej: box nejvýš o dalších BOX_MAX, zbytek rovnoměrně do všech tří mezer
+        var navic = Math.min(BOX_MAX, volno / 2); box += navic; volno -= navic; cil += volno / 3; volno = 0;
+      }
+    }
+    var pridej = function (x) { return Math.max(0, cil - x.v); };
+    main.style.paddingTop = cs(main, 'paddingTop') + pridej(m[0]) + 'px';
+    hero.style.marginTop = cs(hero, 'marginTop') + pridej(m[1]) + 'px';
+    vcera.style.marginTop = cs(vcera, 'marginTop') + pridej(m[2]) + 'px';
+    hero.style.paddingTop = cs(hero, 'paddingTop') + box / 2 + 'px';
+    hero.style.paddingBottom = cs(hero, 'paddingBottom') + box / 2 + 'px';
   }
   window.addEventListener('load', dorovnej);
   window.addEventListener('resize', function () { clearTimeout(dorovnej.t); dorovnej.t = setTimeout(dorovnej, 150); });

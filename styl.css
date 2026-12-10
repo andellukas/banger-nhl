@@ -385,6 +385,30 @@ body{background:radial-gradient(ellipse at 12% 6%,#27648340,transparent 28%),rad
   .hero .x{margin-top:6px}
   .hero>.lnk{min-height:40px;margin-top:2px}
   .hero .lock,.hero button.lock{margin-top:10px;min-height:44px}
+  /* web-gen-v4.2: Včera jako klidná karta pod Tipem dne (dole už nic „natlačeného“) */
+  .vcera.jen-mob{margin:16px 0 0;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--card);font-size:15px;line-height:1.45}
+}
+/* web-gen-v4.2: vysoký mobil (většina dnešních telefonů) – místo prázdných děr větší a čitelnější obsah první obrazovky */
+@media (max-width:719px) and (min-height:740px){
+  main{padding-top:20px}
+  .lead-h{font-size:30px}
+  .lead-p{font-size:16px}
+  .hero{padding:16px 16px 12px}
+  .hero .kdy{font-size:15px}
+  .hero .hl{font-size:clamp(28px,8.2vw,36px);margin:4px 0 14px}
+  .duel.velky .an,.duel.velky .hn,.duel.velky .ap,.duel.velky .hp{font-size:17px}
+  .duel.velky.ta .ap,.duel.velky.th .hp,.duel.velky.af:not(.ta):not(.th) .ap,.duel.velky.hf:not(.ta):not(.th) .hp{font-size:32px}
+  .duel.velky .bar{height:10px}
+  .hero .why{font-size:16px;margin-top:10px}
+  .vcera.jen-mob{font-size:16px;padding:14px 16px}
+}
+@media (max-width:719px) and (min-height:830px){
+  .lead-h{font-size:33px}
+  .hero{padding:20px 18px 14px}
+  .hero .hl{font-size:clamp(30px,9vw,40px)}
+  .duel.velky.ta .ap,.duel.velky.th .hp,.duel.velky.af:not(.ta):not(.th) .ap,.duel.velky.hf:not(.ta):not(.th) .hp{font-size:38px}
+  .duel.velky .bar{height:12px}
+  .hero .why{font-size:17px}
 }
 /* plochy na klepnutí aspoň 44 px (web-gen-v3.5, měření samozřejmostí 10. 12.) */
 .logo{display:inline-flex;align-items:center;min-height:44px}
