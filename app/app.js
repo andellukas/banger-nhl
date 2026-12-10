@@ -4,7 +4,7 @@
 // Data: /data/dnes.json (generátor), účet a kredity: /api/*.php (server-v0.3).
 // Všechna data se vkládají přes textContent, nikdy jako HTML.
 'use strict';
-const VERZE = 'app-v0.30';
+const VERZE = 'app-v0.31';
 const PRAHA = 'Europe/Prague';
 const $ = (s) => document.querySelector(s);
 const st = { historie: [], data: null, ja: null, nabidka: [], baliky: {}, produkty: [], platbyZapnute: false, uvitaci: 3, rezim: 'register', cil: null, zvyrazni: null, den: null, zpet: null, nakup: null };
@@ -16,7 +16,7 @@ function pct(p) { return Math.round(p * 100) + '\u00a0%'; }
 function kurz(x) { return x ? x.toFixed(2).replace('.', ',') : '–'; }
 function cislo(x) { return (Math.round(x * 10) / 10).toLocaleString('cs-CZ'); }   // app-v0.21: vždy jedno desetinné místo (dřív 6,17 vedle 6,1)
 function prahaDatum(iso) { return new Intl.DateTimeFormat('en-CA', { timeZone: PRAHA }).format(new Date(iso)); }
-function dnesPraha() { return prahaDatum(new Date().toISOString()); }
+function dnesPraha() { return prahaDatum(new Date(Date.now() - 8 * 3600e3).toISOString()); }   // app-v0.31: hokejový den – do 8:00 ráno ještě včerejší večer
 function posunDen(d, n) { return new Date(Date.parse(d + 'T12:00:00Z') + n * 864e5).toISOString().slice(0, 10); }
 function kc(sto) { return (sto > 0 ? '+' : sto < 0 ? '−' : '') + Math.abs(sto).toLocaleString('cs-CZ') + ' Kč'; }
 const DNY = ['neděle', 'pondělí', 'úterý', 'středa', 'čtvrtek', 'pátek', 'sobota'];
