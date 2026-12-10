@@ -4,7 +4,7 @@
 // Data: /data/dnes.json (generátor), účet a kredity: /api/*.php (server-v0.3).
 // Všechna data se vkládají přes textContent, nikdy jako HTML.
 'use strict';
-const VERZE = 'app-v0.32';
+const VERZE = 'app-v0.33';
 const PRAHA = 'Europe/Prague';
 const $ = (s) => document.querySelector(s);
 const st = { historie: [], data: null, ja: null, nabidka: [], baliky: {}, produkty: [], platbyZapnute: false, uvitaci: 3, rezim: 'register', cil: null, zvyrazni: null, den: null, zpet: null, nakup: null };
@@ -134,7 +134,7 @@ function kresli() {
   const vz2 = (d.vcera && d.vcera.zapasy) || [];
   const naDen = (k) => (k === 'vcera' ? vz2 : d.zapasy.filter((z) => z.gameDate === k));
   const volby = [];
-  if (vz2.length) volby.push(['vcera', 'Včera']);
+  if (vz2.length) volby.push(['vcera', (!d.vcera.datum || d.vcera.datum === posunDen(dnes, -1)) ? 'Včera' : denSlovy(d.vcera.datum)]);   // app-v0.33: o přestávce datum
   volby.push([dnes, 'Dnes'], [zitra, 'Zítra']);
   if (st.cil) {   // odkaz na konkrétní zápas → přepnout na jeho den
     const c = d.zapasy.find((z) => z.slug === st.cil);
