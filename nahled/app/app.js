@@ -4,7 +4,7 @@
 // Data: /data/dnes.json (generátor), účet a kredity: /api/*.php (server-v0.3).
 // Všechna data se vkládají přes textContent, nikdy jako HTML.
 'use strict';
-const VERZE = 'app-v0.49';
+const VERZE = 'app-v0.50';
 const PRAHA = 'Europe/Prague';
 const $ = (s) => document.querySelector(s);
 const st = { historie: [], data: null, ja: null, nabidka: [], baliky: {}, produkty: [], platbyZapnute: false, uvitaci: 3, rezim: 'register', cil: null, zvyrazni: null, den: null, zpet: null, nakup: null };
@@ -187,11 +187,13 @@ function kresli() {
     const a = el('a', 'lnk', 'Ukázat'); a.href = '#';
     a.addEventListener('click', (e) => { e.preventDefault(); st.den = 'vcera'; kresli(); $('#prepinac').scrollIntoView({ block: 'start', behavior: 'smooth' }); });
     h.appendChild(a); p.appendChild(h);
+    { const tp = vz.filter((z) => z.tip), fo = vz.filter((z) => (z.pHome >= 0.5) === !!z.homeWin).length, to = tp.filter((z) => (z.homeWin ? z.home : z.away) === tipKdo(z)).length;
+      if (fo === vz.length && to === tp.length) { p.dataset.vse = '1'; const vv = el('p', 'vc-vse'); const f = el('span', 'fajf', '✓'); f.setAttribute('aria-hidden', 'true'); vv.appendChild(f); const gg = d.vcera.goly; vv.append(`${!gg || !gg.tipu || gg.vyslo === gg.tipu ? 'Vyšlo všechno' : 'Favoriti vyšli'} ${vz.length} z ${vz.length}`); p.appendChild(vv); } }   // app-v0.50: když vyjde všechno, říct to nahlas
     const ul = el('ul', 'vc-st'), li = (txt, val, cls) => { const x = el('li', '', txt + ' '); x.appendChild(el('b', cls || '', val)); ul.appendChild(x); };
     const tipy = vz.filter((z) => z.tip), tok = tipy.filter((z) => (z.homeWin ? z.home : z.away) === tipKdo(z)).length;
     if (!tipy.length) li('Tip', 'nebyl');
-    else if (tipy.length === 1) li('Tip', tok ? 'vyšel' : 'nevyšel', tok ? 'ok' : 'ko');
-    else li('Tipy', `${tok} z ${tipy.length}`, tok ? 'ok' : 'ko');
+    else if (tipy.length === 1) li('Tip', tok ? 'vyšel' : 'nevyšel', tok ? 'ok' : '');
+    else li('Tipy', `${tok} z ${tipy.length}`, tok * 2 >= tipy.length ? 'ok' : '');
     li('Favorit', `${vz.filter((z) => (z.pHome >= 0.5) === !!z.homeWin).length} z ${vz.length}`);
     const gv = d.vcera.goly; if (gv && gv.tipu) li('Góly', `${gv.vyslo} z ${gv.tipu}`, gv.vyslo * 2 >= gv.tipu ? 'ok' : '');   // app-v0.28
     p.appendChild(ul); vb.appendChild(p);
