@@ -4,7 +4,7 @@
 // Data: /data/dnes.json (generátor), účet a kredity: /api/*.php (server-v0.3).
 // Všechna data se vkládají přes textContent, nikdy jako HTML.
 'use strict';
-const VERZE = 'app-v0.53';
+const VERZE = 'app-v0.54';
 const PRAHA = 'Europe/Prague';
 const $ = (s) => document.querySelector(s);
 const st = { historie: [], data: null, ja: null, nabidka: [], baliky: {}, produkty: [], platbyZapnute: false, uvitaci: 3, rezim: 'register', cil: null, zvyrazni: null, den: null, zpet: null, nakup: null };
@@ -161,7 +161,7 @@ window.addEventListener('resize', () => { clearTimeout(dorovnejObrazovku.t); dor
 })();
 
 // app-v0.46 (web-gen-v5.3): v seznamu zápasů ukázat čas jen u prvního zápasu, který v tu dobu začíná
-// app-v0.53: erb týmu (stejný jako web-gen-v6.0 znak())
+// app-v0.54: erb týmu (stejný jako web-gen-v6.0 znak())
 function znakEl(t) {
   const c = BARVY[t] || '#2e6f86', r = parseInt(c.slice(1, 3), 16), g = parseInt(c.slice(3, 5), 16), b = parseInt(c.slice(5, 7), 16);
   const e = el('span', 'znak m' + ((0.299 * r + 0.587 * g + 0.114 * b) > 150 ? ' sv' : ''), t); e.style.setProperty('--c', c); e.style.setProperty('--c2', BARVY2[t] || '#0b1d2e'); e.setAttribute('aria-hidden', 'true'); return e;
@@ -186,7 +186,7 @@ function kresli() {
     vb.appendChild(w);
   }
   const vz = (d.vcera && d.vcera.zapasy) || [];
-  if (vz.length) {   // app-v0.53 (Petr 10. 12. 21:03): Včera jako vypsaný tiket – každý zápas na řádek, zelená fajfka / červený křížek
+  if (vz.length) {   // app-v0.54 (Petr 10. 12. 21:03): Včera jako vypsaný tiket – každý zápas na řádek, zelená fajfka / červený křížek
     const p = el('div', 'vcera tiket'), h = el('div', 'vc-h');
     const den = (!d.vcera.datum || d.vcera.datum === posunDen(dnesPraha(), -1)) ? 'včera' : denSlovy(d.vcera.datum);   // app-v0.32: o přestávce NHL datum
     const coZ = (z) => tipKdo(z) || (z.pHome >= 0.5 ? z.home : z.away), okZ = (z) => (z.homeWin ? z.home : z.away) === coZ(z);
@@ -363,7 +363,7 @@ function golyRadek(z, goly, zamekOk) {
   const b = balikNaDen(z.gameDate);
   const btn = el('button', 'lock'); btn.type = 'button';
   btn.innerHTML = ZAMEK;   // jen pevná ikona, žádná data
-  btn.appendChild(el('span', '', 'Tipy na góly'));
+  btn.appendChild(el('span', '', innerWidth <= 340 ? 'Góly' : 'Tipy na góly'));
   let text = 'Vyzkoušet zdarma';
   if (st.ja) text = st.ja.premium ? 'Zobrazit' : `Odemknout za ${b ? b.price_credits : 1} kr.`;
   btn.appendChild(el('span', 'go', text));
@@ -390,7 +390,7 @@ function obaPotvrzeni(z) { const b = z.brankari || {}; return b[z.home]?.stav ==
 function hlidejTlacitko(z) {
   if (hotovo(z) || hraje(z) || obaPotvrzeni(z)) return null;
   const on = !!st.ja?.hlidam?.includes(z.slug);
-  const b = el('button', 'hlidat' + (on ? ' on' : ''), on ? 'Hlídám brankáře, pošlu e-mail' : 'Upozornit na brankáře e-mailem'); b.type = 'button';
+  const b = el('button', 'hlidat' + (on ? ' on' : ''), on ? (innerWidth <= 340 ? 'Hlídám brankáře' : 'Hlídám brankáře, pošlu e-mail') : (innerWidth <= 340 ? 'Upozornit na brankáře' : 'Upozornit na brankáře e-mailem')); b.type = 'button';
   b.setAttribute('aria-pressed', on ? 'true' : 'false');
   b.addEventListener('click', () => hlidej(z, b));
   return b;

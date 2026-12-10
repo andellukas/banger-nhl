@@ -206,3 +206,10 @@ button.lock .go{margin-left:auto;color:var(--gold);font-weight:600;white-space:n
 
 /* app-v0.53: obrazovka Účet končí nad spodní lištou – patička začíná až pod ní (žádná useknutá patička na první obrazovce) */
 @media (max-width:719px){#v-ucet:not([hidden]){min-height:calc(100svh - 72px - env(safe-area-inset-bottom) - var(--hlava-v,70px) + 24px)}}
+
+/* app-v0.54: úzké telefony 320 px – zamčené góly a upozornění v jednom řádku */
+@media (max-width:340px){
+  .lock{gap:6px;padding-left:10px;padding-right:10px;font-size:13px}
+  .lock span:not(.go){flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .lock .go{flex:none;white-space:nowrap}
+}

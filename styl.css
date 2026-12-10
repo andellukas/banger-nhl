@@ -975,3 +975,11 @@ main{padding-bottom:28px}footer{margin-top:20px}
 .list>.m{padding-top:14px;padding-bottom:14px}
 .list>.m>.x{margin-top:8px;opacity:.9}
 .list>.m>.x .chip{font-size:13px;color:var(--sub)}
+
+/* web-gen-v6.14: úzké telefony (320 px, iPhone SE) – tabulka a zamčené góly bez useknutí */
+@media (max-width:340px){
+  .tab td,.tab th{padding-left:3px;padding-right:3px}
+  .tab .forma i:nth-child(-n+3){display:none}
+  .tab .forma i{width:18px}
+  .hero .lock span:not(.go){white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+}
