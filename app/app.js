@@ -4,7 +4,7 @@
 // Data: /data/dnes.json (generátor), účet a kredity: /api/*.php (server-v0.3).
 // Všechna data se vkládají přes textContent, nikdy jako HTML.
 'use strict';
-const VERZE = 'app-v0.51';
+const VERZE = 'app-v0.52';
 const PRAHA = 'Europe/Prague';
 const $ = (s) => document.querySelector(s);
 const st = { historie: [], data: null, ja: null, nabidka: [], baliky: {}, produkty: [], platbyZapnute: false, uvitaci: 3, rezim: 'register', cil: null, zvyrazni: null, den: null, zpet: null, nakup: null };
@@ -161,6 +161,11 @@ window.addEventListener('resize', () => { clearTimeout(dorovnejObrazovku.t); dor
 })();
 
 // app-v0.46 (web-gen-v5.3): v seznamu zápasů ukázat čas jen u prvního zápasu, který v tu dobu začíná
+// app-v0.52: erb týmu (stejný jako web-gen-v6.0 znak())
+function znakEl(t) {
+  const c = BARVY[t] || '#2e6f86', r = parseInt(c.slice(1, 3), 16), g = parseInt(c.slice(3, 5), 16), b = parseInt(c.slice(5, 7), 16);
+  const e = el('span', 'znak m' + ((0.299 * r + 0.587 * g + 0.114 * b) > 150 ? ' sv' : ''), t); e.style.setProperty('--c', c); e.style.setProperty('--c2', BARVY2[t] || '#0b1d2e'); e.setAttribute('aria-hidden', 'true'); return e;
+}
 function seskupCasy() {
   document.querySelectorAll('.list').forEach((l) => { let p = ''; l.querySelectorAll('.m').forEach((m) => { const t = m.querySelector('.t'); const x = t ? t.textContent : ''; m.classList.toggle('stejny-cas', !!x && x === p); p = x; }); });
 }
@@ -181,22 +186,27 @@ function kresli() {
     vb.appendChild(w);
   }
   const vz = (d.vcera && d.vcera.zapasy) || [];
-  if (vz.length) {   // app-v0.45: Včera jako kompaktní karta (nadpis + odkaz na jednom řádku, čísla ve štítcích), jako web-gen-v5.2
-    const p = el('div', 'vcera'), h = el('div', 'vc-h');
-    h.appendChild(el('span', 'k', (!d.vcera.datum || d.vcera.datum === posunDen(dnesPraha(), -1)) ? 'Včera' : denSlovy(d.vcera.datum)));   // app-v0.32: o přestávce NHL datum
-    const a = el('a', 'lnk', 'Ukázat'); a.href = '#';
+  if (vz.length) {   // app-v0.52 (Petr 10. 12. 21:03): Včera jako vypsaný tiket – každý zápas na řádek, zelená fajfka / červený křížek
+    const p = el('div', 'vcera tiket'), h = el('div', 'vc-h');
+    const den = (!d.vcera.datum || d.vcera.datum === posunDen(dnesPraha(), -1)) ? 'včera' : denSlovy(d.vcera.datum);   // app-v0.32: o přestávce NHL datum
+    const coZ = (z) => tipKdo(z) || (z.pHome >= 0.5 ? z.home : z.away), okZ = (z) => (z.homeWin ? z.home : z.away) === coZ(z);
+    const nok = vz.filter(okZ).length;
+    h.appendChild(el('span', 'k', `Tiket · ${den}`)); h.appendChild(el('span', 'souc' + (nok === vz.length ? ' ok' : ''), `${nok} z ${vz.length}`)); p.appendChild(h);
+    const tp = vz.filter((z) => z.tip), to = tp.filter(okZ).length, fo = vz.filter((z) => (z.pHome >= 0.5) === !!z.homeWin).length, gg = d.vcera.goly;
+    if (fo === vz.length && to === tp.length) { p.dataset.vse = '1'; const vv = el('p', 'vc-vse'); const f = el('span', 'fajf', '✓'); f.setAttribute('aria-hidden', 'true'); vv.appendChild(f); vv.append(`${!gg || !gg.tipu || gg.vyslo === gg.tipu ? 'Vyšlo všechno' : 'Favoriti vyšli'} ${vz.length} z ${vz.length}`); p.appendChild(vv); }
+    const ol = el('ol', 'tik');
+    [...vz].sort((x, y) => (x.start < y.start ? -1 : 1)).forEach((z) => {
+      const ok = okZ(z), co = coZ(z), li = el('li', ok ? 'ok' : 'ko');
+      const ik = el('span', 'ik', ok ? '✓' : '✕'); ik.setAttribute('aria-hidden', 'true'); li.appendChild(ik);
+      const tz = el('span', 'tz'); tz.appendChild(znakEl(co)); const tx = el('span'); tx.appendChild(el('b', '', `${z.awayShort} – ${z.homeShort}`)); tx.appendChild(el('small', '', `${z.tip ? 'tip' : 'favorit'} ${co === z.home ? z.homeShort : z.awayShort}`)); tz.appendChild(tx); li.appendChild(tz);
+      li.appendChild(el('b', 'sk num', `${z.awayScore}:${z.homeScore}`)); li.appendChild(el('span', 'vh', ok ? 'vyšel' : 'nevyšel'));
+      ol.appendChild(li);
+    });
+    p.appendChild(ol);
+    const pata = el('div', 'tik-pata'); pata.appendChild(el('span', '', gg && gg.tipu ? `Góly ${gg.vyslo} z ${gg.tipu}` : ''));
+    const a = el('a', 'lnk', 'Ukázat včerejšek'); a.href = '#';
     a.addEventListener('click', (e) => { e.preventDefault(); st.den = 'vcera'; kresli(); $('#prepinac').scrollIntoView({ block: 'start', behavior: 'smooth' }); });
-    h.appendChild(a); p.appendChild(h);
-    { const tp = vz.filter((z) => z.tip), fo = vz.filter((z) => (z.pHome >= 0.5) === !!z.homeWin).length, to = tp.filter((z) => (z.homeWin ? z.home : z.away) === tipKdo(z)).length;
-      if (fo === vz.length && to === tp.length) { p.dataset.vse = '1'; const vv = el('p', 'vc-vse'); const f = el('span', 'fajf', '✓'); f.setAttribute('aria-hidden', 'true'); vv.appendChild(f); const gg = d.vcera.goly; vv.append(`${!gg || !gg.tipu || gg.vyslo === gg.tipu ? 'Vyšlo všechno' : 'Favoriti vyšli'} ${vz.length} z ${vz.length}`); p.appendChild(vv); } }   // app-v0.51: když vyjde všechno, říct to nahlas
-    const ul = el('ul', 'vc-st'), li = (txt, val, cls) => { const x = el('li', '', txt + ' '); x.appendChild(el('b', cls || '', val)); ul.appendChild(x); };
-    const tipy = vz.filter((z) => z.tip), tok = tipy.filter((z) => (z.homeWin ? z.home : z.away) === tipKdo(z)).length;
-    if (!tipy.length) li('Tip', 'nebyl');
-    else if (tipy.length === 1) li('Tip', tok ? 'vyšel' : 'nevyšel', tok ? 'ok' : '');
-    else li('Tipy', `${tok} z ${tipy.length}`, tok * 2 >= tipy.length ? 'ok' : '');
-    li('Favorit', `${vz.filter((z) => (z.pHome >= 0.5) === !!z.homeWin).length} z ${vz.length}`);
-    const gv = d.vcera.goly; if (gv && gv.tipu) li('Góly', `${gv.vyslo} z ${gv.tipu}`, gv.vyslo * 2 >= gv.tipu ? 'ok' : '');   // app-v0.28
-    p.appendChild(ul); vb.appendChild(p);
+    pata.appendChild(a); p.appendChild(pata); vb.appendChild(p);
   }
   // tip dne
   const hb = $('#hero'); hb.textContent = '';

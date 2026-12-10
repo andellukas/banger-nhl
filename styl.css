@@ -882,3 +882,64 @@ main .list,main .faq{animation-delay:.14s}
 .f-odkazy a:nth-last-child(-n+1){border-bottom:0}
 footer p{margin-top:14px}
 main{padding-bottom:28px}footer{margin-top:20px}
+
+/* ============ web-gen-v6.5 + app-v0.52 (Petr 21:03) ============ */
+/* 1) Tip dne a všechny tipy zeleně (zelená se tipérům líbí); zlatá zůstává jen pro nákup */
+:root{--tip:#3fe08a;--tipbg:#0f2a1d;--tipline:#2f8f5c}
+.hero.s-tipem{border-color:var(--tipline)}
+.hero.s-tipem .kdy,.pruh-tip .k{color:var(--tip)}
+.duel.ta .bar .a,.duel.th .bar .h{background:linear-gradient(90deg,#2fbf73,var(--tip))!important}
+.duel.ta .an,.duel.ta .ap,.duel.th .hn,.duel.th .hp{color:var(--tip)}
+.hero.s-tipem{box-shadow:0 1px 0 #d4ffe630 inset,0 0 44px -6px #3fe08a33,0 24px 48px -12px #000c,0 8px 18px #0006!important;
+  background:radial-gradient(120% 140% at 100% 0%,#14432b99 0%,transparent 55%),linear-gradient(110deg,#0b2236f5,#06162af8 60%),url(./obrazky/stadium-ice.webp) center/cover}
+.hero.s-tipem::after,.pruh-tip::after{background:linear-gradient(155deg,#d4ffe6 0%,#3fe08aaa 20%,#1d4a3344 50%,#1d4a3322 70%,#8ff0bb88 100%)!important}
+.hero.s-tipem>.lnk{border-color:#3fe08a66;background:#0f2a1dcc;color:var(--tip)}
+.pruh-tip{background:radial-gradient(120% 160% at 100% 0%,#14432b99 0%,transparent 60%),#0b1d2ef2;box-shadow:inset 0 1px 1px #d4ffe640,0 0 14px #3fe08a22}
+.list>.m.s-tipem{background:linear-gradient(90deg,#3fe08a1c,transparent 70%);box-shadow:inset 3px 0 0 var(--tip)}
+.m>.tip{color:var(--tip)}
+.fakta>div.zl::after{background:linear-gradient(155deg,#d4ffe6,#3fe08aaa 20%,#1d4a3344 55%,#8ff0bb88)}
+.fakta .zl .k,.fakta .zl b,.kurz-zlaty,.udaje dd b.kurz-zlaty{color:var(--tip)}
+
+/* 2) Včera jako vypsaný tiket s perforací */
+.vcera.tiket{padding:14px 16px 12px;border-radius:var(--rad);background:linear-gradient(180deg,#10263a,#0b1c2c)!important;margin-top:18px}
+.vcera.tiket .vc-h{padding-bottom:10px;border-bottom:1px dashed #6fa8bf55}
+.vcera.tiket .vc-h .k{color:var(--ice)}
+.tiket .souc{font-weight:850;font-stretch:80%;font-size:22px;color:var(--text)}
+.tiket .souc.ok{color:var(--tip)}
+.tik{list-style:none;margin:0;padding:4px 0 0}
+.tik li{display:grid;grid-template-columns:26px 1fr auto;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--hair)}
+.tik li:last-child{border-bottom:0}
+.tik .ik{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;font-weight:900;font-size:15px}
+.tik li.ok .ik{background:var(--tip);color:#06140c;box-shadow:0 0 12px #3fe08a55}
+.tik li.ko .ik{background:#3a1416;color:#ff8a8a;border:1px solid #ff8a8a66}
+.tik .tz{display:flex;align-items:center;gap:10px;min-width:0}
+.tik .tz>span:last-child{display:grid;line-height:1.25;min-width:0}
+.tik .tz b{font-size:15px;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tik .tz small{font-size:13px;color:var(--sub)}
+.tik .sk{font-size:18px;font-weight:850;font-stretch:80%;color:var(--text)}
+.tik li.ko .tz b,.tik li.ko .sk{color:var(--sub)}
+.tik-pata{display:flex;justify-content:space-between;align-items:center;margin-top:6px;padding-top:8px;border-top:1px dashed #6fa8bf55;font-size:14px;color:var(--sub)}
+.tik-pata .lnk{display:inline-flex;align-items:center;min-height:44px}
+.vcera.tiket[data-vse] .vc-vse{margin:10px 0 2px}
+/* perforace po stranách tiketu */
+.vcera.tiket::before{content:"";position:absolute;left:-1px;right:-1px;top:52px;height:14px;pointer-events:none;
+  background:radial-gradient(circle at 0 50%,var(--bg,#06131f) 6px,transparent 7px),radial-gradient(circle at 100% 50%,var(--bg,#06131f) 6px,transparent 7px)}
+.legenda{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tik-pata .lnk{background:none}
+.tik-pata .lnk::after{content:"";width:7px;height:7px;margin-left:8px;border-right:2px solid currentColor;border-top:2px solid currentColor;transform:rotate(45deg);display:inline-block}
+
+/* 3) seznam zápasů jako výsledková tabule (Petr: „celý sloupec zápasů vyladit“):
+   čas vlevo, pod sebou hosté a domácí s erbem a šancí, favorit bíle tučně, tip zeleně */
+.list>.m{grid-template-columns:54px 1fr;grid-template-areas:"t d" "t s" "t x";gap:2px 10px;align-items:start;padding:12px 16px 12px 14px}
+.list>.m>.t{grid-area:t;align-self:center;display:block;white-space:normal;line-height:1.15;font-size:13px;color:var(--mute);text-align:left}
+.list>.m.stejny-cas>.t{display:block;visibility:hidden}
+.list>.m>.tip,.list>.m>.ok,.list>.m>.ko,.list>.m>.muj-stitek{grid-area:s;justify-self:start;text-align:left;font-size:13px;margin-top:2px}
+.list>.m>.x{grid-area:x;margin-top:4px}
+.list>.m .duel:not(.velky){display:grid;grid-template-columns:1fr auto;grid-template-areas:"an ap" "hn hp";gap:4px 12px;align-items:center}
+.list>.m .duel:not(.velky) .bar{display:none}
+.list>.m .duel:not(.velky) .an,.list>.m .duel:not(.velky) .hn{display:flex;align-items:center;gap:10px;justify-self:stretch;text-align:left;font-size:16px;color:var(--sub);font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.list>.m .duel:not(.velky) .hn{flex-direction:row-reverse;justify-content:flex-end}
+.list>.m .duel:not(.velky) .ap,.list>.m .duel:not(.velky) .hp{text-align:right;font-size:16px;color:var(--sub);font-weight:600;font-variant-numeric:tabular-nums}
+.list>.m .duel.af:not(.velky) .an,.list>.m .duel.af:not(.velky) .ap,.list>.m .duel.hf:not(.velky) .hn,.list>.m .duel.hf:not(.velky) .hp{color:#fff;font-weight:750}
+.list>.m .duel.ta:not(.velky) .an,.list>.m .duel.ta:not(.velky) .ap,.list>.m .duel.th:not(.velky) .hn,.list>.m .duel.th:not(.velky) .hp{color:var(--tip);font-weight:800}
+.list>.m .duel:not(.velky) .sw{width:18px;height:21px;margin:0;flex:none}
