@@ -356,7 +356,7 @@ body{background:radial-gradient(ellipse at 12% 6%,#27648340,transparent 28%),rad
 .stat5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:12px 0 0}
 .stat5>div{display:flex;flex-direction:column-reverse;align-items:center;justify-content:flex-end;gap:2px;padding:12px 4px;border:1px solid var(--line);border-radius:10px;background:#ffffff08;text-align:center}
 .stat5 dd{margin:0;font-size:22px;font-weight:700;color:var(--text);line-height:1.1;white-space:nowrap}
-.stat5 dt{font-size:12px;color:var(--sub);line-height:1.2}
+.stat5 dt{font-size:13px;color:var(--sub);line-height:1.2}
 @media (max-width:359px){.stat5 dd{font-size:18px}}
 .stat5 dd small{font-size:.6em;margin-left:1px}
 .stat5 dd{font-size:clamp(17px,5.4vw,22px)}
@@ -366,3 +366,27 @@ body{background:radial-gradient(ellipse at 12% 6%,#27648340,transparent 28%),rad
 }
 .stat5 dd.dlouhe{font-size:clamp(14px,4.4vw,20px)}
 .stat5.tri{grid-template-columns:repeat(3,minmax(0,1fr))}
+
+/* ============ PRVNÍ OBRAZOVKA NA MOBILU (web-gen-v3.5, Lukáš 10. 12.) ============
+   Celý Tip dne musí být vidět bez posouvání i na malém telefonu (360 × 640). Jen mobil, počítač beze změny. */
+@media (max-width:719px){
+  main{padding-top:16px}
+  .lead-h{font-size:27px;line-height:1.08}
+  .lead-p{margin-top:6px;font-size:15px;line-height:1.45}
+  .hero{margin-top:14px;padding:12px 14px 10px;border-radius:14px}
+  .hero .kdy{font-size:14px}
+  .hero .hl{margin:2px 0 10px;font-size:clamp(25px,7.4vw,32px);line-height:1.02}
+  .duel.velky{gap:4px 8px}
+  .duel.velky .an,.duel.velky .hn{font-size:16px}
+  .duel.velky .ap,.duel.velky .hp{font-size:16px}
+  .duel.velky.ta .ap,.duel.velky.th .hp,.duel.velky.af:not(.ta):not(.th) .ap,.duel.velky.hf:not(.ta):not(.th) .hp{font-size:26px}
+  .duel.velky .bar{height:8px}
+  .hero .why{margin-top:8px;font-size:15px;line-height:1.4}
+  .hero .x{margin-top:6px}
+  .hero>.lnk{min-height:40px;margin-top:2px}
+  .hero .lock,.hero button.lock{margin-top:10px;min-height:44px}
+}
+/* plochy na klepnutí aspoň 44 px (web-gen-v3.5, měření samozřejmostí 10. 12.) */
+.logo{display:inline-flex;align-items:center;min-height:44px}
+.btn-app{min-height:44px}
+.gk-zapas>a{display:flex;align-items:center;min-height:44px;margin-bottom:2px}

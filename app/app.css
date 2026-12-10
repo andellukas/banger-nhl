@@ -150,3 +150,11 @@ button.lock .go{margin-left:auto;color:var(--gold);font-weight:600;white-space:n
 .btn-gold.maly2{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;font-size:15px;margin-top:10px}
 #uvitani p{margin:0}
 .ucet-info .row small{display:block;font-size:12px;margin-top:2px}
+
+/* první obrazovka na mobilu: Tip dne celý nad spodní lištou (app-v0.34, Lukáš 10. 12.) */
+@media (max-width:719px){
+  #v-zapasy .lead-p{display:none}
+  .hero button.lock,.hero .hlidat{min-height:42px;margin-top:8px;padding-top:0;padding-bottom:0}
+}
+.duel-a{min-height:44px;display:flex;align-items:center}
+.duel-a .duel{width:100%}

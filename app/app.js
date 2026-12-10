@@ -291,7 +291,7 @@ function obaPotvrzeni(z) { const b = z.brankari || {}; return b[z.home]?.stav ==
 function hlidejTlacitko(z) {
   if (hotovo(z) || hraje(z) || obaPotvrzeni(z)) return null;
   const on = !!st.ja?.hlidam?.includes(z.slug);
-  const b = el('button', 'hlidat' + (on ? ' on' : ''), on ? 'Hlídám brankáře, pošlu e-mail' : 'Dát vědět e-mailem, až se potvrdí brankáři'); b.type = 'button';
+  const b = el('button', 'hlidat' + (on ? ' on' : ''), on ? 'Hlídám brankáře, pošlu e-mail' : 'Upozornit na brankáře e-mailem'); b.type = 'button';
   b.setAttribute('aria-pressed', on ? 'true' : 'false');
   b.addEventListener('click', () => hlidej(z, b));
   return b;
