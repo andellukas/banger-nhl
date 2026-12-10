@@ -4,7 +4,7 @@
 // Data: /data/dnes.json (generátor), účet a kredity: /api/*.php (server-v0.3).
 // Všechna data se vkládají přes textContent, nikdy jako HTML.
 'use strict';
-const VERZE = 'app-v0.52';
+const VERZE = 'app-v0.53';
 const PRAHA = 'Europe/Prague';
 const $ = (s) => document.querySelector(s);
 const st = { historie: [], data: null, ja: null, nabidka: [], baliky: {}, produkty: [], platbyZapnute: false, uvitaci: 3, rezim: 'register', cil: null, zvyrazni: null, den: null, zpet: null, nakup: null };
@@ -161,7 +161,7 @@ window.addEventListener('resize', () => { clearTimeout(dorovnejObrazovku.t); dor
 })();
 
 // app-v0.46 (web-gen-v5.3): v seznamu zápasů ukázat čas jen u prvního zápasu, který v tu dobu začíná
-// app-v0.52: erb týmu (stejný jako web-gen-v6.0 znak())
+// app-v0.53: erb týmu (stejný jako web-gen-v6.0 znak())
 function znakEl(t) {
   const c = BARVY[t] || '#2e6f86', r = parseInt(c.slice(1, 3), 16), g = parseInt(c.slice(3, 5), 16), b = parseInt(c.slice(5, 7), 16);
   const e = el('span', 'znak m' + ((0.299 * r + 0.587 * g + 0.114 * b) > 150 ? ' sv' : ''), t); e.style.setProperty('--c', c); e.style.setProperty('--c2', BARVY2[t] || '#0b1d2e'); e.setAttribute('aria-hidden', 'true'); return e;
@@ -186,7 +186,7 @@ function kresli() {
     vb.appendChild(w);
   }
   const vz = (d.vcera && d.vcera.zapasy) || [];
-  if (vz.length) {   // app-v0.52 (Petr 10. 12. 21:03): Včera jako vypsaný tiket – každý zápas na řádek, zelená fajfka / červený křížek
+  if (vz.length) {   // app-v0.53 (Petr 10. 12. 21:03): Včera jako vypsaný tiket – každý zápas na řádek, zelená fajfka / červený křížek
     const p = el('div', 'vcera tiket'), h = el('div', 'vc-h');
     const den = (!d.vcera.datum || d.vcera.datum === posunDen(dnesPraha(), -1)) ? 'včera' : denSlovy(d.vcera.datum);   // app-v0.32: o přestávce NHL datum
     const coZ = (z) => tipKdo(z) || (z.pHome >= 0.5 ? z.home : z.away), okZ = (z) => (z.homeWin ? z.home : z.away) === coZ(z);
