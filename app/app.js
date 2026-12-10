@@ -89,7 +89,53 @@ function kdyAkt(iso) {
   return `${p.day}. ${p.month}. ${['2','3','4','12','13','14'].includes(p.hour) ? 've' : 'v'} ${p.hour}:${p.minute}`;   // app-v0.19: „ve 3:30“
 }
 
+// ---------- chování jako aplikace (app-v0.38, Lukáš 10. 12.) ----------
+// 1) první obrazovka končí přesně nad spodní lištou, žádný useknutý řádek
+function dorovnejObrazovku() {
+  const hero = document.querySelector('#hero .hero'), vcera = document.querySelector('#vcera .vcera'), dalsi = document.querySelector('#v-zapasy .legenda');
+  [hero, vcera, dalsi].forEach((e) => { if (e) e.style.marginTop = ''; });
+  if (!window.matchMedia('(max-width:719px)').matches || !hero || window.scrollY > 40 || $('#v-zapasy').hidden) return;
+  const lis = document.querySelector('.tabbar'), dno = lis && getComputedStyle(lis).display !== 'none' ? lis.getBoundingClientRect().top : innerHeight;
+  const konec = vcera || hero, dole = konec.getBoundingClientRect().bottom;
+  if (vcera && dole > dno - 8) { vcera.style.marginTop = Math.max(0, dno - hero.getBoundingClientRect().bottom) + 24 + 'px'; return; }
+  const volno = dno - dole - 12;
+  if (dalsi) dalsi.style.marginTop = Math.max(40, dno - dole + 24) + 'px';   // další obsah vždy až pod lištou
+  if (volno <= 0) return;
+  hero.style.marginTop = (parseFloat(getComputedStyle(hero).marginTop) + volno / 2) + 'px';
+  if (vcera) vcera.style.marginTop = (parseFloat(getComputedStyle(vcera).marginTop) + volno / 2) + 'px';
+  if (dalsi) dalsi.style.marginTop = '40px';
+}
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => dorovnejObrazovku());
+window.addEventListener('resize', () => { clearTimeout(dorovnejObrazovku.t); dorovnejObrazovku.t = setTimeout(dorovnejObrazovku, 150); });
+// 2) přejetí prstem po zápasech přepne Včera / Dnes / Zítra, seznam jede s prstem
+(function prejeti() {
+  let x0 = 0, y0 = 0, dx = 0, sled = false, roz = false;
+  const klid = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.addEventListener('touchstart', (e) => {
+    const t = e.target.closest && e.target.closest('#dny, #prepinac');
+    if (!t || e.touches.length !== 1 || $('#v-zapasy').hidden) { sled = false; return; }
+    x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; dx = 0; sled = true; roz = false; $('#dny').style.transition = '';
+  }, { passive: true });
+  document.addEventListener('touchmove', (e) => {
+    if (!sled) return;
+    const mx = e.touches[0].clientX - x0, my = e.touches[0].clientY - y0;
+    if (!roz) { if (Math.abs(mx) < 10 && Math.abs(my) < 10) return; roz = true; if (Math.abs(mx) < Math.abs(my) * 1.5) { sled = false; return; } }
+    dx = mx; if (!klid) $('#dny').style.transform = `translateX(${dx * 0.5}px)`;
+  }, { passive: true });
+  document.addEventListener('touchend', () => {
+    if (!sled || !roz) return; sled = false;
+    const tl = [...document.querySelectorAll('#prepinac button')], i = tl.findIndex((b) => b.getAttribute('aria-selected') === 'true');
+    const cil = dx < -70 ? i + 1 : dx > 70 ? i - 1 : -1, d = $('#dny');
+    if (cil >= 0 && cil < tl.length) {
+      tl[cil].click();
+      if (!klid) { d.style.transition = ''; d.style.transform = `translateX(${dx < 0 ? 40 : -40}px)`; d.style.opacity = '0';
+        requestAnimationFrame(() => requestAnimationFrame(() => { d.style.transition = 'transform .2s ease-out, opacity .2s ease-out'; d.style.transform = ''; d.style.opacity = ''; })); }
+    } else { d.style.transition = 'transform .2s ease-out'; d.style.transform = ''; }
+  });
+})();
+
 function kresli() {
+  requestAnimationFrame(() => requestAnimationFrame(dorovnejObrazovku));   // app-v0.38: po každém vykreslení dorovnat první obrazovku
   const d = st.data; if (!d) return;
   // app-v0.29: bez dat (žádné připojení) jen jedna jasná zpráva, ne „zpožďují se“ + „nehraje se“ zároveň
   ['#vcera', '#hero', '#dny', '#prepinac'].forEach((x) => { const e = $(x); if (e) e.hidden = !!d.nenacteno; });

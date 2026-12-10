@@ -358,7 +358,7 @@ body{background:radial-gradient(ellipse at 12% 6%,#27648340,transparent 28%),rad
 .stat5 dd{margin:0;font-size:22px;font-weight:700;color:var(--text);line-height:1.1;white-space:nowrap}
 .stat5 dt{font-size:13px;color:var(--sub);line-height:1.2}
 @media (max-width:359px){.stat5 dd{font-size:18px}}
-.stat5 dd small{font-size:.6em;margin-left:1px}
+.stat5 dd small{font-size:max(.6em,13px);margin-left:1px}
 .stat5 dd{font-size:clamp(17px,5.4vw,22px)}
 @media (min-width:1000px){
   .bok .co-dal{margin-top:0;padding:18px;border:1px solid var(--v2-edge,var(--line));border-radius:13px;background:#ffffff06}
