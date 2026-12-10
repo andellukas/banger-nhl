@@ -4,7 +4,7 @@
 // Data: /data/dnes.json (generátor), účet a kredity: /api/*.php (server-v0.3).
 // Všechna data se vkládají přes textContent, nikdy jako HTML.
 'use strict';
-const VERZE = 'app-v0.46';
+const VERZE = 'app-v0.47';
 const PRAHA = 'Europe/Prague';
 const $ = (s) => document.querySelector(s);
 const st = { historie: [], data: null, ja: null, nabidka: [], baliky: {}, produkty: [], platbyZapnute: false, uvitaci: 3, rezim: 'register', cil: null, zvyrazni: null, den: null, zpet: null, nakup: null };
@@ -460,8 +460,11 @@ async function nactiProdukty() {
     const d = el('div', 'plan' + (p.plan === 'mesic' ? ' doporuc' : ''));
     if (PLANY[p.plan]) d.appendChild(el('span', 'stit', PLANY[p.plan]));
     d.appendChild(el('b', '', p.title));
-    d.appendChild(el('span', 'c num', (p.price_czk > 0 ? `${p.price_czk.toLocaleString('cs-CZ')} Kč` : 'cenu doplníme') + (p.monthly ? ' měsíčně' : '')
-      + (p.plan === 'sezona' && p.price_czk > 0 ? `, vychází na ${Math.round(p.price_czk / 8).toLocaleString('cs-CZ')} Kč měsíčně` : '')));   // ukotvení ceny (kritika D2), sezóna ≈ 8 měsíců
+    // app-v0.47: cena velkým písmem (dřív drobný šedý text), období malé vedle, ukotvení ceny na dalším řádku
+    const c = el('span', 'c num', p.price_czk > 0 ? `${p.price_czk.toLocaleString('cs-CZ')} Kč` : 'cenu doplníme');
+    if (p.monthly) c.appendChild(el('small', '', ' měsíčně'));
+    d.appendChild(c);
+    if (p.plan === 'sezona' && p.price_czk > 0) d.appendChild(el('span', 'ukotv', `vychází na ${Math.round(p.price_czk / 8).toLocaleString('cs-CZ')} Kč měsíčně`));   // ukotvení ceny (kritika D2), sezóna ≈ 8 měsíců
     const btn = el('button', p.plan === 'mesic' ? 'btn-gold maly' : 'btn-line', 'Koupit'); btn.type = 'button';   // app-v0.21: doporučený plán zlatě (zlatá = nákup)
     btn.disabled = !(p.price_czk > 0 && st.platbyZapnute);
     btn.addEventListener('click', () => zaplat(p.product));
