@@ -444,3 +444,88 @@ footer{padding-bottom:calc(48px + env(safe-area-inset-bottom))}
   background:linear-gradient(110deg,#0b2236e6,#06162af0);color:var(--text);font-weight:600;font-size:15px}
 .zap-nav a small{color:var(--sub);font-weight:400;font-size:13px}
 .zap-nav a[rel=next]{text-align:right}
+
+/* ============ web-gen-v4.3: barevná hierarchie podstránek (Lukáš 10. 12. 16:37) ============
+   zelená = dobré / vyšlo, červená = prohra, zlatá = tip, ledová = Čech / brankář. Jeden výrazný souhrn nahoře. */
+.souhrn{margin-top:18px;padding:16px 18px 16px;border:1px solid #6fd3ec;border-radius:16px;
+  background:radial-gradient(120% 140% at 100% 0%,#1d5a7366 0%,transparent 55%),linear-gradient(110deg,#0b2236f5,#06162af8 60%),url(./obrazky/stadium-ice.webp) center/cover;
+  box-shadow:inset 0 1px 1px #e1fbff80,0 0 14px #6fd3ec22,0 8px 20px #0007}
+.souhrn .kdy{margin:0;color:var(--ice);font-size:14px;font-weight:600}
+.souhrn .velke{margin:2px 0 0;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.souhrn .velke b{font-size:44px;line-height:1;font-weight:800;font-stretch:115%;color:var(--text);text-shadow:0 2px 6px #000}
+.souhrn .velke span{font-size:19px;font-weight:700;color:var(--text)}
+.souhrn .pruh{display:block;height:10px;margin:12px 0 2px;border-radius:5px;background:#ffffff1f;overflow:hidden}
+.souhrn .pruh i{display:block;height:100%;width:var(--v);min-width:6px;border-radius:5px;background:var(--green)}
+.souhrn .stitky{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.souhrn .stitky li{padding:5px 10px;border-radius:999px;border:1px solid var(--line2);background:#0b1d2ecc;color:var(--body);font-size:14px;font-weight:600}
+.souhrn .stitky li.led{border-color:#6fd3ec;color:var(--ice);background:#0e2c3ecc}
+.souhrn .stitky li.ok{border-color:var(--greenline);color:var(--green);background:var(--greenbg)}
+.souhrn .vys{margin:12px 0 0;color:var(--sub);font-size:14px;line-height:1.45}
+
+.pill{display:inline-flex;align-items:center;padding:2px 9px;border-radius:999px;font-size:13px;font-weight:700;line-height:1.5;white-space:nowrap;vertical-align:2px;
+  border:1px solid var(--line2);color:var(--sub);background:#0b1d2e}
+.pill.ok{border-color:var(--greenline);color:var(--green);background:var(--greenbg)}
+.pill.ko{border-color:#6b3434;color:var(--red);background:#2a1111}
+.pill.led{border-color:#4c9fb6;color:var(--ice);background:#0e2c3e}
+.pill.sed{color:var(--mute)}
+.pill.ok::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--green);margin-right:6px}
+
+/* řádky s barevným proužkem vlevo */
+.row.vysl.ok,.rows .row.s-tipem.ok{border-color:var(--greenline);box-shadow:inset 4px 0 0 var(--green),0 2px 5px #0005}
+.row.vysl.ko,.rows .row.s-tipem.ko{border-color:#5a2e33;box-shadow:inset 4px 0 0 var(--red),0 2px 5px #0005}
+.row.vysl{padding-left:16px}
+.row.vysl .pr{display:flex;flex-direction:column;align-items:flex-end;gap:2px}
+.row.vysl .sub .pill{margin-right:4px}
+.row.cech{box-shadow:inset 4px 0 0 #2e6f86,0 2px 5px #0005;padding-left:16px}
+.row.cech.brankar{box-shadow:inset 4px 0 0 var(--ice),0 2px 5px #0005}
+.row .sub b{color:var(--body);font-weight:600}
+.row .pr b.s-hi{color:var(--green)}
+.row .pr b.s-lo{color:var(--mute)}
+.row .hl2 .pill{margin-left:6px}
+
+/* výsledky: dlaždice v barvě */
+.stat5.barvy>div.ok dd{color:var(--green)}
+.stat5.barvy>div.ko dd{color:var(--red)}
+.stat5.barvy>div.ok{border-color:var(--greenline)}
+.stat5.barvy>div.ko{border-color:#5a2e33}
+.text.mala{font-size:14px;color:var(--sub)}
+
+/* brankáři */
+.gk-zapas>a{display:flex;align-items:center;gap:10px}
+.cas-pill{display:inline-flex;align-items:center;padding:2px 8px;border-radius:8px;background:#0e2c3e;border:1px solid #2e6f86;color:var(--ice);font-size:13px;font-weight:700;white-space:nowrap}
+.gk li{align-items:center;padding:4px 0}
+.gk li b{color:var(--text);font-weight:600}
+.gk li.cech b{color:var(--ice)}
+.gk li .pill{flex:none}
+
+/* sbalené sekce (zítřek, všichni Češi) */
+.sbal{margin-top:26px;border:1px solid var(--v2-row);border-radius:12px;background:#0b1d2e99}
+.sbal>summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;padding:0 14px;font-weight:700;font-size:17px}
+.sbal>summary::-webkit-details-marker{display:none}
+.sbal>summary .meta{margin-left:auto;color:var(--mute);font-size:14px;font-weight:500}
+.sbal>summary::after{content:"+";color:var(--ice);font-size:22px;font-weight:400;line-height:1}
+.sbal[open]>summary::after{content:"−"}
+.sbal[open]{padding-bottom:10px}
+.sbal>.rows,.sbal>.seznam,.sbal>.gk-zapas{margin:0 10px}
+.sbal>.gk-zapas+.gk-zapas{margin-top:8px}
+
+/* jak to funguje: 4 kroky a příklad favorit × outsider */
+.kroky{list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.kroky li{display:grid;gap:4px;padding:12px;border:1px solid var(--v2-row);border-radius:12px;background:linear-gradient(110deg,#0b2236e6,#06162af0)}
+.kroky .cis{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:#0e2c3e;border:1px solid #4c9fb6;color:var(--ice);font-weight:800;font-size:14px}
+.kroky b{color:var(--text);font-size:16px}
+.kroky li>span:last-child{color:var(--sub);font-size:14px;line-height:1.4}
+.priklad{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+.priklad>div{display:grid;gap:4px;padding:12px;border-radius:12px;border:1px solid}
+.priklad>div span:first-child{color:var(--text);font-weight:700;font-size:15px}
+.priklad>div span{color:var(--sub);font-size:14px;line-height:1.35}
+.priklad>div b{font-size:26px;font-weight:800;margin-top:4px}
+.priklad>.ko{border-color:#5a2e33;background:#2a111166}.priklad>.ko b{color:var(--red)}
+.priklad>.ok{border-color:var(--greenline);background:var(--greenbg)}.priklad>.ok b{color:var(--green)}
+.gk li{justify-content:flex-start}
+.gk li>span:first-child{flex:1}
+.gk-zapas{padding-top:10px;padding-bottom:10px}
+.gk{gap:2px}
+.row.vysl.ok,.row.vysl.ko{color:inherit;font-weight:inherit}
+.row.vysl .hl2{color:var(--text)}
+.row.vysl .pr{gap:4px}

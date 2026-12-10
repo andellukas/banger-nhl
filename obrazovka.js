@@ -22,13 +22,11 @@
     if (dalsi) dalsi.style.marginTop = '';
     if (!mobil() || !hero || !vcera || !lead || !main || window.scrollY > 40) return;   // jen úvod (má řádek Včera), podstránky nechat přirozeně
     var vh = window.innerHeight, y = window.scrollY, r = function (e) { return e.getBoundingClientRect(); };
-    var dole = r(vcera).bottom + y;
-    if (dole > vh - 8) {                      // „Včera“ se nevejde celé → celé až pod okraj
-      vcera.style.marginTop = Math.max(0, vh - (r(hero).bottom + y)) + 24 + 'px';
-      return;
-    }
-    if (dalsi) dalsi.style.marginTop = '40px';
-    var volno = vh - dole - DOLE;             // místo do spodního okraje (dole nechat stejný okraj jako po stranách)
+    // „Včera“ se nevejde celé → celé až pod okraj a místo se rozdělí jen mezi nadpis a box (žádná prázdná plocha pod boxem)
+    var vejde = r(vcera).bottom + y <= vh - 8, konec = vejde ? vcera : hero;
+    var volno = vh - (r(konec).bottom + y) - DOLE;   // místo do spodního okraje (dole stejný okraj jako po stranách)
+    if (!vejde) vcera.style.marginTop = Math.max(0, vh - (r(hero).bottom + y)) + 24 + 'px';
+    else if (dalsi) dalsi.style.marginTop = '40px';
     if (volno <= 0) return;
     var cs = function (e, k) { return parseFloat(getComputedStyle(e)[k]) || 0; };
     // a) box se nadechne: nejvýš BOX_MAX, nejvýš třetina volného místa
@@ -40,29 +38,32 @@
       { k: 'hero', v: r(hero).top - r(lead).bottom },
       { k: 'vcera', v: r(vcera).top - r(hero).bottom }
     ];
+    if (!vejde) m.pop();
+    var n = m.length;
     var cil = Math.max.apply(null, m.map(function (x) { return x.v; }));
     var potreba = m.reduce(function (s, x) { return s + (cil - x.v); }, 0);
     if (potreba > volno) {                    // nestačí na srovnání s největší → najít společnou hladinu
       var serazene = m.map(function (x) { return x.v; }).sort(function (p, q) { return p - q; }), zbyva = volno, i = 0;
       cil = serazene[0];
-      for (i = 0; i < 3; i++) {
-        var dalsiH = i < 2 ? serazene[i + 1] : Infinity, krok = Math.min(dalsiH - cil, zbyva / (i + 1));
+      for (i = 0; i < n; i++) {
+        var dalsiH = i < n - 1 ? serazene[i + 1] : Infinity, krok = Math.min(dalsiH - cil, zbyva / (i + 1));
         cil += krok; zbyva -= krok * (i + 1); if (zbyva <= 0.5) break;
       }
       volno = 0;
     } else {
       volno -= potreba;
-      var nahoru = Math.min(volno / 3, Math.max(0, MEZ_MAX - cil)); cil += nahoru; volno -= nahoru * 3;
+      var nahoru = Math.min(volno / n, Math.max(0, MEZ_MAX - cil)); cil += nahoru; volno -= nahoru * n;
       if (volno > 0) {                        // c) velký displej: box nejvýš o dalších BOX_MAX, zbytek rovnoměrně do všech tří mezer
-        var navic = Math.min(BOX_MAX, volno / 2); box += navic; volno -= navic; cil += volno / 3; volno = 0;
+        var navic = Math.min(BOX_MAX, volno / 2); box += navic; volno -= navic; cil += volno / n; volno = 0;
       }
     }
     var pridej = function (x) { return Math.max(0, cil - x.v); };
     main.style.paddingTop = cs(main, 'paddingTop') + pridej(m[0]) + 'px';
     hero.style.marginTop = cs(hero, 'marginTop') + pridej(m[1]) + 'px';
-    vcera.style.marginTop = cs(vcera, 'marginTop') + pridej(m[2]) + 'px';
+    if (vejde) vcera.style.marginTop = cs(vcera, 'marginTop') + pridej(m[2]) + 'px';
     hero.style.paddingTop = cs(hero, 'paddingTop') + box / 2 + 'px';
     hero.style.paddingBottom = cs(hero, 'paddingBottom') + box / 2 + 'px';
+    if (!vejde) vcera.style.marginTop = Math.max(0, vh - (r(hero).bottom + y)) + 24 + 'px';   // po nadechnutí boxu znovu
   }
   window.addEventListener('load', dorovnej);
   window.addEventListener('resize', function () { clearTimeout(dorovnej.t); dorovnej.t = setTimeout(dorovnej, 150); });
