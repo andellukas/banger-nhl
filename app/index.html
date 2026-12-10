@@ -10,11 +10,11 @@
 <link rel="icon" href="../app/ikona-192.png">
 <link rel="apple-touch-icon" href="../app/ikona-192.png">
 <link rel="preload" href="../fonty/archivo-v2-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../styl.css?v=app-v0.34">
-<link rel="stylesheet" href="../app/app.css?v=app-v0.34">
+<link rel="stylesheet" href="../styl.css?v=app-v0.35">
+<link rel="stylesheet" href="../app/app.css?v=app-v0.35">
 </head>
 <body class="sirsi">
-<!-- BANGER aplikace app-v0.34 – vzhled a texty stejné jako web (web-gen-v1.5), kritika v2 v docs/UX_KRITIKA.md -->
+<!-- BANGER aplikace app-v0.35 – vzhled a texty stejné jako web (web-gen-v1.5), kritika v2 v docs/UX_KRITIKA.md -->
 <header class="hdr"><div class="wrap top">
  <a href="../app/index.html" class="logo" aria-label="BANGER, tipy na NHL – aplikace">BANGER <span>tipy na NHL</span></a>
  <nav class="menu" aria-label="Hlavní menu">
@@ -69,7 +69,7 @@
  <div id="prihlasen" hidden>
   <div class="tile ucet-info">
    <div class="row"><span>E-mail</span><b id="uEmail"></b></div>
-   <div class="row"><span>Kredit <small class="sub">(1 kredit = tipy na góly na jeden večer)</small></span><b class="num" id="uKredit">0</b></div>
+   <div class="row"><span>Tipy na góly zbývají na</span><b class="num" id="uKredit">0 večerů</b></div>
    <div class="row"><span>Premium</span><b id="uPremium">ne</b></div>
   </div>
   <label class="prepinac tile" for="tipEmail"><input type="checkbox" id="tipEmail"><span><b>Tip dne e-mailem</b><small>Zdarma. Odpoledne v den zápasu, nejvýš jeden e-mail denně. Odhlásíš se jedním klepnutím.</small></span></label>
@@ -82,7 +82,7 @@
  </div>
  <form class="tile form" id="loginForm">
   <div class="tabs2"><button type="button" data-rezim="register" class="on">Nový účet</button><button type="button" data-rezim="login">Přihlásit</button></div>
-  <p class="zprava" id="loginUvod">Po registraci dostaneš <b id="uvitaciKredity">3</b> kredity zdarma na tipy na góly. Bez karty.</p>
+  <p class="zprava" id="loginUvod">Po registraci dostaneš tipy na góly na <b id="uvitaciKredity">3</b> večery zdarma. Bez karty.</p>
   <label for="email">E-mail</label><input id="email" type="email" autocomplete="email" required>
   <label for="heslo">Heslo</label><input id="heslo" type="password" autocomplete="new-password" minlength="8" required>
   <p class="hint" id="hesloHint">Aspoň 8 znaků.</p>
@@ -116,6 +116,6 @@
  <a href="#asistent" data-view="asistent" hidden><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 6h14v9H10l-4 3v-3H5z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Asistent</a>
  <a href="#ucet" data-view="ucet"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="9" r="3.5" stroke="currentColor" stroke-width="1.6"/><path d="M5 20c1.2-3.5 4-5 7-5s5.8 1.5 7 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>Účet</a>
 </nav>
-<script src="../app/app.js?v=app-v0.34" defer></script>
+<script src="../app/app.js?v=app-v0.35" defer></script>
 </body>
 </html>

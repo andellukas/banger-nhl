@@ -45,7 +45,7 @@ async function api(cesta, telo) {
 const CHYBY = {
   bad_login: 'Špatný e-mail nebo heslo.', email_taken: 'Tento e-mail už má účet. Přihlas se.',
   weak_password: 'Heslo musí mít aspoň 8 znaků.', bad_email: 'Zkontroluj e-mail.', too_many_attempts: 'Moc pokusů. Zkus to za 15 minut.',
-  not_enough_credits: 'Nemáš dost kreditu. Dobij si ho v Účtu.', login_required: 'Nejdřív se přihlas.',
+  not_enough_credits: 'Tipy na góly máš vyčerpané. Další večer odemkneš v Účtu.', login_required: 'Nejdřív se přihlas.',
   ai_unavailable: 'Asistent teď neodpovídá. Kredit jsme ti vrátili.', rate_limited: 'Moc dotazů za hodinu. Zkus to později.',
   payments_disabled: 'Platby zatím nejsou zapnuté.', gateway_error: 'Platební brána teď neodpovídá. Zkus to za chvíli.',
   already_premium: 'Premium už máš.', offline: 'Nejsi připojený k internetu.', server_not_configured: 'Server zatím není nastavený.',
@@ -78,6 +78,8 @@ const balikNaDen = (d) => st.nabidka.find((b) => b.game_date === d);
 
 // ---------- kreslení hlavní obrazovky ----------
 
+// app-v0.35: zákazník vidí „tipy na góly na N večerů“, ne „kredit“ (kritika D1)
+function vecery(n) { return `${n} ${n === 1 ? 'večer' : n >= 2 && n <= 4 ? 'večery' : 'večerů'}`; }
 const ZASTARALE_MS = 8 * 3600 * 1000;   // stejně jako web (generuj.py ZASTARALE_H)
 function zaseknuto(d) { return !d.aktualizace || Date.now() - Date.parse(d.aktualizace) > ZASTARALE_MS; }
 function kdyAkt(iso) {
@@ -339,9 +341,9 @@ async function nactiMe() {
   const r = await api('me.php');
   st.ja = r.ok ? r : null;
   $('#prihlasen').hidden = !st.ja; $('#loginForm').hidden = !!st.ja;
-  $('#hdrUcet').textContent = st.ja ? `Kredit ${st.ja.credits}` : 'Přihlásit';
+  $('#hdrUcet').textContent = st.ja ? (st.ja.premium ? 'Účet' : `Góly: ${vecery(st.ja.credits)}`) : 'Přihlásit';
   if (st.ja) {
-    $('#uEmail').textContent = st.ja.email; $('#uKredit').textContent = st.ja.credits;
+    $('#uEmail').textContent = st.ja.email; $('#uKredit').textContent = vecery(st.ja.credits);
     $('#uPremium').textContent = st.ja.premium && st.ja.premium_until ? 'ano, do ' + new Date(st.ja.premium_until.replace(' ', 'T')).toLocaleDateString('cs-CZ') : 'ne';
     $('#zrusit').hidden = !st.ja.premium;
     $('#tipEmail').checked = !!st.ja.tip_dne_email;
@@ -357,7 +359,7 @@ function nastavNabidku() {
   const cenaTxt = cena > 0 ? `${cena.toLocaleString('cs-CZ')} Kč` : '';   // app-v0.12: bez ceny se cena neukazuje (dřív „[CENA]“)
   if (!st.ja) {
     btn.textContent = 'Vyzkoušet zdarma';
-    pozn.textContent = `${st.uvitaci} kredity zdarma po registraci. Bez karty${cenaTxt ? `, pak od ${cenaTxt} měsíčně` : ''}, zrušíš kdykoli.`;
+    pozn.textContent = `Tipy na góly na ${vecery(st.uvitaci)} zdarma po registraci. Bez karty${cenaTxt ? `, pak od ${cenaTxt} měsíčně` : ''}, zrušíš kdykoli.`;
   } else {
     btn.textContent = 'Odemknout Premium';
     pozn.textContent = `${cenaTxt ? `${cenaTxt} měsíčně, ` : ''}tipy na góly každý den v ceně. Zrušíš kdykoli.`;
@@ -437,7 +439,7 @@ function nastavLogin() {
     if (nova && $('#regTip').checked) await api('email-prefs.php', { tip_dne: true });   // souhlas jen zaškrtnutím, nikdy předvyplněný
     await nactiMe(); await nactiBaliky();
     const u = $('#uvitani');
-    if (nova && r.welcome_credits > 0) { u.hidden = false; $('#uvitaniText').textContent = `Vítej! Máš ${r.welcome_credits} kredity zdarma, každý odemkne tipy na góly na jeden večer.`; }   // app-v0.27: tlačítko rovnou k tipům
+    if (nova && r.welcome_credits > 0) { u.hidden = false; $('#uvitaniText').textContent = `Vítej! Máš tipy na góly na ${vecery(r.welcome_credits)} zdarma.`; }   // app-v0.27: tlačítko rovnou k tipům
     if (st.cil) prepni('zapasy');
     if (nova && st.hlidatCil) {   // app-v0.23: registrace z „Dát vědět“ → hlídání rovnou zapnout
       const z = (st.data?.zapasy || []).find((x) => x.slug === st.hlidatCil);
@@ -520,14 +522,14 @@ document.addEventListener('DOMContentLoaded', async () => {
   await Promise.all([nactiZapasy(), nactiMe(), nactiProdukty()]);
   await nactiBaliky();
   if (new URLSearchParams(location.search).has('platba')) {   // návrat z GoPay: rovnou na zápas, u kterého člověk kupoval
-    const dekuj = 'Děkujeme. Platbu ověřujeme u GoPay, kredit se připíše do minuty.';
+    const dekuj = 'Děkujeme. Platbu ověřujeme u GoPay, tipy se odemknou do minuty.';
     if (st.zvyrazni || st.cil) $('#stav').textContent = dekuj; else { prepni('ucet'); $('#plat-info').textContent = dekuj; }
     for (const ms of [3000, 8000, 20000]) setTimeout(async () => { await nactiMe(); await nactiBaliky(); }, ms);
   }
   if (st.golyCil && !st.ja) {   // app-v0.21: z webu „Odemknout góly“ bez účtu → rovnou registrace s jasným důvodem
     const z = (st.data?.zapasy || []).find((x) => x.slug === st.golyCil);
     prepni('ucet'); nastavRezim('register');
-    if (z) { const p = $('#loginUvod'); p.hidden = false; p.textContent = `Založ si účet zdarma a hned uvidíš, kolik gólů čekáme v zápase ${z.awayShort} – ${z.homeShort}. Dostaneš ${st.uvitaci || 3} kredity, bez karty.`; }
+    if (z) { const p = $('#loginUvod'); p.hidden = false; p.textContent = `Založ si účet zdarma a hned uvidíš, kolik gólů čekáme v zápase ${z.awayShort} – ${z.homeShort}. Dostaneš tipy na góly na ${vecery(st.uvitaci || 3)} zdarma, bez karty.`; }
   } else if (st.golyCil) { st.cil = st.golyCil; prepni('zapasy'); }
   if (st.hlidatCil) {   // app-v0.23: z webu „Dát mi vědět“ – bez účtu registrace s důvodem, s účtem rovnou k zápasu s tlačítkem
     const z = (st.data?.zapasy || []).find((x) => x.slug === st.hlidatCil);
