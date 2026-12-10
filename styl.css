@@ -928,21 +928,6 @@ main{padding-bottom:28px}footer{margin-top:20px}
 .tik-pata .lnk{background:none}
 .tik-pata .lnk::after{content:"";width:7px;height:7px;margin-left:8px;border-right:2px solid currentColor;border-top:2px solid currentColor;transform:rotate(45deg);display:inline-block}
 
-/* 3) seznam zápasů jako výsledková tabule (Petr: „celý sloupec zápasů vyladit“):
-   čas vlevo, pod sebou hosté a domácí s erbem a šancí, favorit bíle tučně, tip zeleně */
-.list>.m{grid-template-columns:54px 1fr;grid-template-areas:"t d" "t s" "t x";gap:2px 10px;align-items:start;padding:12px 16px 12px 14px}
-.list>.m>.t{grid-area:t;align-self:center;display:block;white-space:normal;line-height:1.15;font-size:13px;color:var(--mute);text-align:left}
-.list>.m.stejny-cas>.t{display:block;visibility:hidden}
-.list>.m>.tip,.list>.m>.ok,.list>.m>.ko,.list>.m>.muj-stitek{grid-area:s;justify-self:start;text-align:left;font-size:13px;margin-top:2px}
-.list>.m>.x{grid-area:x;margin-top:4px}
-.list>.m .duel:not(.velky){display:grid;grid-template-columns:1fr auto;grid-template-areas:"an ap" "hn hp";gap:4px 12px;align-items:center}
-.list>.m .duel:not(.velky) .bar{display:none}
-.list>.m .duel:not(.velky) .an,.list>.m .duel:not(.velky) .hn{display:flex;align-items:center;gap:10px;justify-self:stretch;text-align:left;font-size:16px;color:var(--sub);font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.list>.m .duel:not(.velky) .hn{flex-direction:row-reverse;justify-content:flex-end}
-.list>.m .duel:not(.velky) .ap,.list>.m .duel:not(.velky) .hp{text-align:right;font-size:16px;color:var(--sub);font-weight:600;font-variant-numeric:tabular-nums}
-.list>.m .duel.af:not(.velky) .an,.list>.m .duel.af:not(.velky) .ap,.list>.m .duel.hf:not(.velky) .hn,.list>.m .duel.hf:not(.velky) .hp{color:#fff;font-weight:750}
-.list>.m .duel.ta:not(.velky) .an,.list>.m .duel.ta:not(.velky) .ap,.list>.m .duel.th:not(.velky) .hn,.list>.m .duel.th:not(.velky) .hp{color:var(--tip);font-weight:800}
-.list>.m .duel:not(.velky) .sw{width:18px;height:21px;margin:0;flex:none}
 
 /* web-gen-v6.6: výsledky – úspěch velký, částka v klidné řádce (vidět, ale ne křičet) */
 .vysl-kc{margin:6px 0 4px;color:var(--sub);font-size:14px}
@@ -971,3 +956,22 @@ main{padding-bottom:28px}footer{margin-top:20px}
 .forma li b{font-size:15px;color:var(--text);font-weight:750}
 .forma li.nula b{color:var(--mute)}
 .forma li span{font-size:13px;color:var(--mute);white-space:nowrap}
+
+/* web-gen-v6.11: seznam zápasů – zpátky pruhy (Petr 22:21), ale klidně a přehledně:
+   1. řádek hosté vlevo / domácí vpravo s erbem, 2. řádek šance – pruh – šance. Favorit bíle, tip zeleně, outsider tlumeně. */
+.list>.m .duel:not(.velky){grid-template-columns:46px 1fr 1fr 46px;grid-template-areas:"an an hn hn" "ap bar bar hp";align-items:center;gap:8px 10px}
+.list>.m .duel:not(.velky) .an,.list>.m .duel:not(.velky) .hn{display:flex;align-items:center;gap:9px;font-size:16px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.list>.m .duel:not(.velky) .hn{justify-content:flex-end}
+.list>.m .duel:not(.velky) .ap,.list>.m .duel:not(.velky) .hp{font-size:15px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.list>.m .duel:not(.velky) .ap{text-align:left}.list>.m .duel:not(.velky) .hp{text-align:right}
+.list>.m .duel:not(.velky) .bar{height:6px;gap:3px;align-self:center}
+.list>.m .duel:not(.velky) .bar i{border-radius:99px;background:#ffffff14}
+.list>.m .duel.af:not(.velky) .bar .a,.list>.m .duel.hf:not(.velky) .bar .h{background:linear-gradient(90deg,#c9d8e4,#f2f8fc)}
+.list>.m .duel.ta:not(.velky) .bar .a,.list>.m .duel.th:not(.velky) .bar .h{background:linear-gradient(90deg,#2fbf73,var(--tip))!important}
+.list>.m .duel:not(.velky) .an,.list>.m .duel:not(.velky) .ap,.list>.m .duel:not(.velky) .hn,.list>.m .duel:not(.velky) .hp{color:var(--mute);font-weight:500}
+.list>.m .duel.af:not(.velky) .an,.list>.m .duel.af:not(.velky) .ap,.list>.m .duel.hf:not(.velky) .hn,.list>.m .duel.hf:not(.velky) .hp{color:#fff;font-weight:700}
+.list>.m .duel.ta:not(.velky) .an,.list>.m .duel.ta:not(.velky) .ap,.list>.m .duel.th:not(.velky) .hn,.list>.m .duel.th:not(.velky) .hp{color:var(--tip);font-weight:800}
+.list>.m .duel:not(.velky) .sw{width:16px;height:18px;margin:0;flex:none}
+.list>.m{padding-top:14px;padding-bottom:14px}
+.list>.m>.x{margin-top:8px;opacity:.9}
+.list>.m>.x .chip{font-size:13px;color:var(--sub)}
