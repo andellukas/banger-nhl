@@ -82,7 +82,7 @@
   function vScrollu(el) {                     // tabulky a jiné posuvné prvky mají přejetí pro sebe
     for (; el && el !== document.body; el = el.parentElement) {
       if (el.scrollWidth > el.clientWidth + 2 && /(auto|scroll)/.test(getComputedStyle(el).overflowX)) return true;
-      if (./^(INPUT|SELECT|TEXTAREA)$/.test(el.tagName)) return true;
+      if (/^(INPUT|SELECT|TEXTAREA)$/.test(el.tagName)) return true;
     }
     return false;
   }
