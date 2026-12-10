@@ -390,3 +390,19 @@ body{background:radial-gradient(ellipse at 12% 6%,#27648340,transparent 28%),rad
 .logo{display:inline-flex;align-items:center;min-height:44px}
 .btn-app{min-height:44px}
 .gk-zapas>a{display:flex;align-items:center;min-height:44px;margin-bottom:2px}
+
+/* ============ DOTEK JAKO V APLIKACI (web-gen-v3.9, 10. 12.) ============
+   bez modrého záblesku při klepnutí, viditelné zamáčknutí, bez prodlevy dvojklepu, nic pod výřezem iPhonu */
+html{-webkit-tap-highlight-color:transparent}
+a,button,summary,select,label,.m,.row{touch-action:manipulation}
+.menu a,.btn-app,.btn-gold,.btn-line,.tabs2 button,.dny-prepinac button,.tabbar a,summary{-webkit-user-select:none;user-select:none}
+@media (hover:none){
+  .btn-gold,.btn-app,.btn-line,button.lock,.hlidat,.tabs2 button,.dny-prepinac button{transition:transform .08s ease-out,filter .08s ease-out}
+  .btn-gold:active,.btn-app:active,.btn-line:active,button.lock:active,.hlidat:active,.tabs2 button:active,.dny-prepinac button:active{transform:scale(.97);filter:brightness(.92)}
+  .m,.row,.seznam li,.gk-zapas,.faq summary{transition:transform .1s ease-out,filter .1s ease-out}
+  .m:active,.row:active,.seznam li:active,.gk-zapas:active{transform:scale(.985);filter:brightness(1.12)}
+  .menu a:active,.tabbar a:active,.lnk:active{opacity:.65}
+}
+@media (prefers-reduced-motion:reduce){.m:active,.row:active,.seznam li:active,.gk-zapas:active,.btn-gold:active,.btn-app:active,.btn-line:active{transform:none}}
+.wrap{padding-left:max(18px,env(safe-area-inset-left));padding-right:max(18px,env(safe-area-inset-right))}
+footer{padding-bottom:calc(48px + env(safe-area-inset-bottom))}
