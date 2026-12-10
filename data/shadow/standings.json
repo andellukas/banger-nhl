@@ -1,7 +1,7 @@
 {
  "season": 20262027,
  "version": "shadow-v1.8",
- "updatedAt": "2026-12-10T02:07:20Z",
+ "updatedAt": "2026-12-10T04:08:40Z",
  "source": "výsledky NHL (api-web.nhle.com), spočítáno BANGERem",
  "teams": [
   {
@@ -17,6 +17,20 @@
    "ga": 63,
    "form": "VPVVVVVPVV",
    "ptsPct": 0.817
+  },
+  {
+   "team": "NJD",
+   "gp": 32,
+   "w": 24,
+   "l": 8,
+   "otl": 0,
+   "pts": 48,
+   "rw": 18,
+   "row": 22,
+   "gf": 132,
+   "ga": 91,
+   "form": "PVVVVVVVVV",
+   "ptsPct": 0.75
   },
   {
    "team": "MIN",
@@ -45,20 +59,6 @@
    "ga": 92,
    "form": "PPPPPVVVVV",
    "ptsPct": 0.727
-  },
-  {
-   "team": "NJD",
-   "gp": 31,
-   "w": 23,
-   "l": 8,
-   "otl": 0,
-   "pts": 46,
-   "rw": 17,
-   "row": 21,
-   "gf": 125,
-   "ga": 90,
-   "form": "PPVVVVVVVV",
-   "ptsPct": 0.742
   },
   {
    "team": "OTT",
@@ -103,6 +103,20 @@
    "ptsPct": 0.694
   },
   {
+   "team": "DAL",
+   "gp": 30,
+   "w": 19,
+   "l": 9,
+   "otl": 2,
+   "pts": 40,
+   "rw": 13,
+   "row": 17,
+   "gf": 89,
+   "ga": 74,
+   "form": "VVVPPVVPVV",
+   "ptsPct": 0.667
+  },
+  {
    "team": "FLA",
    "gp": 31,
    "w": 18,
@@ -115,20 +129,6 @@
    "ga": 89,
    "form": "PPVVVPVVPV",
    "ptsPct": 0.629
-  },
-  {
-   "team": "DAL",
-   "gp": 29,
-   "w": 18,
-   "l": 9,
-   "otl": 2,
-   "pts": 38,
-   "rw": 12,
-   "row": 16,
-   "gf": 86,
-   "ga": 74,
-   "form": "VVVVPPVVPV",
-   "ptsPct": 0.655
   },
   {
    "team": "TBL",
@@ -356,17 +356,17 @@
   },
   {
    "team": "TOR",
-   "gp": 31,
+   "gp": 32,
    "w": 11,
-   "l": 15,
+   "l": 16,
    "otl": 5,
    "pts": 27,
    "rw": 10,
    "row": 11,
    "gf": 94,
-   "ga": 102,
-   "form": "PPPPVVPVPP",
-   "ptsPct": 0.435
+   "ga": 105,
+   "form": "PPPVVPVPPP",
+   "ptsPct": 0.422
   },
   {
    "team": "LAK",
@@ -426,17 +426,17 @@
   },
   {
    "team": "DET",
-   "gp": 29,
+   "gp": 30,
    "w": 10,
-   "l": 16,
+   "l": 17,
    "otl": 3,
    "pts": 23,
    "rw": 8,
    "row": 8,
-   "gf": 71,
-   "ga": 86,
-   "form": "PVPPVVPPPP",
-   "ptsPct": 0.397
+   "gf": 72,
+   "ga": 93,
+   "form": "VPPVVPPPPP",
+   "ptsPct": 0.383
   },
   {
    "team": "VAN",
