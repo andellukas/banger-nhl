@@ -835,3 +835,30 @@ main .list,main .faq{animation-delay:.14s}
 .znak.m{font-size:13px;font-stretch:70%}
 .zap-h .znak{font-size:14px}
 .sw{width:13px;height:15px;--stit:polygon(50% 0,100% 9%,100% 60%,50% 100%,0 60%,0 9%);clip-path:var(--stit)}
+
+/* ============ web-gen-v6.1: hlavička a detail zápasu ============ */
+/* hlavička: logo s výrazným širokým řezem, podtitul jemně, tlačítko Aplikace se zlatou hranou, menu se světelnou čarou */
+.logo{font-stretch:125%;font-weight:900;letter-spacing:.04em;background:linear-gradient(180deg,#ffffff,#cfe6f1);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none}
+.logo span{-webkit-text-fill-color:#ff7a90;font-stretch:90%;font-weight:700;text-transform:uppercase;letter-spacing:.08em;font-size:13px;margin-left:8px}
+.btn-app{border:1px solid #d6b25399;background:linear-gradient(180deg,#2a210cd9,#151004e6);color:var(--gold);border-radius:999px;padding:0 16px;font-weight:700;box-shadow:inset 0 1px 0 #ffe7a040,0 4px 14px #0007}
+.btn-app:hover{border-color:var(--gold)}
+.menu a{font-weight:600;color:#a9c4d4}
+.menu a[aria-current],.menu a.on{color:#fff;border-bottom:0;box-shadow:none;position:relative}
+.menu a[aria-current]::after,.menu a.on::after{content:"";position:absolute;left:10%;right:10%;bottom:-1px;height:3px;border-radius:3px 3px 0 0;background:linear-gradient(90deg,#6fd3ec,#c9f4ff,#6fd3ec);box-shadow:0 0 12px #6fd3eccc}
+/* zápas: dvě velké dlaždice faktů */
+.fakta{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.fakta>div{position:relative;display:grid;gap:2px;padding:14px 16px;border-radius:var(--rad);background:var(--panel);box-shadow:0 1px 0 #ffffff12 inset,0 14px 30px -14px #000b}
+.fakta>div::after{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;pointer-events:none;background:linear-gradient(155deg,#d9f6ffcc,#7fc3d955 20%,#2b4a5d22 55%,#9fd8ea55);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+.fakta>div.zl::after{background:linear-gradient(155deg,#fff1c2,#e7c76aaa 20%,#6b551c44 55%,#f3d98a88)}
+.fakta .k{font-size:13px;text-transform:uppercase;letter-spacing:.07em;font-weight:700;color:var(--ice)}
+.fakta .zl .k{color:var(--gold)}
+.fakta b{font-size:36px;line-height:1.05;font-weight:850;font-stretch:78%;color:var(--text)}
+.fakta .zl b{color:var(--gold)}
+.fakta .s{font-size:14px;color:var(--sub)}
+.fakta+.udaje{margin-top:10px}
+.udaje .gk .g{display:flex;align-items:center;gap:10px}
+.udaje .gk li{padding:5px 0}
+.udaje dt{text-transform:uppercase;letter-spacing:.07em;font-size:13px;font-weight:700;color:var(--ice)}
+.offer h2{font-stretch:80%;font-weight:850;font-size:30px;line-height:1.02}
+.znak.m{width:32px;height:36px}
