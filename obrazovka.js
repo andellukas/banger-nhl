@@ -1,4 +1,4 @@
-/* BANGER – chování jako aplikace na mobilu (web-gen-v3.8, Lukáš 10. 12. 2026)
+/* BANGER – chování jako aplikace na mobilu (web-gen-v3.8–v4.0, Lukáš 10. 12. 2026)
    1) První obrazovka úvodu končí přesně na spodním okraji displeje (žádný useknutý řádek), další obsah až po posunutí.
    2) Přejetí prstem doleva/doprava přepne na další/předchozí záložku menu, obsah jede s prstem.
    Jen mobil (do 719 px), bez knihoven; respektuje „omezit pohyb“. */
@@ -12,7 +12,7 @@
     [hero, vcera].forEach(function (e) { if (e) e.style.marginTop = ''; });
     var dalsi = document.querySelector('main .legenda');
     if (dalsi) dalsi.style.marginTop = '';
-    if (!mobil() || !hero || window.scrollY > 40) return;
+    if (!mobil() || !hero || !vcera || window.scrollY > 40) return;   // jen úvod (má řádek Včera), podstránky nechat přirozeně
     var vh = window.innerHeight, konec = vcera || hero;
     var dole = konec.getBoundingClientRect().bottom + window.scrollY;
     if (vcera && dole > vh - 8) {            // „Včera“ se nevejde celé → celé až pod okraj
@@ -30,6 +30,16 @@
   window.addEventListener('resize', function () { clearTimeout(dorovnej.t); dorovnej.t = setTimeout(dorovnej, 150); });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(dorovnej);
 
+  // ---------- 1b) hlavička: při posunu dolů se schová, při posunu nahoru se vrátí (web-gen-v4.0) ----------
+  var hdr = document.querySelector('.hdr'), posl = 0, skryto = false;
+  if (hdr) window.addEventListener('scroll', function () {
+    if (!mobil()) return;
+    var y = window.scrollY, h = hdr.offsetHeight;
+    if (y > posl + 6 && y > h && !skryto) { hdr.classList.add('skryta'); skryto = true; }
+    else if ((y < posl - 6 || y <= h) && skryto) { hdr.classList.remove('skryta'); skryto = false; }
+    posl = y;
+  }, { passive: true });
+
   // ---------- 2) přejetí mezi záložkami ----------
   var odkazy = [].slice.call(document.querySelectorAll('.menu a'));
   var ted = odkazy.findIndex(function (a) { return a.getAttribute('aria-current') === 'page'; });
@@ -45,6 +55,17 @@
     }
   } catch (e) {}
   if (ted < 0 || !main) return;               // přejíždí se jen mezi stránkami z hlavního menu
+
+  // klepnutí na záložku: stejný posun jako při přejetí
+  odkazy.forEach(function (a, i) {
+    a.addEventListener('click', function (e) {
+      if (i === ted || !mobil() || klid || e.metaKey || e.ctrlKey) return;
+      e.preventDefault();
+      try { sessionStorage.setItem('banger-prejeti', i > ted ? 'vpred' : 'zpet'); } catch (er) {}
+      main.style.transition = 'transform .15s ease-in, opacity .15s ease-in'; main.style.transform = 'translateX(' + (i > ted ? -60 : 60) + 'px)'; main.style.opacity = '0';
+      setTimeout(function () { location.href = a.href; }, 140);
+    });
+  });
 
   var x0 = 0, y0 = 0, dx = 0, sledovat = false, rozhodnuto = false;
   function vScrollu(el) {                     // tabulky a jiné posuvné prvky mají přejetí pro sebe

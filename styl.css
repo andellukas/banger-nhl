@@ -406,3 +406,10 @@ a,button,summary,select,label,.m,.row{touch-action:manipulation}
 @media (prefers-reduced-motion:reduce){.m:active,.row:active,.seznam li:active,.gk-zapas:active,.btn-gold:active,.btn-app:active,.btn-line:active{transform:none}}
 .wrap{padding-left:max(18px,env(safe-area-inset-left));padding-right:max(18px,env(safe-area-inset-right))}
 footer{padding-bottom:calc(48px + env(safe-area-inset-bottom))}
+
+/* hlavička na mobilu drží nahoře, při posunu dolů se schová a při posunu nahoru vrátí (web-gen-v4.0) */
+@media (max-width:719px){
+  .hdr{position:sticky;top:0;z-index:30;transition:transform .22s ease-out}
+  .hdr.skryta{transform:translateY(-100%)}
+}
+@media (prefers-reduced-motion:reduce){.hdr{transition:none}}
