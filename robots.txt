@@ -5,6 +5,7 @@ User-agent: *
 Allow: /
 Disallow: /ucet/
 Disallow: /api/
+Disallow: /sprava/
 
 # --- Vyhledávače ---
 User-agent: Googlebot
