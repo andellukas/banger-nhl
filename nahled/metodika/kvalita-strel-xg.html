@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Kvalita šancí: vlastní xG model | Metodika BANGER NHL</title>
+<meta name="description" content="Každou střelu v NHL od roku 2019 ohodnotíme pravděpodobností, že z ní padne gól. Tak poznáme tým, který si vytváří šance, i když zrovna nedává góly.">
+<link rel="canonical" href="https://banger.cz/metodika/kvalita-strel-xg.html">
+<meta name="theme-color" content="#08131e">
+<meta property="og:type" content="website"><meta property="og:title" content="Kvalita šancí: vlastní xG model | Metodika BANGER NHL">
+<meta property="og:description" content="Každou střelu v NHL od roku 2019 ohodnotíme pravděpodobností, že z ní padne gól. Tak poznáme tým, který si vytváří šance, i když zrovna nedává góly."><meta property="og:url" content="https://banger.cz/metodika/kvalita-strel-xg.html"><meta property="og:locale" content="cs_CZ">
+<link rel="preload" href="../fonty/archivo-v2-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../styl.css?v=web-gen-v5.1">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://banger.cz/#org", "name": "BANGER", "alternateName": "BANGER NHL", "url": "https://banger.cz/", "founder": [{"@id": "https://banger.cz/#lukas"}, {"@id": "https://banger.cz/#petr"}], "areaServed": "CZ", "inLanguage": "cs"}, {"@type": "Person", "@id": "https://banger.cz/#lukas", "name": "Lukáš Anděl"}, {"@type": "Person", "@id": "https://banger.cz/#petr", "name": "Petr Malát"}, {"@type": "WebSite", "@id": "https://banger.cz/#web", "url": "https://banger.cz/", "name": "BANGER – tipy na NHL", "inLanguage": "cs", "publisher": {"@id": "https://banger.cz/#org"}}, {"@type": "TechArticle", "@id": "https://banger.cz/metodika/kvalita-strel-xg.html#a", "headline": "Kvalita šancí: vlastní xG model", "description": "Každou střelu v NHL od roku 2019 ohodnotíme pravděpodobností, že z ní padne gól. Tak poznáme tým, který si vytváří šance, i když zrovna nedává góly.", "inLanguage": "cs", "version": "CORE 4.3 SE v2 (backtest-v2)", "dateModified": "2026-12-10", "author": {"@id": "https://banger.cz/#lukas"}, "publisher": {"@id": "https://banger.cz/#org"}, "isPartOf": {"@id": "https://banger.cz/metodika/#metodika"}}]}</script>
+</head>
+<body>
+<header class="hdr"><div class="wrap top">
+ <a href="../index.html" class="logo" aria-label="BANGER, tipy na NHL – úvod">BANGER <span>tipy na NHL</span></a>
+ <a href="../app/index.html" class="btn-app">Aplikace</a>
+ <nav class="menu" aria-label="Hlavní menu"><a href="../index.html">Tipy</a><a href="../cesi-v-nhl.html">Češi</a><a href="../kdo-chyta-dnes.html">Brankáři</a><a href="../vysledky.html">Výsledky</a><a href="../jak-to-funguje.html" aria-current=page>Jak to funguje</a></nav>
+</div></header>
+<main><div class="wrap">
+<nav class="crumb"><a href="../index.html">Tipy NHL</a> / <a href="../metodika/index.html">Metodika</a> / Kvalita šancí: vlastní xG model</nav>
+<h1 class="lead-h">Kvalita šancí: vlastní xG model</h1>
+<div class="answer"><p><b>Jednoduše řečeno:</b> Nepočítáme jen góly, ale i to, jak dobré šance si tým vytváří. Tým, který má hodně šancí, začne dřív nebo později vyhrávat, i když mu to zrovna nepadá.</p></div>
+<p class="text">Každou střelu v NHL od roku 2019 ohodnotíme pravděpodobností, že z ní padne gól. Tak poznáme tým, který si vytváří šance, i když zrovna nedává góly.</p>
+<p class="dal"><a class="btn-ice" href="../index.html">Ukaž mi dnešní tipy</a></p>
+<section class="sec"><div class="sec-h"><h2>Podrobně: jak to děláme</h2></div><ul class="text body-list"><li>Model očekávaných gólů (xG) počítáme sami ze všech střel NHL, ne z cizích tabulek.</li><li>Bereme v úvahu vzdálenost a úhel střely, typ střely, dorážku a rychlý útok.</li><li>Z xG skládáme sílu útoku a obrany každého týmu, zvlášť při hře 5 na 5 a v přesilovkách a oslabeních.</li></ul></section>
+<section class="sec"><div class="sec-h"><h2>Proč to zlepšuje tip</h2></div><p class="text">Góly jsou v hokeji hodně náhodné. Tým může tři zápasy prohrát a přitom soupeře přestřílet. Kvalita šancí ukazuje skutečnou sílu týmu dřív, než se projeví ve výsledcích.</p></section>
+<section class="sec"><div class="sec-h"><h2>Čísla z testů</h2></div><dl class="udaje cisla"><div><dt class="num">0,76–0,78</dt><dd>AUC xG modelu (jak dobře odliší gól od nególu)</dd></div><div><dt class="num">59,4 %</dt><dd>trefených vítězů po přidání xG a brankářů (verze v2)</dd></div><div><dt class="num">57,5 %</dt><dd>předchozí verze bez xG (v1)</dd></div></dl>
+<p class="pozn">Verze CORE 4.3 SE v2 (backtest-v2). Všechna čísla jsou ze zpětných testů, kdy model znal jen to, co bylo známo před zápasem.</p></section>
+<section class="sec"><div class="sec-h"><h2>Další části metodiky</h2></div><ul class="seznam"><li><a href="../metodika/brankari-gsax.html">Brankáři: góly chycené navíc (GSAx)</a></li><li><a href="../metodika/sila-sestavy.html">Síla sestavy: kdo opravdu nastoupí</a></li><li><a href="../metodika/unava-elo.html">Únava, domácí led a Elo</a></li><li><a href="../metodika/uceni-bez-podvadeni.html">Učení jen z minulosti (walk-forward)</a></li><li><a href="../metodika/ferovy-kurz-a-vyhoda.html">Férový kurz a kdy tipujeme</a></li><li><a href="../metodika/model-golu.html">Model počtu gólů</a></li><li><a href="../metodika/poctive-mereni.html">Poctivé měření: tipy uložené předem</a></li><li><a href="../metodika/co-jsme-zkusili.html">Co jsme zkusili a nefungovalo</a></li></ul></section>
+</div></main>
+<footer><div class="wrap">
+ <nav class="f-odkazy" aria-label="Další stránky"><a href="../nhl-tabulka.html">Tabulka NHL</a><a href="../tymy/index.html">Týmy NHL</a><a href="../kdo-chyta-dnes.html">Kdo chytá dnes</a><a href="../metodika/index.html">Metodika</a><a href="../data/tipy.csv">Data ke stažení</a><a href="../llms.txt">Pro AI</a><a href="../odpovedne-hrani.html">Odpovědné hraní 18+</a></nav>
+ <p>Šance jsou odhad, ne jistota. Sázení je jen pro dospělé, hrajte s rozumem. BANGER není spojený s NHL ani se sázkovými kancelářemi.</p>
+ <p>BANGER dělají Lukáš Anděl a Petr Malát.</p>
+</div></footer>
+<script src="../obrazovka.js?v=web-gen-v5.1" defer></script>
+</body>
+</html>

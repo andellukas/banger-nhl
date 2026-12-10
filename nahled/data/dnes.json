@@ -1,0 +1,959 @@
+{
+ "model": "CORE 4.3 SE v2.5",
+ "vytvoreno": "2026-12-10T18:29:24Z",
+ "tipDne": 2026020509,
+ "aktualizace": "2026-12-10T14:11:40Z",
+ "zapasy": [
+  {
+   "gameId": 2026020499,
+   "gameDate": "2026-12-10",
+   "start": "2026-12-11T00:00:00Z",
+   "home": "BUF",
+   "away": "EDM",
+   "predictedAt": "2026-12-10T14:11:40+00:00",
+   "version": "shadow-v1.8",
+   "tip": null,
+   "sha": "5a3ff09c7c1efae7",
+   "pHome": 0.5196,
+   "marketPHome": 0.4826,
+   "decHome": 1.98,
+   "decAway": 1.847,
+   "homeScore": null,
+   "awayScore": null,
+   "homeWin": null,
+   "profit": null,
+   "golyTip": null,
+   "golySance": null,
+   "golyCelkem": null,
+   "golyVysel": null,
+   "url": "../zapas/2026-12-10-edmonton-buffalo.html",
+   "homeName": "Buffalo Sabres",
+   "awayName": "Edmonton Oilers",
+   "homeShort": "Buffalo",
+   "awayShort": "Edmonton",
+   "slug": "2026-12-10-edmonton-buffalo",
+   "hasGoals": true,
+   "cas": "v noci 1:00",
+   "fav": "BUF",
+   "favShort": "Buffalo",
+   "favP": 0.5196,
+   "vyplatiOd": 1.93,
+   "edge": null,
+   "cesi": [
+    {
+     "tym": "BUF",
+     "jmeno": "Kulich"
+    }
+   ],
+   "brankari": {
+    "BUF": {
+     "jmeno": "Ukko-Pekka Luukkonen",
+     "stav": "projected",
+     "cech": null
+    },
+    "EDM": {
+     "jmeno": "Devon Levi",
+     "stav": "projected",
+     "cech": null
+    }
+   }
+  },
+  {
+   "gameId": 2026020505,
+   "gameDate": "2026-12-10",
+   "start": "2026-12-11T00:00:00Z",
+   "home": "CBJ",
+   "away": "MIN",
+   "predictedAt": "2026-12-10T14:11:40+00:00",
+   "version": "shadow-v1.8",
+   "tip": null,
+   "sha": "b16ca12357836667",
+   "pHome": 0.4136,
+   "marketPHome": 0.4279,
+   "decHome": 2.24,
+   "decAway": 1.676,
+   "homeScore": null,
+   "awayScore": null,
+   "homeWin": null,
+   "profit": null,
+   "golyTip": null,
+   "golySance": null,
+   "golyCelkem": null,
+   "golyVysel": null,
+   "url": "../zapas/2026-12-10-minnesota-columbus.html",
+   "homeName": "Columbus Blue Jackets",
+   "awayName": "Minnesota Wild",
+   "homeShort": "Columbus",
+   "awayShort": "Minnesota",
+   "slug": "2026-12-10-minnesota-columbus",
+   "hasGoals": true,
+   "cas": "v noci 1:00",
+   "fav": "MIN",
+   "favShort": "Minnesota",
+   "favP": 0.5864,
+   "vyplatiOd": 1.71,
+   "edge": null,
+   "cesi": [],
+   "brankari": {
+    "CBJ": {
+     "jmeno": "Jet Greaves",
+     "stav": "posledni zapas",
+     "cech": null
+    },
+    "MIN": {
+     "jmeno": "Jesper Wallstedt",
+     "stav": "projected",
+     "cech": null
+    }
+   }
+  },
+  {
+   "gameId": 2026020503,
+   "gameDate": "2026-12-10",
+   "start": "2026-12-11T00:00:00Z",
+   "home": "FLA",
+   "away": "PIT",
+   "predictedAt": "2026-12-10T14:11:40+00:00",
+   "version": "shadow-v1.8",
+   "tip": null,
+   "sha": "001eaf4c353d0a8f",
+   "pHome": 0.597,
+   "marketPHome": 0.6164,
+   "decHome": 1.556,
+   "decAway": 2.5,
+   "homeScore": null,
+   "awayScore": null,
+   "homeWin": null,
+   "profit": null,
+   "golyTip": null,
+   "golySance": null,
+   "golyCelkem": null,
+   "golyVysel": null,
+   "url": "../zapas/2026-12-10-pittsburgh-florida.html",
+   "homeName": "Florida Panthers",
+   "awayName": "Pittsburgh Penguins",
+   "homeShort": "Florida",
+   "awayShort": "Pittsburgh",
+   "slug": "2026-12-10-pittsburgh-florida",
+   "hasGoals": true,
+   "cas": "v noci 1:00",
+   "fav": "FLA",
+   "favShort": "Florida",
+   "favP": 0.597,
+   "vyplatiOd": 1.68,
+   "edge": null,
+   "cesi": [],
+   "brankari": {
+    "FLA": {
+     "jmeno": "Jacob Markstrom",
+     "stav": "projected",
+     "cech": null
+    },
+    "PIT": {
+     "jmeno": "Sergei Murashov",
+     "stav": "posledni zapas",
+     "cech": null
+    }
+   }
+  },
+  {
+   "gameId": 2026020500,
+   "gameDate": "2026-12-10",
+   "start": "2026-12-11T00:00:00Z",
+   "home": "MTL",
+   "away": "ANA",
+   "predictedAt": "2026-12-10T14:11:40+00:00",
+   "version": "shadow-v1.8",
+   "tip": null,
+   "sha": "b7f242b4913de4cd",
+   "pHome": 0.6066,
+   "marketPHome": 0.5934,
+   "decHome": 1.617,
+   "decAway": 2.36,
+   "homeScore": null,
+   "awayScore": null,
+   "homeWin": null,
+   "profit": null,
+   "golyTip": null,
+   "golySance": null,
+   "golyCelkem": null,
+   "golyVysel": null,
+   "url": "../zapas/2026-12-10-anaheim-montreal.html",
+   "homeName": "Montréal Canadiens",
+   "awayName": "Anaheim Ducks",
+   "homeShort": "Montréal",
+   "awayShort": "Anaheim",
+   "slug": "2026-12-10-anaheim-montreal",
+   "hasGoals": true,
+   "cas": "v noci 1:00",
+   "fav": "MTL",
+   "favShort": "Montréal",
+   "favP": 0.6066,
+   "vyplatiOd": 1.65,
+   "edge": null,
+   "cesi": [
+    {
+     "tym": "ANA",
+     "jmeno": "Dostál",
+     "brankar": true
+    }
+   ],
+   "brankari": {
+    "MTL": {
+     "jmeno": "Jacob Fowler",
+     "stav": "confirmed",
+     "cech": null
+    },
+    "ANA": {
+     "jmeno": "Lukas Dostal",
+     "stav": "projected",
+     "cech": "Dostál"
+    }
+   }
+  },
+  {
+   "gameId": 2026020504,
+   "gameDate": "2026-12-10",
+   "start": "2026-12-11T00:00:00Z",
+   "home": "NYI",
+   "away": "CGY",
+   "predictedAt": "2026-12-10T14:11:40+00:00",
+   "version": "shadow-v1.8",
+   "tip": null,
+   "sha": "2899d404cf060dc1",
+   "pHome": 0.6158,
+   "marketPHome": 0.6092,
+   "decHome": 1.571,
+   "decAway": 2.45,
+   "homeScore": null,
+   "awayScore": null,
+   "homeWin": null,
+   "profit": null,
+   "golyTip": null,
+   "golySance": null,
+   "golyCelkem": null,
+   "golyVysel": null,
+   "url": "../zapas/2026-12-10-calgary-ny-islanders.html",
+   "homeName": "New York Islanders",
+   "awayName": "Calgary Flames",
+   "homeShort": "NY Islanders",
+   "awayShort": "Calgary",
+   "slug": "2026-12-10-calgary-ny-islanders",
+   "hasGoals": true,
+   "cas": "v noci 1:00",
+   "fav": "NYI",
+   "favShort": "NY Islanders",
+   "favP": 0.6158,
+   "vyplatiOd": 1.63,
+   "edge": null,
+   "cesi": [
+    {
+     "tym": "CGY",
+     "jmeno": "Klapka"
+    },
+    {
+     "tym": "NYI",
+     "jmeno": "Palát"
+    }
+   ],
+   "brankari": {
+    "NYI": {
+     "jmeno": "Ilya Sorokin",
+     "stav": "projected",
+     "cech": null
+    },
+    "CGY": {
+     "jmeno": "Devin Cooley",
+     "stav": "projected",
+     "cech": null
+    }
+   }
+  },
+  {
+   "gameId": 2026020501,
+   "gameDate": "2026-12-10",
+   "start": "2026-12-11T00:00:00Z",
+   "home": "OTT",
+   "away": "VGK",
+   "predictedAt": "2026-12-10T14:11:40+00:00",
+   "version": "shadow-v1.8",
+   "tip": null,
+   "sha": "1015d194fb920e42",
+   "pHome": 0.5489,
+   "marketPHome": 0.5325,
+   "decHome": 1.8,
+   "decAway": 2.05,
+   "homeScore": null,
+   "awayScore": null,
+   "homeWin": null,
+   "profit": null,
+   "golyTip": null,
+   "golySance": null,
+   "golyCelkem": null,
+   "golyVysel": null,
+   "url": "../zapas/2026-12-10-vegas-ottawa.html",
+   "homeName": "Ottawa Senators",
+   "awayName": "Vegas Golden Knights",
+   "homeShort": "Ottawa",
+   "awayShort": "Vegas",
+   "slug": "2026-12-10-vegas-ottawa",
+   "hasGoals": true,
+   "cas": "v noci 1:00",
+   "fav": "OTT",
+   "favShort": "Ottawa",
+   "favP": 0.5489,
+   "vyplatiOd": 1.83,
+   "edge": null,
+   "cesi": [
+    {
+     "tym": "VGK",
+     "jmeno": "Hertl"
+    }
+   ],
+   "brankari": {
+    "OTT": {
+     "jmeno": "Linus Ullmark",
+     "stav": "projected",
+     "cech": null
+    },
+    "VGK": {
+     "jmeno": "Adin Hill",
+     "stav": "posledni zapas",
+     "cech": null
+    }
+   }
+  },
+  {
+   "gameId": 2026020502,
+   "gameDate": "2026-12-10",
+   "start": "2026-12-11T00:00:00Z",
+   "home": "TBL",
+   "away": "BOS",
+   "predictedAt": "2026-12-10T14:11:40+00:00",
+   "version": "shadow-v1.8",
+   "tip": null,
+   "sha": "bbb89701332b5c38",
+   "pHome": 0.5999,
+   "marketPHome": 0.583,
+   "decHome": 1.645,
+   "decAway": 2.3,
+   "homeScore": null,
+   "awayScore": null,
+   "homeWin": null,
+   "profit": null,
+   "golyTip": null,
+   "golySance": null,
+   "golyCelkem": null,
+   "golyVysel": null,
+   "url": "../zapas/2026-12-10-boston-tampa-bay.html",
+   "homeName": "Tampa Bay Lightning",
+   "awayName": "Boston Bruins",
+   "homeShort": "Tampa Bay",
+   "awayShort": "Boston",
+   "slug": "2026-12-10-boston-tampa-bay",
+   "hasGoals": true,
+   "cas": "v noci 1:00",
+   "fav": "TBL",
+   "favShort": "Tampa Bay",
+   "favP": 0.5999,
+   "vyplatiOd": 1.67,
+   "edge": null,
+   "cesi": [
+    {
+     "tym": "BOS",
+     "jmeno": "Zacha"
+    },
+    {
+     "tym": "BOS",
+     "jmeno": "Pastrňák"
+    }
+   ],
+   "brankari": {
+    "TBL": {
+     "jmeno": "Andrei Vasilevskiy",
+     "stav": "projected",
+     "cech": null
+    },
+    "BOS": {
+     "jmeno": "Jeremy Swayman",
+     "stav": "projected",
+     "cech": null
+    }
+   }
+  },
+  {
+   "gameId": 2026020506,
+   "gameDate": "2026-12-10",
+   "start": "2026-12-11T00:00:00Z",
+   "home": "WPG",
+   "away": "CHI",
+   "predictedAt": "2026-12-10T14:11:40+00:00",
+   "version": "shadow-v1.8",
+   "tip": null,
+   "sha": "a40b57d74f162ddc",
+   "pHome": 0.6633,
+   "marketPHome": 0.669,
+   "decHome": 1.435,
+   "decAway": 2.9,
+   "homeScore": null,
+   "awayScore": null,
+   "homeWin": null,
+   "profit": null,
+   "golyTip": null,
+   "golySance": null,
+   "golyCelkem": null,
+   "golyVysel": null,
+   "url": "../zapas/2026-12-10-chicago-winnipeg.html",
+   "homeName": "Winnipeg Jets",
+   "awayName": "Chicago Blackhawks",
+   "homeShort": "Winnipeg",
+   "awayShort": "Chicago",
+   "slug": "2026-12-10-chicago-winnipeg",
+   "hasGoals": true,
+   "cas": "v noci 1:00",
+   "fav": "WPG",
+   "favShort": "Winnipeg",
+   "favP": 0.6633,
+   "vyplatiOd": 1.51,
+   "edge": null,
+   "cesi": [],
+   "brankari": {
+    "WPG": {
+     "jmeno": "Nico Daws",
+     "stav": "posledni zapas",
+     "cech": null
+    },
+    "CHI": {
+     "jmeno": "Spencer Knight",
+     "stav": "projected",
+     "cech": null
+    }
+   }
+  },
+  {
+   "gameId": 2026020507,
+   "gameDate": "2026-12-10",
+   "start": "2026-12-11T02:00:00Z",
+   "home": "UTA",
+   "away": "STL",
+   "predictedAt": "2026-12-10T14:11:40+00:00",
+   "version": "shadow-v1.8",
+   "tip": null,
+   "sha": "52332524b8071efa",
+   "pHome": 0.5849,
+   "marketPHome": 0.5635,
+   "decHome": 1.704,
+   "decAway": 2.2,
+   "homeScore": null,
+   "awayScore": null,
+   "homeWin": null,
+   "profit": null,
+   "golyTip": null,
+   "golySance": null,
+   "golyCelkem": null,
+   "golyVysel": null,
+   "url": "../zapas/2026-12-10-st-louis-utah.html",
+   "homeName": "Utah Mammoth",
+   "awayName": "St. Louis Blues",
+   "homeShort": "Utah",
+   "awayShort": "St. Louis",
+   "slug": "2026-12-10-st-louis-utah",
+   "hasGoals": true,
+   "cas": "v noci 3:00",
+   "fav": "UTA",
+   "favShort": "Utah",
+   "favP": 0.5849,
+   "vyplatiOd": 1.71,
+   "edge": null,
+   "cesi": [
+    {
+     "tym": "UTA",
+     "jmeno": "Vejmelka",
+     "brankar": true
+    }
+   ],
+   "brankari": {
+    "UTA": {
+     "jmeno": "Karel Vejmelka",
+     "stav": "projected",
+     "cech": "Vejmelka"
+    },
+    "STL": {
+     "jmeno": "Joel Hofer",
+     "stav": "projected",
+     "cech": null
+    }
+   }
+  },
+  {
+   "gameId": 2026020508,
+   "gameDate": "2026-12-10",
+   "start": "2026-12-11T02:00:00Z",
+   "home": "VAN",
+   "away": "NSH",
+   "predictedAt": "2026-12-10T14:11:40+00:00",
+   "version": "shadow-v1.8",
+   "tip": null,
+   "sha": "3bc8af3a900fbd74",
+   "pHome": 0.2887,
+   "marketPHome": 0.325,
+   "decHome": 2.95,
+   "decAway": 1.42,
+   "homeScore": null,
+   "awayScore": null,
+   "homeWin": null,
+   "profit": null,
+   "golyTip": null,
+   "golySance": null,
+   "golyCelkem": null,
+   "golyVysel": null,
+   "url": "../zapas/2026-12-10-nashville-vancouver.html",
+   "homeName": "Vancouver Canucks",
+   "awayName": "Nashville Predators",
+   "homeShort": "Vancouver",
+   "awayShort": "Nashville",
+   "slug": "2026-12-10-nashville-vancouver",
+   "hasGoals": true,
+   "cas": "v noci 3:00",
+   "fav": "NSH",
+   "favShort": "Nashville",
+   "favP": 0.7113,
+   "vyplatiOd": 1.41,
+   "edge": null,
+   "cesi": [
+    {
+     "tym": "VAN",
+     "jmeno": "Hronek"
+    }
+   ],
+   "brankari": {
+    "VAN": {
+     "jmeno": "Leevi Meriläinen",
+     "stav": "projected",
+     "cech": null
+    },
+    "NSH": {
+     "jmeno": "Juuse Saros",
+     "stav": "projected",
+     "cech": null
+    }
+   }
+  },
+  {
+   "gameId": 2026020509,
+   "gameDate": "2026-12-10",
+   "start": "2026-12-11T02:30:00Z",
+   "home": "SEA",
+   "away": "WSH",
+   "predictedAt": "2026-12-10T14:11:40+00:00",
+   "version": "shadow-v1.8",
+   "tip": "away",
+   "sha": "f99af7215beb248c",
+   "pHome": 0.2903,
+   "marketPHome": 0.3836,
+   "decHome": 2.5,
+   "decAway": 1.556,
+   "homeScore": null,
+   "awayScore": null,
+   "homeWin": null,
+   "profit": null,
+   "golyTip": null,
+   "golySance": null,
+   "golyCelkem": null,
+   "golyVysel": null,
+   "url": "../zapas/2026-12-10-washington-seattle.html",
+   "homeName": "Seattle Kraken",
+   "awayName": "Washington Capitals",
+   "homeShort": "Seattle",
+   "awayShort": "Washington",
+   "slug": "2026-12-10-washington-seattle",
+   "hasGoals": true,
+   "cas": "v noci 3:30",
+   "fav": "WSH",
+   "favShort": "Washington",
+   "favP": 0.7097,
+   "vyplatiOd": 1.41,
+   "edge": 0.104,
+   "cesi": [],
+   "brankari": {
+    "SEA": {
+     "jmeno": "Nikke Kokko",
+     "stav": "posledni zapas",
+     "cech": null
+    },
+    "WSH": {
+     "jmeno": "Logan Thompson",
+     "stav": "projected",
+     "cech": null
+    }
+   }
+  },
+  {
+   "gameId": 2026020512,
+   "gameDate": "2026-12-11",
+   "start": "2026-12-12T00:00:00Z",
+   "home": "CAR",
+   "away": "NYI",
+   "predictedAt": "2026-12-10T14:11:40+00:00",
+   "version": "shadow-v1.8",
+   "tip": null,
+   "sha": "7252f270f6d2f921",
+   "pHome": 0.7979,
+   "marketPHome": null,
+   "decHome": null,
+   "decAway": null,
+   "homeScore": null,
+   "awayScore": null,
+   "homeWin": null,
+   "profit": null,
+   "golyTip": null,
+   "golySance": null,
+   "golyCelkem": null,
+   "golyVysel": null,
+   "url": "../zapas/2026-12-11-ny-islanders-carolina.html",
+   "homeName": "Carolina Hurricanes",
+   "awayName": "New York Islanders",
+   "homeShort": "Carolina",
+   "awayShort": "NY Islanders",
+   "slug": "2026-12-11-ny-islanders-carolina",
+   "hasGoals": true,
+   "cas": "v noci 1:00",
+   "fav": "CAR",
+   "favShort": "Carolina",
+   "favP": 0.7979,
+   "vyplatiOd": 1.26,
+   "edge": null,
+   "cesi": [
+    {
+     "tym": "NYI",
+     "jmeno": "Palát"
+    }
+   ],
+   "brankari": {
+    "CAR": {
+     "jmeno": "Pyotr Kochetkov",
+     "stav": "posledni zapas",
+     "cech": null
+    },
+    "NYI": {
+     "jmeno": "Ilya Sorokin",
+     "stav": "posledni zapas",
+     "cech": null
+    }
+   }
+  },
+  {
+   "gameId": 2026020510,
+   "gameDate": "2026-12-11",
+   "start": "2026-12-12T00:00:00Z",
+   "home": "DET",
+   "away": "NYR",
+   "predictedAt": "2026-12-10T14:11:40+00:00",
+   "version": "shadow-v1.8",
+   "tip": null,
+   "sha": "346f0e9eceecb1b0",
+   "pHome": 0.5757,
+   "marketPHome": null,
+   "decHome": null,
+   "decAway": null,
+   "homeScore": null,
+   "awayScore": null,
+   "homeWin": null,
+   "profit": null,
+   "golyTip": null,
+   "golySance": null,
+   "golyCelkem": null,
+   "golyVysel": null,
+   "url": "../zapas/2026-12-11-ny-rangers-detroit.html",
+   "homeName": "Detroit Red Wings",
+   "awayName": "New York Rangers",
+   "homeShort": "Detroit",
+   "awayShort": "NY Rangers",
+   "slug": "2026-12-11-ny-rangers-detroit",
+   "hasGoals": true,
+   "cas": "v noci 1:00",
+   "fav": "DET",
+   "favShort": "Detroit",
+   "favP": 0.5757,
+   "vyplatiOd": 1.74,
+   "edge": null,
+   "cesi": [],
+   "brankari": {
+    "DET": {
+     "jmeno": "Daniil Tarasov",
+     "stav": "posledni zapas",
+     "cech": null
+    },
+    "NYR": {
+     "jmeno": "Dylan Garand",
+     "stav": "posledni zapas",
+     "cech": null
+    }
+   }
+  },
+  {
+   "gameId": 2026020511,
+   "gameDate": "2026-12-11",
+   "start": "2026-12-12T00:00:00Z",
+   "home": "PHI",
+   "away": "CGY",
+   "predictedAt": "2026-12-10T14:11:40+00:00",
+   "version": "shadow-v1.8",
+   "tip": null,
+   "sha": "8c6e3c15659474e8",
+   "pHome": 0.6789,
+   "marketPHome": null,
+   "decHome": null,
+   "decAway": null,
+   "homeScore": null,
+   "awayScore": null,
+   "homeWin": null,
+   "profit": null,
+   "golyTip": null,
+   "golySance": null,
+   "golyCelkem": null,
+   "golyVysel": null,
+   "url": "../zapas/2026-12-11-calgary-philadelphia.html",
+   "homeName": "Philadelphia Flyers",
+   "awayName": "Calgary Flames",
+   "homeShort": "Philadelphia",
+   "awayShort": "Calgary",
+   "slug": "2026-12-11-calgary-philadelphia",
+   "hasGoals": true,
+   "cas": "v noci 1:00",
+   "fav": "PHI",
+   "favShort": "Philadelphia",
+   "favP": 0.6789,
+   "vyplatiOd": 1.48,
+   "edge": null,
+   "cesi": [
+    {
+     "tym": "CGY",
+     "jmeno": "Klapka"
+    }
+   ],
+   "brankari": {
+    "PHI": {
+     "jmeno": "Joseph Woll",
+     "stav": "posledni zapas",
+     "cech": null
+    },
+    "CGY": {
+     "jmeno": "Devin Cooley",
+     "stav": "posledni zapas",
+     "cech": null
+    }
+   }
+  },
+  {
+   "gameId": 2026020513,
+   "gameDate": "2026-12-11",
+   "start": "2026-12-12T03:00:00Z",
+   "home": "SJS",
+   "away": "LAK",
+   "predictedAt": "2026-12-10T14:11:40+00:00",
+   "version": "shadow-v1.8",
+   "tip": null,
+   "sha": "ccacc870856526b8",
+   "pHome": 0.4191,
+   "marketPHome": null,
+   "decHome": null,
+   "decAway": null,
+   "homeScore": null,
+   "awayScore": null,
+   "homeWin": null,
+   "profit": null,
+   "golyTip": null,
+   "golySance": null,
+   "golyCelkem": null,
+   "golyVysel": null,
+   "url": "../zapas/2026-12-11-los-angeles-san-jose.html",
+   "homeName": "San Jose Sharks",
+   "awayName": "Los Angeles Kings",
+   "homeShort": "San Jose",
+   "awayShort": "Los Angeles",
+   "slug": "2026-12-11-los-angeles-san-jose",
+   "hasGoals": true,
+   "cas": "v noci 4:00",
+   "fav": "LAK",
+   "favShort": "Los Angeles",
+   "favP": 0.5809,
+   "vyplatiOd": 1.73,
+   "edge": null,
+   "cesi": [],
+   "brankari": {
+    "SJS": {
+     "jmeno": "Yaroslav Askarov",
+     "stav": "posledni zapas",
+     "cech": null
+    },
+    "LAK": {
+     "jmeno": "Darcy Kuemper",
+     "stav": "posledni zapas",
+     "cech": null
+    }
+   }
+  }
+ ],
+ "vcera": {
+  "datum": "2026-12-09",
+  "zapasy": [
+   {
+    "gameId": 2026020496,
+    "gameDate": "2026-12-09",
+    "start": "2026-12-10T00:00:00Z",
+    "home": "NJD",
+    "away": "DET",
+    "predictedAt": "2026-12-09T23:35:33+00:00",
+    "version": "shadow-v1.8",
+    "tip": null,
+    "sha": "5bd205508ec78fe1",
+    "pHome": 0.655,
+    "marketPHome": 0.6225,
+    "decHome": 1.541,
+    "decAway": 2.54,
+    "homeScore": 7,
+    "awayScore": 1,
+    "homeWin": 1,
+    "profit": null,
+    "golyTip": "mene_5_5",
+    "golySance": 0.5019,
+    "golyCelkem": 8,
+    "golyVysel": 0,
+    "url": "../zapas/2026-12-09-detroit-new-jersey.html",
+    "homeName": "New Jersey Devils",
+    "awayName": "Detroit Red Wings",
+    "homeShort": "New Jersey",
+    "awayShort": "Detroit",
+    "slug": "2026-12-09-detroit-new-jersey",
+    "hasGoals": true,
+    "cas": "v noci 1:00",
+    "fav": "NJD",
+    "favShort": "New Jersey",
+    "favP": 0.655,
+    "vyplatiOd": 1.53,
+    "edge": null,
+    "cesi": [],
+    "brankari": {
+     "NJD": {
+      "jmeno": "Connor Hellebuyck",
+      "stav": "confirmed",
+      "cech": null
+     },
+     "DET": {
+      "jmeno": "Daniil Tarasov",
+      "stav": "confirmed",
+      "cech": null
+     }
+    }
+   },
+   {
+    "gameId": 2026020497,
+    "gameDate": "2026-12-09",
+    "start": "2026-12-10T00:30:00Z",
+    "home": "DAL",
+    "away": "TOR",
+    "predictedAt": "2026-12-10T00:05:58+00:00",
+    "version": "shadow-v1.8",
+    "tip": null,
+    "sha": "a62e9e2d6fed32e5",
+    "pHome": 0.6511,
+    "marketPHome": 0.6225,
+    "decHome": 1.541,
+    "decAway": 2.54,
+    "homeScore": 3,
+    "awayScore": 0,
+    "homeWin": 1,
+    "profit": null,
+    "golyTip": "mene_5_5",
+    "golySance": 0.5437,
+    "golyCelkem": 3,
+    "golyVysel": 1,
+    "url": "../zapas/2026-12-09-toronto-dallas.html",
+    "homeName": "Dallas Stars",
+    "awayName": "Toronto Maple Leafs",
+    "homeShort": "Dallas",
+    "awayShort": "Toronto",
+    "slug": "2026-12-09-toronto-dallas",
+    "hasGoals": true,
+    "cas": "v noci 1:30",
+    "fav": "DAL",
+    "favShort": "Dallas",
+    "favP": 0.6511,
+    "vyplatiOd": 1.54,
+    "edge": null,
+    "cesi": [],
+    "brankari": {
+     "DAL": {
+      "jmeno": "Jake Oettinger",
+      "stav": "posledni zapas",
+      "cech": null
+     },
+     "TOR": {
+      "jmeno": "Anthony Stolarz",
+      "stav": "posledni zapas",
+      "cech": null
+     }
+    }
+   },
+   {
+    "gameId": 2026020498,
+    "gameDate": "2026-12-09",
+    "start": "2026-12-10T02:30:00Z",
+    "home": "LAK",
+    "away": "SJS",
+    "predictedAt": "2026-12-10T02:07:20+00:00",
+    "version": "shadow-v1.8",
+    "tip": null,
+    "sha": "7075c43adf1f988e",
+    "pHome": 0.6891,
+    "marketPHome": 0.6309,
+    "decHome": 1.521,
+    "decAway": 2.6,
+    "homeScore": 6,
+    "awayScore": 3,
+    "homeWin": 1,
+    "profit": null,
+    "golyTip": "mene_5_5",
+    "golySance": 0.5025,
+    "golyCelkem": 9,
+    "golyVysel": 0,
+    "url": "../zapas/2026-12-09-san-jose-los-angeles.html",
+    "homeName": "Los Angeles Kings",
+    "awayName": "San Jose Sharks",
+    "homeShort": "Los Angeles",
+    "awayShort": "San Jose",
+    "slug": "2026-12-09-san-jose-los-angeles",
+    "hasGoals": true,
+    "cas": "v noci 3:30",
+    "fav": "LAK",
+    "favShort": "Los Angeles",
+    "favP": 0.6891,
+    "vyplatiOd": 1.46,
+    "edge": null,
+    "cesi": [],
+    "brankari": {
+     "LAK": {
+      "jmeno": "Anton Forsberg",
+      "stav": "posledni zapas",
+      "cech": null
+     },
+     "SJS": {
+      "jmeno": "Yaroslav Askarov",
+      "stav": "posledni zapas",
+      "cech": null
+     }
+    }
+   }
+  ],
+  "goly": {
+   "vyslo": 1,
+   "tipu": 3
+  }
+ },
+ "bilance": {
+  "tipu": 4,
+  "vyslo": 1,
+  "kc_na_100": -232
+ }
+}
