@@ -693,3 +693,52 @@ footer p{font-size:13px;color:var(--mute)}
 .vc-st b.ok{color:var(--green)}.vc-st b.ko{color:var(--red)}
 .zap-nav a{min-width:0}
 .zap-nav a>small+*{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* ============ web-gen-v5.3: kompletní vyleštění (Lukáš 20:01 „každý pixel, kde to působí levně, hodně zdražit“) ============ */
+/* písmo: velký nadpis jen jeden na stránku, nadpisy sekcí menší a klidnější */
+.sec-h h2{font-size:21px;font-weight:750;font-stretch:104%;letter-spacing:-.005em}
+.lead-h{letter-spacing:-.015em}
+.lead-p{color:var(--sub)}
+/* odkazy: bez podtržení, s šipkou (samostatné), v textu jen jemná linka */
+.lnk{text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/100% 1px no-repeat;background-color:transparent;padding-bottom:1px}
+.lnk:hover{background-size:100% 2px}
+.hero>.lnk,.vcera .vc-h .lnk,.pozn .lnk:last-child,.co-dal .lnk{background:none;padding-bottom:0}
+.hero>.lnk::after,.vcera .vc-h .lnk::after{content:"";width:7px;height:7px;margin-left:8px;border-right:2px solid currentColor;border-top:2px solid currentColor;transform:rotate(45deg);display:inline-block}
+.hero>.lnk{padding:0 16px;margin-top:12px;border:1px solid #6fd3ec66;border-radius:999px;background:#0e2c3e99;min-height:44px}
+.hero.s-tipem>.lnk{border-color:#d6b25366;background:#2a210c99;color:var(--gold)}
+/* úvod: čas jen u prvního zápasu ve stejný čas, kratší legenda */
+.list>.m.stejny-cas>.t{display:none}
+.list>.m.stejny-cas{padding-top:12px}
+.legenda{font-size:13px;color:var(--mute);text-transform:uppercase;letter-spacing:.06em;font-weight:600;margin-top:22px}
+/* časté otázky v panelu jako seznam v iPhonu */
+.faq{border:1px solid #5f93aa66;border-radius:var(--rad);background:var(--panel);box-shadow:var(--stin);overflow:hidden;border-bottom:1px solid #5f93aa66}
+.faq details{border-top:0;position:relative}
+.faq details+details::before{content:"";position:absolute;top:0;left:16px;right:0;height:1px;background:var(--hair)}
+.faq summary{padding:14px 16px;min-height:52px;align-items:center;font-size:16px}
+.faq details>p{margin:0;padding:0 16px 16px;color:var(--sub)}
+.faq details[open]{background:#ffffff06}
+/* nejbližší tip vždy s odstupem od obsahu nad ním */
+@media (max-width:999px){.bok .pruh-tip{margin-top:32px}}
+/* zápas: hlavička jako dvojice týmů se znaky */
+.zap-h{display:grid;gap:8px;font-size:30px}
+.zap-h .tm{display:flex;align-items:center;gap:12px}
+.zap-h .znak{width:40px;height:40px;font-size:13px}
+.zap-h .vs{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.zap-nav{grid-auto-flow:column}
+.zap-nav:has(>span:first-child) a[rel=next],.zap-nav:has(>span:last-child) a[rel=prev]{grid-column:1 / -1}
+.zap-nav>span:empty{display:none}
+/* tabulka: čáry řádků rovně (forma byla flex a lámala buňku) */
+.tab td.forma{display:table-cell;white-space:nowrap}
+.tab td.forma i{margin-right:3px}
+.tbl .lnk{background:none;color:var(--text);font-weight:600}
+.tbl th{text-transform:uppercase;letter-spacing:.06em;font-size:13px;color:var(--mute)}
+/* vlajka */
+.cz{border-radius:3px;box-shadow:none;width:15px;height:10px}
+/* zaškrtávátka: vlastní, ne bílý čtvereček prohlížeče */
+input[type=checkbox]{-webkit-appearance:none;appearance:none;flex:none;width:24px;height:24px;margin:0;border-radius:7px;border:1.5px solid #6fa8bf;background:#0b1d2e;display:inline-grid;place-content:center;cursor:pointer}
+input[type=checkbox]::after{content:"";width:6px;height:11px;border:solid #1a1405;border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-1px,-1px);opacity:0}
+input[type=checkbox]:checked{background:var(--gold);border-color:var(--gold)}
+input[type=checkbox]:checked::after{opacity:1}
+input[type=checkbox]:focus-visible{outline:2px solid var(--ice);outline-offset:2px}
+input[type=checkbox]{height:24px;min-height:24px;max-height:24px;align-self:flex-start;margin-top:2px}
+.hero .hl{margin:2px 0 12px}

@@ -185,3 +185,6 @@ button.lock .go{margin-left:auto;color:var(--gold);font-weight:600;white-space:n
 /* app-v0.44: zvýraznění v klidném seznamu zápasů (web-gen-v5.1) – vnitřní rámeček místo okraje */
 .list>.m.cil{box-shadow:inset 0 0 0 2px var(--gold)}
 .list>.m.muj{box-shadow:inset 0 0 0 2px var(--ice)}
+/* app-v0.46: vlastní zaškrtávátka (web-gen-v5.3), formulář jim nesmí dát výšku pole */
+.form input[type=checkbox],.prepinac input[type=checkbox],.souhlas input[type=checkbox]{width:24px!important;height:24px!important;min-height:24px!important;padding:0;border-radius:7px;border:1.5px solid #6fa8bf;background:#0b1d2e;margin-top:1px}
+.form input[type=checkbox]:checked,.prepinac input[type=checkbox]:checked,.souhlas input[type=checkbox]:checked{background:var(--gold);border-color:var(--gold)}

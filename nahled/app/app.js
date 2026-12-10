@@ -4,7 +4,7 @@
 // Data: /data/dnes.json (generátor), účet a kredity: /api/*.php (server-v0.3).
 // Všechna data se vkládají přes textContent, nikdy jako HTML.
 'use strict';
-const VERZE = 'app-v0.45';
+const VERZE = 'app-v0.46';
 const PRAHA = 'Europe/Prague';
 const $ = (s) => document.querySelector(s);
 const st = { historie: [], data: null, ja: null, nabidka: [], baliky: {}, produkty: [], platbyZapnute: false, uvitaci: 3, rezim: 'register', cil: null, zvyrazni: null, den: null, zpet: null, nakup: null };
@@ -160,8 +160,12 @@ window.addEventListener('resize', () => { clearTimeout(dorovnejObrazovku.t); dor
   });
 })();
 
+// app-v0.46 (web-gen-v5.3): v seznamu zápasů ukázat čas jen u prvního zápasu, který v tu dobu začíná
+function seskupCasy() {
+  document.querySelectorAll('.list').forEach((l) => { let p = ''; l.querySelectorAll('.m').forEach((m) => { const t = m.querySelector('.t'); const x = t ? t.textContent : ''; m.classList.toggle('stejny-cas', !!x && x === p); p = x; }); });
+}
 function kresli() {
-  requestAnimationFrame(() => requestAnimationFrame(dorovnejObrazovku));   // app-v0.38: po každém vykreslení dorovnat první obrazovku
+  requestAnimationFrame(() => requestAnimationFrame(() => { seskupCasy(); dorovnejObrazovku(); }));   // app-v0.38: po každém vykreslení dorovnat první obrazovku; app-v0.46: stejný čas jen jednou
   const d = st.data; if (!d) return;
   // app-v0.29: bez dat (žádné připojení) jen jedna jasná zpráva, ne „zpožďují se“ + „nehraje se“ zároveň
   ['#vcera', '#hero', '#dny', '#prepinac'].forEach((x) => { const e = $(x); if (e) e.hidden = !!d.nenacteno; });
