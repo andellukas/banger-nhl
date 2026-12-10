@@ -158,3 +158,17 @@ button.lock .go{margin-left:auto;color:var(--gold);font-weight:600;white-space:n
 }
 .duel-a{min-height:44px;display:flex;align-items:center}
 .duel-a .duel{width:100%}
+
+/* registrace a účet na malém telefonu: tlačítko i ceník bez posouvání (app-v0.36, pravidlo 8) */
+@media (max-width:719px){
+  #v-ucet .lead-h{display:none}
+  #v-ucet .form{margin-top:4px;gap:6px;padding:12px 14px}
+  #v-ucet .form label{margin-top:0}
+  #v-ucet .form input{min-height:44px}
+  #v-ucet .form .zprava{padding:8px 12px}
+  #v-ucet .form .btn-gold{margin-top:4px}
+  #v-ucet .souhlas{font-size:13px;line-height:1.35;margin-top:2px}
+  .ucet-info{margin-top:4px;padding:10px 14px}
+  .ucet-info .row{padding:6px 0}
+  #v-ucet .sec{margin-top:18px}
+}

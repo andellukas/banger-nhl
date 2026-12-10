@@ -341,7 +341,7 @@ async function nactiMe() {
   const r = await api('me.php');
   st.ja = r.ok ? r : null;
   $('#prihlasen').hidden = !st.ja; $('#loginForm').hidden = !!st.ja;
-  $('#hdrUcet').textContent = st.ja ? (st.ja.premium ? 'Účet' : `Góly: ${vecery(st.ja.credits)}`) : 'Přihlásit';
+  $('#hdrUcet').textContent = st.ja ? 'Účet' : 'Přihlásit';   // app-v0.36: delší text se na 360 px nevešel vedle loga
   if (st.ja) {
     $('#uEmail').textContent = st.ja.email; $('#uKredit').textContent = vecery(st.ja.credits);
     $('#uPremium').textContent = st.ja.premium && st.ja.premium_until ? 'ano, do ' + new Date(st.ja.premium_until.replace(' ', 'T')).toLocaleDateString('cs-CZ') : 'ne';
@@ -418,7 +418,8 @@ function nastavRezim(rezim) {
   st.rezim = rezim;
   document.querySelectorAll('.tabs2 button').forEach((x) => x.classList.toggle('on', x.dataset.rezim === rezim));
   $('#loginBtn').textContent = rezim === 'login' ? 'Přihlásit' : 'Založit účet zdarma';
-  $('#hesloHint').hidden = rezim === 'login';
+  $('#hesloHint').hidden = true;   // app-v0.36: nápověda je v placeholderu, šetří místo na malém telefonu
+  $('#heslo').placeholder = rezim === 'login' ? '' : 'aspoň 8 znaků';
   $('#regTipBox').hidden = rezim === 'login';
   $('#regSouhlasBox').hidden = rezim === 'login';
   $('#regSouhlas').required = rezim !== 'login';
