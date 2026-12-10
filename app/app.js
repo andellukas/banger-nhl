@@ -4,7 +4,7 @@
 // Data: /data/dnes.json (generátor), účet a kredity: /api/*.php (server-v0.3).
 // Všechna data se vkládají přes textContent, nikdy jako HTML.
 'use strict';
-const VERZE = 'app-v0.31';
+const VERZE = 'app-v0.32';
 const PRAHA = 'Europe/Prague';
 const $ = (s) => document.querySelector(s);
 const st = { historie: [], data: null, ja: null, nabidka: [], baliky: {}, produkty: [], platbyZapnute: false, uvitaci: 3, rezim: 'register', cil: null, zvyrazni: null, den: null, zpet: null, nakup: null };
@@ -104,7 +104,7 @@ function kresli() {
   }
   const vz = (d.vcera && d.vcera.zapasy) || [];
   if (vz.length) {   // app-v0.12: věta místo pruhu se štítkem
-    const p = el('p', 'vcera'); p.appendChild(el('b', '', 'Včera '));
+    const p = el('p', 'vcera'); p.appendChild(el('b', '', (!d.vcera.datum || d.vcera.datum === posunDen(dnesPraha(), -1)) ? 'Včera ' : denSlovy(d.vcera.datum) + ' '));   // app-v0.32: o přestávce NHL datum, ne „Včera“
     const tipy = vz.filter((z) => z.tip);
     if (!tipy.length) p.append('jsme netipovali');
     tipy.forEach((z, i) => {
