@@ -943,3 +943,11 @@ main{padding-bottom:28px}footer{margin-top:20px}
 .list>.m .duel.af:not(.velky) .an,.list>.m .duel.af:not(.velky) .ap,.list>.m .duel.hf:not(.velky) .hn,.list>.m .duel.hf:not(.velky) .hp{color:#fff;font-weight:750}
 .list>.m .duel.ta:not(.velky) .an,.list>.m .duel.ta:not(.velky) .ap,.list>.m .duel.th:not(.velky) .hn,.list>.m .duel.th:not(.velky) .hp{color:var(--tip);font-weight:800}
 .list>.m .duel:not(.velky) .sw{width:18px;height:21px;margin:0;flex:none}
+
+/* web-gen-v6.6: výsledky – úspěch velký, částka v klidné řádce (vidět, ale ne křičet) */
+.vysl-kc{margin:6px 0 4px;color:var(--sub);font-size:14px}
+.vysl-kc b{color:var(--text,#e8eef5);font-weight:650}
+.vysl-s.ok:has(.vysl-kc) .krivka .ln{stroke:#9fb3c8}
+.vysl-s.ok:has(.vysl-kc) .krivka .pl{fill:rgba(159,179,200,.08)}
+.vysl-s.ok:has(.vysl-kc) .krivka .bod{fill:#9fb3c8}
+.vysl-s.ok:has(.vysl-kc) .velke b{color:var(--tip)}
