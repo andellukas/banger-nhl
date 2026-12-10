@@ -867,3 +867,9 @@ main .list,main .faq{animation-delay:.14s}
 .tbl .tm-t .znak{width:28px;height:32px}
 .souhrn .stitky li{padding:4px 10px;font-size:13px}
 .tbl .tm-t .znak{width:32px;height:36px}
+/* web-gen-v6.3: když včera vyšlo všechno, je to vidět na první pohled (Lukáš 20:54: výhry maximálně, prohry nenápadně) */
+.vc-vse{display:flex;align-items:center;gap:10px;margin:6px 0 6px;font-size:28px;font-weight:850;font-stretch:78%;line-height:1.05;color:var(--green);text-shadow:0 0 22px #63d59766}
+.vc-vse .fajf{flex:none;display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;font-size:20px;color:#06140c;background:radial-gradient(circle at 35% 30%,#b9ffd6,#63d597 60%,#2f9c62);box-shadow:0 0 0 3px #63d59733,0 0 20px #63d59766;text-shadow:none}
+.vcera[data-vse]{background:radial-gradient(120% 160% at 100% 0%,#1f6a4266 0%,transparent 60%),var(--panel)!important}
+.vcera[data-vse]::after{background:linear-gradient(155deg,#d4ffe6,#63d597aa 22%,#1d4a3333 55%,#63d59788)!important}
+.vcera[data-vse] .vc-h .k{color:var(--green)}
