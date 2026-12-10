@@ -41,8 +41,17 @@
   }, { passive: true });
 
   // ---------- 2) přejetí mezi záložkami ----------
-  var odkazy = [].slice.call(document.querySelectorAll('.menu a'));
-  var ted = odkazy.findIndex(function (a) { return a.getAttribute('aria-current') === 'page'; });
+  // web-gen-v4.1: na stránce zápasu se přejíždí mezi zápasy večera, jinak mezi záložkami menu (jen na stránce, která je záložkou)
+  var cesta = function (u) { return u.replace(/index\.html$/, '').replace(/[?#].*$/, ''); };
+  var zp = document.querySelector('.zap-nav'), odkazy, ted;
+  if (zp) {
+    var pr = zp.querySelector('a[rel=prev]'), da = zp.querySelector('a[rel=next]');
+    odkazy = [pr || null, { href: location.href }, da || null].filter(function (x, i) { return x || i === 1; });
+    ted = pr ? 1 : 0;
+  } else {
+    odkazy = [].slice.call(document.querySelectorAll('.menu a'));
+    ted = odkazy.findIndex(function (a) { return cesta(a.href) === cesta(location.href); });
+  }
   var main = document.querySelector('main');
   // příchod z přejetí: obsah přijede ze strany
   try {
@@ -58,8 +67,10 @@
 
   // klepnutí na záložku: stejný posun jako při přejetí
   odkazy.forEach(function (a, i) {
+    if (!a.addEventListener) return;
     a.addEventListener('click', function (e) {
-      if (i === ted || !mobil() || klid || e.metaKey || e.ctrlKey) return;
+      if (i === ted) { if (window.scrollY > 0) { e.preventDefault(); window.scrollTo({ top: 0, behavior: klid ? 'auto' : 'smooth' }); } return; }   // aktivní záložka = nahoru
+      if (!mobil() || klid || e.metaKey || e.ctrlKey) return;
       e.preventDefault();
       try { sessionStorage.setItem('banger-prejeti', i > ted ? 'vpred' : 'zpet'); } catch (er) {}
       main.style.transition = 'transform .15s ease-in, opacity .15s ease-in'; main.style.transform = 'translateX(' + (i > ted ? -60 : 60) + 'px)'; main.style.opacity = '0';

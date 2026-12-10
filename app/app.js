@@ -567,7 +567,11 @@ function prepni(v) {
   if (v === 'zapasy' && st.cil) setTimeout(ukazCil, 50);
 }
 function nastavMenu() {
-  document.querySelectorAll('[data-view]').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); prepni(a.dataset.view); }));
+  document.querySelectorAll('[data-view]').forEach((a) => a.addEventListener('click', (e) => {
+    e.preventDefault();
+    if (!$('#v-' + a.dataset.view).hidden && window.scrollY > 0) { window.scrollTo({ top: 0, behavior: 'smooth' }); return; }   // app-v0.40: klepnutí na otevřenou záložku = nahoru
+    prepni(a.dataset.view);
+  }));
   const h = location.hash.slice(1);
   const q = new URLSearchParams(location.search).get('zapas');   // odkaz z veřejné stránky: /app/?zapas=<slug>#goly
   if (q && /^[a-z0-9-]{5,80}$/.test(q)) { st.cil = q; if (h === 'goly') st.golyCil = q; if (h === 'brankari') st.hlidatCil = q; }
