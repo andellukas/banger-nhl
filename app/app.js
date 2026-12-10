@@ -4,7 +4,7 @@
 // Data: /data/dnes.json (generátor), účet a kredity: /api/*.php (server-v0.3).
 // Všechna data se vkládají přes textContent, nikdy jako HTML.
 'use strict';
-const VERZE = 'app-v0.29';
+const VERZE = 'app-v0.30';
 const PRAHA = 'Europe/Prague';
 const $ = (s) => document.querySelector(s);
 const st = { historie: [], data: null, ja: null, nabidka: [], baliky: {}, produkty: [], platbyZapnute: false, uvitaci: 3, rezim: 'register', cil: null, zvyrazni: null, den: null, zpet: null, nakup: null };
@@ -196,8 +196,8 @@ function hero(z, jeTip, goly) {   // app-v0.12: stejný Tip dne jako web (web-ge
   if (!jeTip) s.appendChild(el('p', 'why', 'Sázkovky tenhle večer odhadly dobře, výhoda pro tebe tu zatím není. Šance přepočítáváme každou hodinu. Jakmile se výhoda objeví, dáme tip.'));
   s.appendChild(duel(z, true));
   if (jeTip) {
-    const w = el('p', 'why', (p < 0.5 ? `${kratce(z, t)} je outsider, náš výpočet mu dává jen ${pct(p)}. Sázkovka ale za jeho výhru platí víc, než by měla, a dlouhodobě se taková sázka vyplatí. ` : `Náš výpočet dává týmu ${kratce(z, t)} šanci ${pct(p)}. `) + 'Vyplatí se od kurzu ');
-    w.appendChild(el('b', 'num', kurz(z.vyplatiOd))); w.append(': když tvoje sázková kancelář nabízí tenhle kurz nebo vyšší, vsaď.'); s.appendChild(w);
+    const w = el('p', 'why', (p < 0.5 ? `${kratce(z, t)} je outsider, náš výpočet mu dává jen ${pct(p)}. Sázkovka ale za jeho výhru platí víc, než by měla, a dlouhodobě se taková sázka vyplatí. ` : `Šance na výhru je ${pct(p)}, sázkovky ji podceňují. `) + 'Vsaď, když je kurz ');   // app-v0.30: kratší, jako web-gen-v3.2
+    w.appendChild(el('b', 'num', kurz(z.vyplatiOd))); w.append(' nebo vyšší.'); s.appendChild(w);
   }
   const ch = cesi(z); if (ch.childNodes.length) { const f = el('p', 'x'); f.appendChild(ch); s.appendChild(f); }
   const g = golyRadek(z, goly, true); if (g) s.appendChild(g);
