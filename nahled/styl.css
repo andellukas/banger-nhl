@@ -5,8 +5,8 @@
    Zásady: obsah jako seznam oddělený linkou, ne karty. Jedna výrazná věc = velký titulek Tipu dne a pruh šancí.
    Barvy podle významu: zlatá = tip a koupit, ledová = odkaz, zelená/červená = vyšel/nevyšel, bílá = favorit.
    Písmo: Archivo (jedna rodina, šířka 100 % pro text, 112–125 % pro nadpisy), u webu, licence SIL OFL 1.1 (fonty/OFL-Archivo.txt), Fontsource 5.3.1. */
-@font-face{font-family:Archivo;font-style:normal;font-display:swap;font-weight:400 800;font-stretch:100% 125%;src:url(./fonty/archivo-v2-cs.woff2) format("woff2-variations");unicode-range:U+0100-017F}
-@font-face{font-family:Archivo;font-style:normal;font-display:swap;font-weight:400 800;font-stretch:100% 125%;src:url(./fonty/archivo-v2-latin.woff2) format("woff2-variations");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Archivo;font-style:normal;font-display:swap;font-weight:400 900;font-stretch:70% 125%;src:url(./fonty/archivo-v3-cs.woff2) format("woff2-variations");unicode-range:U+0100-017F}
+@font-face{font-family:Archivo;font-style:normal;font-display:swap;font-weight:400 900;font-stretch:70% 125%;src:url(./fonty/archivo-v3-latin.woff2) format("woff2-variations");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 
 :root{
   --bg:#08131e; --raise:#0d1d2b; --line:#1d3346; --line2:#2d4b61;
@@ -759,3 +759,79 @@ input[type=checkbox]{height:24px;min-height:24px;max-height:24px;align-self:flex
 .rows>.row:active,.seznam li:active{background:#ffffff0d;transform:none}
 @media (min-width:560px){.sec .seznam{display:grid;grid-template-columns:1fr 1fr}.sec .seznam li+li::before{display:none}.sec .seznam li{border-bottom:1px solid var(--hair)}}
 .seznam a>span{font-size:16px;color:var(--text)}
+
+/* ===================================================================================================
+   web-gen-v6.0 + app-v0.48: „každý pixel musí působit draze“ (Lukáš 20:21–20:22)
+   1) sportovní úzké písmo (Archivo 70–125 % šířky) na nadpisy a čísla
+   2) erby týmů: dvoubarevný štít s kovovým lemem a leskem místo plochého kolečka
+   3) třpytivé okraje panelů (jemný přechod světla po hraně), hloubka stínů
+   4) Tip dne: obří zkratka týmu v pozadí a záře v barvě klubu
+   5) klidné postupné objevení obsahu (jen průhlednost, rozvržení se nehýbe)
+   =================================================================================================== */
+.lead-h{font-stretch:78%;font-weight:850;font-size:36px;letter-spacing:-.01em;line-height:1}
+.sec-h h2{font-stretch:84%;font-weight:800;font-size:24px;letter-spacing:0}
+.hero .hl{font-stretch:80%;font-weight:850;letter-spacing:-.005em;line-height:.98}
+.duel.velky.ta .ap,.duel.velky.th .hp,.duel.velky.af:not(.ta):not(.th) .ap,.duel.velky.hf:not(.ta):not(.th) .hp,
+.souhrn .velke b,.r .v b,.pruh-tip b,.plan .c,.stat5 dd{font-stretch:80%;font-weight:850}
+.souhrn .velke b{font-size:52px}
+.logo{font-stretch:115%}
+@media (max-width:719px){
+  .lead-h{font-size:34px}
+  .hero .hl{font-size:clamp(32px,9.4vw,40px)}
+  .duel.velky.ta .ap,.duel.velky.th .hp,.duel.velky.af:not(.ta):not(.th) .ap,.duel.velky.hf:not(.ta):not(.th) .hp{font-size:40px}
+}
+
+/* erb: štít, dvě barvy klubu, kovový lem, lesk */
+.znak{--stit:polygon(50% 0,100% 13%,100% 56%,50% 100%,0 56%,0 13%);position:relative;isolation:isolate;border-radius:0;box-shadow:none;
+  clip-path:var(--stit);background:linear-gradient(160deg,#f3fbff,#7f9aab 45%,#e3eef4 70%,#5c7686);
+  font-stretch:72%;font-weight:900;font-size:13px;letter-spacing:.01em;padding-top:2px;text-shadow:0 1px 1px #0009}
+.znak::before{content:"";position:absolute;inset:2px;clip-path:var(--stit);z-index:-2;
+  background:linear-gradient(135deg,var(--c) 0 56%,color-mix(in srgb,var(--c2,#0b1d2e) 92%,#000) 56% 100%)}
+.znak::after{content:"";position:absolute;inset:2px;clip-path:var(--stit);z-index:-1;
+  background:linear-gradient(180deg,#ffffff59 0%,#ffffff14 38%,transparent 40%),radial-gradient(80% 60% at 50% 110%,#0006,transparent)}
+.znak.sv{color:#0c1218;text-shadow:0 1px 0 #ffffff66}
+.znak{width:36px;height:40px}
+.znak.m{width:28px;height:31px;font-size:13px}
+.skup .znak{width:34px;height:38px}
+.zap-h .znak{width:40px;height:45px;font-size:15px}
+.pruh-tip .znak{width:38px;height:43px}
+/* malý erb místo čtverečku u jména týmu */
+.sw{width:11px;height:13px;border-radius:0;box-shadow:none;clip-path:polygon(50% 0,100% 13%,100% 56%,50% 100%,0 56%,0 13%);
+  background:linear-gradient(135deg,var(--c) 0 56%,var(--c2,#0b1d2e) 56% 100%);vertical-align:-1px}
+
+/* třpytivý okraj: světlo běží po hraně panelu */
+.hero,.souhrn,.skup,.list,.faq,.answer,.udaje,.vcera.jen-mob,.pruh-tip,.plan,.sbal,.offer,.tbl{position:relative}
+.hero::after,.souhrn::after,.skup::after,.list::after,.faq::after,.answer::after,.udaje::after,.vcera.jen-mob::after,.pruh-tip::after,.plan::after,.sbal::after,.offer::after{
+  content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;pointer-events:none;z-index:2;
+  background:linear-gradient(155deg,#d9f6ffcc 0%,#7fc3d955 18%,#2b4a5d22 45%,#2b4a5d11 70%,#9fd8ea55 100%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+.hero.s-tipem::after,.pruh-tip::after,.plan.doporuc::after,.offer::after{background:linear-gradient(155deg,#fff1c2 0%,#e7c76aaa 20%,#6b551c44 50%,#6b551c22 70%,#f3d98a88 100%)}
+.souhrn.vysl-s.ko::after{background:linear-gradient(155deg,#ffd6d6cc,#c0636b66 22%,#4a1d2222 55%,#ff8a8a55)}
+.hero,.souhrn,.skup,.list,.faq,.answer,.udaje,.vcera.jen-mob,.pruh-tip,.plan,.sbal,.offer{border-color:transparent}
+.hero{box-shadow:0 1px 0 #ffffff14 inset,0 24px 48px -12px #000c,0 8px 18px #0006}
+.hero.s-tipem{box-shadow:0 1px 0 #fff3c430 inset,0 0 40px -6px #d6b25330,0 24px 48px -12px #000c,0 8px 18px #0006}
+.skup,.list,.faq,.answer,.udaje,.souhrn{box-shadow:0 1px 0 #ffffff12 inset,0 18px 40px -14px #000b,0 4px 12px #0005}
+
+/* Tip dne: obří zkratka týmu v pozadí + záře v barvě klubu */
+.hero{overflow:hidden}
+.hero>*{position:relative;z-index:1}
+.hero>.vodoznak{position:absolute;z-index:0;right:-10px;top:-18px;font-size:150px;line-height:1;font-weight:900;font-stretch:72%;letter-spacing:-.03em;
+  color:transparent;-webkit-text-stroke:1.5px color-mix(in srgb,var(--tc,#d6b253) 55%,#ffffff 15%);opacity:.22;pointer-events:none;user-select:none}
+.hero::before{content:"";position:absolute;z-index:0;right:-60px;top:-80px;width:260px;height:260px;border-radius:50%;
+  background:radial-gradient(closest-side,color-mix(in srgb,var(--tc,#2e6f86) 45%,transparent),transparent);opacity:.55;pointer-events:none}
+
+/* jemná zrnitost pozadí (hloubka jako u drahých aplikací) */
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.05;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'./%3E%3C/svg%3E")}
+
+/* postupné objevení obsahu (jen průhlednost – nic neposkakuje) */
+@keyframes vstup{from{opacity:0}to{opacity:1}}
+main .hero,main .souhrn,main .vcera,main .skup,main .list,main .answer,main .udaje,main .faq,main .pruh-tip{animation:vstup .45s ease-out both}
+main .vcera,main .skup,main .udaje{animation-delay:.08s}
+main .list,main .faq{animation-delay:.14s}
+@media (prefers-reduced-motion:reduce){main *{animation:none!important}}
+/* erb: širší štít, text výš uprostřed (v6.0 doladění) */
+.znak{--stit:polygon(50% 0,100% 9%,100% 60%,50% 100%,0 60%,0 9%);padding:0 0 5px;font-size:13px;font-stretch:70%}
+.znak.m{font-size:13px;font-stretch:70%}
+.zap-h .znak{font-size:14px}
+.sw{width:13px;height:15px;--stit:polygon(50% 0,100% 9%,100% 60%,50% 100%,0 60%,0 9%);clip-path:var(--stit)}
