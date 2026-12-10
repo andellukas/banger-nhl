@@ -4,7 +4,7 @@
 // Data: /data/dnes.json (generátor), účet a kredity: /api/*.php (server-v0.3).
 // Všechna data se vkládají přes textContent, nikdy jako HTML.
 'use strict';
-const VERZE = 'app-v0.44';
+const VERZE = 'app-v0.45';
 const PRAHA = 'Europe/Prague';
 const $ = (s) => document.querySelector(s);
 const st = { historie: [], data: null, ja: null, nabidka: [], baliky: {}, produkty: [], platbyZapnute: false, uvitaci: 3, rezim: 'register', cil: null, zvyrazni: null, den: null, zpet: null, nakup: null };
@@ -177,20 +177,20 @@ function kresli() {
     vb.appendChild(w);
   }
   const vz = (d.vcera && d.vcera.zapasy) || [];
-  if (vz.length) {   // app-v0.12: věta místo pruhu se štítkem
-    const p = el('p', 'vcera'); p.appendChild(el('b', '', (!d.vcera.datum || d.vcera.datum === posunDen(dnesPraha(), -1)) ? 'Včera ' : denSlovy(d.vcera.datum) + ' '));   // app-v0.32: o přestávce NHL datum, ne „Včera“
-    const tipy = vz.filter((z) => z.tip);
-    if (!tipy.length) p.append('jsme netipovali');
-    tipy.forEach((z, i) => {
-      const t = tipKdo(z); const ok = (z.homeWin ? z.home : z.away) === t;
-      p.append(`${i ? ', ' : ''}tip ${kratce(z, t)} `); p.appendChild(el('span', ok ? 'ok' : 'ko', ok ? 'vyšel' : 'nevyšel'));
-    });
-    const favOk = vz.filter((z) => (z.pHome >= 0.5) === !!z.homeWin).length;
-    p.append(`. Favorit vyhrál v ${favOk} z ${vz.length} zápasů. `);
-    const gv = d.vcera.goly; if (gv && gv.tipu) p.append(`Tipy na góly vyšly v ${gv.vyslo} z ${gv.tipu}. `);   // app-v0.28
-    const a = el('a', 'lnk', 'Ukázat včerejšek'); a.href = '#';
+  if (vz.length) {   // app-v0.45: Včera jako kompaktní karta (nadpis + odkaz na jednom řádku, čísla ve štítcích), jako web-gen-v5.2
+    const p = el('div', 'vcera'), h = el('div', 'vc-h');
+    h.appendChild(el('span', 'k', (!d.vcera.datum || d.vcera.datum === posunDen(dnesPraha(), -1)) ? 'Včera' : denSlovy(d.vcera.datum)));   // app-v0.32: o přestávce NHL datum
+    const a = el('a', 'lnk', 'Ukázat'); a.href = '#';
     a.addEventListener('click', (e) => { e.preventDefault(); st.den = 'vcera'; kresli(); $('#prepinac').scrollIntoView({ block: 'start', behavior: 'smooth' }); });
-    p.appendChild(a); vb.appendChild(p);
+    h.appendChild(a); p.appendChild(h);
+    const ul = el('ul', 'vc-st'), li = (txt, val, cls) => { const x = el('li', '', txt + ' '); x.appendChild(el('b', cls || '', val)); ul.appendChild(x); };
+    const tipy = vz.filter((z) => z.tip), tok = tipy.filter((z) => (z.homeWin ? z.home : z.away) === tipKdo(z)).length;
+    if (!tipy.length) li('Tip', 'nebyl');
+    else if (tipy.length === 1) li('Tip', tok ? 'vyšel' : 'nevyšel', tok ? 'ok' : 'ko');
+    else li('Tipy', `${tok} z ${tipy.length}`, tok ? 'ok' : 'ko');
+    li('Favorit', `${vz.filter((z) => (z.pHome >= 0.5) === !!z.homeWin).length} z ${vz.length}`);
+    const gv = d.vcera.goly; if (gv && gv.tipu) li('Góly', `${gv.vyslo} z ${gv.tipu}`, gv.vyslo * 2 >= gv.tipu ? 'ok' : '');   // app-v0.28
+    p.appendChild(ul); vb.appendChild(p);
   }
   // tip dne
   const hb = $('#hero'); hb.textContent = '';
