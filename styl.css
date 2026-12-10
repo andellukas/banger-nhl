@@ -529,3 +529,6 @@ footer{padding-bottom:calc(48px + env(safe-area-inset-bottom))}
 .row.vysl.ok,.row.vysl.ko{color:inherit;font-weight:inherit}
 .row.vysl .hl2{color:var(--text)}
 .row.vysl .pr{gap:4px}
+/* web-gen-v4.4: stránka zápasu – kurz zlatě (to je ta akce), brankáři se štítky jako na stránce Brankáři */
+.kurz-zlaty,.udaje dd b.kurz-zlaty{color:var(--gold);font-size:22px;font-weight:800}
+.udaje .gk li{padding:3px 0}
