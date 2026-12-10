@@ -873,3 +873,12 @@ main .list,main .faq{animation-delay:.14s}
 .vcera[data-vse]{background:radial-gradient(120% 160% at 100% 0%,#1f6a4266 0%,transparent 60%),var(--panel)!important}
 .vcera[data-vse]::after{background:linear-gradient(155deg,#d4ffe6,#63d597aa 22%,#1d4a3333 55%,#63d59788)!important}
 .vcera[data-vse] .vc-h .k{color:var(--green)}
+/* web-gen-v6.4: patička se značkou – logo, odznak 18+, odkazy v panelu */
+.f-znacka{display:flex;align-items:center;justify-content:space-between;margin:6px 0 14px}
+.f-logo{font-weight:900;font-stretch:125%;letter-spacing:.06em;font-size:20px;background:linear-gradient(180deg,#fff,#8fb4c7);-webkit-background-clip:text;background-clip:text;color:transparent}
+.f-18{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;border:2px solid #ff8a8a99;color:#ffb3b3;font-weight:850;font-stretch:80%;font-size:15px}
+.f-odkazy{border:1px solid #5f93aa44;border-radius:var(--rad);background:#0b1d2e99;padding:4px 14px;gap:0 16px}
+.f-odkazy a{border-bottom:1px solid var(--hair)}
+.f-odkazy a:nth-last-child(-n+1){border-bottom:0}
+footer p{margin-top:14px}
+main{padding-bottom:28px}footer{margin-top:20px}
