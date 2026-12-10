@@ -670,3 +670,26 @@ footer p{font-size:13px;color:var(--mute)}
 .num,.r .v b,.souhrn .velke b{font-variant-numeric:tabular-nums}
 .duel.ta .bar .a,.duel.th .bar .h{background:var(--gold)}
 .sec-h .meta{text-transform:none;letter-spacing:0;font-size:14px;font-weight:500}
+
+/* web-gen-v5.2: co se vejde na jeden řádek, nelámat (Lukáš 19:56) */
+.pruh-tip .k{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pruh-tip .kdy-cas{margin-left:8px;padding-left:8px;border-left:1px solid #ffffff33;color:var(--ice);text-transform:none;letter-spacing:0;font-weight:600}
+.souhrn .kdy{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.skup>.r{gap:10px;padding:10px 12px}
+.skup>.r+.r::before{left:56px}
+.skup .znak{width:34px;height:34px}
+.r .h{font-size:15px}
+.r .gol{width:34px;height:34px;font-size:16px}
+.fajfka{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;font-size:14px;font-weight:800}
+.fajfka.ok{color:var(--green);background:var(--greenbg);border:1px solid var(--greenline)}
+.fajfka.ko{color:var(--red);background:#2a1111;border:1px solid #6b3434}
+.pill{padding:2px 8px}
+/* Včera: kompaktní karta (web-gen-v5.2 / app-v0.45) */
+.vcera .vc-h{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.vcera .vc-h .k{text-transform:uppercase;letter-spacing:.07em;font-size:13px;font-weight:700;color:var(--ice)}
+.vcera .vc-h .lnk{display:inline-flex;align-items:center;min-height:44px;margin:-10px 0;font-size:15px}
+.vc-st{list-style:none;margin:4px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px 18px;color:var(--sub);font-size:15px}
+.vc-st b{color:var(--text);font-weight:700}
+.vc-st b.ok{color:var(--green)}.vc-st b.ko{color:var(--red)}
+.zap-nav a{min-width:0}
+.zap-nav a>small+*{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
