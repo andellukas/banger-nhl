@@ -862,3 +862,8 @@ main .list,main .faq{animation-delay:.14s}
 .udaje dt{text-transform:uppercase;letter-spacing:.07em;font-size:13px;font-weight:700;color:var(--ice)}
 .offer h2{font-stretch:80%;font-weight:850;font-size:30px;line-height:1.02}
 .znak.m{width:32px;height:36px}
+/* web-gen-v6.2: tabulka s erby, štítky souhrnu v řadě */
+.tbl .tm-t{display:inline-flex;align-items:center;gap:10px}
+.tbl .tm-t .znak{width:28px;height:32px}
+.souhrn .stitky li{padding:4px 10px;font-size:13px}
+.tbl .tm-t .znak{width:32px;height:36px}
