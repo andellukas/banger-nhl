@@ -959,11 +959,6 @@ main{padding-bottom:28px}footer{margin-top:20px}
 
 /* web-gen-v6.11: seznam zápasů – zpátky pruhy (Petr 22:21), ale klidně a přehledně:
    1. řádek hosté vlevo / domácí vpravo s erbem, 2. řádek šance – pruh – šance. Favorit bíle, tip zeleně, outsider tlumeně. */
-.list>.m .duel:not(.velky){grid-template-columns:46px 1fr 1fr 46px;grid-template-areas:"an an hn hn" "ap bar bar hp";align-items:center;gap:8px 10px}
-.list>.m .duel:not(.velky) .an,.list>.m .duel:not(.velky) .hn{display:flex;align-items:center;gap:9px;font-size:16px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
-.list>.m .duel:not(.velky) .hn{justify-content:flex-end}
-.list>.m .duel:not(.velky) .ap,.list>.m .duel:not(.velky) .hp{font-size:15px;font-variant-numeric:tabular-nums;white-space:nowrap}
-.list>.m .duel:not(.velky) .ap{text-align:left}.list>.m .duel:not(.velky) .hp{text-align:right}
 .list>.m .duel:not(.velky) .bar{height:6px;gap:3px;align-self:center}
 .list>.m .duel:not(.velky) .bar i{border-radius:99px;background:#ffffff14}
 .list>.m .duel.af:not(.velky) .bar .a,.list>.m .duel.hf:not(.velky) .bar .h{background:linear-gradient(90deg,#c9d8e4,#f2f8fc)}
@@ -971,10 +966,17 @@ main{padding-bottom:28px}footer{margin-top:20px}
 .list>.m .duel:not(.velky) .an,.list>.m .duel:not(.velky) .ap,.list>.m .duel:not(.velky) .hn,.list>.m .duel:not(.velky) .hp{color:var(--mute);font-weight:500}
 .list>.m .duel.af:not(.velky) .an,.list>.m .duel.af:not(.velky) .ap,.list>.m .duel.hf:not(.velky) .hn,.list>.m .duel.hf:not(.velky) .hp{color:#fff;font-weight:700}
 .list>.m .duel.ta:not(.velky) .an,.list>.m .duel.ta:not(.velky) .ap,.list>.m .duel.th:not(.velky) .hn,.list>.m .duel.th:not(.velky) .hp{color:var(--tip);font-weight:800}
-.list>.m .duel:not(.velky) .sw{width:16px;height:18px;margin:0;flex:none}
 .list>.m{padding-top:14px;padding-bottom:14px}
 .list>.m>.x{margin-top:8px;opacity:.9}
 .list>.m>.x .chip{font-size:13px;color:var(--sub)}
+@media (max-width:719px){
+  .list>.m .duel:not(.velky){grid-template-columns:46px 1fr 1fr 46px;grid-template-areas:"an an hn hn" "ap bar bar hp";align-items:center;gap:8px 10px}
+  .list>.m .duel:not(.velky) .an,.list>.m .duel:not(.velky) .hn{display:flex;align-items:center;gap:9px;font-size:16px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+  .list>.m .duel:not(.velky) .hn{justify-content:flex-end}
+  .list>.m .duel:not(.velky) .ap,.list>.m .duel:not(.velky) .hp{font-size:15px;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .list>.m .duel:not(.velky) .ap{text-align:left}.list>.m .duel:not(.velky) .hp{text-align:right}
+  .list>.m .duel:not(.velky) .sw{width:16px;height:18px;margin:0;flex:none}
+}
 
 /* web-gen-v6.14: úzké telefony (320 px, iPhone SE) – tabulka a zamčené góly bez useknutí */
 @media (max-width:340px){
@@ -983,3 +985,10 @@ main{padding-bottom:28px}footer{margin-top:20px}
   .tab .forma i{width:18px}
   .hero .lock span:not(.go){white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 }
+
+/* web-gen-v6.15: na počítači zůstává zápas na jednom řádku (čas | hosté % pruh % domácí | tip) s erby */
+@media (min-width:720px){.list>.m .duel:not(.velky) .sw{width:14px;height:16px}}
+@media (min-width:720px){.list>.m .duel:not(.velky) .an,.list>.m .duel:not(.velky) .hn{display:inline-flex;align-items:center;gap:8px}.list>.m .duel:not(.velky) .sw{margin:0;flex:none}.list>.m .duel:not(.velky){align-items:center}}
+@media (min-width:720px){.list>.m{grid-template-columns:100px 1fr 210px}.list>.m.s-tipem{grid-template-columns:88px 1fr 210px}}
+@media (max-width:719px){.vypadek{margin:10px 0 0;padding:7px 12px;font-size:13px;line-height:1.35;border-radius:10px}.vypadek .dl{display:none}}
+@media (max-width:719px){.vypadek+.hero,.vypadek~.hero{margin-top:8px}.vypadek{margin-top:6px}}
