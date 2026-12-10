@@ -4,7 +4,7 @@
 // Data: /data/dnes.json (generátor), účet a kredity: /api/*.php (server-v0.3).
 // Všechna data se vkládají přes textContent, nikdy jako HTML.
 'use strict';
-const VERZE = 'app-v0.47';
+const VERZE = 'app-v0.48';
 const PRAHA = 'Europe/Prague';
 const $ = (s) => document.querySelector(s);
 const st = { historie: [], data: null, ja: null, nabidka: [], baliky: {}, produkty: [], platbyZapnute: false, uvitaci: 3, rezim: 'register', cil: null, zvyrazni: null, den: null, zpet: null, nakup: null };
@@ -269,6 +269,7 @@ function hero(z, jeTip, goly) {   // app-v0.12: stejný Tip dne jako web (web-ge
   const t = jeTip ? tipKdo(z) : z.fav;
   const p = t === z.home ? z.pHome : 1 - z.pHome;
   const s = el('section', 'hero' + (jeTip ? ' s-tipem' : ''));
+  s.style.setProperty('--tc', BARVY[t] || '#2e6f86'); const vz = el('span', 'vodoznak', t); vz.setAttribute('aria-hidden', 'true'); s.appendChild(vz);   // app-v0.48: velká zkratka týmu v pozadí boxu
   const kdy = (z.gameDate === dnesPraha() ? 'dnes ' : z.gameDate === posunDen(dnesPraha(), 1) ? 'zítra ' : '') + z.cas;
   s.appendChild(el('p', 'kdy', jeTip ? `Tip dne, ${kdy}` : `Favorit, ${kdy}`));
   s.appendChild(el('h2', 'hl', jeTip ? `Vsaď na tým ${kratce(z, t)}` : kratce(z, t)));   // app-v0.20: bez tipu nadějně, ne „bez tipu“   // app-v0.19: „Dnes“ mátlo, když nejbližší favorit hraje zítra   // app-v0.17: vždy „Vsaď na“, „vyhraje“ slibovalo jistotu
@@ -300,6 +301,7 @@ const TYMY_NAZVY = {"ANA": "Anaheim Ducks", "BOS": "Boston Bruins", "BUF": "Buff
 // Oblíbený tým (app-v0.37, kritika v2: „appka nemá nic appkového“): uložený v telefonu, jeho zápasy nahoře a označené.
 function mujTym() { try { return localStorage.getItem('banger-muj-tym') || ''; } catch (e) { return ''; } }
 function nastavMujTym(t) { try { t ? localStorage.setItem('banger-muj-tym', t) : localStorage.removeItem('banger-muj-tym'); } catch (e) {} }
+const BARVY2 = {"ANA":"#b9975b","BOS":"#111111","BUF":"#ffb81c","CAR":"#111111","CBJ":"#ce1126","CGY":"#f1be48","CHI":"#111111","COL":"#236192","DAL":"#8f8f8c","DET":"#ffffff","EDM":"#041e42","FLA":"#041e42","LAK":"#111111","MIN":"#a6192e","MTL":"#192168","NJD":"#111111","NSH":"#041e42","NYI":"#f47d30","NYR":"#ce1126","OTT":"#111111","PHI":"#111111","PIT":"#111111","SEA":"#001628","SJS":"#ea7200","STL":"#fcb514","TBL":"#ffffff","TOR":"#ffffff","UTA":"#010101","VAN":"#00205b","VGK":"#333f42","WPG":"#041e42","WSH":"#041e42"};   // app-v0.48: druhá barva klubu pro erb
 const BARVY = {"ANA":"#f47a38","BOS":"#ffb81c","BUF":"#003087","CAR":"#ce1126","CBJ":"#002654","CGY":"#c8102e","CHI":"#cf0a2c","COL":"#6f263d","DAL":"#006847","DET":"#ce1126","EDM":"#ff4c00","FLA":"#c8102e","LAK":"#a2aaad","MIN":"#154734","MTL":"#af1e2d","NJD":"#ce1126","NSH":"#ffb81c","NYI":"#00539b","NYR":"#0038a8","OTT":"#c52032","PHI":"#f74902","PIT":"#fcb514","SEA":"#99d9d9","SJS":"#006d75","STL":"#002f87","TBL":"#002868","TOR":"#00205b","UTA":"#71afe5","VAN":"#00843d","VGK":"#b4975a","WPG":"#004c97","WSH":"#c8102e"};
 
 // pruh šancí jako na webu: hosté vlevo, domácí vpravo, favorit světlý (app-v0.12)
@@ -307,7 +309,7 @@ function duel(z, velky) {
   const ph = Math.round(z.pHome * 100), hf = z.pHome >= 0.5;
   const t = tipKdo(z);
   const d = el('span', 'duel' + (velky ? ' velky' : '') + (hf ? ' hf' : ' af') + (t === z.away ? ' ta' : t === z.home ? ' th' : '')); d.style.setProperty('--w', `${100 - ph}%`);
-  const sw = (t) => { const i = el('i', 'sw'); i.style.setProperty('--c', BARVY[t] || '#4d7a90'); return i; };
+  const sw = (t) => { const i = el('i', 'sw'); i.style.setProperty('--c', BARVY[t] || '#4d7a90'); i.style.setProperty('--c2', BARVY2[t] || '#0b1d2e'); return i; };
   const an = el('span', 'an'); an.appendChild(sw(z.away)); an.append(z.awayShort); d.appendChild(an);
   d.appendChild(el('b', 'ap num', `${100 - ph}\u00a0%`));
   const bar = el('span', 'bar'); bar.setAttribute('aria-hidden', 'true'); bar.appendChild(el('i', 'a')); bar.appendChild(el('i', 'h')); d.appendChild(bar);
