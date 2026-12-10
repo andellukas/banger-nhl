@@ -156,7 +156,8 @@ function kresli() {
     pr.appendChild(b);
   }
   const db = $('#dny'); db.textContent = '';
-  const zz = naDen(st.den).slice().sort((a, b) => a.start.localeCompare(b.start));
+  const mt = mujTym(), jeMuj = (z) => (mt && (z.home === mt || z.away === mt) ? 0 : 1);
+  const zz = naDen(st.den).slice().sort((a, b) => jeMuj(a) - jeMuj(b) || a.start.localeCompare(b.start));   // app-v0.37: zápas mého týmu nahoru
   if (zz.length) {
     const sec = el('section', 'sec');
     const hh = el('div', 'sec-h'); hh.appendChild(el('h2', '', st.den === 'vcera' ? 'Včera, jak to dopadlo' : denSlovy(st.den)));
@@ -219,6 +220,10 @@ function cesi(z) {
 }
 
 // barvy klubů (vzhled VOL2, app-v0.11)
+const TYMY_NAZVY = {"ANA": "Anaheim Ducks", "BOS": "Boston Bruins", "BUF": "Buffalo Sabres", "CGY": "Calgary Flames", "CAR": "Carolina Hurricanes", "CHI": "Chicago Blackhawks", "COL": "Colorado Avalanche", "CBJ": "Columbus Blue Jackets", "DAL": "Dallas Stars", "DET": "Detroit Red Wings", "EDM": "Edmonton Oilers", "FLA": "Florida Panthers", "LAK": "Los Angeles Kings", "MIN": "Minnesota Wild", "MTL": "Montréal Canadiens", "NSH": "Nashville Predators", "NJD": "New Jersey Devils", "NYI": "New York Islanders", "NYR": "New York Rangers", "OTT": "Ottawa Senators", "PHI": "Philadelphia Flyers", "PIT": "Pittsburgh Penguins", "SJS": "San Jose Sharks", "SEA": "Seattle Kraken", "STL": "St. Louis Blues", "TBL": "Tampa Bay Lightning", "TOR": "Toronto Maple Leafs", "UTA": "Utah Mammoth", "VAN": "Vancouver Canucks", "VGK": "Vegas Golden Knights", "WSH": "Washington Capitals", "WPG": "Winnipeg Jets"};   // app-v0.37: pro výběr oblíbeného týmu (z generuj.py TYMY)
+// Oblíbený tým (app-v0.37, kritika v2: „appka nemá nic appkového“): uložený v telefonu, jeho zápasy nahoře a označené.
+function mujTym() { try { return localStorage.getItem('banger-muj-tym') || ''; } catch (e) { return ''; } }
+function nastavMujTym(t) { try { t ? localStorage.setItem('banger-muj-tym', t) : localStorage.removeItem('banger-muj-tym'); } catch (e) {} }
 const BARVY = {"ANA":"#f47a38","BOS":"#ffb81c","BUF":"#003087","CAR":"#ce1126","CBJ":"#002654","CGY":"#c8102e","CHI":"#cf0a2c","COL":"#6f263d","DAL":"#006847","DET":"#ce1126","EDM":"#ff4c00","FLA":"#c8102e","LAK":"#a2aaad","MIN":"#154734","MTL":"#af1e2d","NJD":"#ce1126","NSH":"#ffb81c","NYI":"#00539b","NYR":"#0038a8","OTT":"#c52032","PHI":"#f74902","PIT":"#fcb514","SEA":"#99d9d9","SJS":"#006d75","STL":"#002f87","TBL":"#002868","TOR":"#00205b","UTA":"#71afe5","VAN":"#00843d","VGK":"#b4975a","WPG":"#004c97","WSH":"#c8102e"};
 
 // pruh šancí jako na webu: hosté vlevo, domácí vpravo, favorit světlý (app-v0.12)
@@ -237,10 +242,12 @@ function duel(z, velky) {
 
 function karta(z, goly) {
   const t = tipKdo(z), hot = hotovo(z);
-  const k = el('article', 'm' + (t && !hot ? ' s-tipem' : '') + (z.slug === st.zvyrazni ? ' cil' : '')); k.dataset.slug = z.slug;
+  const mt = mujTym(), muj = mt && (z.home === mt || z.away === mt);
+  const k = el('article', 'm' + (t && !hot ? ' s-tipem' : '') + (z.slug === st.zvyrazni ? ' cil' : '') + (muj ? ' muj' : '')); k.dataset.slug = z.slug;
   k.style.setProperty('--away', BARVY[z.away] || '#21455c'); k.style.setProperty('--home', BARVY[z.home] || '#21455c');   // barvy klubů VOL2 (app-v0.13)
   k.appendChild(el('span', 't num', hot ? `Konec ${z.awayScore}:${z.homeScore}` : hraje(z) ? `${z.cas}, hraje se` : z.cas));
   if (t && !hot) k.appendChild(el('span', 'tip', `Tip ${kratce(z, t)}${((t === z.home ? z.pHome : 1 - z.pHome) < 0.5) ? ' (outsider)' : ''}${hraje(z) ? '' : `, od kurzu ${kurz(z.vyplatiOd)}`}`));
+  if (muj && !t) k.appendChild(el('span', 'muj-stitek', 'Tvůj tým'));
   if (t && hot) { const ok = (z.homeWin ? z.home : z.away) === t; k.appendChild(el('span', ok ? 'ok' : 'ko', ok ? 'Tip vyšel' : 'Tip nevyšel')); }
   const a = el('a', 'duel-a'); a.href = z.url; a.setAttribute('aria-label', `${z.awayName} – ${z.homeName}, detail zápasu`); a.appendChild(duel(z, false)); k.appendChild(a);
   const x = el('span', 'x'); x.appendChild(cesi(z)); if (x.childNodes.length) k.appendChild(x);
@@ -458,6 +465,11 @@ function nastavLogin() {
   $('#nakupZpet').addEventListener('click', zavriNakup);
   $('#nakup').addEventListener('click', (e) => { if (e.target.id === 'nakup') zavriNakup(); });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('#nakup').hidden) zavriNakup(); });
+  // oblíbený tým (app-v0.37)
+  const sel = $('#mujTym');
+  for (const [k, n] of Object.entries(TYMY_NAZVY)) { const o = el('option', '', n); o.value = k; sel.appendChild(o); }
+  sel.value = mujTym();
+  sel.addEventListener('change', () => { nastavMujTym(sel.value); kresli(); });
   $('#tipEmail').addEventListener('change', async (e) => {
     const r = await api('email-prefs.php', { tip_dne: e.target.checked });
     if (!r.ok) { e.target.checked = !e.target.checked; $('#plat-info').textContent = chyba(r); }

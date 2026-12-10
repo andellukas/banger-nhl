@@ -172,3 +172,9 @@ button.lock .go{margin-left:auto;color:var(--gold);font-weight:600;white-space:n
   .ucet-info .row{padding:6px 0}
   #v-ucet .sec{margin-top:18px}
 }
+
+/* oblíbený tým (app-v0.37) */
+.muj-tym-l{display:block;color:var(--sub);font-size:14px;margin:6px 0 8px}
+#mujTym{width:100%;min-height:48px;padding:0 12px;border-radius:12px;border:1px solid var(--line2);background:var(--bg2);color:var(--text);font:inherit;font-size:16px}
+.m.muj{border-color:var(--ice);box-shadow:inset 0 1px 1px #d5f3ff48,0 0 0 1px var(--ice)}
+.m .muj-stitek{grid-area:s;justify-self:end;font-size:13px;font-weight:600;color:var(--ice)}
