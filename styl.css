@@ -532,3 +532,86 @@ footer{padding-bottom:calc(48px + env(safe-area-inset-bottom))}
 /* web-gen-v4.4: stránka zápasu – kurz zlatě (to je ta akce), brankáři se štítky jako na stránce Brankáři */
 .kurz-zlaty,.udaje dd b.kurz-zlaty{color:var(--gold);font-size:22px;font-weight:800}
 .udaje .gk li{padding:3px 0}
+
+/* ============ web-gen-v5.0: elegantní podstránky (Lukáš 10. 12. 19:22 „pořád obyčejné, jako vygenerované“) ============
+   seskupený seznam jako v iPhonu, znaky týmů v barvě klubu, křivka výsledků, časová osa, tenký pruh s tipem */
+.znak{flex:none;display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;
+  background:radial-gradient(circle at 30% 25%,color-mix(in srgb,var(--c) 75%,#fff 25%),var(--c) 60%,color-mix(in srgb,var(--c) 70%,#000 30%));
+  color:#fff;font-size:13px;font-weight:800;letter-spacing:.02em;font-stretch:105%;text-shadow:0 1px 2px #0008;
+  box-shadow:inset 0 1px 1px #ffffff55,0 0 0 2px #0b1d2e,0 0 0 3px color-mix(in srgb,var(--c) 55%,#9fd8ea 45%)}
+.znak.sv{color:#10161c;text-shadow:none}
+.znak.m{width:30px;height:30px;font-size:13px;letter-spacing:0}
+
+.skup{margin-top:4px;border:1px solid var(--v2-row);border-radius:16px;overflow:hidden;
+  background:linear-gradient(180deg,#0e2538f2,#081a2bf5);box-shadow:inset 0 1px 1px #d5f3ff30,0 6px 18px #0006}
+.skup>.r{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px;min-height:64px;padding:10px 14px;position:relative}
+.skup>.r+.r::before{content:"";position:absolute;top:0;left:64px;right:0;height:1px;background:#4f7d9440}
+.skup>.r:active{background:#ffffff0d}
+.skup>.r:hover .h{color:var(--ice)}
+.r .t{display:grid;gap:2px;min-width:0}
+.r .h{font-size:17px;font-weight:700;color:var(--text);line-height:1.25}
+.r .h .sk{font-weight:600;color:var(--sub);margin-left:4px}
+.r .s{font-size:14px;color:var(--sub);line-height:1.35}
+.r .v{display:flex;flex-direction:column;align-items:flex-end;gap:4px;text-align:right}
+.r .v b{font-size:19px;font-weight:800;color:var(--text)}
+.r .v b.ok{color:var(--green)}.r .v b.ko{color:var(--red)}
+.r .v b.s-hi{color:var(--green)}.r .v b.s-lo{color:var(--mute)}
+.r .mb{display:block;width:56px;height:5px;border-radius:3px;background:#ffffff1c;overflow:hidden}
+.r .mb i{display:block;height:100%;width:var(--v);border-radius:3px;background:var(--ice)}
+.r .v b.s-hi+.mb i{background:var(--green)}
+.r .gol{flex:none;display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;font-weight:800;font-size:17px;border:2px solid}
+.r .gol.ok{color:var(--green);border-color:var(--greenline);background:var(--greenbg)}
+.r .gol.ko{color:var(--red);border-color:#6b3434;background:#2a1111}
+
+/* brankáři: zápas = dva brankáři proti sobě */
+.r.zap{grid-template-columns:54px 1fr 12px;align-items:center}
+.r.zap .cas{display:grid;justify-items:start;line-height:1.1}
+.r.zap .cas b{font-size:17px;color:var(--ice);font-weight:800}
+.r.zap .cas small{font-size:13px;color:var(--mute)}
+.r.zap .t{gap:6px}
+.r .g{display:flex;align-items:center;gap:8px;min-width:0;font-size:15px}
+.r .g .j{font-weight:600;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.r .g.cech .j{color:var(--ice)}
+.r .g .s{font-size:13px;white-space:nowrap}
+.r .g .tecka{flex:none;width:9px;height:9px;border-radius:50%;background:var(--green);box-shadow:0 0 0 3px #63d59733}
+.r .g .pot{font-size:13px;color:var(--green);font-weight:700}
+.skup>.r.zap+.r::before{left:14px}
+.chev{width:9px;height:9px;border-right:2px solid var(--mute);border-top:2px solid var(--mute);transform:rotate(45deg);justify-self:end}
+
+/* výsledky: velké číslo a křivka */
+.souhrn.vysl-s.ko{border-color:#a5585e;box-shadow:inset 0 1px 1px #ffd0d060,0 0 14px #ff8a8a22,0 8px 20px #0007;
+  background:radial-gradient(120% 140% at 100% 0%,#5a1d2466 0%,transparent 55%),linear-gradient(110deg,#0b2236f5,#06162af8 60%),url(./obrazky/stadium-ice.webp) center/cover}
+.souhrn.vysl-s.ko .velke b,.souhrn.vysl-s.ko .kdy{color:var(--red)}
+.souhrn.vysl-s.ok{border-color:var(--greenline)}
+.souhrn.vysl-s.ok .velke b,.souhrn.vysl-s.ok .kdy{color:var(--green)}
+.krivka{display:block;width:100%;height:70px;margin:12px 0 2px;overflow:visible}
+.krivka .nula{stroke:#ffffff40;stroke-width:1;stroke-dasharray:4 4;vector-effect:non-scaling-stroke}
+.krivka .ln{fill:none;stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.krivka.ko .ln{stroke:var(--red)}.krivka.ok .ln{stroke:var(--green)}
+.krivka.ko .pl{fill:#ff8a8a1f}.krivka.ok .pl{fill:#63d5971f}
+.krivka.ko .bod{fill:var(--red)}.krivka.ok .bod{fill:var(--green)}
+
+/* jak to funguje: časová osa */
+.osa{list-style:none;margin:14px 0 0;padding:0;position:relative}
+.osa li{display:grid;grid-template-columns:36px 1fr;gap:12px;padding:0 0 18px;position:relative}
+.osa li:not(:last-child)::before{content:"";position:absolute;left:17px;top:36px;bottom:0;width:2px;background:linear-gradient(#4c9fb6,#4c9fb633)}
+.osa .cis{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;background:#0e2c3e;border:2px solid #6fd3ec;color:var(--ice);font-weight:800;font-size:15px;box-shadow:0 0 12px #6fd3ec33}
+.osa .t{display:grid;gap:3px;padding-top:6px}
+.osa .t b{font-size:17px;color:var(--text)}
+.osa .t span{color:var(--sub);font-size:15px;line-height:1.4}
+
+/* nejbližší tip: tenký zlatý pruh */
+.pruh-tip{display:grid;grid-template-columns:auto 1fr 12px;align-items:center;gap:12px;margin-top:30px;padding:12px 14px;border:1px solid #d6b253;border-radius:16px;
+  background:radial-gradient(120% 160% at 100% 0%,#3a2d0f99 0%,transparent 60%),#0b1d2ef2;box-shadow:inset 0 1px 1px #ffe7a060,0 0 14px #d6b25322}
+.pruh-tip.ice{grid-template-columns:1fr 12px;border-color:#6fd3ec}
+.pruh-tip .t{display:grid;gap:1px}
+.pruh-tip .k{font-size:13px;color:var(--gold);font-weight:700}
+.pruh-tip.ice .k{color:var(--ice)}
+.pruh-tip b{font-size:17px;color:var(--text)}
+.pruh-tip .s{font-size:14px;color:var(--sub)}
+.pruh-tip:active{transform:scale(.985)}
+.bok .pruh-tip{margin-top:0}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.r .h{font-size:16px}
+.r .s b{color:var(--text);font-weight:700}
+.souhrn .stitky li .tecka{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--green);margin-right:6px;vertical-align:1px}
