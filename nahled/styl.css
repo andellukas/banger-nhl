@@ -948,14 +948,14 @@ main{padding-bottom:28px}footer{margin-top:20px}
 .stat5:not(.tri):not(.barvy){gap:0;border:1px solid var(--line);border-radius:var(--rad);background:#ffffff06;overflow:hidden}
 .stat5:not(.tri):not(.barvy)>div{border:0;border-radius:0;background:none;padding:14px 2px}
 .stat5:not(.tri):not(.barvy)>div+div{border-left:1px solid var(--line)}
-.forma{list-style:none;margin:14px 0 6px;padding:14px 12px 10px;display:grid;grid-template-columns:repeat(5,1fr);gap:10px;align-items:end;height:136px;
+.forma-b{list-style:none;margin:14px 0 6px;padding:14px 12px 10px;display:grid;grid-template-columns:repeat(5,1fr);gap:10px;align-items:end;height:136px;
   border:1px solid var(--line);border-radius:var(--rad);background:#ffffff05}
-.forma li{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:5px;height:100%}
-.forma li i{display:block;width:100%;max-width:34px;height:calc(var(--v) * 62px);border-radius:6px 6px 2px 2px;background:linear-gradient(180deg,var(--tip),#1f7a4c)}
-.forma li.nula i{background:#ffffff1f}
-.forma li b{font-size:15px;color:var(--text);font-weight:750}
-.forma li.nula b{color:var(--mute)}
-.forma li span{font-size:13px;color:var(--mute);white-space:nowrap}
+.forma-b li{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:5px;height:100%}
+.forma-b li i{display:block;width:100%;max-width:34px;height:calc(var(--v) * 62px);border-radius:6px 6px 2px 2px;background:linear-gradient(180deg,var(--tip),#1f7a4c)}
+.forma-b li.nula i{background:#ffffff1f}
+.forma-b li b{font-size:15px;color:var(--text);font-weight:750}
+.forma-b li.nula b{color:var(--mute)}
+.forma-b li span{font-size:13px;color:var(--mute);white-space:nowrap}
 
 /* web-gen-v6.11: seznam zápasů – zpátky pruhy (Petr 22:21), ale klidně a přehledně:
    1. řádek hosté vlevo / domácí vpravo s erbem, 2. řádek šance – pruh – šance. Favorit bíle, tip zeleně, outsider tlumeně. */
