@@ -815,7 +815,7 @@ input[type=checkbox]{height:24px;min-height:24px;max-height:24px;align-self:flex
 /* Tip dne: obří zkratka týmu v pozadí + záře v barvě klubu */
 .hero{overflow:hidden}
 .hero>*{position:relative;z-index:1}
-.hero>.vodoznak{position:absolute;z-index:0;right:-10px;top:-18px;font-size:150px;line-height:1;font-weight:900;font-stretch:72%;letter-spacing:-.03em;
+.hero>.vodoznak,.hrac-h>.vodoznak{position:absolute;z-index:0;right:-10px;top:-18px;font-size:150px;line-height:1;font-weight:900;font-stretch:72%;letter-spacing:-.03em;
   color:transparent;-webkit-text-stroke:1.5px color-mix(in srgb,var(--tc,#d6b253) 55%,#ffffff 15%);opacity:.22;pointer-events:none;user-select:none}
 .hero::before{content:"";position:absolute;z-index:0;right:-60px;top:-80px;width:260px;height:260px;border-radius:50%;
   background:radial-gradient(closest-side,color-mix(in srgb,var(--tc,#2e6f86) 45%,transparent),transparent);opacity:.55;pointer-events:none}
@@ -951,3 +951,23 @@ main{padding-bottom:28px}footer{margin-top:20px}
 .vysl-s.ok:has(.vysl-kc) .krivka .pl{fill:rgba(159,179,200,.08)}
 .vysl-s.ok:has(.vysl-kc) .krivka .bod{fill:#9fb3c8}
 .vysl-s.ok:has(.vysl-kc) .velke b{color:var(--tip)}
+
+/* web-gen-v6.8: stránka hráče – hlavička s erbem a vodoznakem, čísla v jednom panelu, forma jako sloupečky */
+.hrac-h{position:relative;overflow:hidden;display:flex;align-items:center;gap:14px;margin:6px 0 2px;padding:18px 18px 18px 16px;border-radius:var(--rad);
+  border:1px solid var(--line);background:linear-gradient(135deg,color-mix(in srgb,var(--tc) 22%,transparent),transparent 70%),#0e1d2c}
+.hrac-h>.vodoznak{right:-6px;top:50%;transform:translateY(-50%);font-size:120px}
+.hrac-h>div{position:relative;min-width:0}
+.hrac-h .lead-h{margin:0;font-size:clamp(28px,8vw,40px);line-height:1.02}
+.hrac-h .lead-p{margin:6px 0 0;font-size:14px}
+.hrac-h .znak{flex:none;position:relative}
+.stat5:not(.tri):not(.barvy){gap:0;border:1px solid var(--line);border-radius:var(--rad);background:#ffffff06;overflow:hidden}
+.stat5:not(.tri):not(.barvy)>div{border:0;border-radius:0;background:none;padding:14px 2px}
+.stat5:not(.tri):not(.barvy)>div+div{border-left:1px solid var(--line)}
+.forma{list-style:none;margin:14px 0 6px;padding:14px 12px 10px;display:grid;grid-template-columns:repeat(5,1fr);gap:10px;align-items:end;height:136px;
+  border:1px solid var(--line);border-radius:var(--rad);background:#ffffff05}
+.forma li{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:5px;height:100%}
+.forma li i{display:block;width:100%;max-width:34px;height:calc(var(--v) * 62px);border-radius:6px 6px 2px 2px;background:linear-gradient(180deg,var(--tip),#1f7a4c)}
+.forma li.nula i{background:#ffffff1f}
+.forma li b{font-size:15px;color:var(--text);font-weight:750}
+.forma li.nula b{color:var(--mute)}
+.forma li span{font-size:13px;color:var(--mute);white-space:nowrap}
