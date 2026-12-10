@@ -44,6 +44,7 @@
   - [Model počtu gólů](https://banger.cz/metodika/model-golu.html)
   - [Poctivé měření: tipy uložené předem](https://banger.cz/metodika/poctive-mereni.html)
   - [Co jsme zkusili a nefungovalo](https://banger.cz/metodika/co-jsme-zkusili.html)
+  - [Jak se model učí z vlastních chyb](https://banger.cz/metodika/uceni-z-chyb.html)
 - [Týmy NHL](https://banger.cz/tymy/)
 - [Data ke stažení – historie tipů (CSV)](https://banger.cz/data/tipy.csv), [JSON](https://banger.cz/data/tipy.json)
 - [Data dnešních zápasů (JSON)](https://banger.cz/data/dnes.json)
