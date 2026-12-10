@@ -2,8 +2,8 @@
 
 > BANGER je česká webová aplikace s pravděpodobnostmi a tipy na zápasy NHL. Tipy počítá vlastní statistický
 > model CORE 4.3 SE (metodika AxisLab Systems). Každý tip se uloží před začátkem zápasu i s časem a kurzem
-> sázkových kanceláří a po zápase se veřejně vyhodnotí – včetně proher. Autor: Lukáš Anděl (AxisLab Systems),
-> spolu s Petrem Malátem (původní BANGER NHL LIVE). Jazyk: čeština.
+> sázkových kanceláří a po zápase se veřejně vyhodnotí – včetně proher. Autoři: Lukáš Anděl a Petr Malát.
+> Jazyk: čeština.
 
 ## To nejcennější na první pohled
 

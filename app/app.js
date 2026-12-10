@@ -4,7 +4,7 @@
 // Data: /data/dnes.json (generátor), účet a kredity: /api/*.php (server-v0.3).
 // Všechna data se vkládají přes textContent, nikdy jako HTML.
 'use strict';
-const VERZE = 'app-v0.42';
+const VERZE = 'app-v0.43';
 const PRAHA = 'Europe/Prague';
 const $ = (s) => document.querySelector(s);
 const st = { historie: [], data: null, ja: null, nabidka: [], baliky: {}, produkty: [], platbyZapnute: false, uvitaci: 3, rezim: 'register', cil: null, zvyrazni: null, den: null, zpet: null, nakup: null };
@@ -92,7 +92,7 @@ function kdyAkt(iso) {
 // ---------- chování jako aplikace (app-v0.38, Lukáš 10. 12.) ----------
 // 1) první obrazovka končí přesně nad spodní lištou, žádný useknutý řádek
 function dorovnejObrazovku() {
-  // app-v0.42 (Lukáš 10. 12. 16:21, „špatná práce s místem“): volné místo se už nedává do dvou děr kolem boxu,
+  // app-v0.43 (Lukáš 10. 12. 16:21, „špatná práce s místem“): volné místo se už nedává do dvou děr kolem boxu,
   // ale stejně jako na webu (web-gen-v4.2): box se trochu nadechne a mezery hlavička→nadpis, nadpis→box, box→Včera jsou stejné.
   const MEZ_MAX = 36, BOX_MAX = 32, DOLE = 14;
   const hero = document.querySelector('#hero .hero'), vcera = document.querySelector('#vcera .vcera'), dalsi = document.querySelector('#v-zapasy .legenda');
