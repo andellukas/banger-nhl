@@ -57,14 +57,15 @@ class TeamForm:
 class Goalies:
     """Útlumem vážené součty (xGA, GA, střely) pro každého brankáře."""
 
-    def __init__(self):
+    def __init__(self, prior=None):
         self.g = {}
+        self.prior = GK_PRIOR if prior is None else prior
 
     def rate(self, gid):
         if not gid or str(gid) not in self.g:
             return 0.0
         xga, ga, n = self.g[str(gid)]
-        return (xga - ga) / (n + GK_PRIOR)            # zachráněné góly navíc na střelu, stažené k 0
+        return (xga - ga) / (n + self.prior)          # zachráněné góly navíc na střelu, stažené k 0
 
     def update(self, gid, xga, ga, n):
         old = self.g.get(gid, [0.0, 0.0, 0.0])
@@ -403,13 +404,24 @@ class Tracked:
         self.m.update(g)
 
 
+class Core43SEv25Gk(Core43SEv25):
+    """Zkušebně (backtest-v2.13, Petr 11. 12. „brankář je zásadní“): v2.5 s méně staženým hodnocením brankáře.
+    V2.5 mění šanci při výměně brankáře jen o ~0,3–0,7 procentního bodu (hodnocení stažené k průměru 800 střelami).
+    Jen pro backtest – živý ani stínový model se nemění."""
+    name = "core43se_v2_5_gk250"
+
+    def __init__(self, xg_games: dict):
+        super().__init__(xg_games)
+        self.gk = Goalies(prior=250.0)
+
+
 def build_models(xg_games):
     from .models import Core43SEv10, HomeRate
     v2 = Tracked(Core43SEv2(xg_games))
     elo = Tracked(Elo538())
     return [HomeRate(), Core43SEv10(), elo, v2, EnsembleV2Elo(v2, elo), Core43SEv22(xg_games),
             Core43SEv23(xg_games), Core43SEv25(xg_games),
-            Core43SEv26(xg_games)]
+            Core43SEv26(xg_games), Core43SEv25Gk(xg_games)]
 
 
 def logit(p):

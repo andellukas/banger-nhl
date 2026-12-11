@@ -235,12 +235,13 @@ def main(argv=None):
             print(f"střelci: {type(err).__name__}: {err}")
     coef26 = next((m.coef for m in models if getattr(m, "name", "") == "core43se_v2_6_minuty"), None)
     coef25 = next((m.coef for m in models if getattr(m, "name", "") == "core43se_v2_5_sestavy"), None)
+    coef25gk = next((m.coef for m in models if getattr(m, "name", "") == "core43se_v2_5_gk250"), None)
     coef23 = next((m.coef for m in models if getattr(m, "name", "") == "core43se_v2_3_styly"), None)
     coef22 = next((m.coef for m in models if getattr(m, "name", "") == "core43se_v2_2_kandidat"), None)
     rep = {"version": BACKTEST_VERSION, "generatedAt": datetime.now(timezone.utc).isoformat(timespec="seconds"),
            "seasonsLoaded": sorted({season_label(g["season"]) for g in games}), "gamesLoaded": len(games),
            "testSeasons": f"{args.test_from}–{args.last + 1}", "models": names, "oddsReport": odds_report,
-           "xgReport": {season_label(k): v for k, v in xg_report.items()}, "v2Weights": coef, "v22Weights": coef22, "v23Weights": coef23, "v25Weights": coef25, "v26Weights": coef26, "goals": goals_result, "goalsWeights": gcoef, "scorers": sc_result,
+           "xgReport": {season_label(k): v for k, v in xg_report.items()}, "v2Weights": coef, "v22Weights": coef22, "v23Weights": coef23, "v25Weights": coef25, "v25gkWeights": coef25gk, "v26Weights": coef26, "goals": goals_result, "goalsWeights": gcoef, "scorers": sc_result,
            "notes": ["core43se_v1_0_nogoalie = CORE 4.3 SE v1.0 bez brankáře (historická data brankářů přijdou v etapě 3)",
                      "elo538 = metodika FiveThirtyEight (K 6, domácí +50, přenos 70 %)"],
            "result": result}
