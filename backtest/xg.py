@@ -10,6 +10,8 @@ from collections import defaultdict
 
 from .pbp import TYPES
 
+LAST_MODEL = None   # shotmap-v1: model poslední (aktuální) sezóny pro xG jednotlivých střel na mapě
+
 
 def features(s):
     own, opp = s["own"], s["opp"]
@@ -51,6 +53,8 @@ def score_seasons(shots_by_season: dict[int, dict]) -> tuple[dict, dict]:
     for i, s in enumerate(seasons[1:], start=1):
         train_shots = [sh for prev in seasons[:i] for g in shots_by_season[prev].values() for sh in g["shots"]]
         model = train(train_shots)
+        global LAST_MODEL
+        LAST_MODEL = model
         test = shots_by_season[s]
         flat = [(gid, sh) for gid, g in test.items() for sh in g["shots"]]
         if not flat:

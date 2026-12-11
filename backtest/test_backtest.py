@@ -133,6 +133,25 @@ class TestV2(unittest.TestCase):
         self.assertEqual((a["dist"], a["h"], a["goal"]), (10.0, 1, 0))
         self.assertEqual((b["reb"], b["goal"], b["own"], b["opp"]), (1, 1, 5, 4))   # dorážka v přesilovce
         self.assertEqual(c["starters"], {"away": 99})
+        self.assertEqual((a["rx"], a["ry"]), (79, 0))
+
+    def test_shotmap_record(self):
+        from .shotmap import record
+        game = {"id": 7, "homeTeam": {"id": 10, "abbrev": "HOM"}, "awayTeam": {"id": 20, "abbrev": "AWY"},
+                "rosterSpots": [{"playerId": 5, "teamId": 20, "firstName": {"default": "Jan"},
+                                 "lastName": {"default": "Novák"}}],
+                "plays": [{"periodDescriptor": {"number": 2, "periodType": "REG"}, "timeInPeriod": "05:00",
+                           "situationCode": "1551", "homeTeamDefendingSide": "left", "typeDescKey": "goal",
+                           "details": {"xCoord": -80, "yCoord": 4, "shotType": "snap", "eventOwnerTeamId": 20,
+                                       "scoringPlayerId": 5, "goalieInNetId": 99}}]}
+
+        class M:
+            def predict_proba(self, X):
+                return [[0.8, 0.2] for _ in X]
+        r = record(game, M())
+        self.assertEqual(r["xg"], {"h": 0.0, "a": 0.2})
+        self.assertEqual(r["shots"][0][:5], [80, -4, 0, 1, 0.2])   # hosté útočí doleva -> otočeno doprava
+        self.assertEqual(r["jmena"], {"5": "J. Novák"})
 
     def test_v2_no_future_leak(self):
         from .models_v2 import build_models

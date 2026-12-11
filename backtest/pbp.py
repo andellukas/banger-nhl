@@ -50,9 +50,9 @@ def compact(game: dict) -> dict | None:
             side = p.get("homeTeamDefendingSide")
             if side in ("left", "right"):
                 attack_right = (is_home and side == "left") or (not is_home and side == "right")
-                net = 89.0 if attack_right else -89.0
             else:
-                net = 89.0 if x >= 0 else -89.0
+                attack_right = x >= 0
+            net = 89.0 if attack_right else -89.0
             dx, dy = abs(net - x), abs(y)
             prev_t = prev["t"] if prev else None
             gap = t - prev_t if prev_t is not None else 99
@@ -67,6 +67,8 @@ def compact(game: dict) -> dict | None:
                 "en": int(not opp_goalie_in or goalie is None), "reb": int(rebound), "rush": int(rush),
                 "gap": min(gap, 99), "per": pd.get("number", 1), "goal": int(typ == "goal"),
                 "gk": goalie, "sh": d.get("shootingPlayerId") or d.get("scoringPlayerId"),
+                # mapa střel (shotmap-v1): souřadnice otočené tak, že tým vždy útočí na bránu vpravo (x = 89)
+                "rx": round(x if attack_right else -x), "ry": round(y if attack_right else -y),
             })
             side_key = "away" if is_home else "home"         # brankář soupeře
             if goalie and side_key not in starters:
