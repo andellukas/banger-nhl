@@ -54,8 +54,10 @@ def main():
              for name in team.get("goalies", []) if team.get("playerIds", {}).get(name)}
            for team in catalog.values()}
     now = datetime.datetime.now(datetime.timezone.utc)
-    # Shared starter feed is owned by the UTC-day collector.
-    today = now.date().isoformat()
+    # goalies-v1.1 (11. 12. 2026): den podle času NHL (New York), stejně jako update_starting_goalies.py.
+    # Dřív UTC – po půlnoci UTC (19:00 v NY) se brankáři dnešních nočních zápasů přestali publikovat.
+    from zoneinfo import ZoneInfo
+    today = now.astimezone(ZoneInfo("America/New_York")).date().isoformat()
     by_game = {}
     for item in diagnostic["matches"]:
         if item["goalie"].casefold() not in names.get(item["team"], set()):

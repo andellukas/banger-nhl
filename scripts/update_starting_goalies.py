@@ -1,6 +1,9 @@
 """Fetch dated projected NHL starting goalies. Never infer confirmed starts."""
 import json,re,datetime,urllib.request,urllib.error,html
 from html.parser import HTMLParser
+from zoneinfo import ZoneInfo
+def den_nhl():
+ return datetime.datetime.now(ZoneInfo("America/New_York")).date()
 SOURCE="https://themorningpuck.com/starting-goalies"
 ABBR={"ANA":"ducks","BOS":"bruins","BUF":"sabres","CAR":"hurricanes","CBJ":"blue jackets","CGY":"flames","CHI":"blackhawks","COL":"avalanche","DAL":"stars","DET":"red wings","EDM":"oilers","FLA":"panthers","LAK":"kings","MIN":"wild","MTL":"canadiens","NJD":"devils","NSH":"predators","NYI":"islanders","NYR":"rangers","OTT":"senators","PHI":"flyers","PIT":"penguins","SEA":"kraken","SJS":"sharks","STL":"blues","TBL":"lightning","TOR":"maple leafs","UTA":"mammoth","VAN":"canucks","VGK":"golden knights","WPG":"jets","WSH":"capitals"}
 class Extract(HTMLParser):
@@ -88,7 +91,7 @@ def retain_game_evidence(previous,today,games,records,conflicts):
 
 def main():
  with open("nhl_rosters.json",encoding="utf-8") as f:rosters=json.load(f).get("teams",{})
- today=datetime.datetime.now(datetime.timezone.utc).date().isoformat()
+ today=den_nhl().isoformat()   # goalies-v1.1 (11. 12. 2026): den podle času NHL (New York), ne UTC – po půlnoci UTC se dnešní noční zápasy ztrácely a model bral „posledního brankáře“
  try:
   with open("starting_goalies.json",encoding="utf-8") as old_feed:previous=json.load(old_feed)
  except (FileNotFoundError,ValueError):previous={}
@@ -103,7 +106,7 @@ def main():
   lines=[re.sub(r"\s+"," ",html.unescape(x)).strip() for x in "".join(parser.parts).splitlines()]
   lines=[x for x in lines if x]
   # A date must be present. The source may serve yesterday's page.
-  page_health=specialist_page_health(lines, datetime.datetime.now(datetime.timezone.utc).date())
+  page_health=specialist_page_health(lines, den_nhl())
   if page_health=="empty_visible_page":
    raise ValueError("Source has no visible content")
   if page_health=="missing_current_date":
