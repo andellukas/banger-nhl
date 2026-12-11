@@ -15,17 +15,18 @@ from core43se import engine as E
 
 from .pbp import TYPES, compact
 
-VERSION = "shotmap-v1.1"   # v1.1: nejnovější zápasy první
+VERSION = "shotmap-v1.2"   # v1.2: kdo skutečně chytal (Petr 11. 12.); v1.1: nejnovější zápasy první
 DIR = Path(__file__).resolve().parent.parent / "data" / "shadow" / "strely"
 
 
-def jmena(game, ids):
+def jmena(game, ids, cele=False):
     out = {}
     for r in game.get("rosterSpots") or []:
         pid = str(r.get("playerId"))
         if pid in ids:
-            f = ((r.get("firstName") or {}).get("default") or "")[:1]
-            out[pid] = f"{f}. {(r.get('lastName') or {}).get('default', '')}".strip(". ")
+            f = ((r.get("firstName") or {}).get("default") or "")
+            out[pid] = (f"{f} " if cele else f"{f[:1]}. ") + (r.get("lastName") or {}).get("default", "")
+            out[pid] = out[pid].strip(". ")
     return out
 
 
@@ -45,7 +46,15 @@ def record(game, model):
                      str(s["sh"]) if s["goal"] and s.get("sh") else None])
         if s["goal"] and s.get("sh"):
             golmani.add(str(s["sh"]))
-    return {"verze": VERSION, "gameId": c["id"], "home": c["home"], "away": c["away"],
+    # kdo skutečně chytal: brankář v bráně při střelách soupeře (podle počtu střel, první = chytal nejvíc)
+    gk = {"h": {}, "a": {}}
+    for s in shots:
+        if s.get("gk"):
+            strana = "a" if s["h"] else "h"          # střela domácích -> brankář hostů
+            gk[strana][str(s["gk"])] = gk[strana].get(str(s["gk"]), 0) + 1
+    jm_gk = jmena(game, {pid for d in gk.values() for pid in d}, cele=True)
+    brankari = {k: [jm_gk[pid] for pid, _n in sorted(v.items(), key=lambda kv: -kv[1]) if pid in jm_gk] for k, v in gk.items()}
+    return {"verze": VERSION, "gameId": c["id"], "home": c["home"], "away": c["away"], "brankari": brankari,
             "xg": {k: round(v, 2) for k, v in xg.items()}, "shots": rows, "jmena": jmena(game, golmani)}
 
 
@@ -63,7 +72,11 @@ def write_maps(games, now, days=10, limit=60, get_json=E.get_json):
             continue
         path = DIR / f"{g['id']}.json"
         if path.exists():
-            continue
+            try:
+                if "brankari" in json.loads(path.read_text(encoding="utf-8")):
+                    continue                       # hotovo; starší soubory bez brankářů se přepočítají (v1.2)
+            except ValueError:
+                pass
         try:
             r = record(get_json(f"{E.NHL}/gamecenter/{g['id']}/play-by-play"), X.LAST_MODEL)
         except Exception as err:      # noqa: BLE001 – mapa nesmí zastavit tipy

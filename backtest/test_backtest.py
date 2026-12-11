@@ -161,6 +161,7 @@ class TestV2(unittest.TestCase):
         self.assertEqual(r["xg"], {"h": 0.0, "a": 0.2})
         self.assertEqual(r["shots"][0][:5], [80, -4, 0, 1, 0.2])   # hosté útočí doleva -> otočeno doprava
         self.assertEqual(r["jmena"], {"5": "J. Novák"})
+        self.assertEqual(r["brankari"], {"h": [], "a": []})   # gól hostů -> brankář domácích 99 (není na soupisce v testu)
 
     def test_v2_no_future_leak(self):
         from .models_v2 import build_models
