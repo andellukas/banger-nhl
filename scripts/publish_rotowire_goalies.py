@@ -130,6 +130,16 @@ def main():
                         "confirmationBasis": item.get("confirmationBasis"),
                         "confirmationEvidence": item.get("confirmationEvidence")}
             resolved, reason = reconcile_source_claims([previous, incoming])
+            # goalies-v1.2 (11. 12. 2026, Petr: Daccord potvrzený, u nás pořád Kokko): doložené potvrzení
+            # má přednost před pouhou projekcí (NHL.com „první brankář v sestavě“). Ne naopak.
+            existing_confirmed = (existing.get("status") == "confirmed" and existing.get("confirmationBasis") in ("explicit_pregame_report", "rotowire_status_page") and existing.get("confirmationEvidence"))
+            if reason == "conflicting_goalies" and evidenced_confirmation and not existing_confirmed:
+                conflicts.append({"date": today, "team": abbr, "gameId": item["gameId"],
+                                  "reason": "confirmed_over_projection",
+                                  "previous": existing["name"], "rotowire": item["goalie"]})
+                existing, reason = None, None
+                resolved = {"status": "confirmed", "confirmationBasis": item["confirmationBasis"],
+                            "confirmationEvidence": item["confirmationEvidence"]}
             if reason:
                 conflicts.append({"date": today, "team": abbr, "gameId": item["gameId"],
                                   "reason": "cross_source_" + reason,
@@ -139,7 +149,7 @@ def main():
                     continue
                 entries.pop(abbr, None)
                 continue
-            if resolved["status"] == "confirmed" and existing.get("status") == "confirmed":
+            if existing and resolved["status"] == "confirmed" and existing.get("status") == "confirmed":
                 # Keep the original source and its confirmation evidence.
                 continue
             item = {**item, "status": resolved["status"],
@@ -149,6 +159,12 @@ def main():
         # An existing evidenced confirmation must never be replaced by a projection.
         if existing and existing.get("status") == "confirmed" and existing.get("confirmationEvidence") and item["status"] != "confirmed":
             continue
+        # goalies-v1.2: doložené potvrzení nahradí odlišnou pouhou projekci (i u starších záznamů bez gameId).
+        if (existing and existing["name"].casefold() != item["goalie"].casefold() and evidenced_confirmation
+                and not (existing.get("status") == "confirmed" and existing.get("confirmationEvidence"))):
+            conflicts.append({"date": today, "team": abbr, "gameId": item["gameId"], "reason": "confirmed_over_projection",
+                              "rotowire": item["goalie"], "previous": existing["name"]})
+            existing = None
         # A specialist confirmation takes precedence over a projection.
         # Conflicting unconfirmed projections are suppressed, not guessed.
         if existing and existing["name"].casefold() != item["goalie"].casefold():
