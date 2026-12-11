@@ -57,6 +57,8 @@ class RotoWireConfirmed(unittest.TestCase):
             out = json.loads((root / "starting_goalies.json").read_text())
         self.assertEqual(out["teams"]["SEA"]["name"], "Joey Daccord")
         self.assertEqual(out["teams"]["SEA"]["status"], "confirmed")
+        # stránky brankáře se sporem schovají – vyřešený spor proto nesmí zůstat v conflicts (goalies-v1.3)
+        self.assertFalse([c for c in out["conflicts"] if c.get("team") == "SEA"])
 
 
 if __name__ == "__main__":

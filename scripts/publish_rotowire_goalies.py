@@ -195,8 +195,13 @@ def main():
                        and item["confirmationEvidence"].strip()
                        and entries.get(item["team"], {}).get("name", "").casefold() == item["goalie"].casefold()}
     # A verified confirmation resolves older projection disagreements for that team.
-    starters["conflicts"] = [issue for issue in starters.get("conflicts", [])
-                             if (issue.get("team"), issue.get("gameId"), issue.get("date")) not in confirmed_teams] + [c for c in conflicts if c.get("date") == today and c not in starters.get("conflicts", [])]
+    # goalies-v1.3 (Petr 11. 12.: „na našich stránkách projection Kokko ve 23:00“): stránky (goalie-selection.js)
+    # brankáře týmu se sporem nezobrazí vůbec. Doložené potvrzení spor vyřešilo – nesmí ho tedy znovu přidat.
+    vyreseno = {(t, g, d) for t, g, d in confirmed_teams}
+    starters["conflicts"] = [issue for issue in starters.get("conflicts", []) + [c for c in conflicts if c.get("date") == today and c not in starters.get("conflicts", [])]
+                             if (issue.get("team"), issue.get("gameId"), issue.get("date")) not in vyreseno
+                             and issue.get("reason") != "confirmed_over_projection"]
+    starters["resolved"] = [c for c in conflicts if c.get("reason") == "confirmed_over_projection"]
     starters["updatedAt"] = now.isoformat()
     # DATA-12: do not reintroduce the deprecated "ok" state or imply complete coverage.
     starters["status"] = "partial" if entries else "unavailable"
