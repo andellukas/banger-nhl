@@ -4,7 +4,7 @@
 // Data: /data/dnes.json (generátor), účet a kredity: /api/*.php (server-v0.3).
 // Všechna data se vkládají přes textContent, nikdy jako HTML.
 'use strict';
-const VERZE = 'app-v0.62';
+const VERZE = 'app-v0.67';
 const PRAHA = 'Europe/Prague';
 const $ = (s) => document.querySelector(s);
 const st = { historie: [], data: null, ja: null, nabidka: [], baliky: {}, produkty: [], platbyZapnute: false, uvitaci: 3, rezim: 'register', cil: null, zvyrazni: null, den: null, zpet: null, nakup: null };
@@ -62,6 +62,7 @@ async function nactiZapasy() {
     const r = await fetch('../data/dnes.json', { cache: 'no-cache' });
     if (!r.ok) throw new Error(r.status);
     st.data = await r.json();
+    setTimeout(() => { fetch('../data/tipy.json', { cache: 'no-cache' }).catch(() => {}); }, 4000);   // app-v0.63: Výsledky ať jdou otevřít i bez signálu (uloží se do mezipaměti)
     if (st.data.tipyZamcene) {   // app-v0.62 (návrh placeného Tipu dne): texty registrace podle balíčků
       $('#loginUvod').innerHTML = 'Po registraci uvidíš Tip dne, všechny tipy a střelce na <b id="uvitaciKredity">' + (st.uvitaci || 3) + '</b> večery zdarma. Bez karty.';
       $('#regTipBox').lastChild.textContent = ' Posílej mi e-mailem, jak dopadl Tip dne (zdarma, kdykoli odhlásím)';
@@ -213,7 +214,8 @@ function kresli() {
       const ik = el('span', 'ik', ok ? '✓' : '✕'); ik.setAttribute('aria-hidden', 'true'); li.appendChild(ik);
       const tz = el('span', 'tz'); tz.appendChild(znakEl(fav)); const tx = el('span'); tx.appendChild(el('b', '', `${z.awayShort} – ${z.homeShort}`));
       const sm = el('small', '', `favorit ${kr(z, fav)}`);
-      if (t) { const tok = vitZ(z) === t; sm.append(' · '); sm.appendChild(el('span', 'tipst ' + (tok ? 'ok' : 'ko'), `tip ${kr(z, t)} ${tok ? '✓' : '✕'}`)); }
+      if (t) { const tok = vitZ(z) === t; sm.append(' · '); sm.appendChild(el('span', 'tipst ' + (tok ? 'ok' : 'ko'), `tip ${t === fav ? '' : kr(z, t) + ' '}${tok ? '✓' : '✕'}`));   // app-v0.67: tip = favorit → jméno jen jednou
+      }
       tx.appendChild(sm); tz.appendChild(tx); li.appendChild(tz);
       li.appendChild(el('b', 'sk num', `${z.awayScore}:${z.homeScore}`)); li.appendChild(el('span', 'vh', ok ? 'favorit vyhrál' : 'favorit prohrál'));
       ol.appendChild(li);
@@ -357,9 +359,11 @@ function duel(z, velky) {
   const d = el('span', 'duel' + (velky ? ' velky' : '') + (hf ? ' hf' : ' af') + (t === z.away ? ' ta' : t === z.home ? ' th' : '')); d.style.setProperty('--w', `${100 - ph}%`);
   const sw = (t) => { const i = el('i', 'sw'); i.style.setProperty('--c', BARVY[t] || '#4d7a90'); i.style.setProperty('--c2', BARVY2[t] || '#0b1d2e'); return i; };
   const an = el('span', 'an'); an.appendChild(sw(z.away)); an.append(z.awayShort); d.appendChild(an);
-  d.appendChild(el('b', 'ap num', `${100 - ph}\u00a0%`));
+  // app-v0.64 (Petr 11. 12.): otazník, když brankář ještě není potvrzený a druhý brankář by šanci změnil
+  const q = (b, tm) => { if (!(z.gkNepotvrzen || []).includes(tm)) return b; const a = (z.gkAlt || {})[tm]; const i = el('i', 'gq', '?'); i.title = 'Brankář nepotvrzený' + (a ? ` – když chytá ${a[0]}: ${Math.round(a[1] * 100)}\u00a0%` : ''); i.setAttribute('aria-label', 'brankář nepotvrzený'); b.appendChild(i); return b; };
+  d.appendChild(q(el('b', 'ap num', `${100 - ph}\u00a0%`), z.away));
   const bar = el('span', 'bar'); bar.setAttribute('aria-hidden', 'true'); bar.appendChild(el('i', 'a')); bar.appendChild(el('i', 'h')); d.appendChild(bar);
-  d.appendChild(el('b', 'hp num', `${ph}\u00a0%`));
+  d.appendChild(q(el('b', 'hp num', `${ph}\u00a0%`), z.home));
   const hn = el('span', 'hn', z.homeShort); hn.appendChild(sw(z.home)); d.appendChild(hn);
   return d;
 }
@@ -654,7 +658,7 @@ async function nactiVysledky() {
   const box = $('#vys-obsah');
   let d;
   try { const r = await fetch('../data/tipy.json', { cache: 'no-cache' }); if (!r.ok) throw new Error(r.status); d = await r.json(); }
-  catch (e) { box.replaceChildren(el('p', 'pozn', 'Výsledky se nepodařilo načíst. Zkus to za chvíli.')); return; }
+  catch (e) { box.replaceChildren(el('p', 'pozn', navigator.onLine === false ? 'Jsi bez připojení. Výsledky se načtou, jakmile budeš zase online.' : 'Výsledky se nepodařilo načíst. Zkus to za chvíli.')); return; }
   vysNacteno = true;
   const hot = (d.tipy || []).filter((z) => z.homeScore != null && z.awayScore != null).sort((a, b) => (a.start < b.start ? 1 : -1));
   const tipy = hot.filter((z) => z.tip === 'home' || z.tip === 'away');
