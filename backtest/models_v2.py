@@ -415,13 +415,34 @@ class Core43SEv25Gk(Core43SEv25):
         self.gk = Goalies(prior=250.0)
 
 
+class Core43SEv25NoGk(Core43SEv25):
+    """Zkušebně (backtest-v2.14): v2.5 úplně bez brankáře – kolik brankář v modelu opravdu přidává."""
+    name = "core43se_v2_5_bez_brankare"
+
+    def feats(self, g):
+        f = super().feats(g)
+        if f is None:
+            return None
+        f = list(f); f[5] = 0.0      # 6. vlastnost = brankáři
+        return f
+
+
+class Core43SEv25Gk1(Core43SEv25):
+    """Zkušebně (backtest-v2.14): brankář skoro nestažený (prior 50 střel) – horní hranice „brankář váží hodně“."""
+    name = "core43se_v2_5_gk50"
+
+    def __init__(self, xg_games: dict):
+        super().__init__(xg_games)
+        self.gk = Goalies(prior=50.0)
+
+
 def build_models(xg_games):
     from .models import Core43SEv10, HomeRate
     v2 = Tracked(Core43SEv2(xg_games))
     elo = Tracked(Elo538())
     return [HomeRate(), Core43SEv10(), elo, v2, EnsembleV2Elo(v2, elo), Core43SEv22(xg_games),
             Core43SEv23(xg_games), Core43SEv25(xg_games),
-            Core43SEv26(xg_games), Core43SEv25Gk(xg_games)]
+            Core43SEv26(xg_games), Core43SEv25Gk(xg_games), Core43SEv25NoGk(xg_games), Core43SEv25Gk1(xg_games)]
 
 
 def logit(p):
