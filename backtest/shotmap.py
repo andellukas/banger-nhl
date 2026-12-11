@@ -15,7 +15,7 @@ from core43se import engine as E
 
 from .pbp import TYPES, compact
 
-VERSION = "shotmap-v1.2"   # v1.2: kdo skutečně chytal (Petr 11. 12.); v1.1: nejnovější zápasy první
+VERSION = "shotmap-v1.3"   # v1.3: + brankariId (měření, jak často jsme brankáře trefili předem); v1.2: kdo skutečně chytal (Petr 11. 12.); v1.1: nejnovější zápasy první
 DIR = Path(__file__).resolve().parent.parent / "data" / "shadow" / "strely"
 
 
@@ -54,7 +54,8 @@ def record(game, model):
             gk[strana][str(s["gk"])] = gk[strana].get(str(s["gk"]), 0) + 1
     jm_gk = jmena(game, {pid for d in gk.values() for pid in d}, cele=True)
     brankari = {k: [jm_gk[pid] for pid, _n in sorted(v.items(), key=lambda kv: -kv[1]) if pid in jm_gk] for k, v in gk.items()}
-    return {"verze": VERSION, "gameId": c["id"], "home": c["home"], "away": c["away"], "brankari": brankari,
+    brankari_id = {k: [int(pid) for pid, _n in sorted(v.items(), key=lambda kv: -kv[1])] for k, v in gk.items()}
+    return {"verze": VERSION, "gameId": c["id"], "home": c["home"], "away": c["away"], "brankari": brankari, "brankariId": brankari_id,
             "xg": {k: round(v, 2) for k, v in xg.items()}, "shots": rows, "jmena": jmena(game, golmani)}
 
 
@@ -73,7 +74,7 @@ def write_maps(games, now, days=10, limit=60, get_json=E.get_json):
         path = DIR / f"{g['id']}.json"
         if path.exists():
             try:
-                if "brankari" in json.loads(path.read_text(encoding="utf-8")):
+                if "brankariId" in json.loads(path.read_text(encoding="utf-8")):
                     continue                       # hotovo; starší soubory bez brankářů se přepočítají (v1.2)
             except ValueError:
                 pass
