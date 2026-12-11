@@ -66,4 +66,10 @@ u modelu i s verzí (např. CORE 4.3 SE v2.5).
 
 - AxisLab Systems – vývoj: Lukáš Anděl. Další projekty stejného autora: vyskovepraceandel.cz, sluzbyhorolezcu.cz
   (AI auditor cenových nabídek), vyskove-prace-skoleni.cz (vzdělávací systém VERTIQ s AI průvodcem).
-- Kontakt: {EMAIL}
+- Kontakt: doplníme před spuštěním webu.
+
+## Další strojově čitelné zdroje
+
+- [Celý text pro jazykové modely (přehled + celá metodika + dnešní stav)](https://banger.cz/llms-full.txt)
+- [RSS kanál tipů a výsledků](https://banger.cz/tipy.xml)
+- [Historie tipů CSV](https://banger.cz/data/tipy.csv) a [JSON](https://banger.cz/data/tipy.json)
