@@ -32,6 +32,7 @@
 - [Češi v NHL dnes – kdo hraje a kdo chytá](https://banger.cz/cesi-v-nhl.html)
 - [Slováci v NHL dnes – kdo hraje a kdo chytá](https://banger.cz/slovaci-v-nhl.html)
 - [Kdo chytá dnes v NHL – brankáři a jestli jsou potvrzení](https://banger.cz/kdo-chyta-dnes.html)
+- [Kdo dá gól v NHL dnes – nejpravděpodobnější střelci (ukázka zdarma, šance Čechů a Slováků)](https://banger.cz/kdo-da-gol.html)
 - [NHL tabulka – pořadí základní části podle konferencí, s formou](https://banger.cz/nhl-tabulka.html)
 - [Power ranking NHL – kdo je teď nejsilnější (sezóna, forma, skóre)](https://banger.cz/power-ranking.html)
 - [Výsledky všech tipů včetně proher, i tipů na góly](https://banger.cz/vysledky.html)
@@ -210,7 +211,7 @@ Jednoduše: Každý den se díváme, kde jsme se spletli. Model ale neměníme n
 
 # Dnešní stav
 
-Stav dat: 11. 12. 2026 10:18 (český čas). Model CORE 4.3 SE v2.5. Časy zápasů jsou v českém čase.
+Stav dat: 11. 12. 2026 11:35 (český čas). Model CORE 4.3 SE v2.5. Časy zápasů jsou v českém čase.
 Šance = odhad modelu, že tým vyhraje (včetně prodloužení a nájezdů). Tip = model vidí výhodu proti kurzu sázkovek; „vyplatí se od kurzu X“ = sázka má smysl jen při kurzu aspoň X. Bez tipu = model nevidí výhodnou sázku.
 
 == Zápasy dnes (11. 12. 2026, hokejový večer) ==
