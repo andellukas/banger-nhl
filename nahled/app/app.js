@@ -4,7 +4,7 @@
 // Data: /data/dnes.json (generátor), účet a kredity: /api/*.php (server-v0.3).
 // Všechna data se vkládají přes textContent, nikdy jako HTML.
 'use strict';
-const VERZE = 'app-v0.60';
+const VERZE = 'app-v0.61';
 const PRAHA = 'Europe/Prague';
 const $ = (s) => document.querySelector(s);
 const st = { historie: [], data: null, ja: null, nabidka: [], baliky: {}, produkty: [], platbyZapnute: false, uvitaci: 3, rezim: 'register', cil: null, zvyrazni: null, den: null, zpet: null, nakup: null };
@@ -643,10 +643,51 @@ function nastavAsistent() {
   document.querySelectorAll('#vzory .chip').forEach((b) => b.addEventListener('click', () => zeptejSe(b.textContent)));
 }
 
+// ---------- app-v0.61: záložka Výsledky v appce ----------
+let vysNacteno = false;
+async function nactiVysledky() {
+  if (vysNacteno) return;
+  const box = $('#vys-obsah');
+  let d;
+  try { const r = await fetch('../data/tipy.json', { cache: 'no-cache' }); if (!r.ok) throw new Error(r.status); d = await r.json(); }
+  catch (e) { box.replaceChildren(el('p', 'pozn', 'Výsledky se nepodařilo načíst. Zkus to za chvíli.')); return; }
+  vysNacteno = true;
+  const hot = (d.tipy || []).filter((z) => z.homeScore != null && z.awayScore != null).sort((a, b) => (a.start < b.start ? 1 : -1));
+  const tipy = hot.filter((z) => z.tip === 'home' || z.tip === 'away');
+  const vysel = (z) => (z.tip === 'home') === !!z.homeWin;
+  const nVys = tipy.filter(vysel).length;
+  const zisk = Math.round(tipy.reduce((s, z) => s + (z.profit || 0), 0) * 100);
+  const fav = hot.filter((z) => (z.pHome >= 0.5) === !!z.homeWin).length;
+  const s = el('div', 'souhrn ok');
+  s.appendChild(el('p', 'kdy', 'Výsledky od 6. 12. 2026'));
+  const vp = el('p', 'velke'); vp.appendChild(el('b', 'num', `${fav} z ${hot.length}`)); vp.appendChild(el('span', null, 'favoritů vyšlo')); s.appendChild(vp);
+  const pr = el('span', 'pruh'); pr.setAttribute('aria-hidden', 'true'); const pi = el('i'); pi.style.setProperty('--v', (hot.length ? fav / hot.length * 100 : 0).toFixed(1) + '%'); pr.appendChild(pi); s.appendChild(pr);
+  const ul = el('ul', 'stitky');
+  ul.appendChild(el('li', nVys * 2 >= tipy.length ? 'ok' : '', `tipy ${nVys} z ${tipy.length}`));
+  ul.appendChild(el('li', zisk >= 0 ? 'ok' : '', `sázka 100 Kč na tip: ${zisk >= 0 ? '+' : '−'}${Math.abs(zisk)} Kč`));
+  s.appendChild(ul);
+  s.appendChild(el('p', 'vys', 'Vzorek je zatím malý. Favorit = tým, kterému náš výpočet dával přes 50 %.'));
+  const sek = el('section', 'sec'); const hh = el('div', 'sec-h'); hh.appendChild(el('h2', null, 'Poslední tipy')); hh.appendChild(el('span', 'meta', `${tipy.length} vyhodnocených`)); sek.appendChild(hh);
+  const sk = el('div', 'skup');
+  for (const z of tipy.slice(0, 12)) {
+    const t = z.tip === 'home' ? z.home : z.away, ok = vysel(z), kz = z.tip === 'home' ? z.decHome : z.decAway;
+    const a = el('a', 'r s-tipem'); a.href = z.url; a.appendChild(znakEl(t));
+    const tt = el('span', 't'); tt.appendChild(el('span', 'h', `${z.awayShort || z.away} – ${z.homeShort || z.home}`));
+    const ss = el('span', 's'); ss.appendChild(el('b', 'num', `${z.awayScore}:${z.homeScore}`));
+    const dp = new Date(z.start).toLocaleDateString('cs-CZ', { timeZone: 'Europe/Prague', day: 'numeric', month: 'numeric' }).replace(/\s/g, ' '); ss.appendChild(document.createTextNode(` · ${dp} · tip ${t}${kz ? ' za ' + kurz(kz) : ''}`)); tt.appendChild(ss); a.appendChild(tt);
+    const v = el('span', 'v'); const zk = Math.round((z.profit || 0) * 100);
+    v.appendChild(el('b', 'num ' + (ok ? 'ok' : 'ko'), `${zk >= 0 ? '+' : '−'}${Math.abs(zk)} Kč`)); v.appendChild(el('span', 'pill ' + (ok ? 'ok' : 'ko'), ok ? 'vyšel' : 'nevyšel')); a.appendChild(v);
+    sk.appendChild(a);
+  }
+  sek.appendChild(sk);
+  box.replaceChildren(s, sek);
+}
+
 // ---------- přepínání obrazovek ----------
 
 function prepni(v) {
-  for (const k of ['zapasy', 'asistent', 'ucet']) $('#v-' + k).hidden = k !== v;
+  for (const k of ['zapasy', 'vysledky', 'asistent', 'ucet']) $('#v-' + k).hidden = k !== v;
+  if (v === 'vysledky') nactiVysledky();   // app-v0.61: Výsledky přímo v appce (dřív odkaz ven na web)
   document.querySelectorAll('.menu [data-view], .tabbar [data-view]').forEach((a) => a.classList.toggle('on', a.dataset.view === v));
   if (location.hash !== '#' + v) history.replaceState(null, '', location.pathname + location.search + '#' + v);
   window.scrollTo(0, 0);
@@ -661,7 +702,7 @@ function nastavMenu() {
   const h = location.hash.slice(1);
   const q = new URLSearchParams(location.search).get('zapas');   // odkaz z veřejné stránky: /app/?zapas=<slug>#goly
   if (q && /^[a-z0-9-]{5,80}$/.test(q)) { st.cil = q; if (h === 'goly' || h === 'strelci') st.golyCil = q; if (h === 'brankari') st.hlidatCil = q; }
-  prepni(h === 'ucet' ? h : 'zapasy');   // app-v0.17: asistent skrytý, dokud nebude klíč k AI
+  prepni(h === 'ucet' || h === 'vysledky' ? h : 'zapasy');   // app-v0.17: asistent skrytý, dokud nebude klíč k AI
 }
 
 // ---------- start ----------
