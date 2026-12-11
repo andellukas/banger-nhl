@@ -24,4 +24,4 @@ shadow-v1.8: tipy na střelce se zapíšou i k zápasům, které už mají ulož
 shadow-v1.6: stínové tipy na střelce u každého zápasu a po zápase skuteční střelci.
 Nic z tohoto balíčku nemění živou predikci ani archiv.
 """
-BACKTEST_VERSION = "backtest-v2.11"
+BACKTEST_VERSION = "backtest-v2.12"

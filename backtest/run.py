@@ -207,8 +207,8 @@ def main(argv=None):
         n_i = sum(1 for v in xg_games.values() if v.get("ixg"))
         print(f"sestavy: {n_r} zápasů se soupiskou, {n_i} s individuálním xG z {len(xg_games)}")
         models = build_models(xg_games)
-        from .goals import GoalsBaseline, GoalsV1
-        models += [GoalsBaseline(), GoalsV1(xg_games)]
+        from .goals import GoalsBaseline, GoalsV1, GoalsV11
+        models += [GoalsBaseline(), GoalsV1(xg_games), GoalsV11(xg_games)]   # goals-v1.1 zkušebně (11. 12. 2026)
     else:
         models = [M() for M in MODELS]
     names = [m.name for m in models]

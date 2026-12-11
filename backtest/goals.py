@@ -249,3 +249,47 @@ def evaluate_goals(rows, names, test_from_code, odds=None):
     if odds:
         res["market"] = evaluate_goals_market(test, names, odds)
     return res
+
+
+class GoalsV11(GoalsV1):
+    """goals-v1.1 (11. 12. 2026, zkušební): oprava úrovně gólů podle posledních zápasů.
+
+    Živý stín ukázal, že goals-v1 podceňuje góly (od 7. 12. čekal 5,88, padalo 6,86; sezóna 2026/27 má 6,3).
+    Úprava: po předpovědi se očekávané góly obou týmů vynásobí poměrem skutečných a předpovězených gólů
+    z posledních ~100 zápasů (klouzavý průměr, jen z minulosti, mírně stažený k 1). Nic jiného se nemění.
+    """
+    name = "goals_v1_1"
+    ALFA = 0.01       # klouzavý průměr ~ posledních 100 zápasů
+    STAH = 0.7        # bereme 70 % zjištěné odchylky (ochrana proti náhodě)
+
+    def __init__(self, xg_games: dict):
+        super().__init__(xg_games)
+        self.sum_real = 0.0
+        self.sum_pred = 0.0
+
+    def faktor(self):
+        if self.sum_pred <= 0:
+            return 1.0
+        f = self.sum_real / self.sum_pred
+        return 1.0 + self.STAH * (min(max(f, 0.85), 1.15) - 1.0)
+
+    def predict(self, g):
+        super().predict(g)
+        if not self.last:
+            return None
+        k = self.faktor()
+        mu_h, mu_a = self.last["mu"][0] * k, self.last["mu"][1] * k
+        over, p_home, exp_tot, dist = score_probs(mu_h, mu_a, with_dist=True)
+        self._raw_mu = self.last["mu"]
+        self.last = {"mu": (mu_h, mu_a), "over": over, "exp": exp_tot, "dist": dist, "faktor": k}
+        return p_home
+
+    def update(self, g):
+        raw = getattr(self, "_raw_mu", None) if self.last else None
+        if raw:
+            rh, ra = reg_goals(g)
+            a = self.ALFA
+            self.sum_real = (1 - a) * self.sum_real + a * (rh + ra)
+            self.sum_pred = (1 - a) * self.sum_pred + a * (raw[0] + raw[1])
+        self._raw_mu = None
+        super().update(g)
