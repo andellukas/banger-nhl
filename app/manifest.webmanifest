@@ -1,15 +1,29 @@
 {
+  "id": "../app/index.html",
   "name": "BANGER – NHL šance a tipy",
   "short_name": "BANGER",
-  "description": "Zápasy NHL se šancí na výhru podle modelu BANGER.",
+  "description": "Tipy na NHL každý den: šance na výhru u všech zápasů, Tip dne, kdo dá gól a kdo chytá. Každý tip uložený předem.",
   "lang": "cs",
+  "dir": "ltr",
   "start_url": "../app/index.html",
   "scope": "../index.html",
   "display": "standalone",
+  "orientation": "portrait",
   "background_color": "#0A0F18",
   "theme_color": "#0A0F18",
+  "categories": ["sports"],
   "icons": [
-    {"src": "../app/ikona-192.png", "sizes": "192x192", "type": "image/png"},
-    {"src": "../app/ikona-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+    {"src": "../app/ikona-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "../app/ikona-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "../app/ikona-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ],
+  "shortcuts": [
+    {"name": "Tipy dnes", "url": "../app/index.html#zapasy", "icons": [{"src": "../app/ikona-192.png", "sizes": "192x192"}]},
+    {"name": "Výsledky tipů", "url": "../app/index.html#vysledky", "icons": [{"src": "../app/ikona-192.png", "sizes": "192x192"}]},
+    {"name": "Kdo dá gól", "url": "../kdo-da-gol.html", "icons": [{"src": "../app/ikona-192.png", "sizes": "192x192"}]}
+  ],
+  "screenshots": [
+    {"src": "../app/screen-tipy.webp", "sizes": "780x1688", "type": "image/webp", "form_factor": "narrow", "label": "Tip dne a šance u všech dnešních zápasů"},
+    {"src": "../app/screen-vysledky.webp", "sizes": "780x1688", "type": "image/webp", "form_factor": "narrow", "label": "Výsledky všech tipů, i těch, které nevyšly"}
   ]
 }
