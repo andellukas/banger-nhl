@@ -169,6 +169,8 @@ def markdown(rep):
         lines.append(f"| {s} | " + " | ".join(f"{d[n]['logLoss']} / {d[n]['accuracy']*100:.1f} %" for n in names) + " |")
     from .scorers import markdown as sc_md
     lines += sc_md(rep.get("scorers") or {})
+    from .diry import markdown as diry_md
+    lines += diry_md(rep.get("diry"))
     return "\n".join(lines) + "\n"
 
 
@@ -218,6 +220,13 @@ def main(argv=None):
         days.setdefault(int(str(g["season"])[:4]), set()).add(g["date"])
     odds, odds_report = load_odds(args.first, args.last, days)
     result = evaluate(rows, names, season_code(args.test_from), odds)
+    diry_res = {}
+    if args.xg_first:                 # backtest-v2.15: myší díry proti sázkovkám (diry-v1)
+        try:
+            from .diry import analyza
+            diry_res = analyza(games, xg_games, odds, season_code(args.test_from))
+        except Exception as err:      # noqa: BLE001
+            print(f"díry: {type(err).__name__}: {err}")
     for m in models:
         inner = getattr(m, "m", None)
         if inner is not None and getattr(inner, "coef", None):
@@ -241,7 +250,7 @@ def main(argv=None):
     rep = {"version": BACKTEST_VERSION, "generatedAt": datetime.now(timezone.utc).isoformat(timespec="seconds"),
            "seasonsLoaded": sorted({season_label(g["season"]) for g in games}), "gamesLoaded": len(games),
            "testSeasons": f"{args.test_from}–{args.last + 1}", "models": names, "oddsReport": odds_report,
-           "xgReport": {season_label(k): v for k, v in xg_report.items()}, "v2Weights": coef, "v22Weights": coef22, "v23Weights": coef23, "v25Weights": coef25, "v25gkWeights": coef25gk, "v26Weights": coef26, "goals": goals_result, "goalsWeights": gcoef, "scorers": sc_result,
+           "xgReport": {season_label(k): v for k, v in xg_report.items()}, "v2Weights": coef, "v22Weights": coef22, "v23Weights": coef23, "v25Weights": coef25, "v25gkWeights": coef25gk, "diry": diry_res, "v26Weights": coef26, "goals": goals_result, "goalsWeights": gcoef, "scorers": sc_result,
            "notes": ["core43se_v1_0_nogoalie = CORE 4.3 SE v1.0 bez brankáře (historická data brankářů přijdou v etapě 3)",
                      "elo538 = metodika FiveThirtyEight (K 6, domácí +50, přenos 70 %)"],
            "result": result}
