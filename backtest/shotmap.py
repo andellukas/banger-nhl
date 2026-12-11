@@ -15,7 +15,7 @@ from core43se import engine as E
 
 from .pbp import TYPES, compact
 
-VERSION = "shotmap-v1"
+VERSION = "shotmap-v1.1"   # v1.1: nejnovější zápasy první
 DIR = Path(__file__).resolve().parent.parent / "data" / "shadow" / "strely"
 
 
@@ -56,7 +56,7 @@ def write_maps(games, now, days=10, limit=60, get_json=E.get_json):
     DIR.mkdir(parents=True, exist_ok=True)
     od = now - timedelta(days=days)
     n = 0
-    for g in games:
+    for g in sorted(games, key=lambda g: g["start"], reverse=True):   # nejnovější zápasy první
         if n >= limit:
             break
         if "homeScore" not in g or E.parse(g["start"]) < od:
