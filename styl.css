@@ -1112,3 +1112,5 @@ main{padding-bottom:28px}footer{margin-top:20px}
 .m>.tip{min-width:0}
 .duel .gq{width:18px;height:18px;font-size:13px;vertical-align:1px}   /* otazník brankáře: písmo aspoň 13 px (pravidlo 8) */
 @media (max-width:380px){.m>.tip{font-size:13px;letter-spacing:-.01em}.m{column-gap:8px}}
+/* web-gen-v6.43: „Winnipeg – Minne…“ – název zápasu se radši zalomí, než aby se useknul */
+.zap-nav a>small+*{white-space:normal;overflow:visible;text-overflow:clip}
