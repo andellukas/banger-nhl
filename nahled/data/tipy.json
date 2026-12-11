@@ -1,6 +1,6 @@
 {
  "model": "CORE 4.3 SE v2.5",
- "generator": "web-gen-v6.22",
+ "generator": "web-gen-v6.23",
  "tipy": [
   {
    "gameId": 2026020476,
@@ -824,7 +824,7 @@
    "start": "2026-12-12T00:00:00Z",
    "home": "CAR",
    "away": "NYI",
-   "predictedAt": "2026-12-11T07:07:11+00:00",
+   "predictedAt": "2026-12-11T08:07:12+00:00",
    "version": "shadow-v1.8",
    "tip": null,
    "sha": "21c67ef5a152ca65",
@@ -848,7 +848,7 @@
    "start": "2026-12-12T00:00:00Z",
    "home": "DET",
    "away": "NYR",
-   "predictedAt": "2026-12-11T06:07:03+00:00",
+   "predictedAt": "2026-12-11T08:07:12+00:00",
    "version": "shadow-v1.8",
    "tip": "home",
    "sha": "946aa1a091334413",
@@ -872,7 +872,7 @@
    "start": "2026-12-12T00:00:00Z",
    "home": "PHI",
    "away": "CGY",
-   "predictedAt": "2026-12-11T06:07:03+00:00",
+   "predictedAt": "2026-12-11T08:07:12+00:00",
    "version": "shadow-v1.8",
    "tip": "home",
    "sha": "92924b63bcce8623",
@@ -896,7 +896,7 @@
    "start": "2026-12-12T03:00:00Z",
    "home": "SJS",
    "away": "LAK",
-   "predictedAt": "2026-12-11T07:07:11+00:00",
+   "predictedAt": "2026-12-11T08:07:12+00:00",
    "version": "shadow-v1.8",
    "tip": null,
    "sha": "404dd275c5fb74ee",
