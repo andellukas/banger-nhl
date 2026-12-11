@@ -25,7 +25,7 @@ from core43se import engine as E
 from .history import ET, load_seasons, season_code
 from .odds import parse_espn_day
 
-VERSION = "shadow-v1.14"   # v1.14: zápis i při změně goalieAlt; v1.13: goalieAlt – šance s druhým brankářem u nepotvrzených (Petr 11. 12.); v1.12: mapa střel ukládá, kdo skutečně chytal (shotmap-v1.2); v1.11: play-off s nejistotou síly (playoff-v1.1); v1.10: + data/shadow/playoff.json (šance na play-off, playoff-v1); v1.9: + mapa střel a xG odehraných zápasů (data/shadow/strely, shotmap-v1); v1.8: tipy na střelce se zapíšou i k zápasům, které už tip mají; v1.7: tipy na střelce scorers-v1.1; v1.6: + tipy na střelce (scorers-v1) a po zápase skuteční střelci; v1.5: + data/shadow/standings.json (tabulka z odehraných zápasů, nic jiného se nemění)
+VERSION = "shadow-v1.15"   # v1.15: tiché sledování tipu proti unavenému týmu (unava); v1.14: zápis i při změně goalieAlt; v1.13: goalieAlt – šance s druhým brankářem u nepotvrzených (Petr 11. 12.); v1.12: mapa střel ukládá, kdo skutečně chytal (shotmap-v1.2); v1.11: play-off s nejistotou síly (playoff-v1.1); v1.10: + data/shadow/playoff.json (šance na play-off, playoff-v1); v1.9: + mapa střel a xG odehraných zápasů (data/shadow/strely, shotmap-v1); v1.8: tipy na střelce se zapíšou i k zápasům, které už tip mají; v1.7: tipy na střelce scorers-v1.1; v1.6: + tipy na střelce (scorers-v1) a po zápase skuteční střelci; v1.5: + data/shadow/standings.json (tabulka z odehraných zápasů, nic jiného se nemění)
 STATE = Path(__file__).resolve().parent / "cache" / "shadow_state.pkl"
 OUT = Path(__file__).resolve().parent.parent / "data" / "shadow"
 MODELS = ("core43se_v2_kandidat", "core43se_v2_5_sestavy")
@@ -214,6 +214,15 @@ def predict_upcoming(now, models, xg_games, last_roster, last_starter, goalies, 
                                                               g["away"]: [gk["a"], gk_src[g["away"]]]}}
             if alt:
                 rec["goalieAlt"] = alt
+            # v1.15 (4b „myší díry“, Lukáš a Petr 11. 12.): tiše sledovat tip proti unavenému týmu (den po dni proti odpočatému)
+            main = next((m for m in models if m.name == "core43se_v2_5_sestavy"), None)
+            if main is not None:
+                kick = E.parse(g["start"])
+                b2b = {t: bool(main.last_start.get(t) and (kick - main.last_start[t]).total_seconds() / 3600 < E.B2B_HOURS)
+                       for t in (g["home"], g["away"])}
+                if b2b[g["home"]] != b2b[g["away"]]:
+                    unaveny = g["home"] if b2b[g["home"]] else g["away"]
+                    rec["unava"] = {"unaveny": unaveny, "tip": "away" if unaveny == g["home"] else "home"}
             if mk:
                 p25 = probs.get("core43se_v2_5_sestavy")
                 rec["market"] = {"pHome": round(mk["pHome"], 4), "decHome": round(mk["decHome"], 3),
