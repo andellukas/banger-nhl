@@ -14,7 +14,9 @@ function selectPregameGoalie(game, team, starters, rotowire, now = Date.now()) {
     row = starters.teams?.[team];
   } else {
     // Only future NHL dates may use the independent, schedule-verified feed.
-    if (date <= starters.date || date <= new Date(now).toISOString().slice(0, 10)) return null;
+    // goalies-v1.4 (11. 12. 2026): „dnešek“ podle času NHL (New York), ne UTC – stejně jako sběr brankářů
+    const nyToday = new Intl.DateTimeFormat('en-CA', {timeZone: 'America/New_York'}).format(new Date(now));
+    if (date <= starters.date || date <= nyToday) return null;
     const rw = rotowire?.games?.find(g => String(g.gameId) === String(id) &&
       g.team === team && g.opponent === opponent && g.date === date);
     if (rw) row = {...rw, name: rw.goalie, checkedAt: rotowire.updatedAt};
