@@ -1,9 +1,9 @@
 {
  "model": "CORE 4.3 SE v2.5",
- "vytvoreno": "2026-12-11T19:47:35Z",
+ "vytvoreno": "2026-12-11T19:56:14Z",
  "tipDne": 2026020511,
  "tipyZamcene": false,
- "aktualizace": "2026-12-11T19:11:13Z",
+ "aktualizace": "2026-12-11T19:41:24Z",
  "zapasy": [
   {
    "gameId": 2026020512,
@@ -188,13 +188,13 @@
    "start": "2026-12-12T03:00:00Z",
    "home": "SJS",
    "away": "LAK",
-   "predictedAt": "2026-12-11T19:11:13+00:00",
+   "predictedAt": "2026-12-11T19:41:24+00:00",
    "version": "shadow-v1.15",
    "tip": null,
-   "sha": "404dd275c5fb74ee",
+   "sha": "cafa2864b9e95b29",
    "homeShort": "San Jose",
    "awayShort": "Los Angeles",
-   "pHome": 0.4191,
+   "pHome": 0.4235,
    "marketPHome": 0.4486,
    "decHome": 2.14,
    "decAway": 1.741,
@@ -214,14 +214,14 @@
    "cas": "v noci 4:00",
    "fav": "LAK",
    "favShort": "Los Angeles",
-   "favP": 0.5809,
-   "vyplatiOd": 1.73,
+   "favP": 0.5765,
+   "vyplatiOd": 1.74,
    "edge": null,
    "cesi": [],
    "brankari": {
     "SJS": {
-     "jmeno": "Yaroslav Askarov",
-     "stav": "posledni zapas",
+     "jmeno": "Alex Nedeljkovic",
+     "stav": "confirmed",
      "cech": null
     },
     "LAK": {
@@ -232,18 +232,13 @@
    },
    "tipZamceny": false,
    "gkAlt": {
-    "SJS": [
-     "Nedeljkovic",
-     0.4235
-    ],
     "LAK": [
      "Forsberg",
-     0.5815
+     0.5771
     ]
    },
    "gkNepotvrzen": [
-    "LAK",
-    "SJS"
+    "LAK"
    ]
   },
   {
@@ -657,16 +652,16 @@
    "start": "2026-12-13T00:00:00Z",
    "home": "DET",
    "away": "FLA",
-   "predictedAt": "2026-12-11T19:11:13+00:00",
+   "predictedAt": "2026-12-11T19:41:24+00:00",
    "version": "shadow-v1.15",
    "tip": "home",
    "sha": "e2037fe6b6e80316",
    "homeShort": "Detroit",
    "awayShort": "Florida",
    "pHome": 0.4205,
-   "marketPHome": 0.3775,
-   "decHome": 2.54,
-   "decAway": 1.541,
+   "marketPHome": 0.3691,
+   "decHome": 2.6,
+   "decAway": 1.521,
    "homeScore": null,
    "awayScore": null,
    "homeWin": null,
@@ -685,7 +680,7 @@
    "favShort": "Florida",
    "favP": 0.5795,
    "vyplatiOd": 2.38,
-   "edge": 0.0681,
+   "edge": 0.0933,
    "cesi": [],
    "brankari": {
     "DET": {
