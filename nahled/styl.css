@@ -1013,3 +1013,13 @@ main{padding-bottom:28px}footer{margin-top:20px}
 .tydny .tyd-c small{font-size:13px;color:var(--mute)}
 .tydny .tyd-c b{font-size:16px;font-weight:700;color:var(--sub);white-space:nowrap}
 .tydny .tyd-c b.ok{color:var(--tip)}
+
+/* web-gen-v6.22: CLV na Výsledcích */
+.clv{margin:0 0 12px;padding:14px 16px;border:1px solid var(--line);border-radius:var(--rad);background:#ffffff05}
+.clv.ok{border-color:#3fe08a55;background:linear-gradient(135deg,#3fe08a14,transparent 70%)}
+.clv-c{display:flex;align-items:baseline;gap:12px;margin:0 0 6px}
+.clv-c b{font-size:30px;font-weight:850;font-stretch:85%;color:var(--sub);white-space:nowrap}
+.clv.ok .clv-c b{color:var(--tip);text-shadow:0 0 18px #3fe08a44}
+.clv-c span{font-size:13px;color:var(--mute);line-height:1.3}
+.clv-t{margin:0;font-size:14px;line-height:1.45;color:var(--sub)}
+.skup .r .s .zav{color:var(--mute)}
