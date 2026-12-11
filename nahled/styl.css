@@ -1105,3 +1105,10 @@ main{padding-bottom:28px}footer{margin-top:20px}
 /* web-gen-v6.39 (Petr 11. 12.): nepotvrzený brankář – otazník u šance, na stránce zápasu šance s oběma brankáři */
 .duel .gq{display:inline-grid;place-items:center;width:15px;height:15px;margin-left:3px;border-radius:50%;font-style:normal;font-size:11px;font-weight:800;line-height:1;color:#0b1624;background:#f2c14e;vertical-align:2px;cursor:help}
 .gk li .gk-alt{display:block;font-size:13px;font-weight:500;color:#f2c14e;margin-top:2px}
+
+/* web-gen-v6.41: čas („V NOCI 4:00“) se nikdy nezalomí – na 360 px se lámal vedle štítku tipu a nafukoval řádek; zalomí se raději štítek */
+.m .t{white-space:nowrap}
+@media (max-width:719px){.m{grid-template-columns:auto 1fr}}
+.m>.tip{min-width:0}
+.duel .gq{width:18px;height:18px;font-size:13px;vertical-align:1px}   /* otazník brankáře: písmo aspoň 13 px (pravidlo 8) */
+@media (max-width:380px){.m>.tip{font-size:13px;letter-spacing:-.01em}.m{column-gap:8px}}
