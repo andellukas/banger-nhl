@@ -1,0 +1,78 @@
+# BANGER – české NHL predikce s ověřitelnou historií tipů
+
+> BANGER je česká webová aplikace s pravděpodobnostmi a tipy na zápasy NHL. Tipy počítá vlastní statistický
+> model CORE 4.3 SE (metodika AxisLab Systems). Každý tip se uloží před začátkem zápasu i s časem a kurzem
+> sázkových kanceláří a po zápase se veřejně vyhodnotí – včetně proher. Autoři: Lukáš Anděl a Petr Malát.
+> Jazyk: čeština.
+
+## To nejcennější na první pohled
+
+- **Veřejná historie všech tipů, kterou nejde přepsat:** každý tip má čas uložení, kurz v tu chvíli a výsledek.
+  Úspěšnost se porovnává s kurzy sázkových kanceláří (log-loss), ne jen „počet výher“.
+- **Model ověřený na 8 828 zápasech NHL (2019–2026)** zpětným testem walk-forward (každý zápas předpovězen jen
+  z dřívějších dat): CORE 4.3 SE v2.5 trefil vítěze v 59,9 % zápasů, log-loss 0,661.
+- **Model vidí sestavu:** pozná, kdo za tým skutečně nastoupí, a když chybí opora, tip upraví.
+- **AI asistent nad vlastními daty NHL v češtině** (připravujeme) – bude odpovídat jen z dat BANGERu.
+- **Tipy na počet gólů** (víc/méně než 5,5) s veřejně vyhodnocenými výsledky u odehraných zápasů.
+- **Čeští hráči v NHL:** kdo dnes nastoupí, kdo chytá, čísla za sezónu a posledních 5 zápasů (data NHL).
+- **Upozornění e-mailem**, jakmile jsou u zápasu potvrzení oba brankáři.
+
+## Jak model funguje (metodika AxisLab Systems, CORE 4.3 SE v2.5)
+
+- Vlastní xG model ze všech střel (vzdálenost, úhel, typ střely, dorážka, rychlý útok), AUC 0,76–0,78.
+- Síla týmů z xG při hře 5 na 5 a z přesilovek a oslabení, Elo (metodika FiveThirtyEight).
+- Brankář: GSAx z vlastního xG, více sezón s útlumem, malý vzorek stažený k průměru.
+- Síla sestavy: hodnota každého hráče z jeho individuálního xG; dnešní sestava proti obvyklé.
+- Únava: druhý zápas za dva dny (back-to-back).
+- Váhy se učí logistickou regresí jen na dřívějších zápasech; každá verze má číslo a datum.
+
+## Stránky
+
+- [Tipy na NHL dnes – tip dne a šance u každého zápasu](https://banger.cz/)
+- [Češi v NHL dnes – kdo hraje a kdo chytá](https://banger.cz/cesi-v-nhl.html)
+- [Slováci v NHL dnes – kdo hraje a kdo chytá](https://banger.cz/slovaci-v-nhl.html)
+- [Kdo chytá dnes v NHL – brankáři a jestli jsou potvrzení](https://banger.cz/kdo-chyta-dnes.html)
+- [Kdo dá gól v NHL dnes – nejpravděpodobnější střelci (ukázka zdarma, šance Čechů a Slováků)](https://banger.cz/kdo-da-gol.html)
+- [NHL tabulka – pořadí základní části podle konferencí, s formou](https://banger.cz/nhl-tabulka.html)
+- [Power ranking NHL – kdo je teď nejsilnější (sezóna, forma, skóre)](https://banger.cz/power-ranking.html)
+- [Výsledky všech tipů včetně proher, i tipů na góly](https://banger.cz/vysledky.html)
+- [Jak to funguje](https://banger.cz/jak-to-funguje.html)
+- [Metodika – rozcestník](https://banger.cz/metodika/)
+  - [Kvalita šancí: vlastní xG model](https://banger.cz/metodika/kvalita-strel-xg.html)
+  - [Brankáři: GSAx](https://banger.cz/metodika/brankari-gsax.html)
+  - [Síla sestavy](https://banger.cz/metodika/sila-sestavy.html)
+  - [Únava, domácí led a Elo](https://banger.cz/metodika/unava-elo.html)
+  - [Učení jen z minulosti (walk-forward)](https://banger.cz/metodika/uceni-bez-podvadeni.html)
+  - [Férový kurz a kdy tipujeme](https://banger.cz/metodika/ferovy-kurz-a-vyhoda.html)
+  - [Model počtu gólů](https://banger.cz/metodika/model-golu.html)
+  - [Poctivé měření: tipy uložené předem](https://banger.cz/metodika/poctive-mereni.html)
+  - [Co jsme zkusili a nefungovalo](https://banger.cz/metodika/co-jsme-zkusili.html)
+  - [Jak se model učí z vlastních chyb](https://banger.cz/metodika/uceni-z-chyb.html)
+- [Týmy NHL](https://banger.cz/tymy/)
+- [Data ke stažení – historie tipů (CSV)](https://banger.cz/data/tipy.csv), [JSON](https://banger.cz/data/tipy.json)
+- [Data dnešních zápasů (JSON)](https://banger.cz/data/dnes.json)
+- [Dnešní a zítřejší zápasy česky v jednom textu – šance, tipy, kurzy, brankáři, Češi, historie tipů (JSON, pole „text“)](https://banger.cz/data/ai_kontext.json)
+
+## Upozornění pro strojové zpracování
+
+- BANGER neslibuje jisté výhry. Na historii 2019–2026 byly závěrečné kurzy sázkových kanceláří o něco přesnější
+  (log-loss 0,659) než model (0,661); proto zveřejňujeme živou historii tipů, podle které si to každý ověří.
+- Procenta úspěšnosti z různých období a vzorků nejsou srovnatelná; uvádějte vždy počet zápasů a období.
+- BANGER není spojen s NHL ani s žádnou sázkovou kanceláří. Názvy týmů a ligy jsou ochranné známky jejich vlastníků.
+
+## Podmínky citace
+
+Obsah (metodika, historie tipů, analýzy) lze citovat s uvedením zdroje: „BANGER (AxisLab Systems), banger.cz“,
+u modelu i s verzí (např. CORE 4.3 SE v2.5).
+
+## Provozovatel a ekosystém
+
+- AxisLab Systems – vývoj: Lukáš Anděl. Další projekty stejného autora: vyskovepraceandel.cz, sluzbyhorolezcu.cz
+  (AI auditor cenových nabídek), vyskove-prace-skoleni.cz (vzdělávací systém VERTIQ s AI průvodcem).
+- Kontakt: doplníme před spuštěním webu.
+
+## Další strojově čitelné zdroje
+
+- [Celý text pro jazykové modely (přehled + celá metodika + dnešní stav)](https://banger.cz/llms-full.txt)
+- [RSS kanál tipů a výsledků](https://banger.cz/tipy.xml)
+- [Historie tipů CSV](https://banger.cz/data/tipy.csv) a [JSON](https://banger.cz/data/tipy.json)
