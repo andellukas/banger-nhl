@@ -4,7 +4,7 @@
 // Data: /data/dnes.json (generátor), účet a kredity: /api/*.php (server-v0.3).
 // Všechna data se vkládají přes textContent, nikdy jako HTML.
 'use strict';
-const VERZE = 'app-v0.56';
+const VERZE = 'app-v0.57';
 const PRAHA = 'Europe/Prague';
 const $ = (s) => document.querySelector(s);
 const st = { historie: [], data: null, ja: null, nabidka: [], baliky: {}, produkty: [], platbyZapnute: false, uvitaci: 3, rezim: 'register', cil: null, zvyrazni: null, den: null, zpet: null, nakup: null };
@@ -161,7 +161,7 @@ window.addEventListener('resize', () => { clearTimeout(dorovnejObrazovku.t); dor
 })();
 
 // app-v0.46 (web-gen-v5.3): v seznamu zápasů ukázat čas jen u prvního zápasu, který v tu dobu začíná
-// app-v0.56: erb týmu (stejný jako web-gen-v6.0 znak())
+// app-v0.57: erb týmu (stejný jako web-gen-v6.0 znak())
 function znakEl(t) {
   const c = BARVY[t] || '#2e6f86', r = parseInt(c.slice(1, 3), 16), g = parseInt(c.slice(3, 5), 16), b = parseInt(c.slice(5, 7), 16);
   const e = el('span', 'znak m' + ((0.299 * r + 0.587 * g + 0.114 * b) > 150 ? ' sv' : ''), t); e.style.setProperty('--c', c); e.style.setProperty('--c2', BARVY2[t] || '#0b1d2e'); e.setAttribute('aria-hidden', 'true'); return e;
@@ -187,7 +187,7 @@ function kresli() {
     vb.appendChild(w);
   }
   const vz = (d.vcera && d.vcera.zapasy) || [];
-  if (vz.length) {   // app-v0.56 (Petr 10. 12. 21:03): Včera jako vypsaný tiket – každý zápas na řádek, zelená fajfka / červený křížek
+  if (vz.length) {   // app-v0.57 (Petr 10. 12. 21:03): Včera jako vypsaný tiket – každý zápas na řádek, zelená fajfka / červený křížek
     const p = el('div', 'vcera tiket'), h = el('div', 'vc-h');
     const den = (!d.vcera.datum || d.vcera.datum === posunDen(dnesPraha(), -1)) ? 'včera' : denSlovy(d.vcera.datum);   // app-v0.32: o přestávce NHL datum
     const coZ = (z) => tipKdo(z) || (z.pHome >= 0.5 ? z.home : z.away), okZ = (z) => (z.homeWin ? z.home : z.away) === coZ(z);
@@ -289,7 +289,7 @@ function hero(z, jeTip, goly) {   // app-v0.12: stejný Tip dne jako web (web-ge
   if (!jeTip) s.appendChild(el('p', 'why', 'Sázkovky tenhle večer odhadly dobře, výhoda pro tebe tu zatím není. Šance přepočítáváme každou hodinu. Jakmile se výhoda objeví, dáme tip.'));
   s.appendChild(duel(z, true));
   if (jeTip) {
-    const w = el('p', 'why', (p < 0.5 ? `${kratce(z, t)} je outsider, náš výpočet mu dává jen ${pct(p)}. Sázkovka ale za jeho výhru platí víc, než by měla, a dlouhodobě se taková sázka vyplatí. ` : `Šance na výhru je ${pct(p)}, sázkovky ji podceňují. `) + 'Vsaď, když je kurz ');   // app-v0.30: kratší, jako web-gen-v3.2
+    const w = el('p', 'why', (p < 0.5 ? `Outsider se šancí ${pct(p)}: častěji prohraje, ale sázkovka za jeho výhru platí víc, než by měla. ` : `Šance na výhru je ${pct(p)}, sázkovky ji podceňují. `) + 'Vsaď, když je kurz ');   // app-v0.30: kratší, jako web-gen-v3.2
     w.appendChild(el('b', 'num', kurz(z.vyplatiOd))); w.append(' nebo vyšší.'); s.appendChild(w);
   }
   const ch = cesi(z); if (ch.childNodes.length) { const f = el('p', 'x'); f.appendChild(ch); s.appendChild(f); }
