@@ -1035,3 +1035,12 @@ main{padding-bottom:28px}footer{margin-top:20px}
 .skup>.r.pr{grid-template-columns:26px auto 1fr auto;gap:10px}
 .skup>.r.pr .pr-n{width:auto}
 .skup>.r.pr .v{min-width:56px}
+
+/* web-gen-v6.25: tiket – favoriti a tipy zvlášť (Petr 11. 12.) */
+.tiket .souc-2{display:flex;gap:14px;align-items:baseline}
+.tiket .souc-2 .souc{display:flex;align-items:baseline;gap:6px;font-size:20px;white-space:nowrap}
+.tiket .souc-2 .souc small{font-size:13px;font-weight:600;font-stretch:100%;color:var(--mute);letter-spacing:0}
+.tiket .souc-2 .souc:not(.ok){color:var(--sub)}
+.tik small .tipst{font-weight:700;white-space:nowrap}
+.tik small .tipst.ok{color:var(--tip)}
+.tik small .tipst.ko{color:var(--mute)}

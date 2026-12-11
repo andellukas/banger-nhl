@@ -4,7 +4,7 @@
 // Data: /data/dnes.json (generátor), účet a kredity: /api/*.php (server-v0.3).
 // Všechna data se vkládají přes textContent, nikdy jako HTML.
 'use strict';
-const VERZE = 'app-v0.57';
+const VERZE = 'app-v0.58';
 const PRAHA = 'Europe/Prague';
 const $ = (s) => document.querySelector(s);
 const st = { historie: [], data: null, ja: null, nabidka: [], baliky: {}, produkty: [], platbyZapnute: false, uvitaci: 3, rezim: 'register', cil: null, zvyrazni: null, den: null, zpet: null, nakup: null };
@@ -161,7 +161,7 @@ window.addEventListener('resize', () => { clearTimeout(dorovnejObrazovku.t); dor
 })();
 
 // app-v0.46 (web-gen-v5.3): v seznamu zápasů ukázat čas jen u prvního zápasu, který v tu dobu začíná
-// app-v0.57: erb týmu (stejný jako web-gen-v6.0 znak())
+// app-v0.58: erb týmu (stejný jako web-gen-v6.0 znak())
 function znakEl(t) {
   const c = BARVY[t] || '#2e6f86', r = parseInt(c.slice(1, 3), 16), g = parseInt(c.slice(3, 5), 16), b = parseInt(c.slice(5, 7), 16);
   const e = el('span', 'znak m' + ((0.299 * r + 0.587 * g + 0.114 * b) > 150 ? ' sv' : ''), t); e.style.setProperty('--c', c); e.style.setProperty('--c2', BARVY2[t] || '#0b1d2e'); e.setAttribute('aria-hidden', 'true'); return e;
@@ -187,20 +187,27 @@ function kresli() {
     vb.appendChild(w);
   }
   const vz = (d.vcera && d.vcera.zapasy) || [];
-  if (vz.length) {   // app-v0.57 (Petr 10. 12. 21:03): Včera jako vypsaný tiket – každý zápas na řádek, zelená fajfka / červený křížek
+  if (vz.length) {   // app-v0.58 (Petr 10. 12. 21:03): Včera jako vypsaný tiket – každý zápas na řádek, zelená fajfka / červený křížek
     const p = el('div', 'vcera tiket'), h = el('div', 'vc-h');
     const den = (!d.vcera.datum || d.vcera.datum === posunDen(dnesPraha(), -1)) ? 'včera' : denSlovy(d.vcera.datum);   // app-v0.32: o přestávce NHL datum
-    const coZ = (z) => tipKdo(z) || (z.pHome >= 0.5 ? z.home : z.away), okZ = (z) => (z.homeWin ? z.home : z.away) === coZ(z);
-    const nok = vz.filter(okZ).length;
-    h.appendChild(el('span', 'k', `Tiket · ${den}`)); h.appendChild(el('span', 'souc' + (nok === vz.length ? ' ok' : ''), `${nok} z ${vz.length}`)); p.appendChild(h);
-    const tp = vz.filter((z) => z.tip), to = tp.filter(okZ).length, fo = vz.filter((z) => (z.pHome >= 0.5) === !!z.homeWin).length, gg = d.vcera.goly;
+    // app-v0.58 (Petr 11. 12.): řádek hodnotí favorita, tip je zvlášť jako štítek; nahoře „Favoriti x z y“ a „Tipy x z y“
+    const favZ = (z) => (z.pHome >= 0.5 ? z.home : z.away), vitZ = (z) => (z.homeWin ? z.home : z.away), kr = (z, t) => (t === z.home ? z.homeShort : z.awayShort);
+    const tp = vz.filter((z) => tipKdo(z)), to = tp.filter((z) => vitZ(z) === tipKdo(z)).length, fo = vz.filter((z) => vitZ(z) === favZ(z)).length, gg = d.vcera.goly;
+    h.appendChild(el('span', 'k', `Tiket · ${den}`));
+    const s2 = el('span', 'souc-2');
+    const sf = el('span', 'souc' + (fo * 2 > vz.length ? ' ok' : '')); sf.appendChild(el('small', '', 'Favoriti')); sf.append(`${fo} z ${vz.length}`); s2.appendChild(sf);
+    if (tp.length) { const stp = el('span', 'souc' + (to && to * 2 >= tp.length ? ' ok' : '')); stp.appendChild(el('small', '', 'Tipy')); stp.append(`${to} z ${tp.length}`); s2.appendChild(stp); }
+    h.appendChild(s2); p.appendChild(h);
     if (fo === vz.length && to === tp.length) { p.dataset.vse = '1'; const vv = el('p', 'vc-vse'); const f = el('span', 'fajf', '✓'); f.setAttribute('aria-hidden', 'true'); vv.appendChild(f); vv.append(`${!gg || !gg.tipu || gg.vyslo === gg.tipu ? 'Vyšlo všechno' : 'Favoriti vyšli'} ${vz.length} z ${vz.length}`); p.appendChild(vv); }
     const ol = el('ol', 'tik');
     [...vz].sort((x, y) => (x.start < y.start ? -1 : 1)).forEach((z) => {
-      const ok = okZ(z), co = coZ(z), li = el('li', ok ? 'ok' : 'ko');
+      const fav = favZ(z), ok = vitZ(z) === fav, t = tipKdo(z), li = el('li', ok ? 'ok' : 'ko');
       const ik = el('span', 'ik', ok ? '✓' : '✕'); ik.setAttribute('aria-hidden', 'true'); li.appendChild(ik);
-      const tz = el('span', 'tz'); tz.appendChild(znakEl(co)); const tx = el('span'); tx.appendChild(el('b', '', `${z.awayShort} – ${z.homeShort}`)); tx.appendChild(el('small', '', `${z.tip ? 'tip' : 'favorit'} ${co === z.home ? z.homeShort : z.awayShort}`)); tz.appendChild(tx); li.appendChild(tz);
-      li.appendChild(el('b', 'sk num', `${z.awayScore}:${z.homeScore}`)); li.appendChild(el('span', 'vh', ok ? 'vyšel' : 'nevyšel'));
+      const tz = el('span', 'tz'); tz.appendChild(znakEl(fav)); const tx = el('span'); tx.appendChild(el('b', '', `${z.awayShort} – ${z.homeShort}`));
+      const sm = el('small', '', `favorit ${kr(z, fav)}`);
+      if (t) { const tok = vitZ(z) === t; sm.append(' · '); sm.appendChild(el('span', 'tipst ' + (tok ? 'ok' : 'ko'), `tip ${kr(z, t)} ${tok ? '✓' : '✕'}`)); }
+      tx.appendChild(sm); tz.appendChild(tx); li.appendChild(tz);
+      li.appendChild(el('b', 'sk num', `${z.awayScore}:${z.homeScore}`)); li.appendChild(el('span', 'vh', ok ? 'favorit vyhrál' : 'favorit prohrál'));
       ol.appendChild(li);
     });
     p.appendChild(ol);
