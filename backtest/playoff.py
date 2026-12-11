@@ -16,7 +16,7 @@ from core43se import engine as E
 
 from .history import ET, season_code
 
-VERSION = "playoff-v1"
+VERSION = "playoff-v1.1"   # v1.1: nejistota síly týmu v každé simulaci (v1 dávala v prosinci 100 % / 0 %)
 OUT = Path(__file__).resolve().parent.parent / "data" / "shadow" / "playoff.json"
 DIVIZE = {
     "Atlantická": ["BOS", "BUF", "DET", "FLA", "MTL", "OTT", "TBL", "TOR"],
@@ -25,7 +25,7 @@ DIVIZE = {
     "Pacifická": ["ANA", "CGY", "EDM", "LAK", "SEA", "SJS", "VAN", "VGK"],
 }
 KONF = {"Východní": ["Atlantická", "Metropolitní"], "Západní": ["Centrální", "Pacifická"]}
-K_SILA, HFA, P_OT, REGRESE = 0.62, 0.10, 0.23, 20
+K_SILA, HFA, P_OT, REGRESE, NEJISTOTA = 0.62, 0.10, 0.23, 20, 0.15
 
 
 def zbytek(now, get_json=E.get_json):
@@ -63,8 +63,9 @@ def simuluj(rows, zapasy, n=10000, seed=7):
         sila[ix[t]] = K_SILA * ((r["gf"] - r["ga"]) / (gp + REGRESE)) if gp else 0.0
         body[:, ix[t]] = r["pts"]
     zap = [(ix[h], ix[a]) for h, a in zapasy if h in ix and a in ix]
+    sila_s = sila + rng.normal(0, NEJISTOTA, (n, len(tymy)))   # síla týmu není přesně známá – v každé simulaci trochu jiná
     for h, a in zap:
-        p = 1 / (1 + np.exp(-(sila[h] - sila[a] + HFA)))
+        p = 1 / (1 + np.exp(-(sila_s[:, h] - sila_s[:, a] + HFA)))
         vyhra_d = rng.random(n) < p
         ot = rng.random(n) < P_OT
         body[:, h] += np.where(vyhra_d, 2, ot.astype(float))
@@ -99,7 +100,7 @@ def write_playoff(standings, now, n=10000):
     tymy = simuluj(standings["teams"], zapasy, n)
     rec = {"verze": VERSION, "updatedAt": now.strftime("%Y-%m-%dT%H:%M:%SZ"), "simulaci": n,
            "zbyvaZapasu": len(zapasy), "season": standings["season"],
-           "metoda": "síla týmů z rozdílu skóre (stažená k průměru), výhoda domácích, 23 % prodloužení",
+           "metoda": "síla týmů z rozdílu skóre (stažená k průměru, s nejistotou), výhoda domácích, 23 % prodloužení",
            "tymy": tymy}
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(rec, ensure_ascii=False, indent=1), encoding="utf-8")
