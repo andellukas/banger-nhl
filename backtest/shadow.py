@@ -25,7 +25,7 @@ from core43se import engine as E
 from .history import ET, load_seasons, season_code
 from .odds import parse_espn_day
 
-VERSION = "shadow-v1.9"   # v1.9: + mapa střel a xG odehraných zápasů (data/shadow/strely, shotmap-v1); v1.8: tipy na střelce se zapíšou i k zápasům, které už tip mají; v1.7: tipy na střelce scorers-v1.1; v1.6: + tipy na střelce (scorers-v1) a po zápase skuteční střelci; v1.5: + data/shadow/standings.json (tabulka z odehraných zápasů, nic jiného se nemění)
+VERSION = "shadow-v1.10"   # v1.10: + data/shadow/playoff.json (šance na play-off, playoff-v1); v1.9: + mapa střel a xG odehraných zápasů (data/shadow/strely, shotmap-v1); v1.8: tipy na střelce se zapíšou i k zápasům, které už tip mají; v1.7: tipy na střelce scorers-v1.1; v1.6: + tipy na střelce (scorers-v1) a po zápase skuteční střelci; v1.5: + data/shadow/standings.json (tabulka z odehraných zápasů, nic jiného se nemění)
 STATE = Path(__file__).resolve().parent / "cache" / "shadow_state.pkl"
 OUT = Path(__file__).resolve().parent.parent / "data" / "shadow"
 MODELS = ("core43se_v2_kandidat", "core43se_v2_5_sestavy")
@@ -360,6 +360,12 @@ def main(argv=None):
     models, xg_games, last_roster, last_starter, games, scorer = build(now)
     added = finalize(games, xg_games)
     write_standings(games, now)
+    try:
+        from .playoff import write_playoff
+        rec = write_playoff(standings(games, now), now)
+        print(f"play-off: {rec and rec['zbyvaZapasu']} zbývajících zápasů")
+    except Exception as err:          # noqa: BLE001 – šance na play-off nesmí zastavit tipy
+        print(f"play-off: {type(err).__name__}: {err}")
     try:
         from .shotmap import write_maps
         print(f"mapy střel: {write_maps(games, now)} nových")

@@ -135,6 +135,15 @@ class TestV2(unittest.TestCase):
         self.assertEqual(c["starters"], {"away": 99})
         self.assertEqual((a["rx"], a["ry"]), (79, 0))
 
+    def test_playoff_sim(self):
+        from .playoff import DIVIZE, simuluj
+        rows = [{"team": t, "gp": 30, "gf": 90 + (40 if t == "BOS" else 0), "ga": 90, "pts": 30 + (20 if t == "BOS" else 0)}
+                for d in DIVIZE.values() for t in d]
+        zap = [("BOS", "TOR"), ("TOR", "BOS")] * 10 + [("EDM", "VAN")] * 4
+        r = simuluj(rows, zap, n=2000)
+        self.assertGreater(r["BOS"]["playoff"], 0.99)
+        self.assertAlmostEqual(sum(v["playoff"] for v in r.values()), 16, places=1)   # vždy 16 týmů
+
     def test_shotmap_record(self):
         from .shotmap import record
         game = {"id": 7, "homeTeam": {"id": 10, "abbrev": "HOM"}, "awayTeam": {"id": 20, "abbrev": "AWY"},
