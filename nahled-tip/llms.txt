@@ -35,6 +35,8 @@
 - [Kdo dá gól v NHL dnes – nejpravděpodobnější střelci (ukázka zdarma, šance Čechů a Slováků)](https://banger.cz/kdo-da-gol.html)
 - [NHL tabulka – pořadí základní části podle konferencí, s formou](https://banger.cz/nhl-tabulka.html)
 - [Power ranking NHL – kdo je teď nejsilnější (sezóna, forma, skóre)](https://banger.cz/power-ranking.html)
+- [Šance na play-off NHL – kdo postoupí, simulace zbytku sezóny](https://banger.cz/sance-na-play-off.html)
+- U odehraných zápasů na stránce zápasu: mapa střel a očekávané góly (xG) obou týmů.
 - [Výsledky všech tipů včetně proher, i tipů na góly](https://banger.cz/vysledky.html)
 - [Jak to funguje](https://banger.cz/jak-to-funguje.html)
 - [Metodika – rozcestník](https://banger.cz/metodika/)
