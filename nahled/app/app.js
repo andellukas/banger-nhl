@@ -4,7 +4,7 @@
 // Data: /data/dnes.json (generátor), účet a kredity: /api/*.php (server-v0.3).
 // Všechna data se vkládají přes textContent, nikdy jako HTML.
 'use strict';
-const VERZE = 'app-v0.66';
+const VERZE = 'app-v0.67';
 const PRAHA = 'Europe/Prague';
 const $ = (s) => document.querySelector(s);
 const st = { historie: [], data: null, ja: null, nabidka: [], baliky: {}, produkty: [], platbyZapnute: false, uvitaci: 3, rezim: 'register', cil: null, zvyrazni: null, den: null, zpet: null, nakup: null };
@@ -214,7 +214,7 @@ function kresli() {
       const ik = el('span', 'ik', ok ? '✓' : '✕'); ik.setAttribute('aria-hidden', 'true'); li.appendChild(ik);
       const tz = el('span', 'tz'); tz.appendChild(znakEl(fav)); const tx = el('span'); tx.appendChild(el('b', '', `${z.awayShort} – ${z.homeShort}`));
       const sm = el('small', '', `favorit ${kr(z, fav)}`);
-      if (t) { const tok = vitZ(z) === t; sm.append(' · '); sm.appendChild(el('span', 'tipst ' + (tok ? 'ok' : 'ko'), `tip ${t === fav ? '' : kr(z, t) + ' '}${tok ? '✓' : '✕'}`));   // app-v0.66: tip = favorit → jméno jen jednou
+      if (t) { const tok = vitZ(z) === t; sm.append(' · '); sm.appendChild(el('span', 'tipst ' + (tok ? 'ok' : 'ko'), `tip ${t === fav ? '' : kr(z, t) + ' '}${tok ? '✓' : '✕'}`));   // app-v0.67: tip = favorit → jméno jen jednou
       }
       tx.appendChild(sm); tz.appendChild(tx); li.appendChild(tz);
       li.appendChild(el('b', 'sk num', `${z.awayScore}:${z.homeScore}`)); li.appendChild(el('span', 'vh', ok ? 'favorit vyhrál' : 'favorit prohrál'));
