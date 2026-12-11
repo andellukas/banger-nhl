@@ -232,3 +232,6 @@ button.lock .go{margin-left:auto;color:var(--gold);font-weight:600;white-space:n
   .hero>*{margin-top:4px!important;margin-bottom:0!important}
   .hero .hlidat{display:none}   /* hlídání brankáře je i v detailu zápasu; tady by vytlačilo Proč tenhle tip pod lištu */
 }
+
+/* app-v0.60 (návrh): zamčený Tip dne – tlačítko přes celou šířku */
+.zamceny-tip .zt-cta{width:100%;border:0;cursor:pointer}

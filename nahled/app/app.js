@@ -4,7 +4,7 @@
 // Data: /data/dnes.json (generátor), účet a kredity: /api/*.php (server-v0.3).
 // Všechna data se vkládají přes textContent, nikdy jako HTML.
 'use strict';
-const VERZE = 'app-v0.59';
+const VERZE = 'app-v0.60';
 const PRAHA = 'Europe/Prague';
 const $ = (s) => document.querySelector(s);
 const st = { historie: [], data: null, ja: null, nabidka: [], baliky: {}, produkty: [], platbyZapnute: false, uvitaci: 3, rezim: 'register', cil: null, zvyrazni: null, den: null, zpet: null, nakup: null };
@@ -177,6 +177,10 @@ function kresli() {
   document.querySelector('#v-zapasy .legenda').hidden = !!d.nenacteno;
   if (d.nenacteno) return;
   const gol = golyZBaliku();
+  for (const z of d.zapasy) {   // app-v0.60 (návrh placeného Tipu dne): tip zamčený na webu přijde v odemčené sadě dne
+    const g = gol[z.gameId];
+    if (!z.tip && g && g.tip) { z.tip = g.tip; z.vyplatiOd = g.vyplatiOd; z.tipZamceny = false; }
+  }
   // včera
   const vb = $('#vcera'); vb.textContent = '';
   if (zaseknuto(d)) {   // app-v0.16: data se zasekla, řekni to místo „nehraje se“ (pořadník bod 13)
@@ -221,7 +225,7 @@ function kresli() {
   const ted = new Date().toISOString();
   const budouci = d.zapasy.filter((z) => !hotovo(z));
   const h = d.zapasy.find((z) => z.gameId === d.tipDne && z.start > ted);
-  if (h) hb.appendChild(hero(h, true, gol[h.gameId]));
+  if (h) hb.appendChild(h.tipZamceny && !tipKdo(h) ? heroZamceny(h, budouci) : hero(h, true, gol[h.gameId]));
   else {
     let zbyva = budouci.filter((z) => z.start > ted);
     if (zbyva.length) { const prvni = zbyva.map((z) => z.gameDate).sort()[0]; zbyva = zbyva.filter((z) => z.gameDate === prvni); }   // app-v0.20: nejbližší večer
@@ -285,6 +289,24 @@ function kresli() {
   if (st.cil) ukazCil();
 }
 
+function heroZamceny(z, budouci) {   // app-v0.60 (návrh): Tip dne zamčený, tým a kurz jen po odemčení, zdarma po začátku zápasu
+  const s = el('section', 'hero s-tipem zamceny-tip');
+  const kdy = (z.gameDate === dnesPraha() ? 'dnes ' : z.gameDate === posunDen(dnesPraha(), 1) ? 'zítra ' : '') + z.cas;
+  s.appendChild(el('p', 'kdy', `Tip dne, ${kdy}`));
+  s.appendChild(el('h2', 'hl', 'Tip dne je připravený'));
+  const uk = el('div', 'zt-ukazka'); uk.setAttribute('aria-hidden', 'true');
+  uk.appendChild(el('span', 'blur', '●●●●●●●●')); const bar = el('span', 'zt-bar'); bar.appendChild(el('i')); bar.appendChild(el('i')); uk.appendChild(bar); uk.appendChild(el('span', 'blur num', '●● %'));
+  s.appendChild(uk);
+  const n = budouci.filter((x) => x.gameDate === z.gameDate).length;
+  s.appendChild(el('p', 'why', `Z ${n} ${n === 1 ? 'zápasu' : 'zápasů'} jsme vybrali ten, kde sázkovka nejvíc podceňuje šanci týmu. Tým a kurz uvidíš po odemčení, zdarma po začátku zápasu.`));
+  const b = balikNaDen(z.gameDate);
+  const btn = el('button', 'btn-gold zt-cta'); btn.type = 'button';
+  btn.appendChild(el('span', 'go', st.ja ? (st.ja.premium ? 'Zobrazit Tip dne' : `Odemknout za ${b ? b.price_credits : 1} kr.`) : 'Odemknout Tip dne'));
+  btn.addEventListener('click', () => odemkniDen(z, btn));
+  s.appendChild(btn);
+  return s;
+}
+
 function hero(z, jeTip, goly) {   // app-v0.12: stejný Tip dne jako web (web-gen-v1.5)
   const t = jeTip ? tipKdo(z) : z.fav;
   const p = t === z.home ? z.pHome : 1 - z.pHome;
@@ -344,6 +366,7 @@ function karta(z, goly) {
   const k = el('article', 'm' + (t && !hot ? ' s-tipem' : '') + (z.slug === st.zvyrazni ? ' cil' : '') + (muj ? ' muj' : '')); k.dataset.slug = z.slug;
   k.style.setProperty('--away', BARVY[z.away] || '#21455c'); k.style.setProperty('--home', BARVY[z.home] || '#21455c');   // barvy klubů VOL2 (app-v0.13)
   k.appendChild(el('span', 't num', hot ? `Konec ${z.awayScore}:${z.homeScore}` : hraje(z) ? `${z.cas}, hraje se` : z.cas));
+  if (!t && !hot && z.tipZamceny) k.appendChild(el('span', 'tip zamk', 'Tip připravený · odemknout'));   // app-v0.60 (návrh)
   if (t && !hot) k.appendChild(el('span', 'tip', `Tip ${kratce(z, t)}${((t === z.home ? z.pHome : 1 - z.pHome) < 0.5) ? ' (outsider)' : ''}${hraje(z) ? '' : `, od kurzu ${kurz(z.vyplatiOd)}`}`));
   if (muj && !t) k.appendChild(el('span', 'muj-stitek', 'Tvůj tým'));
   if (t && hot) { const ok = (z.homeWin ? z.home : z.away) === t; k.appendChild(el('span', ok ? 'ok' : 'ko', ok ? 'Tip vyšel' : 'Tip nevyšel')); }
