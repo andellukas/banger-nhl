@@ -1100,3 +1100,4 @@ main{padding-bottom:28px}footer{margin-top:20px}
   .list>.m>.tip,.list>.m>.ok,.list>.m>.ko{white-space:normal;line-height:1.3;font-size:13px;min-width:0}
 }
 .nw{white-space:nowrap}
+.skup .r.po .v b.ok+.mb i{background:var(--green)}.skup .r.po .v b.ko+.mb i{background:#8aa6b8}
