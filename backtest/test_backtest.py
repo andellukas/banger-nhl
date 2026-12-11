@@ -135,6 +135,21 @@ class TestV2(unittest.TestCase):
         self.assertEqual(c["starters"], {"away": 99})
         self.assertEqual((a["rx"], a["ry"]), (79, 0))
 
+    def test_goalie_alternatives(self):
+        from .shadow import goalie_alternatives
+
+        class M:
+            name = "core43se_v2_5_sestavy"
+            def __init__(self, xg): self.xg = xg
+            def predict(self, g): return 0.6 if self.xg[g["id"]]["starters"]["home"] == 1 else 0.4
+        g = {"id": 5, "home": "HOM", "away": "AWY"}
+        xg = {5: {"starters": {"home": 1, "away": 9}}}
+        rosters = {"teams": {"x": {"abbrev": "HOM", "goalies": ["A", "B"], "playerIds": {"A": 1, "B": 2}},
+                             "y": {"abbrev": "AWY", "goalies": ["C", "D"], "playerIds": {"C": 9, "D": 8}}}}
+        alt = goalie_alternatives(g, {"h": 1, "a": 9}, {"HOM": "projected", "AWY": "confirmed"}, [M(xg)], xg, rosters, {1: "A", 2: "B"})
+        self.assertEqual(alt, {"HOM": {"id": 2, "jmeno": "B", "pHome": 0.4, "jmenoHlavni": "A"}})   # potvrzený brankář hostů bez alternativy
+        self.assertEqual(xg[5]["starters"]["home"], 1)   # model vrácen na hlavního brankáře
+
     def test_playoff_sim(self):
         from .playoff import DIVIZE, simuluj
         rows = [{"team": t, "gp": 30, "gf": 90 + (40 if t == "BOS" else 0), "ga": 90, "pts": 30 + (20 if t == "BOS" else 0)}
