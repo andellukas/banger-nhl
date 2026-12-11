@@ -213,3 +213,22 @@ button.lock .go{margin-left:auto;color:var(--gold);font-weight:600;white-space:n
   .lock span:not(.go){flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .lock .go{flex:none;white-space:nowrap}
 }
+
+/* app-v0.56: nízké telefony (360×640, 320×568) – Tip dne celý nad lištou i s dlouhým názvem týmu a českým brankářem */
+@media (max-width:400px) and (max-height:660px){
+  #nadpis{font-size:26px!important;margin:6px 0 8px!important}
+  #hero.hero{padding-top:12px!important;padding-bottom:12px!important}
+  #hero .why{font-size:14px}
+  .hero .hl{font-size:31px;line-height:1.02}
+  .hero .duel.velky{gap:2px 8px}
+  .hero .why{line-height:1.35}
+}
+@media (max-width:340px) and (max-height:600px){
+  #nadpis{font-size:24px!important;margin:4px 0 6px!important}
+  .hero{padding:12px 14px 12px}
+  .hero .hl{font-size:28px;margin:2px 0 6px}
+  .hero .why{font-size:13px;margin:6px 0}
+  .hero .duel.velky .an,.hero .duel.velky .hn{font-size:15px}
+  .hero>*{margin-top:4px!important;margin-bottom:0!important}
+  .hero .hlidat{display:none}   /* hlídání brankáře je i v detailu zápasu; tady by vytlačilo Proč tenhle tip pod lištu */
+}
