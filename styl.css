@@ -1000,3 +1000,16 @@ main{padding-bottom:28px}footer{margin-top:20px}
 .skup .r .v b.ok{color:var(--tip);text-shadow:0 0 18px #3fe08a55}
 .skup .r .v .pill.ok{background:#3fe08a1f;border-color:#3fe08a66;color:var(--tip)}
 .skup .gol.ko{color:var(--mute)!important;border-color:#ffffff24!important;background:#ffffff08!important;box-shadow:none!important}
+
+/* web-gen-v6.20: Výsledky po týdnech – týden = jedna karta, čísla ve čtyřech sloupcích, úspěch zeleně */
+.tydny{list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:var(--rad);background:#ffffff05;overflow:hidden}
+.tydny li{padding:14px 16px}
+.tydny li+li{border-top:1px solid var(--line)}
+.tydny .tyd-h{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:0 0 10px}
+.tydny .tyd-h b{font-size:16px;font-weight:750;color:var(--text,#e8eef5)}
+.tydny .tyd-h span{font-size:13px;color:var(--mute);white-space:nowrap}
+.tydny .tyd-c{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:0}
+.tydny .tyd-c span{display:flex;flex-direction:column;gap:2px;min-width:0}
+.tydny .tyd-c small{font-size:13px;color:var(--mute)}
+.tydny .tyd-c b{font-size:16px;font-weight:700;color:var(--sub);white-space:nowrap}
+.tydny .tyd-c b.ok{color:var(--tip)}
