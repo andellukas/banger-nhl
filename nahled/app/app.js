@@ -4,7 +4,7 @@
 // Data: /data/dnes.json (generátor), účet a kredity: /api/*.php (server-v0.3).
 // Všechna data se vkládají přes textContent, nikdy jako HTML.
 'use strict';
-const VERZE = 'app-v0.61';
+const VERZE = 'app-v0.62';
 const PRAHA = 'Europe/Prague';
 const $ = (s) => document.querySelector(s);
 const st = { historie: [], data: null, ja: null, nabidka: [], baliky: {}, produkty: [], platbyZapnute: false, uvitaci: 3, rezim: 'register', cil: null, zvyrazni: null, den: null, zpet: null, nakup: null };
@@ -62,6 +62,10 @@ async function nactiZapasy() {
     const r = await fetch('../data/dnes.json', { cache: 'no-cache' });
     if (!r.ok) throw new Error(r.status);
     st.data = await r.json();
+    if (st.data.tipyZamcene) {   // app-v0.62 (návrh placeného Tipu dne): texty registrace podle balíčků
+      $('#loginUvod').innerHTML = 'Po registraci uvidíš Tip dne, všechny tipy a střelce na <b id="uvitaciKredity">' + (st.uvitaci || 3) + '</b> večery zdarma. Bez karty.';
+      $('#regTipBox').lastChild.textContent = ' Posílej mi e-mailem, jak dopadl Tip dne (zdarma, kdykoli odhlásím)';
+    }
     $('#stav').textContent = '';
   } catch (e) {
     if (!st.data) { st.data = { zapasy: [], vcera: {}, nenacteno: true }; $('#stav').textContent = 'Zápasy se nepodařilo načíst. Zkontroluj připojení, zkusíme to znovu za chvíli.'; }
