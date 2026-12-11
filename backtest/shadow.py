@@ -25,7 +25,7 @@ from core43se import engine as E
 from .history import ET, load_seasons, season_code
 from .odds import parse_espn_day
 
-VERSION = "shadow-v1.13"   # v1.13: goalieAlt – šance s druhým brankářem u nepotvrzených (Petr 11. 12.); v1.12: mapa střel ukládá, kdo skutečně chytal (shotmap-v1.2); v1.11: play-off s nejistotou síly (playoff-v1.1); v1.10: + data/shadow/playoff.json (šance na play-off, playoff-v1); v1.9: + mapa střel a xG odehraných zápasů (data/shadow/strely, shotmap-v1); v1.8: tipy na střelce se zapíšou i k zápasům, které už tip mají; v1.7: tipy na střelce scorers-v1.1; v1.6: + tipy na střelce (scorers-v1) a po zápase skuteční střelci; v1.5: + data/shadow/standings.json (tabulka z odehraných zápasů, nic jiného se nemění)
+VERSION = "shadow-v1.14"   # v1.14: zápis i při změně goalieAlt; v1.13: goalieAlt – šance s druhým brankářem u nepotvrzených (Petr 11. 12.); v1.12: mapa střel ukládá, kdo skutečně chytal (shotmap-v1.2); v1.11: play-off s nejistotou síly (playoff-v1.1); v1.10: + data/shadow/playoff.json (šance na play-off, playoff-v1); v1.9: + mapa střel a xG odehraných zápasů (data/shadow/strely, shotmap-v1); v1.8: tipy na střelce se zapíšou i k zápasům, které už tip mají; v1.7: tipy na střelce scorers-v1.1; v1.6: + tipy na střelce (scorers-v1) a po zápase skuteční střelci; v1.5: + data/shadow/standings.json (tabulka z odehraných zápasů, nic jiného se nemění)
 STATE = Path(__file__).resolve().parent / "cache" / "shadow_state.pkl"
 OUT = Path(__file__).resolve().parent.parent / "data" / "shadow"
 MODELS = ("core43se_v2_kandidat", "core43se_v2_5_sestavy")
@@ -250,7 +250,8 @@ def predict_upcoming(now, models, xg_games, last_roster, last_starter, goalies, 
             path = OUT / f"{day}.jsonl"
             hist = [r for r in read_jsonl(path) if r["gameId"] == g["id"]]
             if (not hist or hist[-1]["sha"] != rec["sha"] or hist[-1].get("market") != rec.get("market")
-                    or (rec.get("scorers") and not hist[-1].get("scorers"))):   # v1.8: první tip na střelce se zapíše hned
+                    or (rec.get("scorers") and not hist[-1].get("scorers"))
+                    or rec.get("goalieAlt") != hist[-1].get("goalieAlt")):   # v1.14: změna druhého brankáře se zapíše   # v1.8: první tip na střelce se zapíše hned
                 append(path, rec)
                 written += 1
     return written
