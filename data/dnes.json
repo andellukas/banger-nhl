@@ -1,6 +1,6 @@
 {
  "model": "CORE 4.3 SE v2.5",
- "vytvoreno": "2026-12-11T10:50:54Z",
+ "vytvoreno": "2026-12-11T11:28:44Z",
  "tipDne": 2026020511,
  "aktualizace": "2026-12-11T08:07:12Z",
  "zapasy": [
@@ -56,7 +56,8 @@
      "stav": "posledni zapas",
      "cech": null
     }
-   }
+   },
+   "tipZamceny": false
   },
   {
    "gameId": 2026020510,
@@ -105,7 +106,8 @@
      "stav": "projected",
      "cech": null
     }
-   }
+   },
+   "tipZamceny": false
   },
   {
    "gameId": 2026020511,
@@ -159,7 +161,8 @@
      "stav": "projected",
      "cech": null
     }
-   }
+   },
+   "tipZamceny": false
   },
   {
    "gameId": 2026020513,
@@ -208,7 +211,8 @@
      "stav": "projected",
      "cech": null
     }
-   }
+   },
+   "tipZamceny": false
   },
   {
    "gameId": 2026020514,
@@ -262,7 +266,8 @@
      "stav": "posledni zapas",
      "cech": null
     }
-   }
+   },
+   "tipZamceny": false
   },
   {
    "gameId": 2026020515,
@@ -311,7 +316,8 @@
      "stav": "posledni zapas",
      "cech": null
     }
-   }
+   },
+   "tipZamceny": false
   },
   {
    "gameId": 2026020517,
@@ -365,7 +371,8 @@
      "stav": "posledni zapas",
      "cech": null
     }
-   }
+   },
+   "tipZamceny": false
   },
   {
    "gameId": 2026020516,
@@ -414,7 +421,8 @@
      "stav": "posledni zapas",
      "cech": null
     }
-   }
+   },
+   "tipZamceny": false
   },
   {
    "gameId": 2026020518,
@@ -468,7 +476,8 @@
      "stav": "posledni zapas",
      "cech": null
     }
-   }
+   },
+   "tipZamceny": false
   },
   {
    "gameId": 2026020522,
@@ -523,7 +532,8 @@
      "stav": "posledni zapas",
      "cech": "Vejmelka"
     }
-   }
+   },
+   "tipZamceny": false
   },
   {
    "gameId": 2026020521,
@@ -572,7 +582,8 @@
      "stav": "posledni zapas",
      "cech": null
     }
-   }
+   },
+   "tipZamceny": false
   },
   {
    "gameId": 2026020520,
@@ -621,7 +632,8 @@
      "stav": "posledni zapas",
      "cech": null
     }
-   }
+   },
+   "tipZamceny": false
   },
   {
    "gameId": 2026020519,
@@ -675,7 +687,8 @@
      "stav": "posledni zapas",
      "cech": null
     }
-   }
+   },
+   "tipZamceny": false
   },
   {
    "gameId": 2026020523,
@@ -724,7 +737,8 @@
      "stav": "posledni zapas",
      "cech": null
     }
-   }
+   },
+   "tipZamceny": false
   },
   {
    "gameId": 2026020524,
@@ -773,7 +787,8 @@
      "stav": "posledni zapas",
      "cech": null
     }
-   }
+   },
+   "tipZamceny": false
   },
   {
    "gameId": 2026020525,
@@ -827,7 +842,8 @@
      "stav": "posledni zapas",
      "cech": null
     }
-   }
+   },
+   "tipZamceny": false
   },
   {
    "gameId": 2026020526,
@@ -876,7 +892,8 @@
      "stav": "posledni zapas",
      "cech": null
     }
-   }
+   },
+   "tipZamceny": false
   }
  ],
  "vcera": {
@@ -934,7 +951,8 @@
       "stav": "confirmed",
       "cech": null
      }
-    }
+    },
+    "tipZamceny": false
    },
    {
     "gameId": 2026020505,
@@ -988,7 +1006,8 @@
       "stav": "confirmed",
       "cech": null
      }
-    }
+    },
+    "tipZamceny": false
    },
    {
     "gameId": 2026020503,
@@ -1037,7 +1056,8 @@
       "stav": "confirmed",
       "cech": null
      }
-    }
+    },
+    "tipZamceny": false
    },
    {
     "gameId": 2026020500,
@@ -1086,7 +1106,8 @@
       "stav": "confirmed",
       "cech": null
      }
-    }
+    },
+    "tipZamceny": false
    },
    {
     "gameId": 2026020504,
@@ -1144,7 +1165,8 @@
       "stav": "confirmed",
       "cech": null
      }
-    }
+    },
+    "tipZamceny": false
    },
    {
     "gameId": 2026020501,
@@ -1198,7 +1220,8 @@
       "stav": "confirmed",
       "cech": null
      }
-    }
+    },
+    "tipZamceny": false
    },
    {
     "gameId": 2026020502,
@@ -1252,7 +1275,8 @@
       "stav": "confirmed",
       "cech": null
      }
-    }
+    },
+    "tipZamceny": false
    },
    {
     "gameId": 2026020506,
@@ -1301,7 +1325,8 @@
       "stav": "confirmed",
       "cech": null
      }
-    }
+    },
+    "tipZamceny": false
    },
    {
     "gameId": 2026020507,
@@ -1356,7 +1381,8 @@
       "stav": "posledni zapas",
       "cech": null
      }
-    }
+    },
+    "tipZamceny": false
    },
    {
     "gameId": 2026020508,
@@ -1410,7 +1436,8 @@
       "stav": "posledni zapas",
       "cech": null
      }
-    }
+    },
+    "tipZamceny": false
    },
    {
     "gameId": 2026020509,
@@ -1459,7 +1486,8 @@
       "stav": "posledni zapas",
       "cech": null
      }
-    }
+    },
+    "tipZamceny": false
    }
   ],
   "goly": {
