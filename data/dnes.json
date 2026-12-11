@@ -1,9 +1,9 @@
 {
  "model": "CORE 4.3 SE v2.5",
- "vytvoreno": "2026-12-11T14:27:10Z",
+ "vytvoreno": "2026-12-11T15:13:05Z",
  "tipDne": 2026020511,
  "tipyZamcene": false,
- "aktualizace": "2026-12-11T12:07:56Z",
+ "aktualizace": "2026-12-11T15:08:15Z",
  "zapasy": [
   {
    "gameId": 2026020512,
@@ -11,13 +11,13 @@
    "start": "2026-12-12T00:00:00Z",
    "home": "CAR",
    "away": "NYI",
-   "predictedAt": "2026-12-11T12:07:56+00:00",
-   "version": "shadow-v1.10",
+   "predictedAt": "2026-12-11T15:08:15+00:00",
+   "version": "shadow-v1.13",
    "tip": null,
-   "sha": "21c67ef5a152ca65",
+   "sha": "f636fde3b8a23380",
    "homeShort": "Carolina",
    "awayShort": "NY Islanders",
-   "pHome": 0.8252,
+   "pHome": 0.8284,
    "marketPHome": 0.7659,
    "decHome": 1.253,
    "decAway": 4.1,
@@ -37,8 +37,8 @@
    "cas": "v noci 1:00",
    "fav": "CAR",
    "favShort": "Carolina",
-   "favP": 0.8252,
-   "vyplatiOd": 1.22,
+   "favP": 0.8284,
+   "vyplatiOd": 1.21,
    "edge": null,
    "cesi": [
     {
@@ -53,13 +53,21 @@
      "cech": null
     },
     "NYI": {
-     "jmeno": "Ilya Sorokin",
-     "stav": "posledni zapas",
+     "jmeno": "Semyon Varlamov",
+     "stav": "confirmed",
      "cech": null
     }
    },
    "tipZamceny": false,
-   "gkAlt": {}
+   "gkAlt": {
+    "CAR": [
+     "Bussi",
+     0.8265
+    ]
+   },
+   "gkNepotvrzen": [
+    "CAR"
+   ]
   },
   {
    "gameId": 2026020510,
@@ -67,13 +75,13 @@
    "start": "2026-12-12T00:00:00Z",
    "home": "DET",
    "away": "NYR",
-   "predictedAt": "2026-12-11T12:07:56+00:00",
-   "version": "shadow-v1.10",
+   "predictedAt": "2026-12-11T15:08:15+00:00",
+   "version": "shadow-v1.13",
    "tip": "home",
-   "sha": "946aa1a091334413",
+   "sha": "c741bc3b013067e4",
    "homeShort": "Detroit",
    "awayShort": "NY Rangers",
-   "pHome": 0.5816,
+   "pHome": 0.5888,
    "marketPHome": 0.5174,
    "decHome": 1.847,
    "decAway": 1.98,
@@ -93,9 +101,9 @@
    "cas": "v noci 1:00",
    "fav": "DET",
    "favShort": "Detroit",
-   "favP": 0.5816,
-   "vyplatiOd": 1.72,
-   "edge": 0.0745,
+   "favP": 0.5888,
+   "vyplatiOd": 1.7,
+   "edge": 0.0878,
    "cesi": [],
    "brankari": {
     "DET": {
@@ -110,7 +118,15 @@
     }
    },
    "tipZamceny": false,
-   "gkAlt": {}
+   "gkAlt": {
+    "NYR": [
+     "Garand",
+     0.4171
+    ]
+   },
+   "gkNepotvrzen": [
+    "NYR"
+   ]
   },
   {
    "gameId": 2026020511,
@@ -166,7 +182,11 @@
     }
    },
    "tipZamceny": false,
-   "gkAlt": {}
+   "gkAlt": {},
+   "gkNepotvrzen": [
+    "CGY",
+    "PHI"
+   ]
   },
   {
    "gameId": 2026020513,
@@ -217,7 +237,11 @@
     }
    },
    "tipZamceny": false,
-   "gkAlt": {}
+   "gkAlt": {},
+   "gkNepotvrzen": [
+    "LAK",
+    "SJS"
+   ]
   },
   {
    "gameId": 2026020514,
@@ -273,7 +297,11 @@
     }
    },
    "tipZamceny": false,
-   "gkAlt": {}
+   "gkAlt": {},
+   "gkNepotvrzen": [
+    "BOS",
+    "NJD"
+   ]
   },
   {
    "gameId": 2026020515,
@@ -324,7 +352,11 @@
     }
    },
    "tipZamceny": false,
-   "gkAlt": {}
+   "gkAlt": {},
+   "gkNepotvrzen": [
+    "CBJ",
+    "MTL"
+   ]
   },
   {
    "gameId": 2026020517,
@@ -380,7 +412,11 @@
     }
    },
    "tipZamceny": false,
-   "gkAlt": {}
+   "gkAlt": {},
+   "gkNepotvrzen": [
+    "MIN",
+    "WPG"
+   ]
   },
   {
    "gameId": 2026020516,
@@ -431,7 +467,11 @@
     }
    },
    "tipZamceny": false,
-   "gkAlt": {}
+   "gkAlt": {},
+   "gkNepotvrzen": [
+    "PIT",
+    "TBL"
+   ]
   },
   {
    "gameId": 2026020518,
@@ -439,13 +479,13 @@
    "start": "2026-12-13T00:00:00Z",
    "home": "BUF",
    "away": "ANA",
-   "predictedAt": "2026-12-11T12:07:56+00:00",
-   "version": "shadow-v1.10",
+   "predictedAt": "2026-12-11T15:08:15+00:00",
+   "version": "shadow-v1.13",
    "tip": null,
-   "sha": "2afe7ba6659122a6",
+   "sha": "0e62aa9dddb76c65",
    "homeShort": "Buffalo",
    "awayShort": "Anaheim",
-   "pHome": 0.548,
+   "pHome": 0.53,
    "marketPHome": null,
    "decHome": null,
    "decAway": null,
@@ -465,8 +505,8 @@
    "cas": "v noci 1:00",
    "fav": "BUF",
    "favShort": "Buffalo",
-   "favP": 0.548,
-   "vyplatiOd": 1.83,
+   "favP": 0.53,
+   "vyplatiOd": 1.89,
    "edge": null,
    "cesi": [
     {
@@ -487,7 +527,20 @@
     }
    },
    "tipZamceny": false,
-   "gkAlt": {}
+   "gkAlt": {
+    "BUF": [
+     "Luukkonen",
+     0.5326
+    ],
+    "ANA": [
+     "Dostal",
+     0.4727
+    ]
+   },
+   "gkNepotvrzen": [
+    "ANA",
+    "BUF"
+   ]
   },
   {
    "gameId": 2026020522,
@@ -544,7 +597,11 @@
     }
    },
    "tipZamceny": false,
-   "gkAlt": {}
+   "gkAlt": {},
+   "gkNepotvrzen": [
+    "CHI",
+    "UTA"
+   ]
   },
   {
    "gameId": 2026020521,
@@ -595,7 +652,11 @@
     }
    },
    "tipZamceny": false,
-   "gkAlt": {}
+   "gkAlt": {},
+   "gkNepotvrzen": [
+    "DET",
+    "FLA"
+   ]
   },
   {
    "gameId": 2026020520,
@@ -646,7 +707,11 @@
     }
    },
    "tipZamceny": false,
-   "gkAlt": {}
+   "gkAlt": {},
+   "gkNepotvrzen": [
+    "EDM",
+    "OTT"
+   ]
   },
   {
    "gameId": 2026020519,
@@ -702,7 +767,11 @@
     }
    },
    "tipZamceny": false,
-   "gkAlt": {}
+   "gkAlt": {},
+   "gkNepotvrzen": [
+    "TOR",
+    "VGK"
+   ]
   },
   {
    "gameId": 2026020523,
@@ -753,7 +822,11 @@
     }
    },
    "tipZamceny": false,
-   "gkAlt": {}
+   "gkAlt": {},
+   "gkNepotvrzen": [
+    "DAL",
+    "STL"
+   ]
   },
   {
    "gameId": 2026020524,
@@ -804,7 +877,11 @@
     }
    },
    "tipZamceny": false,
-   "gkAlt": {}
+   "gkAlt": {},
+   "gkNepotvrzen": [
+    "COL",
+    "WSH"
+   ]
   },
   {
    "gameId": 2026020525,
@@ -860,7 +937,11 @@
     }
    },
    "tipZamceny": false,
-   "gkAlt": {}
+   "gkAlt": {},
+   "gkNepotvrzen": [
+    "LAK",
+    "VAN"
+   ]
   },
   {
    "gameId": 2026020526,
@@ -911,7 +992,11 @@
     }
    },
    "tipZamceny": false,
-   "gkAlt": {}
+   "gkAlt": {},
+   "gkNepotvrzen": [
+    "NSH",
+    "SEA"
+   ]
   }
  ],
  "vcera": {
@@ -971,7 +1056,8 @@
      }
     },
     "tipZamceny": false,
-    "gkAlt": {}
+    "gkAlt": {},
+    "gkNepotvrzen": []
    },
    {
     "gameId": 2026020505,
@@ -1027,7 +1113,8 @@
      }
     },
     "tipZamceny": false,
-    "gkAlt": {}
+    "gkAlt": {},
+    "gkNepotvrzen": []
    },
    {
     "gameId": 2026020503,
@@ -1078,7 +1165,8 @@
      }
     },
     "tipZamceny": false,
-    "gkAlt": {}
+    "gkAlt": {},
+    "gkNepotvrzen": []
    },
    {
     "gameId": 2026020500,
@@ -1129,7 +1217,8 @@
      }
     },
     "tipZamceny": false,
-    "gkAlt": {}
+    "gkAlt": {},
+    "gkNepotvrzen": []
    },
    {
     "gameId": 2026020504,
@@ -1189,7 +1278,8 @@
      }
     },
     "tipZamceny": false,
-    "gkAlt": {}
+    "gkAlt": {},
+    "gkNepotvrzen": []
    },
    {
     "gameId": 2026020501,
@@ -1245,7 +1335,8 @@
      }
     },
     "tipZamceny": false,
-    "gkAlt": {}
+    "gkAlt": {},
+    "gkNepotvrzen": []
    },
    {
     "gameId": 2026020502,
@@ -1301,7 +1392,8 @@
      }
     },
     "tipZamceny": false,
-    "gkAlt": {}
+    "gkAlt": {},
+    "gkNepotvrzen": []
    },
    {
     "gameId": 2026020506,
@@ -1352,7 +1444,8 @@
      }
     },
     "tipZamceny": false,
-    "gkAlt": {}
+    "gkAlt": {},
+    "gkNepotvrzen": []
    },
    {
     "gameId": 2026020507,
@@ -1409,7 +1502,8 @@
      }
     },
     "tipZamceny": false,
-    "gkAlt": {}
+    "gkAlt": {},
+    "gkNepotvrzen": []
    },
    {
     "gameId": 2026020508,
@@ -1465,7 +1559,8 @@
      }
     },
     "tipZamceny": false,
-    "gkAlt": {}
+    "gkAlt": {},
+    "gkNepotvrzen": []
    },
    {
     "gameId": 2026020509,
@@ -1516,7 +1611,8 @@
      }
     },
     "tipZamceny": false,
-    "gkAlt": {}
+    "gkAlt": {},
+    "gkNepotvrzen": []
    }
   ],
   "goly": {
