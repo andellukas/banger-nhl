@@ -4,7 +4,7 @@
 // Data: /data/dnes.json (generátor), účet a kredity: /api/*.php (server-v0.3).
 // Všechna data se vkládají přes textContent, nikdy jako HTML.
 'use strict';
-const VERZE = 'app-v0.63';
+const VERZE = 'app-v0.64';
 const PRAHA = 'Europe/Prague';
 const $ = (s) => document.querySelector(s);
 const st = { historie: [], data: null, ja: null, nabidka: [], baliky: {}, produkty: [], platbyZapnute: false, uvitaci: 3, rezim: 'register', cil: null, zvyrazni: null, den: null, zpet: null, nakup: null };
@@ -358,9 +358,11 @@ function duel(z, velky) {
   const d = el('span', 'duel' + (velky ? ' velky' : '') + (hf ? ' hf' : ' af') + (t === z.away ? ' ta' : t === z.home ? ' th' : '')); d.style.setProperty('--w', `${100 - ph}%`);
   const sw = (t) => { const i = el('i', 'sw'); i.style.setProperty('--c', BARVY[t] || '#4d7a90'); i.style.setProperty('--c2', BARVY2[t] || '#0b1d2e'); return i; };
   const an = el('span', 'an'); an.appendChild(sw(z.away)); an.append(z.awayShort); d.appendChild(an);
-  d.appendChild(el('b', 'ap num', `${100 - ph}\u00a0%`));
+  // app-v0.64 (Petr 11. 12.): otazník, když brankář ještě není potvrzený a druhý brankář by šanci změnil
+  const q = (b, tm) => { const a = (z.gkAlt || {})[tm]; if (!a) return b; const i = el('i', 'gq', '?'); i.title = `Brankář nepotvrzený – když chytá ${a[0]}: ${Math.round(a[1] * 100)}\u00a0%`; i.setAttribute('aria-label', 'brankář nepotvrzený'); b.appendChild(i); return b; };
+  d.appendChild(q(el('b', 'ap num', `${100 - ph}\u00a0%`), z.away));
   const bar = el('span', 'bar'); bar.setAttribute('aria-hidden', 'true'); bar.appendChild(el('i', 'a')); bar.appendChild(el('i', 'h')); d.appendChild(bar);
-  d.appendChild(el('b', 'hp num', `${ph}\u00a0%`));
+  d.appendChild(q(el('b', 'hp num', `${ph}\u00a0%`), z.home));
   const hn = el('span', 'hn', z.homeShort); hn.appendChild(sw(z.home)); d.appendChild(hn);
   return d;
 }
