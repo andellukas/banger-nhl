@@ -1,6 +1,6 @@
 {
  "model": "CORE 4.3 SE v2.5",
- "vytvoreno": "2026-12-11T14:02:05Z",
+ "vytvoreno": "2026-12-11T14:27:10Z",
  "tipDne": 2026020511,
  "tipyZamcene": false,
  "aktualizace": "2026-12-11T12:07:56Z",
@@ -58,7 +58,8 @@
      "cech": null
     }
    },
-   "tipZamceny": false
+   "tipZamceny": false,
+   "gkAlt": {}
   },
   {
    "gameId": 2026020510,
@@ -108,7 +109,8 @@
      "cech": null
     }
    },
-   "tipZamceny": false
+   "tipZamceny": false,
+   "gkAlt": {}
   },
   {
    "gameId": 2026020511,
@@ -163,7 +165,8 @@
      "cech": null
     }
    },
-   "tipZamceny": false
+   "tipZamceny": false,
+   "gkAlt": {}
   },
   {
    "gameId": 2026020513,
@@ -213,7 +216,8 @@
      "cech": null
     }
    },
-   "tipZamceny": false
+   "tipZamceny": false,
+   "gkAlt": {}
   },
   {
    "gameId": 2026020514,
@@ -268,7 +272,8 @@
      "cech": null
     }
    },
-   "tipZamceny": false
+   "tipZamceny": false,
+   "gkAlt": {}
   },
   {
    "gameId": 2026020515,
@@ -318,7 +323,8 @@
      "cech": null
     }
    },
-   "tipZamceny": false
+   "tipZamceny": false,
+   "gkAlt": {}
   },
   {
    "gameId": 2026020517,
@@ -373,7 +379,8 @@
      "cech": null
     }
    },
-   "tipZamceny": false
+   "tipZamceny": false,
+   "gkAlt": {}
   },
   {
    "gameId": 2026020516,
@@ -423,7 +430,8 @@
      "cech": null
     }
    },
-   "tipZamceny": false
+   "tipZamceny": false,
+   "gkAlt": {}
   },
   {
    "gameId": 2026020518,
@@ -478,7 +486,8 @@
      "cech": null
     }
    },
-   "tipZamceny": false
+   "tipZamceny": false,
+   "gkAlt": {}
   },
   {
    "gameId": 2026020522,
@@ -534,7 +543,8 @@
      "cech": "Vejmelka"
     }
    },
-   "tipZamceny": false
+   "tipZamceny": false,
+   "gkAlt": {}
   },
   {
    "gameId": 2026020521,
@@ -584,7 +594,8 @@
      "cech": null
     }
    },
-   "tipZamceny": false
+   "tipZamceny": false,
+   "gkAlt": {}
   },
   {
    "gameId": 2026020520,
@@ -634,7 +645,8 @@
      "cech": null
     }
    },
-   "tipZamceny": false
+   "tipZamceny": false,
+   "gkAlt": {}
   },
   {
    "gameId": 2026020519,
@@ -689,7 +701,8 @@
      "cech": null
     }
    },
-   "tipZamceny": false
+   "tipZamceny": false,
+   "gkAlt": {}
   },
   {
    "gameId": 2026020523,
@@ -739,7 +752,8 @@
      "cech": null
     }
    },
-   "tipZamceny": false
+   "tipZamceny": false,
+   "gkAlt": {}
   },
   {
    "gameId": 2026020524,
@@ -789,7 +803,8 @@
      "cech": null
     }
    },
-   "tipZamceny": false
+   "tipZamceny": false,
+   "gkAlt": {}
   },
   {
    "gameId": 2026020525,
@@ -844,7 +859,8 @@
      "cech": null
     }
    },
-   "tipZamceny": false
+   "tipZamceny": false,
+   "gkAlt": {}
   },
   {
    "gameId": 2026020526,
@@ -894,7 +910,8 @@
      "cech": null
     }
    },
-   "tipZamceny": false
+   "tipZamceny": false,
+   "gkAlt": {}
   }
  ],
  "vcera": {
@@ -953,7 +970,8 @@
       "cech": null
      }
     },
-    "tipZamceny": false
+    "tipZamceny": false,
+    "gkAlt": {}
    },
    {
     "gameId": 2026020505,
@@ -1008,7 +1026,8 @@
       "cech": null
      }
     },
-    "tipZamceny": false
+    "tipZamceny": false,
+    "gkAlt": {}
    },
    {
     "gameId": 2026020503,
@@ -1058,7 +1077,8 @@
       "cech": null
      }
     },
-    "tipZamceny": false
+    "tipZamceny": false,
+    "gkAlt": {}
    },
    {
     "gameId": 2026020500,
@@ -1108,7 +1128,8 @@
       "cech": null
      }
     },
-    "tipZamceny": false
+    "tipZamceny": false,
+    "gkAlt": {}
    },
    {
     "gameId": 2026020504,
@@ -1167,7 +1188,8 @@
       "cech": null
      }
     },
-    "tipZamceny": false
+    "tipZamceny": false,
+    "gkAlt": {}
    },
    {
     "gameId": 2026020501,
@@ -1222,7 +1244,8 @@
       "cech": null
      }
     },
-    "tipZamceny": false
+    "tipZamceny": false,
+    "gkAlt": {}
    },
    {
     "gameId": 2026020502,
@@ -1277,7 +1300,8 @@
       "cech": null
      }
     },
-    "tipZamceny": false
+    "tipZamceny": false,
+    "gkAlt": {}
    },
    {
     "gameId": 2026020506,
@@ -1327,7 +1351,8 @@
       "cech": null
      }
     },
-    "tipZamceny": false
+    "tipZamceny": false,
+    "gkAlt": {}
    },
    {
     "gameId": 2026020507,
@@ -1383,7 +1408,8 @@
       "cech": null
      }
     },
-    "tipZamceny": false
+    "tipZamceny": false,
+    "gkAlt": {}
    },
    {
     "gameId": 2026020508,
@@ -1438,7 +1464,8 @@
       "cech": null
      }
     },
-    "tipZamceny": false
+    "tipZamceny": false,
+    "gkAlt": {}
    },
    {
     "gameId": 2026020509,
@@ -1488,7 +1515,8 @@
       "cech": null
      }
     },
-    "tipZamceny": false
+    "tipZamceny": false,
+    "gkAlt": {}
    }
   ],
   "goly": {

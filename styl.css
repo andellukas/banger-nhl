@@ -1101,3 +1101,7 @@ main{padding-bottom:28px}footer{margin-top:20px}
 }
 .nw{white-space:nowrap}
 .skup .r.po .v b.ok+.mb i{background:var(--green)}.skup .r.po .v b.ko+.mb i{background:#8aa6b8}
+
+/* web-gen-v6.39 (Petr 11. 12.): nepotvrzený brankář – otazník u šance, na stránce zápasu šance s oběma brankáři */
+.duel .gq{display:inline-grid;place-items:center;width:15px;height:15px;margin-left:3px;border-radius:50%;font-style:normal;font-size:11px;font-weight:800;line-height:1;color:#0b1624;background:#f2c14e;vertical-align:2px;cursor:help}
+.gk li .gk-alt{display:block;font-size:13px;font-weight:500;color:#f2c14e;margin-top:2px}
