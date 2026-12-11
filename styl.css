@@ -1114,3 +1114,6 @@ main{padding-bottom:28px}footer{margin-top:20px}
 @media (max-width:380px){.m>.tip{font-size:13px;letter-spacing:-.01em}.m{column-gap:8px}}
 /* web-gen-v6.43: „Winnipeg – Minne…“ – název zápasu se radši zalomí, než aby se useknul */
 .zap-nav a>small+*{white-space:normal;overflow:visible;text-overflow:clip}
+/* web-gen-v6.44: otazník nepotvrzeného brankáře i na stránce Kdo chytá dnes a v legendě */
+.g .gq,.souhrn .gq,li>.gq{display:inline-grid;place-items:center;width:18px;height:18px;margin-left:6px;border-radius:50%;font-style:normal;font-size:13px;font-weight:800;line-height:1;color:#0b1624;background:#f2c14e;vertical-align:1px;flex:none}
+li>.gq{margin:0 4px 0 0}
