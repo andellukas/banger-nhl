@@ -1,6 +1,6 @@
 {
- "version": "backtest-v2.14",
- "generatedAt": "2026-12-11T15:40:38+00:00",
+ "version": "backtest-v2.15",
+ "generatedAt": "2026-12-11T16:42:51+00:00",
  "seasonsLoaded": [
   "2015-16",
   "2016-17",
@@ -218,6 +218,101 @@
   "b2b_away": 0.30119422712530397,
   "lineup_delta": 0.1693898030561214,
   "lineup_raw": 0.29786712037692215
+ },
+ "diry": {
+  "verze": "diry-v1",
+  "situace": {
+   "zápas den po dni (soupeř odpočatý)": {
+    "zapasu": 1777,
+    "sazkovky_cekaly": 44.9,
+    "skutecne": 41.6,
+    "sazka_na_soupere": {
+     "roi": 3.2,
+     "low": -1.1,
+     "high": 7.6
+    },
+    "sazka_na_znevyhodneny": {
+     "roi": -11.6,
+     "low": -16.8,
+     "high": -6.5
+    }
+   },
+   "třetí zápas za 4 dny (soupeř ne)": {
+    "zapasu": 3036,
+    "sazkovky_cekaly": 47.8,
+    "skutecne": 45.6,
+    "sazka_na_soupere": {
+     "roi": 0.4,
+     "low": -3.1,
+     "high": 3.9
+    },
+    "sazka_na_znevyhodneny": {
+     "roi": -8.8,
+     "low": -12.6,
+     "high": -5.1
+    }
+   },
+   "dlouhý let přes 1 500 km (soupeř skoro necestoval)": {
+    "zapasu": 1512,
+    "sazkovky_cekaly": 48.8,
+    "skutecne": 50.5,
+    "sazka_na_soupere": {
+     "roi": -7.1,
+     "low": -12.1,
+     "high": -2.1
+    },
+    "sazka_na_znevyhodneny": {
+     "roi": 0.0,
+     "low": -5.3,
+     "high": 5.4
+    }
+   },
+   "den po dni a k tomu let přes 1 000 km": {
+    "zapasu": 208,
+    "sazkovky_cekaly": 43.3,
+    "skutecne": 37.5,
+    "sazka_na_soupere": {
+     "roi": 7.7,
+     "low": -4.6,
+     "high": 20.0
+    },
+    "sazka_na_znevyhodneny": {
+     "roi": -16.8,
+     "low": -32.6,
+     "high": -1.1
+    }
+   },
+   "v bráně dvojka (soupeř jednička)": {
+    "zapasu": 2424,
+    "sazkovky_cekaly": 48.8,
+    "skutecne": 48.1,
+    "sazka_na_soupere": {
+     "roi": -1.1,
+     "low": -5.2,
+     "high": 3.0
+    },
+    "sazka_na_znevyhodneny": {
+     "roi": -4.7,
+     "low": -8.9,
+     "high": -0.4
+    }
+   },
+   "dvojka v bráně a den po dni": {
+    "zapasu": 580,
+    "sazkovky_cekaly": 45.0,
+    "skutecne": 40.9,
+    "sazka_na_soupere": {
+     "roi": 4.3,
+     "low": -3.4,
+     "high": 12.0
+    },
+    "sazka_na_znevyhodneny": {
+     "roi": -14.7,
+     "low": -23.6,
+     "high": -5.8
+    }
+   }
+  }
  },
  "v26Weights": {
   "intercept": 0.12548065485583304,

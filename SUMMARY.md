@@ -1,6 +1,6 @@
-# Zpětný test BANGER – backtest-v2.14
+# Zpětný test BANGER – backtest-v2.15
 
-Vytvořeno 2026-12-11T15:40:38+00:00. Zápasy základní části 2019–2027, walk-forward (každá predikce jen z dřívějších dat).
+Vytvořeno 2026-12-11T16:42:51+00:00. Zápasy základní části 2019–2027, walk-forward (každá predikce jen z dřívějších dat).
 
 Log-loss: nižší = lepší (hod mincí 0,693). Úspěšnost = trefený vítěz.
 
@@ -362,3 +362,16 @@ Kalibrace v1.0_puvodni: 0–10 % 6.0 → 5.9 %, 10–20 % 14.8 → 13.9 %, 20–
 | 20242025 | 0.38793 | 0.4061 | 0.38961 |
 | 20252026 | 0.39365 | 0.41161 | 0.3959 |
 | 20262027 | 0.39937 | 0.41483 | 0.4017 |
+
+## Myší díry proti sázkovkám (diry-v1, závěrečné kurzy)
+
+Znevýhodněný tým: kolik mu dávaly sázkovky × kolik skutečně vyhrál; zisk sázky 100 Kč na soupeře / na něj (95 % interval).
+
+| Situace | Zápasy | Sázkovky čekaly | Skutečně | Sázka na soupeře | Sázka na znevýhodněný |
+|---|---|---|---|---|---|
+| zápas den po dni (soupeř odpočatý) | 1777 | 44.9 % | 41.6 % | +3.2 % (-1.1 až +7.6) | -11.6 % (-16.8 až -6.5) |
+| třetí zápas za 4 dny (soupeř ne) | 3036 | 47.8 % | 45.6 % | +0.4 % (-3.1 až +3.9) | -8.8 % (-12.6 až -5.1) |
+| dlouhý let přes 1 500 km (soupeř skoro necestoval) | 1512 | 48.8 % | 50.5 % | -7.1 % (-12.1 až -2.1) | +0.0 % (-5.3 až +5.4) |
+| den po dni a k tomu let přes 1 000 km | 208 | 43.3 % | 37.5 % | +7.7 % (-4.6 až +20.0) | -16.8 % (-32.6 až -1.1) |
+| v bráně dvojka (soupeř jednička) | 2424 | 48.8 % | 48.1 % | -1.1 % (-5.2 až +3.0) | -4.7 % (-8.9 až -0.4) |
+| dvojka v bráně a den po dni | 580 | 45.0 % | 40.9 % | +4.3 % (-3.4 až +12.0) | -14.7 % (-23.6 až -5.8) |
