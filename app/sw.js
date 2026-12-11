@@ -1,6 +1,6 @@
-// BANGER service worker (app-v0.66; v0.19 = offline skořápka podle aktuálních verzí a písma Archivo): appka se otevře i bez signálu, data vždy nejdřív z internetu.
-const CACHE = 'banger-app-v0.66';
-const SKORAPKA = ['../app/index.html', '../app/app.js?v=app-v0.66', '../app/app.css?v=app-v0.66', '../styl.css?v=app-v0.66', '../app/manifest.webmanifest', '../app/ikona-192.png', '../fonty/archivo-v3-latin.woff2', '../fonty/archivo-v3-cs.woff2', '../obrazky/rink-banner.svg', '../obrazky/stadium-ice.webp'];
+// BANGER service worker (app-v0.67; v0.19 = offline skořápka podle aktuálních verzí a písma Archivo): appka se otevře i bez signálu, data vždy nejdřív z internetu.
+const CACHE = 'banger-app-v0.67';
+const SKORAPKA = ['../app/index.html', '../app/app.js?v=app-v0.67', '../app/app.css?v=app-v0.67', '../styl.css?v=app-v0.67', '../app/manifest.webmanifest', '../app/ikona-192.png', '../fonty/archivo-v3-latin.woff2', '../fonty/archivo-v3-cs.woff2', '../obrazky/rink-banner.svg', '../obrazky/stadium-ice.webp'];
 self.addEventListener('install', (e) => e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SKORAPKA)).then(() => self.skipWaiting())));
 self.addEventListener('activate', (e) => e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', (e) => {

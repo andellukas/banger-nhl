@@ -235,3 +235,8 @@ button.lock .go{margin-left:auto;color:var(--gold);font-weight:600;white-space:n
 
 /* app-v0.60 (návrh): zamčený Tip dne – tlačítko přes celou šířku */
 .zamceny-tip .zt-cta{width:100%;border:0;cursor:pointer}
+/* app-v0.67: odkaz na celé výsledky jako řádek na celou šířku – drobný odkaz byl pod 44 px a 12 px písmo */
+.vys-web{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;margin-top:12px;padding:0 16px;border:1px solid var(--line);border-radius:14px;color:var(--text);font-weight:600;font-size:15px;text-decoration:none}
+.vys-web small{color:var(--sub);font-weight:400;font-size:13px}
+.vys-web::after{content:"›";color:var(--ice,#9ad8f0);font-size:20px;margin-left:4px}
+.vys-web small{margin-left:auto}
