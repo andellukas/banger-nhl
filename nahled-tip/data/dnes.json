@@ -1,6 +1,6 @@
 {
  "model": "CORE 4.3 SE v2.5",
- "vytvoreno": "2026-12-11T10:58:59Z",
+ "vytvoreno": "2026-12-11T11:20:10Z",
  "tipDne": 2026020511,
  "aktualizace": "2026-12-11T08:07:12Z",
  "zapasy": [
@@ -66,7 +66,7 @@
    "away": "NYR",
    "predictedAt": "2026-12-11T08:07:12+00:00",
    "version": "shadow-v1.8",
-   "tip": "home",
+   "tip": null,
    "sha": "946aa1a091334413",
    "pHome": 0.5816,
    "marketPHome": 0.5174,
@@ -92,7 +92,7 @@
    "favShort": "Detroit",
    "favP": 0.5816,
    "vyplatiOd": 1.72,
-   "edge": 0.0745,
+   "edge": null,
    "cesi": [],
    "brankari": {
     "DET": {
@@ -115,7 +115,7 @@
    "away": "CGY",
    "predictedAt": "2026-12-11T08:07:12+00:00",
    "version": "shadow-v1.8",
-   "tip": "home",
+   "tip": null,
    "sha": "92924b63bcce8623",
    "pHome": 0.7446,
    "marketPHome": 0.6225,
@@ -141,7 +141,7 @@
    "favShort": "Philadelphia",
    "favP": 0.7446,
    "vyplatiOd": 1.35,
-   "edge": 0.1471,
+   "edge": null,
    "cesi": [
     {
      "tym": "CGY",

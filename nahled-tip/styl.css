@@ -1067,3 +1067,28 @@ main{padding-bottom:28px}footer{margin-top:20px}
 .zt-ukazka .blur{filter:blur(6px);user-select:none}
 .zt-bar{display:flex;gap:3px;height:8px}.zt-bar i{border-radius:99px;background:#ffffff1f}.zt-bar i:first-child{flex:.35}.zt-bar i:last-child{flex:.65;background:linear-gradient(90deg,#2fbf73,var(--tip));opacity:.55}
 .zt-cta{display:flex;justify-content:center;align-items:center;min-height:48px;margin:12px 0 8px;font-size:16px}
+
+/* web-gen-v6.29: mapa střel a xG u odehraného zápasu */
+.mapa-strel .mp-xg{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px;margin:4px 0 10px}
+.mp-xg>div:first-child,.mp-xg>div:last-child{display:flex;flex-direction:column;align-items:center;min-width:64px}
+.mp-xg b{font-size:28px;font-weight:800;line-height:1}.mp-xg span{font-size:13px;color:var(--sub)}
+.mp-st{display:flex;flex-direction:column;gap:6px;align-items:center;text-align:center}
+.mp-st .k{font-size:13px;color:var(--sub)}
+.mp-bar{display:flex;width:100%;height:8px;border-radius:99px;overflow:hidden;gap:2px}.mp-bar i{display:block;height:100%}.mp-bar i:last-child{flex:1}
+.mp{display:block;width:100%;height:auto;border-radius:22px;background:radial-gradient(ellipse at 50% 40%,#183750,#0b1b2b 75%);box-shadow:inset 0 0 0 1px #ffffff14,0 10px 30px #0006}
+.mp-led{fill:#ffffff06;stroke:#cfe8ff55;stroke-width:.7}
+.mp-red{stroke:#ff6b6b99;stroke-width:1}.mp-blue{stroke:#6fb6ff80;stroke-width:1}.mp-gl{stroke:#ff6b6b66;stroke-width:.5}
+.mp-cr{fill:#6fb6ff22;stroke:#ff6b6b88;stroke-width:.4}.mp-fo{fill:none;stroke:#ff6b6b40;stroke-width:.45}
+.mp-leg{display:flex;justify-content:space-between;gap:8px;margin:8px 2px 0;font-size:13px;color:var(--sub)}
+.mp-leg span:nth-child(2){text-align:center;flex:1}
+.mp-veta{margin:10px 0 6px;font-weight:600}
+.mp-goly{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:6px}
+.mp-goly li{display:flex;align-items:center;gap:8px;font-size:14px}.mp-goly small{color:var(--sub);font-size:13px;margin-left:auto}
+.mp-d{width:10px;height:10px;border-radius:50%;flex:none;box-shadow:0 0 0 1.5px #fff}
+@media(max-width:719px){.mp-leg{flex-wrap:wrap}.mp-leg span:nth-child(2){order:3;flex-basis:100%;text-align:left}.mp-xg b{font-size:24px}}
+
+/* web-gen-v6.30: šance na play-off */
+.skup .r.po.hranice{border-top:2px dashed #f2c14e88;margin-top:6px;padding-top:12px}
+.skup .r.po .v b.ok{color:var(--green)}.skup .r.po .v b.ko{color:var(--sub)}
+/* web-gen-v6.31 (návrh): zamčený tip v kartě zápasu */
+.m .tip.zamk{color:#f2c14e;opacity:.9}

@@ -1,6 +1,6 @@
 {
  "model": "CORE 4.3 SE v2.5",
- "generator": "web-gen-v6.28",
+ "generator": "web-gen-v6.31",
  "tipy": [
   {
    "gameId": 2026020476,
@@ -850,7 +850,7 @@
    "away": "NYR",
    "predictedAt": "2026-12-11T08:07:12+00:00",
    "version": "shadow-v1.8",
-   "tip": "home",
+   "tip": null,
    "sha": "946aa1a091334413",
    "pHome": 0.5816,
    "marketPHome": 0.5174,
@@ -874,7 +874,7 @@
    "away": "CGY",
    "predictedAt": "2026-12-11T08:07:12+00:00",
    "version": "shadow-v1.8",
-   "tip": "home",
+   "tip": null,
    "sha": "92924b63bcce8623",
    "pHome": 0.7446,
    "marketPHome": 0.6225,
