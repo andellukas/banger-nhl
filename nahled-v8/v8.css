@@ -196,3 +196,9 @@ a.karta.odk{padding:0 20px}
 .bs.ok{color:var(--t)}
 .bs.ok::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--ice);margin-right:6px;vertical-align:2px}
 .tit+.vys{margin-top:16px}
+
+/* v8-1.0: Češi */
+.vr-t em.chy{font-style:normal;font-size:13px;font-weight:600;color:var(--ice);margin-left:6px}
+.vr-v b .pr{font-size:13px;font-weight:700;margin-left:1px}
+.vr+.vr::before{left:54px}
+.vr-v b small.pr{display:inline;color:inherit}
