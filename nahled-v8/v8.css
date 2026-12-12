@@ -333,3 +333,4 @@ nav.karta .odk+.odk{border-top:1px solid var(--ln)}
 .hk-pozn{margin-top:10px;font-size:13px;line-height:1.4;color:var(--m)}
 .zive .hk-v{margin-top:0;font-size:34px}
 .zive.hk .hk-v{font-size:46px;margin-top:10px}
+.zive .hk-v,.zive.blok-s .hk-v{font-size:26px!important}

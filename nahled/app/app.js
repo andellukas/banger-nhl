@@ -4,7 +4,9 @@
 // Data: /data/dnes.json (generátor), účet a kredity: /api/*.php (server-v0.3).
 // Všechna data se vkládají přes textContent, nikdy jako HTML.
 'use strict';
-const VERZE = 'app-v0.87';   // app-v0.87: nahoře to, co vychází; měsíc v minusu ukazuje garanci
+const VERZE = 'app-v0.89';   // app-v0.89: kratší nadpis přepočtu, menší červené číslo živých tipů
+// app-v0.88:   // app-v0.88: „Tipy na vítěze od října 2019 · přepočet“
+// app-v0.87:   // app-v0.87: nahoře to, co vychází; měsíc v minusu ukazuje garanci
 // app-v0.86:   // app-v0.86: Výsledky – nahoře dlouhodobý test, živé tipy pod ním
 // app-v0.85:   // app-v0.85: opravy z 3. kola kritika (lišta, hlavní box jako web, cena, Účet, Výsledky)
 // app-v0.84:   // app-v0.84: garance „měsíc v minusu = měsíc navíc zdarma“ u nabídky a v ceníku
@@ -731,7 +733,7 @@ async function nactiVysledky() {
   const fav = hot.filter((z) => (z.pHome >= 0.5) === !!z.homeWin).length;
   // app-v0.86 (Lukáš 12. 12. 10:13): nahoře dlouhodobý test na 8 828 zápasech, živé tipy pod ním
   const t8 = el('section', 'hk8 test8');
-  t8.appendChild(el('p', 'kdy', 'Test na 8\u00a0828 zápasech · 2019–2026'));
+  t8.appendChild(el('p', 'kdy', 'Tipy na vítěze od října 2019 · přepočet'));
   t8.appendChild(el('p', 'hk8-v num ok', '+2\u00a0728\u00a0Kč'));
   t8.appendChild(el('p', 'hk8-p', 'kdybys vsadil 100 Kč na každý náš vybraný tip (1\u00a0921 zápasů)'));
   const tr8 = el('div', 'hk8-r'); const a8 = el('span', null, 'Trefený vítěz '); a8.appendChild(el('b', 'num', '59,9 %')); tr8.appendChild(a8); tr8.appendChild(el('span', null, 'sázkovky 60,7 %')); t8.appendChild(tr8);
@@ -777,7 +779,7 @@ async function nactiVysledky() {
     const gm = el('p', 'gar8-m'); gm.append(`${MES[+tm.slice(5, 7) - 1]} zatím `); gm.appendChild(el('b', 'num ' + (zm < 0 ? 'ko' : zm > 0 ? 'ok' : ''), `${zm > 0 ? '+' : zm < 0 ? '−' : ''}${Math.abs(zm)}\u00a0Kč`));
     gm.append(zm < 0 ? '. Když to tak zůstane, předplatitelé dostanou měsíc navíc zdarma.' : '.'); gk.appendChild(gm); }
   // app-v0.87 (Lukáš 10:14): co vychází, je nahoře – živé tipy až při aspoň 50 tipech v plusu, jinak dlouhodobý test
-  if (tipy.length >= 50 && zisk >= 0) { zh.querySelector('h2').textContent = 'Test na starých zápasech'; zh.querySelector('.meta').textContent = '2019–2026'; box.replaceChildren(s, zh, t8, sek, gk); }
+  if (tipy.length >= 50 && zisk >= 0) { zh.querySelector('h2').textContent = 'Od roku 2019'; zh.querySelector('.meta').textContent = 'přepočet'; box.replaceChildren(s, zh, t8, sek, gk); }
   else box.replaceChildren(t8, zh, s, sek, gk);
 }
 
