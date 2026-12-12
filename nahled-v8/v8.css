@@ -387,3 +387,7 @@ main .karta p.kurz.zisk-r b.num{color:var(--tip);font-size:24px;font-weight:800}
 main .karta p.kurz.zisk-t b.num{color:var(--tip);font-size:24px;font-weight:800}
 .fk3 b{font-size:20px}.hk .tab-c.vs b{font-size:17px}   /* v8-4.5 kritik 12: méně velkých čísel */
 .srov>div+div b{font-size:18px;color:var(--s)}   /* v8-5.0 kritik 17: jedno hlavní číslo */
+/* v8-5.2 kritik 19: lícování a stejné velikosti */
+.blok-s.zive{padding:20px}
+.ra{padding:0 20px}
+.srov>div+div b{font-size:26px;color:var(--s)}
