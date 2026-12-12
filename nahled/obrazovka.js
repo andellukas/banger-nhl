@@ -26,6 +26,15 @@
     if (ph) ph.style.marginTop = '';
     var dalsi = document.querySelector('main .legenda');
     if (dalsi) dalsi.style.marginTop = '';
+    // web-gen-v7.6: malý telefon – když se karta i s větou pod nadpisem a cenou nevejde, nejdřív schovat větu, pak cenu (Tip dne musí být celý)
+    [].slice.call(document.querySelectorAll('main .lead-p, main .hero>.cta-pozn, main .hero .cz-l')).forEach(function (e) { e.classList.remove('skryt'); });
+    if (mobil() && hero) {
+      // web-gen-v7.9: cena pod tlačítkem zůstává vždy (DESIGN 8b); když se karta nevejde, nejdřív zmizí řádek Čechů, pak věta pod nadpisem
+      var lp = document.querySelector('main .lead-p'), cx = document.querySelector('main .hero .cz-l');
+      if (cx && hero.getBoundingClientRect().bottom > window.innerHeight - 4) cx.classList.add('skryt');
+      if (lp && hero.getBoundingClientRect().bottom > window.innerHeight - 4) lp.classList.add('skryt');
+      lead = [].slice.call(document.querySelectorAll('main .lead-p, main .lead-h')).filter(function (e) { return e.getClientRects().length; }).pop();
+    }
     if (!mobil() || !hero || !vcera || !lead || !main || window.scrollY > 40) return;   // jen úvod (má řádek Včera), podstránky nechat přirozeně
     var vh = window.innerHeight, y = window.scrollY, r = function (e) { return e.getBoundingClientRect(); };
     // „Včera“ se nevejde celé → celé až pod okraj a místo se rozdělí jen mezi nadpis a box (žádná prázdná plocha pod boxem)
@@ -38,6 +47,14 @@
       if (!posl) {   // nevejde se ani jeden řádek → zkusit menší mezeru nad seznamem (16 px), ať je vidět aspoň nadpis a první zápas
         ph.style.setProperty('margin-top', '16px', 'important');
         phr.forEach(function (e) { if (r(e).bottom + y <= vh) posl = e; });
+        if (!posl) {   // web-gen-v7.6: pořád nic → schovat větu pod nadpisem, ať je pod kartou aspoň jeden celý zápas
+          var lp2 = document.querySelector('main .lead-p');
+          if (lp2 && !lp2.classList.contains('skryt')) {
+            lp2.classList.add('skryt');
+            phr.forEach(function (e) { if (r(e).bottom + y <= vh) posl = e; });
+            if (posl) lead = document.querySelector('main .lead-h'); else lp2.classList.remove('skryt');
+          }
+        }
         if (!posl) ph.style.marginTop = '';
       }
       if (posl) { konec = posl; dole = 0; }
@@ -79,7 +96,7 @@
       var nahoru = Math.min(volno / n, Math.max(0, MEZ_MAX - cil)); cil += nahoru; volno -= nahoru * n;
       if (volno > 0) {                        // c) velký displej: box nejvýš o dalších BOX_MAX, zbytek rovnoměrně do všech tří mezer
         var navic = Math.min(BOX_MAX, volno / 2); box += navic; volno -= navic;
-        zbytekBox = Math.min(volno, Math.max(0, BOX_STROP - box)); volno -= zbytekBox; cil += volno / n; volno = 0;   // v7.5: zbytek do karty, co přeteče strop zase do mezer
+        zbytekBox = Math.min(volno, Math.max(0, BOX_STROP - box)); volno -= zbytekBox; volno = 0;   // web-gen-v8.2 (kritika R11: díra 80 px nad nadpisem): co přeteče strop, zůstane pod obsahem
       }
     }
     var pridej = function (x) { return Math.max(0, cil - x.v); };
@@ -94,7 +111,7 @@
   // ---------- 1c) podstránky: první obrazovka končí celým řádkem (web-gen-v7.6, kritika v9) ----------
   // Když spodní hrana displeje usekne řádek seznamu / tabulky / panel, mezery nad obsahem se o kousek zvětší,
   // aby useknutý řádek začínal přesně na spodní hraně (jako v appce). Hlavní box stránky musí zůstat celý vidět.
-  var RADKY = '.list>.m, .tbl tbody tr, .rows>.r, .seznam .r, .skup .r, .gl>*, .faq details, .sbal, .ph-r, .kg, .tydny li, .zap-nav, .udaje>div, .kroky li, .sec-h, .r.pr, .offer, .pruh-tip, .souhrn, .answer, .hero, .tabule, .res-r, .mp, .stat5, .hrac-h, .fakta';
+  var RADKY = '.list>.m, .kg-r, .udaje .gk>li, .udaje>div:not(:has(.gk)), .tbl tbody tr, .rows>.r, .seznam .r, .skup .r, .gl>*, .faq details, .sbal, .ph-r, .kg, .tydny li, .zap-nav, .udaje>div, .kroky li, .sec-h, .r.pr, .offer, .pruh-tip, .souhrn, .answer, .hero, .tabule, .res-r, .mp, .stat5, .hrac-h, .fakta';
   function podstranka() {
     var main = document.querySelector('main'), m0 = document.querySelector('main .prehled, main .vcera.jen-mob');
     if (!main || m0) return;   // úvod má vlastní dorovnání
@@ -102,33 +119,81 @@
     if (!wrap) return;
     var kont = wrap.querySelector(':scope > .jeden-sl > .hl-sl, :scope > .dva-sl > .hl-sl') || wrap;
     var deti = [].slice.call(wrap.children).concat(kont !== wrap ? [].slice.call(kont.children) : []);
-    deti.forEach(function (e) { if (e.dataset.pr) { e.style.marginTop = ''; delete e.dataset.pr; } });
+    deti.forEach(function (e) { if (e.dataset.pr) { e.style.marginTop = ''; e.style.marginBottom = ''; delete e.dataset.pr; } });
     wrap.style.marginTop = '';
+    [].slice.call(document.querySelectorAll('main [data-vy]')).forEach(function (e) { e.style.minHeight = ''; delete e.dataset.vy; });
     if (!mobil() || window.scrollY > 40) return;
+    var videno = []; videno.d = [];
+    for (var kolo = 0; kolo < 14; kolo++) if (!jednou(wrap, kont, deti, videno)) break;
+  }
+  function jednou(wrap, kont, deti, videno) {
     var vh = window.innerHeight, rez = null;
     [].slice.call(document.querySelectorAll(RADKY)).forEach(function (e) {
       if (rez || !e.getClientRects().length) return;
       var b = e.getBoundingClientRect(); if (b.top < vh - 1 && b.bottom > vh + 1) rez = e;
     });
-    if (!rez) return;
+    // nadpis sekce na konci obrazovky bez obsahu pod sebou se bere jako useknutý
+    if (!rez) {
+      [].slice.call(document.querySelectorAll('main .sec-h, main h2')).forEach(function (h) {
+        if (rez || !h.getClientRects().length) return;
+        var hb = h.getBoundingClientRect();
+        if (hb.top > vh * 0.55 && hb.bottom <= vh && hb.bottom > vh - 96) rez = h.closest('.sec') || h;
+      });
+      if (rez && rez.getBoundingClientRect().bottom <= vh + 1) rez = null;
+    }
+    if (!rez) return false;
     [].slice.call(rez.querySelectorAll(RADKY)).forEach(function (e) { var b = e.getBoundingClientRect(); if (b.top < vh - 1 && b.bottom > vh + 1) rez = e; });
     var rb = rez.getBoundingClientRect(), nahoru = Math.ceil(rb.bottom - vh), dolu = Math.ceil(vh - rb.top);
-    // a) nahoře je volné místo (pod lištou víc než 24 px) → stáhnout obsah nahoru, useknutý řádek se celý vejde
+    var ix = videno.indexOf(rez), znovu = ix >= 0 && !(videno.d[ix] > dolu); videno.push(rez); videno.d.push(dolu);   // znovu = vrátil se bez pokroku   // stejný řádek se vrátil → jen celý blok pod okraj (jinak by se to přelévalo)
     var hdr = document.querySelector('.hdr'), prvni = wrap.firstElementChild;
     var volnoNahore = hdr && prvni ? prvni.getBoundingClientRect().top - hdr.getBoundingClientRect().bottom - 24 : 0;
-    if (nahoru <= volnoNahore) { wrap.style.marginTop = -nahoru + 'px'; return; }
-    // b) jinak useknutý prvek posunout pod okraj – posun se rozdělí rovnoměrně do mezer mezi bloky nad ním (každá nejvýš +16 px)
+    // a) nahoře je volné místo → stáhnout obsah nahoru
+    if (!znovu && nahoru <= volnoNahore) { wrap.style.marginTop = (parseFloat(wrap.style.marginTop) || 0) - nahoru + 'px'; return true; }
     var mezery = deti.filter(function (e) {
-      if (e === kont.parentElement || e === wrap.firstElementChild || !e.getClientRects().length) return false;
+      if (e === kont.parentElement || e === wrap.firstElementChild || !e.getClientRects().length || e.matches('.sbal+.sbal')) return false;   // spojené panely se nerozdělují
       var t = e.getBoundingClientRect().top; return t > 0 && t <= rb.top + 1;
     });
+    var gapy = mezery.map(function (e) { var p = e.previousElementSibling; while (p && !p.getClientRects().length) p = p.previousElementSibling; return p ? e.getBoundingClientRect().top - p.getBoundingClientRect().bottom : 0; });
+    var nastav = function (e, v) { e.dataset.pr = 1; e.style.setProperty('margin-top', Math.max(0, v) + 'px', 'important'); var p = e.previousElementSibling; while (p && !p.getClientRects().length) p = p.previousElementSibling; if (p) { p.dataset.pr = 1; p.style.setProperty('margin-bottom', '0px', 'important'); } };   // okraje se slévají – spodní okraj předchozího prvku pryč, ať platí přesně nastavená mezera
+    // b) mezery nad useknutým řádkem jsou větší než 16 px → zmenšit je, řádek se vejde celý
+    var lzeUbrat = gapy.reduce(function (s, g) { return s + Math.max(0, g - 16); }, 0) + Math.max(0, volnoNahore);
+    if (!znovu && nahoru <= lzeUbrat && nahoru <= 64) {
+      var zbyva = nahoru;
+      if (volnoNahore > 0) { var u = Math.min(volnoNahore, zbyva); wrap.style.marginTop = (parseFloat(wrap.style.marginTop) || 0) - u + 'px'; zbyva -= u; }
+      var celkem = gapy.reduce(function (s, g) { return s + Math.max(0, g - 16); }, 0);
+      if (zbyva > 0 && celkem > 0) mezery.forEach(function (e, i) { var g = Math.max(0, gapy[i] - 16); if (g) nastav(e, gapy[i] - zbyva * g / celkem); });
+      return true;
+    }
+    // b2) poslední možnost bez díry: mezery nad řádkem zmenšit až na 12 px
+    var lze12 = gapy.reduce(function (s, g) { return s + Math.max(0, g - 12); }, 0);
+    if ((videno.b2 || 0) < 8 && nahoru <= lze12 && nahoru <= 48) {
+      videno.b2 = (videno.b2 || 0) + 1;
+      mezery.forEach(function (e, i) { var g = Math.max(0, gapy[i] - 12); if (g) nastav(e, gapy[i] - nahoru * g / lze12); });
+      return true;
+    }
+    // c) posunout useknutý řádek pod okraj – rozdělit do mezer (každá nejvýš +24 px)
     var hl = document.querySelector('main .hero, main .souhrn, main .answer, main .tabule');
-    if (!mezery.length || dolu > 16 * mezery.length) return;
-    if (hl && hl.getBoundingClientRect().bottom + dolu > vh) return;
-    var kus = dolu / mezery.length;
-    // skutečná mezera k předchozímu prvku (okraje se slévají, proto se měří, ne sčítá)
-    var gapy = mezery.map(function (e) { var p = e.previousElementSibling; return p ? e.getBoundingClientRect().top - p.getBoundingClientRect().bottom : 0; });
-    mezery.forEach(function (e, i) { e.dataset.pr = 1; e.style.setProperty('margin-top', Math.max(0, gapy[i]) + kus + 'px', 'important'); });
+    if (!znovu && mezery.length && dolu <= 16 * mezery.length && !(hl && hl.getBoundingClientRect().bottom + dolu > vh)) {
+      var kus = dolu / mezery.length;
+      mezery.forEach(function (e, i) { nastav(e, gapy[i] + kus); });
+      return true;
+    }
+    // d) jinak blok s useknutým řádkem začne až pod okrajem (obrazovka končí celým blokem nad ním)
+    var blok = rez; while (blok.parentElement && blok.parentElement !== wrap && blok.parentElement !== kont) blok = blok.parentElement;
+    while (blok.matches('.sbal+.sbal') && blok.previousElementSibling) blok = blok.previousElementSibling;
+    if (blok === hl || blok === wrap.firstElementChild) return false;
+    var bt = blok.getBoundingClientRect().top, posun = Math.ceil(vh - bt) + 16;
+    if (bt > vh * 0.5 && posun <= 72) {   // web-gen-v7.9: větší posun dělal díry (kritika R8) – pak raději nic
+      var i = mezery.indexOf(blok), g0 = i >= 0 ? gapy[i] : parseFloat(getComputedStyle(blok).marginTop) || 0;
+      nastav(blok, g0 + posun); return true;
+    }
+    // e) useknutá samostatná karta (vlastní rámeček) uvnitř sekce → jen ona začne pod okrajem
+    var cs = getComputedStyle(rez), rt = rez.getBoundingClientRect().top;
+    if (rez !== blok && parseFloat(cs.borderTopLeftRadius) >= 8 && rt > vh * 0.5 && vh - rt + 16 <= 56 && !rez.dataset.pr) {
+      var p0 = rez.previousElementSibling, g1 = p0 ? rt - p0.getBoundingClientRect().bottom : parseFloat(cs.marginTop) || 0;
+      nastav(rez, g1 + Math.ceil(vh - rt) + 16); return true;
+    }
+    return false;
   }
   window.addEventListener('load', function () { podstranka(); setTimeout(podstranka, 350); setTimeout(podstranka, 1200); });   // písmo se může dotáhnout později
   window.addEventListener('resize', function () { clearTimeout(podstranka.t); podstranka.t = setTimeout(podstranka, 160); });

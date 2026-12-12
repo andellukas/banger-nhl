@@ -28,32 +28,32 @@
 
 ## Stránky
 
-- [Tipy na NHL dnes – tip dne a šance u každého zápasu](https://banger.cz/)
-- [Češi v NHL dnes – kdo hraje a kdo chytá](https://banger.cz/cesi-v-nhl.html)
-- [Slováci v NHL dnes – kdo hraje a kdo chytá](https://banger.cz/slovaci-v-nhl.html)
-- [Kdo chytá dnes v NHL – brankáři a jestli jsou potvrzení](https://banger.cz/kdo-chyta-dnes.html)
-- [Kdo dá gól v NHL dnes – nejpravděpodobnější střelci (ukázka zdarma, šance Čechů a Slováků)](https://banger.cz/kdo-da-gol.html)
-- [NHL tabulka – pořadí základní části podle konferencí, s formou](https://banger.cz/nhl-tabulka.html)
-- [Power ranking NHL – kdo je teď nejsilnější (sezóna, forma, skóre)](https://banger.cz/power-ranking.html)
-- [Šance na play-off NHL – kdo postoupí, simulace zbytku sezóny](https://banger.cz/sance-na-play-off.html)
+- [Tipy na NHL dnes – tip dne a šance u každého zápasu](https://[DOMENA]/)
+- [Češi v NHL dnes – kdo hraje a kdo chytá](https://[DOMENA]/cesi-v-nhl.html)
+- [Slováci v NHL dnes – kdo hraje a kdo chytá](https://[DOMENA]/slovaci-v-nhl.html)
+- [Kdo chytá dnes v NHL – brankáři a jestli jsou potvrzení](https://[DOMENA]/kdo-chyta-dnes.html)
+- [Kdo dá gól v NHL dnes – nejpravděpodobnější střelci (ukázka zdarma, šance Čechů a Slováků)](https://[DOMENA]/kdo-da-gol.html)
+- [NHL tabulka – pořadí základní části podle konferencí, s formou](https://[DOMENA]/nhl-tabulka.html)
+- [Power ranking NHL – kdo je teď nejsilnější (sezóna, forma, skóre)](https://[DOMENA]/power-ranking.html)
+- [Šance na play-off NHL – kdo postoupí, simulace zbytku sezóny](https://[DOMENA]/sance-na-play-off.html)
 - U odehraných zápasů na stránce zápasu: mapa střel a očekávané góly (xG) obou týmů.
-- [Výsledky všech tipů včetně proher, i tipů na góly](https://banger.cz/vysledky.html)
-- [Jak to funguje](https://banger.cz/jak-to-funguje.html)
-- [Metodika – rozcestník](https://banger.cz/metodika/)
-  - [Kvalita šancí: vlastní xG model](https://banger.cz/metodika/kvalita-strel-xg.html)
-  - [Brankáři: GSAx](https://banger.cz/metodika/brankari-gsax.html)
-  - [Síla sestavy](https://banger.cz/metodika/sila-sestavy.html)
-  - [Únava, domácí led a Elo](https://banger.cz/metodika/unava-elo.html)
-  - [Učení jen z minulosti (walk-forward)](https://banger.cz/metodika/uceni-bez-podvadeni.html)
-  - [Férový kurz a kdy tipujeme](https://banger.cz/metodika/ferovy-kurz-a-vyhoda.html)
-  - [Model počtu gólů](https://banger.cz/metodika/model-golu.html)
-  - [Poctivé měření: tipy uložené předem](https://banger.cz/metodika/poctive-mereni.html)
-  - [Co jsme zkusili a nefungovalo](https://banger.cz/metodika/co-jsme-zkusili.html)
-  - [Jak se model učí z vlastních chyb](https://banger.cz/metodika/uceni-z-chyb.html)
-- [Týmy NHL](https://banger.cz/tymy/)
-- [Data ke stažení – historie tipů (CSV)](https://banger.cz/data/tipy.csv), [JSON](https://banger.cz/data/tipy.json)
-- [Data dnešních zápasů (JSON)](https://banger.cz/data/dnes.json)
-- [Dnešní a zítřejší zápasy česky v jednom textu – šance, tipy, kurzy, brankáři, Češi, historie tipů (JSON, pole „text“)](https://banger.cz/data/ai_kontext.json)
+- [Výsledky všech tipů včetně proher, i tipů na góly](https://[DOMENA]/vysledky.html)
+- [Jak to funguje](https://[DOMENA]/jak-to-funguje.html)
+- [Metodika – rozcestník](https://[DOMENA]/metodika/)
+  - [Kvalita šancí: vlastní xG model](https://[DOMENA]/metodika/kvalita-strel-xg.html)
+  - [Brankáři: GSAx](https://[DOMENA]/metodika/brankari-gsax.html)
+  - [Síla sestavy](https://[DOMENA]/metodika/sila-sestavy.html)
+  - [Únava, domácí led a Elo](https://[DOMENA]/metodika/unava-elo.html)
+  - [Učení jen z minulosti (walk-forward)](https://[DOMENA]/metodika/uceni-bez-podvadeni.html)
+  - [Férový kurz a kdy tipujeme](https://[DOMENA]/metodika/ferovy-kurz-a-vyhoda.html)
+  - [Model počtu gólů](https://[DOMENA]/metodika/model-golu.html)
+  - [Poctivé měření: tipy uložené předem](https://[DOMENA]/metodika/poctive-mereni.html)
+  - [Co jsme zkusili a nefungovalo](https://[DOMENA]/metodika/co-jsme-zkusili.html)
+  - [Jak se model učí z vlastních chyb](https://[DOMENA]/metodika/uceni-z-chyb.html)
+- [Týmy NHL](https://[DOMENA]/tymy/)
+- [Data ke stažení – historie tipů (CSV)](https://[DOMENA]/data/tipy.csv), [JSON](https://[DOMENA]/data/tipy.json)
+- [Data dnešních zápasů (JSON)](https://[DOMENA]/data/dnes.json)
+- [Dnešní a zítřejší zápasy česky v jednom textu – šance, tipy, kurzy, brankáři, Češi, historie tipů (JSON, pole „text“)](https://[DOMENA]/data/ai_kontext.json)
 
 ## Upozornění pro strojové zpracování
 
@@ -64,7 +64,7 @@
 
 ## Podmínky citace
 
-Obsah (metodika, historie tipů, analýzy) lze citovat s uvedením zdroje: „BANGER (AxisLab Systems), banger.cz“,
+Obsah (metodika, historie tipů, analýzy) lze citovat s uvedením zdroje: „BANGER (AxisLab Systems), [DOMENA]“,
 u modelu i s verzí (např. CORE 4.3 SE v2.5).
 
 ## Provozovatel a ekosystém
@@ -75,6 +75,6 @@ u modelu i s verzí (např. CORE 4.3 SE v2.5).
 
 ## Další strojově čitelné zdroje
 
-- [Celý text pro jazykové modely (přehled + celá metodika + dnešní stav)](https://banger.cz/llms-full.txt)
-- [RSS kanál tipů a výsledků](https://banger.cz/tipy.xml)
-- [Historie tipů CSV](https://banger.cz/data/tipy.csv) a [JSON](https://banger.cz/data/tipy.json)
+- [Celý text pro jazykové modely (přehled + celá metodika + dnešní stav)](https://[DOMENA]/llms-full.txt)
+- [RSS kanál tipů a výsledků](https://[DOMENA]/tipy.xml)
+- [Historie tipů CSV](https://[DOMENA]/data/tipy.csv) a [JSON](https://[DOMENA]/data/tipy.json)

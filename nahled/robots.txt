@@ -1,5 +1,5 @@
-# BANGER – banger.cz
-# Web je otevřený pro vyhledávače i AI asistenty. Přehled pro jazykové modely: https://banger.cz/llms.txt
+# BANGER – [DOMENA]
+# Web je otevřený pro vyhledávače i AI asistenty. Přehled pro jazykové modely: https://[DOMENA]/llms.txt
 
 User-agent: *
 Allow: /
@@ -47,4 +47,4 @@ Allow: /
 User-agent: CCBot
 Allow: /
 
-Sitemap: https://banger.cz/sitemap.xml
+Sitemap: https://[DOMENA]/sitemap.xml

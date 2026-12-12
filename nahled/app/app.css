@@ -434,3 +434,54 @@ h1,h2,h3,.lead-h,.hero .hl,.sec-h h2,.offer h2,.fakta b{letter-spacing:-.015em!i
 footer{display:none!important}
 .hdr .btn-app{display:none!important}
 #mujTym{appearance:none;-webkit-appearance:none;width:100%;min-height:56px;padding:0 44px 0 16px;border:1px solid var(--line);border-radius:16px;background:var(--surf) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%239db0bf' stroke-width='1.6' fill='none'../%3E%3C/svg%3E") no-repeat right 16px center;color:var(--text);font:inherit;font-size:16px}
+/* app-v0.70: spodní lišta plně neprůhledná – obsah pod ní není vidět */
+.tabbar{background:var(--bg)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border-top:1px solid var(--line)!important}
+/* app-v0.70 (kritika v9, 5. kolo) */
+#dny .gq{display:none!important}
+.tik small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+#nabidka .btn-gold{display:flex!important;width:100%;min-height:48px;border-radius:999px;justify-content:center}
+#podnadpis{display:block!important}
+/* ===== app-v0.71 (kritika R7) ===== */
+/* počítač a tablet: jeden sloupec 760 jako na webu, boční bloky pod obsahem */
+@media (min-width:720px){
+  #v-zapasy .dva-sl{display:block!important;max-width:760px!important;margin-inline:auto!important}
+  #v-zapasy .dva-sl>.bok{position:static!important;width:auto!important;margin-top:48px!important;display:flex!important;flex-direction:column;gap:32px}
+  /* řádek zápasu: čas | zápas | tip, sloupce pevné */
+  #dny .list>.m{display:grid!important;grid-template-columns:56px minmax(0,1fr) 168px!important;grid-template-areas:"t d s" ". x x"!important;column-gap:12px!important;align-items:center}
+  #dny .list>.m>.t{grid-area:t;white-space:nowrap}
+  #dny .list>.m>.duel-a{grid-area:d;min-width:0;display:block}
+  #dny .list>.m>.tip,#dny .list>.m>.ok,#dny .list>.m>.ko,#dny .list>.m>.fav{grid-area:s;justify-self:end;text-align:right;white-space:normal;font-size:14px!important;line-height:1.3;position:static!important}
+  #dny .list>.m>.x{grid-area:x}
+  #dny .list>.m .duel-a>.duel{display:grid!important;grid-template-columns:minmax(0,1fr) 44px minmax(40px,96px) 44px minmax(0,1fr)!important;column-gap:8px!important;align-items:center;width:100%}
+  #dny .list>.m .duel-a>.duel .an{justify-self:end;text-align:right;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:flex;align-items:center;gap:8px;flex-direction:row}
+  #dny .list>.m .duel-a>.duel .hn{justify-self:start;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:flex;align-items:center;gap:8px}
+  #dny .list>.m .duel-a>.duel .ap{text-align:right}#dny .list>.m .duel-a>.duel .hp{text-align:left}
+  #dny .list>.m .duel-a>.duel .bar{width:100%!important;min-width:0!important}
+}
+@media (min-width:720px){
+  #dny .list>.m{grid-template-areas:"t d s"!important;row-gap:4px!important;padding-block:12px!important;min-height:56px}
+  #dny .list>.m:has(>.x){grid-template-areas:"t d s" ". x x"!important}
+  #dny .list>.m>*{margin-block:0!important;align-self:center}
+  #dny .list>.m .duel-a>.duel .pod{display:none!important}
+}
+@media (min-width:720px){
+  #dny .list>.m .duel-a>.duel .an{flex-direction:row-reverse!important;justify-content:flex-start}
+  #dny .list>.m .duel-a>.duel .hn{flex-direction:row-reverse!important;justify-content:flex-end}
+}
+@media (min-width:720px){
+  #dny .list>.m>.duel-a{display:flex!important;align-items:center}
+  #dny .list>.m>.duel-a>.duel{flex:1}
+  #dny .list>.m>.x{display:flex!important;gap:12px;font-size:13px;color:var(--sub);padding-left:0}
+}
+.vc-h .vc-nadpis{font-size:20px!important;font-weight:700!important;color:var(--text)!important;letter-spacing:0!important;text-transform:none!important;margin:0!important}
+.vc-h .souc{font-weight:500!important;letter-spacing:0!important}
+@media (min-width:1000px){.hdr .wrap.top{max-width:760px!important;margin-inline:auto!important;padding-inline:0!important}}
+@media (max-width:719px){#dny .list>article.m>span.mp,#dny .list>article.m>span.mt{border:0!important;background:none!important;padding:0!important;margin:0!important;box-shadow:none!important;border-radius:0!important;min-height:0!important}}
+html body .vc-h h2.vc-nadpis.k{font-size:20px!important;font-weight:700!important;color:var(--text)!important;letter-spacing:0!important;text-transform:none!important}
+
+/* app-v0.73: mezery bloků pod seznamem – mobil 24, od 720 px 48 */
+#v-zapasy .bok>*:not([hidden]){margin-top:24px!important;margin-bottom:0!important}
+@media (min-width:720px){#v-zapasy .dva-sl>.bok{gap:0!important}#v-zapasy .bok>*:not([hidden]){margin-top:48px!important}#v-zapasy .dva-sl>.bok{margin-top:0!important}}
+#v-zapasy .lead-p{margin-bottom:0}
+#v-zapasy #hero{margin-top:24px!important}
+@media (max-width:719px) and (max-height:700px){#v-zapasy #hero{margin-top:16px!important}}

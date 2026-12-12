@@ -28,32 +28,32 @@
 
 ## Stránky
 
-- [Tipy na NHL dnes – tip dne a šance u každého zápasu](https://banger.cz/)
-- [Češi v NHL dnes – kdo hraje a kdo chytá](https://banger.cz/cesi-v-nhl.html)
-- [Slováci v NHL dnes – kdo hraje a kdo chytá](https://banger.cz/slovaci-v-nhl.html)
-- [Kdo chytá dnes v NHL – brankáři a jestli jsou potvrzení](https://banger.cz/kdo-chyta-dnes.html)
-- [Kdo dá gól v NHL dnes – nejpravděpodobnější střelci (ukázka zdarma, šance Čechů a Slováků)](https://banger.cz/kdo-da-gol.html)
-- [NHL tabulka – pořadí základní části podle konferencí, s formou](https://banger.cz/nhl-tabulka.html)
-- [Power ranking NHL – kdo je teď nejsilnější (sezóna, forma, skóre)](https://banger.cz/power-ranking.html)
-- [Šance na play-off NHL – kdo postoupí, simulace zbytku sezóny](https://banger.cz/sance-na-play-off.html)
+- [Tipy na NHL dnes – tip dne a šance u každého zápasu](https://[DOMENA]/)
+- [Češi v NHL dnes – kdo hraje a kdo chytá](https://[DOMENA]/cesi-v-nhl.html)
+- [Slováci v NHL dnes – kdo hraje a kdo chytá](https://[DOMENA]/slovaci-v-nhl.html)
+- [Kdo chytá dnes v NHL – brankáři a jestli jsou potvrzení](https://[DOMENA]/kdo-chyta-dnes.html)
+- [Kdo dá gól v NHL dnes – nejpravděpodobnější střelci (ukázka zdarma, šance Čechů a Slováků)](https://[DOMENA]/kdo-da-gol.html)
+- [NHL tabulka – pořadí základní části podle konferencí, s formou](https://[DOMENA]/nhl-tabulka.html)
+- [Power ranking NHL – kdo je teď nejsilnější (sezóna, forma, skóre)](https://[DOMENA]/power-ranking.html)
+- [Šance na play-off NHL – kdo postoupí, simulace zbytku sezóny](https://[DOMENA]/sance-na-play-off.html)
 - U odehraných zápasů na stránce zápasu: mapa střel a očekávané góly (xG) obou týmů.
-- [Výsledky všech tipů včetně proher, i tipů na góly](https://banger.cz/vysledky.html)
-- [Jak to funguje](https://banger.cz/jak-to-funguje.html)
-- [Metodika – rozcestník](https://banger.cz/metodika/)
-  - [Kvalita šancí: vlastní xG model](https://banger.cz/metodika/kvalita-strel-xg.html)
-  - [Brankáři: GSAx](https://banger.cz/metodika/brankari-gsax.html)
-  - [Síla sestavy](https://banger.cz/metodika/sila-sestavy.html)
-  - [Únava, domácí led a Elo](https://banger.cz/metodika/unava-elo.html)
-  - [Učení jen z minulosti (walk-forward)](https://banger.cz/metodika/uceni-bez-podvadeni.html)
-  - [Férový kurz a kdy tipujeme](https://banger.cz/metodika/ferovy-kurz-a-vyhoda.html)
-  - [Model počtu gólů](https://banger.cz/metodika/model-golu.html)
-  - [Poctivé měření: tipy uložené předem](https://banger.cz/metodika/poctive-mereni.html)
-  - [Co jsme zkusili a nefungovalo](https://banger.cz/metodika/co-jsme-zkusili.html)
-  - [Jak se model učí z vlastních chyb](https://banger.cz/metodika/uceni-z-chyb.html)
-- [Týmy NHL](https://banger.cz/tymy/)
-- [Data ke stažení – historie tipů (CSV)](https://banger.cz/data/tipy.csv), [JSON](https://banger.cz/data/tipy.json)
-- [Data dnešních zápasů (JSON)](https://banger.cz/data/dnes.json)
-- [Dnešní a zítřejší zápasy česky v jednom textu – šance, tipy, kurzy, brankáři, Češi, historie tipů (JSON, pole „text“)](https://banger.cz/data/ai_kontext.json)
+- [Výsledky všech tipů včetně proher, i tipů na góly](https://[DOMENA]/vysledky.html)
+- [Jak to funguje](https://[DOMENA]/jak-to-funguje.html)
+- [Metodika – rozcestník](https://[DOMENA]/metodika/)
+  - [Kvalita šancí: vlastní xG model](https://[DOMENA]/metodika/kvalita-strel-xg.html)
+  - [Brankáři: GSAx](https://[DOMENA]/metodika/brankari-gsax.html)
+  - [Síla sestavy](https://[DOMENA]/metodika/sila-sestavy.html)
+  - [Únava, domácí led a Elo](https://[DOMENA]/metodika/unava-elo.html)
+  - [Učení jen z minulosti (walk-forward)](https://[DOMENA]/metodika/uceni-bez-podvadeni.html)
+  - [Férový kurz a kdy tipujeme](https://[DOMENA]/metodika/ferovy-kurz-a-vyhoda.html)
+  - [Model počtu gólů](https://[DOMENA]/metodika/model-golu.html)
+  - [Poctivé měření: tipy uložené předem](https://[DOMENA]/metodika/poctive-mereni.html)
+  - [Co jsme zkusili a nefungovalo](https://[DOMENA]/metodika/co-jsme-zkusili.html)
+  - [Jak se model učí z vlastních chyb](https://[DOMENA]/metodika/uceni-z-chyb.html)
+- [Týmy NHL](https://[DOMENA]/tymy/)
+- [Data ke stažení – historie tipů (CSV)](https://[DOMENA]/data/tipy.csv), [JSON](https://[DOMENA]/data/tipy.json)
+- [Data dnešních zápasů (JSON)](https://[DOMENA]/data/dnes.json)
+- [Dnešní a zítřejší zápasy česky v jednom textu – šance, tipy, kurzy, brankáři, Češi, historie tipů (JSON, pole „text“)](https://[DOMENA]/data/ai_kontext.json)
 
 ## Upozornění pro strojové zpracování
 
@@ -64,7 +64,7 @@
 
 ## Podmínky citace
 
-Obsah (metodika, historie tipů, analýzy) lze citovat s uvedením zdroje: „BANGER (AxisLab Systems), banger.cz“,
+Obsah (metodika, historie tipů, analýzy) lze citovat s uvedením zdroje: „BANGER (AxisLab Systems), [DOMENA]“,
 u modelu i s verzí (např. CORE 4.3 SE v2.5).
 
 ## Provozovatel a ekosystém
@@ -75,16 +75,16 @@ u modelu i s verzí (např. CORE 4.3 SE v2.5).
 
 ## Další strojově čitelné zdroje
 
-- [Celý text pro jazykové modely (přehled + celá metodika + dnešní stav)](https://banger.cz/llms-full.txt)
-- [RSS kanál tipů a výsledků](https://banger.cz/tipy.xml)
-- [Historie tipů CSV](https://banger.cz/data/tipy.csv) a [JSON](https://banger.cz/data/tipy.json)
+- [Celý text pro jazykové modely (přehled + celá metodika + dnešní stav)](https://[DOMENA]/llms-full.txt)
+- [RSS kanál tipů a výsledků](https://[DOMENA]/tipy.xml)
+- [Historie tipů CSV](https://[DOMENA]/data/tipy.csv) a [JSON](https://[DOMENA]/data/tipy.json)
 
 
 # Celá metodika
 
 
 ## Kvalita šancí: vlastní xG model
-Zdroj: https://banger.cz/metodika/kvalita-strel-xg.html
+Zdroj: https://[DOMENA]/metodika/kvalita-strel-xg.html
 
 Každou střelu v NHL od roku 2019 ohodnotíme pravděpodobností, že z ní padne gól. Tak poznáme tým, který si vytváří šance, i když zrovna nedává góly.
 
@@ -96,7 +96,7 @@ Proč: Góly jsou v hokeji hodně náhodné. Tým může tři zápasy prohrát a
 Jednoduše: Nepočítáme jen góly, ale i to, jak dobré šance si tým vytváří. Tým, který má hodně šancí, začne dřív nebo později vyhrávat, i když mu to zrovna nepadá.
 
 ## Brankáři: góly chycené navíc (GSAx)
-Zdroj: https://banger.cz/metodika/brankari-gsax.html
+Zdroj: https://[DOMENA]/metodika/brankari-gsax.html
 
 U každého brankáře počítáme, kolik gólů chytil navíc oproti tomu, kolik by podle kvality střel chytil průměrný brankář. A sledujeme, kdo dnes opravdu chytá.
 
@@ -109,7 +109,7 @@ Proč: Brankář je v hokeji nejdůležitější hráč na ledě. Když místo j
 Jednoduše: Brankář umí zápas vyhrát sám. Sledujeme, jak dobře který brankář chytá a kdo dnes opravdu stojí v bráně. Když chytá náhradník, šance týmu přepočítáme.
 
 ## Síla sestavy: kdo opravdu nastoupí
-Zdroj: https://banger.cz/metodika/sila-sestavy.html
+Zdroj: https://[DOMENA]/metodika/sila-sestavy.html
 
 Model zná dnešní sestavu a hodnotu každého hráče z jeho vlastních šancí. Když chybí opora, šance týmu se hned přepočítá.
 
@@ -121,7 +121,7 @@ Proč: Tým bez svého nejlepšího útočníka nebo obránce není stejný tým
 Jednoduše: Když týmu chybí nejlepší hráč, je slabší. Díváme se, kdo dnes opravdu nastoupí, a podle toho šanci upravíme.
 
 ## Únava, domácí led a Elo
-Zdroj: https://banger.cz/metodika/unava-elo.html
+Zdroj: https://[DOMENA]/metodika/unava-elo.html
 
 Druhý zápas za dva dny, cestování a domácí prostředí mění šance. Elo hodnocení k tomu přidává dlouhodobou formu týmu.
 
@@ -133,7 +133,7 @@ Proč: Unavený tým na cizím ledě prohrává častěji, než by odpovídalo j
 Jednoduše: Tým, který hrál včera a cestoval, bývá unavený. Doma se hraje líp. A dlouhodobá forma týmu taky něco říká. Tohle všechno do šance započítáme.
 
 ## Učení jen z minulosti (walk-forward)
-Zdroj: https://banger.cz/metodika/uceni-bez-podvadeni.html
+Zdroj: https://[DOMENA]/metodika/uceni-bez-podvadeni.html
 
 Model se nikdy neučí z budoucnosti. Každý zápas v testu předpovídáme jen z toho, co bylo známo před ním. Proto čísla z testů odpovídají skutečnosti.
 
@@ -145,7 +145,7 @@ Proč: Nejčastější chyba tipovacích modelů je, že se nevědomky učí z b
 Jednoduše: Náš výpočet jsme vyzkoušeli na tisících starých zápasů a nikdy nesměl „nahlížet do budoucnosti“. Proto čísla z testů nejsou přikrášlená.
 
 ## Férový kurz a kdy tipujeme
-Zdroj: https://banger.cz/metodika/ferovy-kurz-a-vyhoda.html
+Zdroj: https://[DOMENA]/metodika/ferovy-kurz-a-vyhoda.html
 
 Ze šance spočítáme férový kurz, tedy kurz bez marže sázkovky. Tip dáme jen tam, kde sázkovka nabízí výrazně víc. Proto u většiny zápasů tip není.
 
@@ -157,7 +157,7 @@ Proč: Sázkovky jsou na hokej velmi přesné. Vydělat se dá jen tam, kde se s
 Jednoduše: Spočítáme, jaký kurz by byl férový. Když sázkovka nabízí víc, sázka se vyplatí a dáme tip. Když ne, tip nedáme. Proto netipujeme každý zápas.
 
 ## Model počtu gólů
-Zdroj: https://banger.cz/metodika/model-golu.html
+Zdroj: https://[DOMENA]/metodika/model-golu.html
 
 Pro sázky na víc nebo méně gólů máme samostatný model. Počítá, kolik gólů dá každý tým, a z toho šanci na víc než 5,5 a 6,5 gólu.
 
@@ -168,7 +168,7 @@ Proč: Sázka na góly je v Česku velmi oblíbená a sázkovky ji oceňují mé
 Jednoduše: Zvlášť počítáme, kolik gólů v zápase padne. Z toho poznáš, jestli vsadit na víc, nebo na méně gólů.
 
 ## Poctivé měření: tipy uložené předem
-Zdroj: https://banger.cz/metodika/poctive-mereni.html
+Zdroj: https://[DOMENA]/metodika/poctive-mereni.html
 
 Každý tip se uloží před zápasem i s časem a kurzem a dostane kontrolní kód. Nejde ho dodatečně změnit ani smazat. Ukazujeme všechny tipy, i ty, které nevyšly.
 
@@ -181,7 +181,7 @@ Proč: Většina tipařů ukazuje jen výhry. Bez úplné historie se nedá pozn
 Jednoduše: Každý tip uložíme ještě před zápasem a už ho nejde změnit. Ukazujeme všechny, i ty, které nevyšly. Nic neschováváme.
 
 ## Co jsme zkusili a nefungovalo
-Zdroj: https://banger.cz/metodika/co-jsme-zkusili.html
+Zdroj: https://[DOMENA]/metodika/co-jsme-zkusili.html
 
 Každý nápad testujeme na historii. Když nezlepší přesnost, do modelu nejde. Tady je seznam, i s tím, co nevyšlo.
 
@@ -197,7 +197,7 @@ Proč: Ukazujeme i slepé uličky, protože každý může zkontrolovat, že nic
 Jednoduše: Ne každý nápad funguje. Co nezlepšilo tipy, jsme vyhodili. Tady je seznam, ať vidíš, že to bereme vážně.
 
 ## Jak se model učí z vlastních chyb
-Zdroj: https://banger.cz/metodika/uceni-z-chyb.html
+Zdroj: https://[DOMENA]/metodika/uceni-z-chyb.html
 
 Každé ráno porovnáme včerejší tipy s výsledky a zapíšeme, kde se model spletl. Model se ale sám nepřepisuje – změnu musí potvrdit test a lidé.
 
@@ -213,29 +213,29 @@ Jednoduše: Každý den se díváme, kde jsme se spletli. Model ale neměníme n
 
 # Dnešní stav
 
-Stav dat: 12. 12. 2026 01:40 (český čas). Model CORE 4.3 SE v2.5. Časy zápasů jsou v českém čase.
+Stav dat: 12. 12. 2026 03:22 (český čas). Model CORE 4.3 SE v2.5. Časy zápasů jsou v českém čase.
 Šance = odhad modelu, že tým vyhraje (včetně prodloužení a nájezdů). Tip = model vidí výhodu proti kurzu sázkovek; „vyplatí se od kurzu X“ = sázka má smysl jen při kurzu aspoň X. Bez tipu = model nevidí výhodnou sázku.
 
 == Zápasy dnes (11. 12. 2026, hokejový večer) ==
-- New York Islanders (hosté) – Carolina Hurricanes (domácí), začátek Hraje se. Zápas už se hraje, výsledek ještě nemáme. Šance: Carolina 83 %, NY Islanders 17 %. Kurz sázkovek (DraftKings): Carolina 1,25, NY Islanders 4,10. Bez tipu (favorit Carolina 83 %). Brankáři: Carolina Pyotr Kochetkov (podle posledního zápasu), NY Islanders Semyon Varlamov (potvrzený). Češi: Palát (NY Islanders). Tip uložen 12. 12. 00:43, kontrolní kód 94cdb53699ac9e2a, detail https://banger.cz/zapas/2026-12-11-ny-islanders-carolina.html
-- New York Rangers (hosté) – Detroit Red Wings (domácí), začátek Hraje se. Zápas už se hraje, výsledek ještě nemáme. Šance: Detroit 51 %, NY Rangers 49 %. Kurz sázkovek (DraftKings): Detroit 1,77, NY Rangers 2,10. Bez tipu (favorit Detroit 51 %). Brankáři: Detroit Daniil Tarasov (potvrzený), NY Rangers Joonas Korpisalo (potvrzený). Tip uložen 12. 12. 00:43, kontrolní kód cdfd1d80265930e5, detail https://banger.cz/zapas/2026-12-11-ny-rangers-detroit.html
-- Calgary Flames (hosté) – Philadelphia Flyers (domácí), začátek Hraje se. Zápas už se hraje, výsledek ještě nemáme. Šance: Philadelphia 74 %, Calgary 26 %. Kurz sázkovek (DraftKings): Philadelphia 1,49, Calgary 2,70. TIP: Vsaď na tým Philadelphia, vyplatí se od kurzu 1,36. Brankáři: Philadelphia Joseph Woll (potvrzený), Calgary Devin Cooley (potvrzený). Češi: Klapka (Calgary), Jiříček (Philadelphia). Tip uložen 12. 12. 00:43, kontrolní kód 2921f14c04445968, detail https://banger.cz/zapas/2026-12-11-calgary-philadelphia.html
-- Los Angeles Kings (hosté) – San Jose Sharks (domácí), začátek v noci 4:00. Šance: San Jose 43 %, Los Angeles 57 %. Kurz sázkovek (DraftKings): San Jose 2,14, Los Angeles 1,74. Bez tipu (favorit Los Angeles 57 %). Brankáři: San Jose Alex Nedeljkovic (potvrzený), Los Angeles Darcy Kuemper (potvrzený). Tip uložen 12. 12. 00:43, kontrolní kód e7f2da5a048ea123, detail https://banger.cz/zapas/2026-12-11-los-angeles-san-jose.html
+- New York Islanders (hosté) – Carolina Hurricanes (domácí), začátek Hraje se. Zápas už se hraje, výsledek ještě nemáme. Šance: Carolina 83 %, NY Islanders 17 %. Kurz sázkovek (DraftKings): Carolina 1,25, NY Islanders 4,10. Bez tipu (favorit Carolina 83 %). Brankáři: Carolina Pyotr Kochetkov (podle posledního zápasu), NY Islanders Semyon Varlamov (potvrzený). Češi: Palát (NY Islanders). Tip uložen 12. 12. 00:43, kontrolní kód 94cdb53699ac9e2a, detail https://[DOMENA]/zapas/2026-12-11-ny-islanders-carolina.html
+- New York Rangers (hosté) – Detroit Red Wings (domácí), začátek Hraje se. Zápas už se hraje, výsledek ještě nemáme. Šance: Detroit 51 %, NY Rangers 49 %. Kurz sázkovek (DraftKings): Detroit 1,77, NY Rangers 2,10. Bez tipu (favorit Detroit 51 %). Brankáři: Detroit Daniil Tarasov (potvrzený), NY Rangers Joonas Korpisalo (potvrzený). Tip uložen 12. 12. 00:43, kontrolní kód cdfd1d80265930e5, detail https://[DOMENA]/zapas/2026-12-11-ny-rangers-detroit.html
+- Calgary Flames (hosté) – Philadelphia Flyers (domácí), začátek Hraje se. Zápas už se hraje, výsledek ještě nemáme. Šance: Philadelphia 74 %, Calgary 26 %. Kurz sázkovek (DraftKings): Philadelphia 1,49, Calgary 2,70. TIP: Vsaď na tým Philadelphia, vyplatí se od kurzu 1,36. Brankáři: Philadelphia Joseph Woll (potvrzený), Calgary Devin Cooley (potvrzený). Češi: Klapka (Calgary), Jiříček (Philadelphia). Tip uložen 12. 12. 00:43, kontrolní kód 2921f14c04445968, detail https://[DOMENA]/zapas/2026-12-11-calgary-philadelphia.html
+- Los Angeles Kings (hosté) – San Jose Sharks (domácí), začátek v noci 4:00. Šance: San Jose 43 %, Los Angeles 57 %. Kurz sázkovek (DraftKings): San Jose 2,14, Los Angeles 1,74. Bez tipu (favorit Los Angeles 57 %). Brankáři: San Jose Alex Nedeljkovic (potvrzený), Los Angeles Darcy Kuemper (potvrzený). Tip uložen 12. 12. 00:43, kontrolní kód e7f2da5a048ea123, detail https://[DOMENA]/zapas/2026-12-11-los-angeles-san-jose.html
 
 == Zápasy zítra (12. 12. 2026, hokejový večer) ==
-- New Jersey Devils (hosté) – Boston Bruins (domácí), začátek 19:00. Šance: Boston 40 %, New Jersey 60 %. Kurz sázkovek (DraftKings): Boston 2,24, New Jersey 1,68. Bez tipu (favorit New Jersey 60 %). Brankáři: Boston Michael DiPietro (podle posledního zápasu), New Jersey Connor Hellebuyck (podle posledního zápasu). Češi: Zacha (Boston). Tip uložen 12. 12. 00:43, kontrolní kód a9cda939def7f94c, detail https://banger.cz/zapas/2026-12-12-new-jersey-boston.html
-- Montréal Canadiens (hosté) – Columbus Blue Jackets (domácí), začátek 19:00. Šance: Columbus 43 %, Montréal 57 %. Kurz sázkovek (DraftKings): Columbus 2,05, Montréal 1,80. Bez tipu (favorit Montréal 57 %). Brankáři: Columbus Jet Greaves (podle posledního zápasu), Montréal Jacob Fowler (podle posledního zápasu). Tip uložen 12. 12. 00:43, kontrolní kód 6a7e196cdf323e30, detail https://banger.cz/zapas/2026-12-12-montreal-columbus.html
-- Winnipeg Jets (hosté) – Minnesota Wild (domácí), začátek 21:30. Šance: Minnesota 71 %, Winnipeg 29 %. Kurz sázkovek (DraftKings): Minnesota 1,50, Winnipeg 2,64. TIP: Vsaď na tým Minnesota, vyplatí se od kurzu 1,42. Brankáři: Minnesota Filip Gustavsson (podle posledního zápasu), Winnipeg Nico Daws (podle posledního zápasu). Češi: Špaček (Minnesota). Tip uložen 12. 12. 00:43, kontrolní kód aa4b020c4d2dc427, detail https://banger.cz/zapas/2026-12-12-winnipeg-minnesota.html
-- Pittsburgh Penguins (hosté) – Tampa Bay Lightning (domácí), začátek 21:30. Šance: Tampa Bay 59 %, Pittsburgh 41 %. Kurz sázkovek (DraftKings): Tampa Bay 1,65, Pittsburgh 2,30. Bez tipu (favorit Tampa Bay 59 %). Brankáři: Tampa Bay Andrei Vasilevskiy (podle posledního zápasu), Pittsburgh Arturs Silovs (podle posledního zápasu). Tip uložen 12. 12. 00:43, kontrolní kód cf398aa6c0eb0c59, detail https://banger.cz/zapas/2026-12-12-pittsburgh-tampa-bay.html
-- Anaheim Ducks (hosté) – Buffalo Sabres (domácí), začátek v noci 1:00. Šance: Buffalo 53 %, Anaheim 47 %. Kurz sázkovek (DraftKings): Buffalo 1,74, Anaheim 2,14. Bez tipu (favorit Buffalo 53 %). Brankáři: Buffalo Colten Ellis (podle posledního zápasu), Anaheim Ville Husso (podle posledního zápasu). Češi: Kulich (Buffalo). Tip uložen 12. 12. 00:43, kontrolní kód 0e62aa9dddb76c65, detail https://banger.cz/zapas/2026-12-12-anaheim-buffalo.html
-- Utah Mammoth (hosté) – Chicago Blackhawks (domácí), začátek v noci 1:00. Šance: Chicago 31 %, Utah 69 %. Kurz sázkovek (DraftKings): Chicago 2,70, Utah 1,49. Bez tipu (favorit Utah 69 %). Brankáři: Chicago Drew Commesso (podle posledního zápasu), Utah Karel Vejmelka (podle posledního zápasu). Češi: Vejmelka (Utah, brankář). Tip uložen 12. 12. 00:43, kontrolní kód ca0765c833a890cc, detail https://banger.cz/zapas/2026-12-12-utah-chicago.html
-- Florida Panthers (hosté) – Detroit Red Wings (domácí), začátek v noci 1:00. Šance: Detroit 42 %, Florida 58 %. Kurz sázkovek (DraftKings): Detroit 2,60, Florida 1,52. TIP: Vsaď na tým Detroit (outsider), vyplatí se od kurzu 2,38. Brankáři: Detroit Daniil Tarasov (podle posledního zápasu), Florida Jacob Markstrom (podle posledního zápasu). Tip uložen 12. 12. 00:43, kontrolní kód e2037fe6b6e80316, detail https://banger.cz/zapas/2026-12-12-florida-detroit.html
-- Edmonton Oilers (hosté) – Ottawa Senators (domácí), začátek v noci 1:00. Šance: Ottawa 58 %, Edmonton 42 %. Kurz sázkovek (DraftKings): Ottawa 1,74, Edmonton 2,14. Bez tipu (favorit Ottawa 58 %). Brankáři: Ottawa Linus Ullmark (podle posledního zápasu), Edmonton Tristan Jarry (podle posledního zápasu). Tip uložen 12. 12. 00:43, kontrolní kód dd4fd0413c68dc82, detail https://banger.cz/zapas/2026-12-12-edmonton-ottawa.html
-- Vegas Golden Knights (hosté) – Toronto Maple Leafs (domácí), začátek v noci 1:00. Šance: Toronto 43 %, Vegas 57 %. Kurz sázkovek (DraftKings): Toronto 2,30, Vegas 1,65. Bez tipu (favorit Vegas 57 %). Brankáři: Toronto Sergei Bobrovsky (podle posledního zápasu), Vegas Carter Hart (podle posledního zápasu). Češi: Hertl (Vegas). Tip uložen 12. 12. 00:43, kontrolní kód aee2d55b10c84e80, detail https://banger.cz/zapas/2026-12-12-vegas-toronto.html
-- St. Louis Blues (hosté) – Dallas Stars (domácí), začátek v noci 2:00. Šance: Dallas 62 %, St. Louis 38 %. Kurz sázkovek (DraftKings): Dallas 1,54, St. Louis 2,54. Bez tipu (favorit Dallas 62 %). Brankáři: Dallas Jake Oettinger (podle posledního zápasu), St. Louis Joel Hofer (podle posledního zápasu). Tip uložen 12. 12. 00:43, kontrolní kód 18ad0a1bc712721b, detail https://banger.cz/zapas/2026-12-12-st-louis-dallas.html
-- Washington Capitals (hosté) – Colorado Avalanche (domácí), začátek v noci 3:00. Šance: Colorado 51 %, Washington 49 %. Kurz sázkovek (DraftKings): Colorado 1,65, Washington 2,30. TIP: Vsaď na tým Washington (outsider), vyplatí se od kurzu 2,03. (Tip dne) Brankáři: Colorado Ilya Nabokov (podle posledního zápasu), Washington Logan Thompson (podle posledního zápasu). Tip uložen 12. 12. 00:43, kontrolní kód e6d85e4345a8f43f, detail https://banger.cz/zapas/2026-12-12-washington-colorado.html
-- Vancouver Canucks (hosté) – Los Angeles Kings (domácí), začátek v noci 4:00. Šance: Los Angeles 78 %, Vancouver 22 %. Kurz sázkovek (DraftKings): Los Angeles 1,38, Vancouver 3,15. TIP: Vsaď na tým Los Angeles, vyplatí se od kurzu 1,29. Brankáři: Los Angeles Darcy Kuemper (podle posledního zápasu), Vancouver Leevi Meriläinen (podle posledního zápasu). Češi: Hronek (Vancouver). Tip uložen 12. 12. 00:43, kontrolní kód 92ac06b5e5ef47c1, detail https://banger.cz/zapas/2026-12-12-vancouver-los-angeles.html
-- Nashville Predators (hosté) – Seattle Kraken (domácí), začátek v noci 4:00. Šance: Seattle 37 %, Nashville 63 %. Kurz sázkovek (DraftKings): Seattle 2,24, Nashville 1,68. TIP: Vsaď na tým Nashville, vyplatí se od kurzu 1,59. Brankáři: Seattle Joey Daccord (podle posledního zápasu), Nashville Juuse Saros (podle posledního zápasu). Tip uložen 12. 12. 00:43, kontrolní kód 9399c6a8c83a4f9c, detail https://banger.cz/zapas/2026-12-12-nashville-seattle.html
+- New Jersey Devils (hosté) – Boston Bruins (domácí), začátek 19:00. Šance: Boston 40 %, New Jersey 60 %. Kurz sázkovek (DraftKings): Boston 2,24, New Jersey 1,68. Bez tipu (favorit New Jersey 60 %). Brankáři: Boston Michael DiPietro (podle posledního zápasu), New Jersey Connor Hellebuyck (podle posledního zápasu). Češi: Zacha (Boston). Tip uložen 12. 12. 00:43, kontrolní kód a9cda939def7f94c, detail https://[DOMENA]/zapas/2026-12-12-new-jersey-boston.html
+- Montréal Canadiens (hosté) – Columbus Blue Jackets (domácí), začátek 19:00. Šance: Columbus 43 %, Montréal 57 %. Kurz sázkovek (DraftKings): Columbus 2,05, Montréal 1,80. Bez tipu (favorit Montréal 57 %). Brankáři: Columbus Jet Greaves (podle posledního zápasu), Montréal Jacob Fowler (podle posledního zápasu). Tip uložen 12. 12. 00:43, kontrolní kód 6a7e196cdf323e30, detail https://[DOMENA]/zapas/2026-12-12-montreal-columbus.html
+- Winnipeg Jets (hosté) – Minnesota Wild (domácí), začátek 21:30. Šance: Minnesota 71 %, Winnipeg 29 %. Kurz sázkovek (DraftKings): Minnesota 1,50, Winnipeg 2,64. TIP: Vsaď na tým Minnesota, vyplatí se od kurzu 1,42. Brankáři: Minnesota Filip Gustavsson (podle posledního zápasu), Winnipeg Nico Daws (podle posledního zápasu). Češi: Špaček (Minnesota). Tip uložen 12. 12. 00:43, kontrolní kód aa4b020c4d2dc427, detail https://[DOMENA]/zapas/2026-12-12-winnipeg-minnesota.html
+- Pittsburgh Penguins (hosté) – Tampa Bay Lightning (domácí), začátek 21:30. Šance: Tampa Bay 59 %, Pittsburgh 41 %. Kurz sázkovek (DraftKings): Tampa Bay 1,65, Pittsburgh 2,30. Bez tipu (favorit Tampa Bay 59 %). Brankáři: Tampa Bay Andrei Vasilevskiy (podle posledního zápasu), Pittsburgh Arturs Silovs (podle posledního zápasu). Tip uložen 12. 12. 00:43, kontrolní kód cf398aa6c0eb0c59, detail https://[DOMENA]/zapas/2026-12-12-pittsburgh-tampa-bay.html
+- Anaheim Ducks (hosté) – Buffalo Sabres (domácí), začátek v noci 1:00. Šance: Buffalo 53 %, Anaheim 47 %. Kurz sázkovek (DraftKings): Buffalo 1,74, Anaheim 2,14. Bez tipu (favorit Buffalo 53 %). Brankáři: Buffalo Colten Ellis (podle posledního zápasu), Anaheim Ville Husso (podle posledního zápasu). Češi: Kulich (Buffalo). Tip uložen 12. 12. 00:43, kontrolní kód 0e62aa9dddb76c65, detail https://[DOMENA]/zapas/2026-12-12-anaheim-buffalo.html
+- Utah Mammoth (hosté) – Chicago Blackhawks (domácí), začátek v noci 1:00. Šance: Chicago 31 %, Utah 69 %. Kurz sázkovek (DraftKings): Chicago 2,70, Utah 1,49. Bez tipu (favorit Utah 69 %). Brankáři: Chicago Drew Commesso (podle posledního zápasu), Utah Karel Vejmelka (podle posledního zápasu). Češi: Vejmelka (Utah, brankář). Tip uložen 12. 12. 00:43, kontrolní kód ca0765c833a890cc, detail https://[DOMENA]/zapas/2026-12-12-utah-chicago.html
+- Florida Panthers (hosté) – Detroit Red Wings (domácí), začátek v noci 1:00. Šance: Detroit 42 %, Florida 58 %. Kurz sázkovek (DraftKings): Detroit 2,60, Florida 1,52. TIP: Vsaď na tým Detroit (outsider), vyplatí se od kurzu 2,38. Brankáři: Detroit Daniil Tarasov (podle posledního zápasu), Florida Jacob Markstrom (podle posledního zápasu). Tip uložen 12. 12. 00:43, kontrolní kód e2037fe6b6e80316, detail https://[DOMENA]/zapas/2026-12-12-florida-detroit.html
+- Edmonton Oilers (hosté) – Ottawa Senators (domácí), začátek v noci 1:00. Šance: Ottawa 58 %, Edmonton 42 %. Kurz sázkovek (DraftKings): Ottawa 1,74, Edmonton 2,14. Bez tipu (favorit Ottawa 58 %). Brankáři: Ottawa Linus Ullmark (podle posledního zápasu), Edmonton Tristan Jarry (podle posledního zápasu). Tip uložen 12. 12. 00:43, kontrolní kód dd4fd0413c68dc82, detail https://[DOMENA]/zapas/2026-12-12-edmonton-ottawa.html
+- Vegas Golden Knights (hosté) – Toronto Maple Leafs (domácí), začátek v noci 1:00. Šance: Toronto 43 %, Vegas 57 %. Kurz sázkovek (DraftKings): Toronto 2,30, Vegas 1,65. Bez tipu (favorit Vegas 57 %). Brankáři: Toronto Sergei Bobrovsky (podle posledního zápasu), Vegas Carter Hart (podle posledního zápasu). Češi: Hertl (Vegas). Tip uložen 12. 12. 00:43, kontrolní kód aee2d55b10c84e80, detail https://[DOMENA]/zapas/2026-12-12-vegas-toronto.html
+- St. Louis Blues (hosté) – Dallas Stars (domácí), začátek v noci 2:00. Šance: Dallas 62 %, St. Louis 38 %. Kurz sázkovek (DraftKings): Dallas 1,54, St. Louis 2,54. Bez tipu (favorit Dallas 62 %). Brankáři: Dallas Jake Oettinger (podle posledního zápasu), St. Louis Joel Hofer (podle posledního zápasu). Tip uložen 12. 12. 00:43, kontrolní kód 18ad0a1bc712721b, detail https://[DOMENA]/zapas/2026-12-12-st-louis-dallas.html
+- Washington Capitals (hosté) – Colorado Avalanche (domácí), začátek v noci 3:00. Šance: Colorado 51 %, Washington 49 %. Kurz sázkovek (DraftKings): Colorado 1,65, Washington 2,30. TIP: Vsaď na tým Washington (outsider), vyplatí se od kurzu 2,03. (Tip dne) Brankáři: Colorado Ilya Nabokov (podle posledního zápasu), Washington Logan Thompson (podle posledního zápasu). Tip uložen 12. 12. 00:43, kontrolní kód e6d85e4345a8f43f, detail https://[DOMENA]/zapas/2026-12-12-washington-colorado.html
+- Vancouver Canucks (hosté) – Los Angeles Kings (domácí), začátek v noci 4:00. Šance: Los Angeles 78 %, Vancouver 22 %. Kurz sázkovek (DraftKings): Los Angeles 1,38, Vancouver 3,15. TIP: Vsaď na tým Los Angeles, vyplatí se od kurzu 1,29. Brankáři: Los Angeles Darcy Kuemper (podle posledního zápasu), Vancouver Leevi Meriläinen (podle posledního zápasu). Češi: Hronek (Vancouver). Tip uložen 12. 12. 00:43, kontrolní kód 92ac06b5e5ef47c1, detail https://[DOMENA]/zapas/2026-12-12-vancouver-los-angeles.html
+- Nashville Predators (hosté) – Seattle Kraken (domácí), začátek v noci 4:00. Šance: Seattle 37 %, Nashville 63 %. Kurz sázkovek (DraftKings): Seattle 2,24, Nashville 1,68. TIP: Vsaď na tým Nashville, vyplatí se od kurzu 1,59. Brankáři: Seattle Joey Daccord (podle posledního zápasu), Nashville Juuse Saros (podle posledního zápasu). Tip uložen 12. 12. 00:43, kontrolní kód 9399c6a8c83a4f9c, detail https://[DOMENA]/zapas/2026-12-12-nashville-seattle.html
 
 == Historie živých tipů (uložených předem, od 6. 12. 2026): počet tipů 8, vyšlo 2, kdo sázel 100 Kč na každý: -480 Kč. Vzorek je zatím malý. ==
 - 10. 12.: Washington – Seattle 6:3, tip Washington VYŠEL.
