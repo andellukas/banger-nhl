@@ -4,7 +4,8 @@
 // Data: /data/dnes.json (generátor), účet a kredity: /api/*.php (server-v0.3).
 // Všechna data se vkládají přes textContent, nikdy jako HTML.
 'use strict';
-const VERZE = 'app-v0.98';   // app-v0.98: kritik 6 (Výsledky bez díry, Účet)
+const VERZE = 'app-v0.99';   // app-v0.99: box Tipu dne se nenafukuje (kritik 6)
+// app-v0.98:   // app-v0.98: kritik 6 (Výsledky bez díry, Účet)
 // app-v0.97:   // app-v0.97: čísla ze zpětného testu z /data/test.json (4a-5)
 // app-v0.96:   // app-v0.96: tmavé lišty prohlížeče (color-scheme), koncový bod grafu, texty na 1–2 plné řádky
 // app-v0.95:   // app-v0.95: opravy 4. kola kritika (garance bez zelené, 1řádkové texty, odkaz 44 px, šipka výběru)
@@ -122,7 +123,7 @@ function dorovnejObrazovku() {
   // app-v0.93 (Lukáš 12. 12. 10:59, fotka „špatná práce s místem“): volné místo se nedává do děr ani do nafouknutého boxu.
   // 1) mezery stažené na 16 px, 2) pod Tipem dne se ukáže tolik celých věcí, kolik se vejde (přepínač dnů, nadpis dne, řádky zápasů),
   // 3) první věc, která se nevejde celá, jde až pod spodní lištu, 4) malý zbytek (< 1 řádek) se rovnoměrně rozdělí do mezer a boxu.
-  const MEZ = 16, MEZ_MAX = 24, BOX_MAX = 24, DOLE = 12;   // app-v0.95 (kritik): mezera hlavička→nadpis nejvýš 24
+  const MEZ = 16, MEZ_MAX = 24, BOX_MAX = 16, DOLE = 12;   // app-v0.95 (kritik): mezera hlavička→nadpis nejvýš 24
   const hero = document.querySelector('#hero .hero'), nadpis = document.querySelector('#v-zapasy h1'), obal = document.querySelector('#v-zapasy');
   const prep = document.querySelector('#prepinac');
   const rady = prep ? [prep].concat([...document.querySelectorAll('#dny > *:not([hidden]) > *, #dny .m8')].filter((e, i, a) => a.indexOf(e) === i && !e.querySelector('.m8') && e.getBoundingClientRect().left >= -2 && e.getBoundingClientRect().left < innerWidth - 10)) : [];
@@ -153,7 +154,8 @@ function dorovnejObrazovku() {
   const nm = mezery.length, doMax = Math.min(volno / (nm + 1), MEZ_MAX - MEZ);
   mezery.forEach(([e, k]) => pridej(e, k, doMax)); volno -= doMax * nm;
   const box = Math.min(BOX_MAX, volno); pridej(hero, 'paddingTop', box / 2); pridej(hero, 'paddingBottom', box / 2); volno -= box;
-  if (volno > 0) { const b2 = Math.min(volno, 32); pridej(hero, 'paddingTop', b2 / 2); pridej(hero, 'paddingBottom', b2 / 2); }   // zbytek (do 1 řádku) zůstane nad lištou
+  if (volno > 0) { const mz = mezery.filter(([e]) => e !== obal), d = Math.min(volno / Math.max(1, mz.length), 12); mz.forEach(([e, k]) => pridej(e, k, d)); volno -= d * mz.length; }   // hlavička→nadpis nejvýš 24 (Lukáš 10:59)   // app-v0.99 kritik 6: zbytek rovnoměrně do mezer, box se nenafukuje
+  if (volno > 0) { const b2 = Math.min(volno, 12); pridej(hero, 'paddingTop', b2 / 2); pridej(hero, 'paddingBottom', b2 / 2); }
   // 3) první nevejdoucí věc až pod lištu (žádný useknutý řádek nad lištou)
   if (dalsi) { let t = dalsi; while (t.parentElement && t.parentElement.id !== 'dny' && t.parentElement.firstElementChild === t && t.parentElement !== document.body) t = t.parentElement;   // okraje se slévají → posunout celý blok
     if (t.parentElement && t.parentElement.id === 'dny' && t.parentElement.firstElementChild === t) t = t.parentElement.firstElementChild;

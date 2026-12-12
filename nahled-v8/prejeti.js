@@ -57,7 +57,7 @@
 /* v8-1.9: první obrazovka podstránek končí celým řádkem (kritik bod 5) – když spodní hrana usekne řádek,
    hlavní karta (.hk) se protáhne tak, aby useknutý řádek celý odjel pod hranu (celkem nejvýš o 150 px). */
 (function () {
-  var SEL = 'main .sek-h, main .rz, main .blok-s, main .vr, main .bz, main .fk, main .ot, main .d1, main .kr, main .br8, main .seg, main .vic-b, main .odk';
+  var SEL = 'main .sek-h, main .rz, main .blok-s, main .gar-k, main .vr, main .bz, main .fk, main .ot, main .d1, main .kr, main .br8, main .seg, main .vic-b, main .odk';
   function krok(k, vh) {
     var kb = k.getBoundingClientRect().bottom;
     var rr = [].slice.call(document.querySelectorAll(SEL)).filter(function (x) { return !k.contains(x) && x.getBoundingClientRect().top >= kb - 1; });
