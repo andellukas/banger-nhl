@@ -4,7 +4,11 @@
 // Data: /data/dnes.json (generátor), účet a kredity: /api/*.php (server-v0.3).
 // Všechna data se vkládají přes textContent, nikdy jako HTML.
 'use strict';
-const VERZE = 'app-v0.75';   // app-v0.70: vzhled v7 (web/DESIGN.md 1.1) + rytmus mezer první obrazovky (MEZ_MAX 24, zbytek do výšky boxu)
+const VERZE = 'app-v0.80';   // app-v0.80: vzhled v8 (Inter, barvy webu v8, prémiové erby F, tabule v Tipu dne)
+// app-v0.76:   // app-v0.76: nákup jen na webu – v nainstalované aplikaci (a v budoucí verzi pro obchody, ?obchod) se jen přihlašuje (Lukáš 12. 12. 8:45)
+const V_APLIKACI = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true || new URLSearchParams(location.search).has('obchod');
+const PRO_OBCHOD = new URLSearchParams(location.search).has('obchod');   // verze pro Google Play / App Store: bez odkazu na placení
+const WEB_NAKUP = location.origin + location.pathname.replace(/app\/?(index\.html)?$/, '') + 'app/#ucet';   // app-v0.70: vzhled v7 (web/DESIGN.md 1.1) + rytmus mezer první obrazovky (MEZ_MAX 24, zbytek do výšky boxu)
 const PRAHA = 'Europe/Prague';
 const $ = (s) => document.querySelector(s);
 const st = { historie: [], data: null, ja: null, nabidka: [], baliky: {}, produkty: [], platbyZapnute: false, uvitaci: 3, rezim: 'register', cil: null, zvyrazni: null, den: null, zpet: null, nakup: null };
@@ -175,10 +179,22 @@ window.addEventListener('resize', () => { clearTimeout(dorovnejObrazovku.t); dor
 // app-v0.75: druhá barva pro pruh erbu – když málo kontrastuje s hlavní (pod 2:1), bílá nebo tmavá (stejně jako web-gen-v8.4)
 function lum(c) { const f = (x) => (x <= 0.03928 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4); const v = [1, 3, 5].map((i) => f(parseInt(c.slice(i, i + 2), 16) / 255)); return 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2]; }
 function barva2(t, c) { const c2 = BARVY2[t] || '#0b1d2e'; try { const [a, b] = [lum(c), lum(c2)].sort((x, y) => y - x); if ((a + 0.05) / (b + 0.05) >= 2) return c2; return lum(c) > 0.35 ? '#0b1220' : 'rgba(255,255,255,.85)'; } catch (e) { return c2; } }
-function znakEl(t) {
-  const c = BARVY[t] || '#2e6f86', r = parseInt(c.slice(1, 3), 16), g = parseInt(c.slice(3, 5), 16), b = parseInt(c.slice(5, 7), 16);
-  const e = el('span', 'znak m' + ((0.299 * r + 0.587 * g + 0.114 * b) > 150 ? ' sv' : ''), t); e.style.setProperty('--c', c); e.style.setProperty('--c2', barva2(t, c)); e.setAttribute('aria-hidden', 'true'); return e;
+const ERB_F = {"ANA":["#9f4409","#ba561c","#853909"],"BOS":["#d99f2d","#f4b43a","#c58c07"],"BUF":["#104098","#2054b4","#002e85"],"CAR":["#b02a2d","#cc3d3d","#9b0f1b"],"CBJ":["#224879","#305b94","#113767"],"CGY":["#af2933","#cb3c43","#9a0d22"],"CHI":["#af2932","#cb3c42","#9a0d21"],"COL":["#742a41","#8e3a53","#611932"],"DAL":["#006847","#127e58","#015539"],"DET":["#b02a2d","#cc3d3d","#9b0f1b"],"EDM":["#aa3610","#c64822","#922801"],"FLA":["#af2933","#cb3c43","#9a0d22"],"LAK":["#474e51","#546369","#373e41"],"MIN":["#22523f","#2e6750","#0f4230"],"MTL":["#ac2530","#c83840","#97051f"],"NJD":["#b02a2d","#cc3d3d","#9b0f1b"],"NSH":["#d99f2d","#f4b43a","#c58c07"],"NYI":["#00539b","#1567b7","#00437f"],"NYR":["#0b3da1","#1c51be","#012d88"],"OTT":["#af2933","#cb3c43","#9a0d22"],"PHI":["#aa3611","#c64823","#922802"],"PIT":["#d99f2d","#f4b43a","#c58c07"],"SEA":["#2f6f6f","#398585","#1b5e5e"],"SJS":["#006d75","#0b838c","#035a61"],"STL":["#104099","#2054b5","#002e86"],"TBL":["#1c4587","#2b58a2","#0a3474"],"TOR":["#214583","#30589e","#113471"],"UTA":["#2a6899","#387db5","#155786"],"VAN":["#017837","#1a8f47","#05642e"],"VGK":["#b4975a","#cdac66","#a18548"],"WPG":["#004c97","#1560b3","#003c7b"],"WSH":["#af2933","#cb3c43","#9a0d22"]};   // app-v0.80: barvy erbů F (web-gen v8-1.6, sjednocené v OKLCH): [hlavní, světlo shora, stín dole]
+const SQ = 'M50 0C86 0 97 3 98.5 20 99.7 30 100 40 100 50S99.7 70 98.5 80C97 97 86 100 50 100S3 97 1.5 80C.3 70 0 60 0 50S.3 30 1.5 20C3 3 14 0 50 0Z';
+let ERB_N = 0;
+function erbF(t, velky) {   // app-v0.80: prémiový erb F jako na webu – superelipsa, platinový rámeček, světlo shora, odlesk, barevný stín
+  const [c, hore, dole] = ERB_F[t] || ['#2e6f86', '#3d82a0', '#245a70']; const u = 'ae' + (++ERB_N); const tr = 'translate(3.5 3.5) scale(.93)';
+  const tx = velky ? `<text x="50" y="51.5" dy=".35em" text-anchor="middle" font-size="30" font-weight="700" letter-spacing="1" fill="#000" opacity=".28">${t}</text><text x="50" y="50" dy=".35em" text-anchor="middle" font-size="30" font-weight="700" letter-spacing="1" fill="#fff">${t}</text>` : '';
+  const sp = document.createElement('span'); sp.className = 'ef' + (velky ? ' v' : ''); sp.style.setProperty('--sh', c); sp.setAttribute('aria-hidden', 'true');
+  sp.innerHTML = `<svg viewBox="0 0 100 100"><defs><linearGradient id="${u}g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${hore}"/><stop offset="1" stop-color="${dole}"/></linearGradient>`
+    + `<linearGradient id="${u}s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".24"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient>`
+    + `<linearGradient id="${u}k" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f6f8"/><stop offset=".5" stop-color="#b9bfc6"/><stop offset="1" stop-color="#6c737b"/></linearGradient>`
+    + `<clipPath id="${u}c"><path d="${SQ}" transform="${tr}"/></clipPath></defs><path d="${SQ}" fill="url(#${u}k)"/><path d="${SQ}" transform="${tr}" fill="url(#${u}g)"/>`
+    + `<g clip-path="url(#${u}c)"><ellipse cx="50" cy="8" rx="62" ry="46" fill="url(#${u}s)"/><rect y="78" width="100" height="22" fill="#000" opacity=".14"/></g>`
+    + `<path d="${SQ}" transform="${tr}" fill="none" stroke="rgba(0,0,0,.35)" stroke-width="1" vector-effect="non-scaling-stroke"/>${tx}</svg>`;
+  return sp;
 }
+function znakEl(t) { return erbF(t, false); }   // app-v0.80: všechny erby v aplikaci = F
 function seskupCasy() {
   document.querySelectorAll('.list').forEach((l) => { let p = ''; l.querySelectorAll('.m').forEach((m) => { const t = m.querySelector('.t'); const x = t ? t.textContent : ''; m.classList.toggle('stejny-cas', !!x && x === p); p = x; }); });
 }
@@ -321,16 +337,23 @@ function heroZamceny(z, budouci) {   // app-v0.60 (návrh): Tip dne zamčený, t
   return s;
 }
 
+function tabule(z, t, jeTip) {
+  const d = el('div', 'tab8'); const pa = 1 - z.pHome, ph = z.pHome;
+  const sl = (tm) => { const x = el('span', 'tab8-t'); x.appendChild(erbF(tm, true)); return x; };
+  const c = el('span', 'tab8-c');
+  const b = (p, tm) => { const e = el('b', 'num' + (jeTip && tm === t ? ' tp' : p >= 0.5 ? ' hi' : '')); e.append(String(Math.round(p * 100))); e.appendChild(el('small', '', '%')); return e; };
+  c.appendChild(b(pa, z.away)); c.appendChild(el('i')); c.appendChild(b(ph, z.home));
+  d.appendChild(sl(z.away)); d.appendChild(c); d.appendChild(sl(z.home)); return d;
+}
 function hero(z, jeTip, goly) {   // app-v0.12: stejný Tip dne jako web (web-gen-v1.5)
   const t = jeTip ? tipKdo(z) : z.fav;
   const p = t === z.home ? z.pHome : 1 - z.pHome;
   const s = el('section', 'hero' + (jeTip ? ' s-tipem' : ''));
-  s.style.setProperty('--tc', BARVY[t] || '#2e6f86'); const vz = el('span', 'vodoznak', t); vz.setAttribute('aria-hidden', 'true'); s.appendChild(vz);   // app-v0.49: velká zkratka týmu v pozadí boxu
   const kdy = z.kdy || ((z.gameDate === dnesPraha() ? 'dnes ' : z.gameDate === posunDen(dnesPraha(), 1) ? 'zítra ' : '') + z.cas);   // app-v0.70: stejný čas jako web („v noci na neděli 3:00“)
   s.appendChild(el('p', 'kdy', jeTip ? `Tip dne, ${kdy}` : `Favorit, ${kdy}`));
-  s.appendChild(el('h2', 'hl', jeTip ? `Vsaď na tým ${kratce(z, t)}` : kratce(z, t)));   // app-v0.20: bez tipu nadějně, ne „bez tipu“   // app-v0.19: „Dnes“ mátlo, když nejbližší favorit hraje zítra   // app-v0.17: vždy „Vsaď na“, „vyhraje“ slibovalo jistotu
+  s.appendChild(el('h2', 'hl', jeTip ? `Vsaď na ${kratce(z, t)}` : kratce(z, t)));   // app-v0.20: bez tipu nadějně, ne „bez tipu“   // app-v0.19: „Dnes“ mátlo, když nejbližší favorit hraje zítra   // app-v0.17: vždy „Vsaď na“, „vyhraje“ slibovalo jistotu
   if (!jeTip) s.appendChild(el('p', 'why', 'Sázkovky tenhle večer odhadly dobře, výhoda pro tebe tu zatím není. Šance přepočítáváme každou hodinu. Jakmile se výhoda objeví, dáme tip.'));
-  s.appendChild(duel(z, true));
+  s.appendChild(tabule(z, t, jeTip));   // app-v0.80: tabule jako na webu v8 (erb · šance · šance · erb)
   if (jeTip) {
     const tn = kratce(z, t);   // app-v0.70: stejný text jako web (web-gen-v7.6)
     const w = el('p', 'why'); w.appendChild(el('span', 'why-1', p < 0.5 ? 'Sázkovka za výhru vyplácí víc, než odpovídá šanci. ' : 'Sázkovky šanci podceňují. ')); w.append('Vyplatí se od kurzu ');   // app-v0.74: kratší, první věta se na malém displeji schová   // app-v0.30: kratší, jako web-gen-v3.2
@@ -366,7 +389,7 @@ function duel(z, velky) {
   const ph = Math.round(z.pHome * 100), hf = z.pHome >= 0.5;
   const t = tipKdo(z);
   const d = el('span', 'duel' + (velky ? ' velky' : '') + (hf ? ' hf' : ' af') + (t === z.away ? ' ta' : t === z.home ? ' th' : '')); d.style.setProperty('--w', `${100 - ph}%`);
-  const sw = (t) => { const i = el('i', 'sw'); i.style.setProperty('--c', BARVY[t] || '#4d7a90'); i.style.setProperty('--c2', barva2(t, BARVY[t] || '#4d7a90')); return i; };
+  const sw = (t) => erbF(t, false);   // app-v0.80: erb F
   const an = el('span', 'an'); an.appendChild(sw(z.away)); an.append(z.awayShort); d.appendChild(an);
   // app-v0.64 (Petr 11. 12.): otazník, když brankář ještě není potvrzený a druhý brankář by šanci změnil
   const q = (b, tm) => { if (!(z.gkNepotvrzen || []).includes(tm)) return b; const a = (z.gkAlt || {})[tm]; const i = el('i', 'gq', '?'); i.title = 'Brankář nepotvrzený' + (a ? ` – když chytá ${a[0]}: ${Math.round(a[1] * 100)}\u00a0%` : ''); i.setAttribute('aria-label', 'brankář nepotvrzený'); b.appendChild(i); return b; };
@@ -533,6 +556,12 @@ async function nactiProdukty() {
   st.produkty = r.products; st.platbyZapnute = r.payments_enabled;
   if (r.welcome_credits != null) { st.uvitaci = r.welcome_credits; $('#uvitaciKredity').textContent = r.welcome_credits; $('#loginUvod').hidden = !(r.welcome_credits > 0); }
   const box = $('#produkty'); box.textContent = '';
+  if (V_APLIKACI) {   // app-v0.76: v aplikaci žádný ceník ani tlačítko Koupit – předplatné se kupuje na webu, tady se jen odemkne po přihlášení
+    box.appendChild(el('p', 'text', 'Předplatné si aktivuješ na webu BANGER. Po přihlášení stejným e-mailem se ti tady všechno odemkne.'));
+    if (!PRO_OBCHOD) { const a = el('a', 'btn-line', 'Otevřít web'); a.href = WEB_NAKUP; a.target = '_blank'; a.rel = 'noopener'; box.appendChild(a); }
+    $('#plat-info').textContent = '';
+    nastavNabidku(); return;
+  }
   for (const p of st.produkty) {
     const d = el('div', 'plan' + (p.plan === 'mesic' ? ' doporuc' : ''));
     if (PLANY[p.plan]) d.appendChild(el('span', 'stit', PLANY[p.plan]));
@@ -553,6 +582,7 @@ async function nactiProdukty() {
 
 // Shrnutí před platbou (kritika D5): co kupuju, za kolik, jak zruším – a zákonný souhlas s okamžitým dodáním.
 function zaplat(produkt) {
+  if (V_APLIKACI) { prepni('ucet'); setTimeout(() => $('#produkty').scrollIntoView({ block: 'center' }), 60); return; }   // app-v0.76: v aplikaci se neplatí
   if (!st.ja) { prepni('ucet'); return; }
   const p = st.produkty.find((x) => x.product === produkt); if (!p) return;
   st.nakup = p;
