@@ -4,7 +4,9 @@
 // Data: /data/dnes.json (generátor), účet a kredity: /api/*.php (server-v0.3).
 // Všechna data se vkládají přes textContent, nikdy jako HTML.
 'use strict';
-const VERZE = 'app-v0.92';   // app-v0.92: „vyšlo přes 1 060 z 1 921 tipů“ (Lukáš 10:29)
+const VERZE = 'app-v0.94';   // app-v0.94: garance jako hlavní argument „Měsíc v minusu? Nevadí, další máš zdarma.“ (Lukáš 11:03–11:05)
+// app-v0.93:   // app-v0.93: první obrazovka bez díry pod hlavičkou, místo zaplní přepínač dnů a celé řádky zápasů (Lukáš 10:59); cena na 1 řádek
+// const VERZE_STARA = 'app-v0.92';   // app-v0.92: „vyšlo přes 1 060 z 1 921 tipů“ (Lukáš 10:29)
 // app-v0.91:   // app-v0.91: pruh Včera – nadpis na jeden řádek, zkratky týmů
 // app-v0.90:   // app-v0.90: bez slova přepočet – „Náš výpočet od října 2019“ (Lukáš 10:20)
 // app-v0.89:   // app-v0.89: kratší nadpis přepočtu, menší červené číslo živých tipů
@@ -113,49 +115,46 @@ function kdyAkt(iso) {
 // ---------- chování jako aplikace (app-v0.38, Lukáš 10. 12.) ----------
 // 1) první obrazovka končí přesně nad spodní lištou, žádný useknutý řádek
 function dorovnejObrazovku() {
-  // app-v0.44 (Lukáš 10. 12. 16:21, „špatná práce s místem“): volné místo se už nedává do dvou děr kolem boxu,
-  // ale stejně jako na webu (web-gen-v4.2): box se trochu nadechne a mezery hlavička→nadpis, nadpis→box, box→Včera jsou stejné.
-  const MEZ_MAX = 24, BOX_MAX = 16, DOLE = 14;   // app-v0.70: pevný rytmus mezer (DESIGN.md), zbytek místa do výšky boxu
-  let zbytekBox = 0;
-  const hero = document.querySelector('#hero .hero'), vcera = document.querySelector('#prepinac'), dalsi = null;   // app-v0.70 (kritika v9): pod Tipem dne přepínač dnů a dnešní zápasy, tiket Včera až pod nimi
-  const nadpis = document.querySelector('#v-zapasy h1'), obal = document.querySelector('#v-zapasy');
-  [hero, vcera, dalsi].forEach((e) => { if (e) { e.style.marginTop = ''; e.style.paddingTop = ''; e.style.paddingBottom = ''; e.style.minHeight = ''; } });
+  // app-v0.93 (Lukáš 12. 12. 10:59, fotka „špatná práce s místem“): volné místo se nedává do děr ani do nafouknutého boxu.
+  // 1) mezery stažené na 16 px, 2) pod Tipem dne se ukáže tolik celých věcí, kolik se vejde (přepínač dnů, nadpis dne, řádky zápasů),
+  // 3) první věc, která se nevejde celá, jde až pod spodní lištu, 4) malý zbytek (< 1 řádek) se rovnoměrně rozdělí do mezer a boxu.
+  const MEZ = 16, MEZ_MAX = 28, BOX_MAX = 16, DOLE = 12;
+  const hero = document.querySelector('#hero .hero'), nadpis = document.querySelector('#v-zapasy h1'), obal = document.querySelector('#v-zapasy');
+  const prep = document.querySelector('#prepinac');
+  const rady = prep ? [prep].concat([...document.querySelectorAll('#dny > *:not([hidden]) > *, #dny .m8')].filter((e, i, a) => a.indexOf(e) === i && !e.querySelector('.m8') && e.getBoundingClientRect().left >= -2 && e.getBoundingClientRect().left < innerWidth - 10)) : [];
+  document.querySelectorAll('#dny > *').forEach((e) => { e.style.marginTop = ''; });
+  [hero, ...rady].forEach((e) => { if (e) { e.style.marginTop = ''; e.style.paddingTop = ''; e.style.paddingBottom = ''; e.style.minHeight = ''; } });
   if (obal) obal.style.paddingTop = '';
   if (!window.matchMedia('(max-width:719px)').matches || !hero || window.scrollY > 40 || $('#v-zapasy').hidden) return;
   const lis = document.querySelector('.tabbar'), dno = lis && getComputedStyle(lis).display !== 'none' ? lis.getBoundingClientRect().top : innerHeight;
-  // app-v0.74 (Lukáš 12. 12. 4:15: karta se na mobilu nevešla): když karta přetéká přes lištu, schová se první věta vysvětlení, pak podnadpis
   ['#hero .why-1', '#podnadpis'].forEach((q) => { const e = document.querySelector(q); if (e) e.classList.remove('skryt'); });
   ['#hero .why-1', '#podnadpis'].forEach((q) => { const e = document.querySelector(q); if (e && hero.getBoundingClientRect().bottom > dno - 4) e.classList.add('skryt'); });
   const r = (e) => e.getBoundingClientRect(), cs = (e, k) => parseFloat(getComputedStyle(e)[k]) || 0;
-  // Včera se nevejde celé → celé až pod lištu a místo se rozdělí jen mezi nadpis a box (žádná prázdná plocha pod boxem)
-  const vejde = vcera && r(vcera).bottom <= dno - 8, konec = vejde ? vcera : hero;
-  let volno = dno - r(konec).bottom - DOLE;
-  if (vcera && !vejde) vcera.style.marginTop = Math.max(0, dno - r(hero).bottom) + 24 + 'px';
-  else if (dalsi) dalsi.style.marginTop = Math.max(40, dno - r(konec).bottom + 24) + 'px';   // další obsah vždy až pod lištou
-  if (volno <= 0) return;
-  if (dalsi && vejde) dalsi.style.marginTop = '40px';
-  let box = Math.min(BOX_MAX, Math.round(volno / 3)); volno -= box;
+  const pridej = (e, k, d) => { e.style[k] = cs(e, k) + d + 'px'; };
   const hdr = document.querySelector('.hdr'), hdrDole = hdr ? r(hdr).bottom : 0;
-  const m = [];
-  if (nadpis && obal) m.push({ e: obal, k: 'paddingTop', v: r(nadpis).top - hdrDole });
-  m.push({ e: hero, k: 'marginTop', v: r(hero).top - (nadpis ? r(nadpis).bottom : hdrDole) });
-  if (vejde) m.push({ e: vcera, k: 'marginTop', v: r(vcera).top - r(hero).bottom });
-  const n = m.length; let cil = Math.max(...m.map((x) => x.v));
-  const potreba = m.reduce((s, x) => s + (cil - x.v), 0);
-  if (potreba > volno) {
-    const ser = m.map((x) => x.v).sort((p, q) => p - q); let zbyva = volno; cil = ser[0];
-    for (let i = 0; i < n; i++) { const h = i < n - 1 ? ser[i + 1] : Infinity, krok = Math.min(h - cil, zbyva / (i + 1)); cil += krok; zbyva -= krok * (i + 1); if (zbyva <= 0.5) break; }
-    volno = 0;
-  } else {
-    volno -= potreba;
-    const nahoru = Math.min(volno / n, Math.max(0, MEZ_MAX - cil)); cil += nahoru; volno -= nahoru * n;
-    if (volno > 0) { const navic = Math.min(BOX_MAX, volno / 2); box += navic; volno -= navic; zbytekBox = volno; }
-  }
-  m.forEach((x) => { x.e.style[x.k] = cs(x.e, x.k) + Math.max(0, cil - x.v) + 'px'; });
-  if (vcera && !vejde) vcera.style.marginTop = Math.max(0, dno - r(hero).bottom) + 24 + 'px';   // po nadechnutí boxu znovu spočítat
-  hero.style.paddingTop = cs(hero, 'paddingTop') + box / 2 + 'px';
-  hero.style.paddingBottom = cs(hero, 'paddingBottom') + box / 2 + 'px';
-  if (zbytekBox > 0) hero.style.minHeight = (r(hero).height + zbytekBox) + 'px';   // v7.2: box končí 16 px nad spodním okrajem, uvnitř rovnoměrně
+  const predBox = [document.querySelector('#podnadpis'), nadpis].find((e) => e && !e.classList.contains('skryt') && r(e).height > 0);
+  // 1) pevné mezery
+  const mezery = [];
+  if (nadpis && obal) { pridej(obal, 'paddingTop', MEZ - (r(nadpis).top - hdrDole)); mezery.push([obal, 'paddingTop']); }
+  pridej(hero, 'marginTop', MEZ - (r(hero).top - (predBox ? r(predBox).bottom : hdrDole))); mezery.push([hero, 'marginTop']);
+  if (prep) { pridej(prep, 'marginTop', MEZ - (r(prep).top - r(hero).bottom)); }
+  // 2) kolik celých věcí se vejde
+  let konec = hero, dalsi = rady[0] || null;
+  for (let i = 0; i < rady.length; i++) { const e = rady[i]; if (r(e).height === 0) continue; if (r(e).bottom <= dno - DOLE) { konec = e; dalsi = rady[i + 1] || null; } else { dalsi = e; break; } }
+  // nadpis sekce nesmí zůstat sám na spodním okraji – pak jde pod lištu i s ním
+  while (konec !== hero && konec !== prep && /^H[1-6]$/.test(konec.tagName) || (konec.matches && konec.matches('.sec-h, .den-h, section.sec'))) { const i = rady.indexOf(konec); dalsi = konec; konec = i > 0 ? rady[i - 1] : hero; }
+  if (konec !== hero && prep) mezery.push([prep, 'marginTop']);
+  // 4) zbytek rovnoměrně: nejdřív mezery do MEZ_MAX, pak box, pak zase mezery
+  let volno = Math.max(0, dno - DOLE - r(konec).bottom);
+  const nm = mezery.length, doMax = Math.min(volno / (nm + 1), MEZ_MAX - MEZ);
+  mezery.forEach(([e, k]) => pridej(e, k, doMax)); volno -= doMax * nm;
+  const box = Math.min(BOX_MAX, volno); pridej(hero, 'paddingTop', box / 2); pridej(hero, 'paddingBottom', box / 2); volno -= box;
+  if (volno > 0) { const d = Math.min(volno / nm, 8); mezery.forEach(([e, k]) => pridej(e, k, d)); volno -= d * nm; }
+  if (volno > 0) { const b2 = Math.min(volno, 24); pridej(hero, 'paddingTop', b2 / 2); pridej(hero, 'paddingBottom', b2 / 2); }   // zbytek (do 1 řádku) zůstane nad lištou
+  // 3) první nevejdoucí věc až pod lištu (žádný useknutý řádek nad lištou)
+  if (dalsi) { let t = dalsi; while (t.parentElement && t.parentElement.id !== 'dny' && t.parentElement.firstElementChild === t && t.parentElement !== document.body) t = t.parentElement;   // okraje se slévají → posunout celý blok
+    if (t.parentElement && t.parentElement.id === 'dny' && t.parentElement.firstElementChild === t) t = t.parentElement.firstElementChild;
+    if (r(dalsi).top < dno) { t.style.marginTop = cs(t, 'marginTop') + (dno - r(dalsi).top + 12) + 'px'; } }
 }
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => dorovnejObrazovku());
 window.addEventListener('resize', () => { clearTimeout(dorovnejObrazovku.t); dorovnejObrazovku.t = setTimeout(dorovnejObrazovku, 150); });
@@ -375,7 +374,7 @@ function hero(z, jeTip, goly) {   // app-v0.12: stejný Tip dne jako web (web-ge
     k.appendChild(ks); k.appendChild(el('b', 'num', kurz(z.vyplatiOd))); s.appendChild(k);
   }
   const ch = cesi(z); if (ch.childNodes.length) { const f = el('p', 'x'); f.appendChild(ch); s.appendChild(f); }
-  const g = golyRadek(z, goly, true); if (g) { s.appendChild(g); if (!goly && !(st.ja && st.ja.premium) && !V_APLIKACI) s.appendChild(el('p', 'cena8', 'Pak 199 Kč měsíčně, zrušíš kdykoli · garance: měsíc v minusu = měsíc navíc zdarma')); }
+  const g = golyRadek(z, goly, true); if (g) { s.appendChild(g); if (!goly && !(st.ja && st.ja.premium) && !V_APLIKACI) s.appendChild(el('p', 'cena8', 'Pak 199 Kč měsíčně · měsíc v minusu? Další zdarma.')); }
   const hb = hlidejTlacitko(z); if (hb) s.appendChild(hb);
   return s;
 }
@@ -634,7 +633,7 @@ function nastavRezim(rezim) {
   document.querySelectorAll('.tabs2 button').forEach((x) => x.classList.toggle('on', x.dataset.rezim === rezim));
   $('#loginBtn').textContent = rezim === 'login' ? 'Přihlásit' : 'Založit účet zdarma';
   $('#hesloHint').hidden = true;   // app-v0.36: nápověda je v placeholderu, šetří místo na malém telefonu
-  $('#heslo').placeholder = rezim === 'login' ? '' : 'aspoň 8 znaků';
+  $('#heslo').placeholder = rezim === 'login' ? 'Heslo' : 'Heslo, aspoň 8 znaků';   // app-v0.94: popisky jen pro čtečky, placeholder říká, co patří do pole
   $('#regTipBox').hidden = rezim === 'login';
   $('#regSouhlasBox').hidden = rezim === 'login';
   $('#regSouhlas').required = rezim !== 'login';
@@ -775,12 +774,12 @@ async function nactiVysledky() {
     sk.appendChild(a);
   }
   sek.appendChild(sk);
-  const gk = el('section', 'gar8'); gk.appendChild(el('h3', '', 'Garance')); gk.appendChild(el('p', '', 'Když naše tipy na vítěze za měsíc skončí v minusu, předplatitelé dostanou měsíc navíc zdarma.'));   // app-v0.85
+  const gk = el('section', 'gar8'); gk.appendChild(el('h3', '', 'Měsíc v minusu? Nevadí.')); gk.appendChild(el('p', '', 'Další měsíc předplatného máš zdarma.'));   // app-v0.94 (Lukáš 11:05)   // app-v0.85
   const MES = ['Leden', 'Únor', 'Březen', 'Duben', 'Květen', 'Červen', 'Červenec', 'Srpen', 'Září', 'Říjen', 'Listopad', 'Prosinec'];   // app-v0.87: měsíc v minusu = důvod ke koupi
   const tm = tipy.length ? tipy[0].gameDate.slice(0, 7) : null;
   if (tm) { const zm = Math.round(tipy.filter((z) => z.gameDate.slice(0, 7) === tm).reduce((a, z) => a + (z.profit || 0), 0) * 100);
     const gm = el('p', 'gar8-m'); gm.append(`${MES[+tm.slice(5, 7) - 1]} zatím `); gm.appendChild(el('b', 'num ' + (zm < 0 ? 'ko' : zm > 0 ? 'ok' : ''), `${zm > 0 ? '+' : zm < 0 ? '−' : ''}${Math.abs(zm)}\u00a0Kč`));
-    gm.append(zm < 0 ? '. Když to tak zůstane, předplatitelé dostanou měsíc navíc zdarma.' : '.'); gk.appendChild(gm); }
+    gm.append(zm < 0 ? `. Když to tak zůstane, předplatitelé mají ${MES[+tm.slice(5, 7) % 12].toLowerCase()} zdarma.` : '.'); gk.appendChild(gm); }
   // app-v0.87 (Lukáš 10:14): co vychází, je nahoře – živé tipy až při aspoň 50 tipech v plusu, jinak dlouhodobý test
   if (tipy.length >= 50 && zisk >= 0) { zh.querySelector('h2').textContent = 'Od roku 2019'; zh.querySelector('.meta').textContent = '8\u00a0828 zápasů'; box.replaceChildren(s, zh, t8, sek, gk); }
   else box.replaceChildren(t8, zh, s, sek, gk);

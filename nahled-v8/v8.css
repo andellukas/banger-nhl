@@ -283,7 +283,7 @@ main{touch-action:pan-y pinch-zoom}   /* v8-1.1: vodorovný tah prstem patří p
 .d1 span{display:block;font-size:13px;color:var(--s)}
 .d1 p{margin-top:12px;font-size:26px;font-weight:800;letter-spacing:-.03em}
 .d1 .ok{color:var(--tip)}.d1 .ko{color:var(--red)}
-.mriz4{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mriz4{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:10px}
 .fk2{background:var(--k);border-radius:var(--r);padding:14px 16px}
 .fk2 b{display:block;font-size:15px;font-weight:700}
 .fk2 small{display:block;margin-top:2px;font-size:13px;color:var(--s);line-height:1.35}
@@ -338,3 +338,5 @@ nav.karta .odk+.odk{border-top:1px solid var(--ln)}
 .fk3{background:var(--k);border-radius:var(--r);padding:14px 16px}
 .fk3 b{display:block;font-size:22px;font-weight:800;letter-spacing:-.02em;line-height:1.1}
 .fk3 small{display:block;margin-top:4px;font-size:13px;line-height:1.35;color:var(--s)}
+main p,footer p,.hk-p,.txt,.pozn,.gar,.cena{text-wrap:pretty}
+.gar b{color:var(--tip);font-weight:600;font-size:14px}   /* v8-2.9: garance jako argument (Lukáš 11:05) */
