@@ -4,7 +4,8 @@
 // Data: /data/dnes.json (generátor), účet a kredity: /api/*.php (server-v0.3).
 // Všechna data se vkládají přes textContent, nikdy jako HTML.
 'use strict';
-const VERZE = 'app-v0.81';   // app-v0.81: řádky zápasů jako na webu v8
+const VERZE = 'app-v0.82';   // app-v0.82: Výsledky v aplikaci jako web v8
+// app-v0.81:   // app-v0.81: řádky zápasů jako na webu v8
 // app-v0.80:   // app-v0.80: vzhled v8 (Inter, barvy webu v8, prémiové erby F, tabule v Tipu dne)
 // app-v0.76:   // app-v0.76: nákup jen na webu – v nainstalované aplikaci (a v budoucí verzi pro obchody, ?obchod) se jen přihlašuje (Lukáš 12. 12. 8:45)
 const V_APLIKACI = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true || new URLSearchParams(location.search).has('obchod');
@@ -722,15 +723,22 @@ async function nactiVysledky() {
   const nVys = tipy.filter(vysel).length;
   const zisk = Math.round(tipy.reduce((s, z) => s + (z.profit || 0), 0) * 100);
   const fav = hot.filter((z) => (z.pHome >= 0.5) === !!z.homeWin).length;
-  const s = el('div', 'souhrn ok');
-  s.appendChild(el('p', 'kdy', 'Výsledky od 6. 12. 2026'));
-  const vp = el('p', 'velke'); vp.appendChild(el('b', 'num', `${fav} z ${hot.length}`)); vp.appendChild(el('span', null, 'favoritů vyšlo')); s.appendChild(vp);
-  const pr = el('span', 'pruh'); pr.setAttribute('aria-hidden', 'true'); const pi = el('i'); pi.style.setProperty('--v', (hot.length ? fav / hot.length * 100 : 0).toFixed(1) + '%'); pr.appendChild(pi); s.appendChild(pr);
-  const ul = el('ul', 'stitky');
-  ul.appendChild(el('li', nVys * 2 >= tipy.length ? 'ok' : '', `tipy ${nVys} z ${tipy.length}`));
-  ul.appendChild(el('li', zisk >= 0 ? 'ok' : '', `sázka 100 Kč na tip: ${zisk >= 0 ? '+' : '−'}${Math.abs(zisk)} Kč`));
-  s.appendChild(ul);
-  s.appendChild(el('p', 'vys', 'Vzorek je zatím malý. Favorit = tým, kterému náš výpočet dával přes 50 %.'));
+  // app-v0.82: hlavní karta jako web v8 – zisk/ztráta velkým číslem, křivka, trefeno X z Y
+  const s = el('section', 'hk8');
+  const od = tipy.length ? tipy[tipy.length - 1].gameDate.split('-') : null;
+  s.appendChild(el('p', 'kdy', `Tipy na vítěze${od ? ` · od ${+od[2]}.\u00a0${+od[1]}.` : ''}`));
+  s.appendChild(el('p', 'hk8-v num' + (zisk < 0 ? ' ko' : zisk > 0 ? ' ok' : ''), `${zisk > 0 ? '+' : zisk < 0 ? '−' : ''}${Math.abs(zisk)}\u00a0Kč`));
+  s.appendChild(el('p', 'hk8-p', 'kdybys vsadil 100 Kč na každý náš tip'));
+  const body = [0]; let su = 0; for (const z of [...tipy].reverse()) { su += z.profit || 0; body.push(su); }
+  if (body.length > 2) {
+    const lo = Math.min(0, ...body), hi = Math.max(0, ...body), rng = (hi - lo) || 1;
+    const pts = body.map((v, i) => `${(i * 300 / (body.length - 1)).toFixed(1)},${(6 + (hi - v) / rng * 40).toFixed(1)}`).join(' ');
+    const y0 = (6 + hi / rng * 40).toFixed(1);
+    const sv = el('span', 'spark8'); sv.innerHTML = `<svg viewBox="0 0 300 52" preserveAspectRatio="none" aria-hidden="true"><line x1="0" y1="${y0}" x2="300" y2="${y0}" stroke="rgba(255,255,255,.12)" stroke-dasharray="3 4" vector-effect="non-scaling-stroke"/><polyline points="${pts}" fill="none" stroke="${zisk < 0 ? 'var(--red)' : 'var(--tip)'}" stroke-width="2" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>`;
+    s.appendChild(sv);
+  }
+  const rr = el('div', 'hk8-r'); const tr = el('span', null, 'Trefeno '); tr.appendChild(el('b', 'num', `${nVys} z ${tipy.length}`)); rr.appendChild(tr); rr.appendChild(el('span', null, 'vzorek je zatím malý')); s.appendChild(rr);
+  void fav;
   const sek = el('section', 'sec'); const hh = el('div', 'sec-h'); hh.appendChild(el('h2', null, 'Poslední tipy')); hh.appendChild(el('span', 'meta', `${tipy.length} vyhodnocených`)); sek.appendChild(hh);
   const sk = el('div', 'skup');
   for (const z of tipy.slice(0, 12)) {
@@ -738,9 +746,11 @@ async function nactiVysledky() {
     const a = el('a', 'r s-tipem'); a.href = z.url; a.appendChild(znakEl(t));
     const tt = el('span', 't'); tt.appendChild(el('span', 'h', `${z.awayShort || z.away} – ${z.homeShort || z.home}`));
     const ss = el('span', 's'); ss.appendChild(el('b', 'num', `${z.awayScore}:${z.homeScore}`));
-    const dp = new Date(z.start).toLocaleDateString('cs-CZ', { timeZone: 'Europe/Prague', day: 'numeric', month: 'numeric' }).replace(/\s/g, ' '); ss.appendChild(document.createTextNode(` · ${dp} · tip ${t}${kz ? ' za ' + kurz(kz) : ''}`)); tt.appendChild(ss); a.appendChild(tt);
+    const gd = (z.gameDate || '').split('-');   // app-v0.82: datum hokejového večera jako na webu
+    const dp = gd.length === 3 ? `${+gd[2]}.\u00a0${+gd[1]}.` : '';
+    ss.appendChild(document.createTextNode(` · ${dp} · tip ${t}${kz ? ' za ' + kurz(kz) : ''}`)); tt.appendChild(ss); a.appendChild(tt);
     const v = el('span', 'v'); const zk = Math.round((z.profit || 0) * 100);
-    v.appendChild(el('b', 'num ' + (ok ? 'ok' : 'ko'), `${zk >= 0 ? '+' : '−'}${Math.abs(zk)} Kč`)); v.appendChild(el('span', 'pill ' + (ok ? 'ok' : 'ko'), ok ? 'vyšel' : 'nevyšel')); a.appendChild(v);
+    v.appendChild(el('b', 'num ' + (ok ? 'ok' : 'ko'), `${zk >= 0 ? '+' : '−'}${Math.abs(zk)} Kč`)); v.appendChild(el('small', 'vv', ok ? 'vyšel' : 'nevyšel')); a.appendChild(v);   // app-v0.82: jediná barva = částka
     sk.appendChild(a);
   }
   sek.appendChild(sk);

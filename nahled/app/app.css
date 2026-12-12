@@ -548,3 +548,14 @@ select,input,textarea{background-color:var(--card)!important;border:1px solid va
 .m.m8.stejny-cas .rz8 .st{color:var(--sub)}
 .list .m.m8{border-left:0!important;box-shadow:none!important}
 .list>.m.m8>.t,.list>.m.m8.stejny-cas>.t{display:none!important}.list>.m.m8.stejny-cas{padding-top:0!important}
+/* app-v0.82: Výsledky jako web v8 */
+.hk8{background:var(--card);border-radius:20px;padding:20px;margin-top:16px}
+.hk8 .kdy{font-size:13px;font-weight:600;color:var(--sub);margin:0}
+.hk8-v{margin:10px 0 0;font-size:46px;font-weight:800;letter-spacing:-.045em;line-height:1}
+.hk8-v.ko{color:var(--red)}.hk8-v.ok{color:var(--tip)}
+.hk8-p{margin:6px 0 0;color:var(--sub);font-size:14px}
+.spark8{display:block;margin-top:14px}.spark8 svg{display:block;width:100%;height:44px}
+.hk8-r{display:flex;justify-content:space-between;gap:12px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-size:13px;color:var(--mute)}
+.hk8-r b{color:var(--text);font-weight:700}
+#vys-obsah .v small.vv{display:block;font-size:13px;font-weight:500;color:var(--mute);text-align:right}
+#vys-obsah .skup{background:var(--card)!important;border:0!important;box-shadow:none!important;border-radius:16px}
