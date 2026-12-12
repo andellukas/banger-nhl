@@ -627,3 +627,4 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom))!important}
 #vys-obsah #vys-goly .v small.vv.ok{color:#32d17a}#vys-obsah #vys-goly .v small.vv.ko{color:var(--red,#ff6166)}
 #v-ucet label.souhlas input{margin:0;flex:none}#loginErr:empty{display:none}   /* app-v1.10 kritik 15: zaškrtávátka na střed, bez prázdného místa pod tlačítkem */
 #v-ucet label.souhlas input{margin:0!important;align-self:center!important}#v-ucet label.souhlas>span{align-self:center}
+#vys-goly .den-g{margin:14px 16px 6px;font-size:13px;font-weight:600;color:var(--sub)}#vys-goly .den-g:first-child{margin-top:8px}

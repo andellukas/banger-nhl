@@ -84,7 +84,7 @@
       celkem += d;
       var rz = krok.rez, cil = null;
       if (hk && rz) { cil = rz.classList.contains('sek-h') ? rz.parentElement : (rz.matches('.gar-k, .blok-s, .karta') ? rz : null); }
-      if (cil && d > 24) return;   // v8-4.3 kritik 10: velký posun dělal díru uprostřed stránky – raději nechat
+      if (cil) return;   // v8-4.9 kritik 16: bloky se už neposouvají vůbec (dělalo to díry mezi sekcemi)   // v8-4.3 kritik 10: velký posun dělal díru uprostřed stránky – raději nechat
       if (cil && cil !== k && !cil.contains(k)) { cil.style.marginTop = (parseFloat(getComputedStyle(cil).marginTop) + d + 12) + 'px'; posunute.push(cil); return; }   // v8-4.2 kritik 9: posune se jen useknutý blok, karta zůstane podle obsahu
       if (hk) { k.style.marginBottom = celkem + 'px'; }
       else { k.style.marginTop = (mt0 + celkem / 2) + 'px'; k.style.marginBottom = (celkem / 2) + 'px'; }   // karta Tip dne: půlka nad, půlka pod
