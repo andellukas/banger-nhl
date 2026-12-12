@@ -1,0 +1,2132 @@
+{
+ "updatedAt": "2026-12-12T17:13:48.042642Z",
+ "version": "core43se-v1.0",
+ "startersUpdatedAt": "2026-12-12T17:13:47.927027+00:00",
+ "dailyFaceoffEntries": 12,
+ "games": [
+  {
+   "gameId": 2026020514,
+   "gameDate": "2026-12-12",
+   "kickoff": "2026-12-12T18:00:00Z",
+   "away": "NJD",
+   "home": "BOS",
+   "predictionAt": "2026-12-12T17:13:48.042642Z",
+   "inputs": {
+    "base": {
+     "seasonAway": 3.34,
+     "seasonHome": 3.17,
+     "recentUsed": true
+    },
+    "b2bAway": false,
+    "b2bHome": false,
+    "goalieAway": {
+     "status": "confirmed",
+     "name": "Connor Hellebuyck",
+     "goalieId": "8476945",
+     "sources": [
+      "dailyfaceoff",
+      "rotowire"
+     ],
+     "gsax": 4.17,
+     "shots": 348.0,
+     "gsaxPerShot": 0.01198
+    },
+    "goalieHome": {
+     "status": "confirmed",
+     "name": "Jeremy Swayman",
+     "goalieId": "8480280",
+     "sources": [
+      "dailyfaceoff",
+      "rotowire"
+     ],
+     "gsax": 5.58,
+     "shots": 534.0,
+     "gsaxPerShot": 0.01045
+    }
+   },
+   "factors": {
+    "version": "factorlab-v1",
+    "home": {
+     "rest_days": 1,
+     "b2b": false,
+     "three_in_four": false,
+     "games_last7": 3,
+     "travel_km": 1905.0,
+     "tz_shift_h": 0.0,
+     "road_streak": 0,
+     "gp": 27,
+     "gf_pg": 3.4444444444444446,
+     "ga_pg": 2.8518518518518516,
+     "gd_pg": 0.592592592592593,
+     "pts_pct": 0.6111111111111112,
+     "venue_gd_pg": 0.47058823529411764,
+     "l5_gf": 3.4,
+     "l5_ga": 4.2,
+     "l10_pts_pct": 0.4,
+     "h2h_gd": null
+    },
+    "away": {
+     "rest_days": 2,
+     "b2b": false,
+     "three_in_four": false,
+     "games_last7": 3,
+     "travel_km": 316.0,
+     "tz_shift_h": 0.0,
+     "road_streak": 1,
+     "gp": 29,
+     "gf_pg": 3.8275862068965516,
+     "ga_pg": 2.896551724137931,
+     "gd_pg": 0.9310344827586206,
+     "pts_pct": 0.7241379310344828,
+     "venue_gd_pg": 0.38461538461538464,
+     "l5_gf": 4.0,
+     "l5_ga": 1.8,
+     "l10_pts_pct": 0.8,
+     "h2h_gd": null
+    },
+    "diff": {
+     "rest_days": -1,
+     "b2b": 0,
+     "three_in_four": 0,
+     "games_last7": 0,
+     "travel_km": 1589.0,
+     "tz_shift_h": 0.0,
+     "road_streak": -1,
+     "gp": -2,
+     "gf_pg": -0.3831,
+     "ga_pg": -0.0447,
+     "gd_pg": -0.3384,
+     "pts_pct": -0.113,
+     "venue_gd_pg": 0.086,
+     "l5_gf": -0.6,
+     "l5_ga": 2.4,
+     "l10_pts_pct": -0.4,
+     "h2h_gd": null
+    }
+   },
+   "core31": {
+    "lambdaAway": 3.44,
+    "lambdaHome": 3.102,
+    "regAway": 0.4725,
+    "regDraw": 0.158,
+    "regHome": 0.3694,
+    "winAway": 0.5483,
+    "winHome": 0.4516,
+    "over5_5": 0.637,
+    "likelyScore": "3:3",
+    "version": "core31-rekonstrukce-v1"
+   },
+   "core43se": {
+    "lambdaAway": 3.297,
+    "lambdaHome": 2.975,
+    "regAway": 0.4694,
+    "regDraw": 0.1616,
+    "regHome": 0.369,
+    "winAway": 0.547,
+    "winHome": 0.453,
+    "over5_5": 0.5969,
+    "likelyScore": "3:2",
+    "version": "core43se-v1.0"
+   },
+   "sha256": "7f96c506ad87b727e2cecf2c5f128196ecce69e3abede474cf12c0ae59f6c2f0"
+  },
+  {
+   "gameId": 2026020515,
+   "gameDate": "2026-12-12",
+   "kickoff": "2026-12-12T18:00:00Z",
+   "away": "MTL",
+   "home": "CBJ",
+   "predictionAt": "2026-12-12T17:13:48.042642Z",
+   "inputs": {
+    "base": {
+     "seasonAway": 2.954,
+     "seasonHome": 2.786,
+     "recentUsed": true
+    },
+    "b2bAway": false,
+    "b2bHome": false,
+    "goalieAway": {
+     "status": "confirmed",
+     "name": "Jakub Dobes",
+     "goalieId": "8482487",
+     "sources": [
+      "dailyfaceoff",
+      "rotowire"
+     ],
+     "gsax": -7.03,
+     "shots": 277.0,
+     "gsaxPerShot": -0.02538
+    },
+    "goalieHome": {
+     "status": "confirmed",
+     "name": "Cam Talbot",
+     "goalieId": "8475660",
+     "sources": [
+      "dailyfaceoff",
+      "rotowire"
+     ],
+     "gsax": 7.63,
+     "shots": 403.0,
+     "gsaxPerShot": 0.01893
+    }
+   },
+   "factors": {
+    "version": "factorlab-v1",
+    "home": {
+     "rest_days": 1,
+     "b2b": false,
+     "three_in_four": false,
+     "games_last7": 3,
+     "travel_km": 0.0,
+     "tz_shift_h": 0.0,
+     "road_streak": 0,
+     "gp": 26,
+     "gf_pg": 2.5384615384615383,
+     "ga_pg": 3.1153846153846154,
+     "gd_pg": -0.5769230769230771,
+     "pts_pct": 0.4423076923076923,
+     "venue_gd_pg": -0.5714285714285714,
+     "l5_gf": 2.4,
+     "l5_ga": 2.6,
+     "l10_pts_pct": 0.45,
+     "h2h_gd": null
+    },
+    "away": {
+     "rest_days": 1,
+     "b2b": false,
+     "three_in_four": false,
+     "games_last7": 4,
+     "travel_km": 984.7,
+     "tz_shift_h": 0.0,
+     "road_streak": 1,
+     "gp": 29,
+     "gf_pg": 2.793103448275862,
+     "ga_pg": 3.0344827586206895,
+     "gd_pg": -0.2413793103448274,
+     "pts_pct": 0.5689655172413793,
+     "venue_gd_pg": 0.13333333333333333,
+     "l5_gf": 0.8,
+     "l5_ga": 3.4,
+     "l10_pts_pct": 0.25,
+     "h2h_gd": null
+    },
+    "diff": {
+     "rest_days": 0,
+     "b2b": 0,
+     "three_in_four": 0,
+     "games_last7": -1,
+     "travel_km": -984.7,
+     "tz_shift_h": 0.0,
+     "road_streak": -1,
+     "gp": -3,
+     "gf_pg": -0.2546,
+     "ga_pg": 0.0809,
+     "gd_pg": -0.3355,
+     "pts_pct": -0.1267,
+     "venue_gd_pg": -0.7048,
+     "l5_gf": 1.6,
+     "l5_ga": -0.8,
+     "l10_pts_pct": 0.2,
+     "h2h_gd": null
+    }
+   },
+   "core31": {
+    "lambdaAway": 2.663,
+    "lambdaHome": 2.851,
+    "regAway": 0.382,
+    "regDraw": 0.1737,
+    "regHome": 0.4443,
+    "winAway": 0.4654,
+    "winHome": 0.5346,
+    "over5_5": 0.4736,
+    "likelyScore": "2:2",
+    "version": "core31-rekonstrukce-v1"
+   },
+   "core43se": {
+    "lambdaAway": 2.443,
+    "lambdaHome": 3.084,
+    "regAway": 0.3107,
+    "regDraw": 0.1683,
+    "regHome": 0.521,
+    "winAway": 0.3915,
+    "winHome": 0.6085,
+    "over5_5": 0.4756,
+    "likelyScore": "2:3",
+    "version": "core43se-v1.0"
+   },
+   "sha256": "6cc11376a349cbf742af9c2fa4aa8ffbb8b28039f74a40289a39fe7acb173a25"
+  },
+  {
+   "gameId": 2026020516,
+   "gameDate": "2026-12-12",
+   "kickoff": "2026-12-12T20:30:00Z",
+   "away": "PIT",
+   "home": "TBL",
+   "predictionAt": "2026-12-12T17:13:48.042642Z",
+   "inputs": {
+    "base": {
+     "seasonAway": 2.981,
+     "seasonHome": 3.453,
+     "recentUsed": true
+    },
+    "b2bAway": false,
+    "b2bHome": false,
+    "goalieAway": {
+     "status": "projected",
+     "name": "Sergei Murashov",
+     "goalieId": "8483703",
+     "sources": [
+      "rotowire"
+     ],
+     "gsax": -3.6,
+     "shots": 327.0,
+     "gsaxPerShot": -0.01101
+    },
+    "goalieHome": {
+     "status": "projected",
+     "name": "Andrei Vasilevskiy",
+     "goalieId": "8476883",
+     "sources": [
+      "rotowire"
+     ],
+     "gsax": 4.15,
+     "shots": 487.0,
+     "gsaxPerShot": 0.00852
+    }
+   },
+   "factors": {
+    "version": "factorlab-v1",
+    "home": {
+     "rest_days": 1,
+     "b2b": false,
+     "three_in_four": false,
+     "games_last7": 3,
+     "travel_km": 0.0,
+     "tz_shift_h": 0.0,
+     "road_streak": 0,
+     "gp": 27,
+     "gf_pg": 3.3703703703703702,
+     "ga_pg": 2.925925925925926,
+     "gd_pg": 0.4444444444444442,
+     "pts_pct": 0.6666666666666666,
+     "venue_gd_pg": 0.6428571428571429,
+     "l5_gf": 1.8,
+     "l5_ga": 3.4,
+     "l10_pts_pct": 0.6,
+     "h2h_gd": null
+    },
+    "away": {
+     "rest_days": 1,
+     "b2b": false,
+     "three_in_four": false,
+     "games_last7": 3,
+     "travel_km": 289.3,
+     "tz_shift_h": 0.0,
+     "road_streak": 2,
+     "gp": 28,
+     "gf_pg": 3.0357142857142856,
+     "ga_pg": 3.5357142857142856,
+     "gd_pg": -0.5,
+     "pts_pct": 0.39285714285714285,
+     "venue_gd_pg": -0.26666666666666666,
+     "l5_gf": 3.6,
+     "l5_ga": 3.6,
+     "l10_pts_pct": 0.4,
+     "h2h_gd": null
+    },
+    "diff": {
+     "rest_days": 0,
+     "b2b": 0,
+     "three_in_four": 0,
+     "games_last7": 0,
+     "travel_km": -289.3,
+     "tz_shift_h": 0.0,
+     "road_streak": -2,
+     "gp": -1,
+     "gf_pg": 0.3347,
+     "ga_pg": -0.6098,
+     "gd_pg": 0.9444,
+     "pts_pct": 0.2738,
+     "venue_gd_pg": 0.9095,
+     "l5_gf": -1.8,
+     "l5_ga": -0.2,
+     "l10_pts_pct": 0.2,
+     "h2h_gd": null
+    }
+   },
+   "core31": {
+    "lambdaAway": 3.039,
+    "lambdaHome": 3.352,
+    "regAway": 0.3717,
+    "regDraw": 0.1601,
+    "regHome": 0.4682,
+    "winAway": 0.4485,
+    "winHome": 0.5514,
+    "over5_5": 0.6149,
+    "likelyScore": "3:3",
+    "version": "core31-rekonstrukce-v1"
+   },
+   "core43se": {
+    "lambdaAway": 2.984,
+    "lambdaHome": 3.408,
+    "regAway": 0.355,
+    "regDraw": 0.1591,
+    "regHome": 0.4858,
+    "winAway": 0.4314,
+    "winHome": 0.5685,
+    "over5_5": 0.615,
+    "likelyScore": "2:3",
+    "version": "core43se-v1.0"
+   },
+   "sha256": "e88fb4c5f99c7ebf6bc6a379e49a8dae5e2877021d30d25fd1ec5cdb11e244b0"
+  },
+  {
+   "gameId": 2026020517,
+   "gameDate": "2026-12-12",
+   "kickoff": "2026-12-12T20:30:00Z",
+   "away": "WPG",
+   "home": "MIN",
+   "predictionAt": "2026-12-12T17:13:48.042642Z",
+   "inputs": {
+    "base": {
+     "seasonAway": 2.792,
+     "seasonHome": 3.456,
+     "recentUsed": true
+    },
+    "b2bAway": false,
+    "b2bHome": false,
+    "goalieAway": {
+     "status": "unknown",
+     "name": null,
+     "gsaxPerShot": null,
+     "conflict": true,
+     "candidates": [
+      {
+       "name": "Stuart Skinner",
+       "source": "rotowire",
+       "status": "projected"
+      },
+      {
+       "name": "Nico Daws",
+       "source": "dailyfaceoff",
+       "status": "projected"
+      }
+     ]
+    },
+    "goalieHome": {
+     "status": "confirmed",
+     "name": "Jesper Wallstedt",
+     "goalieId": "8482661",
+     "sources": [
+      "dailyfaceoff",
+      "rotowire"
+     ],
+     "gsax": 14.18,
+     "shots": 679.0,
+     "gsaxPerShot": 0.02088
+    }
+   },
+   "factors": {
+    "version": "factorlab-v1",
+    "home": {
+     "rest_days": 1,
+     "b2b": false,
+     "three_in_four": false,
+     "games_last7": 3,
+     "travel_km": 994.8,
+     "tz_shift_h": -1.0,
+     "road_streak": 0,
+     "gp": 31,
+     "gf_pg": 3.6451612903225805,
+     "ga_pg": 2.4516129032258065,
+     "gd_pg": 1.193548387096774,
+     "pts_pct": 0.7419354838709677,
+     "venue_gd_pg": 1.0,
+     "l5_gf": 3.6,
+     "l5_ga": 3.6,
+     "l10_pts_pct": 0.7,
+     "h2h_gd": -3
+    },
+    "away": {
+     "rest_days": 1,
+     "b2b": false,
+     "three_in_four": false,
+     "games_last7": 4,
+     "travel_km": 628.5,
+     "tz_shift_h": -1.0,
+     "road_streak": 1,
+     "gp": 30,
+     "gf_pg": 3.1333333333333333,
+     "ga_pg": 3.2666666666666666,
+     "gd_pg": -0.1333333333333333,
+     "pts_pct": 0.55,
+     "venue_gd_pg": -0.26666666666666666,
+     "l5_gf": 3.0,
+     "l5_ga": 2.8,
+     "l10_pts_pct": 0.6,
+     "h2h_gd": 3
+    },
+    "diff": {
+     "rest_days": 0,
+     "b2b": 0,
+     "three_in_four": 0,
+     "games_last7": -1,
+     "travel_km": 366.3,
+     "tz_shift_h": 0.0,
+     "road_streak": -1,
+     "gp": 1,
+     "gf_pg": 0.5118,
+     "ga_pg": -0.8151,
+     "gd_pg": 1.3269,
+     "pts_pct": 0.1919,
+     "venue_gd_pg": 1.2667,
+     "l5_gf": 0.6,
+     "l5_ga": 0.8,
+     "l10_pts_pct": 0.1,
+     "h2h_gd": -6
+    }
+   },
+   "core31": {
+    "lambdaAway": 2.851,
+    "lambdaHome": 3.456,
+    "regAway": 0.3276,
+    "regDraw": 0.1581,
+    "regHome": 0.5142,
+    "winAway": 0.4035,
+    "winHome": 0.5964,
+    "over5_5": 0.6022,
+    "likelyScore": "2:3",
+    "version": "core31-rekonstrukce-v1"
+   },
+   "core43se": {
+    "lambdaAway": 2.53,
+    "lambdaHome": 3.456,
+    "regAway": 0.277,
+    "regDraw": 0.1563,
+    "regHome": 0.5666,
+    "winAway": 0.3521,
+    "winHome": 0.6479,
+    "over5_5": 0.5519,
+    "likelyScore": "2:3",
+    "version": "core43se-v1.0"
+   },
+   "sha256": "cef0b87b39593afa94b56482846821bf3596178d80661118a3b7b82d61448ca2"
+  },
+  {
+   "gameId": 2026020518,
+   "gameDate": "2026-12-12",
+   "kickoff": "2026-12-13T00:00:00Z",
+   "away": "ANA",
+   "home": "BUF",
+   "predictionAt": "2026-12-12T17:13:48.042642Z",
+   "inputs": {
+    "base": {
+     "seasonAway": 3.506,
+     "seasonHome": 3.45,
+     "recentUsed": true
+    },
+    "b2bAway": false,
+    "b2bHome": false,
+    "goalieAway": {
+     "status": "projected",
+     "name": "Lukas Dostal",
+     "goalieId": "8480843",
+     "sources": [
+      "rotowire"
+     ],
+     "gsax": -8.62,
+     "shots": 361.0,
+     "gsaxPerShot": -0.02388
+    },
+    "goalieHome": {
+     "status": "projected",
+     "name": "Ukko-Pekka Luukkonen",
+     "goalieId": "8480045",
+     "sources": [
+      "dailyfaceoff",
+      "rotowire"
+     ],
+     "gsax": 2.16,
+     "shots": 444.0,
+     "gsaxPerShot": 0.00486
+    }
+   },
+   "factors": {
+    "version": "factorlab-v1",
+    "home": {
+     "rest_days": 1,
+     "b2b": false,
+     "three_in_four": false,
+     "games_last7": 2,
+     "travel_km": 0.0,
+     "tz_shift_h": 0.0,
+     "road_streak": 0,
+     "gp": 28,
+     "gf_pg": 3.107142857142857,
+     "ga_pg": 3.3214285714285716,
+     "gd_pg": -0.2142857142857144,
+     "pts_pct": 0.5178571428571429,
+     "venue_gd_pg": -0.8333333333333334,
+     "l5_gf": 4.0,
+     "l5_ga": 2.4,
+     "l10_pts_pct": 0.5,
+     "h2h_gd": 1
+    },
+    "away": {
+     "rest_days": 1,
+     "b2b": false,
+     "three_in_four": false,
+     "games_last7": 3,
+     "travel_km": 513.6,
+     "tz_shift_h": 0.0,
+     "road_streak": 3,
+     "gp": 29,
+     "gf_pg": 3.689655172413793,
+     "ga_pg": 3.793103448275862,
+     "gd_pg": -0.10344827586206895,
+     "pts_pct": 0.4482758620689655,
+     "venue_gd_pg": -0.26666666666666666,
+     "l5_gf": 4.0,
+     "l5_ga": 3.6,
+     "l10_pts_pct": 0.25,
+     "h2h_gd": -1
+    },
+    "diff": {
+     "rest_days": 0,
+     "b2b": 0,
+     "three_in_four": 0,
+     "games_last7": -1,
+     "travel_km": -513.6,
+     "tz_shift_h": 0.0,
+     "road_streak": -3,
+     "gp": -1,
+     "gf_pg": -0.5825,
+     "ga_pg": -0.4717,
+     "gd_pg": -0.1108,
+     "pts_pct": 0.0696,
+     "venue_gd_pg": -0.5667,
+     "l5_gf": 0.0,
+     "l5_ga": -1.2,
+     "l10_pts_pct": 0.25,
+     "h2h_gd": 2
+    }
+   },
+   "core31": {
+    "lambdaAway": 3.394,
+    "lambdaHome": 3.573,
+    "regAway": 0.3965,
+    "regDraw": 0.1538,
+    "regHome": 0.4496,
+    "winAway": 0.4703,
+    "winHome": 0.5296,
+    "over5_5": 0.6948,
+    "likelyScore": "3:3",
+    "version": "core31-rekonstrukce-v1"
+   },
+   "core43se": {
+    "lambdaAway": 3.364,
+    "lambdaHome": 3.703,
+    "regAway": 0.3741,
+    "regDraw": 0.1518,
+    "regHome": 0.4738,
+    "winAway": 0.447,
+    "winHome": 0.5528,
+    "over5_5": 0.7075,
+    "likelyScore": "3:3",
+    "version": "core43se-v1.0"
+   },
+   "sha256": "8e1b016c865385627976331db3dcfd2008e8e1723dc75bab15c9764601b8bd67"
+  },
+  {
+   "gameId": 2026020519,
+   "gameDate": "2026-12-12",
+   "kickoff": "2026-12-13T00:00:00Z",
+   "away": "VGK",
+   "home": "TOR",
+   "predictionAt": "2026-12-12T17:13:48.042642Z",
+   "inputs": {
+    "base": {
+     "seasonAway": 3.433,
+     "seasonHome": 3.0,
+     "recentUsed": true
+    },
+    "b2bAway": false,
+    "b2bHome": false,
+    "goalieAway": {
+     "status": "projected",
+     "name": "Carter Hart",
+     "goalieId": "8479394",
+     "sources": [
+      "rotowire"
+     ],
+     "gsax": -0.36,
+     "shots": 408.0,
+     "gsaxPerShot": -0.00088
+    },
+    "goalieHome": {
+     "status": "confirmed",
+     "name": "Anthony Stolarz",
+     "goalieId": "8476932",
+     "sources": [
+      "dailyfaceoff",
+      "rotowire"
+     ],
+     "gsax": 1.6,
+     "shots": 388.0,
+     "gsaxPerShot": 0.00412
+    }
+   },
+   "factors": {
+    "version": "factorlab-v1",
+    "home": {
+     "rest_days": 2,
+     "b2b": false,
+     "three_in_four": false,
+     "games_last7": 2,
+     "travel_km": 1936.1,
+     "tz_shift_h": 1.0,
+     "road_streak": 0,
+     "gp": 30,
+     "gf_pg": 3.033333333333333,
+     "ga_pg": 3.3333333333333335,
+     "gd_pg": -0.30000000000000027,
+     "pts_pct": 0.43333333333333335,
+     "venue_gd_pg": -0.9444444444444444,
+     "l5_gf": 2.6,
+     "l5_ga": 2.0,
+     "l10_pts_pct": 0.4,
+     "h2h_gd": -1
+    },
+    "away": {
+     "rest_days": 1,
+     "b2b": false,
+     "three_in_four": false,
+     "games_last7": 3,
+     "travel_km": 329.9,
+     "tz_shift_h": 0.0,
+     "road_streak": 3,
+     "gp": 30,
+     "gf_pg": 3.533333333333333,
+     "ga_pg": 2.966666666666667,
+     "gd_pg": 0.5666666666666664,
+     "pts_pct": 0.6666666666666666,
+     "venue_gd_pg": 0.2857142857142857,
+     "l5_gf": 4.2,
+     "l5_ga": 2.8,
+     "l10_pts_pct": 0.6,
+     "h2h_gd": 1
+    },
+    "diff": {
+     "rest_days": 1,
+     "b2b": 0,
+     "three_in_four": 0,
+     "games_last7": -1,
+     "travel_km": 1606.2,
+     "tz_shift_h": 1.0,
+     "road_streak": -3,
+     "gp": 0,
+     "gf_pg": -0.5,
+     "ga_pg": 0.3667,
+     "gd_pg": -0.8667,
+     "pts_pct": -0.2333,
+     "venue_gd_pg": -1.2302,
+     "l5_gf": -1.6,
+     "l5_ga": -0.8,
+     "l10_pts_pct": -0.2,
+     "h2h_gd": -2
+    }
+   },
+   "core31": {
+    "lambdaAway": 3.317,
+    "lambdaHome": 2.984,
+    "regAway": 0.4711,
+    "regDraw": 0.1611,
+    "regHome": 0.3677,
+    "winAway": 0.5484,
+    "winHome": 0.4515,
+    "over5_5": 0.6013,
+    "likelyScore": "3:2",
+    "version": "core31-rekonstrukce-v1"
+   },
+   "core43se": {
+    "lambdaAway": 3.27,
+    "lambdaHome": 2.989,
+    "regAway": 0.4627,
+    "regDraw": 0.1621,
+    "regHome": 0.3752,
+    "winAway": 0.5405,
+    "winHome": 0.4595,
+    "over5_5": 0.595,
+    "likelyScore": "3:2",
+    "version": "core43se-v1.0"
+   },
+   "sha256": "52a4af3f973e6ce20088835a80062fa833a6b294c66900b242340a955045df9d"
+  },
+  {
+   "gameId": 2026020520,
+   "gameDate": "2026-12-12",
+   "kickoff": "2026-12-13T00:00:00Z",
+   "away": "EDM",
+   "home": "OTT",
+   "predictionAt": "2026-12-12T17:13:48.042642Z",
+   "inputs": {
+    "base": {
+     "seasonAway": 3.338,
+     "seasonHome": 3.084,
+     "recentUsed": true
+    },
+    "b2bAway": false,
+    "b2bHome": false,
+    "goalieAway": {
+     "status": "confirmed",
+     "name": "Devon Levi",
+     "goalieId": "8482221",
+     "sources": [
+      "dailyfaceoff",
+      "rotowire"
+     ],
+     "gsax": 1.14,
+     "shots": 458.0,
+     "gsaxPerShot": 0.00249
+    },
+    "goalieHome": {
+     "status": "confirmed",
+     "name": "Linus Ullmark",
+     "goalieId": "8476999",
+     "sources": [
+      "dailyfaceoff",
+      "rotowire"
+     ],
+     "gsax": 9.77,
+     "shots": 405.0,
+     "gsaxPerShot": 0.02412
+    }
+   },
+   "factors": {
+    "version": "factorlab-v1",
+    "home": {
+     "rest_days": 1,
+     "b2b": false,
+     "three_in_four": false,
+     "games_last7": 4,
+     "travel_km": 0.0,
+     "tz_shift_h": 0.0,
+     "road_streak": 0,
+     "gp": 30,
+     "gf_pg": 3.2,
+     "ga_pg": 2.933333333333333,
+     "gd_pg": 0.26666666666666705,
+     "pts_pct": 0.65,
+     "venue_gd_pg": 0.07142857142857142,
+     "l5_gf": 3.0,
+     "l5_ga": 3.4,
+     "l10_pts_pct": 0.65,
+     "h2h_gd": null
+    },
+    "away": {
+     "rest_days": 1,
+     "b2b": false,
+     "three_in_four": false,
+     "games_last7": 3,
+     "travel_km": 357.7,
+     "tz_shift_h": 0.0,
+     "road_streak": 4,
+     "gp": 31,
+     "gf_pg": 3.7419354838709675,
+     "ga_pg": 2.967741935483871,
+     "gd_pg": 0.7741935483870965,
+     "pts_pct": 0.7096774193548387,
+     "venue_gd_pg": 1.4666666666666666,
+     "l5_gf": 3.0,
+     "l5_ga": 3.0,
+     "l10_pts_pct": 0.55,
+     "h2h_gd": null
+    },
+    "diff": {
+     "rest_days": 0,
+     "b2b": 0,
+     "three_in_four": 0,
+     "games_last7": 1,
+     "travel_km": -357.7,
+     "tz_shift_h": 0.0,
+     "road_streak": -4,
+     "gp": -1,
+     "gf_pg": -0.5419,
+     "ga_pg": -0.0344,
+     "gd_pg": -0.5075,
+     "pts_pct": -0.0597,
+     "venue_gd_pg": -1.3952,
+     "l5_gf": 0.0,
+     "l5_ga": 0.4,
+     "l10_pts_pct": 0.1,
+     "h2h_gd": null
+    }
+   },
+   "core31": {
+    "lambdaAway": 3.261,
+    "lambdaHome": 3.113,
+    "regAway": 0.4423,
+    "regDraw": 0.1612,
+    "regHome": 0.3965,
+    "winAway": 0.5197,
+    "winHome": 0.4803,
+    "over5_5": 0.6124,
+    "likelyScore": "3:3",
+    "version": "core31-rekonstrukce-v1"
+   },
+   "core43se": {
+    "lambdaAway": 2.979,
+    "lambdaHome": 3.082,
+    "regAway": 0.4009,
+    "regDraw": 0.1656,
+    "regHome": 0.4334,
+    "winAway": 0.4804,
+    "winHome": 0.5195,
+    "over5_5": 0.5641,
+    "likelyScore": "2:3",
+    "version": "core43se-v1.0"
+   },
+   "sha256": "41e8836645261bd7267b41d41cf2f45a7d441aca4b4ac2558dc65aea1785d5bd"
+  },
+  {
+   "gameId": 2026020521,
+   "gameDate": "2026-12-12",
+   "kickoff": "2026-12-13T00:00:00Z",
+   "away": "FLA",
+   "home": "DET",
+   "predictionAt": "2026-12-12T17:13:48.042642Z",
+   "inputs": {
+    "base": {
+     "seasonAway": 3.068,
+     "seasonHome": 2.664,
+     "recentUsed": true
+    },
+    "b2bAway": false,
+    "b2bHome": false,
+    "goalieAway": {
+     "status": "projected",
+     "name": "Jacob Markstrom",
+     "goalieId": "8474593",
+     "sources": [
+      "rotowire"
+     ],
+     "gsax": 4.82,
+     "shots": 409.0,
+     "gsaxPerShot": 0.01178
+    },
+    "goalieHome": {
+     "status": "projected",
+     "name": "John Gibson",
+     "goalieId": "8476434",
+     "sources": [
+      "rotowire"
+     ],
+     "gsax": -4.79,
+     "shots": 358.0,
+     "gsaxPerShot": -0.01338
+    }
+   },
+   "factors": {
+    "version": "factorlab-v1",
+    "home": {
+     "rest_days": 0,
+     "b2b": true,
+     "three_in_four": true,
+     "games_last7": 2,
+     "travel_km": 0.0,
+     "tz_shift_h": 0.0,
+     "road_streak": 0,
+     "gp": 28,
+     "gf_pg": 2.5,
+     "ga_pg": 2.9285714285714284,
+     "gd_pg": -0.4285714285714284,
+     "pts_pct": 0.4107142857142857,
+     "venue_gd_pg": -0.5625,
+     "l5_gf": 2.0,
+     "l5_ga": 2.2,
+     "l10_pts_pct": 0.3,
+     "h2h_gd": 1
+    },
+    "away": {
+     "rest_days": 1,
+     "b2b": false,
+     "three_in_four": false,
+     "games_last7": 2,
+     "travel_km": 1816.6,
+     "tz_shift_h": 0.0,
+     "road_streak": 1,
+     "gp": 29,
+     "gf_pg": 3.206896551724138,
+     "ga_pg": 2.8275862068965516,
+     "gd_pg": 0.3793103448275863,
+     "pts_pct": 0.6379310344827587,
+     "venue_gd_pg": 0.2777777777777778,
+     "l5_gf": 3.4,
+     "l5_ga": 2.2,
+     "l10_pts_pct": 0.75,
+     "h2h_gd": -1
+    },
+    "diff": {
+     "rest_days": -1,
+     "b2b": 1,
+     "three_in_four": 1,
+     "games_last7": 0,
+     "travel_km": -1816.6,
+     "tz_shift_h": 0.0,
+     "road_streak": -1,
+     "gp": -1,
+     "gf_pg": -0.7069,
+     "ga_pg": 0.101,
+     "gd_pg": -0.8079,
+     "pts_pct": -0.2272,
+     "venue_gd_pg": -0.8403,
+     "l5_gf": -1.4,
+     "l5_ga": 0.0,
+     "l10_pts_pct": -0.45,
+     "h2h_gd": 2
+    }
+   },
+   "core31": {
+    "lambdaAway": 2.97,
+    "lambdaHome": 2.589,
+    "regAway": 0.4769,
+    "regDraw": 0.1715,
+    "regHome": 0.3516,
+    "winAway": 0.5592,
+    "winHome": 0.4408,
+    "over5_5": 0.4811,
+    "likelyScore": "2:2",
+    "version": "core31-rekonstrukce-v1"
+   },
+   "core43se": {
+    "lambdaAway": 3.042,
+    "lambdaHome": 2.52,
+    "regAway": 0.5008,
+    "regDraw": 0.1696,
+    "regHome": 0.3295,
+    "winAway": 0.5823,
+    "winHome": 0.4177,
+    "over5_5": 0.4817,
+    "likelyScore": "3:2",
+    "version": "core43se-v1.0"
+   },
+   "sha256": "f0932084dc1bf231093bf4a1fa524d6d8957236741967ec1df4a51d234070645"
+  },
+  {
+   "gameId": 2026020522,
+   "gameDate": "2026-12-12",
+   "kickoff": "2026-12-13T00:00:00Z",
+   "away": "UTA",
+   "home": "CHI",
+   "predictionAt": "2026-12-12T17:13:48.042642Z",
+   "inputs": {
+    "base": {
+     "seasonAway": 3.539,
+     "seasonHome": 3.083,
+     "recentUsed": true
+    },
+    "b2bAway": false,
+    "b2bHome": false,
+    "goalieAway": {
+     "status": "projected",
+     "name": "Karel Vejmelka",
+     "goalieId": "8478872",
+     "sources": [
+      "rotowire"
+     ],
+     "gsax": -8.22,
+     "shots": 477.0,
+     "gsaxPerShot": -0.01723
+    },
+    "goalieHome": {
+     "status": "confirmed",
+     "name": "Spencer Knight",
+     "goalieId": "8481519",
+     "sources": [
+      "dailyfaceoff",
+      "rotowire"
+     ],
+     "gsax": -0.06,
+     "shots": 670.0,
+     "gsaxPerShot": -9e-05
+    }
+   },
+   "factors": {
+    "version": "factorlab-v1",
+    "home": {
+     "rest_days": 1,
+     "b2b": false,
+     "three_in_four": false,
+     "games_last7": 3,
+     "travel_km": 1151.8,
+     "tz_shift_h": -1.0,
+     "road_streak": 0,
+     "gp": 29,
+     "gf_pg": 2.586206896551724,
+     "ga_pg": 3.7241379310344827,
+     "gd_pg": -1.1379310344827585,
+     "pts_pct": 0.4482758620689655,
+     "venue_gd_pg": -0.3333333333333333,
+     "l5_gf": 2.2,
+     "l5_ga": 2.4,
+     "l10_pts_pct": 0.75,
+     "h2h_gd": -6
+    },
+    "away": {
+     "rest_days": 1,
+     "b2b": false,
+     "three_in_four": false,
+     "games_last7": 2,
+     "travel_km": 2020.1,
+     "tz_shift_h": 1.0,
+     "road_streak": 1,
+     "gp": 31,
+     "gf_pg": 3.3548387096774195,
+     "ga_pg": 3.5806451612903225,
+     "gd_pg": -0.22580645161290303,
+     "pts_pct": 0.5645161290322581,
+     "venue_gd_pg": -0.7222222222222222,
+     "l5_gf": 3.6,
+     "l5_ga": 4.6,
+     "l10_pts_pct": 0.6,
+     "h2h_gd": 6
+    },
+    "diff": {
+     "rest_days": 0,
+     "b2b": 0,
+     "three_in_four": 0,
+     "games_last7": 1,
+     "travel_km": -868.3,
+     "tz_shift_h": -2.0,
+     "road_streak": -1,
+     "gp": -2,
+     "gf_pg": -0.7686,
+     "ga_pg": 0.1435,
+     "gd_pg": -0.9121,
+     "pts_pct": -0.1162,
+     "venue_gd_pg": 0.3889,
+     "l5_gf": -1.4,
+     "l5_ga": -2.2,
+     "l10_pts_pct": 0.15,
+     "h2h_gd": -12
+    }
+   },
+   "core31": {
+    "lambdaAway": 3.381,
+    "lambdaHome": 3.194,
+    "regAway": 0.4492,
+    "regDraw": 0.1585,
+    "regHome": 0.3922,
+    "winAway": 0.5253,
+    "winHome": 0.4746,
+    "over5_5": 0.6417,
+    "likelyScore": "3:3",
+    "version": "core31-rekonstrukce-v1"
+   },
+   "core43se": {
+    "lambdaAway": 3.382,
+    "lambdaHome": 3.305,
+    "regAway": 0.433,
+    "regDraw": 0.1574,
+    "regHome": 0.4095,
+    "winAway": 0.5085,
+    "winHome": 0.4914,
+    "over5_5": 0.6574,
+    "likelyScore": "3:3",
+    "version": "core43se-v1.0"
+   },
+   "sha256": "48feb3debe7573f75f99ea4125638535ab66c4a13373b5ab1823415574de5c5d"
+  },
+  {
+   "gameId": 2026020523,
+   "gameDate": "2026-12-12",
+   "kickoff": "2026-12-13T01:00:00Z",
+   "away": "STL",
+   "home": "DAL",
+   "predictionAt": "2026-12-12T17:13:48.042642Z",
+   "inputs": {
+    "base": {
+     "seasonAway": 2.964,
+     "seasonHome": 3.089,
+     "recentUsed": true
+    },
+    "b2bAway": false,
+    "b2bHome": false,
+    "goalieAway": {
+     "status": "projected",
+     "name": "Joel Hofer",
+     "goalieId": "8480981",
+     "sources": [
+      "rotowire"
+     ],
+     "gsax": 10.04,
+     "shots": 581.0,
+     "gsaxPerShot": 0.01728
+    },
+    "goalieHome": {
+     "status": "confirmed",
+     "name": "Jake Oettinger",
+     "goalieId": "8479979",
+     "sources": [
+      "dailyfaceoff",
+      "rotowire"
+     ],
+     "gsax": 14.3,
+     "shots": 501.0,
+     "gsaxPerShot": 0.02854
+    }
+   },
+   "factors": {
+    "version": "factorlab-v1",
+    "home": {
+     "rest_days": 2,
+     "b2b": false,
+     "three_in_four": false,
+     "games_last7": 2,
+     "travel_km": 0.0,
+     "tz_shift_h": 0.0,
+     "road_streak": 0,
+     "gp": 28,
+     "gf_pg": 2.9642857142857144,
+     "ga_pg": 2.642857142857143,
+     "gd_pg": 0.3214285714285716,
+     "pts_pct": 0.6428571428571429,
+     "venue_gd_pg": 0.0625,
+     "l5_gf": 3.6,
+     "l5_ga": 3.6,
+     "l10_pts_pct": 0.7,
+     "h2h_gd": -6
+    },
+    "away": {
+     "rest_days": 1,
+     "b2b": false,
+     "three_in_four": false,
+     "games_last7": 3,
+     "travel_km": 1606.7,
+     "tz_shift_h": 1.0,
+     "road_streak": 2,
+     "gp": 28,
+     "gf_pg": 3.2857142857142856,
+     "ga_pg": 3.2142857142857144,
+     "gd_pg": 0.07142857142857117,
+     "pts_pct": 0.5535714285714286,
+     "venue_gd_pg": -0.23076923076923078,
+     "l5_gf": 3.0,
+     "l5_ga": 3.4,
+     "l10_pts_pct": 0.65,
+     "h2h_gd": 6
+    },
+    "diff": {
+     "rest_days": 1,
+     "b2b": 0,
+     "three_in_four": 0,
+     "games_last7": -1,
+     "travel_km": -1606.7,
+     "tz_shift_h": -1.0,
+     "road_streak": -2,
+     "gp": 0,
+     "gf_pg": -0.3214,
+     "ga_pg": -0.5714,
+     "gd_pg": 0.25,
+     "pts_pct": 0.0893,
+     "venue_gd_pg": 0.2933,
+     "l5_gf": 0.6,
+     "l5_ga": 0.2,
+     "l10_pts_pct": 0.05,
+     "h2h_gd": -12
+    }
+   },
+   "core31": {
+    "lambdaAway": 2.987,
+    "lambdaHome": 3.219,
+    "regAway": 0.382,
+    "regDraw": 0.1631,
+    "regHome": 0.4548,
+    "winAway": 0.4603,
+    "winHome": 0.5396,
+    "over5_5": 0.5867,
+    "likelyScore": "2:3",
+    "version": "core31-rekonstrukce-v1"
+   },
+   "core43se": {
+    "lambdaAway": 2.61,
+    "lambdaHome": 3.096,
+    "regAway": 0.3372,
+    "regDraw": 0.1679,
+    "regHome": 0.4948,
+    "winAway": 0.4178,
+    "winHome": 0.5822,
+    "over5_5": 0.506,
+    "likelyScore": "2:3",
+    "version": "core43se-v1.0"
+   },
+   "sha256": "a7a8c8158e644264ef4b3ae47f811759b606be91edd3dce382b19f239b95071f"
+  },
+  {
+   "gameId": 2026020524,
+   "gameDate": "2026-12-12",
+   "kickoff": "2026-12-13T02:00:00Z",
+   "away": "WSH",
+   "home": "COL",
+   "predictionAt": "2026-12-12T17:13:48.042642Z",
+   "inputs": {
+    "base": {
+     "seasonAway": 3.106,
+     "seasonHome": 3.879,
+     "recentUsed": true
+    },
+    "b2bAway": false,
+    "b2bHome": false,
+    "goalieAway": {
+     "status": "projected",
+     "name": "Logan Thompson",
+     "goalieId": "8480313",
+     "sources": [
+      "rotowire"
+     ],
+     "gsax": -1.84,
+     "shots": 483.0,
+     "gsaxPerShot": -0.00381
+    },
+    "goalieHome": {
+     "status": "projected",
+     "name": "Ilya Nabokov",
+     "goalieId": null,
+     "sources": [
+      "rotowire"
+     ],
+     "gsaxPerShot": null
+    }
+   },
+   "factors": {
+    "version": "factorlab-v1",
+    "home": {
+     "rest_days": 3,
+     "b2b": false,
+     "three_in_four": false,
+     "games_last7": 2,
+     "travel_km": 1280.5,
+     "tz_shift_h": -1.0,
+     "road_streak": 0,
+     "gp": 28,
+     "gf_pg": 4.142857142857143,
+     "ga_pg": 2.75,
+     "gd_pg": 1.3928571428571432,
+     "pts_pct": 0.6964285714285714,
+     "venue_gd_pg": 2.5384615384615383,
+     "l5_gf": 5.2,
+     "l5_ga": 1.8,
+     "l10_pts_pct": 0.85,
+     "h2h_gd": null
+    },
+    "away": {
+     "rest_days": 1,
+     "b2b": false,
+     "three_in_four": false,
+     "games_last7": 2,
+     "travel_km": 1641.2,
+     "tz_shift_h": 1.0,
+     "road_streak": 5,
+     "gp": 26,
+     "gf_pg": 3.4615384615384617,
+     "ga_pg": 3.6153846153846154,
+     "gd_pg": -0.15384615384615374,
+     "pts_pct": 0.5,
+     "venue_gd_pg": -0.6,
+     "l5_gf": 3.6,
+     "l5_ga": 2.2,
+     "l10_pts_pct": 0.3,
+     "h2h_gd": null
+    },
+    "diff": {
+     "rest_days": 2,
+     "b2b": 0,
+     "three_in_four": 0,
+     "games_last7": 0,
+     "travel_km": -360.7,
+     "tz_shift_h": -2.0,
+     "road_streak": -5,
+     "gp": 2,
+     "gf_pg": 0.6813,
+     "ga_pg": -0.8654,
+     "gd_pg": 1.5467,
+     "pts_pct": 0.1964,
+     "venue_gd_pg": 3.1385,
+     "l5_gf": 1.6,
+     "l5_ga": -0.4,
+     "l10_pts_pct": 0.55,
+     "h2h_gd": null
+    }
+   },
+   "core31": {
+    "lambdaAway": 2.98,
+    "lambdaHome": 3.901,
+    "regAway": 0.2917,
+    "regDraw": 0.1465,
+    "regHome": 0.5616,
+    "winAway": 0.362,
+    "winHome": 0.6378,
+    "over5_5": 0.6836,
+    "likelyScore": "2:3",
+    "version": "core31-rekonstrukce-v1"
+   },
+   "core43se": {
+    "lambdaAway": 2.98,
+    "lambdaHome": 3.926,
+    "regAway": 0.2888,
+    "regDraw": 0.1458,
+    "regHome": 0.5652,
+    "winAway": 0.3588,
+    "winHome": 0.641,
+    "over5_5": 0.6868,
+    "likelyScore": "2:3",
+    "version": "core43se-v1.0"
+   },
+   "sha256": "fe3972cf2daf34198602460790bc96dc788bae1faa19d5da907d949ef5941e6e"
+  },
+  {
+   "gameId": 2026020525,
+   "gameDate": "2026-12-12",
+   "kickoff": "2026-12-13T03:00:00Z",
+   "away": "VAN",
+   "home": "LAK",
+   "predictionAt": "2026-12-12T17:13:48.042642Z",
+   "inputs": {
+    "base": {
+     "seasonAway": 2.987,
+     "seasonHome": 3.664,
+     "recentUsed": true
+    },
+    "b2bAway": false,
+    "b2bHome": false,
+    "goalieAway": {
+     "status": "projected",
+     "name": "Leevi Meriläinen",
+     "goalieId": "8482447",
+     "sources": [
+      "rotowire"
+     ],
+     "gsax": -4.09,
+     "shots": 614.0,
+     "gsaxPerShot": -0.00666
+    },
+    "goalieHome": {
+     "status": "projected",
+     "name": "Anton Forsberg",
+     "goalieId": "8476341",
+     "sources": [
+      "rotowire"
+     ],
+     "gsax": -2.37,
+     "shots": 258.0,
+     "gsaxPerShot": -0.00919
+    }
+   },
+   "factors": {
+    "version": "factorlab-v1",
+    "home": {
+     "rest_days": 0,
+     "b2b": true,
+     "three_in_four": true,
+     "games_last7": 3,
+     "travel_km": 491.4,
+     "tz_shift_h": 0.0,
+     "road_streak": 0,
+     "gp": 26,
+     "gf_pg": 2.9615384615384617,
+     "ga_pg": 3.3076923076923075,
+     "gd_pg": -0.3461538461538458,
+     "pts_pct": 0.46153846153846156,
+     "venue_gd_pg": -0.9230769230769231,
+     "l5_gf": 3.8,
+     "l5_ga": 3.2,
+     "l10_pts_pct": 0.6,
+     "h2h_gd": null
+    },
+    "away": {
+     "rest_days": 1,
+     "b2b": false,
+     "three_in_four": false,
+     "games_last7": 3,
+     "travel_km": 1740.2,
+     "tz_shift_h": -1.0,
+     "road_streak": 1,
+     "gp": 30,
+     "gf_pg": 2.6666666666666665,
+     "ga_pg": 4.366666666666666,
+     "gd_pg": -1.6999999999999997,
+     "pts_pct": 0.23333333333333334,
+     "venue_gd_pg": -1.7777777777777777,
+     "l5_gf": 1.8,
+     "l5_ga": 4.6,
+     "l10_pts_pct": 0.35,
+     "h2h_gd": null
+    },
+    "diff": {
+     "rest_days": -1,
+     "b2b": 1,
+     "three_in_four": 1,
+     "games_last7": 0,
+     "travel_km": -1248.8,
+     "tz_shift_h": 1.0,
+     "road_streak": -1,
+     "gp": -4,
+     "gf_pg": 0.2949,
+     "ga_pg": -1.059,
+     "gd_pg": 1.3538,
+     "pts_pct": 0.2282,
+     "venue_gd_pg": 0.8547,
+     "l5_gf": 2.0,
+     "l5_ga": -1.4,
+     "l10_pts_pct": 0.25,
+     "h2h_gd": null
+    }
+   },
+   "core31": {
+    "lambdaAway": 2.847,
+    "lambdaHome": 3.828,
+    "regAway": 0.2808,
+    "regDraw": 0.1474,
+    "regHome": 0.5716,
+    "winAway": 0.3515,
+    "winHome": 0.6483,
+    "over5_5": 0.6557,
+    "likelyScore": "2:3",
+    "version": "core31-rekonstrukce-v1"
+   },
+   "core43se": {
+    "lambdaAway": 2.887,
+    "lambdaHome": 3.877,
+    "regAway": 0.2809,
+    "regDraw": 0.1464,
+    "regHome": 0.5725,
+    "winAway": 0.3512,
+    "winHome": 0.6486,
+    "over5_5": 0.6679,
+    "likelyScore": "2:3",
+    "version": "core43se-v1.0"
+   },
+   "sha256": "97552720213ec5fd375b03e9196bd158b0bad2830ea05c15052669fde78e9439"
+  },
+  {
+   "gameId": 2026020526,
+   "gameDate": "2026-12-12",
+   "kickoff": "2026-12-13T03:00:00Z",
+   "away": "NSH",
+   "home": "SEA",
+   "predictionAt": "2026-12-12T17:13:48.042642Z",
+   "inputs": {
+    "base": {
+     "seasonAway": 3.299,
+     "seasonHome": 3.043,
+     "recentUsed": true
+    },
+    "b2bAway": false,
+    "b2bHome": false,
+    "goalieAway": {
+     "status": "projected",
+     "name": "Juuse Saros",
+     "goalieId": "8477424",
+     "sources": [
+      "rotowire"
+     ],
+     "gsax": 10.04,
+     "shots": 600.0,
+     "gsaxPerShot": 0.01673
+    },
+    "goalieHome": {
+     "status": "projected",
+     "name": "Philipp Grubauer",
+     "goalieId": "8475831",
+     "sources": [
+      "rotowire"
+     ],
+     "gsax": 0.2,
+     "shots": 367.0,
+     "gsaxPerShot": 0.00054
+    }
+   },
+   "factors": {
+    "version": "factorlab-v1",
+    "home": {
+     "rest_days": 1,
+     "b2b": false,
+     "three_in_four": false,
+     "games_last7": 3,
+     "travel_km": 0.0,
+     "tz_shift_h": 0.0,
+     "road_streak": 0,
+     "gp": 26,
+     "gf_pg": 3.1923076923076925,
+     "ga_pg": 3.3846153846153846,
+     "gd_pg": -0.19230769230769207,
+     "pts_pct": 0.5384615384615384,
+     "venue_gd_pg": -0.06666666666666667,
+     "l5_gf": 2.6,
+     "l5_ga": 3.0,
+     "l10_pts_pct": 0.45,
+     "h2h_gd": null
+    },
+    "away": {
+     "rest_days": 1,
+     "b2b": false,
+     "three_in_four": false,
+     "games_last7": 3,
+     "travel_km": 192.4,
+     "tz_shift_h": -1.0,
+     "road_streak": 4,
+     "gp": 28,
+     "gf_pg": 3.2142857142857144,
+     "ga_pg": 2.892857142857143,
+     "gd_pg": 0.3214285714285716,
+     "pts_pct": 0.6428571428571429,
+     "venue_gd_pg": -0.15384615384615385,
+     "l5_gf": 3.8,
+     "l5_ga": 2.4,
+     "l10_pts_pct": 0.65,
+     "h2h_gd": null
+    },
+    "diff": {
+     "rest_days": 0,
+     "b2b": 0,
+     "three_in_four": 0,
+     "games_last7": 0,
+     "travel_km": -192.4,
+     "tz_shift_h": 1.0,
+     "road_streak": -4,
+     "gp": -2,
+     "gf_pg": -0.022,
+     "ga_pg": 0.4918,
+     "gd_pg": -0.5137,
+     "pts_pct": -0.1044,
+     "venue_gd_pg": 0.0872,
+     "l5_gf": -1.2,
+     "l5_ga": 0.6,
+     "l10_pts_pct": -0.2,
+     "h2h_gd": null
+    }
+   },
+   "core31": {
+    "lambdaAway": 3.271,
+    "lambdaHome": 2.978,
+    "regAway": 0.4645,
+    "regDraw": 0.1621,
+    "regHome": 0.3733,
+    "winAway": 0.5423,
+    "winHome": 0.4576,
+    "over5_5": 0.5933,
+    "likelyScore": "3:2",
+    "version": "core31-rekonstrukce-v1"
+   },
+   "core43se": {
+    "lambdaAway": 3.268,
+    "lambdaHome": 2.857,
+    "regAway": 0.4831,
+    "regDraw": 0.1628,
+    "regHome": 0.354,
+    "winAway": 0.5613,
+    "winHome": 0.4387,
+    "over5_5": 0.574,
+    "likelyScore": "3:2",
+    "version": "core43se-v1.0"
+   },
+   "sha256": "8ed10810615cd5b76050fe436fe10dd4a03c23e116361d0c5a01448ca0334538"
+  },
+  {
+   "gameId": 2026020527,
+   "gameDate": "2026-12-13",
+   "kickoff": "2026-12-13T18:00:00Z",
+   "away": "BOS",
+   "home": "CAR",
+   "predictionAt": "2026-12-12T17:13:48.042642Z",
+   "inputs": {
+    "base": {
+     "seasonAway": 2.812,
+     "seasonHome": 3.444,
+     "recentUsed": true
+    },
+    "b2bAway": false,
+    "b2bHome": false,
+    "goalieAway": {
+     "status": "projected",
+     "name": "Michael DiPietro",
+     "goalieId": "8480022",
+     "sources": [
+      "rotowire"
+     ],
+     "gsax": 4.97,
+     "shots": 205.0,
+     "gsaxPerShot": 0.02424
+    },
+    "goalieHome": {
+     "status": "projected",
+     "name": "Pyotr Kochetkov",
+     "goalieId": "8481611",
+     "sources": [
+      "rotowire"
+     ],
+     "gsax": 8.9,
+     "shots": 355.0,
+     "gsaxPerShot": 0.02507
+    }
+   },
+   "factors": {
+    "version": "factorlab-v1",
+    "home": {
+     "rest_days": 1,
+     "b2b": false,
+     "three_in_four": false,
+     "games_last7": 2,
+     "travel_km": 0.0,
+     "tz_shift_h": 0.0,
+     "road_streak": 0,
+     "gp": 28,
+     "gf_pg": 4.035714285714286,
+     "ga_pg": 2.1785714285714284,
+     "gd_pg": 1.8571428571428572,
+     "pts_pct": 0.8035714285714286,
+     "venue_gd_pg": 1.9230769230769231,
+     "l5_gf": 3.6,
+     "l5_ga": 1.6,
+     "l10_pts_pct": 0.85,
+     "h2h_gd": 1
+    },
+    "away": {
+     "rest_days": 0,
+     "b2b": true,
+     "three_in_four": true,
+     "games_last7": 3,
+     "travel_km": 983.9,
+     "tz_shift_h": 0.0,
+     "road_streak": 1,
+     "gp": 27,
+     "gf_pg": 3.4444444444444446,
+     "ga_pg": 2.8518518518518516,
+     "gd_pg": 0.592592592592593,
+     "pts_pct": 0.6111111111111112,
+     "venue_gd_pg": 0.8,
+     "l5_gf": 3.4,
+     "l5_ga": 4.2,
+     "l10_pts_pct": 0.4,
+     "h2h_gd": -1
+    },
+    "diff": {
+     "rest_days": 1,
+     "b2b": -1,
+     "three_in_four": -1,
+     "games_last7": -1,
+     "travel_km": -983.9,
+     "tz_shift_h": 0.0,
+     "road_streak": -1,
+     "gp": 1,
+     "gf_pg": 0.5913,
+     "ga_pg": -0.6733,
+     "gd_pg": 1.2646,
+     "pts_pct": 0.1925,
+     "venue_gd_pg": 1.1231,
+     "l5_gf": 0.2,
+     "l5_ga": -2.6,
+     "l10_pts_pct": 0.45,
+     "h2h_gd": 2
+    }
+   },
+   "core31": {
+    "lambdaAway": 2.709,
+    "lambdaHome": 3.588,
+    "regAway": 0.2886,
+    "regDraw": 0.1536,
+    "regHome": 0.5577,
+    "winAway": 0.3623,
+    "winHome": 0.6376,
+    "over5_5": 0.6006,
+    "likelyScore": "2:3",
+    "version": "core31-rekonstrukce-v1"
+   },
+   "core43se": {
+    "lambdaAway": 2.573,
+    "lambdaHome": 3.499,
+    "regAway": 0.2787,
+    "regDraw": 0.1552,
+    "regHome": 0.566,
+    "winAway": 0.3532,
+    "winHome": 0.6468,
+    "over5_5": 0.5657,
+    "likelyScore": "2:3",
+    "version": "core43se-v1.0"
+   },
+   "sha256": "2755a1ecc0d636b9c9425ecdf786d362344923be3c8c7bf961f0c49e0216ad99"
+  },
+  {
+   "gameId": 2026020528,
+   "gameDate": "2026-12-13",
+   "kickoff": "2026-12-13T23:00:00Z",
+   "away": "CBJ",
+   "home": "NYR",
+   "predictionAt": "2026-12-12T17:13:48.042642Z",
+   "inputs": {
+    "base": {
+     "seasonAway": 2.662,
+     "seasonHome": 3.022,
+     "recentUsed": true
+    },
+    "b2bAway": false,
+    "b2bHome": false,
+    "goalieAway": {
+     "status": "projected",
+     "name": "Jet Greaves",
+     "goalieId": "8482982",
+     "sources": [
+      "rotowire"
+     ],
+     "gsax": -0.38,
+     "shots": 328.0,
+     "gsaxPerShot": -0.00116
+    },
+    "goalieHome": {
+     "status": "projected",
+     "name": "Joonas Korpisalo",
+     "goalieId": "8476914",
+     "sources": [
+      "rotowire"
+     ],
+     "gsax": 2.78,
+     "shots": 178.0,
+     "gsaxPerShot": 0.01562
+    }
+   },
+   "factors": {
+    "version": "factorlab-v1",
+    "home": {
+     "rest_days": 1,
+     "b2b": false,
+     "three_in_four": false,
+     "games_last7": 3,
+     "travel_km": 774.2,
+     "tz_shift_h": 0.0,
+     "road_streak": 0,
+     "gp": 28,
+     "gf_pg": 2.9285714285714284,
+     "ga_pg": 2.7857142857142856,
+     "gd_pg": 0.1428571428571428,
+     "pts_pct": 0.5535714285714286,
+     "venue_gd_pg": 1.2,
+     "l5_gf": 2.6,
+     "l5_ga": 3.0,
+     "l10_pts_pct": 0.5,
+     "h2h_gd": -1
+    },
+    "away": {
+     "rest_days": 0,
+     "b2b": true,
+     "three_in_four": true,
+     "games_last7": 3,
+     "travel_km": 768.3,
+     "tz_shift_h": 0.0,
+     "road_streak": 1,
+     "gp": 26,
+     "gf_pg": 2.5384615384615383,
+     "ga_pg": 3.1153846153846154,
+     "gd_pg": -0.5769230769230771,
+     "pts_pct": 0.4423076923076923,
+     "venue_gd_pg": -0.5833333333333334,
+     "l5_gf": 2.4,
+     "l5_ga": 2.6,
+     "l10_pts_pct": 0.45,
+     "h2h_gd": 1
+    },
+    "diff": {
+     "rest_days": 1,
+     "b2b": -1,
+     "three_in_four": -1,
+     "games_last7": 0,
+     "travel_km": 5.9,
+     "tz_shift_h": 0.0,
+     "road_streak": -1,
+     "gp": 2,
+     "gf_pg": 0.3901,
+     "ga_pg": -0.3297,
+     "gd_pg": 0.7198,
+     "pts_pct": 0.1113,
+     "venue_gd_pg": 1.7833,
+     "l5_gf": 0.2,
+     "l5_ga": 0.4,
+     "l10_pts_pct": 0.05,
+     "h2h_gd": -2
+    }
+   },
+   "core31": {
+    "lambdaAway": 2.63,
+    "lambdaHome": 2.982,
+    "regAway": 0.3569,
+    "regDraw": 0.1709,
+    "regHome": 0.4722,
+    "winAway": 0.4389,
+    "winHome": 0.561,
+    "over5_5": 0.4901,
+    "likelyScore": "2:2",
+    "version": "core31-rekonstrukce-v1"
+   },
+   "core43se": {
+    "lambdaAway": 2.578,
+    "lambdaHome": 2.988,
+    "regAway": 0.3472,
+    "regDraw": 0.171,
+    "regHome": 0.4818,
+    "winAway": 0.4293,
+    "winHome": 0.5707,
+    "over5_5": 0.4823,
+    "likelyScore": "2:2",
+    "version": "core43se-v1.0"
+   },
+   "sha256": "43ac51bf3cdc27e91ceae2158f42e431ad0e146c306f02e7fcf9443ee232f58c"
+  },
+  {
+   "gameId": 2026020529,
+   "gameDate": "2026-12-13",
+   "kickoff": "2026-12-14T00:00:00Z",
+   "away": "ANA",
+   "home": "TOR",
+   "predictionAt": "2026-12-12T17:13:48.042642Z",
+   "inputs": {
+    "base": {
+     "seasonAway": 3.511,
+     "seasonHome": 3.413,
+     "recentUsed": true
+    },
+    "b2bAway": false,
+    "b2bHome": false,
+    "goalieAway": {
+     "status": "projected",
+     "name": "Ville Husso",
+     "goalieId": "8478024",
+     "sources": [
+      "rotowire"
+     ],
+     "gsax": -3.33,
+     "shots": 185.0,
+     "gsaxPerShot": -0.018
+    },
+    "goalieHome": {
+     "status": "projected",
+     "name": "Sergei Bobrovsky",
+     "goalieId": "8475683",
+     "sources": [
+      "rotowire"
+     ],
+     "gsax": -3.1,
+     "shots": 469.0,
+     "gsaxPerShot": -0.00661
+    }
+   },
+   "factors": {
+    "version": "factorlab-v1",
+    "home": {
+     "rest_days": 0,
+     "b2b": true,
+     "three_in_four": false,
+     "games_last7": 2,
+     "travel_km": 0.0,
+     "tz_shift_h": 0.0,
+     "road_streak": 0,
+     "gp": 30,
+     "gf_pg": 3.033333333333333,
+     "ga_pg": 3.3333333333333335,
+     "gd_pg": -0.30000000000000027,
+     "pts_pct": 0.43333333333333335,
+     "venue_gd_pg": -0.9444444444444444,
+     "l5_gf": 2.6,
+     "l5_ga": 2.0,
+     "l10_pts_pct": 0.4,
+     "h2h_gd": null
+    },
+    "away": {
+     "rest_days": 0,
+     "b2b": true,
+     "three_in_four": true,
+     "games_last7": 4,
+     "travel_km": 94.6,
+     "tz_shift_h": 0.0,
+     "road_streak": 4,
+     "gp": 29,
+     "gf_pg": 3.689655172413793,
+     "ga_pg": 3.793103448275862,
+     "gd_pg": -0.10344827586206895,
+     "pts_pct": 0.4482758620689655,
+     "venue_gd_pg": -0.26666666666666666,
+     "l5_gf": 4.0,
+     "l5_ga": 3.6,
+     "l10_pts_pct": 0.25,
+     "h2h_gd": null
+    },
+    "diff": {
+     "rest_days": 0,
+     "b2b": 0,
+     "three_in_four": -1,
+     "games_last7": -2,
+     "travel_km": -94.6,
+     "tz_shift_h": 0.0,
+     "road_streak": -4,
+     "gp": 1,
+     "gf_pg": -0.6563,
+     "ga_pg": -0.4598,
+     "gd_pg": -0.1966,
+     "pts_pct": -0.0149,
+     "venue_gd_pg": -0.6778,
+     "l5_gf": -1.4,
+     "l5_ga": -1.6,
+     "l10_pts_pct": 0.15,
+     "h2h_gd": null
+    }
+   },
+   "core31": {
+    "lambdaAway": 3.359,
+    "lambdaHome": 3.401,
+    "regAway": 0.4154,
+    "regDraw": 0.1565,
+    "regHome": 0.428,
+    "winAway": 0.4905,
+    "winHome": 0.5094,
+    "over5_5": 0.6674,
+    "likelyScore": "3:3",
+    "version": "core31-rekonstrukce-v1"
+   },
+   "core43se": {
+    "lambdaAway": 3.401,
+    "lambdaHome": 3.462,
+    "regAway": 0.4131,
+    "regDraw": 0.1553,
+    "regHome": 0.4315,
+    "winAway": 0.4877,
+    "winHome": 0.5122,
+    "over5_5": 0.6814,
+    "likelyScore": "3:3",
+    "version": "core43se-v1.0"
+   },
+   "sha256": "ea49b0dc5516b037871c736d83d0d1bffe26156d2f1a317afff372a5db6db655"
+  },
+  {
+   "gameId": 2026020530,
+   "gameDate": "2026-12-13",
+   "kickoff": "2026-12-14T01:00:00Z",
+   "away": "TBL",
+   "home": "STL",
+   "predictionAt": "2026-12-12T17:13:48.042642Z",
+   "inputs": {
+    "base": {
+     "seasonAway": 3.292,
+     "seasonHome": 3.106,
+     "recentUsed": true
+    },
+    "b2bAway": false,
+    "b2bHome": false,
+    "goalieAway": {
+     "status": "projected",
+     "name": "Dennis Hildeby",
+     "goalieId": "8483710",
+     "sources": [
+      "rotowire"
+     ],
+     "gsax": -4.75,
+     "shots": 177.0,
+     "gsaxPerShot": -0.02684
+    },
+    "goalieHome": {
+     "status": "projected",
+     "name": "Jordan Binnington",
+     "goalieId": "8476412",
+     "sources": [
+      "rotowire"
+     ],
+     "gsax": -10.18,
+     "shots": 248.0,
+     "gsaxPerShot": -0.04105
+    }
+   },
+   "factors": {
+    "version": "factorlab-v1",
+    "home": {
+     "rest_days": 0,
+     "b2b": true,
+     "three_in_four": true,
+     "games_last7": 3,
+     "travel_km": 880.9,
+     "tz_shift_h": 0.0,
+     "road_streak": 0,
+     "gp": 28,
+     "gf_pg": 3.2857142857142856,
+     "ga_pg": 3.2142857142857144,
+     "gd_pg": 0.07142857142857117,
+     "pts_pct": 0.5535714285714286,
+     "venue_gd_pg": 0.3333333333333333,
+     "l5_gf": 3.0,
+     "l5_ga": 3.4,
+     "l10_pts_pct": 0.65,
+     "h2h_gd": null
+    },
+    "away": {
+     "rest_days": 0,
+     "b2b": true,
+     "three_in_four": true,
+     "games_last7": 3,
+     "travel_km": 1388.1,
+     "tz_shift_h": -1.0,
+     "road_streak": 1,
+     "gp": 27,
+     "gf_pg": 3.3703703703703702,
+     "ga_pg": 2.925925925925926,
+     "gd_pg": 0.4444444444444442,
+     "pts_pct": 0.6666666666666666,
+     "venue_gd_pg": 0.23076923076923078,
+     "l5_gf": 1.8,
+     "l5_ga": 3.4,
+     "l10_pts_pct": 0.6,
+     "h2h_gd": null
+    },
+    "diff": {
+     "rest_days": 0,
+     "b2b": 0,
+     "three_in_four": 0,
+     "games_last7": 0,
+     "travel_km": -507.2,
+     "tz_shift_h": 1.0,
+     "road_streak": -1,
+     "gp": 1,
+     "gf_pg": -0.0847,
+     "ga_pg": 0.2884,
+     "gd_pg": -0.373,
+     "pts_pct": -0.1131,
+     "venue_gd_pg": 0.1026,
+     "l5_gf": 1.2,
+     "l5_ga": 0.0,
+     "l10_pts_pct": 0.05,
+     "h2h_gd": null
+    }
+   },
+   "core31": {
+    "lambdaAway": 3.107,
+    "lambdaHome": 3.172,
+    "regAway": 0.4086,
+    "regDraw": 0.1627,
+    "regHome": 0.4287,
+    "winAway": 0.4867,
+    "winHome": 0.5132,
+    "over5_5": 0.5979,
+    "likelyScore": "3:3",
+    "version": "core31-rekonstrukce-v1"
+   },
+   "core43se": {
+    "lambdaAway": 3.281,
+    "lambdaHome": 3.26,
+    "regAway": 0.4236,
+    "regDraw": 0.1593,
+    "regHome": 0.4171,
+    "winAway": 0.5,
+    "winHome": 0.4999,
+    "over5_5": 0.6369,
+    "likelyScore": "3:3",
+    "version": "core43se-v1.0"
+   },
+   "sha256": "ebb631e68f6511b4ea3d828cb6b94b40a520021508c10242ced597b1f87f63b7"
+  }
+ ]
+}

@@ -1,0 +1,453 @@
+{
+ "generatedAt": "2026-12-12T17:07:44.681099Z",
+ "games": 459,
+ "from": "2026-09-29",
+ "to": "2026-12-03",
+ "method": "Faktory se počítají jen z dat známých před úvodním buly. Vyhodnocení je chronologické (model se učí na starších zápasech a testuje na novějších, 5 bloků). Zisk = pokles log-loss na zápas v testu; 'nad CORE 3.1' = model CORE 3.1 + faktor proti samotnému CORE 3.1.",
+ "factors": [
+  {
+   "id": "venue_gd_pg",
+   "n": 398,
+   "corr": {
+    "r": 0.14544756000620432,
+    "lo": 0.04783159573914242,
+    "hi": 0.24031154770947694,
+    "p": 0.003598589801889222
+   },
+   "homeWinWhenHigher": {
+    "n": 238,
+    "rate": 0.5546218487394958
+   },
+   "homeWinWhenLower": {
+    "n": 153,
+    "rate": 0.43137254901960786
+   },
+   "testGames": 318,
+   "gainAlone": 0.006279144944961179,
+   "gainOverCore": 0.000661079717334756,
+   "verdict": "souvisí s výsledkem, CORE 3.1 ho už pokrývá",
+   "name": "Gólový rozdíl doma/venku (sezóna)",
+   "kind": "num"
+  },
+  {
+   "id": "ga_pg",
+   "n": 404,
+   "corr": {
+    "r": -0.20107202401892516,
+    "lo": -0.29289246327962576,
+    "hi": -0.10557685212776823,
+    "p": 4.463385566417001e-05
+   },
+   "homeWinWhenHigher": {
+    "n": 202,
+    "rate": 0.4603960396039604
+   },
+   "homeWinWhenLower": {
+    "n": 198,
+    "rate": 0.5505050505050505
+   },
+   "testGames": 323,
+   "gainAlone": 0.007846255133658775,
+   "gainOverCore": 0.0006257075297767534,
+   "verdict": "souvisí s výsledkem, CORE 3.1 ho už pokrývá",
+   "name": "Obdržené góly na zápas (sezóna)",
+   "kind": "num"
+  },
+  {
+   "id": "l5_gf",
+   "n": 374,
+   "corr": {
+    "r": 0.14785491414923682,
+    "lo": 0.04715356878942087,
+    "hi": 0.24558109212595847,
+    "p": 0.004118812690693259
+   },
+   "homeWinWhenHigher": {
+    "n": 180,
+    "rate": 0.5388888888888889
+   },
+   "homeWinWhenLower": {
+    "n": 171,
+    "rate": 0.4678362573099415
+   },
+   "testGames": 299,
+   "gainAlone": 0.006570090256782568,
+   "gainOverCore": 0.00044276994778846834,
+   "verdict": "souvisí s výsledkem, CORE 3.1 ho už pokrývá",
+   "name": "Vstřelené góly, posl. 5 zápasů",
+   "kind": "num"
+  },
+  {
+   "id": "gd_pg",
+   "n": 404,
+   "corr": {
+    "r": 0.1869630311620868,
+    "lo": 0.09105767739888836,
+    "hi": 0.2794321883482595,
+    "p": 0.00015156359217160956
+   },
+   "homeWinWhenHigher": {
+    "n": 205,
+    "rate": 0.5804878048780487
+   },
+   "homeWinWhenLower": {
+    "n": 192,
+    "rate": 0.421875
+   },
+   "testGames": 323,
+   "gainAlone": 0.005615397707863123,
+   "gainOverCore": -0.0015619177018649788,
+   "verdict": "souvisí s výsledkem, CORE 3.1 ho už pokrývá",
+   "name": "Gólový rozdíl na zápas (sezóna)",
+   "kind": "num"
+  },
+  {
+   "id": "pts_pct",
+   "n": 404,
+   "corr": {
+    "r": 0.19248492754154883,
+    "lo": 0.0967352564703376,
+    "hi": 0.28470452547854525,
+    "p": 9.49297855217974e-05
+   },
+   "homeWinWhenHigher": {
+    "n": 188,
+    "rate": 0.5904255319148937
+   },
+   "homeWinWhenLower": {
+    "n": 202,
+    "rate": 0.42574257425742573
+   },
+   "testGames": 323,
+   "gainAlone": 0.0059260937569012295,
+   "gainOverCore": -0.0015882765539954047,
+   "verdict": "souvisí s výsledkem, CORE 3.1 ho už pokrývá",
+   "name": "Bodová úspěšnost (sezóna)",
+   "kind": "num"
+  },
+  {
+   "id": "l10_pts_pct",
+   "n": 290,
+   "corr": {
+    "r": 0.16560450929692097,
+    "lo": 0.051403323892419965,
+    "hi": 0.27553055601301074,
+    "p": 0.0046316364465535725
+   },
+   "homeWinWhenHigher": {
+    "n": 128,
+    "rate": 0.5546875
+   },
+   "homeWinWhenLower": {
+    "n": 145,
+    "rate": 0.4
+   },
+   "testGames": 232,
+   "gainAlone": 0.003086666410830774,
+   "gainOverCore": -0.006150728741015077,
+   "verdict": "souvisí s výsledkem, CORE 3.1 ho už pokrývá",
+   "name": "Bodová úspěšnost, posl. 10 zápasů",
+   "kind": "num"
+  },
+  {
+   "id": "gf_pg",
+   "n": 404,
+   "corr": {
+    "r": 0.10175800405261977,
+    "lo": 0.004233672151811154,
+    "hi": 0.19736489852456857,
+    "p": 0.04087657947935065
+   },
+   "homeWinWhenHigher": {
+    "n": 203,
+    "rate": 0.541871921182266
+   },
+   "homeWinWhenLower": {
+    "n": 193,
+    "rate": 0.45595854922279794
+   },
+   "testGames": 323,
+   "gainAlone": 0.0001730312038807913,
+   "gainOverCore": 0.0001017812373454996,
+   "verdict": "slabá souvislost",
+   "name": "Vstřelené góly na zápas (sezóna)",
+   "kind": "num"
+  },
+  {
+   "id": "b2b",
+   "n": 404,
+   "corr": {
+    "r": -0.02397415704416385,
+    "lo": -0.12125689298952416,
+    "hi": 0.07376474843411192,
+    "p": 0.6311035806062683
+   },
+   "homeWinWhenHigher": {
+    "n": 13,
+    "rate": 0.6153846153846154
+   },
+   "homeWinWhenLower": {
+    "n": 54,
+    "rate": 0.5740740740740741
+   },
+   "testGames": 323,
+   "gainAlone": -0.0012237867809390401,
+   "gainOverCore": -0.0009331475320956129,
+   "verdict": "bez prokázaného vlivu",
+   "name": "Druhý zápas do 30 h",
+   "kind": "flag"
+  },
+  {
+   "id": "travel_km",
+   "n": 397,
+   "corr": {
+    "r": 0.07230659575197401,
+    "lo": -0.026304299476935494,
+    "hi": 0.16952384427861467,
+    "p": 0.1505038394962403
+   },
+   "homeWinWhenHigher": {
+    "n": 101,
+    "rate": 0.504950495049505
+   },
+   "homeWinWhenLower": {
+    "n": 286,
+    "rate": 0.5174825174825175
+   },
+   "testGames": 318,
+   "gainAlone": -0.00026803693085775127,
+   "gainOverCore": -0.0014762203894291837,
+   "verdict": "bez prokázaného vlivu",
+   "name": "Cesta z minulého místa zápasu (km)",
+   "kind": "num"
+  },
+  {
+   "id": "tz_shift_h",
+   "n": 404,
+   "corr": {
+    "r": -0.0779876607605796,
+    "lo": -0.17422832667728855,
+    "hi": 0.019728819756085352,
+    "p": 0.11761118430095606
+   },
+   "homeWinWhenHigher": {
+    "n": 106,
+    "rate": 0.5094339622641509
+   },
+   "homeWinWhenLower": {
+    "n": 85,
+    "rate": 0.5058823529411764
+   },
+   "testGames": 323,
+   "gainAlone": 0.0004495770464510995,
+   "gainOverCore": -0.0016044509406821783,
+   "verdict": "bez prokázaného vlivu",
+   "name": "Posun časového pásma od minulého zápasu (h)",
+   "kind": "num"
+  },
+  {
+   "id": "h2h_gd",
+   "n": 117,
+   "corr": {
+    "r": 0.1306296359435667,
+    "lo": -0.05214312126942307,
+    "hi": 0.3049346466000965,
+    "p": 0.16068889048222135
+   },
+   "homeWinWhenHigher": {
+    "n": 62,
+    "rate": 0.4838709677419355
+   },
+   "homeWinWhenLower": {
+    "n": 52,
+    "rate": 0.4807692307692308
+   },
+   "testGames": 94,
+   "gainAlone": -0.002540287627920912,
+   "gainOverCore": -0.002944407084391809,
+   "verdict": "bez prokázaného vlivu",
+   "name": "Gólový rozdíl ve vzájemných zápasech (sezóna)",
+   "kind": "num"
+  },
+  {
+   "id": "gp",
+   "n": 404,
+   "corr": {
+    "r": -0.026463103254320556,
+    "lo": -0.12371005963455108,
+    "hi": 0.07128731856820161,
+    "p": 0.5960793564171343
+   },
+   "homeWinWhenHigher": {
+    "n": 122,
+    "rate": 0.5
+   },
+   "homeWinWhenLower": {
+    "n": 169,
+    "rate": 0.5088757396449705
+   },
+   "testGames": 323,
+   "gainAlone": -0.005869069588103626,
+   "gainOverCore": -0.003898504994840235,
+   "verdict": "bez prokázaného vlivu",
+   "name": "Odehrané zápasy",
+   "kind": "num"
+  },
+  {
+   "id": "rest_days",
+   "n": 404,
+   "corr": {
+    "r": 4.510827338221145e-05,
+    "lo": -0.09752168539347039,
+    "hi": 0.09761104315129276,
+    "p": 0.9992792769813873
+   },
+   "homeWinWhenHigher": {
+    "n": 127,
+    "rate": 0.5275590551181102
+   },
+   "homeWinWhenLower": {
+    "n": 57,
+    "rate": 0.45614035087719296
+   },
+   "testGames": 323,
+   "gainAlone": -0.001213379147220861,
+   "gainOverCore": -0.003999816700856251,
+   "verdict": "bez prokázaného vlivu",
+   "name": "Dny volna před zápasem",
+   "kind": "num"
+  },
+  {
+   "id": "l5_ga",
+   "n": 374,
+   "corr": {
+    "r": -0.09734522140467079,
+    "lo": -0.19681073383383244,
+    "hi": 0.004103641098577265,
+    "p": 0.059977653237927045
+   },
+   "homeWinWhenHigher": {
+    "n": 182,
+    "rate": 0.47802197802197804
+   },
+   "homeWinWhenLower": {
+    "n": 171,
+    "rate": 0.5146198830409356
+   },
+   "testGames": 299,
+   "gainAlone": -0.0006726162127544955,
+   "gainOverCore": -0.004010156802190079,
+   "verdict": "bez prokázaného vlivu",
+   "name": "Obdržené góly, posl. 5 zápasů",
+   "kind": "num"
+  },
+  {
+   "id": "three_in_four",
+   "n": 404,
+   "corr": {
+    "r": -0.040068412916397775,
+    "lo": -0.13709881296814744,
+    "hi": 0.05772361216547768,
+    "p": 0.4220908319099796
+   },
+   "homeWinWhenHigher": {
+    "n": 32,
+    "rate": 0.5625
+   },
+   "homeWinWhenLower": {
+    "n": 48,
+    "rate": 0.5625
+   },
+   "testGames": 323,
+   "gainAlone": -0.009597958309262689,
+   "gainOverCore": -0.008291748518112763,
+   "verdict": "bez prokázaného vlivu",
+   "name": "3. zápas za 4 dny",
+   "kind": "flag"
+  },
+  {
+   "id": "games_last7",
+   "n": 404,
+   "corr": {
+    "r": 0.06393279785583168,
+    "lo": -0.0338446792527522,
+    "hi": 0.1604980252919962,
+    "p": 0.19984198910546738
+   },
+   "homeWinWhenHigher": {
+    "n": 88,
+    "rate": 0.625
+   },
+   "homeWinWhenLower": {
+    "n": 140,
+    "rate": 0.5
+   },
+   "testGames": 323,
+   "gainAlone": -0.01162517650355499,
+   "gainOverCore": -0.008322725900816619,
+   "verdict": "bez prokázaného vlivu",
+   "name": "Počet zápasů za posledních 7 dní",
+   "kind": "num"
+  },
+  {
+   "id": "road_streak",
+   "n": 404,
+   "corr": {
+    "r": -0.008049075925673266,
+    "lo": -0.10553256365937093,
+    "hi": 0.08958764342864722,
+    "p": 0.8719468279171766
+   },
+   "homeWinWhenHigher": {
+    "n": 0,
+    "rate": null
+   },
+   "homeWinWhenLower": {
+    "n": 404,
+    "rate": 0.504950495049505
+   },
+   "testGames": 323,
+   "gainAlone": -0.011681136016361005,
+   "gainOverCore": -0.013009409774629055,
+   "verdict": "bez prokázaného vlivu",
+   "name": "Kolikátý venkovní zápas v řadě",
+   "kind": "num"
+  }
+ ],
+ "combined": {
+  "n": 367,
+  "testGames": 294,
+  "factors": [
+   "rest_days",
+   "b2b",
+   "three_in_four",
+   "games_last7",
+   "travel_km",
+   "tz_shift_h",
+   "road_streak",
+   "gp",
+   "gf_pg",
+   "ga_pg",
+   "gd_pg",
+   "pts_pct",
+   "venue_gd_pg",
+   "l5_gf",
+   "l5_ga"
+  ],
+  "logLoss": {
+   "homeRateOnly": 0.7104025805022522,
+   "core31": 0.7025306883509229,
+   "core31PlusFactors": 0.7067914183214592
+  },
+  "accuracy": {
+   "homeRateOnly": 0.48299319727891155,
+   "core31Raw": 0.5374149659863946,
+   "core31": 0.5136054421768708,
+   "core31PlusFactors": 0.5034013605442177
+  }
+ },
+ "live": {
+  "captured": 71,
+  "finished": 54
+ }
+}
