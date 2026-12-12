@@ -614,7 +614,7 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom))!important}
 :root{color-scheme:dark}
 /* app-v0.97 kritik 5: garance v Účtu bez krabičky v krabičce, odkazy souhlasu 44 px, okraj karty 20 px */
 .gar-box{background:none!important;border:0!important;border-left:3px solid var(--line2,rgba(255,255,255,.18))!important;border-radius:0!important;padding:2px 0 2px 12px!important;margin:10px 0 12px!important}
-#regSouhlasBox a{padding:13px 0}
+#regSouhlasBox a{padding:14px 0}
 @media (max-width:719px){#v-ucet .form{padding:20px 14px 16px!important}}
 .gar-box{border-left:0!important;padding:0!important}.gar-box b{display:inline!important;font-size:15px!important}.gar-box span{display:inline!important;margin-left:4px}   /* app-v1.00: obyčejný řádek */
 .seg8{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;margin-top:16px;border-radius:12px;background:var(--card);border:1px solid var(--line)}
