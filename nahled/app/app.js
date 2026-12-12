@@ -4,7 +4,8 @@
 // Data: /data/dnes.json (generátor), účet a kredity: /api/*.php (server-v0.3).
 // Všechna data se vkládají přes textContent, nikdy jako HTML.
 'use strict';
-const VERZE = 'app-v1.08';   // app-v1.08: kritik 13 (díra pod přepínačem dnů, texty jako web)
+const VERZE = 'app-v1.09';   // app-v1.09: kritik 14 (jí/mu, zaškrtávátka 44 px, popisky jako web)
+// app-v1.08:   // app-v1.08: kritik 13 (díra pod přepínačem dnů, texty jako web)
 // app-v1.07:   // app-v1.07: kritik 12 (ze 4, 4 góly, řádky gólů jako web)
 // app-v1.06:   // app-v1.06: kritik 11 (bez díry ve Výsledcích, odkazy 44 px, jednotná garance)
 // app-v1.05:   // app-v1.05: nadpis nezůstane sám u lišty, velké posuny ne (kritik 10)
@@ -367,7 +368,7 @@ function tabule(z, t, jeTip) {
   const d = el('div', 'tab8'); const pa = 1 - z.pHome, ph = z.pHome;
   const sl = (tm) => { const x = el('span', 'tab8-t'); x.appendChild(erbF(tm, true)); return x; };
   const c = el('span', 'tab8-c');
-  const b = (p, tm) => { const e = el('b', 'num' + (jeTip && tm === t ? ' tp' : p >= 0.5 ? ' hi' : '')); e.append(String(Math.round(p * 100))); e.appendChild(el('small', '', '%')); return e; };
+  const b = (p, tm) => { const e = el('b', 'num' + (jeTip && tm === t ? ' tp' : !jeTip && p >= 0.5 ? ' hi' : '')); e.append(String(Math.round(p * 100))); e.appendChild(el('small', '', '%')); return e; };   // app-v1.09: u tipu soupeř šedě jako web
   c.appendChild(b(pa, z.away)); c.appendChild(el('i')); c.appendChild(b(ph, z.home));
   d.appendChild(sl(z.away)); d.appendChild(c); d.appendChild(sl(z.home)); return d;
 }
@@ -385,7 +386,7 @@ function hero(z, jeTip, goly) {   // app-v0.12: stejný Tip dne jako web (web-ge
   if (jeTip) {   // app-v0.85: řádek kurzu jako web
     const trh = t === z.home ? z.marketPHome : 1 - z.marketPHome;
     const k = el('p', 'kurz8'); const ks = el('span', '', 'Vyplatí se od kurzu');
-    if (trh != null && !Number.isNaN(trh)) { const my = t === z.home ? z.pHome : 1 - z.pHome; ks.appendChild(el('small', '', `${my < 0.5 ? 'outsider · sázkovky jen' : 'sázkovky mu dávají jen'} ${Math.round(trh * 100)}\u00a0%`)); }   // app-v1.04: stejně jako web
+    if (trh != null && !Number.isNaN(trh)) { const my = t === z.home ? z.pHome : 1 - z.pHome; ks.appendChild(el('small', '', `${my < 0.5 ? 'outsider · sázkovky jen' : `sázkovky ${AKUZ[kratce(z, t)] ? 'jí' : 'mu'} dávají jen`} ${Math.round(trh * 100)}\u00a0%`)); }   // app-v1.04: stejně jako web
     k.appendChild(ks); k.appendChild(el('b', 'num', kurz(z.vyplatiOd))); s.appendChild(k);
   }
   const ch = cesi(z); if (ch.childNodes.length) { const f = el('p', 'x'); f.appendChild(ch); s.appendChild(f); }
@@ -779,9 +780,9 @@ async function nactiVysledky() {
     const yk = 6 + (hi - body[body.length - 1]) / rng * 40; const kb = el('i', 'spark8-k ' + (zisk < 0 ? 'ko' : 'ok')); kb.style.top = (yk / 52 * 100).toFixed(1) + '%'; sv.appendChild(kb);   // app-v0.96: koncový bod
     s.appendChild(sv);
     const d1 = (g) => { const x = (g || '').split('-'); return x.length === 3 ? `${+x[2]}.\u00a0${+x[1]}.` : ''; };   // app-v0.85: data u grafu jako web
-    const sp = el('div', 'spark8-p'); sp.appendChild(el('span', '', d1(tipy[tipy.length - 1].gameDate))); sp.appendChild(el('span', '', '0 Kč = čárkovaně')); sp.appendChild(el('span', '', d1(tipy[0].gameDate))); s.appendChild(sp);
+    const sp = el('div', 'spark8-p'); sp.appendChild(el('span', '', d1(tipy[tipy.length - 1].gameDate))); sp.appendChild(el('span', '', '0 Kč')); sp.appendChild(el('span', '', d1(tipy[0].gameDate))); s.appendChild(sp);
   }
-  const rr = el('div', 'hk8-r'); const tr = el('span', null, 'Trefeno '); tr.appendChild(el('b', 'num', `${nVys} ${zze(tipy.length)} ${tipy.length}`)); rr.appendChild(tr); rr.appendChild(el('span', null, `${tipy.length} tipů`)); s.appendChild(rr);
+  const rr = el('div', 'hk8-r'); const tr = el('span', null, 'Trefeno '); tr.appendChild(el('b', 'num', `${nVys} ${zze(tipy.length)} ${tipy.length}`)); rr.appendChild(tr); rr.appendChild(el('span', null, tipy.length < 300 ? 'vzorek je zatím malý' : `${tipy.length} tipů`)); s.appendChild(rr);
   void fav;
   const sek = el('section', 'sec'); const hh = el('div', 'sec-h'); hh.appendChild(el('h2', null, 'Poslední tipy')); hh.appendChild(el('span', 'meta', `${tipy.length} vyhodnocených`)); sek.appendChild(hh);
   const sk = el('div', 'skup');
@@ -850,7 +851,7 @@ function dorovnejVysledky() {
   const lis = document.querySelector('.tabbar'), dno = lis && getComputedStyle(lis).display !== 'none' ? lis.getBoundingClientRect().top : innerHeight;
   const nt = n.getBoundingClientRect().top, db = d2.getBoundingClientRect().bottom;
   // app-v1.01: blok, který jen vykukuje nad lištou (do 60 px), jde celý pod ni
-  for (const e of box.children) { const r = e.getBoundingClientRect(); if (r.top < dno && r.bottom > dno && e !== k) { const pr = e.previousElementSibling; if (pr && pr.classList.contains('sec-h') && pr !== k) { const rp = pr.getBoundingClientRect(); if (dno - rp.top <= 40) { pr.style.setProperty('margin-top', ((parseFloat(getComputedStyle(pr).marginTop) || 0) + dno - rp.top + 12) + 'px', 'important'); } break; } if (dno - r.top > 40) break; e.style.setProperty('margin-top', ((parseFloat(getComputedStyle(e).marginTop) || 0) + dno - r.top + 12) + 'px', 'important'); break; } }   // app-v1.04: první useknutý blok celý pod lištu
+  for (const e of box.children) { const r = e.getBoundingClientRect(); if (r.top < dno && r.bottom > dno && e !== k) { const pr = e.previousElementSibling; if (pr && pr.classList.contains('sec-h') && pr !== k) { const rp = pr.getBoundingClientRect(); if (dno - rp.top <= 24) { pr.style.setProperty('margin-top', ((parseFloat(getComputedStyle(pr).marginTop) || 0) + dno - rp.top + 12) + 'px', 'important'); } break; } if (dno - r.top > 24) break; e.style.setProperty('margin-top', ((parseFloat(getComputedStyle(e).marginTop) || 0) + dno - r.top + 12) + 'px', 'important'); break; } }   // app-v1.04: první useknutý blok celý pod lištu
 }
 window.addEventListener('resize', () => { clearTimeout(dorovnejVysledky.t); dorovnejVysledky.t = setTimeout(dorovnejVysledky, 150); });
 

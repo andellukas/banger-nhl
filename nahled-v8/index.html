@@ -2,7 +2,7 @@
 <html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Tipy na NHL dnes – BANGER (vzhled v8)</title><meta name="theme-color" content="#0a0b0d"><meta name="color-scheme" content="dark"><meta name="robots" content="noindex">
 <link rel="preload" href="fonty/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="v8.css?v=v8-4.6"></head>
+<link rel="stylesheet" href="v8.css?v=v8-4.7"></head>
 <body>
 <header class="hl"><div class="sl"><div class="hl-r"><a class="logo" href="./">BANGER<small>tipy na NHL</small></a><a class="btn-s" href="../nahled/app/">Aplikace</a></div>
 <nav class="zal" aria-label="Hlavní menu"><a href="./" aria-current="page">Tipy</a><a href="cesi-v-nhl.html">Češi</a><a href="kdo-chyta-dnes.html">Brankáři</a><a href="vysledky.html">Výsledky</a><a href="jak-to-funguje.html">Jak to funguje</a></nav></div></header>
@@ -26,7 +26,7 @@
     if (innerWidth >= 720 || scrollY > 40) return;
     var vh = innerHeight, kb = k.getBoundingClientRect().bottom, zb;
     var rr = [].slice.call(document.querySelectorAll('.sek:first-of-type .rz, main > .sek .rz')), posl = null, rez = false;
-    rr.forEach(function (x) { var b = x.getBoundingClientRect(); if (b.bottom <= vh) posl = x; else if (b.top < vh) rez = true; });   // v8-4.6: zaokrouhlit dolů, kritik viděl řádek 0,2 px přes hranu
+    rr.forEach(function (x) { var b = x.getBoundingClientRect(); if (b.bottom <= vh) posl = x; else if (b.top < vh) rez = true; });   // v8-4.7: zaokrouhlit dolů, kritik viděl řádek 0,2 px přes hranu
     if (posl && !rez) return;                                    // obrazovka už končí celým řádkem
     zb = posl ? vh - posl.getBoundingClientRect().bottom : vh - 16 - kb;   // řádky se posunou tak, že poslední celý končí na hraně
     if (zb <= 0 || zb > 120) return;
@@ -45,5 +45,5 @@
 </main>
 <footer class="sl pata"><nav><a href="../nahled/nhl-tabulka.html">Tabulka NHL</a><a href="../nahled/power-ranking.html">Power ranking</a><a href="../nahled/sance-na-play-off.html">Šance na play-off</a><a href="../nahled/kdo-da-gol.html">Kdo dá gól</a></nav>
 <p>Šance jsou odhad, ne jistota. Jen pro dospělé 18+, s rozumem. Nejsme spojení s NHL ani sázkovkami.</p></footer>
-<script src="prejeti.js?v=v8-4.6" defer></script>
+<script src="prejeti.js?v=v8-4.7" defer></script>
 </body></html>

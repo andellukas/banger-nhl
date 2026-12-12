@@ -623,3 +623,5 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom))!important}
 .vys-panel>.sec-h{margin-top:28px!important;margin-bottom:10px!important}.vys-panel>.hk8:first-child{margin-top:12px}
 #vys-goly .vv.ok{color:#32d17a}#vys-goly .vv.ko{color:var(--red,#ff6166)}
 @media (max-width:719px){#v-ucet .form{border-radius:20px!important;padding:20px 14px!important}#v-ucet .form>*:last-child{margin-bottom:0!important}}
+#v-ucet label.souhlas{min-height:44px!important;display:flex!important;align-items:center!important;gap:10px}
+#vys-obsah #vys-goly .v small.vv.ok{color:#32d17a}#vys-obsah #vys-goly .v small.vv.ko{color:var(--red,#ff6166)}
