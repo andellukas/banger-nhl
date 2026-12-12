@@ -1,6 +1,9 @@
 /* v8-0.8: přejetí prstem doleva/doprava přepíná záložky (jako v aplikaci). Svislý posun zůstává normální scroll. */
 (function () {
-  if (!('ontouchstart' in window)) return;
+  /* v8-1.1: aktivní záložka vždy celá vidět (lišta se posune) */
+  var ak = document.querySelector('.zal [aria-current]');
+  if (ak) { var l = ak.parentNode; if (ak.offsetLeft + ak.offsetWidth > l.clientWidth) l.scrollLeft = ak.offsetLeft + ak.offsetWidth - l.clientWidth + 16; }
+  if (!('ontouchstart' in window) && !(navigator.maxTouchPoints > 0)) return;
   var odkazy = [].slice.call(document.querySelectorAll('.zal a'));
   var ted = odkazy.findIndex(function (a) { return a.getAttribute('aria-current') === 'page'; });
   var main = document.querySelector('main');
@@ -40,11 +43,13 @@
     var konec = (dx > 0 && ted === 0) || (dx < 0 && ted === odkazy.length - 1);
     if (!klid) main.style.transform = 'translateX(' + (konec ? dx * 0.15 : dx * 0.5) + 'px)';
   }, { passive: true });
-  document.addEventListener('touchend', function () {
+  function konecTahu() {
     if (!sled || !roz) return; sled = false;
     var cil = dx < -70 ? ted + 1 : dx > 70 ? ted - 1 : -1;
     if (cil >= 0 && cil < odkazy.length) jdi(cil);
     else { main.style.transition = 'transform .2s ease-out'; main.style.transform = ''; }
-  });
+  }
+  document.addEventListener('touchend', konecTahu);
+  document.addEventListener('touchcancel', konecTahu);   // v8-1.1: Chrome na Androidu někdy pošle místo konce zrušení
   addEventListener('pageshow', function (e) { if (e.persisted) { main.style.transition = ''; main.style.transform = ''; main.style.opacity = ''; } });
 })();
