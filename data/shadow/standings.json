@@ -1,7 +1,7 @@
 {
  "season": 20262027,
  "version": "shadow-v1.15",
- "updatedAt": "2026-12-12T04:01:32Z",
+ "updatedAt": "2026-12-12T06:02:28Z",
  "source": "výsledky NHL (api-web.nhle.com), spočítáno BANGERem",
  "teams": [
   {
@@ -257,6 +257,20 @@
    "ptsPct": 0.531
   },
   {
+   "team": "SJS",
+   "gp": 36,
+   "w": 15,
+   "l": 18,
+   "otl": 3,
+   "pts": 33,
+   "rw": 7,
+   "row": 12,
+   "gf": 98,
+   "ga": 138,
+   "form": "PVPPPVPVPV",
+   "ptsPct": 0.458
+  },
+  {
    "team": "WSH",
    "gp": 29,
    "w": 16,
@@ -313,20 +327,6 @@
    "ptsPct": 0.5
   },
   {
-   "team": "SJS",
-   "gp": 35,
-   "w": 14,
-   "l": 18,
-   "otl": 3,
-   "pts": 31,
-   "rw": 6,
-   "row": 11,
-   "gf": 93,
-   "ga": 136,
-   "form": "PPVPPPVPVP",
-   "ptsPct": 0.443
-  },
-  {
    "team": "CGY",
    "gp": 34,
    "w": 14,
@@ -356,17 +356,17 @@
   },
   {
    "team": "LAK",
-   "gp": 28,
+   "gp": 29,
    "w": 13,
-   "l": 13,
+   "l": 14,
    "otl": 2,
    "pts": 28,
    "rw": 9,
    "row": 11,
-   "gf": 85,
-   "ga": 90,
-   "form": "VVPVVVVPVV",
-   "ptsPct": 0.5
+   "gf": 87,
+   "ga": 95,
+   "form": "VPVVVVPVVP",
+   "ptsPct": 0.483
   },
   {
    "team": "PHI",
