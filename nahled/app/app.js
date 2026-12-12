@@ -4,7 +4,8 @@
 // Data: /data/dnes.json (generátor), účet a kredity: /api/*.php (server-v0.3).
 // Všechna data se vkládají přes textContent, nikdy jako HTML.
 'use strict';
-const VERZE = 'app-v0.97';   // app-v0.97: čísla ze zpětného testu z /data/test.json (4a-5)
+const VERZE = 'app-v0.98';   // app-v0.98: kritik 6 (Výsledky bez díry, Účet)
+// app-v0.97:   // app-v0.97: čísla ze zpětného testu z /data/test.json (4a-5)
 // app-v0.96:   // app-v0.96: tmavé lišty prohlížeče (color-scheme), koncový bod grafu, texty na 1–2 plné řádky
 // app-v0.95:   // app-v0.95: opravy 4. kola kritika (garance bez zelené, 1řádkové texty, odkaz 44 px, šipka výběru)
 // app-v0.94:   // app-v0.94: garance jako hlavní argument „Měsíc v minusu? Nevadí, další máš zdarma.“ (Lukáš 11:03–11:05)
@@ -746,7 +747,7 @@ async function nactiVysledky() {
   t8.appendChild(el('p', 'hk8-v num ok', `${TV.zisk > 0 ? '+' : TV.zisk < 0 ? '\u2212' : ''}${tis(Math.abs(TV.zisk))}\u00a0Kč`));
   t8.appendChild(el('p', 'hk8-p', `kdybys vsadil 100 Kč na každý náš vybraný tip (${Tpres} z ${tis(TV.tipu)} tipů vyšlo)`));
   const tr8 = el('div', 'hk8-r'); const a8 = el('span', null, 'Vyhrálo '); a8.appendChild(el('b', 'num', `${Math.round(TV.vyslo / TV.tipu * 100)}\u00a0%`)); a8.append(' tipů'); tr8.appendChild(a8); tr8.appendChild(el('span', null, 'jen výhodné kurzy')); t8.appendChild(tr8);   // app-v0.95 (kritik): 59,9 vs 60,7 mátlo
-  t8.appendChild(el('p', 'hk8-pozn', 'Tak by to vyšlo od roku 2019. Výpočet u\u00a0každého zápasu znal jen to, co bylo předem.'));
+  t8.appendChild(el('p', 'hk8-pozn', 'Tak by to vyšlo od 2019. Výpočet u\u00a0každého zápasu znal jen to, co bylo předem.'));
   const zh = el('div', 'sec-h'); zh.appendChild(el('h2', null, 'Živé tipy')); zh.appendChild(el('span', 'meta', 'malý vzorek'));
   // app-v0.82: karta živých tipů – zisk/ztráta, křivka, trefeno X z Y
   const s = el('section', 'hk8 zive8');
@@ -808,7 +809,7 @@ function dorovnejVysledky() {
   if (nt >= dno || db <= dno - 4) return;
   const d = dno - nt + 12; if (d > 240) return;
   const h = k.getBoundingClientRect().height;
-  k.style.minHeight = (h + d / 2) + 'px';
+  k.style.minHeight = (h + d) + 'px';   // app-v0.98 kritik 6: celé místo do karty, žádná díra pod ní
   const n0 = n.getBoundingClientRect().top; n.style.setProperty('margin-top', ((parseFloat(getComputedStyle(n).marginTop) || 0) + (dno + 12 - n0)) + 'px', 'important');   // okraje se slévají → posun dát nadpisu
 }
 window.addEventListener('resize', () => { clearTimeout(dorovnejVysledky.t); dorovnejVysledky.t = setTimeout(dorovnejVysledky, 150); });
