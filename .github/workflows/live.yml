@@ -90,6 +90,15 @@ jobs:
           cp $LIVE_FILES _site/ 2>/dev/null || true
           touch _site/.nojekyll
 
+      # cisla_testu-v1.0 (pořadník 4a-5): čísla „Náš výpočet od října 2019“ z posledního zpětného testu; když se nepovede, zůstane soubor z repa
+      - name: Čísla ze zpětného testu
+        continue-on-error: true
+        run: |
+          git fetch -q --depth=1 origin backtest-results:refs/remotes/origin/backtest-results
+          posl=$(git ls-tree --name-only origin/backtest-results runs/ | sort -t/ -k2 -n | tail -1)
+          git show "origin/backtest-results:$posl/summary.json" > /tmp/bt.json
+          python scripts/cisla_testu.py /tmp/bt.json _site/nahled/data/test.json
+
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site

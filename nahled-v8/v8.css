@@ -370,3 +370,8 @@ main p,footer p,.hk-p,.txt,.pozn,.gar,.cena{text-wrap:pretty}
 .ra em.pot{color:var(--t)}
 .spark-k{position:absolute;right:-4px;width:9px;height:9px;margin-top:-4.5px;border-radius:50%;border:2px solid var(--k)}.spark-k.ko{background:var(--red)}.spark-k.ok{background:var(--tip)}   /* v8-3.2 kritik: koncový bod v barvě výsledku */
 :root{color-scheme:dark}   /* v8-3.2 (Lukáš 11:44): prohlížeč má lišty kreslit tmavě */
+/* v8-3.5 kritik 5: srovnání bez krabičky v krabičce – dva sloupce oddělené linkou */
+.srov{gap:0;margin:14px 0 10px;border-top:1px solid var(--ln);border-bottom:1px solid var(--ln)}
+.srov>div{background:none;border-radius:0;padding:12px 0}
+.srov>div+div{border-left:1px solid var(--ln);padding-left:16px}
+.zive .spark{height:32px;margin-top:10px}.zive .hk-r{margin-top:10px;padding-top:10px}   /* v8-3.5: živá karta nižší, ať se na 412 vejde celá */

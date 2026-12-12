@@ -1,0 +1,20 @@
+{
+ "verze": "cisla_testu-v1.0",
+ "zdroj": "backtest-v2.15",
+ "vytvoreno": "2026-12-11T16:42:51+00:00",
+ "zapasu": 8831,
+ "trefaModel": 59.9,
+ "trefaTrh": 60.7,
+ "vitez": {
+  "tipu": 1921,
+  "vyslo": 1064,
+  "zisk": 2728
+ },
+ "strel": 883653,
+ "goly": {
+  "zapasu": 5650,
+  "tipu": 2033,
+  "vyslo": 1073,
+  "zisk": 6447
+ }
+}

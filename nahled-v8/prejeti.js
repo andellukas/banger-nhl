@@ -57,7 +57,7 @@
 /* v8-1.9: první obrazovka podstránek končí celým řádkem (kritik bod 5) – když spodní hrana usekne řádek,
    hlavní karta (.hk) se protáhne tak, aby useknutý řádek celý odjel pod hranu (celkem nejvýš o 150 px). */
 (function () {
-  var SEL = 'main .sek-h, main .rz, main .vr, main .bz, main .fk, main .ot, main .d1, main .kr, main .br8, main .seg, main .vic-b, main .odk';
+  var SEL = 'main .sek-h, main .rz, main .blok-s, main .vr, main .bz, main .fk, main .ot, main .d1, main .kr, main .br8, main .seg, main .vic-b, main .odk';
   function krok(k, vh) {
     var kb = k.getBoundingClientRect().bottom;
     var rr = [].slice.call(document.querySelectorAll(SEL)).filter(function (x) { return !k.contains(x) && x.getBoundingClientRect().top >= kb - 1; });
@@ -68,7 +68,7 @@
     return rez ? vh - rez.getBoundingClientRect().top : 0;
   }
   function fit() {
-    var k = document.querySelector('main .hk'); if (!k) return;   // v8-3.2: úvodní stránku dorovnává její vlastní skript (karta .tip.roztazena) – dvě dorovnání se rvala a karta se rozbila (Lukáš 11:46)
+    var k = [].filter.call(document.querySelectorAll('main .hk'), function (e) { return e.offsetParent; })[0]; if (!k) return;   // v8-3.5: viditelná karta (i záložka Góly)   // v8-3.2: úvodní stránku dorovnává její vlastní skript (karta .tip.roztazena) – dvě dorovnání se rvala a karta se rozbila (Lukáš 11:46)
     var hk = k.classList.contains('hk');
     k.style.marginBottom = ''; k.style.minHeight = ''; k.style.marginTop = '';
     var mt0 = parseFloat(getComputedStyle(k).marginTop) || 0;
@@ -76,11 +76,26 @@
     var vh = innerHeight, celkem = 0, h0 = k.offsetHeight;   // v8-2.1: polovina místa do karty (rozdělí se mezi bloky), polovina pod kartu
     for (var i = 0; i < 4; i++) {
       var d = krok(k, vh); if (d <= 0.5) return;
-      if (celkem + d > 160) { k.style.marginBottom = ''; k.style.minHeight = ''; k.style.marginTop = ''; return; }
+      if (celkem + d > 200) { k.style.marginBottom = ''; k.style.minHeight = ''; k.style.marginTop = ''; return; }
       celkem += d;
-      if (hk) { k.style.minHeight = (h0 + celkem / 2) + 'px'; k.style.marginBottom = (celkem / 2) + 'px'; }
+      if (hk) { k.style.minHeight = (h0 + celkem) + 'px'; }   // v8-3.5 kritik: celé místo do karty, žádný prázdný pás pod ní
       else { k.style.marginTop = (mt0 + celkem / 2) + 'px'; k.style.marginBottom = (celkem / 2) + 'px'; }   // karta Tip dne: půlka nad, půlka pod
     }
   }
-  addEventListener('load', fit); addEventListener('resize', fit); if (document.fonts) document.fonts.ready.then(fit);
+  addEventListener('load', fit); addEventListener('resize', fit); addEventListener('banger:panel', fit); if (document.fonts) document.fonts.ready.then(fit);
+})();
+/* v8-3.4 (pořadník 4a-5): čísla ze zpětného testu – po načtení se přepíšou podle nahled/data/test.json (obnovuje se při každém nasazení) */
+(function () {
+  var s = document.currentScript && document.currentScript.src; if (!s || !document.querySelector('[data-t]')) return;
+  var url = s.replace(/nahled-v8\/prejeti\.js.*$/, 'nahled/data/test.json');
+  function tis(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' '); }
+  function kc(n) { return (n > 0 ? '+' : n < 0 ? '−' : '') + tis(Math.abs(n)) + ' Kč'; }
+  function fraze(v, t, pres) { return (pres && v % 10 ? 'přes ' + tis(Math.floor(v / 10) * 10) : tis(v)) + ' z ' + tis(t) + ' tipů vyšlo'; }
+  fetch(url, { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+    if (!d || !d.vitez || !(d.zapasu > 1000)) return;
+    var v = d.vitez, g = d.goly || null;
+    var m = { zapasu: tis(d.zapasu), v_zisk: kc(v.zisk), v_fraze: fraze(v.vyslo, v.tipu, true), v_proc: Math.round(v.vyslo / v.tipu * 100) + ' %', strel: tis(Math.floor(d.strel / 1000) * 1000) };
+    if (g) { m.g_zapasu = tis(g.zapasu); m.g_zisk = kc(g.zisk); m.g_fraze = fraze(g.vyslo, g.tipu); }
+    [].forEach.call(document.querySelectorAll('[data-t]'), function (e) { var t = m[e.getAttribute('data-t')]; if (t && e.textContent !== t) e.textContent = t; });
+  }).catch(function () {});
 })();

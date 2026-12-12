@@ -4,7 +4,8 @@
 // Data: /data/dnes.json (generátor), účet a kredity: /api/*.php (server-v0.3).
 // Všechna data se vkládají přes textContent, nikdy jako HTML.
 'use strict';
-const VERZE = 'app-v0.96';   // app-v0.96: tmavé lišty prohlížeče (color-scheme), koncový bod grafu, texty na 1–2 plné řádky
+const VERZE = 'app-v0.97';   // app-v0.97: čísla ze zpětného testu z /data/test.json (4a-5)
+// app-v0.96:   // app-v0.96: tmavé lišty prohlížeče (color-scheme), koncový bod grafu, texty na 1–2 plné řádky
 // app-v0.95:   // app-v0.95: opravy 4. kola kritika (garance bez zelené, 1řádkové texty, odkaz 44 px, šipka výběru)
 // app-v0.94:   // app-v0.94: garance jako hlavní argument „Měsíc v minusu? Nevadí, další máš zdarma.“ (Lukáš 11:03–11:05)
 // app-v0.93:   // app-v0.93: první obrazovka bez díry pod hlavičkou, místo zaplní přepínač dnů a celé řádky zápasů (Lukáš 10:59); cena na 1 řádek
@@ -721,7 +722,12 @@ function nastavAsistent() {
 
 // ---------- app-v0.61: záložka Výsledky v appce ----------
 let vysNacteno = false;
+// app-v0.97 (pořadník 4a-5): čísla ze zpětného testu z /data/test.json (obnovuje se při každém nasazení), jinak poslední známá
+const TEST0 = { zapasu: 8831, vitez: { tipu: 1921, vyslo: 1064, zisk: 2728 } };
+const tis = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0');
+async function nactiTest() { try { const r = await fetch('../data/test.json', { cache: 'no-cache' }); if (r.ok) { const d = await r.json(); if (d && d.vitez && d.zapasu > 1000) return d; } } catch (e) {} return TEST0; }
 async function nactiVysledky() {
+  const TE = await nactiTest(), TV = TE.vitez, Tpres = TV.vyslo % 10 ? `přes ${tis(Math.floor(TV.vyslo / 10) * 10)}` : `${tis(TV.vyslo)}`;
   if (vysNacteno) return;
   const box = $('#vys-obsah');
   let d;
@@ -736,11 +742,11 @@ async function nactiVysledky() {
   const fav = hot.filter((z) => (z.pHome >= 0.5) === !!z.homeWin).length;
   // app-v0.86 (Lukáš 12. 12. 10:13): nahoře dlouhodobý test na 8 828 zápasech, živé tipy pod ním
   const t8 = el('section', 'hk8 test8');
-  t8.appendChild(el('p', 'kdy', 'Náš výpočet od října 2019 · 8\u00a0828 zápasů'));
-  t8.appendChild(el('p', 'hk8-v num ok', '+2\u00a0728\u00a0Kč'));
-  t8.appendChild(el('p', 'hk8-p', 'kdybys vsadil 100 Kč na každý náš vybraný tip (vyšlo přes 1\u00a0060 z 1\u00a0921 tipů)'));
-  const tr8 = el('div', 'hk8-r'); const a8 = el('span', null, 'Vyhrálo '); a8.appendChild(el('b', 'num', '55 %')); a8.append(' tipů'); tr8.appendChild(a8); tr8.appendChild(el('span', null, 'jen výhodné kurzy')); t8.appendChild(tr8);   // app-v0.95 (kritik): 59,9 vs 60,7 mátlo
-  t8.appendChild(el('p', 'hk8-pozn', 'Tak by to vyšlo od roku 2019. Výpočet u každého zápasu znal jen to, co bylo předem.'));
+  t8.appendChild(el('p', 'kdy', `Naše tipy zpětně od října 2019 · ${tis(TE.zapasu)} zápasů`));
+  t8.appendChild(el('p', 'hk8-v num ok', `${TV.zisk > 0 ? '+' : TV.zisk < 0 ? '\u2212' : ''}${tis(Math.abs(TV.zisk))}\u00a0Kč`));
+  t8.appendChild(el('p', 'hk8-p', `kdybys vsadil 100 Kč na každý náš vybraný tip (${Tpres} z ${tis(TV.tipu)} tipů vyšlo)`));
+  const tr8 = el('div', 'hk8-r'); const a8 = el('span', null, 'Vyhrálo '); a8.appendChild(el('b', 'num', `${Math.round(TV.vyslo / TV.tipu * 100)}\u00a0%`)); a8.append(' tipů'); tr8.appendChild(a8); tr8.appendChild(el('span', null, 'jen výhodné kurzy')); t8.appendChild(tr8);   // app-v0.95 (kritik): 59,9 vs 60,7 mátlo
+  t8.appendChild(el('p', 'hk8-pozn', 'Tak by to vyšlo od roku 2019. Výpočet u\u00a0každého zápasu znal jen to, co bylo předem.'));
   const zh = el('div', 'sec-h'); zh.appendChild(el('h2', null, 'Živé tipy')); zh.appendChild(el('span', 'meta', 'malý vzorek'));
   // app-v0.82: karta živých tipů – zisk/ztráta, křivka, trefeno X z Y
   const s = el('section', 'hk8 zive8');
@@ -783,7 +789,7 @@ async function nactiVysledky() {
     const gm = el('p', 'gar8-m'); gm.append(`${MES[+tm.slice(5, 7) - 1]} je zatím `); gm.appendChild(el('b', 'num ' + (zm < 0 ? 'ko' : zm > 0 ? 'ok' : ''), `${zm > 0 ? '+' : zm < 0 ? '−' : ''}${Math.abs(zm)}\u00a0Kč`));
     gm.append(zm < 0 ? `. Když to tak zůstane, celý ${MES[+tm.slice(5, 7) % 12].toLowerCase()} máš od nás zdarma.` : '.'); gk.appendChild(gm); }
   // app-v0.87 (Lukáš 10:14): co vychází, je nahoře – živé tipy až při aspoň 50 tipech v plusu, jinak dlouhodobý test
-  if (tipy.length >= 50 && zisk >= 0) { zh.querySelector('h2').textContent = 'Od roku 2019'; zh.querySelector('.meta').textContent = '8\u00a0828 zápasů'; box.replaceChildren(s, zh, t8, sek, gk); }
+  if (tipy.length >= 50 && zisk >= 0) { zh.querySelector('h2').textContent = 'Od roku 2019'; zh.querySelector('.meta').textContent = `${tis(TE.zapasu)} zápasů`; box.replaceChildren(s, zh, t8, sek, gk); }
   else box.replaceChildren(t8, zh, s, sek, gk);
   requestAnimationFrame(() => dorovnejVysledky());
 }
