@@ -4,7 +4,8 @@
 // Data: /data/dnes.json (generátor), účet a kredity: /api/*.php (server-v0.3).
 // Všechna data se vkládají přes textContent, nikdy jako HTML.
 'use strict';
-const VERZE = 'app-v0.86';   // app-v0.86: Výsledky – nahoře dlouhodobý test, živé tipy pod ním
+const VERZE = 'app-v0.87';   // app-v0.87: nahoře to, co vychází; měsíc v minusu ukazuje garanci
+// app-v0.86:   // app-v0.86: Výsledky – nahoře dlouhodobý test, živé tipy pod ním
 // app-v0.85:   // app-v0.85: opravy z 3. kola kritika (lišta, hlavní box jako web, cena, Účet, Výsledky)
 // app-v0.84:   // app-v0.84: garance „měsíc v minusu = měsíc navíc zdarma“ u nabídky a v ceníku
 // app-v0.83:   // app-v0.83: Účet a spodní lišta jako web v8
@@ -770,7 +771,14 @@ async function nactiVysledky() {
   }
   sek.appendChild(sk);
   const gk = el('section', 'gar8'); gk.appendChild(el('h3', '', 'Garance')); gk.appendChild(el('p', '', 'Když naše tipy na vítěze za měsíc skončí v minusu, předplatitelé dostanou měsíc navíc zdarma.'));   // app-v0.85
-  box.replaceChildren(t8, zh, s, sek, gk);
+  const MES = ['Leden', 'Únor', 'Březen', 'Duben', 'Květen', 'Červen', 'Červenec', 'Srpen', 'Září', 'Říjen', 'Listopad', 'Prosinec'];   // app-v0.87: měsíc v minusu = důvod ke koupi
+  const tm = tipy.length ? tipy[0].gameDate.slice(0, 7) : null;
+  if (tm) { const zm = Math.round(tipy.filter((z) => z.gameDate.slice(0, 7) === tm).reduce((a, z) => a + (z.profit || 0), 0) * 100);
+    const gm = el('p', 'gar8-m'); gm.append(`${MES[+tm.slice(5, 7) - 1]} zatím `); gm.appendChild(el('b', 'num ' + (zm < 0 ? 'ko' : zm > 0 ? 'ok' : ''), `${zm > 0 ? '+' : zm < 0 ? '−' : ''}${Math.abs(zm)}\u00a0Kč`));
+    gm.append(zm < 0 ? '. Když to tak zůstane, předplatitelé dostanou měsíc navíc zdarma.' : '.'); gk.appendChild(gm); }
+  // app-v0.87 (Lukáš 10:14): co vychází, je nahoře – živé tipy až při aspoň 50 tipech v plusu, jinak dlouhodobý test
+  if (tipy.length >= 50 && zisk >= 0) { zh.querySelector('h2').textContent = 'Test na starých zápasech'; zh.querySelector('.meta').textContent = '2019–2026'; box.replaceChildren(s, zh, t8, sek, gk); }
+  else box.replaceChildren(t8, zh, s, sek, gk);
 }
 
 // ---------- přepínání obrazovek ----------

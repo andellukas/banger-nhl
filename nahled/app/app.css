@@ -590,3 +590,4 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom))!important}
 .hk8-pozn{margin:10px 0 0;font-size:13px;line-height:1.4;color:var(--mute)}
 .zive8 .hk8-v{font-size:34px;margin-top:6px}
 #vys-obsah>.sec-h{margin:24px 4px 10px}
+.gar8-m{margin:8px 0 0!important;color:var(--text)!important}.gar8-m b.ko{color:var(--red)}.gar8-m b.ok{color:var(--tip)}
