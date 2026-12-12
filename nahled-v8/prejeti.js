@@ -53,3 +53,29 @@
   document.addEventListener('touchcancel', konecTahu);   // v8-1.1: Chrome na Androidu někdy pošle místo konce zrušení
   addEventListener('pageshow', function (e) { if (e.persisted) { main.style.transition = ''; main.style.transform = ''; main.style.opacity = ''; } });
 })();
+/* v8-1.9: první obrazovka podstránek končí celým řádkem (kritik bod 5) – když spodní hrana usekne řádek,
+   hlavní karta (.hk) se protáhne tak, aby useknutý řádek celý odjel pod hranu (celkem nejvýš o 150 px). */
+(function () {
+  var SEL = 'main .sek-h, main .vr, main .bz, main .fk, main .ot, main .d1, main .kr, main .br8, main .seg, main .vic-b, main .odk';
+  function krok(k, vh) {
+    var kb = k.getBoundingClientRect().bottom;
+    var rr = [].slice.call(document.querySelectorAll(SEL)).filter(function (x) { return !k.contains(x) && x.getBoundingClientRect().top >= kb - 1; });
+    var posl = null, rez = null, iP = -1;
+    rr.forEach(function (x, i) { var b = x.getBoundingClientRect(); if (b.bottom <= vh + 0.5) { posl = x; iP = i; } else if (!rez && b.top < vh - 0.5) rez = x; });
+    var dalsi = rr[iP + 1];
+    if (posl && posl.classList.contains('sek-h') && (rez || !dalsi || dalsi.getBoundingClientRect().top >= vh)) rez = posl;   // nadpis sekce nesmí zůstat sám
+    return rez ? vh - rez.getBoundingClientRect().top : 0;
+  }
+  function fit() {
+    var k = document.querySelector('main .hk'); if (!k) return;
+    k.style.minHeight = '';
+    if (innerWidth >= 720 || scrollY > 40) return;
+    var vh = innerHeight, celkem = 0, h0 = k.offsetHeight;
+    for (var i = 0; i < 4; i++) {
+      var d = krok(k, vh); if (d <= 0.5) return;
+      if (celkem + d > 150) { k.style.minHeight = ''; return; }
+      celkem += d; k.style.minHeight = (h0 + celkem) + 'px';
+    }
+  }
+  addEventListener('load', fit); addEventListener('resize', fit); if (document.fonts) document.fonts.ready.then(fit);
+})();

@@ -298,3 +298,4 @@ main{touch-action:pan-y pinch-zoom}   /* v8-1.1: vodorovný tah prstem patří p
 .spark{height:44px}
 .spark-p{display:flex;justify-content:space-between;margin-top:4px;font-size:13px;color:var(--m)}
 .zal{gap:18px}
+.hk{display:flex;flex-direction:column;justify-content:space-between}
