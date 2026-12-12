@@ -299,3 +299,14 @@ main{touch-action:pan-y pinch-zoom}   /* v8-1.1: vodorovný tah prstem patří p
 .spark-p{display:flex;justify-content:space-between;margin-top:4px;font-size:13px;color:var(--m)}
 .zal{gap:18px}
 .hk{display:flex;flex-direction:column;justify-content:space-between}
+.gar{margin-top:6px;text-align:center;font-size:13px;line-height:1.4;color:var(--s)}
+/* v8-2.0: test na starých zápasech a garance na Výsledcích */
+.bt .bt-r{display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:baseline;padding:12px 0;border-top:1px solid var(--ln)}
+.bt .bt-r span{font-size:14px;font-weight:600;color:var(--t)}
+.bt .bt-r b{font-size:22px;font-weight:800;letter-spacing:-.02em;text-align:right;white-space:nowrap}
+.bt .bt-r b small{font-size:13px;color:var(--m);margin-left:1px}
+.bt .bt-r b.ok{color:var(--tip)}
+.bt .bt-r em{grid-column:1/-1;font-style:normal;font-size:13px;color:var(--s)}
+.bt .txt+.bt-r{margin-top:12px}
+.bt .bt-r+.txt{border-top:1px solid var(--ln);padding-top:12px;margin-top:0}
+.gar-k{margin-top:12px}

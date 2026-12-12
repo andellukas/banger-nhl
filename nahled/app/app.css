@@ -568,3 +568,4 @@ select,input,textarea{background-color:var(--card)!important;border:1px solid va
 .zprava{background:var(--card2)!important;border:0!important;color:var(--body)!important;border-radius:12px!important}
 #v-ucet .karta,#v-ucet .panel,#v-ucet form,#v-ucet .box{border-color:transparent!important;box-shadow:none!important}
 #v-ucet .tile,#v-ucet section,#v-ucet .login{border:0!important;box-shadow:none!important;background:var(--card)!important}
+.pozn.gar{margin-top:6px;color:var(--sub);font-size:13px}
