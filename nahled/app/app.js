@@ -4,7 +4,8 @@
 // Data: /data/dnes.json (generátor), účet a kredity: /api/*.php (server-v0.3).
 // Všechna data se vkládají přes textContent, nikdy jako HTML.
 'use strict';
-const VERZE = 'app-v0.84';   // app-v0.84: garance „měsíc v minusu = měsíc navíc zdarma“ u nabídky a v ceníku
+const VERZE = 'app-v0.85';   // app-v0.85: opravy z 3. kola kritika (lišta, hlavní box jako web, cena, Účet, Výsledky)
+// app-v0.84:   // app-v0.84: garance „měsíc v minusu = měsíc navíc zdarma“ u nabídky a v ceníku
 // app-v0.83:   // app-v0.83: Účet a spodní lišta jako web v8
 // app-v0.82:   // app-v0.82: Výsledky v aplikaci jako web v8
 // app-v0.81:   // app-v0.81: řádky zápasů jako na webu v8
@@ -249,7 +250,7 @@ function kresli() {
       ol.appendChild(li);
     });
     p.appendChild(ol);
-    const pata = el('div', 'tik-pata'); pata.appendChild(el('span', '', gg && gg.tipu ? `Góly ${gg.vyslo} z ${gg.tipu}` : ''));
+    const pata = el('div', 'tik-pata'); pata.appendChild(el('span', '', gg && gg.tipu ? `Kdo dá gól: ${gg.vyslo} z ${gg.tipu}` : ''));
     const a = el('a', 'lnk', 'Ukázat včerejšek'); a.href = '#';
     a.addEventListener('click', (e) => { e.preventDefault(); st.den = 'vcera'; kresli(); $('#prepinac').scrollIntoView({ block: 'start', behavior: 'smooth' }); });
     pata.appendChild(a); p.appendChild(pata); vb.appendChild(p);
@@ -285,7 +286,7 @@ function kresli() {
     const b = el('button'); b.type = 'button'; b.setAttribute('role', 'tab'); b.dataset.den = k;
     b.setAttribute('aria-selected', String(k === st.den));
     const n = naDen(k).length;
-    b.append(t); b.appendChild(el('small', '', n ? `${n} ${n === 1 ? 'zápas' : n < 5 ? 'zápasy' : 'zápasů'}` : 'nehraje se'));
+    b.append(t); b.appendChild(el('small', '', n ? `${n} ${n === 1 ? 'zápas' : n < 5 ? 'zápasy' : 'zápasů'}` : 'bez zápasů'));
     b.addEventListener('click', () => { st.den = k; st.zvyrazni = null; kresli(); });
     pr.appendChild(b);
   }
@@ -354,20 +355,21 @@ function hero(z, jeTip, goly) {   // app-v0.12: stejný Tip dne jako web (web-ge
   const p = t === z.home ? z.pHome : 1 - z.pHome;
   const s = el('section', 'hero' + (jeTip ? ' s-tipem' : ''));
   const kdy = z.kdy || ((z.gameDate === dnesPraha() ? 'dnes ' : z.gameDate === posunDen(dnesPraha(), 1) ? 'zítra ' : '') + z.cas);   // app-v0.70: stejný čas jako web („v noci na neděli 3:00“)
-  s.appendChild(el('p', 'kdy', jeTip ? `Tip dne, ${kdy}` : `Favorit, ${kdy}`));
-  s.appendChild(el('h2', 'hl', jeTip ? `Vsaď na ${kratce(z, t)}` : kratce(z, t)));   // app-v0.20: bez tipu nadějně, ne „bez tipu“   // app-v0.19: „Dnes“ mátlo, když nejbližší favorit hraje zítra   // app-v0.17: vždy „Vsaď na“, „vyhraje“ slibovalo jistotu
-  if (!jeTip) s.appendChild(el('p', 'why', 'Sázkovky tenhle večer odhadly dobře, výhoda pro tebe tu zatím není. Šance přepočítáváme každou hodinu. Jakmile se výhoda objeví, dáme tip.'));
-  s.appendChild(tabule(z, t, jeTip));   // app-v0.80: tabule jako na webu v8 (erb · šance · šance · erb)
-  if (jeTip) {
-    const tn = kratce(z, t);   // app-v0.70: stejný text jako web (web-gen-v7.6)
-    const w = el('p', 'why'); w.appendChild(el('span', 'why-1', p < 0.5 ? 'Sázkovka za výhru vyplácí víc, než odpovídá šanci. ' : 'Sázkovky šanci podceňují. ')); w.append('Vyplatí se od kurzu ');   // app-v0.74: kratší, první věta se na malém displeji schová   // app-v0.30: kratší, jako web-gen-v3.2
-    w.appendChild(el('b', 'num', kurz(z.vyplatiOd))); w.append(` (100\u00a0Kč → ${Math.round(z.vyplatiOd * 100)}\u00a0Kč).`); s.appendChild(w);
+  const outs = jeTip && p < 0.5;   // app-v0.85 (kritik 3): hlavička jako web – „Tip dne · čas“ a vpravo Proč ›
+  const kh = el('p', 'kdy kdy8'); kh.appendChild(el('span', '', jeTip ? `Tip dne · ${kdy}` : `Favorit · ${kdy}`));
+  const pr = el('a', 'proc8', 'Proč'); pr.href = outs ? '../jak-to-funguje.html#outsider' : z.url; kh.appendChild(pr); s.appendChild(kh);
+  s.appendChild(el('h2', 'hl', jeTip ? `Vsaď na ${kratce(z, t)}` : kratce(z, t)));
+  if (!jeTip) s.appendChild(el('p', 'why', 'Sázkovky tenhle večer odhadly dobře, výhoda tu zatím není. Jakmile se objeví, dáme tip.'));
+  s.appendChild(tabule(z, t, jeTip));   // app-v0.80: tabule jako na webu v8
+  if (jeTip) {   // app-v0.85: řádek kurzu jako web
+    const trh = t === z.home ? z.marketPHome : 1 - z.marketPHome;
+    const k = el('p', 'kurz8'); const ks = el('span', '', 'Vyplatí se od kurzu');
+    if (trh != null && !Number.isNaN(trh)) ks.appendChild(el('small', '', `sázkovky mu dávají jen ${Math.round(trh * 100)}\u00a0%`));
+    k.appendChild(ks); k.appendChild(el('b', 'num', kurz(z.vyplatiOd))); s.appendChild(k);
   }
   const ch = cesi(z); if (ch.childNodes.length) { const f = el('p', 'x'); f.appendChild(ch); s.appendChild(f); }
-  const g = golyRadek(z, goly, true); if (g) s.appendChild(g);
+  const g = golyRadek(z, goly, true); if (g) { s.appendChild(g); if (!goly && !(st.ja && st.ja.premium) && !V_APLIKACI) s.appendChild(el('p', 'cena8', 'Pak 199 Kč měsíčně, zrušíš kdykoli · garance: měsíc v minusu = měsíc navíc zdarma')); }
   const hb = hlidejTlacitko(z); if (hb) s.appendChild(hb);
-  const outs = jeTip && p < 0.5;   // app-v0.15: u outsidera odkaz na vysvětlení
-  const a = el('a', 'lnk', outs ? 'Proč sázet na outsidera' : jeTip ? 'Proč tenhle tip' : 'Detail zápasu'); a.href = outs ? '../jak-to-funguje.html#outsider' : z.url; s.appendChild(a);
   return s;
 }
 
@@ -555,7 +557,7 @@ function nastavNabidku() {
   const cenaTxt = cena > 0 ? `${cena.toLocaleString('cs-CZ')} Kč` : '';   // app-v0.12: bez ceny se cena neukazuje (dřív „[CENA]“)
   if (!st.ja) {
     btn.textContent = 'Vyzkoušet zdarma';
-    pozn.textContent = `Střelci a góly na ${vecery(st.uvitaci)} zdarma po registraci. Bez karty${cenaTxt ? `, pak od ${cenaTxt} měsíčně` : ''}, zrušíš kdykoli.`;
+    pozn.textContent = `${vecery(st.uvitaci)} zdarma, bez karty${cenaTxt ? `. Pak od ${cenaTxt} měsíčně` : ''}, zrušíš kdykoli.`;   // app-v0.85: stejná věta jako web
   } else {
     btn.textContent = 'Odemknout Premium';
     pozn.textContent = `${cenaTxt ? `${cenaTxt} měsíčně, ` : ''}střelci a góly každý den v ceně. Zrušíš kdykoli.`;
@@ -738,6 +740,8 @@ async function nactiVysledky() {
     const y0 = (6 + hi / rng * 40).toFixed(1);
     const sv = el('span', 'spark8'); sv.innerHTML = `<svg viewBox="0 0 300 52" preserveAspectRatio="none" aria-hidden="true"><line x1="0" y1="${y0}" x2="300" y2="${y0}" stroke="rgba(255,255,255,.12)" stroke-dasharray="3 4" vector-effect="non-scaling-stroke"/><polyline points="${pts}" fill="none" stroke="${zisk < 0 ? 'var(--red)' : 'var(--tip)'}" stroke-width="2" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>`;
     s.appendChild(sv);
+    const d1 = (g) => { const x = (g || '').split('-'); return x.length === 3 ? `${+x[2]}.\u00a0${+x[1]}.` : ''; };   // app-v0.85: data u grafu jako web
+    const sp = el('div', 'spark8-p'); sp.appendChild(el('span', '', d1(tipy[tipy.length - 1].gameDate))); sp.appendChild(el('span', '', '0 Kč = čárkovaně')); sp.appendChild(el('span', '', d1(tipy[0].gameDate))); s.appendChild(sp);
   }
   const rr = el('div', 'hk8-r'); const tr = el('span', null, 'Trefeno '); tr.appendChild(el('b', 'num', `${nVys} z ${tipy.length}`)); rr.appendChild(tr); rr.appendChild(el('span', null, 'vzorek je zatím malý')); s.appendChild(rr);
   void fav;
@@ -756,7 +760,8 @@ async function nactiVysledky() {
     sk.appendChild(a);
   }
   sek.appendChild(sk);
-  box.replaceChildren(s, sek);
+  const gk = el('section', 'gar8'); gk.appendChild(el('h3', '', 'Garance')); gk.appendChild(el('p', '', 'Když naše tipy na vítěze za měsíc skončí v minusu, předplatitelé dostanou měsíc navíc zdarma.'));   // app-v0.85
+  box.replaceChildren(s, sek, gk);
 }
 
 // ---------- přepínání obrazovek ----------

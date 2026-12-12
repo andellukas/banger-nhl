@@ -569,3 +569,21 @@ select,input,textarea{background-color:var(--card)!important;border:1px solid va
 #v-ucet .karta,#v-ucet .panel,#v-ucet form,#v-ucet .box{border-color:transparent!important;box-shadow:none!important}
 #v-ucet .tile,#v-ucet section,#v-ucet .login{border:0!important;box-shadow:none!important;background:var(--card)!important}
 .pozn.gar{margin-top:6px;color:var(--sub);font-size:13px}
+/* app-v0.85: 3. kolo kritika */
+.tabbar{background:#0b0b0c!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+body{padding-bottom:calc(84px + env(safe-area-inset-bottom))!important}
+.kdy8{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.proc8{display:inline-flex;align-items:center;gap:6px;min-height:44px;margin:-14px 0;color:var(--ice);font-weight:600;font-size:13px}
+.proc8::after{content:"";width:6px;height:6px;border-right:2px solid currentColor;border-top:2px solid currentColor;transform:rotate(45deg)}
+.hero h2.hl{margin-top:4px!important}
+.tab8-c b small{color:var(--mute)!important}
+.kurz8{margin:16px 0 0;padding-top:14px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px}
+.kurz8 span{color:var(--sub);font-size:14px}.kurz8 small{display:block;font-size:13px;color:var(--mute)}
+.kurz8 b{font-size:28px;font-weight:800;letter-spacing:-.03em;color:var(--text)}
+.cena8{margin:6px 0 0;font-size:13px;color:var(--mute);text-align:center}
+.uc-h{font-size:24px;font-weight:800;margin:0 0 4px}
+.uc-p{margin:0 0 14px;color:var(--sub);font-size:14px}
+#loginUvod{display:none!important}
+.spark8-p{display:flex;justify-content:space-between;margin-top:4px;font-size:13px;color:var(--mute)}
+.gar8{background:var(--card);border-radius:16px;padding:16px 20px;margin-top:12px}
+.gar8 h3{margin:0;font-size:17px;font-weight:700}.gar8 p{margin:6px 0 0;color:var(--sub);font-size:14px}
