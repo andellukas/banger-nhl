@@ -380,3 +380,4 @@ main p,footer p,.hk-p,.txt,.pozn,.gar,.cena{text-wrap:pretty}
 main .karta p.kurz.zisk-r b.num{color:var(--tip);font-size:24px;font-weight:800}
 .gt-j{flex:1;filter:blur(6px);color:var(--s);font-size:15px;font-weight:600;user-select:none}.gt-p{filter:blur(5px)}   /* v8-3.8 */
 .hk .tab-c.vs b{font-size:20px}.hk p.kurz b.num{font-size:20px}   /* v8-3.9 kritik 7: v hlavním boxu jedno velké číslo */
+.spark-0.dole{transform:translateY(20%)}   /* v8-4.0: popisek 0 Kč pod čarou, když je čára nahoře */

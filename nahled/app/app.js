@@ -4,7 +4,8 @@
 // Data: /data/dnes.json (generátor), účet a kredity: /api/*.php (server-v0.3).
 // Všechna data se vkládají přes textContent, nikdy jako HTML.
 'use strict';
-const VERZE = 'app-v1.01';   // app-v1.01: přepínač Vítěz / Góly ve Výsledcích
+const VERZE = 'app-v1.02';   // app-v1.02: kritik 8 (řádky Výsledků zkratkami, bez dvojího „malý vzorek“)
+// app-v1.01:   // app-v1.01: přepínač Vítěz / Góly ve Výsledcích
 // app-v1.00:   // app-v1.00: kritik 7 (4. pád, garance, Účet)
 // app-v0.99:   // app-v0.99: box Tipu dne se nenafukuje (kritik 6)
 // app-v0.98:   // app-v0.98: kritik 6 (Výsledky bez díry, Účet)
@@ -771,18 +772,18 @@ async function nactiVysledky() {
     const d1 = (g) => { const x = (g || '').split('-'); return x.length === 3 ? `${+x[2]}.\u00a0${+x[1]}.` : ''; };   // app-v0.85: data u grafu jako web
     const sp = el('div', 'spark8-p'); sp.appendChild(el('span', '', d1(tipy[tipy.length - 1].gameDate))); sp.appendChild(el('span', '', '0 Kč = čárkovaně')); sp.appendChild(el('span', '', d1(tipy[0].gameDate))); s.appendChild(sp);
   }
-  const rr = el('div', 'hk8-r'); const tr = el('span', null, 'Trefeno '); tr.appendChild(el('b', 'num', `${nVys} z ${tipy.length}`)); rr.appendChild(tr); rr.appendChild(el('span', null, 'vzorek je zatím malý')); s.appendChild(rr);
+  const rr = el('div', 'hk8-r'); const tr = el('span', null, 'Trefeno '); tr.appendChild(el('b', 'num', `${nVys} z ${tipy.length}`)); rr.appendChild(tr); rr.appendChild(el('span', null, `${tipy.length} tipů`)); s.appendChild(rr);
   void fav;
   const sek = el('section', 'sec'); const hh = el('div', 'sec-h'); hh.appendChild(el('h2', null, 'Poslední tipy')); hh.appendChild(el('span', 'meta', `${tipy.length} vyhodnocených`)); sek.appendChild(hh);
   const sk = el('div', 'skup');
   for (const z of tipy.slice(0, 12)) {
     const t = z.tip === 'home' ? z.home : z.away, ok = vysel(z), kz = z.tip === 'home' ? z.decHome : z.decAway;
     const a = el('a', 'r s-tipem'); a.href = z.url; a.appendChild(znakEl(t));
-    const tt = el('span', 't'); tt.appendChild(el('span', 'h', `${z.awayShort || z.away} – ${z.homeShort || z.home}`));
+    const tt = el('span', 't'); tt.appendChild(el('span', 'h', `${z.away} – ${z.home}`));   // app-v1.02 kritik 8: zkratky, řádek na 2 řádky
     const ss = el('span', 's'); ss.appendChild(el('b', 'num', `${z.awayScore}:${z.homeScore}`));
     const gd = (z.gameDate || '').split('-');   // app-v0.82: datum hokejového večera jako na webu
     const dp = gd.length === 3 ? `${+gd[2]}.\u00a0${+gd[1]}.` : '';
-    ss.appendChild(document.createTextNode(` · ${dp} · tip ${t}${kz ? ' za ' + kurz(kz) : ''}`)); tt.appendChild(ss); a.appendChild(tt);
+    ss.appendChild(document.createTextNode(` · ${dp} · tip ${t}${kz ? '\u00a0' + kurz(kz) : ''}`)); tt.appendChild(ss); a.appendChild(tt);
     const v = el('span', 'v'); const zk = Math.round((z.profit || 0) * 100);
     v.appendChild(el('b', 'num ' + (ok ? 'ok' : 'ko'), `${zk >= 0 ? '+' : '−'}${Math.abs(zk)} Kč`)); v.appendChild(el('small', 'vv', ok ? 'vyšel' : 'nevyšel')); a.appendChild(v);   // app-v0.82: jediná barva = částka
     sk.appendChild(a);
@@ -814,7 +815,7 @@ async function nactiVysledky() {
   for (const z of gtip.slice(0, 12)) {
     const vic = String(z.golyTip).startsWith('vic'), ok = z.golyVysel === 1;
     const a = el('a', 'r'); a.href = z.url;
-    const tt = el('span', 't'); tt.appendChild(el('span', 'h', `${z.awayShort || z.away} – ${z.homeShort || z.home}`));
+    const tt = el('span', 't'); tt.appendChild(el('span', 'h', `${z.away} – ${z.home}`));
     tt.appendChild(el('span', 's', `tip: ${vic ? '6 a víc' : '5 a méně'} gólů · padlo ${z.golyCelkem}`)); a.appendChild(tt);
     const v = el('span', 'v'); v.appendChild(el('b', 'num ' + (ok ? 'ok' : 'ko'), ok ? 'vyšel' : 'nevyšel')); a.appendChild(v);
     gr.appendChild(a);
