@@ -12,21 +12,39 @@
   //  a) box Tip dne trochu „nadechne“ (větší vnitřní okraj),
   //  b) mezery hlavička→nadpis, text→box a box→Včera se srovnají na STEJNOU velikost (stejný rytmus),
   //  c) co zbyde nad strop mezer: box ještě trochu, zbytek zase rovnoměrně do mezer; dole pod Včera stejný okraj jako po stranách.
-  var MEZ_MAX = 36, BOX_MAX = 32, DOLE = 16;
+  var MEZ_MAX = 24, BOX_MAX = 16, BOX_STROP = 48, DOLE = 16;   // web-gen-v7.5 (vzhled v7, web/DESIGN.md): pevný rytmus mezer, zbytek do výšky karty (nejvýš +48 px), ne do děr
+  var zbytekBox = 0;   // dřív:   // web-gen-v7.4: karta má pevný vnitřní okraj 20 px (kritika: nerovný 40/48)   // web-gen-v7.0: víc rytmu, ať karta nemá uvnitř díru
   function dorovnej() {
-    var main = document.querySelector('main'), hero = document.querySelector('main .hero'), vcera = document.querySelector('main .vcera.jen-mob');
-    var lead = document.querySelector('main .lead-p') || document.querySelector('main .lead-h');
-    [hero, vcera].forEach(function (e) { if (e) { e.style.marginTop = ''; e.style.paddingTop = ''; e.style.paddingBottom = ''; } });
+    zbytekBox = 0;
+    var main = document.querySelector('main'), hero = document.querySelector('main .hero'), ph0 = document.querySelector('main .prehled');
+    // web-gen-v7.3: další blok za Tipem dne (přehled) – dřív to byl vždy tiket Včera
+    var vcera = ph0 ? ph0.nextElementSibling : document.querySelector('main .vcera.jen-mob');
+    var lead = [].slice.call(document.querySelectorAll('main .lead-p, main .lead-h')).filter(function (e) { return e.getClientRects().length; }).pop();   // v7.5: jen viditelný (na malém telefonu je úvodní věta schovaná)
+    [hero, vcera].forEach(function (e) { if (e) { e.style.marginTop = ''; e.style.paddingTop = ''; e.style.paddingBottom = ''; e.style.minHeight = ''; } });
     if (main) main.style.paddingTop = '';
+    var ph = document.querySelector('main .prehled'), phr = ph ? [].slice.call(ph.querySelectorAll('.ph-r')) : [];
+    if (ph) ph.style.marginTop = '';
     var dalsi = document.querySelector('main .legenda');
     if (dalsi) dalsi.style.marginTop = '';
     if (!mobil() || !hero || !vcera || !lead || !main || window.scrollY > 40) return;   // jen úvod (má řádek Včera), podstránky nechat přirozeně
     var vh = window.innerHeight, y = window.scrollY, r = function (e) { return e.getBoundingClientRect(); };
     // „Včera“ se nevejde celé → celé až pod okraj a místo se rozdělí jen mezi nadpis a box (žádná prázdná plocha pod boxem)
-    var vejde = r(vcera).bottom + y <= vh - 8, konec = vejde ? vcera : hero;
-    var volno = vh - (r(konec).bottom + y) - DOLE;   // místo do spodního okraje (dole stejný okraj jako po stranách)
-    if (!vejde) vcera.style.marginTop = Math.max(0, vh - (r(hero).bottom + y)) + 24 + 'px';
-    else if (dalsi) dalsi.style.marginTop = '40px';
+    var vejde = r(vcera).bottom + y <= vh - 8, konec = vejde ? vcera : hero, dole = DOLE;
+    // web-gen-v7.3 (vzor FotMob): pod Tipem dne kompaktní seznam dnešních zápasů – obrazovka skončí přesně na hraně
+    // posledního celého řádku (žádný useknutý řádek, žádná díra), seznam pokračuje po posunutí
+    if (ph && getComputedStyle(ph).display !== 'none') {
+      vejde = false; vcera = ph; var posl = null;
+      phr.forEach(function (e) { if (r(e).bottom + y <= vh) posl = e; });
+      if (!posl) {   // nevejde se ani jeden řádek → zkusit menší mezeru nad seznamem (16 px), ať je vidět aspoň nadpis a první zápas
+        ph.style.setProperty('margin-top', '16px', 'important');
+        phr.forEach(function (e) { if (r(e).bottom + y <= vh) posl = e; });
+        if (!posl) ph.style.marginTop = '';
+      }
+      if (posl) { konec = posl; dole = 0; } else { ph.style.setProperty('margin-top', Math.max(0, vh - (r(hero).bottom + y)) + 24 + 'px', 'important'); konec = hero; }
+    }
+    var volno = vh - (r(konec).bottom + y) - dole;   // místo do spodního okraje (dole stejný okraj jako po stranách)
+    if (!vejde && vcera !== ph) vcera.style.setProperty('margin-top', Math.max(0, vh - (r(konec).bottom + y)) + 24 + 'px', 'important');
+    else if (vejde && dalsi) dalsi.style.setProperty('margin-top', '40px', 'important');
     if (volno <= 0) return;
     var cs = function (e, k) { return parseFloat(getComputedStyle(e)[k]) || 0; };
     // a) box se nadechne: nejvýš BOX_MAX, nejvýš třetina volného místa
@@ -54,17 +72,22 @@
       volno -= potreba;
       var nahoru = Math.min(volno / n, Math.max(0, MEZ_MAX - cil)); cil += nahoru; volno -= nahoru * n;
       if (volno > 0) {                        // c) velký displej: box nejvýš o dalších BOX_MAX, zbytek rovnoměrně do všech tří mezer
-        var navic = Math.min(BOX_MAX, volno / 2); box += navic; volno -= navic; cil += volno / n; volno = 0;
+        var navic = Math.min(BOX_MAX, volno / 2); box += navic; volno -= navic;
+        zbytekBox = Math.min(volno, Math.max(0, BOX_STROP - box)); volno -= zbytekBox; cil += volno / n; volno = 0;   // v7.5: zbytek do karty, co přeteče strop zase do mezer
       }
     }
     var pridej = function (x) { return Math.max(0, cil - x.v); };
-    main.style.paddingTop = cs(main, 'paddingTop') + pridej(m[0]) + 'px';
-    hero.style.marginTop = cs(hero, 'marginTop') + pridej(m[1]) + 'px';
-    if (vejde) vcera.style.marginTop = cs(vcera, 'marginTop') + pridej(m[2]) + 'px';
-    hero.style.paddingTop = cs(hero, 'paddingTop') + box / 2 + 'px';
-    hero.style.paddingBottom = cs(hero, 'paddingBottom') + box / 2 + 'px';
-    if (!vejde) vcera.style.marginTop = Math.max(0, vh - (r(hero).bottom + y)) + 24 + 'px';   // po nadechnutí boxu znovu
+    main.style.setProperty('padding-top', cs(main, 'paddingTop') + pridej(m[0]) + 'px', 'important');
+    hero.style.setProperty('margin-top', cs(hero, 'marginTop') + pridej(m[1]) + 'px', 'important');
+    if (vejde) vcera.style.setProperty('margin-top', cs(vcera, 'marginTop') + pridej(m[2]) + 'px', 'important');
+    hero.style.setProperty('padding-top', cs(hero, 'paddingTop') + box / 2 + 'px', 'important');
+    hero.style.setProperty('padding-bottom', cs(hero, 'paddingBottom') + box / 2 + 'px', 'important');
+    if (zbytekBox > 0) hero.style.setProperty('min-height', (r(hero).height + zbytekBox) + 'px', 'important');   // v7.5: karta vyšší, obsah uvnitř rovnoměrně
+    if (!vejde && vcera !== ph) vcera.style.setProperty('margin-top', Math.max(0, vh - (r(konec).bottom + y)) + 24 + 'px', 'important');   // po nadechnutí boxu znovu
   }
+  // web-gen-v7.3: řádek „Včera“ v přehledu otevře sbalený tiket
+  function otevriTiket() { if (location.hash === '#tiket') { var t = document.getElementById('tiket'); if (t && t.tagName === 'DETAILS') t.open = true; } }
+  window.addEventListener('hashchange', otevriTiket); otevriTiket();
   window.addEventListener('load', dorovnej);
   window.addEventListener('resize', function () { clearTimeout(dorovnej.t); dorovnej.t = setTimeout(dorovnej, 150); });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(dorovnej);
