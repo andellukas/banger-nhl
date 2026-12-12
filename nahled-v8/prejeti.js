@@ -57,7 +57,7 @@
 /* v8-1.9: první obrazovka podstránek končí celým řádkem (kritik bod 5) – když spodní hrana usekne řádek,
    hlavní karta (.hk) se protáhne tak, aby useknutý řádek celý odjel pod hranu (celkem nejvýš o 150 px). */
 (function () {
-  var SEL = 'main .sek-h, main .rz, main .blok-s, main .gar-k, main .vr, main .bz-h, main .bg, main .fk, main .ot, main .d1, main .kr, main .br8, main .seg, main .vic-b, main .odk';
+  var SEL = 'main .sek-h, main .rz, main .gar-k, main .zive .hk-v, main .zive .hk-p, main .zive .spark-w, main .zive .spark-p, main .zive .hk-r, main .blok-s:not(.zive), main .vr, main .bz-h, main .bg, main .fk, main .ot, main .d1, main .kr, main .br8, main .seg, main .vic-b, main .odk';
   function krok(k, vh) {
     var kb = k.getBoundingClientRect().bottom;
     var rr = [].slice.call(document.querySelectorAll(SEL)).filter(function (x) { return !k.contains(x) && x.getBoundingClientRect().top >= kb - 1; });
@@ -85,7 +85,7 @@
       var rz = krok.rez, cil = null;
       if (hk && rz) { cil = rz.classList.contains('sek-h') ? rz.parentElement : (rz.matches('.gar-k, .blok-s, .karta') ? rz : null); }
       if (cil && d > 24) return;   // v8-4.9 kritik 16: bloky se už neposouvají vůbec (dělalo to díry mezi sekcemi)   // v8-4.3 kritik 10: velký posun dělal díru uprostřed stránky – raději nechat
-      if (cil && cil !== k && !cil.contains(k)) { cil.style.marginTop = (parseFloat(getComputedStyle(cil).marginTop) + d + 12) + 'px'; posunute.push(cil); return; }   // v8-4.2 kritik 9: posune se jen useknutý blok, karta zůstane podle obsahu
+      if (cil && cil !== k && !cil.contains(k)) { cil.style.marginTop = (parseFloat(getComputedStyle(cil).marginTop) + d + 2) + 'px'; posunute.push(cil); return; }   // v8-4.2 kritik 9: posune se jen useknutý blok, karta zůstane podle obsahu
       if (hk && !k.dataset.rostl) { var hv = k.querySelector('.hk-stat b, .hk-v');   // v8-5.2 kritik 19: místo mezery pod kartou nejdřív větší hlavní číslo (dorovná se přesně)
         if (hv) { k.dataset.rostl = '1'; var f0 = parseFloat(getComputedStyle(hv).fontSize), fz = f0; hv.style.whiteSpace = 'nowrap';
           for (var t = 0; t < 8; t++) { var d2 = krok(k, vh); if (d2 <= 0.5) break; fz += d2 / 1.25; if (fz > f0 + 24) break; hv.style.fontSize = fz + 'px'; if (hv.scrollWidth > hv.clientWidth + 1) { fz = 0; break; } }

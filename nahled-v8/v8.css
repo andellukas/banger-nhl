@@ -391,3 +391,4 @@ main .karta p.kurz.zisk-t b.num{color:var(--tip);font-size:24px;font-weight:800}
 .blok-s.zive{padding:20px}
 .ra{padding:0 20px}
 .srov>div+div b{font-size:26px;color:var(--s)}
+.nab:has(> a.odk:last-child){padding-bottom:8px}.nab > a.odk:last-child{min-height:44px}   /* v8-5.3 kritik 20: stejný okraj nahoře i dole */
