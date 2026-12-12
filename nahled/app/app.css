@@ -559,3 +559,12 @@ select,input,textarea{background-color:var(--card)!important;border:1px solid va
 .hk8-r b{color:var(--text);font-weight:700}
 #vys-obsah .v small.vv{display:block;font-size:13px;font-weight:500;color:var(--mute);text-align:right}
 #vys-obsah .skup{background:var(--card)!important;border:0!important;box-shadow:none!important;border-radius:16px}
+/* app-v0.83: Účet a spodní lišta jako web v8 */
+.tabbar a.on{box-shadow:none!important}
+.tabbar a.on svg,.tabbar a.on{color:var(--text)!important}
+.tabs2{display:grid!important;grid-template-columns:1fr 1fr;gap:2px;padding:2px;background:var(--bg)!important;border-radius:12px!important;border:0!important}
+.tabs2 button{min-height:44px;border-radius:10px!important;border:0!important;box-shadow:none!important;background:none!important;color:var(--sub)!important;font-weight:600}
+.tabs2 button.on{background:var(--card2)!important;color:var(--text)!important}
+.zprava{background:var(--card2)!important;border:0!important;color:var(--body)!important;border-radius:12px!important}
+#v-ucet .karta,#v-ucet .panel,#v-ucet form,#v-ucet .box{border-color:transparent!important;box-shadow:none!important}
+#v-ucet .tile,#v-ucet section,#v-ucet .login{border:0!important;box-shadow:none!important;background:var(--card)!important}

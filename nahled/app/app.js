@@ -4,7 +4,8 @@
 // Data: /data/dnes.json (generátor), účet a kredity: /api/*.php (server-v0.3).
 // Všechna data se vkládají přes textContent, nikdy jako HTML.
 'use strict';
-const VERZE = 'app-v0.82';   // app-v0.82: Výsledky v aplikaci jako web v8
+const VERZE = 'app-v0.83';   // app-v0.83: Účet a spodní lišta jako web v8
+// app-v0.82:   // app-v0.82: Výsledky v aplikaci jako web v8
 // app-v0.81:   // app-v0.81: řádky zápasů jako na webu v8
 // app-v0.80:   // app-v0.80: vzhled v8 (Inter, barvy webu v8, prémiové erby F, tabule v Tipu dne)
 // app-v0.76:   // app-v0.76: nákup jen na webu – v nainstalované aplikaci (a v budoucí verzi pro obchody, ?obchod) se jen přihlašuje (Lukáš 12. 12. 8:45)
