@@ -4,7 +4,8 @@
 // Data: /data/dnes.json (generátor), účet a kredity: /api/*.php (server-v0.3).
 // Všechna data se vkládají přes textContent, nikdy jako HTML.
 'use strict';
-const VERZE = 'app-v0.91';   // app-v0.91: pruh Včera – nadpis na jeden řádek, zkratky týmů
+const VERZE = 'app-v0.92';   // app-v0.92: „vyšlo přes 1 060 z 1 921 tipů“ (Lukáš 10:29)
+// app-v0.91:   // app-v0.91: pruh Včera – nadpis na jeden řádek, zkratky týmů
 // app-v0.90:   // app-v0.90: bez slova přepočet – „Náš výpočet od října 2019“ (Lukáš 10:20)
 // app-v0.89:   // app-v0.89: kratší nadpis přepočtu, menší červené číslo živých tipů
 // app-v0.88:   // app-v0.88: „Tipy na vítěze od října 2019 · přepočet“
@@ -737,7 +738,7 @@ async function nactiVysledky() {
   const t8 = el('section', 'hk8 test8');
   t8.appendChild(el('p', 'kdy', 'Náš výpočet od října 2019 · 8\u00a0828 zápasů'));
   t8.appendChild(el('p', 'hk8-v num ok', '+2\u00a0728\u00a0Kč'));
-  t8.appendChild(el('p', 'hk8-p', 'kdybys vsadil 100 Kč na každý náš vybraný tip (1\u00a0921 zápasů)'));
+  t8.appendChild(el('p', 'hk8-p', 'kdybys vsadil 100 Kč na každý náš vybraný tip (vyšlo přes 1\u00a0060 z 1\u00a0921 tipů)'));
   const tr8 = el('div', 'hk8-r'); const a8 = el('span', null, 'Trefený vítěz '); a8.appendChild(el('b', 'num', '59,9 %')); tr8.appendChild(a8); tr8.appendChild(el('span', null, 'sázkovky 60,7 %')); t8.appendChild(tr8);
   t8.appendChild(el('p', 'hk8-pozn', 'Tak by to vyšlo na zápasech od roku 2019. Výpočet vždy znal jen to, co bylo před zápasem.'));
   const zh = el('div', 'sec-h'); zh.appendChild(el('h2', null, 'Živé tipy')); zh.appendChild(el('span', 'meta', 'malý vzorek'));
