@@ -4,7 +4,8 @@
 // Data: /data/dnes.json (generátor), účet a kredity: /api/*.php (server-v0.3).
 // Všechna data se vkládají přes textContent, nikdy jako HTML.
 'use strict';
-const VERZE = 'app-v0.90';   // app-v0.90: bez slova přepočet – „Náš výpočet od října 2019“ (Lukáš 10:20)
+const VERZE = 'app-v0.91';   // app-v0.91: pruh Včera – nadpis na jeden řádek, zkratky týmů
+// app-v0.90:   // app-v0.90: bez slova přepočet – „Náš výpočet od října 2019“ (Lukáš 10:20)
 // app-v0.89:   // app-v0.89: kratší nadpis přepočtu, menší červené číslo živých tipů
 // app-v0.88:   // app-v0.88: „Tipy na vítěze od října 2019 · přepočet“
 // app-v0.87:   // app-v0.87: nahoře to, co vychází; měsíc v minusu ukazuje garanci
@@ -234,7 +235,7 @@ function kresli() {
     const p = el('div', 'vcera tiket'), h = el('div', 'vc-h');
     const den = (!d.vcera.datum || d.vcera.datum === posunDen(dnesPraha(), -1)) ? 'včera' : denSlovy(d.vcera.datum);   // app-v0.32: o přestávce NHL datum
     // app-v0.59 (Petr 11. 12.): řádek hodnotí favorita, tip je zvlášť jako štítek; nahoře „Favoriti x z y“ a „Tipy x z y“
-    const favZ = (z) => (z.pHome >= 0.5 ? z.home : z.away), vitZ = (z) => (z.homeWin ? z.home : z.away), kr = (z, t) => (t === z.home ? z.homeShort : z.awayShort);
+    const favZ = (z) => (z.pHome >= 0.5 ? z.home : z.away), vitZ = (z) => (z.homeWin ? z.home : z.away), kr = (z, t) => t;
     const tp = vz.filter((z) => tipKdo(z)), to = tp.filter((z) => vitZ(z) === tipKdo(z)).length, fo = vz.filter((z) => vitZ(z) === favZ(z)).length, gg = d.vcera.goly;
     h.appendChild(el('h2', 'k vc-nadpis', den.charAt(0).toUpperCase() + den.slice(1)));   // app-v0.71 (kritika R8): nadpis jako ostatní sekce
     const s2 = el('span', 'souc-2');
@@ -246,7 +247,7 @@ function kresli() {
     [...vz].sort((x, y) => (x.start < y.start ? -1 : 1)).forEach((z) => {
       const fav = favZ(z), ok = vitZ(z) === fav, t = tipKdo(z), li = el('li', ok ? 'ok' : 'ko');
       const ik = el('span', 'ik', ok ? '✓' : '✕'); ik.setAttribute('aria-hidden', 'true'); li.appendChild(ik);
-      const tz = el('span', 'tz'); tz.appendChild(znakEl(fav)); const tx = el('span'); tx.appendChild(el('b', '', `${z.awayShort} – ${z.homeShort}`));
+      const tz = el('span', 'tz'); tz.appendChild(znakEl(fav)); const tx = el('span'); tx.appendChild(el('b', '', `${z.away} – ${z.home}`));   // app-v0.91: zkratky jako v seznamu zápasů
       const sm = el('small', '', `favorit ${kr(z, fav)}`);
       if (t) { const tok = vitZ(z) === t; sm.append(' · '); sm.appendChild(el('span', 'tipst ' + (tok ? 'ok' : 'ko'), `tip ${t === fav ? '' : t + ' '}${tok ? '✓' : '✕'}`));   // app-v0.67: tip = favorit → jméno jen jednou
       }
