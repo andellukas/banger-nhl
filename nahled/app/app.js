@@ -4,7 +4,8 @@
 // Data: /data/dnes.json (generátor), účet a kredity: /api/*.php (server-v0.3).
 // Všechna data se vkládají přes textContent, nikdy jako HTML.
 'use strict';
-const VERZE = 'app-v1.03';   // app-v1.03: velké číslo místo děr v kartě Výsledků
+const VERZE = 'app-v1.04';   // app-v1.04: karty podle obsahu (kritik 9)
+// app-v1.03:   // app-v1.03: velké číslo místo děr v kartě Výsledků
 // app-v1.02:   // app-v1.02: kritik 8 (řádky Výsledků zkratkami, bez dvojího „malý vzorek“)
 // app-v1.01:   // app-v1.01: přepínač Vítěz / Góly ve Výsledcích
 // app-v1.00:   // app-v1.00: kritik 7 (4. pád, garance, Účet)
@@ -128,7 +129,7 @@ function dorovnejObrazovku() {
   // app-v0.93 (Lukáš 12. 12. 10:59, fotka „špatná práce s místem“): volné místo se nedává do děr ani do nafouknutého boxu.
   // 1) mezery stažené na 16 px, 2) pod Tipem dne se ukáže tolik celých věcí, kolik se vejde (přepínač dnů, nadpis dne, řádky zápasů),
   // 3) první věc, která se nevejde celá, jde až pod spodní lištu, 4) malý zbytek (< 1 řádek) se rovnoměrně rozdělí do mezer a boxu.
-  const MEZ = 16, MEZ_MAX = 24, BOX_MAX = 16, DOLE = 12;   // app-v0.95 (kritik): mezera hlavička→nadpis nejvýš 24
+  const MEZ = 16, MEZ_MAX = 24, BOX_MAX = 0, DOLE = 12;   // app-v1.04 kritik 9: box se nenafukuje vůbec   // app-v0.95 (kritik): mezera hlavička→nadpis nejvýš 24
   const hero = document.querySelector('#hero .hero'), nadpis = document.querySelector('#v-zapasy h1'), obal = document.querySelector('#v-zapasy');
   const prep = document.querySelector('#prepinac');
   const rady = prep ? [prep].concat([...document.querySelectorAll('#dny > *:not([hidden]) > *, #dny .m8')].filter((e, i, a) => a.indexOf(e) === i && !e.querySelector('.m8') && e.getBoundingClientRect().left >= -2 && e.getBoundingClientRect().left < innerWidth - 10)) : [];
@@ -160,7 +161,7 @@ function dorovnejObrazovku() {
   mezery.forEach(([e, k]) => pridej(e, k, doMax)); volno -= doMax * nm;
   const box = Math.min(BOX_MAX, volno); pridej(hero, 'paddingTop', box / 2); pridej(hero, 'paddingBottom', box / 2); volno -= box;
   if (volno > 0) { const mz = mezery.filter(([e]) => e !== obal), d = Math.min(volno / Math.max(1, mz.length), 12); mz.forEach(([e, k]) => pridej(e, k, d)); volno -= d * mz.length; }   // hlavička→nadpis nejvýš 24 (Lukáš 10:59)   // app-v0.99 kritik 6: zbytek rovnoměrně do mezer, box se nenafukuje
-  if (volno > 0) { const b2 = Math.min(volno, 12); pridej(hero, 'paddingTop', b2 / 2); pridej(hero, 'paddingBottom', b2 / 2); }
+  if (volno > 0) { const b2 = 0; pridej(hero, 'paddingTop', b2 / 2); pridej(hero, 'paddingBottom', b2 / 2); }
   // 3) první nevejdoucí věc až pod lištu (žádný useknutý řádek nad lištou)
   if (dalsi) { let t = dalsi; while (t.parentElement && t.parentElement.id !== 'dny' && t.parentElement.firstElementChild === t && t.parentElement !== document.body) t = t.parentElement;   // okraje se slévají → posunout celý blok
     if (t.parentElement && t.parentElement.id === 'dny' && t.parentElement.firstElementChild === t) t = t.parentElement.firstElementChild;
@@ -329,7 +330,7 @@ function kresli() {
   const dny = [...new Set(d.zapasy.map((z) => z.gameDate))];
   $('#nadpis').textContent = dny.includes(dnes) ? 'Tipy na NHL dnes' : 'Tipy na NHL';
   const nd = d.zapasy.filter((z) => z.gameDate === dnes).length;   // app-v0.21: stejný podnadpis jako web
-  $('#podnadpis').textContent = nd ? `Dnes v noci ${nd} ${nd === 1 ? 'zápas' : nd < 5 ? 'zápasy' : 'zápasů'}, tip jen kde se vyplatí.` : 'Tip dáváme jen tam, kde se sázka vyplatí.';   // app-v0.95: na 1 řádek
+  $('#podnadpis').textContent = nd ? `Dnes v noci ${nd} ${nd === 1 ? 'zápas' : nd < 5 ? 'zápasy' : 'zápasů'}, tipujeme jen výhodné.` : 'Tip dáváme jen tam, kde se sázka vyplatí.';   // app-v0.95: na 1 řádek
   // důvěra
   const b = d.bilance;
   if (b && b.tipu >= 30) {   // app-v0.20: čísla až od 30 tipů, malý vzorek mate
@@ -380,7 +381,7 @@ function hero(z, jeTip, goly) {   // app-v0.12: stejný Tip dne jako web (web-ge
   if (jeTip) {   // app-v0.85: řádek kurzu jako web
     const trh = t === z.home ? z.marketPHome : 1 - z.marketPHome;
     const k = el('p', 'kurz8'); const ks = el('span', '', 'Vyplatí se od kurzu');
-    if (trh != null && !Number.isNaN(trh)) ks.appendChild(el('small', '', `sázkovky mu dávají jen ${Math.round(trh * 100)}\u00a0%`));
+    if (trh != null && !Number.isNaN(trh)) { const my = t === z.home ? z.pHome : 1 - z.pHome; ks.appendChild(el('small', '', `${my < 0.5 ? 'outsider · sázkovky jen' : 'sázkovky mu dávají jen'} ${Math.round(trh * 100)}\u00a0%`)); }   // app-v1.04: stejně jako web
     k.appendChild(ks); k.appendChild(el('b', 'num', kurz(z.vyplatiOd))); s.appendChild(k);
   }
   const ch = cesi(z); if (ch.childNodes.length) { const f = el('p', 'x'); f.appendChild(ch); s.appendChild(f); }
@@ -804,9 +805,9 @@ async function nactiVysledky() {
   const pg = el('div', 'vys-panel'); pg.id = 'vys-goly'; pg.hidden = true;
   const TG = TE.goly || { zapasu: 5650, tipu: 2033, vyslo: 1073, zisk: 6447 };
   const tg = el('section', 'hk8 test8');
-  tg.appendChild(el('p', 'kdy', `Naše tipy zpětně od října 2019 · ${tis(TG.zapasu)} zápasů`));
+  tg.appendChild(el('p', 'kdy', `Naše tipy zpětně od 2019 · ${tis(TG.zapasu)} zápasů`));
   tg.appendChild(el('p', 'hk8-v num ok', `${TG.zisk > 0 ? '+' : TG.zisk < 0 ? '\u2212' : ''}${tis(Math.abs(TG.zisk))}\u00a0Kč`));
-  tg.appendChild(el('p', 'hk8-p', `kdybys vsadil 100 Kč na každý náš vybraný tip na počet gólů (${tis(TG.vyslo)} z ${tis(TG.tipu)} tipů vyšlo)`));
+  tg.appendChild(el('p', 'hk8-p', `kdybys vsadil 100 Kč na každý vybraný tip na góly (${tis(TG.vyslo)} z ${tis(TG.tipu)} tipů vyšlo)`));
   tg.appendChild(el('p', 'hk8-pozn', 'Tip na víc, nebo míň gólů, než čeká sázkovka. Výpočet znal jen to, co bylo předem.'));
   const gtip = hot.filter((z) => z.golyTip), gok = gtip.filter((z) => z.golyVysel === 1).length;
   const gh = el('div', 'sec-h'); gh.appendChild(el('h2', null, 'Živé tipy na góly')); gh.appendChild(el('span', 'meta', 'malý vzorek'));
@@ -817,8 +818,8 @@ async function nactiVysledky() {
     const vic = String(z.golyTip).startsWith('vic'), ok = z.golyVysel === 1;
     const a = el('a', 'r'); a.href = z.url;
     const tt = el('span', 't'); tt.appendChild(el('span', 'h', `${z.away} – ${z.home}`));
-    tt.appendChild(el('span', 's', `tip: ${vic ? '6 a víc' : '5 a méně'} gólů · padlo ${z.golyCelkem}`)); a.appendChild(tt);
-    const v = el('span', 'v'); v.appendChild(el('b', 'num ' + (ok ? 'ok' : 'ko'), ok ? 'vyšel' : 'nevyšel')); a.appendChild(v);
+    tt.appendChild(el('span', 's', `tip: ${vic ? '6 a víc' : '5 a méně'} gólů`)); a.appendChild(tt);
+    const v = el('span', 'v'); v.appendChild(el('b', 'num', `${z.golyCelkem} gólů`)); v.appendChild(el('small', 'vv ' + (ok ? 'ok' : 'ko'), ok ? 'vyšel' : 'nevyšel')); a.appendChild(v);   // app-v1.04: jako web „7 gólů · nevyšel“
     gr.appendChild(a);
   }
   const gsek = el('section', 'sec'); const gh2 = el('div', 'sec-h'); gh2.appendChild(el('h2', null, 'Poslední tipy na góly')); gsek.appendChild(gh2); gsek.appendChild(gr);
@@ -841,16 +842,8 @@ function dorovnejVysledky() {
   if (!window.matchMedia('(max-width:719px)').matches || (v && v.hidden) || window.scrollY > 40 || !n || !d2) return;
   const lis = document.querySelector('.tabbar'), dno = lis && getComputedStyle(lis).display !== 'none' ? lis.getBoundingClientRect().top : innerHeight;
   const nt = n.getBoundingClientRect().top, db = d2.getBoundingClientRect().bottom;
-  const d = dno - nt + 12;
-  if (!(nt >= dno || db <= dno - 4) && d <= 240) {
-    const h = k.getBoundingClientRect().height;
-    k.style.minHeight = (h + d) + 'px';   // app-v0.98 kritik 6: celé místo do karty, žádná díra pod ní
-    const hv = k.querySelector('.hk8-v'); if (hv) { const f0 = parseFloat(getComputedStyle(hv).fontSize); let fz = f0 + Math.min(18, d / 5); hv.style.fontSize = fz + 'px'; hv.style.whiteSpace = 'nowrap';   // app-v1.03: místo dostane velké číslo, ne díry
-      while (fz > f0 && hv.scrollWidth > hv.clientWidth + 1) { fz -= 2; hv.style.fontSize = fz + 'px'; } }
-    const n0 = n.getBoundingClientRect().top; n.style.setProperty('margin-top', ((parseFloat(getComputedStyle(n).marginTop) || 0) + (dno + 12 - n0)) + 'px', 'important');
-  }   // okraje se slévají → posun dát nadpisu
   // app-v1.01: blok, který jen vykukuje nad lištou (do 60 px), jde celý pod ni
-  for (const e of box.children) { const r = e.getBoundingClientRect(); if (r.top < dno && r.bottom > dno && r.top > dno - 60) { e.style.setProperty('margin-top', ((parseFloat(getComputedStyle(e).marginTop) || 0) + dno - r.top + 12) + 'px', 'important'); break; } }
+  for (const e of box.children) { const r = e.getBoundingClientRect(); if (r.top < dno && r.bottom > dno && e !== k) { e.style.setProperty('margin-top', ((parseFloat(getComputedStyle(e).marginTop) || 0) + dno - r.top + 12) + 'px', 'important'); break; } }   // app-v1.04: první useknutý blok celý pod lištu
 }
 window.addEventListener('resize', () => { clearTimeout(dorovnejVysledky.t); dorovnejVysledky.t = setTimeout(dorovnejVysledky, 150); });
 
