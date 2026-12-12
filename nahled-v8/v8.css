@@ -378,3 +378,4 @@ main p,footer p,.hk-p,.txt,.pozn,.gar,.cena{text-wrap:pretty}
 .zisk-r{margin-top:14px;padding-top:14px;border-top:1px solid var(--ln)}   /* v8-3.7 kritik: u trefy hned zisk */
 .zisk-r b{color:var(--tip);font-size:22px;font-weight:800}
 main .karta p.kurz.zisk-r b.num{color:var(--tip);font-size:24px;font-weight:800}
+.gt-j{flex:1;filter:blur(6px);color:var(--s);font-size:15px;font-weight:600;user-select:none}.gt-p{filter:blur(5px)}   /* v8-3.8 */

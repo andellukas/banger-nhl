@@ -4,7 +4,8 @@
 // Data: /data/dnes.json (generátor), účet a kredity: /api/*.php (server-v0.3).
 // Všechna data se vkládají přes textContent, nikdy jako HTML.
 'use strict';
-const VERZE = 'app-v0.99';   // app-v0.99: box Tipu dne se nenafukuje (kritik 6)
+const VERZE = 'app-v1.00';   // app-v1.00: kritik 7 (4. pád, garance, Účet)
+// app-v0.99:   // app-v0.99: box Tipu dne se nenafukuje (kritik 6)
 // app-v0.98:   // app-v0.98: kritik 6 (Výsledky bez díry, Účet)
 // app-v0.97:   // app-v0.97: čísla ze zpětného testu z /data/test.json (4a-5)
 // app-v0.96:   // app-v0.96: tmavé lišty prohlížeče (color-scheme), koncový bod grafu, texty na 1–2 plné řádky
@@ -119,6 +120,7 @@ function kdyAkt(iso) {
 
 // ---------- chování jako aplikace (app-v0.38, Lukáš 10. 12.) ----------
 // 1) první obrazovka končí přesně nad spodní lištou, žádný useknutý řádek
+const AKUZ = { Carolina: 'Carolinu', Florida: 'Floridu', Minnesota: 'Minnesotu', Ottawa: 'Ottawu', Philadelphia: 'Philadelphii', 'Tampa Bay': 'Tampu Bay' };   // app-v1.00 kritik 7: 4. pád
 function dorovnejObrazovku() {
   // app-v0.93 (Lukáš 12. 12. 10:59, fotka „špatná práce s místem“): volné místo se nedává do děr ani do nafouknutého boxu.
   // 1) mezery stažené na 16 px, 2) pod Tipem dne se ukáže tolik celých věcí, kolik se vejde (přepínač dnů, nadpis dne, řádky zápasů),
@@ -369,7 +371,7 @@ function hero(z, jeTip, goly) {   // app-v0.12: stejný Tip dne jako web (web-ge
   const outs = jeTip && p < 0.5;   // app-v0.85 (kritik 3): hlavička jako web – „Tip dne · čas“ a vpravo Proč ›
   const kh = el('p', 'kdy kdy8'); kh.appendChild(el('span', '', jeTip ? `Tip dne · ${kdy}` : `Favorit · ${kdy}`));
   const pr = el('a', 'proc8', 'Proč'); pr.href = outs ? '../jak-to-funguje.html#outsider' : z.url; kh.appendChild(pr); s.appendChild(kh);
-  s.appendChild(el('h2', 'hl', jeTip ? `Vsaď na ${kratce(z, t)}` : kratce(z, t)));
+  s.appendChild(el('h2', 'hl', jeTip ? `Vsaď na ${AKUZ[kratce(z, t)] || kratce(z, t)}` : kratce(z, t)));
   if (!jeTip) s.appendChild(el('p', 'why', 'Sázkovky tenhle večer odhadly dobře, výhoda tu zatím není. Jakmile se objeví, dáme tip.'));
   s.appendChild(tabule(z, t, jeTip));   // app-v0.80: tabule jako na webu v8
   if (jeTip) {   // app-v0.85: řádek kurzu jako web
@@ -379,7 +381,7 @@ function hero(z, jeTip, goly) {   // app-v0.12: stejný Tip dne jako web (web-ge
     k.appendChild(ks); k.appendChild(el('b', 'num', kurz(z.vyplatiOd))); s.appendChild(k);
   }
   const ch = cesi(z); if (ch.childNodes.length) { const f = el('p', 'x'); f.appendChild(ch); s.appendChild(f); }
-  const g = golyRadek(z, goly, true); if (g) { s.appendChild(g); if (!goly && !(st.ja && st.ja.premium) && !V_APLIKACI) s.appendChild(el('p', 'cena8', '199 Kč měsíčně · v minusu? Další zdarma.')); }
+  const g = golyRadek(z, goly, true); if (g) { s.appendChild(g); if (!goly && !(st.ja && st.ja.premium) && !V_APLIKACI) s.appendChild(el('p', 'cena8', 'Měsíc v minusu? Další máš zdarma.')); }
   const hb = hlidejTlacitko(z); if (hb) s.appendChild(hb);
   return s;
 }
@@ -793,7 +795,7 @@ async function nactiVysledky() {
     gm.append(zm < 0 ? `. Když to tak zůstane, celý ${MES[+tm.slice(5, 7) % 12].toLowerCase()} máš od nás zdarma.` : '.'); gk.appendChild(gm); }
   // app-v0.87 (Lukáš 10:14): co vychází, je nahoře – živé tipy až při aspoň 50 tipech v plusu, jinak dlouhodobý test
   if (tipy.length >= 50 && zisk >= 0) { zh.querySelector('h2').textContent = 'Od roku 2019'; zh.querySelector('.meta').textContent = `${tis(TE.zapasu)} zápasů`; box.replaceChildren(s, zh, t8, sek, gk); }
-  else box.replaceChildren(t8, zh, s, sek, gk);
+  else box.replaceChildren(t8, gk, zh, s, sek);   // app-v1.00: garance pod zeleným číslem jako na webu
   requestAnimationFrame(() => dorovnejVysledky());
 }
 // app-v0.95 (kritik): první obrazovka Výsledků končí celou kartou – když další karta useknutá lištou, první karta se protáhne
