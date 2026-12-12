@@ -625,3 +625,5 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom))!important}
 @media (max-width:719px){#v-ucet .form{border-radius:20px!important;padding:20px 14px!important}#v-ucet .form>*:last-child{margin-bottom:0!important}}
 #v-ucet label.souhlas{min-height:44px!important;display:flex!important;align-items:center!important;gap:10px}
 #vys-obsah #vys-goly .v small.vv.ok{color:#32d17a}#vys-obsah #vys-goly .v small.vv.ko{color:var(--red,#ff6166)}
+#v-ucet label.souhlas input{margin:0;flex:none}#loginErr:empty{display:none}   /* app-v1.10 kritik 15: zaškrtávátka na střed, bez prázdného místa pod tlačítkem */
+#v-ucet label.souhlas input{margin:0!important;align-self:center!important}#v-ucet label.souhlas>span{align-self:center}

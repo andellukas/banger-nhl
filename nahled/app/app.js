@@ -4,7 +4,8 @@
 // Data: /data/dnes.json (generátor), účet a kredity: /api/*.php (server-v0.3).
 // Všechna data se vkládají přes textContent, nikdy jako HTML.
 'use strict';
-const VERZE = 'app-v1.09';   // app-v1.09: kritik 14 (jí/mu, zaškrtávátka 44 px, popisky jako web)
+const VERZE = 'app-v1.10';   // app-v1.10: Účet – zaškrtávátka a spodní okraj (kritik 15)
+// app-v1.09:   // app-v1.09: kritik 14 (jí/mu, zaškrtávátka 44 px, popisky jako web)
 // app-v1.08:   // app-v1.08: kritik 13 (díra pod přepínačem dnů, texty jako web)
 // app-v1.07:   // app-v1.07: kritik 12 (ze 4, 4 góly, řádky gólů jako web)
 // app-v1.06:   // app-v1.06: kritik 11 (bez díry ve Výsledcích, odkazy 44 px, jednotná garance)
