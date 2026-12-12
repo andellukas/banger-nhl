@@ -90,9 +90,9 @@ a{color:inherit;text-decoration:none}
 .nab h3{font-size:17px;font-weight:700;letter-spacing:-.015em}
 .nab p{margin-top:6px;color:var(--s)}
 
-.pata{margin:40px 0 0;padding:24px 0 40px;border-top:1px solid var(--ln);color:var(--m);font-size:13px}
+.pata{margin:40px auto 0;padding:24px var(--okraj) 40px;border-top:1px solid var(--ln);color:var(--m);font-size:13px}
 .pata nav{display:grid;grid-template-columns:1fr 1fr;gap:4px 16px;margin-bottom:16px}
-.pata nav a{display:flex;align-items:center;min-height:40px;color:var(--s);font-size:14px}
+.pata nav a{display:flex;align-items:center;min-height:44px;color:var(--s);font-size:14px}
 
 /* dotyk jako v nativní appce */
 @media (hover:none){.rz:active,.odk:active{background:rgba(255,255,255,.04)}.btn-z:active,.btn-s:active{transform:scale(.98);filter:brightness(.92)}}
