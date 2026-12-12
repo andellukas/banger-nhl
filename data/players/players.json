@@ -1,6 +1,6 @@
 {
  "version": "players-v1.0",
- "updatedAt": "2026-12-11T23:25:42Z",
+ "updatedAt": "2026-12-12T14:45:28Z",
  "zdroj": "NHL (api-web.nhle.com), veřejná data",
  "hraci": {
   "8477956": {
@@ -245,12 +245,21 @@
    "tym": "NYI",
    "pozice": "L",
    "brankar": false,
-   "zapasy": 31,
-   "goly": 4,
+   "zapasy": 32,
+   "goly": 5,
    "asistence": 3,
-   "body": 7,
-   "plus_minus": -4,
+   "body": 8,
+   "plus_minus": -3,
    "poslednich5": [
+    {
+     "datum": "2026-12-11",
+     "souper": "CAR",
+     "doma": false,
+     "goly": 1,
+     "asistence": 0,
+     "body": 1,
+     "cas": "12:47"
+    },
     {
      "datum": "2026-12-10",
      "souper": "CGY",
@@ -286,15 +295,6 @@
      "asistence": 0,
      "body": 0,
      "cas": "10:31"
-    },
-    {
-     "datum": "2026-12-01",
-     "souper": "FLA",
-     "doma": true,
-     "goly": 0,
-     "asistence": 0,
-     "body": 0,
-     "cas": "14:33"
     }
    ]
   },
@@ -540,12 +540,21 @@
    "tym": "PHI",
    "pozice": "D",
    "brankar": false,
-   "zapasy": 11,
+   "zapasy": 12,
    "goly": 0,
    "asistence": 2,
    "body": 2,
    "plus_minus": -3,
    "poslednich5": [
+    {
+     "datum": "2026-12-11",
+     "souper": "CGY",
+     "doma": true,
+     "goly": 0,
+     "asistence": 0,
+     "body": 0,
+     "cas": "18:07"
+    },
     {
      "datum": "2026-11-27",
      "souper": "VAN",
@@ -581,15 +590,6 @@
      "asistence": 0,
      "body": 0,
      "cas": "14:08"
-    },
-    {
-     "datum": "2026-10-15",
-     "souper": "DET",
-     "doma": false,
-     "goly": 0,
-     "asistence": 0,
-     "body": 0,
-     "cas": "15:29"
     }
    ]
   },
@@ -599,12 +599,21 @@
    "tym": "CGY",
    "pozice": "R",
    "brankar": false,
-   "zapasy": 33,
+   "zapasy": 34,
    "goly": 4,
    "asistence": 6,
    "body": 10,
-   "plus_minus": -11,
+   "plus_minus": -12,
    "poslednich5": [
+    {
+     "datum": "2026-12-11",
+     "souper": "PHI",
+     "doma": false,
+     "goly": 0,
+     "asistence": 0,
+     "body": 0,
+     "cas": "11:18"
+    },
     {
      "datum": "2026-12-10",
      "souper": "NYI",
@@ -640,15 +649,6 @@
      "asistence": 0,
      "body": 0,
      "cas": "16:10"
-    },
-    {
-     "datum": "2026-12-01",
-     "souper": "DET",
-     "doma": false,
-     "goly": 0,
-     "asistence": 0,
-     "body": 0,
-     "cas": "17:25"
     }
    ]
   },
