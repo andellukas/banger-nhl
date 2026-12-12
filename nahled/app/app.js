@@ -4,7 +4,8 @@
 // Data: /data/dnes.json (generátor), účet a kredity: /api/*.php (server-v0.3).
 // Všechna data se vkládají přes textContent, nikdy jako HTML.
 'use strict';
-const VERZE = 'app-v1.11';   // app-v1.11: kritik 16 (góly po dnech, bez dvojího „od 6. 12.“)
+const VERZE = 'app-v1.12';   // app-v1.12: Výsledky po dnech jako web (kritik 17)
+// app-v1.11:   // app-v1.11: kritik 16 (góly po dnech, bez dvojího „od 6. 12.“)
 // app-v1.10:   // app-v1.10: Účet – zaškrtávátka a spodní okraj (kritik 15)
 // app-v1.09:   // app-v1.09: kritik 14 (jí/mu, zaškrtávátka 44 px, popisky jako web)
 // app-v1.08:   // app-v1.08: kritik 13 (díra pod přepínačem dnů, texty jako web)
@@ -744,6 +745,15 @@ const gol = (n) => `${n} ${n === 1 ? 'gól' : n >= 2 && n <= 4 ? 'góly' : 'gól
 const TEST0 = { zapasu: 8831, vitez: { tipu: 1921, vyslo: 1064, zisk: 2728 } };
 const tis = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0');
 async function nactiTest() { try { const r = await fetch('../data/test.json', { cache: 'no-cache' }); if (r.ok) { const d = await r.json(); if (d && d.vitez && d.zapasu > 1000) return d; } } catch (e) {} return TEST0; }
+// app-v1.12 (kritik 17): tipy po dnech s nadpisem a denním součtem jako web
+const DNY_T = ['Neděle', 'Pondělí', 'Úterý', 'Středa', 'Čtvrtek', 'Pátek', 'Sobota'];
+function poDnech(list, radek, souhrn) {
+  const out = []; const dny = [...new Set(list.map((z) => z.gameDate))];
+  for (const d of dny) { const rr = list.filter((z) => z.gameDate === d); const g = d.split('-'); const dt = new Date(d + 'T12:00:00');
+    const h = el('div', 'sec-h'); h.appendChild(el('h2', null, `${DNY_T[dt.getDay()]} ${+g[2]}.\u00a0${+g[1]}.`)); h.appendChild(el('span', 'meta', souhrn(rr)));
+    const k = el('div', 'skup'); rr.forEach((z) => k.appendChild(radek(z))); out.push(h, k); }
+  return out;
+}
 async function nactiVysledky() {
   const TE = await nactiTest(), TV = TE.vitez, Tpres = TV.vyslo % 10 ? `přes ${tis(Math.floor(TV.vyslo / 10) * 10)}` : `${tis(TV.vyslo)}`;
   if (vysNacteno) return;
@@ -752,7 +762,7 @@ async function nactiVysledky() {
   try { const r = await fetch('../data/tipy.json', { cache: 'no-cache' }); if (!r.ok) throw new Error(r.status); d = await r.json(); }
   catch (e) { box.replaceChildren(el('p', 'pozn', navigator.onLine === false ? 'Jsi bez připojení. Výsledky se načtou, jakmile budeš zase online.' : 'Výsledky se nepodařilo načíst. Zkus to za chvíli.')); return; }
   vysNacteno = true;
-  const hot = (d.tipy || []).filter((z) => z.homeScore != null && z.awayScore != null).sort((a, b) => (a.start < b.start ? 1 : -1));
+  const hot = (d.tipy || []).filter((z) => z.homeScore != null && z.awayScore != null).sort((a, b) => (a.start === b.start ? 0 : a.start < b.start ? 1 : -1));   // app-v1.12: stabilní řazení jako web
   const tipy = hot.filter((z) => z.tip === 'home' || z.tip === 'away');
   const vysel = (z) => (z.tip === 'home') === !!z.homeWin;
   const nVys = tipy.filter(vysel).length;
@@ -770,7 +780,6 @@ async function nactiVysledky() {
   const s = el('section', 'hk8 zive8');
   const od = tipy.length ? tipy[tipy.length - 1].gameDate.split('-') : null;
   zh.querySelector('.meta').textContent = od ? `od ${+od[2]}.\u00a0${+od[1]}.` : '';   // app-v1.08 jako web
-  s.appendChild(el('p', 'kdy', 'Tipy na vítěze'));
   s.appendChild(el('p', 'hk8-v num' + (zisk < 0 ? ' ko' : zisk > 0 ? ' ok' : ''), `${zisk > 0 ? '+' : zisk < 0 ? '−' : ''}${Math.abs(zisk)}\u00a0Kč`));
   s.appendChild(el('p', 'hk8-p', 'kdybys vsadil 100 Kč na každý náš tip'));
   const body = [0]; let su = 0; for (const z of [...tipy].reverse()) { su += z.profit || 0; body.push(su); }
@@ -786,21 +795,20 @@ async function nactiVysledky() {
   }
   const rr = el('div', 'hk8-r'); const tr = el('span', null, 'Trefeno '); tr.appendChild(el('b', 'num', `${nVys} ${zze(tipy.length)} ${tipy.length}`)); rr.appendChild(tr); rr.appendChild(el('span', null, tipy.length < 300 ? 'vzorek je zatím malý' : `${tipy.length} tipů`)); s.appendChild(rr);
   void fav;
-  const sek = el('section', 'sec'); const hh = el('div', 'sec-h'); hh.appendChild(el('h2', null, 'Poslední tipy')); hh.appendChild(el('span', 'meta', `${tipy.length} vyhodnocených`)); sek.appendChild(hh);
-  const sk = el('div', 'skup');
-  for (const z of tipy.slice(0, 12)) {
+  const radekV = (z) => {
     const t = z.tip === 'home' ? z.home : z.away, ok = vysel(z), kz = z.tip === 'home' ? z.decHome : z.decAway;
     const a = el('a', 'r s-tipem'); a.href = z.url; a.appendChild(znakEl(t));
     const tt = el('span', 't'); tt.appendChild(el('span', 'h', `${z.away} – ${z.home}`));   // app-v1.02 kritik 8: zkratky, řádek na 2 řádky
     const ss = el('span', 's'); ss.appendChild(el('b', 'num', `${z.awayScore}:${z.homeScore}`));
     const gd = (z.gameDate || '').split('-');   // app-v0.82: datum hokejového večera jako na webu
     const dp = gd.length === 3 ? `${+gd[2]}.\u00a0${+gd[1]}.` : '';
-    ss.appendChild(document.createTextNode(` · ${dp} · tip ${t}${kz ? '\u00a0' + kurz(kz) : ''}`)); tt.appendChild(ss); a.appendChild(tt);
+    ss.appendChild(document.createTextNode(` · tip ${t}${kz ? '\u00a0' + kurz(kz) : ''}`)); tt.appendChild(ss); a.appendChild(tt);
     const v = el('span', 'v'); const zk = Math.round((z.profit || 0) * 100);
     v.appendChild(el('b', 'num ' + (ok ? 'ok' : 'ko'), `${zk >= 0 ? '+' : '−'}${Math.abs(zk)} Kč`)); v.appendChild(el('small', 'vv', ok ? 'vyšel' : 'nevyšel')); a.appendChild(v);   // app-v0.82: jediná barva = částka
-    sk.appendChild(a);
-  }
-  sek.appendChild(sk);
+    return a;
+  };
+  const kcS = (n) => `${n > 0 ? '+' : n < 0 ? '\u2212' : ''}${Math.abs(n)}\u00a0Kč`;
+  const dnyV = poDnech(tipy.slice(0, 12), radekV, (rr) => kcS(Math.round(rr.reduce((a, z) => a + (z.profit || 0), 0) * 100)));   // app-v1.12: po dnech jako web
   const gk = el('section', 'gar8'); gk.appendChild(el('h3', '', 'Měsíc v minusu? Nevadí.')); gk.appendChild(el('p', '', 'Za měsíc, který nevyjde, neplatíš.'));   // app-v0.94 (Lukáš 11:05)   // app-v0.85
   const MES = ['Leden', 'Únor', 'Březen', 'Duben', 'Květen', 'Červen', 'Červenec', 'Srpen', 'Září', 'Říjen', 'Listopad', 'Prosinec'];   // app-v0.87: měsíc v minusu = důvod ke koupi
   const tm = tipy.length ? tipy[0].gameDate.slice(0, 7) : null;
@@ -809,8 +817,8 @@ async function nactiVysledky() {
     gm.append(zm < 0 ? `. Když to tak zůstane, celý ${MES[+tm.slice(5, 7) % 12].toLowerCase()} máš od nás zdarma.` : '.'); gk.appendChild(gm); }
   // app-v0.87 (Lukáš 10:14): co vychází, je nahoře – živé tipy až při aspoň 50 tipech v plusu, jinak dlouhodobý test
   const pv = el('div', 'vys-panel'); pv.id = 'vys-vitez';
-  if (tipy.length >= 50 && zisk >= 0) { zh.querySelector('h2').textContent = 'Od roku 2019'; zh.querySelector('.meta').textContent = `${tis(TE.zapasu)} zápasů`; pv.replaceChildren(s, zh, t8, sek, gk); }
-  else pv.replaceChildren(t8, gk, zh, s, sek);   // app-v1.00: garance pod zeleným číslem jako na webu
+  if (tipy.length >= 50 && zisk >= 0) { zh.querySelector('h2').textContent = 'Od roku 2019'; zh.querySelector('.meta').textContent = `${tis(TE.zapasu)} zápasů`; pv.replaceChildren(s, zh, t8, gk, ...dnyV); }
+  else pv.replaceChildren(t8, gk, zh, s, ...dnyV);   // app-v1.00: garance pod zeleným číslem jako na webu
   // app-v1.01 (kritik 6–7, bod 29): přepínač Vítěz / Góly jako na webu
   const pg = el('div', 'vys-panel'); pg.id = 'vys-goly'; pg.hidden = true;
   const TG = TE.goly || { zapasu: 5650, tipu: 2033, vyslo: 1073, zisk: 6447 };
@@ -821,21 +829,17 @@ async function nactiVysledky() {
   tg.appendChild(el('p', 'hk8-pozn', 'Tip na víc, nebo míň gólů, než čeká sázkovka. Výpočet znal jen to, co bylo předem.'));
   const gtip = hot.filter((z) => z.golyTip), gok = gtip.filter((z) => z.golyVysel === 1).length;
   const gh = el('div', 'sec-h'); gh.appendChild(el('h2', null, 'Živé tipy na góly')); gh.appendChild(el('span', 'meta', od ? `od ${+od[2]}.\u00a0${+od[1]}.` : ''));
-  const gs = el('section', 'hk8 zive8'); gs.appendChild(el('p', 'kdy', 'Tipy na počet gólů'));   // app-v1.11: „od 6. 12.“ je v nadpisu sekce
-  gs.appendChild(el('p', 'hk8-v num', `${gok} ${zze(gtip.length)} ${gtip.length}`)); gs.appendChild(el('p', 'hk8-p', `tipů vyšlo, to je ${gtip.length ? Math.round(gok / gtip.length * 100) : 0}\u00a0%`));
-  const gr = el('div', 'skup');
-  const DNYG = ['Neděle', 'Pondělí', 'Úterý', 'Středa', 'Čtvrtek', 'Pátek', 'Sobota']; let denG = '';
-  for (const z of gtip.slice(0, 12)) {
-    if (z.gameDate !== denG) { denG = z.gameDate; const dd = new Date(denG + 'T12:00:00'); const g = denG.split('-'); gr.appendChild(el('p', 'den-g', `${DNYG[dd.getDay()]} ${+g[2]}.\u00a0${+g[1]}.`)); }   // app-v1.11: po dnech jako web
+  const gs = el('section', 'hk8 zive8');   gs.appendChild(el('p', 'hk8-v num', `${gok} ${zze(gtip.length)} ${gtip.length}`)); gs.appendChild(el('p', 'hk8-p', `tipů vyšlo, to je ${gtip.length ? Math.round(gok / gtip.length * 100) : 0}\u00a0%`));
+  const radekG = (z) => {
     const vic = String(z.golyTip).startsWith('vic'), ok = z.golyVysel === 1;
     const a = el('a', 'r'); a.href = z.url;
     const tt = el('span', 't'); tt.appendChild(el('span', 'h', `${z.away} – ${z.home}`));
     tt.appendChild(el('span', 's', `tip: ${vic ? '6 a víc' : '5 a méně'} gólů`)); a.appendChild(tt);
     const v = el('span', 'v'); v.appendChild(el('b', 'num', gol(z.golyCelkem))); v.appendChild(el('small', 'vv ' + (ok ? 'ok' : 'ko'), ok ? '✓ vyšel' : '✕ nevyšel')); a.appendChild(v);   // app-v1.04: jako web „7 gólů · nevyšel“
-    gr.appendChild(a);
-  }
-  const gsek = el('section', 'sec'); const gh2 = el('div', 'sec-h'); gh2.appendChild(el('h2', null, 'Poslední tipy na góly')); gsek.appendChild(gh2); gsek.appendChild(gr);
-  pg.replaceChildren(tg, gh, gs, gsek);
+    return a;
+  };
+  const dnyG = poDnech(gtip.slice(0, 12), radekG, (rr) => { const o = rr.filter((z) => z.golyVysel === 1).length; return `vyšlo ${o} ${zze(rr.length)} ${rr.length}`; });
+  pg.replaceChildren(tg, gh, gs, ...dnyG);
   const seg = el('div', 'seg8'); seg.setAttribute('role', 'tablist');
   [['Vítěz', pv], ['Góly', pg]].forEach(([t, p], i) => { const btn = el('button', '', t); btn.type = 'button'; btn.setAttribute('role', 'tab'); btn.setAttribute('aria-selected', i === 0 ? 'true' : 'false');
     btn.addEventListener('click', () => { [...seg.children].forEach((x, j) => x.setAttribute('aria-selected', j === i ? 'true' : 'false')); pv.hidden = i !== 0; pg.hidden = i !== 1; dorovnejVysledky(); }); seg.appendChild(btn); });
