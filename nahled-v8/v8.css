@@ -385,3 +385,4 @@ main .karta p.kurz.zisk-r b.num{color:var(--tip);font-size:24px;font-weight:800}
 .zisk-t{margin:0 0 14px;padding:0 0 14px;border-top:0;border-bottom:1px solid var(--ln)}
 .spark-m{position:absolute;left:0;transform:translateY(-120%);font-size:13px;color:var(--m)}.spark-m:not(.nah){transform:translateY(10%)}   /* v8-4.4 kritik 11: osa – nejnižší a nejvyšší hodnota */
 main .karta p.kurz.zisk-t b.num{color:var(--tip);font-size:24px;font-weight:800}
+.fk3 b{font-size:20px}.hk .tab-c.vs b{font-size:17px}   /* v8-4.5 kritik 12: méně velkých čísel */

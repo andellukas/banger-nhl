@@ -80,7 +80,7 @@
     var vh = innerHeight, celkem = 0, h0 = k.offsetHeight;   // v8-2.1: polovina místa do karty (rozdělí se mezi bloky), polovina pod kartu
     for (var i = 0; i < 4; i++) {
       var d = krok(k, vh); if (d <= 0.5) return;
-      if (celkem + d > 40) {   // v8-4.3: víc než 72 px díra, raději nic k.style.marginBottom = ''; k.style.minHeight = ''; k.style.marginTop = ''; return; }
+      if (celkem + d > 40) { k.style.marginBottom = ''; k.style.minHeight = ''; k.style.marginTop = ''; return; }   // v8-4.3: víc než 40 px díra, raději nic
       celkem += d;
       var rz = krok.rez, cil = null;
       if (hk && rz) { cil = rz.classList.contains('sek-h') ? rz.parentElement : (rz.matches('.gar-k, .blok-s, .karta') ? rz : null); }
@@ -98,7 +98,8 @@
   var url = s.replace(/nahled-v8\/prejeti\.js.*$/, 'nahled/data/test.json');
   function tis(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' '); }
   function kc(n) { return (n > 0 ? '+' : n < 0 ? '−' : '') + tis(Math.abs(n)) + ' Kč'; }
-  function fraze(v, t, pres) { return (pres && v % 10 ? 'přes ' + tis(Math.floor(v / 10) * 10) : tis(v)) + ' z ' + tis(t) + ' tipů vyšlo'; }
+  function zze(n) { var t = String(n); return [12, 13, 14, 17].indexOf(n) > -1 || '2347'.indexOf(t[0]) > -1 || (n >= 100 && n < 200) ? 'ze' : 'z'; }
+  function fraze(v, t, pres) { return (pres && v % 10 ? 'přes ' + tis(Math.floor(v / 10) * 10) : tis(v)) + ' ' + zze(t) + ' ' + tis(t) + ' tipů vyšlo'; }
   fetch(url, { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
     if (!d || !d.vitez || !(d.zapasu > 1000)) return;
     var v = d.vitez, g = d.goly || null;
