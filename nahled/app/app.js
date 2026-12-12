@@ -101,7 +101,7 @@ function dorovnejObrazovku() {
   // ale stejně jako na webu (web-gen-v4.2): box se trochu nadechne a mezery hlavička→nadpis, nadpis→box, box→Včera jsou stejné.
   const MEZ_MAX = 24, BOX_MAX = 16, DOLE = 14;   // app-v0.70: pevný rytmus mezer (DESIGN.md), zbytek místa do výšky boxu
   let zbytekBox = 0;
-  const hero = document.querySelector('#hero .hero'), vcera = document.querySelector('#vcera .vcera'), dalsi = document.querySelector('#v-zapasy .legenda');
+  const hero = document.querySelector('#hero .hero'), vcera = document.querySelector('#prepinac'), dalsi = null;   // app-v0.70 (kritika v9): pod Tipem dne přepínač dnů a dnešní zápasy, tiket Včera až pod nimi
   const nadpis = document.querySelector('#v-zapasy h1'), obal = document.querySelector('#v-zapasy');
   [hero, vcera, dalsi].forEach((e) => { if (e) { e.style.marginTop = ''; e.style.paddingTop = ''; e.style.paddingBottom = ''; e.style.minHeight = ''; } });
   if (obal) obal.style.paddingTop = '';
@@ -375,7 +375,7 @@ function karta(z, goly) {
   const mt = mujTym(), muj = mt && (z.home === mt || z.away === mt);
   const k = el('article', 'm' + (t && !hot ? ' s-tipem' : '') + (z.slug === st.zvyrazni ? ' cil' : '') + (muj ? ' muj' : '')); k.dataset.slug = z.slug;
   k.style.setProperty('--away', BARVY[z.away] || '#21455c'); k.style.setProperty('--home', BARVY[z.home] || '#21455c');   // barvy klubů VOL2 (app-v0.13)
-  k.appendChild(el('span', 't num', hot ? `Konec ${z.awayScore}:${z.homeScore}` : hraje(z) ? `${z.cas}, hraje se` : z.cas));
+  k.appendChild(el('span', 't num', hot ? `Konec ${z.awayScore}:${z.homeScore}` : hraje(z) ? "Hraje se" : z.cas));
   if (!t && !hot && z.tipZamceny) k.appendChild(el('span', 'tip zamk', 'Tip připravený · odemknout'));   // app-v0.60 (návrh)
   if (t && !hot) k.appendChild(el('span', 'tip', `Tip ${kratce(z, t)}${((t === z.home ? z.pHome : 1 - z.pHome) < 0.5) ? ' (outsider)' : ''}${hraje(z) ? '' : `, od kurzu ${kurz(z.vyplatiOd)}`}`));
   if (muj && !t) k.appendChild(el('span', 'muj-stitek', 'Tvůj tým'));

@@ -425,3 +425,12 @@ h1,h2,h3,.lead-h,.hero .hl,.sec-h h2,.offer h2,.fakta b{letter-spacing:-.015em!i
   #hero .hero .why{font-size:14px!important;line-height:1.35!important;margin-top:6px!important}
   #hero .hero .lock{padding-top:10px!important;margin-top:10px!important}
 }
+/* app-v0.70 (kritika v9): v kartě Tipu dne jen jedna hlavní akce – „Proč“ jako ledový odkaz, hlídání brankáře v detailu zápasu */
+#hero .hero .hlidat{display:none!important}
+#hero .hero>.lnk{border:0!important;background:none!important;padding:0!important;min-height:44px;color:var(--ice)!important;align-self:flex-start}
+.legenda{margin:12px 0 0!important;font-size:13px!important;color:var(--mute)!important}
+#vcera{margin-top:32px}
+/* app-v0.70 (kritika v9, 2. kolo): appka bez webové patičky, přihlášení jen v Účtu, výběr týmu jako řádek */
+footer{display:none!important}
+.hdr .btn-app{display:none!important}
+#mujTym{appearance:none;-webkit-appearance:none;width:100%;min-height:56px;padding:0 44px 0 16px;border:1px solid var(--line);border-radius:16px;background:var(--surf) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%239db0bf' stroke-width='1.6' fill='none'../%3E%3C/svg%3E") no-repeat right 16px center;color:var(--text);font:inherit;font-size:16px}

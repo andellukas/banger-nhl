@@ -40,7 +40,13 @@
         phr.forEach(function (e) { if (r(e).bottom + y <= vh) posl = e; });
         if (!posl) ph.style.marginTop = '';
       }
-      if (posl) { konec = posl; dole = 0; } else { ph.style.setProperty('margin-top', Math.max(0, vh - (r(hero).bottom + y)) + 24 + 'px', 'important'); konec = hero; }
+      if (posl) { konec = posl; dole = 0; }
+      else {   // web-gen-v7.6 (kritika v9: díra 100 px pod kartou): zbytek místa do výšky karty (nejvýš +48), seznam začne přesně na spodní hraně
+        var zb = vh - (r(hero).bottom + y) - 16;
+        if (zb > 0 && zb <= 48) { hero.style.setProperty('min-height', (r(hero).height + zb) + 'px', 'important'); ph.style.setProperty('margin-top', '16px', 'important'); return; }
+        else ph.style.setProperty('margin-top', Math.max(0, vh - (r(hero).bottom + y)) + 24 + 'px', 'important');
+        konec = hero;
+      }
     }
     var volno = vh - (r(konec).bottom + y) - dole;   // místo do spodního okraje (dole stejný okraj jako po stranách)
     if (!vejde && vcera !== ph) vcera.style.setProperty('margin-top', Math.max(0, vh - (r(konec).bottom + y)) + 24 + 'px', 'important');
@@ -85,6 +91,49 @@
     if (zbytekBox > 0) hero.style.setProperty('min-height', (r(hero).height + zbytekBox) + 'px', 'important');   // v7.5: karta vyšší, obsah uvnitř rovnoměrně
     if (!vejde && vcera !== ph) vcera.style.setProperty('margin-top', Math.max(0, vh - (r(konec).bottom + y)) + 24 + 'px', 'important');   // po nadechnutí boxu znovu
   }
+  // ---------- 1c) podstránky: první obrazovka končí celým řádkem (web-gen-v7.6, kritika v9) ----------
+  // Když spodní hrana displeje usekne řádek seznamu / tabulky / panel, mezery nad obsahem se o kousek zvětší,
+  // aby useknutý řádek začínal přesně na spodní hraně (jako v appce). Hlavní box stránky musí zůstat celý vidět.
+  var RADKY = '.list>.m, .tbl tbody tr, .rows>.r, .seznam .r, .skup .r, .gl>*, .faq details, .sbal, .ph-r, .kg, .tydny li, .zap-nav, .udaje>div, .kroky li, .sec-h, .r.pr, .offer, .pruh-tip, .souhrn, .answer, .hero, .tabule, .res-r, .mp, .stat5, .hrac-h, .fakta';
+  function podstranka() {
+    var main = document.querySelector('main'), m0 = document.querySelector('main .prehled, main .vcera.jen-mob');
+    if (!main || m0) return;   // úvod má vlastní dorovnání
+    var wrap = main.querySelector('.uzky') || main.querySelector('.wrap');
+    if (!wrap) return;
+    var kont = wrap.querySelector(':scope > .jeden-sl > .hl-sl, :scope > .dva-sl > .hl-sl') || wrap;
+    var deti = [].slice.call(wrap.children).concat(kont !== wrap ? [].slice.call(kont.children) : []);
+    deti.forEach(function (e) { if (e.dataset.pr) { e.style.marginTop = ''; delete e.dataset.pr; } });
+    wrap.style.marginTop = '';
+    if (!mobil() || window.scrollY > 40) return;
+    var vh = window.innerHeight, rez = null;
+    [].slice.call(document.querySelectorAll(RADKY)).forEach(function (e) {
+      if (rez || !e.getClientRects().length) return;
+      var b = e.getBoundingClientRect(); if (b.top < vh - 1 && b.bottom > vh + 1) rez = e;
+    });
+    if (!rez) return;
+    [].slice.call(rez.querySelectorAll(RADKY)).forEach(function (e) { var b = e.getBoundingClientRect(); if (b.top < vh - 1 && b.bottom > vh + 1) rez = e; });
+    var rb = rez.getBoundingClientRect(), nahoru = Math.ceil(rb.bottom - vh), dolu = Math.ceil(vh - rb.top);
+    // a) nahoře je volné místo (pod lištou víc než 24 px) → stáhnout obsah nahoru, useknutý řádek se celý vejde
+    var hdr = document.querySelector('.hdr'), prvni = wrap.firstElementChild;
+    var volnoNahore = hdr && prvni ? prvni.getBoundingClientRect().top - hdr.getBoundingClientRect().bottom - 24 : 0;
+    if (nahoru <= volnoNahore) { wrap.style.marginTop = -nahoru + 'px'; return; }
+    // b) jinak useknutý prvek posunout pod okraj – posun se rozdělí rovnoměrně do mezer mezi bloky nad ním (každá nejvýš +16 px)
+    var mezery = deti.filter(function (e) {
+      if (e === kont.parentElement || e === wrap.firstElementChild || !e.getClientRects().length) return false;
+      var t = e.getBoundingClientRect().top; return t > 0 && t <= rb.top + 1;
+    });
+    var hl = document.querySelector('main .hero, main .souhrn, main .answer, main .tabule');
+    if (!mezery.length || dolu > 16 * mezery.length) return;
+    if (hl && hl.getBoundingClientRect().bottom + dolu > vh) return;
+    var kus = dolu / mezery.length;
+    // skutečná mezera k předchozímu prvku (okraje se slévají, proto se měří, ne sčítá)
+    var gapy = mezery.map(function (e) { var p = e.previousElementSibling; return p ? e.getBoundingClientRect().top - p.getBoundingClientRect().bottom : 0; });
+    mezery.forEach(function (e, i) { e.dataset.pr = 1; e.style.setProperty('margin-top', Math.max(0, gapy[i]) + kus + 'px', 'important'); });
+  }
+  window.addEventListener('load', function () { podstranka(); setTimeout(podstranka, 350); setTimeout(podstranka, 1200); });   // písmo se může dotáhnout později
+  window.addEventListener('resize', function () { clearTimeout(podstranka.t); podstranka.t = setTimeout(podstranka, 160); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(podstranka);
+
   // web-gen-v7.3: řádek „Včera“ v přehledu otevře sbalený tiket
   function otevriTiket() { if (location.hash === '#tiket') { var t = document.getElementById('tiket'); if (t && t.tagName === 'DETAILS') t.open = true; } }
   window.addEventListener('hashchange', otevriTiket); otevriTiket();

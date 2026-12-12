@@ -1549,3 +1549,201 @@ h1,h2,h3,.lead-h,.hero .hl,.sec-h h2,.offer h2,.fakta b{letter-spacing:-.015em!i
   .hero>.hero-cta{min-height:44px}
 }
 @media (max-width:719px){.hrac-h{padding-top:16px!important;padding-bottom:16px!important}}
+
+/* ===== web-gen-v7.6: opravy po kritice v9 (společné pro všechny stránky) ===== */
+/* tablet: obsah nejvýš 680 px (DESIGN.md kap. 5) */
+@media (min-width:720px) and (max-width:999px){main>.wrap{max-width:680px!important;margin-inline:auto!important;padding-inline:0!important}}
+/* text: žádné vdovy */
+p,li,dd,.lead-p,.why,.pozn{text-wrap:pretty}
+/* barva = význam: ledová jen odkaz, popisky karet a časy tiché */
+.kdy,.souhrn .kdy,.answer .kdy,.skup .kdy{color:var(--sub)!important}
+.pruh-tip .kdy-cas{color:var(--mute)!important;border-left-color:var(--line2)!important}
+.pruh-tip{border:1px solid var(--line)!important;box-shadow:inset 3px 0 0 var(--tip)!important}
+.pruh-tip.ice{box-shadow:none!important}
+/* zelená jen u tipu: forma, medaile, potvrzený, favorité, šance nad 50 % neutrálně */
+.tab .forma i.ok{background:var(--surf2)!important;color:var(--sub)!important}
+.tab .forma i.ko{background:transparent!important;color:var(--mute)!important}
+.poradi,.poradi.m1,.poradi.m2,.poradi.m3{background:none!important;border:0!important;color:var(--mute)!important;font-weight:500!important;min-width:24px;justify-content:flex-end;padding:0!important;font-variant-numeric:tabular-nums}
+.pill.ok{border-color:var(--line2)!important;color:var(--sub)!important;background:transparent!important}
+.pill.ok::before{background:var(--sub)!important}
+.pill.led{border-color:var(--line2)!important;color:var(--sub)!important;background:transparent!important}
+.souhrn .stitky li,.souhrn .stitky li.ok,.souhrn .stitky li.led{border:0!important;background:none!important;padding:0!important;color:var(--sub)!important;font-weight:500!important}
+.souhrn .stitky{gap:4px 16px!important}
+.souhrn .stitky li .tecka,.r .g .tecka{background:var(--sub)!important;box-shadow:none!important}
+.r .v b.s-hi,.row .pr b.s-hi{color:var(--text)!important}
+.r .v b.s-hi+.mb i{background:var(--body)!important}
+.tydny .tyd-c b.ok{color:var(--text)!important}
+.tydny .tyd-c span:last-child b.ok{color:var(--tip)!important}
+.tydny{background:var(--surf)!important}
+/* kroky (Jak to funguje): tichá čísla bez ledové a bez záře */
+.kroky .cis,.osa .cis{background:transparent!important;border:1px solid var(--line2)!important;color:var(--sub)!important;box-shadow:none!important}
+/* erby: plný plochý štít bez lemu */
+.znak{background:transparent!important}
+.znak::before{inset:0!important}
+/* patička: odkazy bez nahodilých linek */
+.f-odkazy a{border:0!important;box-shadow:none!important;text-decoration:none!important;background-image:none!important}
+.f-odkazy li,.f-odkazy>*{border:0!important;box-shadow:none!important}
+/* předchozí / další zápas: obyčejný odkaz, žádný přechod */
+.zap-nav a{background:transparent!important;background-image:none!important;border:1px solid var(--line)!important;box-shadow:none!important}
+.zap-nav a span{color:var(--text)}
+/* zamčený řádek podle 6.4: linka nahoře, bez rámečku a výplně, zlatá jen akce */
+.lock,.lock-ukazka{border:0!important;border-top:1px solid var(--line)!important;border-radius:0!important;background:none!important;box-shadow:none!important;color:var(--text)!important}
+.lock .ico,.lock-ukazka .ico{color:var(--mute)!important;width:16px;height:16px}
+.lock .go{color:var(--gold)!important;font-weight:600}
+/* mezery mezi sekcemi ze stupnice */
+.sec{margin-top:32px!important}
+@media (min-width:1000px){.sec{margin-top:48px!important}}
+.bok-dole{margin-top:32px}
+footer{margin-top:48px!important}
+@media (min-width:720px){.f-odkazy{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 24px!important;border:0!important;background:none!important;padding:0!important}.f-odkazy a{min-height:44px;padding:0!important}}
+/* úvod na tabletu: dnešní zápasy jako na počítači (dřív chyběly), tiket sbalený jako na mobilu */
+@media (min-width:720px) and (max-width:999px){
+  .sec.jen-pc[id^=den-]{display:block!important}
+  .prehled.jen-mob{display:none!important}
+  .sbal .vcera.tiket.jen-mob{display:block!important}
+}
+/* řádek zápasu na tabletu a počítači: čas v každém řádku, stejná výška, obsah svisle na střed */
+@media (min-width:720px){
+  .list>.m.stejny-cas>.t{display:block!important}
+  .list>.m{min-height:60px;align-items:center!important;padding-top:10px!important}
+  .list>.m .znak.m,.list>.m .sw{width:24px!important;height:27px!important}
+  .list>.m .sw{clip-path:polygon(50% 0,100% 13%,100% 56%,50% 100%,0 56%,0 13%);border-radius:0!important;background:var(--c)!important}
+}
+/* tiket: zelená jen u tipu – favoriti a jejich fajfky neutrálně */
+.tiket .souc.ok{color:var(--text)!important}
+.tiket .souc-2 .souc:last-child.ok{color:var(--tip)!important}
+.tik li.ok .ik{background:transparent!important;color:var(--sub)!important;box-shadow:none!important;border:1px solid var(--line2)}
+.tik li.ko .ik{background:transparent!important;color:var(--red)!important}
+.fajfka.ok{color:var(--tip)!important;background:transparent!important;border-color:#3fe08a55!important}
+.fajfka.ko{color:var(--red)!important;background:transparent!important;border-color:#ff8a8a55!important}
+.vc-vse .fajf{background:var(--tip)!important;box-shadow:none!important}
+/* výsledky: čísla se nezalomí */
+.vysl-s .velke b,.souhrn .velke b{white-space:nowrap}
+/* výsledky: stav slovem v barvě výsledku, částka taky (kritika v9) */
+.skup .r .v{display:flex;flex-direction:column;align-items:flex-end;gap:2px}
+.skup .r .v:has(.stav) b.num.ok,.skup .r .v .stav.ok{color:var(--tip)!important}
+.skup .r .v:has(.stav) b.num.ko,.skup .r .v .stav.ko{color:var(--red)!important}
+.skup .r .v .stav{font-size:14px;font-weight:500}
+.clv .clv-c b{font-size:20px!important;font-weight:700}
+.clv{padding:16px!important}
+/* karta tipu (web i appka): tip tučně a bíle, soupeř tiše; pruh soupeře tmavý (DESIGN.md 6.3) */
+.duel.velky.ta .an,.duel.velky.th .hn{font-weight:600!important;color:var(--text)!important}
+.duel.velky.ta .hn,.duel.velky.th .an{font-weight:400!important;color:var(--sub)!important}
+.duel.velky.ta .hp,.duel.velky.th .ap{font-weight:400!important;color:var(--mute)!important;font-size:14px!important}
+.duel.velky.ta .bar .h,.duel.velky.th .bar .a{background:var(--line2)!important}
+/* podstránky po kritice v9 */
+.souhrn .pruh i{background:var(--body)!important;box-shadow:none!important}
+.r.zap .cas,.r.zap .cas .num{color:var(--text)!important}
+.r.zap .cas small,.r.zap .cas span:not(.num){color:var(--mute)!important}
+.r.pr.po .v b.num.ok,.r.pr .v b.num.ok{color:var(--text)!important}
+.r.pr.po .v b.num.ko{color:var(--mute)!important}
+.skup .r.po.hranice{border-top:1px dashed var(--line2)!important}
+.skup .r.pr.top3 .pr-n{color:var(--mute)!important}
+.r.pr.top3 .mb i{background:var(--body)!important}
+.pr-posun.nahoru{color:var(--sub)!important;background:transparent!important}
+.pr-posun.dolu{background:transparent!important}
+.kg-z{color:var(--sub)!important;font-weight:500!important}
+.kg~.kg .lock .go{color:var(--sub)!important;font-weight:500!important}
+.priklad>div{background:var(--surf)!important;border-color:var(--line)!important}
+.priklad>div b{font-size:24px!important}
+.priklad>.ok b{color:var(--text)!important}
+@media (max-width:719px){.priklad{grid-template-columns:1fr!important}}
+@media (max-width:719px){.r.pr .h,.r.pr .t>.h{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
+/* zápas na malém telefonu: tabule nižší, karta tipu celá vidět */
+@media (max-width:719px) and (max-height:700px){
+  .tabule{padding:12px!important;gap:8px;margin:8px 0 12px}
+  .tb-t .znak{width:34px!important;height:38px!important}
+  .tb-t span{display:none}
+  .tb-s b{font-size:32px}
+  .tb-s span{margin-top:4px}
+  .tabule~.hero .hero-pata,.res-r~.hero .hero-pata{display:none}
+}
+
+/* ===== web-gen-v7.6b: kritika v9, 2. kolo ===== */
+/* řádek zápasu na tabletu a počítači jako mřížka: čas | zápas | stav (DESIGN.md 6.2) */
+@media (min-width:720px){
+  .list>.m{display:grid!important;grid-template-columns:88px minmax(0,1fr) 150px!important;grid-template-areas:"t d s"!important;column-gap:16px!important;align-items:center!important;min-height:60px!important;padding:10px 16px!important}
+  .list>.m>.t{grid-area:t!important;font-size:14px!important;font-weight:500!important;color:var(--mute)!important;white-space:nowrap;margin:0!important}
+  .list>.m>.duel{grid-area:d!important;margin:0!important}
+  .list>.m>span:not(.t):not(.duel):not(.x){grid-area:s!important;justify-self:end;text-align:right;font-size:14px!important;font-weight:500!important;white-space:nowrap;margin:0!important}
+  .list>.m:has(.pod){padding-bottom:30px!important}
+  .list>.m .duel .pod{top:calc(100% + 2px)}
+}
+/* mobil: čas v každém řádku */
+.list>.m.stejny-cas>.t{display:block!important}
+/* malý erb u jména týmu = plochý štít */
+.duel .sw{display:inline-block;width:18px!important;height:20px!important;border-radius:0!important;background:var(--c)!important;clip-path:polygon(50% 0,100% 13%,100% 56%,50% 100%,0 56%,0 13%);box-shadow:none!important;vertical-align:-4px}
+.duel.velky .sw{width:22px!important;height:25px!important}
+/* konec stránky: před patičkou 48 px, patička bez panelu i na mobilu */
+main{padding-bottom:0!important}
+main>.wrap{padding-bottom:0!important}
+.f-odkazy{border:0!important;background:none!important;padding:0!important;box-shadow:none!important}
+/* Kdo chytá: bez teček, legendy-pilulek a pruhu, který jen opakuje číslo */
+.r .g .tecka{display:none!important}
+.souhrn.led .pruh,.souhrn.led .stitky{display:none!important}
+.r.zap .cas .num{font-weight:600!important}
+/* výsledky: kurz v řádku nezalomit, týdny zarovnané vpravo */
+.skup .r .s{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tydny .tyd-c span{align-items:flex-end;text-align:right}
+/* tabulka: max. 2 tloušťky v řádku, na počítači nižší řádky */
+.tab td b,.tab td strong{font-weight:600!important}
+@media (min-width:720px){.tab tbody tr td{padding-top:10px!important;padding-bottom:10px!important}}
+/* power ranking: jméno se neusekne natvrdo, šipka 13 px */
+.r.pr .h{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pr-posun{font-size:13px!important;font-weight:500!important;padding:0!important}
+/* předchozí / další zápas: řádek s odkazem, ne krabice */
+.zap-nav{gap:8px!important}
+.zap-nav a{border:0!important;padding:0!important;min-height:44px}
+.zap-nav a span{color:var(--ice)!important;font-weight:600}
+/* Jak to funguje: faktory jako obyčejný seznam s linkou, bez čísel v kroužcích a spojnice */
+.kroky .cis,.osa .cis{display:none!important}
+.kroky::before,.kroky li::before,.osa::before,.osa li::before{display:none!important}
+.kroky li+li{border-top:1px solid var(--line)}
+/* FAQ: řádek 56 px */
+.faq summary{min-height:56px}
+@media (min-width:720px){.list>.m .duel,.list>.m .duel .an,.list>.m .duel .hn{overflow:visible!important}}
+.legenda-t{margin:8px 0 0;font-size:13px;color:var(--mute)}
+.kg .kg-cta{display:flex!important;width:100%;min-height:48px;margin-top:12px;border-radius:999px;font-weight:600}
+@media (min-width:720px){.kg .kg-cta{display:inline-flex!important;width:auto;padding:0 28px}}
+.kg~.kg .lock .go{color:var(--ice)!important;font-weight:600!important}
+.lock .ico{margin-left:0!important}
+/* mapa střel: čísla a pruh xG neutrálně, hřiště plné, góly blíž ke jménu */
+.mp-xg b.num{color:var(--text)!important}
+.mp-led{fill:var(--surf)!important}
+.mp{background:var(--surf)!important;background-image:none!important}
+.mp-goly{max-width:480px}
+/* Jak to funguje: faktory jako seznam v panelu s linkou (oprava po skrytí čísel – sloupec 36 px zůstal) */
+.osa{background:var(--surf);border:1px solid var(--line);border-radius:16px;padding:0 16px!important}
+.osa li{display:block!important;padding:14px 0!important}
+.osa li+li{border-top:1px solid var(--line)}
+.osa .t{padding-top:0!important}
+.osa .t b{font-size:16px!important;font-weight:600}
+.osa .t span{font-size:14px!important}
+/* tablet: řádek zápasu ve dvou patrech (čas + zápas, pod tím stav), nic se nepřekrývá */
+.list>.m>.duel{justify-content:flex-start!important;min-width:0}
+@media (min-width:720px) and (max-width:999px){
+  .list>.m{grid-template-columns:72px minmax(0,1fr)!important;grid-template-areas:"t d" ". s"!important;row-gap:4px!important}
+  .list>.m>span:not(.t):not(.duel):not(.x){justify-self:start!important;text-align:left!important}
+}
+/* cena pod hlavním tlačítkem */
+.cta-pozn{margin:8px 0 0;font-size:13px;color:var(--mute)}
+/* otazník u brankáře v kartě: klikací plocha 44 px (rozhodnutí Petra, kritik chce 44 px) */
+.hero .gq{position:relative}
+.hero .gq::after{content:"";position:absolute;inset:-12px}
+/* stránka zápasu: probíhající zápas – „Hraje se“ uprostřed tabule menším písmem */
+.tb-s b:not(.num),.tb-s b.num:has(+span){}
+.tb-s b.zive{font-size:24px!important;color:var(--text)}
+/* úvod na počítači: oba sloupce začínají na stejné hraně; v kartě bez díry mezi vysvětlením a odkazem */
+@media (min-width:1000px){.dva-sl .hl-sl>.hero:first-child,.dva-sl .hl-sl>.hero{margin-top:0!important}.bok>*:first-child{margin-top:0!important}}
+@media (min-width:720px){.hero>.duel{margin-block:16px 0!important}}
+/* výsledky: text pod velkými čísly tichý */
+.vysl-s .dve-c .velke span{font-weight:400!important;color:var(--sub)!important}
+/* tabulka: forma – obě písmena stejná pilulka */
+.tab .forma i.ko{background:var(--surf2)!important}
+/* stránka zápasu: odkaz Předchozí/Další zápas jen pro přejetí prstem (je v seznamu Další zápasy) */
+.zap-nav{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+/* tým: pět čísel v jednom panelu s oddělovači, ne krabičky */
+.stat5{gap:0!important;background:var(--surf)!important;border:1px solid var(--line)!important;border-radius:16px;overflow:hidden}
+.stat5>div{border:0!important;border-radius:0!important;background:none!important}
+.stat5>div+div{border-left:1px solid var(--line)!important}
+@media (max-width:719px) and (max-height:800px){.hero>.cta-pozn{display:none}}
