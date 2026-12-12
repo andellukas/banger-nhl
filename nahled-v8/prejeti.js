@@ -71,6 +71,7 @@
     var k = [].filter.call(document.querySelectorAll('main .hk'), function (e) { return e.offsetParent; })[0]; if (!k) return;   // v8-3.5: viditelná karta (i záložka Góly)   // v8-3.2: úvodní stránku dorovnává její vlastní skript (karta .tip.roztazena) – dvě dorovnání se rvala a karta se rozbila (Lukáš 11:46)
     var hk = k.classList.contains('hk');
     k.style.marginBottom = ''; k.style.minHeight = ''; k.style.marginTop = '';
+    var hv0 = k.querySelector('.hk-v, .hk-stat b'); if (hv0) { hv0.style.fontSize = ''; hv0.style.whiteSpace = ''; }
     var mt0 = parseFloat(getComputedStyle(k).marginTop) || 0;
     if (innerWidth >= 720 || scrollY > 40) return;
     var vh = innerHeight, celkem = 0, h0 = k.offsetHeight;   // v8-2.1: polovina místa do karty (rozdělí se mezi bloky), polovina pod kartu
@@ -78,7 +79,10 @@
       var d = krok(k, vh); if (d <= 0.5) return;
       if (celkem + d > 200) { k.style.marginBottom = ''; k.style.minHeight = ''; k.style.marginTop = ''; return; }
       celkem += d;
-      if (hk) { k.style.minHeight = (h0 + celkem) + 'px'; }   // v8-3.5 kritik: celé místo do karty, žádný prázdný pás pod ní
+      if (hk) { k.style.minHeight = (h0 + celkem) + 'px';   // v8-3.5 kritik: celé místo do karty, žádný prázdný pás pod ní
+        var hv = k.querySelector('.hk-v, .hk-stat b');   // v8-4.1 kritik 8: část místa dostane velké číslo (větší), ne prázdné mezery
+        if (hv) { if (!hv.dataset.fs) hv.dataset.fs = parseFloat(getComputedStyle(hv).fontSize); var fz = +hv.dataset.fs + Math.min(18, celkem / 5); hv.style.fontSize = fz + 'px'; hv.style.whiteSpace = 'nowrap';
+          while (fz > +hv.dataset.fs && hv.scrollWidth > hv.clientWidth + 1) { fz -= 2; hv.style.fontSize = fz + 'px'; } } }   // nesmí přetéct ze šířky
       else { k.style.marginTop = (mt0 + celkem / 2) + 'px'; k.style.marginBottom = (celkem / 2) + 'px'; }   // karta Tip dne: půlka nad, půlka pod
     }
   }

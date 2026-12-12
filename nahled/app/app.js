@@ -4,7 +4,8 @@
 // Data: /data/dnes.json (generátor), účet a kredity: /api/*.php (server-v0.3).
 // Všechna data se vkládají přes textContent, nikdy jako HTML.
 'use strict';
-const VERZE = 'app-v1.02';   // app-v1.02: kritik 8 (řádky Výsledků zkratkami, bez dvojího „malý vzorek“)
+const VERZE = 'app-v1.03';   // app-v1.03: velké číslo místo děr v kartě Výsledků
+// app-v1.02:   // app-v1.02: kritik 8 (řádky Výsledků zkratkami, bez dvojího „malý vzorek“)
 // app-v1.01:   // app-v1.01: přepínač Vítěz / Góly ve Výsledcích
 // app-v1.00:   // app-v1.00: kritik 7 (4. pád, garance, Účet)
 // app-v0.99:   // app-v0.99: box Tipu dne se nenafukuje (kritik 6)
@@ -835,7 +836,7 @@ function dorovnejVysledky() {
   if (!box) return;
   const k = box.children[0], n = box.children[1], d2 = box.children[2];
   if (!k) return;
-  k.style.minHeight = ''; [...box.children].forEach((e) => e.style.removeProperty('margin-top'));
+  k.style.minHeight = ''; [...box.children].forEach((e) => e.style.removeProperty('margin-top')); const hv0 = k.querySelector('.hk8-v'); if (hv0) { hv0.style.fontSize = ''; hv0.style.whiteSpace = ''; }
   const v = document.querySelector('#v-vysledky');
   if (!window.matchMedia('(max-width:719px)').matches || (v && v.hidden) || window.scrollY > 40 || !n || !d2) return;
   const lis = document.querySelector('.tabbar'), dno = lis && getComputedStyle(lis).display !== 'none' ? lis.getBoundingClientRect().top : innerHeight;
@@ -844,6 +845,8 @@ function dorovnejVysledky() {
   if (!(nt >= dno || db <= dno - 4) && d <= 240) {
     const h = k.getBoundingClientRect().height;
     k.style.minHeight = (h + d) + 'px';   // app-v0.98 kritik 6: celé místo do karty, žádná díra pod ní
+    const hv = k.querySelector('.hk8-v'); if (hv) { const f0 = parseFloat(getComputedStyle(hv).fontSize); let fz = f0 + Math.min(18, d / 5); hv.style.fontSize = fz + 'px'; hv.style.whiteSpace = 'nowrap';   // app-v1.03: místo dostane velké číslo, ne díry
+      while (fz > f0 && hv.scrollWidth > hv.clientWidth + 1) { fz -= 2; hv.style.fontSize = fz + 'px'; } }
     const n0 = n.getBoundingClientRect().top; n.style.setProperty('margin-top', ((parseFloat(getComputedStyle(n).marginTop) || 0) + (dno + 12 - n0)) + 'px', 'important');
   }   // okraje se slévají → posun dát nadpisu
   // app-v1.01: blok, který jen vykukuje nad lištou (do 60 px), jde celý pod ni
