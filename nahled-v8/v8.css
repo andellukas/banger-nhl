@@ -287,3 +287,14 @@ main{touch-action:pan-y pinch-zoom}   /* v8-1.1: vodorovný tah prstem patří p
 .fk2{background:var(--k);border-radius:var(--r);padding:14px 16px}
 .fk2 b{display:block;font-size:15px;font-weight:700}
 .fk2 small{display:block;margin-top:2px;font-size:13px;color:var(--s);line-height:1.35}
+
+/* v8-1.8: druhé kolo kritika */
+.rz.tipr::after{display:none}
+.rz .st b.skr{display:block;font-size:17px;font-weight:800;color:var(--t);letter-spacing:-.01em}
+.rz .st small.m{color:var(--m)}
+.rz .a b small,.rz .h b small{font-size:13px;font-weight:700;color:var(--m);margin-left:1px}
+.vr-t em.chy.m,.bj em.m{color:var(--m)}
+.stt{display:inline-block;vertical-align:4px;margin-left:6px;padding:2px 8px;border-radius:6px;background:var(--k2);font-size:13px;font-weight:600;letter-spacing:0;color:var(--s)}
+.spark{height:44px}
+.spark-p{display:flex;justify-content:space-between;margin-top:4px;font-size:13px;color:var(--m)}
+.zal{gap:18px}

@@ -2,7 +2,7 @@
 (function () {
   /* v8-1.1: aktivní záložka vždy celá vidět (lišta se posune) */
   var ak = document.querySelector('.zal [aria-current]');
-  if (ak) { var l = ak.parentNode; if (ak.offsetLeft + ak.offsetWidth > l.clientWidth) l.scrollLeft = ak.offsetLeft + ak.offsetWidth - l.clientWidth + 16; }
+  if (ak) { var l = ak.parentNode, pr = ak.offsetLeft + ak.offsetWidth - l.clientWidth; if (pr > 1) l.scrollLeft = pr + 4; }   // v8-1.8: posunout jen o tolik, kolik chybí
   if (!('ontouchstart' in window) && !(navigator.maxTouchPoints > 0)) return;
   var odkazy = [].slice.call(document.querySelectorAll('.zal a'));
   var ted = odkazy.findIndex(function (a) { return a.getAttribute('aria-current') === 'page'; });
