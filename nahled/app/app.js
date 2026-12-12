@@ -4,7 +4,8 @@
 // Data: /data/dnes.json (generátor), účet a kredity: /api/*.php (server-v0.3).
 // Všechna data se vkládají přes textContent, nikdy jako HTML.
 'use strict';
-const VERZE = 'app-v1.04';   // app-v1.04: karty podle obsahu (kritik 9)
+const VERZE = 'app-v1.05';   // app-v1.05: nadpis nezůstane sám u lišty, velké posuny ne (kritik 10)
+// app-v1.04:   // app-v1.04: karty podle obsahu (kritik 9)
 // app-v1.03:   // app-v1.03: velké číslo místo děr v kartě Výsledků
 // app-v1.02:   // app-v1.02: kritik 8 (řádky Výsledků zkratkami, bez dvojího „malý vzorek“)
 // app-v1.01:   // app-v1.01: přepínač Vítěz / Góly ve Výsledcích
@@ -843,7 +844,7 @@ function dorovnejVysledky() {
   const lis = document.querySelector('.tabbar'), dno = lis && getComputedStyle(lis).display !== 'none' ? lis.getBoundingClientRect().top : innerHeight;
   const nt = n.getBoundingClientRect().top, db = d2.getBoundingClientRect().bottom;
   // app-v1.01: blok, který jen vykukuje nad lištou (do 60 px), jde celý pod ni
-  for (const e of box.children) { const r = e.getBoundingClientRect(); if (r.top < dno && r.bottom > dno && e !== k) { e.style.setProperty('margin-top', ((parseFloat(getComputedStyle(e).marginTop) || 0) + dno - r.top + 12) + 'px', 'important'); break; } }   // app-v1.04: první useknutý blok celý pod lištu
+  for (const e of box.children) { const r = e.getBoundingClientRect(); if (r.top < dno && r.bottom > dno && e !== k) { const pr = e.previousElementSibling; if (pr && pr.classList.contains('sec-h') && pr !== k) { const rp = pr.getBoundingClientRect(); if (dno - rp.top <= 120) { pr.style.setProperty('margin-top', ((parseFloat(getComputedStyle(pr).marginTop) || 0) + dno - rp.top + 12) + 'px', 'important'); } break; } if (dno - r.top > 120) break; e.style.setProperty('margin-top', ((parseFloat(getComputedStyle(e).marginTop) || 0) + dno - r.top + 12) + 'px', 'important'); break; } }   // app-v1.04: první useknutý blok celý pod lištu
 }
 window.addEventListener('resize', () => { clearTimeout(dorovnejVysledky.t); dorovnejVysledky.t = setTimeout(dorovnejVysledky, 150); });
 

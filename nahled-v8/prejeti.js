@@ -80,10 +80,11 @@
     var vh = innerHeight, celkem = 0, h0 = k.offsetHeight;   // v8-2.1: polovina místa do karty (rozdělí se mezi bloky), polovina pod kartu
     for (var i = 0; i < 4; i++) {
       var d = krok(k, vh); if (d <= 0.5) return;
-      if (celkem + d > 200) { k.style.marginBottom = ''; k.style.minHeight = ''; k.style.marginTop = ''; return; }
+      if (celkem + d > 72) {   // v8-4.3: víc než 72 px díra, raději nic k.style.marginBottom = ''; k.style.minHeight = ''; k.style.marginTop = ''; return; }
       celkem += d;
       var rz = krok.rez, cil = null;
       if (hk && rz) { cil = rz.classList.contains('sek-h') ? rz.parentElement : (rz.matches('.gar-k, .blok-s, .karta') ? rz : null); }
+      if (cil && d > 72) return;   // v8-4.3 kritik 10: velký posun dělal díru uprostřed stránky – raději nechat
       if (cil && cil !== k && !cil.contains(k)) { cil.style.marginTop = (parseFloat(getComputedStyle(cil).marginTop) + d + 12) + 'px'; posunute.push(cil); return; }   // v8-4.2 kritik 9: posune se jen useknutý blok, karta zůstane podle obsahu
       if (hk) { k.style.marginBottom = celkem + 'px'; }
       else { k.style.marginTop = (mt0 + celkem / 2) + 'px'; k.style.marginBottom = (celkem / 2) + 'px'; }   // karta Tip dne: půlka nad, půlka pod
