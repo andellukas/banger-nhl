@@ -2,7 +2,8 @@
 (function () {
   /* v8-1.1: aktivní záložka vždy celá vidět (lišta se posune) */
   var ak = document.querySelector('.zal [aria-current]');
-  if (ak) { var l = ak.parentNode, pr = ak.offsetLeft + ak.offsetWidth - l.clientWidth; if (pr > 1) l.scrollLeft = pr + 4; }   // v8-1.8: posunout jen o tolik, kolik chybí
+  if (ak) { var l = ak.parentNode, pr = ak.offsetLeft + ak.offsetWidth - l.clientWidth; if (pr > 1) l.scrollLeft = pr + 4;
+    var od = function () { l.classList.toggle('od', l.scrollLeft > 2); }; od(); l.addEventListener('scroll', od, { passive: true }); }   // v8-2.1: levé ztmavení jen po posunutí lišty   // v8-1.8: posunout jen o tolik, kolik chybí
   if (!('ontouchstart' in window) && !(navigator.maxTouchPoints > 0)) return;
   var odkazy = [].slice.call(document.querySelectorAll('.zal a'));
   var ted = odkazy.findIndex(function (a) { return a.getAttribute('aria-current') === 'page'; });
@@ -68,13 +69,13 @@
   }
   function fit() {
     var k = document.querySelector('main .hk'); if (!k) return;
-    k.style.minHeight = '';
+    k.style.marginBottom = ''; k.style.minHeight = '';
     if (innerWidth >= 720 || scrollY > 40) return;
-    var vh = innerHeight, celkem = 0, h0 = k.offsetHeight;
+    var vh = innerHeight, celkem = 0, h0 = k.offsetHeight;   // v8-2.1: polovina místa do karty (rozdělí se mezi bloky), polovina pod kartu
     for (var i = 0; i < 4; i++) {
       var d = krok(k, vh); if (d <= 0.5) return;
-      if (celkem + d > 150) { k.style.minHeight = ''; return; }
-      celkem += d; k.style.minHeight = (h0 + celkem) + 'px';
+      if (celkem + d > 160) { k.style.marginBottom = ''; k.style.minHeight = ''; return; }
+      celkem += d; k.style.minHeight = (h0 + celkem / 2) + 'px'; k.style.marginBottom = (celkem / 2) + 'px';
     }
   }
   addEventListener('load', fit); addEventListener('resize', fit); if (document.fonts) document.fonts.ready.then(fit);
