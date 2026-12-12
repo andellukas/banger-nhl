@@ -27,11 +27,13 @@
     var dalsi = document.querySelector('main .legenda');
     if (dalsi) dalsi.style.marginTop = '';
     // web-gen-v7.6: malý telefon – když se karta i s větou pod nadpisem a cenou nevejde, nejdřív schovat větu, pak cenu (Tip dne musí být celý)
-    [].slice.call(document.querySelectorAll('main .lead-p, main .hero>.cta-pozn, main .hero .cz-l')).forEach(function (e) { e.classList.remove('skryt'); });
+    [].slice.call(document.querySelectorAll('main .lead-p, main .hero>.cta-pozn, main .hero .cz-l, main .hero .why-1')).forEach(function (e) { e.classList.remove('skryt'); });
     if (mobil() && hero) {
       // web-gen-v7.9: cena pod tlačítkem zůstává vždy (DESIGN 8b); když se karta nevejde, nejdřív zmizí řádek Čechů, pak věta pod nadpisem
       var lp = document.querySelector('main .lead-p'), cx = document.querySelector('main .hero .cz-l');
       if (cx && hero.getBoundingClientRect().bottom > window.innerHeight - 4) cx.classList.add('skryt');
+      var w1 = document.querySelector('main .hero .why-1');   // web-gen-v8.3: pak první věta vysvětlení (kurz a příklad zůstanou)
+      if (w1 && hero.getBoundingClientRect().bottom > window.innerHeight - 4) w1.classList.add('skryt');
       if (lp && hero.getBoundingClientRect().bottom > window.innerHeight - 4) lp.classList.add('skryt');
       lead = [].slice.call(document.querySelectorAll('main .lead-p, main .lead-h')).filter(function (e) { return e.getClientRects().length; }).pop();
     }

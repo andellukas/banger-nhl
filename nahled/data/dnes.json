@@ -1,6 +1,6 @@
 {
  "model": "CORE 4.3 SE v2.5",
- "vytvoreno": "2026-12-12T02:22:43Z",
+ "vytvoreno": "2026-12-12T03:22:16Z",
  "tipDne": 2026020524,
  "tipyZamcene": false,
  "aktualizace": "2026-12-11T23:43:55Z",
@@ -214,7 +214,7 @@
    "awayName": "Los Angeles Kings",
    "slug": "2026-12-11-los-angeles-san-jose",
    "hasGoals": true,
-   "cas": "v noci 4:00",
+   "cas": "Hraje se",
    "kdy": "v noci na sobotu 4:00",
    "fav": "LAK",
    "favShort": "Los Angeles",

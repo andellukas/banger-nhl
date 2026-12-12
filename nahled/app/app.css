@@ -485,3 +485,4 @@ html body .vc-h h2.vc-nadpis.k{font-size:20px!important;font-weight:700!importan
 #v-zapasy .lead-p{margin-bottom:0}
 #v-zapasy #hero{margin-top:24px!important}
 @media (max-width:719px) and (max-height:700px){#v-zapasy #hero{margin-top:16px!important}}
+#hero .why-1.skryt,#podnadpis.skryt{display:none!important}

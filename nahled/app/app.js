@@ -4,7 +4,7 @@
 // Data: /data/dnes.json (generátor), účet a kredity: /api/*.php (server-v0.3).
 // Všechna data se vkládají přes textContent, nikdy jako HTML.
 'use strict';
-const VERZE = 'app-v0.73';   // app-v0.70: vzhled v7 (web/DESIGN.md 1.1) + rytmus mezer první obrazovky (MEZ_MAX 24, zbytek do výšky boxu)
+const VERZE = 'app-v0.74';   // app-v0.70: vzhled v7 (web/DESIGN.md 1.1) + rytmus mezer první obrazovky (MEZ_MAX 24, zbytek do výšky boxu)
 const PRAHA = 'Europe/Prague';
 const $ = (s) => document.querySelector(s);
 const st = { historie: [], data: null, ja: null, nabidka: [], baliky: {}, produkty: [], platbyZapnute: false, uvitaci: 3, rezim: 'register', cil: null, zvyrazni: null, den: null, zpet: null, nakup: null };
@@ -107,6 +107,9 @@ function dorovnejObrazovku() {
   if (obal) obal.style.paddingTop = '';
   if (!window.matchMedia('(max-width:719px)').matches || !hero || window.scrollY > 40 || $('#v-zapasy').hidden) return;
   const lis = document.querySelector('.tabbar'), dno = lis && getComputedStyle(lis).display !== 'none' ? lis.getBoundingClientRect().top : innerHeight;
+  // app-v0.74 (Lukáš 12. 12. 4:15: karta se na mobilu nevešla): když karta přetéká přes lištu, schová se první věta vysvětlení, pak podnadpis
+  ['#hero .why-1', '#podnadpis'].forEach((q) => { const e = document.querySelector(q); if (e) e.classList.remove('skryt'); });
+  ['#hero .why-1', '#podnadpis'].forEach((q) => { const e = document.querySelector(q); if (e && hero.getBoundingClientRect().bottom > dno - 4) e.classList.add('skryt'); });
   const r = (e) => e.getBoundingClientRect(), cs = (e, k) => parseFloat(getComputedStyle(e)[k]) || 0;
   // Včera se nevejde celé → celé až pod lištu a místo se rozdělí jen mezi nadpis a box (žádná prázdná plocha pod boxem)
   const vejde = vcera && r(vcera).bottom <= dno - 8, konec = vejde ? vcera : hero;
@@ -327,7 +330,7 @@ function hero(z, jeTip, goly) {   // app-v0.12: stejný Tip dne jako web (web-ge
   s.appendChild(duel(z, true));
   if (jeTip) {
     const tn = kratce(z, t);   // app-v0.70: stejný text jako web (web-gen-v7.6)
-    const w = el('p', 'why', (p < 0.5 ? `${tn} vyhraje skoro polovinu takových zápasů (${pct(p)}), ale sázkovka za výhru vyplácí víc, než odpovídá šanci. ` : `${tn} vyhraje se šancí ${pct(p)}, sázkovky to podceňují. `) + 'Vyplatí se od kurzu ');   // app-v0.30: kratší, jako web-gen-v3.2
+    const w = el('p', 'why'); w.appendChild(el('span', 'why-1', p < 0.5 ? 'Sázkovka za výhru vyplácí víc, než odpovídá šanci. ' : 'Sázkovky šanci podceňují. ')); w.append('Vyplatí se od kurzu ');   // app-v0.74: kratší, první věta se na malém displeji schová   // app-v0.30: kratší, jako web-gen-v3.2
     w.appendChild(el('b', 'num', kurz(z.vyplatiOd))); w.append(` (100\u00a0Kč → ${Math.round(z.vyplatiOd * 100)}\u00a0Kč).`); s.appendChild(w);
   }
   const ch = cesi(z); if (ch.childNodes.length) { const f = el('p', 'x'); f.appendChild(ch); s.appendChild(f); }
