@@ -529,3 +529,22 @@ select,input,textarea{background-color:var(--card)!important;border:1px solid va
 .list .m+.m,.m+.m{border-top:1px solid var(--line)!important}
 .m.s-tipem::before,.m.s-tipem::after{display:none!important}
 @media (max-width:380px){.hero h2.hl{font-size:22px}}
+/* app-v0.81: řádek zápasu jako web v8 (.rz) */
+.m.m8{padding:0!important;background:transparent!important;border:0!important}
+.m.m8>.t,.m.m8>.tip,.m.m8>.ok,.m.m8>.ko,.m.m8>.duel-a,.m.m8>.muj-stitek,.m.m8>.mt,.m.m8>.mk,.m.m8>.mp{display:none!important}
+.rz8{display:grid;grid-template-columns:1fr 104px 1fr;align-items:center;min-height:56px;padding:0 16px}
+.rz8 .a,.rz8 .h{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;min-width:0;color:var(--text)}
+.rz8 .h{justify-content:flex-end}
+.rz8 b{font-size:17px;font-weight:800;letter-spacing:-.02em;color:var(--mute)}
+.rz8 b small{font-size:13px;font-weight:700;color:var(--mute);margin-left:1px}
+.rz8 b.hi{color:var(--text)}.rz8 b.tp{color:var(--tip)}.rz8 b.tp small{color:var(--tip)}
+.rz8 .st{text-align:center;font-size:13px;font-weight:600;color:var(--sub);line-height:1.25}
+.rz8 .st small{display:block;font-size:13px;font-weight:500;color:var(--mute)}
+.rz8 .st small.tipm,.rz8 .st small.ok{color:var(--tip)}.rz8 .st small.ko{color:var(--red)}
+.rz8 .st b.skr{display:block;font-size:17px;color:var(--text)}
+.m.m8.muj .rz8 .a,.m.m8.muj .rz8 .h{color:var(--text)}
+.m.m8{display:block!important;grid-template-columns:none!important;min-height:0!important}
+.m.m8::before,.m.m8::after{display:none!important;content:none!important}
+.m.m8.stejny-cas .rz8 .st{color:var(--sub)}
+.list .m.m8{border-left:0!important;box-shadow:none!important}
+.list>.m.m8>.t,.list>.m.m8.stejny-cas>.t{display:none!important}.list>.m.m8.stejny-cas{padding-top:0!important}

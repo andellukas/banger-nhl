@@ -4,7 +4,8 @@
 // Data: /data/dnes.json (generátor), účet a kredity: /api/*.php (server-v0.3).
 // Všechna data se vkládají přes textContent, nikdy jako HTML.
 'use strict';
-const VERZE = 'app-v0.80';   // app-v0.80: vzhled v8 (Inter, barvy webu v8, prémiové erby F, tabule v Tipu dne)
+const VERZE = 'app-v0.81';   // app-v0.81: řádky zápasů jako na webu v8
+// app-v0.80:   // app-v0.80: vzhled v8 (Inter, barvy webu v8, prémiové erby F, tabule v Tipu dne)
 // app-v0.76:   // app-v0.76: nákup jen na webu – v nainstalované aplikaci (a v budoucí verzi pro obchody, ?obchod) se jen přihlašuje (Lukáš 12. 12. 8:45)
 const V_APLIKACI = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true || new URLSearchParams(location.search).has('obchod');
 const PRO_OBCHOD = new URLSearchParams(location.search).has('obchod');   // verze pro Google Play / App Store: bez odkazu na placení
@@ -415,11 +416,20 @@ function karta(z, goly) {
   const g = golyRadek(z, goly, z.slug === st.zvyrazni || z.slug === st.golyCil); if (g) k.appendChild(g);
   let hb0 = null; if (z.slug === st.zvyrazni || z.slug === st.hlidatCil) { hb0 = hlidejTlacitko(z); if (hb0) k.appendChild(hb0); }   // app-v0.23   // app-v0.21: u zápasu, ze kterého člověk přišel odemknout góly, zámek vždy
   if (!g && !hb0) {   // app-v0.73 (kritika R10, DESIGN 6.2): na mobilu jeden řádek 52 px jako na webu – čas | erb ZKR – ZKR erb | stav
-    const fav = z.pHome >= 0.5 ? z.home : z.away, kdo = t || fav, pk = kdo === z.home ? z.pHome : 1 - z.pHome;
-    k.appendChild(el('span', 'mt num', hot ? `Konec ${z.awayScore}:${z.homeScore}` : hraje(z) ? 'Hraje se' : String(z.cas || '').replace(/^(v noci|ráno) /, '')));
-    const mk = el('a', 'mk'); mk.href = z.url; mk.appendChild(znakEl(z.away)); mk.appendChild(el('span', '', `${z.away} – ${z.home}`)); mk.appendChild(znakEl(z.home)); k.appendChild(mk);
-    if (hot) { const vit = z.homeWin ? z.home : z.away; k.appendChild(el('span', 'mp' + (t ? (vit === t ? ' ok' : ' ko') : ''), t ? (vit === t ? 'Tip vyšel' : 'Tip nevyšel') : `Favorit ${vit === fav ? 'vyhrál' : 'prohrál'}`)); }
-    else k.appendChild(el('span', 'mp' + (t ? ' tipm' : ''), `${t ? 'Tip ' : ''}${kdo} ${pct(pk)}`));
+    // app-v0.81: řádek jako na webu v8 – hosté (erb, zkratka, šance) | čas nebo skóre (+ tip) | (šance, zkratka, erb) domácí
+    const pa = 1 - z.pHome, ph = z.pHome;
+    const cl = (tm, p, q) => (t === tm ? 'tp' : p >= q ? 'hi' : '');
+    const r = el('a', 'rz8'); r.href = z.url;
+    const A = el('span', 'a'); A.appendChild(znakEl(z.away)); A.appendChild(el('span', '', z.away));
+    const H = el('span', 'h');
+    if (!hot) { const ba = el('b', 'num ' + cl(z.away, pa, ph), String(Math.round(pa * 100))); ba.appendChild(el('small', '', '%')); A.appendChild(ba);
+      const bh = el('b', 'num ' + cl(z.home, ph, pa), String(Math.round(ph * 100))); bh.appendChild(el('small', '', '%')); H.appendChild(bh); }
+    H.appendChild(el('span', '', z.home)); H.appendChild(znakEl(z.home));
+    const S = el('span', 'st');
+    if (hot) { S.appendChild(el('b', 'num skr', `${z.awayScore}:${z.homeScore}`)); const vit = z.homeWin ? z.home : z.away;
+      S.appendChild(el('small', t ? (vit === t ? 'ok' : 'ko') : 'm', t ? (vit === t ? 'tip vyšel' : 'tip nevyšel') : 'Konec')); }
+    else { S.append(hraje(z) ? 'Hraje se' : String(z.cas || '').replace(/^(v noci|ráno) /, '')); if (t) S.appendChild(el('small', 'tipm', `tip ${t}`)); }
+    r.appendChild(A); r.appendChild(S); r.appendChild(H); k.appendChild(r); k.classList.add('m8');
   }
   return k;
 }
