@@ -117,4 +117,5 @@ jobs:
           target=$([ "$window" = 1 ] && echo 60 || echo 300)
           elapsed=$(( $(date +%s) - ${T0:-$(date +%s)} ))
           if [ "$elapsed" -lt "$target" ]; then sleep $((target - elapsed)); fi
-          gh workflow run live.yml --ref main --repo "$GITHUB_REPOSITORY"
+          # live-v1.1 (12. 12. 2026): GitHub občas vrátí chybu 500 a řetěz se zastavil (11. 12. 22:55 – 1:41) – 5 pokusů
+          for i in 1 2 3 4 5; do gh workflow run live.yml --ref main --repo "$GITHUB_REPOSITORY" && exit 0; sleep $((i * 10)); done; exit 1

@@ -113,4 +113,4 @@ jobs:
           if [ "$h" -ge 15 ] || [ "$h" -le 4 ]; then target=900; else target=3600; fi
           elapsed=$(( $(date +%s) - ${T0:-$(date +%s)} ))
           if [ "$elapsed" -lt "$target" ]; then sleep $((target - elapsed)); fi
-          gh workflow run shadow.yml --ref main --repo "$GITHUB_REPOSITORY" -f mode=auto
+          for i in 1 2 3 4 5; do gh workflow run shadow.yml --ref main --repo "$GITHUB_REPOSITORY" -f mode=auto && exit 0; sleep $((i * 10)); done; exit 1   # 5 pokusů (GitHub občas 500)
