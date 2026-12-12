@@ -4,7 +4,7 @@
 // Data: /data/dnes.json (generátor), účet a kredity: /api/*.php (server-v0.3).
 // Všechna data se vkládají přes textContent, nikdy jako HTML.
 'use strict';
-const VERZE = 'app-v0.74';   // app-v0.70: vzhled v7 (web/DESIGN.md 1.1) + rytmus mezer první obrazovky (MEZ_MAX 24, zbytek do výšky boxu)
+const VERZE = 'app-v0.75';   // app-v0.70: vzhled v7 (web/DESIGN.md 1.1) + rytmus mezer první obrazovky (MEZ_MAX 24, zbytek do výšky boxu)
 const PRAHA = 'Europe/Prague';
 const $ = (s) => document.querySelector(s);
 const st = { historie: [], data: null, ja: null, nabidka: [], baliky: {}, produkty: [], platbyZapnute: false, uvitaci: 3, rezim: 'register', cil: null, zvyrazni: null, den: null, zpet: null, nakup: null };
@@ -172,9 +172,12 @@ window.addEventListener('resize', () => { clearTimeout(dorovnejObrazovku.t); dor
 
 // app-v0.46 (web-gen-v5.3): v seznamu zápasů ukázat čas jen u prvního zápasu, který v tu dobu začíná
 // app-v0.59: erb týmu (stejný jako web-gen-v6.0 znak())
+// app-v0.75: druhá barva pro pruh erbu – když málo kontrastuje s hlavní (pod 2:1), bílá nebo tmavá (stejně jako web-gen-v8.4)
+function lum(c) { const f = (x) => (x <= 0.03928 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4); const v = [1, 3, 5].map((i) => f(parseInt(c.slice(i, i + 2), 16) / 255)); return 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2]; }
+function barva2(t, c) { const c2 = BARVY2[t] || '#0b1d2e'; try { const [a, b] = [lum(c), lum(c2)].sort((x, y) => y - x); if ((a + 0.05) / (b + 0.05) >= 2) return c2; return lum(c) > 0.35 ? '#0b1220' : 'rgba(255,255,255,.85)'; } catch (e) { return c2; } }
 function znakEl(t) {
   const c = BARVY[t] || '#2e6f86', r = parseInt(c.slice(1, 3), 16), g = parseInt(c.slice(3, 5), 16), b = parseInt(c.slice(5, 7), 16);
-  const e = el('span', 'znak m' + ((0.299 * r + 0.587 * g + 0.114 * b) > 150 ? ' sv' : ''), t); e.style.setProperty('--c', c); e.style.setProperty('--c2', BARVY2[t] || '#0b1d2e'); e.setAttribute('aria-hidden', 'true'); return e;
+  const e = el('span', 'znak m' + ((0.299 * r + 0.587 * g + 0.114 * b) > 150 ? ' sv' : ''), t); e.style.setProperty('--c', c); e.style.setProperty('--c2', barva2(t, c)); e.setAttribute('aria-hidden', 'true'); return e;
 }
 function seskupCasy() {
   document.querySelectorAll('.list').forEach((l) => { let p = ''; l.querySelectorAll('.m').forEach((m) => { const t = m.querySelector('.t'); const x = t ? t.textContent : ''; m.classList.toggle('stejny-cas', !!x && x === p); p = x; }); });
@@ -363,7 +366,7 @@ function duel(z, velky) {
   const ph = Math.round(z.pHome * 100), hf = z.pHome >= 0.5;
   const t = tipKdo(z);
   const d = el('span', 'duel' + (velky ? ' velky' : '') + (hf ? ' hf' : ' af') + (t === z.away ? ' ta' : t === z.home ? ' th' : '')); d.style.setProperty('--w', `${100 - ph}%`);
-  const sw = (t) => { const i = el('i', 'sw'); i.style.setProperty('--c', BARVY[t] || '#4d7a90'); i.style.setProperty('--c2', BARVY2[t] || '#0b1d2e'); return i; };
+  const sw = (t) => { const i = el('i', 'sw'); i.style.setProperty('--c', BARVY[t] || '#4d7a90'); i.style.setProperty('--c2', barva2(t, BARVY[t] || '#4d7a90')); return i; };
   const an = el('span', 'an'); an.appendChild(sw(z.away)); an.append(z.awayShort); d.appendChild(an);
   // app-v0.64 (Petr 11. 12.): otazník, když brankář ještě není potvrzený a druhý brankář by šanci změnil
   const q = (b, tm) => { if (!(z.gkNepotvrzen || []).includes(tm)) return b; const a = (z.gkAlt || {})[tm]; const i = el('i', 'gq', '?'); i.title = 'Brankář nepotvrzený' + (a ? ` – když chytá ${a[0]}: ${Math.round(a[1] * 100)}\u00a0%` : ''); i.setAttribute('aria-label', 'brankář nepotvrzený'); b.appendChild(i); return b; };

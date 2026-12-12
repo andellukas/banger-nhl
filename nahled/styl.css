@@ -2021,3 +2021,28 @@ main .udaje>div>dd{margin:0!important;padding:0!important}
 @media (max-width:719px){.pruh-tip{padding-left:16px!important}}
 @media (max-width:420px){main .souhrn.vysl-s b.num{font-size:32px!important}}
 main .hero .why-1.skryt{display:none!important}
+/* ===== web-gen-v8.4: nový erb (Lukáš 12. 12. 4:16 „erby brutálně draze“; vzor ikony aplikací a avatary design systémů) =====
+   zaoblený čtverec 1:1 v barvě klubu, dole plný pruh v druhé barvě (lem dresu), tenký světlý lem 1 px, zkratka 700 */
+html body .znak,html body .sw{clip-path:none!important;-webkit-clip-path:none!important;border-radius:9px!important;
+  background:var(--c)!important;border:1px solid rgb(255 255 255/.12)!important;box-sizing:border-box!important;
+  box-shadow:inset 0 -3px 0 var(--c2,#0b1d2e)!important;display:inline-grid!important;place-items:center!important;
+  padding:0 0 3px!important;flex:none!important;color:#fff!important;-webkit-text-fill-color:#fff!important;
+  font-weight:700!important;letter-spacing:.02em!important;line-height:1!important;text-shadow:none!important;filter:none!important}
+html body .znak.sv,html body .sw.sv{color:#07121c!important;-webkit-text-fill-color:#07121c!important}
+html body .znak::before,html body .znak::after,html body .sw::before,html body .sw::after{content:none!important;display:none!important}
+/* velikosti 30 (výchozí), 48 (tabule, hlavička týmu), 24/20 (u textu, bez písmen) */
+html body .znak{width:30px!important;height:30px!important;font-size:13px!important}
+html body .tb-t .znak,html body .hrac-h>.znak{width:48px!important;height:48px!important;border-radius:14px!important;font-size:16px!important;letter-spacing:.04em!important;box-shadow:inset 0 -4px 0 var(--c2,#0b1d2e)!important;padding-bottom:4px!important}
+html body .sw{width:20px!important;height:20px!important;border-radius:6px!important;box-shadow:inset 0 -2px 0 var(--c2,#0b1d2e)!important;padding-bottom:2px!important;font-size:0!important}
+html body .duel.velky .sw{width:24px!important;height:24px!important;border-radius:7px!important}
+@media (max-width:719px){html body main .list>.m>.mk .znak,html body .ph-t .znak{width:22px!important;height:22px!important;border-radius:6px!important;box-shadow:inset 0 -2px 0 var(--c2,#0b1d2e)!important;padding-bottom:2px!important}}
+/* malé erby u textu (22–24 px): bez písmen, jméno stojí hned vedle */
+html body .ph-t .znak,html body main .list>.m>.mk .znak,html body .r.zap .g .znak,html body .kg li .znak,html body .udaje .gk .znak{font-size:13px!important;color:transparent!important;-webkit-text-fill-color:transparent!important;overflow:hidden!important;text-indent:200%!important;white-space:nowrap!important}
+html body .r.zap .g .znak,html body .kg li .znak,html body .udaje .gk .znak{width:24px!important;height:24px!important;border-radius:7px!important;box-shadow:inset 0 -2px 0 var(--c2,#0b1d2e)!important;padding-bottom:2px!important}
+.r.zap .cas b{font-size:14px!important;font-weight:500!important;color:var(--mute)!important}
+/* erb 2.1 – doladění po kritice (squircle 22 %, pruh 3/2 px, zkratka 800) */
+html body .znak{border-radius:7px!important;box-shadow:inset 0 -2px 0 var(--c2,#0b1d2e)!important;padding-bottom:2px!important;font-weight:800!important;letter-spacing:-.01em!important}
+html body .tb-t .znak,html body .hrac-h>.znak{border-radius:11px!important;box-shadow:inset 0 -3px 0 var(--c2,#0b1d2e)!important;padding-bottom:3px!important;font-size:16px!important;letter-spacing:-.02em!important}
+html body .sw,html body main .list>.m>.mk .znak,html body .ph-t .znak,html body .r.zap .g .znak,html body .kg li .znak,html body .udaje .gk .znak{border-radius:5px!important;box-shadow:inset 0 -2px 0 var(--c2,#0b1d2e)!important}
+/* v kartě tipu bez barevných čtverečků (erby jsou v tabuli nad ní) */
+html body .duel.velky .sw{display:none!important}
