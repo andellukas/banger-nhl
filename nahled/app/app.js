@@ -4,7 +4,8 @@
 // Data: /data/dnes.json (generátor), účet a kredity: /api/*.php (server-v0.3).
 // Všechna data se vkládají přes textContent, nikdy jako HTML.
 'use strict';
-const VERZE = 'app-v1.12';   // app-v1.12: Výsledky po dnech jako web (kritik 17)
+const VERZE = 'app-v1.13';   // app-v1.13: nadpisy jako web (kritik 18)
+// app-v1.12:   // app-v1.12: Výsledky po dnech jako web (kritik 17)
 // app-v1.11:   // app-v1.11: kritik 16 (góly po dnech, bez dvojího „od 6. 12.“)
 // app-v1.10:   // app-v1.10: Účet – zaškrtávátka a spodní okraj (kritik 15)
 // app-v1.09:   // app-v1.09: kritik 14 (jí/mu, zaškrtávátka 44 px, popisky jako web)
@@ -336,7 +337,7 @@ function kresli() {
     db.appendChild(p);
   }
   const dny = [...new Set(d.zapasy.map((z) => z.gameDate))];
-  $('#nadpis').textContent = dny.includes(dnes) ? 'Tipy na NHL dnes' : 'Tipy na NHL';
+  $('#nadpis').textContent = 'Tipy na NHL';   // app-v1.13: stejně jako web
   const nd = d.zapasy.filter((z) => z.gameDate === dnes).length;   // app-v0.21: stejný podnadpis jako web
   $('#podnadpis').textContent = nd ? `Dnes v noci ${nd} ${nd === 1 ? 'zápas' : nd < 5 ? 'zápasy' : 'zápasů'}, tipujeme jen výhodné.` : 'Tip dáváme jen tam, kde se sázka vyplatí.';   // app-v0.95: na 1 řádek
   // důvěra

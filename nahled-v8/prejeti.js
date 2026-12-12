@@ -57,7 +57,7 @@
 /* v8-1.9: první obrazovka podstránek končí celým řádkem (kritik bod 5) – když spodní hrana usekne řádek,
    hlavní karta (.hk) se protáhne tak, aby useknutý řádek celý odjel pod hranu (celkem nejvýš o 150 px). */
 (function () {
-  var SEL = 'main .sek-h, main .rz, main .blok-s, main .gar-k, main .vr, main .bz, main .fk, main .ot, main .d1, main .kr, main .br8, main .seg, main .vic-b, main .odk';
+  var SEL = 'main .sek-h, main .rz, main .blok-s, main .gar-k, main .vr, main .bz-h, main .bg, main .fk, main .ot, main .d1, main .kr, main .br8, main .seg, main .vic-b, main .odk';
   function krok(k, vh) {
     var kb = k.getBoundingClientRect().bottom;
     var rr = [].slice.call(document.querySelectorAll(SEL)).filter(function (x) { return !k.contains(x) && x.getBoundingClientRect().top >= kb - 1; });
@@ -80,11 +80,11 @@
     var vh = innerHeight, celkem = 0, h0 = k.offsetHeight;   // v8-2.1: polovina místa do karty (rozdělí se mezi bloky), polovina pod kartu
     for (var i = 0; i < 4; i++) {
       var d = krok(k, vh); if (d <= 0.5) return;
-      if (celkem + d > 24) { k.style.marginBottom = ''; k.style.minHeight = ''; k.style.marginTop = ''; return; }   // v8-4.3: víc než 40 px díra, raději nic
+      if (celkem + d > 60) { k.style.marginBottom = ''; k.style.minHeight = ''; k.style.marginTop = ''; return; }   // v8-4.3: víc než 40 px díra, raději nic
       celkem += d;
       var rz = krok.rez, cil = null;
       if (hk && rz) { cil = rz.classList.contains('sek-h') ? rz.parentElement : (rz.matches('.gar-k, .blok-s, .karta') ? rz : null); }
-      if (cil) return;   // v8-4.9 kritik 16: bloky se už neposouvají vůbec (dělalo to díry mezi sekcemi)   // v8-4.3 kritik 10: velký posun dělal díru uprostřed stránky – raději nechat
+      if (cil && d > 24) return;   // v8-4.9 kritik 16: bloky se už neposouvají vůbec (dělalo to díry mezi sekcemi)   // v8-4.3 kritik 10: velký posun dělal díru uprostřed stránky – raději nechat
       if (cil && cil !== k && !cil.contains(k)) { cil.style.marginTop = (parseFloat(getComputedStyle(cil).marginTop) + d + 12) + 'px'; posunute.push(cil); return; }   // v8-4.2 kritik 9: posune se jen useknutý blok, karta zůstane podle obsahu
       if (hk) { k.style.marginBottom = celkem + 'px'; }
       else { k.style.marginTop = (mt0 + celkem / 2) + 'px'; k.style.marginBottom = (celkem / 2) + 'px'; }   // karta Tip dne: půlka nad, půlka pod
