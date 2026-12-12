@@ -4,7 +4,7 @@
 // Data: /data/dnes.json (generátor), účet a kredity: /api/*.php (server-v0.3).
 // Všechna data se vkládají přes textContent, nikdy jako HTML.
 'use strict';
-const VERZE = 'app-v1.13';   // app-v1.13: nadpisy jako web (kritik 18)
+const VERZE = 'app-v1.14';   // app-v1.14: erby styl E (Petr)
 // app-v1.12:   // app-v1.12: Výsledky po dnech jako web (kritik 17)
 // app-v1.11:   // app-v1.11: kritik 16 (góly po dnech, bez dvojího „od 6. 12.“)
 // app-v1.10:   // app-v1.10: Účet – zaškrtávátka a spodní okraj (kritik 15)
@@ -211,10 +211,11 @@ window.addEventListener('resize', () => { clearTimeout(dorovnejObrazovku.t); dor
 function lum(c) { const f = (x) => (x <= 0.03928 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4); const v = [1, 3, 5].map((i) => f(parseInt(c.slice(i, i + 2), 16) / 255)); return 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2]; }
 function barva2(t, c) { const c2 = BARVY2[t] || '#0b1d2e'; try { const [a, b] = [lum(c), lum(c2)].sort((x, y) => y - x); if ((a + 0.05) / (b + 0.05) >= 2) return c2; return lum(c) > 0.35 ? '#0b1220' : 'rgba(255,255,255,.85)'; } catch (e) { return c2; } }
 const ERB_F = {"ANA":["#9f4409","#ba561c","#853909"],"BOS":["#d99f2d","#f4b43a","#c58c07"],"BUF":["#104098","#2054b4","#002e85"],"CAR":["#b02a2d","#cc3d3d","#9b0f1b"],"CBJ":["#224879","#305b94","#113767"],"CGY":["#af2933","#cb3c43","#9a0d22"],"CHI":["#af2932","#cb3c42","#9a0d21"],"COL":["#742a41","#8e3a53","#611932"],"DAL":["#006847","#127e58","#015539"],"DET":["#b02a2d","#cc3d3d","#9b0f1b"],"EDM":["#aa3610","#c64822","#922801"],"FLA":["#af2933","#cb3c43","#9a0d22"],"LAK":["#474e51","#546369","#373e41"],"MIN":["#22523f","#2e6750","#0f4230"],"MTL":["#ac2530","#c83840","#97051f"],"NJD":["#b02a2d","#cc3d3d","#9b0f1b"],"NSH":["#d99f2d","#f4b43a","#c58c07"],"NYI":["#00539b","#1567b7","#00437f"],"NYR":["#0b3da1","#1c51be","#012d88"],"OTT":["#af2933","#cb3c43","#9a0d22"],"PHI":["#aa3611","#c64823","#922802"],"PIT":["#d99f2d","#f4b43a","#c58c07"],"SEA":["#2f6f6f","#398585","#1b5e5e"],"SJS":["#006d75","#0b838c","#035a61"],"STL":["#104099","#2054b5","#002e86"],"TBL":["#1c4587","#2b58a2","#0a3474"],"TOR":["#214583","#30589e","#113471"],"UTA":["#2a6899","#387db5","#155786"],"VAN":["#017837","#1a8f47","#05642e"],"VGK":["#b4975a","#cdac66","#a18548"],"WPG":["#004c97","#1560b3","#003c7b"],"WSH":["#af2933","#cb3c43","#9a0d22"]};   // app-v0.80: barvy erbů F (web-gen v8-1.6, sjednocené v OKLCH): [hlavní, světlo shora, stín dole]
-const SQ = 'M50 0C86 0 97 3 98.5 20 99.7 30 100 40 100 50S99.7 70 98.5 80C97 97 86 100 50 100S3 97 1.5 80C.3 70 0 60 0 50S.3 30 1.5 20C3 3 14 0 50 0Z';
+const SQ_F = 'M50 0C86 0 97 3 98.5 20 99.7 30 100 40 100 50S99.7 70 98.5 80C97 97 86 100 50 100S3 97 1.5 80C.3 70 0 60 0 50S.3 30 1.5 20C3 3 14 0 50 0Z';
 let ERB_N = 0;
+const ERB_STYL = 'E';   // app-v1.14: styl E – medaile (Petr 12. 12. „Zkusme E“); zpět na 'F'
 function erbF(t, velky) {   // app-v0.80: prémiový erb F jako na webu – superelipsa, platinový rámeček, světlo shora, odlesk, barevný stín
-  const [c, hore, dole] = ERB_F[t] || ['#2e6f86', '#3d82a0', '#245a70']; const u = 'ae' + (++ERB_N); const tr = 'translate(3.5 3.5) scale(.93)';
+  const [c, hore, dole] = ERB_F[t] || ['#2e6f86', '#3d82a0', '#245a70']; const u = 'ae' + (++ERB_N); const tr = ERB_STYL === 'E' ? 'translate(7 7) scale(.86)' : 'translate(3.5 3.5) scale(.93)'; const SQ = ERB_STYL === 'E' ? 'M50 1A49 49 0 1 1 49.99 1Z' : SQ_F;
   const tx = velky ? `<text x="50" y="51.5" dy=".35em" text-anchor="middle" font-size="30" font-weight="700" letter-spacing="1" fill="#000" opacity=".28">${t}</text><text x="50" y="50" dy=".35em" text-anchor="middle" font-size="30" font-weight="700" letter-spacing="1" fill="#fff">${t}</text>` : '';
   const sp = document.createElement('span'); sp.className = 'ef' + (velky ? ' v' : ''); sp.style.setProperty('--sh', c); sp.setAttribute('aria-hidden', 'true');
   sp.innerHTML = `<svg viewBox="0 0 100 100"><defs><linearGradient id="${u}g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${hore}"/><stop offset="1" stop-color="${dole}"/></linearGradient>`
