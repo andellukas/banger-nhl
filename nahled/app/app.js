@@ -4,7 +4,8 @@
 // Data: /data/dnes.json (generátor), účet a kredity: /api/*.php (server-v0.3).
 // Všechna data se vkládají přes textContent, nikdy jako HTML.
 'use strict';
-const VERZE = 'app-v0.95';   // app-v0.95: opravy 4. kola kritika (garance bez zelené, 1řádkové texty, odkaz 44 px, šipka výběru)
+const VERZE = 'app-v0.96';   // app-v0.96: tmavé lišty prohlížeče (color-scheme), koncový bod grafu, texty na 1–2 plné řádky
+// app-v0.95:   // app-v0.95: opravy 4. kola kritika (garance bez zelené, 1řádkové texty, odkaz 44 px, šipka výběru)
 // app-v0.94:   // app-v0.94: garance jako hlavní argument „Měsíc v minusu? Nevadí, další máš zdarma.“ (Lukáš 11:03–11:05)
 // app-v0.93:   // app-v0.93: první obrazovka bez díry pod hlavičkou, místo zaplní přepínač dnů a celé řádky zápasů (Lukáš 10:59); cena na 1 řádek
 // const VERZE_STARA = 'app-v0.92';   // app-v0.92: „vyšlo přes 1 060 z 1 921 tipů“ (Lukáš 10:29)
@@ -753,6 +754,7 @@ async function nactiVysledky() {
     const pts = body.map((v, i) => `${(i * 300 / (body.length - 1)).toFixed(1)},${(6 + (hi - v) / rng * 40).toFixed(1)}`).join(' ');
     const y0 = (6 + hi / rng * 40).toFixed(1);
     const sv = el('span', 'spark8'); sv.innerHTML = `<svg viewBox="0 0 300 52" preserveAspectRatio="none" aria-hidden="true"><line x1="0" y1="${y0}" x2="300" y2="${y0}" stroke="rgba(255,255,255,.12)" stroke-dasharray="3 4" vector-effect="non-scaling-stroke"/><polyline points="${pts}" fill="none" stroke="${zisk < 0 ? 'var(--red)' : 'var(--tip)'}" stroke-width="2" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>`;
+    const yk = 6 + (hi - body[body.length - 1]) / rng * 40; const kb = el('i', 'spark8-k ' + (zisk < 0 ? 'ko' : 'ok')); kb.style.top = (yk / 52 * 100).toFixed(1) + '%'; sv.appendChild(kb);   // app-v0.96: koncový bod
     s.appendChild(sv);
     const d1 = (g) => { const x = (g || '').split('-'); return x.length === 3 ? `${+x[2]}.\u00a0${+x[1]}.` : ''; };   // app-v0.85: data u grafu jako web
     const sp = el('div', 'spark8-p'); sp.appendChild(el('span', '', d1(tipy[tipy.length - 1].gameDate))); sp.appendChild(el('span', '', '0 Kč = čárkovaně')); sp.appendChild(el('span', '', d1(tipy[0].gameDate))); s.appendChild(sp);
@@ -798,7 +800,7 @@ function dorovnejVysledky() {
   const lis = document.querySelector('.tabbar'), dno = lis && getComputedStyle(lis).display !== 'none' ? lis.getBoundingClientRect().top : innerHeight;
   const nt = n.getBoundingClientRect().top, db = d2.getBoundingClientRect().bottom;
   if (nt >= dno || db <= dno - 4) return;
-  const d = dno - nt + 12; if (d > 140) return;
+  const d = dno - nt + 12; if (d > 240) return;
   const h = k.getBoundingClientRect().height;
   k.style.minHeight = (h + d / 2) + 'px';
   const n0 = n.getBoundingClientRect().top; n.style.setProperty('margin-top', ((parseFloat(getComputedStyle(n).marginTop) || 0) + (dno + 12 - n0)) + 'px', 'important');   // okraje se slévají → posun dát nadpisu

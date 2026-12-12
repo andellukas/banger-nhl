@@ -610,3 +610,5 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom))!important}
 #mujTym{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23c9d1d9' stroke-width='1.8' fill='none'../%3E%3C/svg%3E")!important;background-repeat:no-repeat!important;background-position:right 16px center!important;padding-right:44px!important;appearance:none;-webkit-appearance:none}
 #v-vysledky .sec-h,#v-vysledky .zh,.sec-h{padding-left:0!important;padding-right:0!important;margin-left:0!important;margin-right:0!important}
 .hk8{display:flex;flex-direction:column;justify-content:space-between}
+.spark8{position:relative}.spark8-k{position:absolute;right:-4px;width:9px;height:9px;margin-top:-4.5px;border-radius:50%;border:2px solid var(--card)}.spark8-k.ko{background:var(--red)}.spark8-k.ok{background:#32d17a}
+:root{color-scheme:dark}

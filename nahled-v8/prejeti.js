@@ -68,7 +68,7 @@
     return rez ? vh - rez.getBoundingClientRect().top : 0;
   }
   function fit() {
-    var k = document.querySelector('main .hk') || document.querySelector('main .tip'); if (!k) return;   // v8-3.0: i úvodní stránka (karta Tip dne, řádky .rz)
+    var k = document.querySelector('main .hk'); if (!k) return;   // v8-3.2: úvodní stránku dorovnává její vlastní skript (karta .tip.roztazena) – dvě dorovnání se rvala a karta se rozbila (Lukáš 11:46)
     var hk = k.classList.contains('hk');
     k.style.marginBottom = ''; k.style.minHeight = ''; k.style.marginTop = '';
     var mt0 = parseFloat(getComputedStyle(k).marginTop) || 0;

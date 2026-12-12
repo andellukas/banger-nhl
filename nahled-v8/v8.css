@@ -368,3 +368,5 @@ main p,footer p,.hk-p,.txt,.pozn,.gar,.cena{text-wrap:pretty}
 .gt-r b{margin-left:auto;font-size:15px;font-weight:700;color:var(--m)}
 .gt .gt-r+p{margin-top:12px}
 .ra em.pot{color:var(--t)}
+.spark-k{position:absolute;right:-4px;width:9px;height:9px;margin-top:-4.5px;border-radius:50%;border:2px solid var(--k)}.spark-k.ko{background:var(--red)}.spark-k.ok{background:var(--tip)}   /* v8-3.2 kritik: koncový bod v barvě výsledku */
+:root{color-scheme:dark}   /* v8-3.2 (Lukáš 11:44): prohlížeč má lišty kreslit tmavě */
