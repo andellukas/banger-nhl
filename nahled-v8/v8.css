@@ -340,3 +340,31 @@ nav.karta .odk+.odk{border-top:1px solid var(--ln)}
 .fk3 small{display:block;margin-top:4px;font-size:13px;line-height:1.35;color:var(--s)}
 main p,footer p,.hk-p,.txt,.pozn,.gar,.cena{text-wrap:pretty}
 .gar b{color:var(--t);font-weight:600;font-size:14px}   /* v8-2.9: garance jako argument (Lukáš 11:05) */
+/* v8-3.1 stránka zápasu (Lukáš 12. 12. 11:18: „suché, mdlé“) – čísla a pruh šancí jako FotMob, srovnání se sázkovkami, ukázka zamčených střelců */
+.zpet{display:flex;align-items:center;justify-content:space-between;padding-top:8px;margin-bottom:12px}
+.zpet a{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px 0 10px;border-radius:999px;background:var(--k);color:var(--t);font-weight:600;font-size:14px}
+.zpet a .chev{transform:rotate(-135deg);order:0;border-color:var(--s)}
+.zpet-d{font-size:13px;color:var(--s);font-weight:500}
+.s2{align-items:stretch;gap:10px}
+.s2-n{display:flex;align-items:baseline;justify-content:space-between}
+.s2-n span{font-size:13px;color:var(--s);font-weight:500}
+.s2-n b{font-size:34px;font-weight:800;letter-spacing:-.02em;line-height:1}
+.s2-n b small{font-size:15px;color:var(--m);font-weight:600;margin-left:1px}
+.s2-n b:not(.hi):not(.tp){color:var(--s)}
+.s2-n b.tp{color:var(--tip)}
+.pruh{display:flex;gap:3px;height:8px;border-radius:4px;overflow:hidden}
+.pruh i{display:block;min-width:4px;border-radius:2px}
+.s2-t{align-self:center;font-size:13px;color:var(--s);font-weight:500}
+.srov{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0 12px}
+.srov>div{background:var(--k2);border-radius:14px;padding:12px 14px}
+.srov small{display:block;font-size:13px;color:var(--s);font-weight:500}
+.srov b{display:block;margin-top:2px;font-size:26px;font-weight:800;letter-spacing:-.02em}
+.srov b small{display:inline;font-size:14px;color:var(--m);margin-left:1px}
+.gt-h{display:flex;align-items:center;justify-content:space-between}
+.gt-h .zamek{color:var(--zl)}
+.gt-r{display:flex;align-items:center;gap:12px;min-height:44px;border-bottom:1px solid var(--ln)}
+.gt-r:first-of-type{margin-top:6px}
+.gt-r i{display:block;height:10px;border-radius:5px;background:var(--k2)}
+.gt-r b{margin-left:auto;font-size:15px;font-weight:700;color:var(--m)}
+.gt .gt-r+p{margin-top:12px}
+.ra em.pot{color:var(--t)}
