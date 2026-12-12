@@ -587,3 +587,6 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom))!important}
 .spark8-p{display:flex;justify-content:space-between;margin-top:4px;font-size:13px;color:var(--mute)}
 .gar8{background:var(--card);border-radius:16px;padding:16px 20px;margin-top:12px}
 .gar8 h3{margin:0;font-size:17px;font-weight:700}.gar8 p{margin:6px 0 0;color:var(--sub);font-size:14px}
+.hk8-pozn{margin:10px 0 0;font-size:13px;line-height:1.4;color:var(--mute)}
+.zive8 .hk8-v{font-size:34px;margin-top:6px}
+#vys-obsah>.sec-h{margin:24px 4px 10px}

@@ -4,7 +4,8 @@
 // Data: /data/dnes.json (generátor), účet a kredity: /api/*.php (server-v0.3).
 // Všechna data se vkládají přes textContent, nikdy jako HTML.
 'use strict';
-const VERZE = 'app-v0.85';   // app-v0.85: opravy z 3. kola kritika (lišta, hlavní box jako web, cena, Účet, Výsledky)
+const VERZE = 'app-v0.86';   // app-v0.86: Výsledky – nahoře dlouhodobý test, živé tipy pod ním
+// app-v0.85:   // app-v0.85: opravy z 3. kola kritika (lišta, hlavní box jako web, cena, Účet, Výsledky)
 // app-v0.84:   // app-v0.84: garance „měsíc v minusu = měsíc navíc zdarma“ u nabídky a v ceníku
 // app-v0.83:   // app-v0.83: Účet a spodní lišta jako web v8
 // app-v0.82:   // app-v0.82: Výsledky v aplikaci jako web v8
@@ -727,8 +728,16 @@ async function nactiVysledky() {
   const nVys = tipy.filter(vysel).length;
   const zisk = Math.round(tipy.reduce((s, z) => s + (z.profit || 0), 0) * 100);
   const fav = hot.filter((z) => (z.pHome >= 0.5) === !!z.homeWin).length;
-  // app-v0.82: hlavní karta jako web v8 – zisk/ztráta velkým číslem, křivka, trefeno X z Y
-  const s = el('section', 'hk8');
+  // app-v0.86 (Lukáš 12. 12. 10:13): nahoře dlouhodobý test na 8 828 zápasech, živé tipy pod ním
+  const t8 = el('section', 'hk8 test8');
+  t8.appendChild(el('p', 'kdy', 'Test na 8\u00a0828 zápasech · 2019–2026'));
+  t8.appendChild(el('p', 'hk8-v num ok', '+2\u00a0728\u00a0Kč'));
+  t8.appendChild(el('p', 'hk8-p', 'kdybys vsadil 100 Kč na každý náš vybraný tip (1\u00a0921 zápasů)'));
+  const tr8 = el('div', 'hk8-r'); const a8 = el('span', null, 'Trefený vítěz '); a8.appendChild(el('b', 'num', '59,9 %')); tr8.appendChild(a8); tr8.appendChild(el('span', null, 'sázkovky 60,7 %')); t8.appendChild(tr8);
+  t8.appendChild(el('p', 'hk8-pozn', 'Přepočet starých zápasů: výpočet vždy znal jen to, co bylo před zápasem. Nejsou to skutečné sázky.'));
+  const zh = el('div', 'sec-h'); zh.appendChild(el('h2', null, 'Živé tipy')); zh.appendChild(el('span', 'meta', 'malý vzorek'));
+  // app-v0.82: karta živých tipů – zisk/ztráta, křivka, trefeno X z Y
+  const s = el('section', 'hk8 zive8');
   const od = tipy.length ? tipy[tipy.length - 1].gameDate.split('-') : null;
   s.appendChild(el('p', 'kdy', `Tipy na vítěze${od ? ` · od ${+od[2]}.\u00a0${+od[1]}.` : ''}`));
   s.appendChild(el('p', 'hk8-v num' + (zisk < 0 ? ' ko' : zisk > 0 ? ' ok' : ''), `${zisk > 0 ? '+' : zisk < 0 ? '−' : ''}${Math.abs(zisk)}\u00a0Kč`));
@@ -761,7 +770,7 @@ async function nactiVysledky() {
   }
   sek.appendChild(sk);
   const gk = el('section', 'gar8'); gk.appendChild(el('h3', '', 'Garance')); gk.appendChild(el('p', '', 'Když naše tipy na vítěze za měsíc skončí v minusu, předplatitelé dostanou měsíc navíc zdarma.'));   // app-v0.85
-  box.replaceChildren(s, sek, gk);
+  box.replaceChildren(t8, zh, s, sek, gk);
 }
 
 // ---------- přepínání obrazovek ----------

@@ -328,3 +328,7 @@ main{touch-action:pan-y pinch-zoom}   /* v8-1.1: vodorovný tah prstem patří p
 nav.karta .odk+.odk{border-top:1px solid var(--ln)}
 .hk{justify-content:space-between}
 .leg{margin:8px 4px 0;font-size:13px;color:var(--m)}
+/* v8-2.2: test nahoře, živé tipy pod ním */
+.vys b.ok{color:var(--tip)}
+.hk-pozn{margin-top:10px;font-size:13px;line-height:1.4;color:var(--m)}
+.zive .hk-v{margin-top:0;font-size:34px}
