@@ -598,10 +598,15 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom))!important}
 .vcera .souc-2{display:flex;gap:16px}
 
 /* app-v0.94: garance nahoře jako hlavní argument (Lukáš 12. 12. 11:05) */
-.gar-box{margin:6px 0 8px!important;padding:9px 14px;border-radius:12px;background:color-mix(in oklch,#32d17a 10%,var(--bg2));border:1px solid color-mix(in oklch,#32d17a 35%,transparent)}
+.gar-box{margin:6px 0 8px!important;padding:9px 14px;border-radius:12px;background:var(--card2,#1e2125);border:1px solid var(--line)}
 .gar-box b{display:block;font-size:16px;font-weight:700;color:var(--text)}
 .gar-box span{display:block;margin-top:4px;font-size:14px;color:var(--sub);text-wrap:pretty}
 #v-ucet .uc-p{margin-bottom:0}
 @media (max-width:719px){#v-ucet{padding-top:12px!important}#v-ucet .form{margin-top:0!important;gap:5px!important}#v-ucet .tabs2{margin-top:2px}}   /* app-v0.94: Účet celý nad lištou i s garancí (samozřejmosti, platby360) */
 .sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.gar b{color:#32d17a;font-weight:600}
+.gar b{color:var(--text);font-weight:600}
+/* app-v0.95: opravy 4. kola kritika */
+#poctive .lnk{display:inline-flex;align-items:center;min-height:44px}
+#mujTym{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23c9d1d9' stroke-width='1.8' fill='none'../%3E%3C/svg%3E")!important;background-repeat:no-repeat!important;background-position:right 16px center!important;padding-right:44px!important;appearance:none;-webkit-appearance:none}
+#v-vysledky .sec-h,#v-vysledky .zh,.sec-h{padding-left:0!important;padding-right:0!important;margin-left:0!important;margin-right:0!important}
+.hk8{display:flex;flex-direction:column;justify-content:space-between}

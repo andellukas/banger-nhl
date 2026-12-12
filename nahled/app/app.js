@@ -4,7 +4,8 @@
 // Data: /data/dnes.json (generátor), účet a kredity: /api/*.php (server-v0.3).
 // Všechna data se vkládají přes textContent, nikdy jako HTML.
 'use strict';
-const VERZE = 'app-v0.94';   // app-v0.94: garance jako hlavní argument „Měsíc v minusu? Nevadí, další máš zdarma.“ (Lukáš 11:03–11:05)
+const VERZE = 'app-v0.95';   // app-v0.95: opravy 4. kola kritika (garance bez zelené, 1řádkové texty, odkaz 44 px, šipka výběru)
+// app-v0.94:   // app-v0.94: garance jako hlavní argument „Měsíc v minusu? Nevadí, další máš zdarma.“ (Lukáš 11:03–11:05)
 // app-v0.93:   // app-v0.93: první obrazovka bez díry pod hlavičkou, místo zaplní přepínač dnů a celé řádky zápasů (Lukáš 10:59); cena na 1 řádek
 // const VERZE_STARA = 'app-v0.92';   // app-v0.92: „vyšlo přes 1 060 z 1 921 tipů“ (Lukáš 10:29)
 // app-v0.91:   // app-v0.91: pruh Včera – nadpis na jeden řádek, zkratky týmů
@@ -118,11 +119,11 @@ function dorovnejObrazovku() {
   // app-v0.93 (Lukáš 12. 12. 10:59, fotka „špatná práce s místem“): volné místo se nedává do děr ani do nafouknutého boxu.
   // 1) mezery stažené na 16 px, 2) pod Tipem dne se ukáže tolik celých věcí, kolik se vejde (přepínač dnů, nadpis dne, řádky zápasů),
   // 3) první věc, která se nevejde celá, jde až pod spodní lištu, 4) malý zbytek (< 1 řádek) se rovnoměrně rozdělí do mezer a boxu.
-  const MEZ = 16, MEZ_MAX = 28, BOX_MAX = 16, DOLE = 12;
+  const MEZ = 16, MEZ_MAX = 24, BOX_MAX = 24, DOLE = 12;   // app-v0.95 (kritik): mezera hlavička→nadpis nejvýš 24
   const hero = document.querySelector('#hero .hero'), nadpis = document.querySelector('#v-zapasy h1'), obal = document.querySelector('#v-zapasy');
   const prep = document.querySelector('#prepinac');
   const rady = prep ? [prep].concat([...document.querySelectorAll('#dny > *:not([hidden]) > *, #dny .m8')].filter((e, i, a) => a.indexOf(e) === i && !e.querySelector('.m8') && e.getBoundingClientRect().left >= -2 && e.getBoundingClientRect().left < innerWidth - 10)) : [];
-  document.querySelectorAll('#dny > *').forEach((e) => { e.style.marginTop = ''; });
+  document.querySelectorAll('#dny > *').forEach((e) => { e.style.removeProperty('margin-top'); });
   [hero, ...rady].forEach((e) => { if (e) { e.style.marginTop = ''; e.style.paddingTop = ''; e.style.paddingBottom = ''; e.style.minHeight = ''; } });
   if (obal) obal.style.paddingTop = '';
   if (!window.matchMedia('(max-width:719px)').matches || !hero || window.scrollY > 40 || $('#v-zapasy').hidden) return;
@@ -149,12 +150,11 @@ function dorovnejObrazovku() {
   const nm = mezery.length, doMax = Math.min(volno / (nm + 1), MEZ_MAX - MEZ);
   mezery.forEach(([e, k]) => pridej(e, k, doMax)); volno -= doMax * nm;
   const box = Math.min(BOX_MAX, volno); pridej(hero, 'paddingTop', box / 2); pridej(hero, 'paddingBottom', box / 2); volno -= box;
-  if (volno > 0) { const d = Math.min(volno / nm, 8); mezery.forEach(([e, k]) => pridej(e, k, d)); volno -= d * nm; }
-  if (volno > 0) { const b2 = Math.min(volno, 24); pridej(hero, 'paddingTop', b2 / 2); pridej(hero, 'paddingBottom', b2 / 2); }   // zbytek (do 1 řádku) zůstane nad lištou
+  if (volno > 0) { const b2 = Math.min(volno, 32); pridej(hero, 'paddingTop', b2 / 2); pridej(hero, 'paddingBottom', b2 / 2); }   // zbytek (do 1 řádku) zůstane nad lištou
   // 3) první nevejdoucí věc až pod lištu (žádný useknutý řádek nad lištou)
   if (dalsi) { let t = dalsi; while (t.parentElement && t.parentElement.id !== 'dny' && t.parentElement.firstElementChild === t && t.parentElement !== document.body) t = t.parentElement;   // okraje se slévají → posunout celý blok
     if (t.parentElement && t.parentElement.id === 'dny' && t.parentElement.firstElementChild === t) t = t.parentElement.firstElementChild;
-    if (r(dalsi).top < dno) { t.style.marginTop = cs(t, 'marginTop') + (dno - r(dalsi).top + 12) + 'px'; } }
+    if (r(dalsi).top < dno) { t.style.setProperty('margin-top', cs(t, 'marginTop') + (dno - r(dalsi).top + 12) + 'px', 'important'); } }   // CSS má u sekcí !important
 }
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => dorovnejObrazovku());
 window.addEventListener('resize', () => { clearTimeout(dorovnejObrazovku.t); dorovnejObrazovku.t = setTimeout(dorovnejObrazovku, 150); });
@@ -319,7 +319,7 @@ function kresli() {
   const dny = [...new Set(d.zapasy.map((z) => z.gameDate))];
   $('#nadpis').textContent = dny.includes(dnes) ? 'Tipy na NHL dnes' : 'Tipy na NHL';
   const nd = d.zapasy.filter((z) => z.gameDate === dnes).length;   // app-v0.21: stejný podnadpis jako web
-  $('#podnadpis').textContent = (nd ? `Dnes v noci ${nd} ${nd === 1 ? 'zápas' : nd < 5 ? 'zápasy' : 'zápasů'}. ` : '') + 'Tip dáváme jen tam, kde se sázka vyplatí.';
+  $('#podnadpis').textContent = nd ? `Dnes v noci ${nd} ${nd === 1 ? 'zápas' : nd < 5 ? 'zápasy' : 'zápasů'}, tip jen kde se vyplatí.` : 'Tip dáváme jen tam, kde se sázka vyplatí.';   // app-v0.95: na 1 řádek
   // důvěra
   const b = d.bilance;
   if (b && b.tipu >= 30) {   // app-v0.20: čísla až od 30 tipů, malý vzorek mate
@@ -374,7 +374,7 @@ function hero(z, jeTip, goly) {   // app-v0.12: stejný Tip dne jako web (web-ge
     k.appendChild(ks); k.appendChild(el('b', 'num', kurz(z.vyplatiOd))); s.appendChild(k);
   }
   const ch = cesi(z); if (ch.childNodes.length) { const f = el('p', 'x'); f.appendChild(ch); s.appendChild(f); }
-  const g = golyRadek(z, goly, true); if (g) { s.appendChild(g); if (!goly && !(st.ja && st.ja.premium) && !V_APLIKACI) s.appendChild(el('p', 'cena8', 'Pak 199 Kč měsíčně · měsíc v minusu? Další zdarma.')); }
+  const g = golyRadek(z, goly, true); if (g) { s.appendChild(g); if (!goly && !(st.ja && st.ja.premium) && !V_APLIKACI) s.appendChild(el('p', 'cena8', '199 Kč měsíčně · v minusu? Další zdarma.')); }
   const hb = hlidejTlacitko(z); if (hb) s.appendChild(hb);
   return s;
 }
@@ -738,8 +738,8 @@ async function nactiVysledky() {
   t8.appendChild(el('p', 'kdy', 'Náš výpočet od října 2019 · 8\u00a0828 zápasů'));
   t8.appendChild(el('p', 'hk8-v num ok', '+2\u00a0728\u00a0Kč'));
   t8.appendChild(el('p', 'hk8-p', 'kdybys vsadil 100 Kč na každý náš vybraný tip (vyšlo přes 1\u00a0060 z 1\u00a0921 tipů)'));
-  const tr8 = el('div', 'hk8-r'); const a8 = el('span', null, 'Trefený vítěz '); a8.appendChild(el('b', 'num', '59,9 %')); tr8.appendChild(a8); tr8.appendChild(el('span', null, 'sázkovky 60,7 %')); t8.appendChild(tr8);
-  t8.appendChild(el('p', 'hk8-pozn', 'Tak by to vyšlo na zápasech od roku 2019. Výpočet vždy znal jen to, co bylo před zápasem.'));
+  const tr8 = el('div', 'hk8-r'); const a8 = el('span', null, 'Vyhrálo '); a8.appendChild(el('b', 'num', '55 %')); a8.append(' tipů'); tr8.appendChild(a8); tr8.appendChild(el('span', null, 'jen výhodné kurzy')); t8.appendChild(tr8);   // app-v0.95 (kritik): 59,9 vs 60,7 mátlo
+  t8.appendChild(el('p', 'hk8-pozn', 'Tak by to vyšlo od roku 2019. Výpočet u každého zápasu znal jen to, co bylo předem.'));
   const zh = el('div', 'sec-h'); zh.appendChild(el('h2', null, 'Živé tipy')); zh.appendChild(el('span', 'meta', 'malý vzorek'));
   // app-v0.82: karta živých tipů – zisk/ztráta, křivka, trefeno X z Y
   const s = el('section', 'hk8 zive8');
@@ -774,16 +774,36 @@ async function nactiVysledky() {
     sk.appendChild(a);
   }
   sek.appendChild(sk);
-  const gk = el('section', 'gar8'); gk.appendChild(el('h3', '', 'Měsíc v minusu? Nevadí.')); gk.appendChild(el('p', '', 'Další měsíc předplatného máš zdarma.'));   // app-v0.94 (Lukáš 11:05)   // app-v0.85
+  const gk = el('section', 'gar8'); gk.appendChild(el('h3', '', 'Měsíc v minusu? Nevadí.')); gk.appendChild(el('p', '', 'Za měsíc, který nevyjde, neplatíš.'));   // app-v0.94 (Lukáš 11:05)   // app-v0.85
   const MES = ['Leden', 'Únor', 'Březen', 'Duben', 'Květen', 'Červen', 'Červenec', 'Srpen', 'Září', 'Říjen', 'Listopad', 'Prosinec'];   // app-v0.87: měsíc v minusu = důvod ke koupi
   const tm = tipy.length ? tipy[0].gameDate.slice(0, 7) : null;
   if (tm) { const zm = Math.round(tipy.filter((z) => z.gameDate.slice(0, 7) === tm).reduce((a, z) => a + (z.profit || 0), 0) * 100);
-    const gm = el('p', 'gar8-m'); gm.append(`${MES[+tm.slice(5, 7) - 1]} zatím `); gm.appendChild(el('b', 'num ' + (zm < 0 ? 'ko' : zm > 0 ? 'ok' : ''), `${zm > 0 ? '+' : zm < 0 ? '−' : ''}${Math.abs(zm)}\u00a0Kč`));
-    gm.append(zm < 0 ? `. Když to tak zůstane, předplatitelé mají ${MES[+tm.slice(5, 7) % 12].toLowerCase()} zdarma.` : '.'); gk.appendChild(gm); }
+    const gm = el('p', 'gar8-m'); gm.append(`${MES[+tm.slice(5, 7) - 1]} je zatím `); gm.appendChild(el('b', 'num ' + (zm < 0 ? 'ko' : zm > 0 ? 'ok' : ''), `${zm > 0 ? '+' : zm < 0 ? '−' : ''}${Math.abs(zm)}\u00a0Kč`));
+    gm.append(zm < 0 ? `. Když to tak zůstane, celý ${MES[+tm.slice(5, 7) % 12].toLowerCase()} máš od nás zdarma.` : '.'); gk.appendChild(gm); }
   // app-v0.87 (Lukáš 10:14): co vychází, je nahoře – živé tipy až při aspoň 50 tipech v plusu, jinak dlouhodobý test
   if (tipy.length >= 50 && zisk >= 0) { zh.querySelector('h2').textContent = 'Od roku 2019'; zh.querySelector('.meta').textContent = '8\u00a0828 zápasů'; box.replaceChildren(s, zh, t8, sek, gk); }
   else box.replaceChildren(t8, zh, s, sek, gk);
+  requestAnimationFrame(() => dorovnejVysledky());
 }
+// app-v0.95 (kritik): první obrazovka Výsledků končí celou kartou – když další karta useknutá lištou, první karta se protáhne
+// (půlka dovnitř, půlka pod ni) tak, aby nadpis i useknutá karta odjely pod lištu; nejvýš o 140 px, jinak se nechá být
+function dorovnejVysledky() {
+  const box = document.querySelector('#vys-obsah');
+  if (!box) return;
+  const k = box.children[0], n = box.children[1], d2 = box.children[2];
+  if (!k) return;
+  k.style.minHeight = ''; if (box.children[1]) box.children[1].style.removeProperty('margin-top');
+  const v = document.querySelector('#v-vysledky');
+  if (!window.matchMedia('(max-width:719px)').matches || (v && v.hidden) || window.scrollY > 40 || !n || !d2) return;
+  const lis = document.querySelector('.tabbar'), dno = lis && getComputedStyle(lis).display !== 'none' ? lis.getBoundingClientRect().top : innerHeight;
+  const nt = n.getBoundingClientRect().top, db = d2.getBoundingClientRect().bottom;
+  if (nt >= dno || db <= dno - 4) return;
+  const d = dno - nt + 12; if (d > 140) return;
+  const h = k.getBoundingClientRect().height;
+  k.style.minHeight = (h + d / 2) + 'px';
+  const n0 = n.getBoundingClientRect().top; n.style.setProperty('margin-top', ((parseFloat(getComputedStyle(n).marginTop) || 0) + (dno + 12 - n0)) + 'px', 'important');   // okraje se slévají → posun dát nadpisu
+}
+window.addEventListener('resize', () => { clearTimeout(dorovnejVysledky.t); dorovnejVysledky.t = setTimeout(dorovnejVysledky, 150); });
 
 // ---------- přepínání obrazovek ----------
 

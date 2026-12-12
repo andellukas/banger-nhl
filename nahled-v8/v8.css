@@ -30,7 +30,7 @@ a{color:inherit;text-decoration:none}
 /* karta */
 .karta{background:var(--k);border-radius:var(--r);overflow:hidden}
 .sek{margin-top:28px}
-.sek-h{display:flex;align-items:baseline;justify-content:space-between;margin:0 4px 10px}
+.sek-h{display:flex;align-items:baseline;justify-content:space-between;margin:0 0 10px}
 .sek-h h2{font-size:17px;font-weight:700;letter-spacing:-.015em}
 .sek-h span{font-size:13px;font-weight:500;color:var(--m)}
 
@@ -339,4 +339,4 @@ nav.karta .odk+.odk{border-top:1px solid var(--ln)}
 .fk3 b{display:block;font-size:22px;font-weight:800;letter-spacing:-.02em;line-height:1.1}
 .fk3 small{display:block;margin-top:4px;font-size:13px;line-height:1.35;color:var(--s)}
 main p,footer p,.hk-p,.txt,.pozn,.gar,.cena{text-wrap:pretty}
-.gar b{color:var(--tip);font-weight:600;font-size:14px}   /* v8-2.9: garance jako argument (Lukáš 11:05) */
+.gar b{color:var(--t);font-weight:600;font-size:14px}   /* v8-2.9: garance jako argument (Lukáš 11:05) */

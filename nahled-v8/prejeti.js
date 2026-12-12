@@ -57,7 +57,7 @@
 /* v8-1.9: první obrazovka podstránek končí celým řádkem (kritik bod 5) – když spodní hrana usekne řádek,
    hlavní karta (.hk) se protáhne tak, aby useknutý řádek celý odjel pod hranu (celkem nejvýš o 150 px). */
 (function () {
-  var SEL = 'main .sek-h, main .vr, main .bz, main .fk, main .ot, main .d1, main .kr, main .br8, main .seg, main .vic-b, main .odk';
+  var SEL = 'main .sek-h, main .rz, main .vr, main .bz, main .fk, main .ot, main .d1, main .kr, main .br8, main .seg, main .vic-b, main .odk';
   function krok(k, vh) {
     var kb = k.getBoundingClientRect().bottom;
     var rr = [].slice.call(document.querySelectorAll(SEL)).filter(function (x) { return !k.contains(x) && x.getBoundingClientRect().top >= kb - 1; });
@@ -68,14 +68,18 @@
     return rez ? vh - rez.getBoundingClientRect().top : 0;
   }
   function fit() {
-    var k = document.querySelector('main .hk'); if (!k) return;
-    k.style.marginBottom = ''; k.style.minHeight = '';
+    var k = document.querySelector('main .hk') || document.querySelector('main .tip'); if (!k) return;   // v8-3.0: i úvodní stránka (karta Tip dne, řádky .rz)
+    var hk = k.classList.contains('hk');
+    k.style.marginBottom = ''; k.style.minHeight = ''; k.style.marginTop = '';
+    var mt0 = parseFloat(getComputedStyle(k).marginTop) || 0;
     if (innerWidth >= 720 || scrollY > 40) return;
     var vh = innerHeight, celkem = 0, h0 = k.offsetHeight;   // v8-2.1: polovina místa do karty (rozdělí se mezi bloky), polovina pod kartu
     for (var i = 0; i < 4; i++) {
       var d = krok(k, vh); if (d <= 0.5) return;
-      if (celkem + d > 160) { k.style.marginBottom = ''; k.style.minHeight = ''; return; }
-      celkem += d; k.style.minHeight = (h0 + celkem / 2) + 'px'; k.style.marginBottom = (celkem / 2) + 'px';
+      if (celkem + d > 160) { k.style.marginBottom = ''; k.style.minHeight = ''; k.style.marginTop = ''; return; }
+      celkem += d;
+      if (hk) { k.style.minHeight = (h0 + celkem / 2) + 'px'; k.style.marginBottom = (celkem / 2) + 'px'; }
+      else { k.style.marginTop = (mt0 + celkem / 2) + 'px'; k.style.marginBottom = (celkem / 2) + 'px'; }   // karta Tip dne: půlka nad, půlka pod
     }
   }
   addEventListener('load', fit); addEventListener('resize', fit); if (document.fonts) document.fonts.ready.then(fit);
