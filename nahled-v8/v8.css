@@ -407,3 +407,7 @@ main .karta p.kurz b.num span{color:inherit;font:inherit}   /* v8-6.1: zelené +
 .vt-v{text-align:right}.vt-v b{display:block;margin:0;font-size:16px;font-weight:700;letter-spacing:0}.vt-v small{display:block;font-size:13px;color:var(--s)}
 .vt-v.ok b{color:var(--tip)}.vt-v.ko b{color:var(--red)}.vt .chev{color:var(--m);flex:none}
 .vys a.vt{border-top:0}
+/* v8-6.7 (kritik): záruka jednou, šedě u nabídky; šedý řádek i na stránce zápasu */
+.gar-n{margin-top:8px;font-size:13px;line-height:1.4;color:var(--s)}
+.blok .druh{margin-top:4px;font-size:13px;line-height:1.35;color:var(--m)}
+.gar b{font-weight:inherit;color:inherit}

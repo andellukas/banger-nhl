@@ -4,7 +4,7 @@
 // Data: /data/dnes.json (generátor), účet a kredity: /api/*.php (server-v0.3).
 // Všechna data se vkládají přes textContent, nikdy jako HTML.
 'use strict';
-const VERZE = 'app-v1.25';   // app-v1.25: srozumitelné popisky Tipu dne   // app-v1.24: „Naše tipy měsíc v minusu?“   // app-v1.23: řádek Včerejší Tip dne   // app-v1.22: Tip dne vždycky (model / výhodný kurz / nejvyšší šance)   // app-v1.19: šedé texty čitelnější (kontrast 5:1)   // app-v1.18: Výsledky všechny dny jako web   // app-v1.15: pojistka první obrazovky, Účet bez ceny
+const VERZE = 'app-v1.26';   // app-v1.26: opravy podle kritika (kurz, popisky, zelený řádek Tipu dne)   // app-v1.25: srozumitelné popisky Tipu dne   // app-v1.24: „Naše tipy měsíc v minusu?“   // app-v1.23: řádek Včerejší Tip dne   // app-v1.22: Tip dne vždycky (model / výhodný kurz / nejvyšší šance)   // app-v1.19: šedé texty čitelnější (kontrast 5:1)   // app-v1.18: Výsledky všechny dny jako web   // app-v1.15: pojistka první obrazovky, Účet bez ceny
 // app-v1.12:   // app-v1.12: Výsledky po dnech jako web (kritik 17)
 // app-v1.11:   // app-v1.11: kritik 16 (góly po dnech, bez dvojího „od 6. 12.“)
 // app-v1.10:   // app-v1.10: Účet – zaškrtávátka a spodní okraj (kritik 15)
@@ -64,7 +64,8 @@ function denSlovy(d) {
   const x = new Date(d + 'T12:00:00Z'); const n = DNY[x.getUTCDay()];
   return `${n.charAt(0).toUpperCase() + n.slice(1)} ${x.getUTCDate()}. ${x.getUTCMonth() + 1}.`;
 }
-const tipKdo = (z) => (z.tip === 'home' ? z.home : z.tip === 'away' ? z.away : null);
+let TIP_KURZ = {};   // app-v1.26 (kritik): Tip dne s výhodným kurzem je v seznamu zeleně jako tip
+const tipKdo = (z) => (z.tip === 'home' ? z.home : z.tip === 'away' ? z.away : TIP_KURZ[z.gameId] || null);
 const kratce = (z, t) => (t === z.home ? z.homeShort : z.awayShort);
 const hotovo = (z) => z.homeScore != null;
 const hraje = (z) => !hotovo(z) && z.start <= new Date().toISOString();   // začal, výsledek ještě nemáme
@@ -296,9 +297,10 @@ function kresli() {
   const ted = new Date().toISOString();
   const budouci = d.zapasy.filter((z) => !hotovo(z));
   const h = d.zapasy.find((z) => z.gameId === d.tipDne && z.start > ted);
-  const druh = d.tipDneDruh || 'model';   // app-v1.22 (Lukáš 13. 12. 17:53): Tip dne je vždycky – model / výhodný kurz / nejvyšší šance
+  const druh = d.tipDneDruh || 'model';
+  TIP_KURZ = druh === 'kurz' && d.tipDneTym ? { [d.tipDne]: d.tipDneTym } : {};   // app-v1.22 (Lukáš 13. 12. 17:53): Tip dne je vždycky – model / výhodný kurz / nejvyšší šance
   if (h && druh !== 'model') hb.appendChild(hero(h, true, gol[h.gameId], d));
-  else if (h) hb.appendChild(h.tipZamceny && !tipKdo(h) ? heroZamceny(h, budouci) : hero(h, true, gol[h.gameId]));
+  else if (h) hb.appendChild(h.tipZamceny && !tipKdo(h) ? heroZamceny(h, budouci) : hero(h, true, gol[h.gameId], d.tipDneDruh ? d : undefined));
   else {
     let zbyva = budouci.filter((z) => z.start > ted);
     if (zbyva.length) { const prvni = zbyva.map((z) => z.gameDate).sort()[0]; zbyva = zbyva.filter((z) => z.gameDate === prvni); }   // app-v0.20: nejbližší večer
@@ -397,14 +399,14 @@ function hero(z, jeTip, goly, dd) {   // app-v0.12: stejný Tip dne jako web (we
   const outs = jeTip && p < 0.5;   // app-v0.85 (kritik 3): hlavička jako web – „Tip dne · čas“ a vpravo Proč ›
   const kh = el('p', 'kdy kdy8'); kh.appendChild(el('span', '', jeTip ? `Tip dne · ${kdy}` : `Favorit · ${kdy}`));
   const pr = el('a', 'proc8', 'Proč'); pr.href = outs ? '../jak-to-funguje.html#outsider' : z.url; kh.appendChild(pr); s.appendChild(kh);
-  s.appendChild(el('h2', 'hl', druh === 'sance' ? `Nejspíš vyhraje ${kratce(z, t)}` : jeTip ? `Vsaď na ${AKUZ[kratce(z, t)] || kratce(z, t)}` : kratce(z, t)));
+  s.appendChild(el('h2', 'hl', druh === 'sance' ? `Favorit večera: ${kratce(z, t)}` : jeTip ? `Vsaď na ${AKUZ[kratce(z, t)] || kratce(z, t)}` : kratce(z, t)));
   if (!jeTip) s.appendChild(el('p', 'why', 'Sázkovky to odhadly dobře, výhoda tu zatím není. Jakmile se objeví, dáme tip.'));
-  else s.appendChild(el('p', 'why druh8', druh === 'kurz' ? 'Slabší tip · kurz je jen trochu výhodný' : druh === 'sance' ? 'Bez výhody · nejjistější zápas večera' : 'Silný tip · sázkovky ho podceňují'));   // app-v1.22: poctivě, odkud tip je (stejně jako web v8-6.2)
-  s.appendChild(tabule(z, t, jeTip));   // app-v0.80: tabule jako na webu v8
+  else s.appendChild(el('p', 'why druh8', druh === 'kurz' ? 'Velká šance, ale malý zisk' : druh === 'sance' ? 'Bez výhody · sázkovky to odhadly dobře' : 'Silný tip · sázkovky ho podceňují'));   // app-v1.22: poctivě, odkud tip je (stejně jako web v8-6.2)
+  s.appendChild(tabule(z, t, jeTip && druh !== 'sance'));   // app-v0.80: tabule jako na webu v8
   if (dd) {   // app-v1.22: kurz pro tým Tipu dne + skutečný kurz sázkovky
-    const k = el('p', 'kurz8'); const ks = el('span', '', 'Vyplatí se od kurzu');
-    ks.appendChild(el('small', '', dd.tipDneKurz ? `sázkovky teď dávají ${kurz(dd.tipDneKurz)}` : 'kurz sázkovek zatím není'));
-    k.appendChild(ks); k.appendChild(el('b', 'num', kurz(dd.tipDneOd))); s.appendChild(k);
+    const k = el('p', 'kurz8'); const ks = el('span', '', dd.tipDneKurz ? 'Kurz u sázkovek teď' : 'Vyplatí se od kurzu');   // app-v1.26 (kritik): velké číslo = skutečný kurz
+    ks.appendChild(el('small', '', dd.tipDneKurz ? `vyplatí se od ${kurz(dd.tipDneOd)}` : 'kurz sázkovek zatím není'));
+    k.appendChild(ks); k.appendChild(el('b', 'num', kurz(dd.tipDneKurz || dd.tipDneOd))); s.appendChild(k);
   } else if (jeTip) {   // app-v0.85: řádek kurzu jako web
     const trh = t === z.home ? z.marketPHome : 1 - z.marketPHome;
     const k = el('p', 'kurz8'); const ks = el('span', '', 'Vyplatí se od kurzu');
@@ -412,7 +414,7 @@ function hero(z, jeTip, goly, dd) {   // app-v0.12: stejný Tip dne jako web (we
     k.appendChild(ks); k.appendChild(el('b', 'num', kurz(z.vyplatiOd))); s.appendChild(k);
   }
   const ch = cesi(z); if (ch.childNodes.length) { const f = el('p', 'x'); f.appendChild(ch); s.appendChild(f); }
-  const g = golyRadek(z, goly, true); if (g) { s.appendChild(g); if (!goly && !(st.ja && st.ja.premium) && !V_APLIKACI) s.appendChild(el('p', 'cena8', 'Naše tipy v minusu? Další měsíc zdarma.')); }
+  const g = golyRadek(z, goly, true); if (g) { s.appendChild(g); }   // app-v1.26 (kritik): záruka jen jednou, u nabídky
   const hb = hlidejTlacitko(z); if (hb) s.appendChild(hb);
   return s;
 }
