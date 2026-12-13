@@ -1,9 +1,9 @@
 {
  "model": "CORE 4.3 SE v2.5",
- "vytvoreno": "2026-12-13T11:54:19Z",
+ "vytvoreno": "2026-12-13T12:44:53Z",
  "tipDne": null,
  "tipyZamcene": false,
- "aktualizace": "2026-12-13T11:13:39Z",
+ "aktualizace": "2026-12-13T12:14:00Z",
  "zapasy": [
   {
    "gameId": 2026020527,
@@ -35,7 +35,7 @@
    "slug": "2026-12-13-boston-carolina",
    "hasGoals": true,
    "cas": "19:00",
-   "kdy": "v neděli 19:00",
+   "kdy": "dnes 19:00",
    "fav": "CAR",
    "favShort": "Carolina",
    "favP": 0.8353,
@@ -300,7 +300,7 @@
    "slug": "2026-12-14-buffalo-ottawa",
    "hasGoals": true,
    "cas": "20:00",
-   "kdy": "v pondělí 20:00",
+   "kdy": "zítra 20:00",
    "fav": "OTT",
    "favShort": "Ottawa",
    "favP": 0.5751,
