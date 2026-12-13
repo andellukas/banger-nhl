@@ -4,7 +4,7 @@
 // Data: /data/dnes.json (generátor), účet a kredity: /api/*.php (server-v0.3).
 // Všechna data se vkládají přes textContent, nikdy jako HTML.
 'use strict';
-const VERZE = 'app-v1.31';   // app-v1.31: na první obrazovce i řádek zápasu (nadpis dne skrytý, den ukazuje přepínač)   // app-v1.30: kritik 3. kolo   // app-v1.29: nadpis Včera a Kdo dá gól nad panelem, podnadpis jako web   // app-v1.28: kritik 2. kolo   // app-v1.27: kritik – jedno hlavní číslo, legenda Včera, zisk ze 100 Kč   // app-v1.26: opravy podle kritika (kurz, popisky, zelený řádek Tipu dne)   // app-v1.25: srozumitelné popisky Tipu dne   // app-v1.24: „Naše tipy měsíc v minusu?“   // app-v1.23: řádek Včerejší Tip dne   // app-v1.22: Tip dne vždycky (model / výhodný kurz / nejvyšší šance)   // app-v1.19: šedé texty čitelnější (kontrast 5:1)   // app-v1.18: Výsledky všechny dny jako web   // app-v1.15: pojistka první obrazovky, Účet bez ceny
+const VERZE = 'app-v1.32';   // app-v1.32: Výsledky bez věty „Tak by to vyšlo…“   // app-v1.31: na první obrazovce i řádek zápasu (nadpis dne skrytý, den ukazuje přepínač)   // app-v1.30: kritik 3. kolo   // app-v1.29: nadpis Včera a Kdo dá gól nad panelem, podnadpis jako web   // app-v1.28: kritik 2. kolo   // app-v1.27: kritik – jedno hlavní číslo, legenda Včera, zisk ze 100 Kč   // app-v1.26: opravy podle kritika (kurz, popisky, zelený řádek Tipu dne)   // app-v1.25: srozumitelné popisky Tipu dne   // app-v1.24: „Naše tipy měsíc v minusu?“   // app-v1.23: řádek Včerejší Tip dne   // app-v1.22: Tip dne vždycky (model / výhodný kurz / nejvyšší šance)   // app-v1.19: šedé texty čitelnější (kontrast 5:1)   // app-v1.18: Výsledky všechny dny jako web   // app-v1.15: pojistka první obrazovky, Účet bez ceny
 // app-v1.12:   // app-v1.12: Výsledky po dnech jako web (kritik 17)
 // app-v1.11:   // app-v1.11: kritik 16 (góly po dnech, bez dvojího „od 6. 12.“)
 // app-v1.10:   // app-v1.10: Účet – zaškrtávátka a spodní okraj (kritik 15)
@@ -796,7 +796,6 @@ async function nactiVysledky() {
   t8.appendChild(el('p', 'hk8-v num ok', `${TV.zisk > 0 ? '+' : TV.zisk < 0 ? '\u2212' : ''}${tis(Math.abs(TV.zisk))}\u00a0Kč`));
   t8.appendChild(el('p', 'hk8-p', `kdybys vsadil 100 Kč na každý náš vybraný tip (${Tpres} ${zze(TV.tipu)} ${tis(TV.tipu)} tipů vyšlo)`));
   const tr8 = el('div', 'hk8-r'); const a8 = el('span', null, 'Vyhrálo '); a8.appendChild(el('b', 'num', `${Math.round(TV.vyslo / TV.tipu * 100)}\u00a0%`)); a8.append(' tipů'); tr8.appendChild(a8); tr8.appendChild(el('span', null, 'jen výhodné kurzy')); t8.appendChild(tr8);   // app-v0.95 (kritik): 59,9 vs 60,7 mátlo
-  t8.appendChild(el('p', 'hk8-pozn', 'Tak by to vyšlo od 2019. Výpočet u\u00a0každého zápasu znal jen to, co bylo předem.'));
   const zh = el('div', 'sec-h'); zh.appendChild(el('h2', null, 'Živé tipy')); zh.appendChild(el('span', 'meta', 'od 6.\u00a012.'));
   // app-v0.82: karta živých tipů – zisk/ztráta, křivka, trefeno X z Y
   const s = el('section', 'hk8 zive8');
