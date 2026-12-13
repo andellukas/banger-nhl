@@ -4,7 +4,7 @@
 // Data: /data/dnes.json (generátor), účet a kredity: /api/*.php (server-v0.3).
 // Všechna data se vkládají přes textContent, nikdy jako HTML.
 'use strict';
-const VERZE = 'app-v1.16';   // app-v1.15: pojistka první obrazovky, Účet bez ceny
+const VERZE = 'app-v1.17';   // app-v1.15: pojistka první obrazovky, Účet bez ceny
 // app-v1.12:   // app-v1.12: Výsledky po dnech jako web (kritik 17)
 // app-v1.11:   // app-v1.11: kritik 16 (góly po dnech, bez dvojího „od 6. 12.“)
 // app-v1.10:   // app-v1.10: Účet – zaškrtávátka a spodní okraj (kritik 15)
@@ -839,7 +839,7 @@ async function nactiVysledky() {
     return a;
   };
   const dnyG = poDnech(gtip.slice(0, 12), radekG, (rr) => { const o = rr.filter((z) => z.golyVysel === 1).length; return `vyšlo ${o} ${zze(rr.length)} ${rr.length}`; });
-  pg.replaceChildren(tg, gh, gs, ...dnyG);
+  pg.replaceChildren(tg, ...dnyG);   // app-v1.17 (Lukáš 12:47): bez souhrnu „Živé tipy od 6. 12.“ – neprodává
   const seg = el('div', 'seg8'); seg.setAttribute('role', 'tablist');
   [['Vítěz', pv], ['Góly', pg]].forEach(([t, p], i) => { const btn = el('button', '', t); btn.type = 'button'; btn.setAttribute('role', 'tab'); btn.setAttribute('aria-selected', i === 0 ? 'true' : 'false');
     btn.addEventListener('click', () => { [...seg.children].forEach((x, j) => x.setAttribute('aria-selected', j === i ? 'true' : 'false')); pv.hidden = i !== 0; pg.hidden = i !== 1; dorovnejVysledky(); }); seg.appendChild(btn); });
