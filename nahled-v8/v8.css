@@ -398,3 +398,6 @@ main .karta p.kurz.zisk-t b.num{color:var(--tip);font-size:24px;font-weight:800}
 .s2.po .s2-n b small{font-size:13px}
 .vys.jedna{grid-template-columns:1fr}   /* v8-5.9: jen číslo od 2019 */
 main .karta p.kurz b.num span{color:inherit;font:inherit}   /* v8-6.1: zelené +2 728 Kč (vnořené číslo z test.json bralo šedou) */
+
+/* v8-6.2: poctivě, odkud Tip dne je (model / výhodný kurz / nejvyšší šance) */
+.tip .druh{margin-top:4px;font-size:13px;line-height:1.35;color:var(--m)}

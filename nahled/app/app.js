@@ -4,7 +4,7 @@
 // Data: /data/dnes.json (generátor), účet a kredity: /api/*.php (server-v0.3).
 // Všechna data se vkládají přes textContent, nikdy jako HTML.
 'use strict';
-const VERZE = 'app-v1.21';   // app-v1.19: šedé texty čitelnější (kontrast 5:1)   // app-v1.18: Výsledky všechny dny jako web   // app-v1.15: pojistka první obrazovky, Účet bez ceny
+const VERZE = 'app-v1.22';   // app-v1.22: Tip dne vždycky (model / výhodný kurz / nejvyšší šance)   // app-v1.19: šedé texty čitelnější (kontrast 5:1)   // app-v1.18: Výsledky všechny dny jako web   // app-v1.15: pojistka první obrazovky, Účet bez ceny
 // app-v1.12:   // app-v1.12: Výsledky po dnech jako web (kritik 17)
 // app-v1.11:   // app-v1.11: kritik 16 (góly po dnech, bez dvojího „od 6. 12.“)
 // app-v1.10:   // app-v1.10: Účet – zaškrtávátka a spodní okraj (kritik 15)
@@ -287,7 +287,9 @@ function kresli() {
   const ted = new Date().toISOString();
   const budouci = d.zapasy.filter((z) => !hotovo(z));
   const h = d.zapasy.find((z) => z.gameId === d.tipDne && z.start > ted);
-  if (h) hb.appendChild(h.tipZamceny && !tipKdo(h) ? heroZamceny(h, budouci) : hero(h, true, gol[h.gameId]));
+  const druh = d.tipDneDruh || 'model';   // app-v1.22 (Lukáš 13. 12. 17:53): Tip dne je vždycky – model / výhodný kurz / nejvyšší šance
+  if (h && druh !== 'model') hb.appendChild(hero(h, true, gol[h.gameId], d));
+  else if (h) hb.appendChild(h.tipZamceny && !tipKdo(h) ? heroZamceny(h, budouci) : hero(h, true, gol[h.gameId]));
   else {
     let zbyva = budouci.filter((z) => z.start > ted);
     if (zbyva.length) { const prvni = zbyva.map((z) => z.gameDate).sort()[0]; zbyva = zbyva.filter((z) => z.gameDate === prvni); }   // app-v0.20: nejbližší večer
@@ -377,18 +379,24 @@ function tabule(z, t, jeTip) {
   c.appendChild(b(pa, z.away)); c.appendChild(el('i')); c.appendChild(b(ph, z.home));
   d.appendChild(sl(z.away)); d.appendChild(c); d.appendChild(sl(z.home)); return d;
 }
-function hero(z, jeTip, goly) {   // app-v0.12: stejný Tip dne jako web (web-gen-v1.5)
-  const t = jeTip ? tipKdo(z) : z.fav;
+function hero(z, jeTip, goly, dd) {   // app-v0.12: stejný Tip dne jako web (web-gen-v1.5); dd = data, když Tip dne nevybral model (app-v1.22)
+  const druh = dd ? dd.tipDneDruh : (jeTip ? 'model' : null);
+  const t = dd ? dd.tipDneTym : jeTip ? tipKdo(z) : z.fav;
   const p = t === z.home ? z.pHome : 1 - z.pHome;
   const s = el('section', 'hero' + (jeTip ? ' s-tipem' : ''));
   const kdy = z.kdy || ((z.gameDate === dnesPraha() ? 'dnes ' : z.gameDate === posunDen(dnesPraha(), 1) ? 'zítra ' : '') + z.cas);   // app-v0.70: stejný čas jako web („v noci na neděli 3:00“)
   const outs = jeTip && p < 0.5;   // app-v0.85 (kritik 3): hlavička jako web – „Tip dne · čas“ a vpravo Proč ›
   const kh = el('p', 'kdy kdy8'); kh.appendChild(el('span', '', jeTip ? `Tip dne · ${kdy}` : `Favorit · ${kdy}`));
   const pr = el('a', 'proc8', 'Proč'); pr.href = outs ? '../jak-to-funguje.html#outsider' : z.url; kh.appendChild(pr); s.appendChild(kh);
-  s.appendChild(el('h2', 'hl', jeTip ? `Vsaď na ${AKUZ[kratce(z, t)] || kratce(z, t)}` : kratce(z, t)));
+  s.appendChild(el('h2', 'hl', druh === 'sance' ? `Nejspíš vyhraje ${kratce(z, t)}` : jeTip ? `Vsaď na ${AKUZ[kratce(z, t)] || kratce(z, t)}` : kratce(z, t)));
   if (!jeTip) s.appendChild(el('p', 'why', 'Sázkovky to odhadly dobře, výhoda tu zatím není. Jakmile se objeví, dáme tip.'));
+  else s.appendChild(el('p', 'why druh8', druh === 'kurz' ? 'Model tip nedal · nejjistější výhodný kurz' : druh === 'sance' ? 'Model tip nedal · zápas s nejvyšší šancí' : 'Vybral náš model · výhoda proti sázkovkám'));   // app-v1.22: poctivě, odkud tip je (stejně jako web v8-6.2)
   s.appendChild(tabule(z, t, jeTip));   // app-v0.80: tabule jako na webu v8
-  if (jeTip) {   // app-v0.85: řádek kurzu jako web
+  if (dd) {   // app-v1.22: kurz pro tým Tipu dne + skutečný kurz sázkovky
+    const k = el('p', 'kurz8'); const ks = el('span', '', 'Vyplatí se od kurzu');
+    ks.appendChild(el('small', '', dd.tipDneKurz ? `sázkovky teď dávají ${kurz(dd.tipDneKurz)}` : 'kurz sázkovek zatím není'));
+    k.appendChild(ks); k.appendChild(el('b', 'num', kurz(dd.tipDneOd))); s.appendChild(k);
+  } else if (jeTip) {   // app-v0.85: řádek kurzu jako web
     const trh = t === z.home ? z.marketPHome : 1 - z.marketPHome;
     const k = el('p', 'kurz8'); const ks = el('span', '', 'Vyplatí se od kurzu');
     if (trh != null && !Number.isNaN(trh)) { const my = t === z.home ? z.pHome : 1 - z.pHome; ks.appendChild(el('small', '', `${my < 0.5 ? 'outsider · sázkovky jen' : `sázkovky ${AKUZ[kratce(z, t)] ? 'jí' : 'mu'} dávají jen`} ${Math.round(trh * 100)}\u00a0%`)); }   // app-v1.04: stejně jako web

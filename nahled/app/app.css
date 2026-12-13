@@ -635,3 +635,6 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom))!important}
 @media (max-width:719px){#v-ucet .form{padding:20px!important}}
 #v-ucet .btn-gold{border-radius:999px!important}   /* app-v1.15 kritik: tlačítko jako pilulka (web) */
 @media (max-width:719px) and (max-height:660px){#v-ucet .form{padding:16px!important}html body main#v-ucet{padding-top:12px!important}}   /* app-v1.15: na 360×640 nad lištou zbyde místo */
+
+/* app-v1.22: řádek „odkud je Tip dne“ jako web v8 */
+.hero .why.druh8{font-size:13px;margin:4px 0 0;color:var(--mute,#868b92)}
