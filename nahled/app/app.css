@@ -658,3 +658,5 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom))!important}
 .kdy8 .vsad{color:var(--mute);font-weight:600}.kdy8 .vsad.hned{color:var(--green);font-weight:700}
 .kdy8 > span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 .rz8 .st .zive{color:var(--text)}.rz8 .st small.zive{color:var(--ice,#7cc4ff);font-weight:600}
+.hk8-p .hk-r2{display:block}
+.hk8-p .hk-r1{display:block;text-wrap:balance}

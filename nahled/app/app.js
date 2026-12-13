@@ -4,7 +4,7 @@
 // Data: /data/dnes.json (generátor), účet a kredity: /api/*.php (server-v0.3).
 // Všechna data se vkládají přes textContent, nikdy jako HTML.
 'use strict';
-const VERZE = 'app-v1.33';   // app-v1.33: kdy vsadit v hlavičce Tipu dne   // app-v1.32: Výsledky bez věty „Tak by to vyšlo…“   // app-v1.31: na první obrazovce i řádek zápasu (nadpis dne skrytý, den ukazuje přepínač)   // app-v1.30: kritik 3. kolo   // app-v1.29: nadpis Včera a Kdo dá gól nad panelem, podnadpis jako web   // app-v1.28: kritik 2. kolo   // app-v1.27: kritik – jedno hlavní číslo, legenda Včera, zisk ze 100 Kč   // app-v1.26: opravy podle kritika (kurz, popisky, zelený řádek Tipu dne)   // app-v1.25: srozumitelné popisky Tipu dne   // app-v1.24: „Naše tipy měsíc v minusu?“   // app-v1.23: řádek Včerejší Tip dne   // app-v1.22: Tip dne vždycky (model / výhodný kurz / nejvyšší šance)   // app-v1.19: šedé texty čitelnější (kontrast 5:1)   // app-v1.18: Výsledky všechny dny jako web   // app-v1.15: pojistka první obrazovky, Účet bez ceny
+const VERZE = 'app-v1.35';   // app-v1.35: Výsledky Góly po řádcích   // app-v1.34: Výsledky – trefa vítěze 60 %   // app-v1.33: kdy vsadit v hlavičce Tipu dne   // app-v1.32: Výsledky bez věty „Tak by to vyšlo…“   // app-v1.31: na první obrazovce i řádek zápasu (nadpis dne skrytý, den ukazuje přepínač)   // app-v1.30: kritik 3. kolo   // app-v1.29: nadpis Včera a Kdo dá gól nad panelem, podnadpis jako web   // app-v1.28: kritik 2. kolo   // app-v1.27: kritik – jedno hlavní číslo, legenda Včera, zisk ze 100 Kč   // app-v1.26: opravy podle kritika (kurz, popisky, zelený řádek Tipu dne)   // app-v1.25: srozumitelné popisky Tipu dne   // app-v1.24: „Naše tipy měsíc v minusu?“   // app-v1.23: řádek Včerejší Tip dne   // app-v1.22: Tip dne vždycky (model / výhodný kurz / nejvyšší šance)   // app-v1.19: šedé texty čitelnější (kontrast 5:1)   // app-v1.18: Výsledky všechny dny jako web   // app-v1.15: pojistka první obrazovky, Účet bez ceny
 // app-v1.12:   // app-v1.12: Výsledky po dnech jako web (kritik 17)
 // app-v1.11:   // app-v1.11: kritik 16 (góly po dnech, bez dvojího „od 6. 12.“)
 // app-v1.10:   // app-v1.10: Účet – zaškrtávátka a spodní okraj (kritik 15)
@@ -801,8 +801,8 @@ async function nactiVysledky() {
   const t8 = el('section', 'hk8 test8');
   t8.appendChild(el('p', 'kdy', `Naše tipy zpětně od října 2019 · ${tis(TE.zapasu)} zápasů`));
   t8.appendChild(el('p', 'hk8-v num ok', `${TV.zisk > 0 ? '+' : TV.zisk < 0 ? '\u2212' : ''}${tis(Math.abs(TV.zisk))}\u00a0Kč`));
-  t8.appendChild(el('p', 'hk8-p', `kdybys vsadil 100 Kč na každý náš vybraný tip (${Tpres} ${zze(TV.tipu)} ${tis(TV.tipu)} tipů vyšlo)`));
-  const tr8 = el('div', 'hk8-r'); const a8 = el('span', null, 'Vyhrálo '); a8.appendChild(el('b', 'num', `${Math.round(TV.vyslo / TV.tipu * 100)}\u00a0%`)); a8.append(' tipů'); tr8.appendChild(a8); tr8.appendChild(el('span', null, 'jen výhodné kurzy')); t8.appendChild(tr8);   // app-v0.95 (kritik): 59,9 vs 60,7 mátlo
+  { const pv = el('p', 'hk8-p'); pv.appendChild(el('span', 'hk-r1', 'kdybys vsadil 100\u00a0Kč na každý náš vybraný tip')); pv.appendChild(el('span', 'hk-r2', `(${Tpres} ${zze(TV.tipu)} ${tis(TV.tipu)} tipů vyšlo)`)); t8.appendChild(pv); }   // app-v1.35: po řádcích jako Góly
+  const tr8 = el('div', 'hk8-r'); const a8 = el('span', null, 'Vítěze trefíme v '); a8.appendChild(el('b', 'num', `${Math.round(TE.trefaModel || 60)}\u00a0%`)); a8.append(' zápasů'); tr8.appendChild(a8); tr8.appendChild(el('span', null, 'od roku 2019')); t8.appendChild(tr8);   // app-v1.34 (Lukáš 22:20): přesnost modelu místo 55 % tipů   // app-v0.95 (kritik): 59,9 vs 60,7 mátlo
   const zh = el('div', 'sec-h'); zh.appendChild(el('h2', null, 'Živé tipy')); zh.appendChild(el('span', 'meta', 'od 6.\u00a012.'));
   // app-v0.82: karta živých tipů – zisk/ztráta, křivka, trefeno X z Y
   const s = el('section', 'hk8 zive8');
@@ -853,8 +853,8 @@ async function nactiVysledky() {
   const tg = el('section', 'hk8 test8');
   tg.appendChild(el('p', 'kdy', innerWidth < 380 ? 'Naše tipy zpětně od října 2019' : `Naše tipy zpětně od října 2019 · ${tis(TG.zapasu)} zápasů`));   // app-v1.11: na úzkém mobilu bez „října“, ať je to na 1 řádek
   tg.appendChild(el('p', 'hk8-v num ok', `${TG.zisk > 0 ? '+' : TG.zisk < 0 ? '\u2212' : ''}${tis(Math.abs(TG.zisk))}\u00a0Kč`));
-  tg.appendChild(el('p', 'hk8-p', `kdybys vsadil 100 Kč na každý náš vybraný tip na počet gólů (${tis(TG.vyslo)} ${zze(TG.tipu)} ${tis(TG.tipu)} tipů vyšlo)`));
-  tg.appendChild(el('p', 'hk8-pozn', 'Tip na víc, nebo míň gólů, než čeká sázkovka. Výpočet znal jen to, co bylo předem.'));
+  { const pg = el('p', 'hk8-p'); pg.appendChild(el('span', 'hk-r1', 'kdybys vsadil 100\u00a0Kč na každý náš vybraný tip')); pg.appendChild(el('span', 'hk-r2', `(${tis(TG.vyslo)} ${zze(TG.tipu)} ${tis(TG.tipu)} tipů vyšlo)`)); tg.appendChild(pg); }   // app-v1.35 (Lukáš 22:26): po řádcích
+  tg.appendChild(el('p', 'hk8-pozn', 'Tip na víc, nebo míň gólů, než čeká sázkovka.'));
   const gtip = hot.filter((z) => z.golyTip), gok = gtip.filter((z) => z.golyVysel === 1).length;
   const gh = el('div', 'sec-h'); gh.appendChild(el('h2', null, 'Živé tipy na góly')); gh.appendChild(el('span', 'meta', od ? `od ${+od[2]}.\u00a0${+od[1]}.` : ''));
   const gs = el('section', 'hk8 zive8');   gs.appendChild(el('p', 'hk8-v num', `${gok} ${zze(gtip.length)} ${gtip.length}`)); gs.appendChild(el('p', 'hk8-p', `tipů vyšlo, to je ${gtip.length ? Math.round(gok / gtip.length * 100) : 0}\u00a0%`));

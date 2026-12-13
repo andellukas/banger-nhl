@@ -2,7 +2,7 @@
 <html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Utah – Chicago: tip a šance – BANGER (vzhled v8)</title><meta name="theme-color" content="#0a0b0d"><meta name="color-scheme" content="dark"><meta name="robots" content="noindex">
 <link rel="preload" href="../fonty/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../v8.css?v=v8-7.3"></head>
+<link rel="stylesheet" href="../v8.css?v=v8-7.4"></head>
 <body>
 <header class="hl"><div class="sl"><div class="hl-r"><a class="logo" href="../">BANGER<small>tipy na NHL</small></a><a class="btn-s" href="../../nahled/app/">Aplikace</a></div><nav class="zal" aria-label="Hlavní menu"><a href=".././" aria-current=page>Tipy</a><a href="../cesi-v-nhl.html">Češi</a><a href="../kdo-chyta-dnes.html">Brankáři</a><a href="../vysledky.html">Výsledky</a><a href="../jak-to-funguje.html">Jak to funguje</a></nav></div></header>
 <main class="sl">
@@ -25,11 +25,13 @@
     var k = document.querySelector('main .blok'); if (!k) return;
     k.style.paddingBottom = '';
     if (innerWidth >= 720 || scrollY > 40) return;
-    var vh = innerHeight, kb = k.getBoundingClientRect().bottom; if (kb > vh) return;
-    var bl = [].slice.call(document.querySelectorAll('main .sek-h, main .karta > *, main .co-dal a, main > p'));
-    var posl = kb, rez = null;
+    var vh = innerHeight; try { var pr = document.createElement('div'); pr.style.cssText = 'position:fixed;top:0;left:0;width:1px;height:100svh;visibility:hidden;pointer-events:none'; document.body.appendChild(pr); vh = Math.min(vh, pr.getBoundingClientRect().height || vh); pr.remove(); } catch (e) {} if (window.visualViewport) vh = Math.min(vh, visualViewport.height); var kb = k.getBoundingClientRect().bottom; if (kb > vh) return;
+    var bl = [].slice.call(document.querySelectorAll('main .sek-h, main .karta > *:not(.gt-h), main .co-dal a, main > p'));
+    var posl = kb, rez = null, pred = kb, poslEl = null;
     bl.forEach(function (x) { var b = x.getBoundingClientRect(); if (b.height <= 0 || b.top < kb - 1) return;
-      if (b.bottom <= vh) { if (!rez) posl = Math.max(posl, b.bottom); } else if (b.top < vh && !rez) rez = x; });
+      if (b.bottom <= vh) { if (!rez && b.bottom > posl) { pred = posl; posl = b.bottom; poslEl = x; } } else if (b.top < vh && !rez) rez = x; });
+    if (poslEl && poslEl.classList.contains('sek-h')) { var dal = poslEl.nextElementSibling || (poslEl.parentElement && poslEl.parentElement.nextElementSibling);
+      if (rez || (dal && dal.getBoundingClientRect().top < vh)) { posl = pred; rez = rez || poslEl; } }   /* v8-7.4: nadpis sekce nesmí zůstat dole sám */
     if (!rez) return;
     var zb = vh - posl; if (zb <= 0 || zb > 200) return;
     k.style.paddingBottom = (parseFloat(getComputedStyle(k).paddingBottom) + zb) + 'px';

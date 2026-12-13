@@ -435,3 +435,6 @@ main .karta p.kurz b.num span{color:inherit;font:inherit}   /* v8-6.1: zelené +
 .tip-k > span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 /* v8-7.3: živé skóre */
 .st .zive{color:var(--t)}.st small.zive{color:var(--ice);font-weight:600}
+/* v8-7.4 (Lukáš 22:26): text karty Výsledků po řádcích – věta / (kolik vyšlo) / popis */
+.hk-p .hk-r2{display:block}
+.hk-p .hk-r1{display:block;text-wrap:balance}
