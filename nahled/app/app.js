@@ -4,7 +4,7 @@
 // Data: /data/dnes.json (generátor), účet a kredity: /api/*.php (server-v0.3).
 // Všechna data se vkládají přes textContent, nikdy jako HTML.
 'use strict';
-const VERZE = 'app-v1.23';   // app-v1.23: řádek Včerejší Tip dne   // app-v1.22: Tip dne vždycky (model / výhodný kurz / nejvyšší šance)   // app-v1.19: šedé texty čitelnější (kontrast 5:1)   // app-v1.18: Výsledky všechny dny jako web   // app-v1.15: pojistka první obrazovky, Účet bez ceny
+const VERZE = 'app-v1.24';   // app-v1.24: „Naše tipy měsíc v minusu?“   // app-v1.23: řádek Včerejší Tip dne   // app-v1.22: Tip dne vždycky (model / výhodný kurz / nejvyšší šance)   // app-v1.19: šedé texty čitelnější (kontrast 5:1)   // app-v1.18: Výsledky všechny dny jako web   // app-v1.15: pojistka první obrazovky, Účet bez ceny
 // app-v1.12:   // app-v1.12: Výsledky po dnech jako web (kritik 17)
 // app-v1.11:   // app-v1.11: kritik 16 (góly po dnech, bez dvojího „od 6. 12.“)
 // app-v1.10:   // app-v1.10: Účet – zaškrtávátka a spodní okraj (kritik 15)
@@ -412,7 +412,7 @@ function hero(z, jeTip, goly, dd) {   // app-v0.12: stejný Tip dne jako web (we
     k.appendChild(ks); k.appendChild(el('b', 'num', kurz(z.vyplatiOd))); s.appendChild(k);
   }
   const ch = cesi(z); if (ch.childNodes.length) { const f = el('p', 'x'); f.appendChild(ch); s.appendChild(f); }
-  const g = golyRadek(z, goly, true); if (g) { s.appendChild(g); if (!goly && !(st.ja && st.ja.premium) && !V_APLIKACI) s.appendChild(el('p', 'cena8', 'Měsíc v minusu? Další máš zdarma.')); }
+  const g = golyRadek(z, goly, true); if (g) { s.appendChild(g); if (!goly && !(st.ja && st.ja.premium) && !V_APLIKACI) s.appendChild(el('p', 'cena8', 'Naše tipy v minusu? Další měsíc zdarma.')); }
   const hb = hlidejTlacitko(z); if (hb) s.appendChild(hb);
   return s;
 }
@@ -826,7 +826,7 @@ async function nactiVysledky() {
   };
   const kcS = (n) => `${n > 0 ? '+' : n < 0 ? '\u2212' : ''}${Math.abs(n)}\u00a0Kč`;
   const dnyV = poDnech(tipy, radekV, (rr) => kcS(Math.round(rr.reduce((a, z) => a + (z.profit || 0), 0) * 100)));   // app-v1.12: po dnech jako web
-  const gk = el('section', 'gar8'); gk.appendChild(el('h3', '', 'Měsíc v minusu? Nevadí.')); gk.appendChild(el('p', '', 'Za měsíc, který nevyjde, neplatíš.'));   // app-v0.94 (Lukáš 11:05)   // app-v0.85
+  const gk = el('section', 'gar8'); gk.appendChild(el('h3', '', 'Naše tipy v minusu? Nevadí.')); gk.appendChild(el('p', '', 'Když naše tipy za měsíc skončí v minusu, další měsíc neplatíš.'));   // app-v0.94 (Lukáš 11:05)   // app-v0.85
   const MES = ['Leden', 'Únor', 'Březen', 'Duben', 'Květen', 'Červen', 'Červenec', 'Srpen', 'Září', 'Říjen', 'Listopad', 'Prosinec'];   // app-v0.87: měsíc v minusu = důvod ke koupi
   const tm = tipy.length ? tipy[0].gameDate.slice(0, 7) : null;
   if (tm) { const zm = Math.round(tipy.filter((z) => z.gameDate.slice(0, 7) === tm).reduce((a, z) => a + (z.profit || 0), 0) * 100);
