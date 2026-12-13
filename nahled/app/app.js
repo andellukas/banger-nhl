@@ -4,7 +4,7 @@
 // Data: /data/dnes.json (generátor), účet a kredity: /api/*.php (server-v0.3).
 // Všechna data se vkládají přes textContent, nikdy jako HTML.
 'use strict';
-const VERZE = 'app-v1.14';   // app-v1.14: erby styl E (Petr)
+const VERZE = 'app-v1.15';   // app-v1.15: pojistka první obrazovky, Účet bez ceny
 // app-v1.12:   // app-v1.12: Výsledky po dnech jako web (kritik 17)
 // app-v1.11:   // app-v1.11: kritik 16 (góly po dnech, bez dvojího „od 6. 12.“)
 // app-v1.10:   // app-v1.10: Účet – zaškrtávátka a spodní okraj (kritik 15)
@@ -580,14 +580,12 @@ async function nactiMe() {
 function nastavNabidku() {
   const btn = $('#hlavniTlacitko'), pozn = $('#hlavniPozn');
   $('#nabidka').hidden = !!(st.ja && st.ja.premium);
-  const cena = (st.produkty.find((p) => p.monthly) || {}).price_czk;
-  const cenaTxt = cena > 0 ? `${cena.toLocaleString('cs-CZ')} Kč` : '';   // app-v0.12: bez ceny se cena neukazuje (dřív „[CENA]“)
   if (!st.ja) {
     btn.textContent = 'Vyzkoušet zdarma';
-    pozn.textContent = `${vecery(st.uvitaci)} zdarma, bez karty${cenaTxt ? `. Pak od ${cenaTxt} měsíčně` : ''}, zrušíš kdykoli.`;   // app-v0.85: stejná věta jako web
+    pozn.textContent = `${vecery(st.uvitaci)} zdarma, bez karty a bez závazku.`;   // app-v1.15: v aplikaci bez ceny (platí se jen na webu – Lukáš 12. 12.)
   } else {
     btn.textContent = 'Odemknout Premium';
-    pozn.textContent = `${cenaTxt ? `${cenaTxt} měsíčně, ` : ''}střelci a góly každý den v ceně. Zrušíš kdykoli.`;
+    pozn.textContent = 'Střelci a góly každý den.';   // app-v1.15: bez ceny
   }
 }
 
@@ -827,7 +825,7 @@ async function nactiVysledky() {
   const tg = el('section', 'hk8 test8');
   tg.appendChild(el('p', 'kdy', `Naše tipy zpětně od ${innerWidth < 380 ? '' : 'října '}2019 · ${tis(TG.zapasu)} zápasů`));   // app-v1.11: na úzkém mobilu bez „října“, ať je to na 1 řádek
   tg.appendChild(el('p', 'hk8-v num ok', `${TG.zisk > 0 ? '+' : TG.zisk < 0 ? '\u2212' : ''}${tis(Math.abs(TG.zisk))}\u00a0Kč`));
-  tg.appendChild(el('p', 'hk8-p', `kdybys vsadil 100 Kč na každý vybraný tip na góly (${tis(TG.vyslo)} ${zze(TG.tipu)} ${tis(TG.tipu)} tipů vyšlo)`));
+  tg.appendChild(el('p', 'hk8-p', `kdybys vsadil 100 Kč na každý vybraný tip na\u00a0góly (${tis(TG.vyslo)} ${zze(TG.tipu)} ${tis(TG.tipu)} tipů vyšlo)`));
   tg.appendChild(el('p', 'hk8-pozn', 'Tip na víc, nebo míň gólů, než čeká sázkovka. Výpočet znal jen to, co bylo předem.'));
   const gtip = hot.filter((z) => z.golyTip), gok = gtip.filter((z) => z.golyVysel === 1).length;
   const gh = el('div', 'sec-h'); gh.appendChild(el('h2', null, 'Živé tipy na góly')); gh.appendChild(el('span', 'meta', od ? `od ${+od[2]}.\u00a0${+od[1]}.` : ''));
@@ -857,11 +855,35 @@ function dorovnejVysledky() {
   if (!k) return;
   k.style.minHeight = ''; [...box.children].forEach((e) => e.style.removeProperty('margin-top')); const hv0 = k.querySelector('.hk8-v'); if (hv0) { hv0.style.fontSize = ''; hv0.style.whiteSpace = ''; }
   const v = document.querySelector('#v-vysledky');
-  if (!window.matchMedia('(max-width:719px)').matches || (v && v.hidden) || window.scrollY > 40 || !n || !d2) return;
+  if (!window.matchMedia('(max-width:719px)').matches || (v && v.hidden) || window.scrollY > 40) return;
   const lis = document.querySelector('.tabbar'), dno = lis && getComputedStyle(lis).display !== 'none' ? lis.getBoundingClientRect().top : innerHeight;
+  if (!n || !d2) { pojistkaObrazovky(v, dno); return; }
   const nt = n.getBoundingClientRect().top, db = d2.getBoundingClientRect().bottom;
   // app-v1.01: blok, který jen vykukuje nad lištou (do 60 px), jde celý pod ni
   for (const e of box.children) { const r = e.getBoundingClientRect(); if (r.top < dno && r.bottom > dno && e !== k) { const pr = e.previousElementSibling; if (pr && pr.classList.contains('sec-h') && pr !== k) { const rp = pr.getBoundingClientRect(); if (dno - rp.top <= 24) { pr.style.setProperty('margin-top', ((parseFloat(getComputedStyle(pr).marginTop) || 0) + dno - rp.top + 12) + 'px', 'important'); } break; } if (dno - r.top > 24) break; e.style.setProperty('margin-top', ((parseFloat(getComputedStyle(e).marginTop) || 0) + dno - r.top + 12) + 'px', 'important'); break; } }   // app-v1.04: první useknutý blok celý pod lištu
+  pojistkaObrazovky(v, dno);
+}
+// app-v1.15 (Lukáš 13. 12.: „první obrazovka elegantně“): žádný řádek useknutý lištou – useknutý řádek i se svým blokem celý pod lištu
+let pojPosunute = [];
+function pojistkaObrazovky(koren, dno) {
+  pojPosunute.forEach((e) => e.style.removeProperty('margin-top')); pojPosunute = [];
+  if (!koren || koren.hidden || window.scrollY > 40) return;
+  const posun = (el, cil) => { pojPosunute.push(el); for (let k = 0; k < 3; k++) { const d = cil - el.getBoundingClientRect().top; if (d <= 0.5) return; el.style.setProperty('margin-top', ((parseFloat(getComputedStyle(el).marginTop) || 0) + d) + 'px', 'important'); } };
+  for (let i = 0; i < 4; i++) {
+    const l = [...koren.querySelectorAll('*')].find((e) => { const b = e.getBoundingClientRect(); if (b.height <= 0 || b.height > 140 || b.bottom <= dno + 1 || b.top >= dno - 1) return false;
+      return e.tagName === 'svg' || e.tagName === 'IMG' || [...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim()); });
+    if (!l) break;
+    let cil = null, a = l; while (a && a !== koren) { if (dno - a.getBoundingClientRect().top <= 120) cil = a; else break; a = a.parentElement; }
+    if (!cil) break;
+    const pr = cil.previousElementSibling; if (pr && pr.matches('h2, h3, .sec-h') && dno - pr.getBoundingClientRect().top <= 150) cil = pr;
+    posun(cil, dno + 12);
+  }
+  for (let j = 0; j < 3; j++) {   // karta, ze které nad lištou kouká jen kousek (do 200 px), jde celá pod lištu
+    const karta = [...koren.querySelectorAll('*')].find((e) => { const b = e.getBoundingClientRect(); if (b.top >= dno - 1 || b.bottom <= dno + 1 || b.height < 40 || dno - b.top > 200) return false;
+      const st = getComputedStyle(e); return st.backgroundColor !== 'rgba(0, 0, 0, 0)' && parseFloat(st.borderTopLeftRadius) >= 4; });
+    if (!karta) break;
+    const pk = karta.previousElementSibling; posun(pk && pk.matches('h2, h3, .sec-h') && dno - pk.getBoundingClientRect().top <= 240 ? pk : karta, dno + 12);
+  }
 }
 window.addEventListener('resize', () => { clearTimeout(dorovnejVysledky.t); dorovnejVysledky.t = setTimeout(dorovnejVysledky, 150); });
 
