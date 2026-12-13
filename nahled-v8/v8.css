@@ -430,3 +430,8 @@ main .karta p.kurz b.num span{color:inherit;font:inherit}   /* v8-6.1: zelené +
 .gt .cena,.gt .gar{text-align:left}
 .gt-h{justify-content:flex-start;gap:8px}
 .btn-s{background:none;border:1px solid rgba(255,255,255,.18)}
+/* v8-7.3: kdy vsadit v hlavičce Tipu dne */
+.tip-k .vsad{color:var(--s);font-weight:600}.tip-k .vsad.hned{color:var(--tip);font-weight:700}
+.tip-k > span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+/* v8-7.3: živé skóre */
+.st .zive{color:var(--t)}.st small.zive{color:var(--ice);font-weight:600}
