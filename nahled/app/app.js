@@ -823,7 +823,7 @@ async function nactiVysledky() {
   const pg = el('div', 'vys-panel'); pg.id = 'vys-goly'; pg.hidden = true;
   const TG = TE.goly || { zapasu: 5650, tipu: 2033, vyslo: 1073, zisk: 6447 };
   const tg = el('section', 'hk8 test8');
-  tg.appendChild(el('p', 'kdy', `Naše tipy zpětně od ${innerWidth < 380 ? '' : 'října '}2019 · ${tis(TG.zapasu)} zápasů`));   // app-v1.11: na úzkém mobilu bez „října“, ať je to na 1 řádek
+  tg.appendChild(el('p', 'kdy', innerWidth < 380 ? 'Naše tipy zpětně od října 2019' : `Naše tipy zpětně od října 2019 · ${tis(TG.zapasu)} zápasů`));   // app-v1.11: na úzkém mobilu bez „října“, ať je to na 1 řádek
   tg.appendChild(el('p', 'hk8-v num ok', `${TG.zisk > 0 ? '+' : TG.zisk < 0 ? '\u2212' : ''}${tis(Math.abs(TG.zisk))}\u00a0Kč`));
   tg.appendChild(el('p', 'hk8-p', `kdybys vsadil 100 Kč na každý vybraný tip na\u00a0góly (${tis(TG.vyslo)} ${zze(TG.tipu)} ${tis(TG.tipu)} tipů vyšlo)`));
   tg.appendChild(el('p', 'hk8-pozn', 'Tip na víc, nebo míň gólů, než čeká sázkovka. Výpočet znal jen to, co bylo předem.'));

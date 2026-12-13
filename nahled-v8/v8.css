@@ -358,7 +358,7 @@ main p,footer p,.hk-p,.txt,.pozn,.gar,.cena{text-wrap:pretty}
 .srov{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0 12px}
 .srov>div{background:var(--k2);border-radius:14px;padding:12px 14px}
 .srov small{display:block;font-size:13px;color:var(--s);font-weight:500}
-.srov b{display:block;margin-top:2px;font-size:26px;font-weight:800;letter-spacing:-.02em}
+.srov b{display:block;margin-top:2px;font-size:20px;font-weight:800;letter-spacing:-.02em}
 .srov b small{display:inline;font-size:14px;color:var(--m);margin-left:1px}
 .gt-h{display:flex;align-items:center;justify-content:space-between}
 .gt-h .zamek{color:var(--zl)}
@@ -390,5 +390,9 @@ main .karta p.kurz.zisk-t b.num{color:var(--tip);font-size:24px;font-weight:800}
 /* v8-5.2 kritik 19: lícování a stejné velikosti */
 .blok-s.zive{padding:20px}
 .ra{padding:0 20px}
-.srov>div+div b{font-size:26px;color:var(--s)}
+.srov>div+div b{font-size:20px;color:var(--s)}   /* v8-5.5 kritik: hlavní číslo stránky je šance, ne výhoda */
 .nab:has(> a.odk:last-child){padding-bottom:8px}.nab > a.odk:last-child{min-height:44px}   /* v8-5.3 kritik 20: stejný okraj nahoře i dole */
+
+/* v8-5.5 kritik: po zápase je hlavní skóre – šance menší */
+.s2.po .s2-n b{font-size:24px}
+.s2.po .s2-n b small{font-size:13px}

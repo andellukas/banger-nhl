@@ -628,3 +628,10 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom))!important}
 #v-ucet label.souhlas input{margin:0;flex:none}#loginErr:empty{display:none}   /* app-v1.10 kritik 15: zaškrtávátka na střed, bez prázdného místa pod tlačítkem */
 #v-ucet label.souhlas input{margin:0!important;align-self:center!important}#v-ucet label.souhlas>span{align-self:center}
 #vys-goly .den-g{margin:14px 16px 6px;font-size:13px;font-weight:600;color:var(--sub)}#vys-goly .den-g:first-child{margin-top:8px}
+/* app-v1.15 kritik (bod 29): přepínače Vítěz/Góly i Nový účet/Přihlásit stejně jako na webu (.seg) */
+.seg8{gap:2px!important;padding:2px!important;border:0!important;border-radius:10px!important;background:var(--card)!important}
+.seg8 button,.tabs2 button{border-radius:8px!important;font-size:14px!important}
+.tabs2{border-radius:10px!important}
+@media (max-width:719px){#v-ucet .form{padding:20px!important}}
+#v-ucet .btn-gold{border-radius:999px!important}   /* app-v1.15 kritik: tlačítko jako pilulka (web) */
+@media (max-width:719px) and (max-height:660px){#v-ucet .form{padding:16px!important}html body main#v-ucet{padding-top:12px!important}}   /* app-v1.15: na 360×640 nad lištou zbyde místo */
