@@ -70,6 +70,7 @@
   }
   var posunute = [];
   function fit() {
+    if (document.querySelector('main [role=tabpanel]')) return;   /* v8-7.5 (Lukáš 22:47): Výsledky dorovnává jejich vlastní skript (v8-7.2+) – dvě dorovnání se rvala a po přepnutí na Góly dělala díru pod kartou */
     var k = [].filter.call(document.querySelectorAll('main .hk'), function (e) { return e.offsetParent; })[0]; if (!k) return;   // v8-3.5: viditelná karta (i záložka Góly)   // v8-3.2: úvodní stránku dorovnává její vlastní skript (karta .tip.roztazena) – dvě dorovnání se rvala a karta se rozbila (Lukáš 11:46)
     var hk = k.classList.contains('hk');
     k.style.marginBottom = ''; k.style.minHeight = ''; k.style.marginTop = ''; delete k.dataset.rostl;
