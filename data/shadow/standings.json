@@ -1,7 +1,7 @@
 {
  "season": 20262027,
  "version": "shadow-v1.15",
- "updatedAt": "2026-12-12T22:08:28Z",
+ "updatedAt": "2026-12-13T00:09:35Z",
  "source": "výsledky NHL (api-web.nhle.com), spočítáno BANGERem",
  "teams": [
   {
@@ -48,17 +48,17 @@
   },
   {
    "team": "MIN",
-   "gp": 34,
-   "w": 21,
+   "gp": 35,
+   "w": 22,
    "l": 7,
    "otl": 6,
-   "pts": 48,
-   "rw": 19,
-   "row": 21,
-   "gf": 120,
-   "ga": 87,
-   "form": "PVPPPVVVPP",
-   "ptsPct": 0.706
+   "pts": 50,
+   "rw": 20,
+   "row": 22,
+   "gf": 123,
+   "ga": 88,
+   "form": "VPPPVVVPPV",
+   "ptsPct": 0.714
   },
   {
    "team": "OTT",
@@ -145,6 +145,20 @@
    "ptsPct": 0.609
   },
   {
+   "team": "TBL",
+   "gp": 31,
+   "w": 17,
+   "l": 10,
+   "otl": 4,
+   "pts": 38,
+   "rw": 15,
+   "row": 17,
+   "gf": 95,
+   "ga": 90,
+   "form": "VPPPVVPPPP",
+   "ptsPct": 0.613
+  },
+  {
    "team": "MTL",
    "gp": 34,
    "w": 16,
@@ -157,20 +171,6 @@
    "ga": 103,
    "form": "PPPPPVPPPV",
    "ptsPct": 0.559
-  },
-  {
-   "team": "TBL",
-   "gp": 30,
-   "w": 17,
-   "l": 10,
-   "otl": 3,
-   "pts": 37,
-   "rw": 15,
-   "row": 17,
-   "gf": 94,
-   "ga": 89,
-   "form": "VVPPPVVPPP",
-   "ptsPct": 0.617
   },
   {
    "team": "BOS",
@@ -216,17 +216,17 @@
   },
   {
    "team": "WPG",
-   "gp": 34,
+   "gp": 35,
    "w": 16,
-   "l": 13,
+   "l": 14,
    "otl": 5,
    "pts": 37,
    "rw": 13,
    "row": 15,
-   "gf": 107,
-   "ga": 108,
-   "form": "VVVPPPPPVV",
-   "ptsPct": 0.544
+   "gf": 108,
+   "ga": 111,
+   "form": "VVPPPPPVVP",
+   "ptsPct": 0.529
   },
   {
    "team": "NYI",
@@ -369,6 +369,20 @@
    "ptsPct": 0.483
   },
   {
+   "team": "PIT",
+   "gp": 33,
+   "w": 13,
+   "l": 18,
+   "otl": 2,
+   "pts": 28,
+   "rw": 6,
+   "row": 10,
+   "gf": 96,
+   "ga": 113,
+   "form": "PVVPVPVVPV",
+   "ptsPct": 0.424
+  },
+  {
    "team": "PHI",
    "gp": 34,
    "w": 11,
@@ -395,20 +409,6 @@
    "ga": 105,
    "form": "PPPVVPVPPP",
    "ptsPct": 0.422
-  },
-  {
-   "team": "PIT",
-   "gp": 32,
-   "w": 12,
-   "l": 18,
-   "otl": 2,
-   "pts": 26,
-   "rw": 6,
-   "row": 10,
-   "gf": 95,
-   "ga": 112,
-   "form": "PPVVPVPVVP",
-   "ptsPct": 0.406
   },
   {
    "team": "CHI",
