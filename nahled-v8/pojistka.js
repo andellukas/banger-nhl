@@ -4,7 +4,7 @@
   var main = document.querySelector('main'); if (!main) return;
   // v8-5.5 (Lukáš 13. 12.: „první obrazovka elegantně“): pojistka – žádný řádek nesmí být useknutý spodním okrajem.
   // Useknutý řádek se i se svým blokem přesune celý pod okraj (dole zůstane klidná mezera, nikdy půlka textu).
-  var poj = [];
+  var poj = [], MAXP = 40;   // v8-5.6 (Lukáš 10:21): posun nejvýš o 40 px – nikdy díra přes půl obrazovky
   function listy() {
     var vh = innerHeight, out = null;
     [].some.call(document.querySelectorAll('main *'), function (e) {
@@ -29,10 +29,10 @@
     for (var i = 0; i < 4; i++) {
       var l = listy(); if (!l) break;
       var cil = null, a = l;
-      while (a && a !== main) { var g = vh - a.getBoundingClientRect().top; if (g <= 120) cil = a; else break; a = a.parentElement; }
+      while (a && a !== main) { var g = vh - a.getBoundingClientRect().top; if (g <= MAXP) cil = a; else break; a = a.parentElement; }
       if (!cil) break;   // useknutý kus je moc vysoký – nic nepřesouvat
       var pred = cil.previousElementSibling;   // nadpis nesmí zůstat sám nad mezerou
-      if (pred && pred.matches('h2, h3, .sek-h') && vh - pred.getBoundingClientRect().top <= 150) cil = pred;
+      if (pred && pred.matches('h2, h3, .sek-h') && vh - pred.getBoundingClientRect().top <= MAXP) cil = pred;
       posun(cil, vh + 2);
     }
     // karta (panel s pozadím), ze které nad okrajem kouká jen kousek, jde celá pod okraj – žádný useknutý panel
@@ -41,12 +41,12 @@
       [].some.call(document.querySelectorAll('main *'), function (e) {
         var b = e.getBoundingClientRect(); if (b.top >= vh - 1 || b.bottom <= vh + 1 || b.height < 40) return false;
         var st = getComputedStyle(e); if (st.backgroundColor === 'rgba(0, 0, 0, 0)' || st.backgroundColor === 'transparent' || parseFloat(st.borderTopLeftRadius) < 4) return false;
-        if (vh - b.top > 200) return false;   // velká karta, ze které je vidět hodně: pokračuje dál (řádky jsou celé)
+        if (vh - b.top > MAXP) return false;   // velká karta, ze které je vidět hodně: pokračuje dál (řádky jsou celé)
         karta = e; return true;
       });
       if (!karta) break;
       var pk = karta.previousElementSibling, sek = karta.parentElement;
-      if (pk && pk.matches('.sek-h, h2') && vh - pk.getBoundingClientRect().top <= 240) karta = pk;
+      if (pk && pk.matches('.sek-h, h2') && vh - pk.getBoundingClientRect().top <= MAXP) karta = pk;
       else if (!pk && sek && sek.matches('section') && sek.firstElementChild === karta) karta = sek;
       posun(karta, vh + 2);
     }
@@ -55,7 +55,7 @@
       var b = blok.getBoundingClientRect(), dal = blok.nextElementSibling;
       if (!dal || b.top >= vh || b.bottom > vh) return;
       if (dal.getBoundingClientRect().top + 32 <= vh) return;
-      if (vh - b.top > 150) return;
+      if (vh - b.top > MAXP) return;
       posun(blok, vh + 2);
     });
   }

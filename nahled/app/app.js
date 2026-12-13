@@ -4,7 +4,7 @@
 // Data: /data/dnes.json (generátor), účet a kredity: /api/*.php (server-v0.3).
 // Všechna data se vkládají přes textContent, nikdy jako HTML.
 'use strict';
-const VERZE = 'app-v1.15';   // app-v1.15: pojistka první obrazovky, Účet bez ceny
+const VERZE = 'app-v1.16';   // app-v1.15: pojistka první obrazovky, Účet bez ceny
 // app-v1.12:   // app-v1.12: Výsledky po dnech jako web (kritik 17)
 // app-v1.11:   // app-v1.11: kritik 16 (góly po dnech, bez dvojího „od 6. 12.“)
 // app-v1.10:   // app-v1.10: Účet – zaškrtávátka a spodní okraj (kritik 15)
@@ -866,6 +866,7 @@ function dorovnejVysledky() {
 // app-v1.15 (Lukáš 13. 12.: „první obrazovka elegantně“): žádný řádek useknutý lištou – useknutý řádek i se svým blokem celý pod lištu
 let pojPosunute = [];
 function pojistkaObrazovky(koren, dno) {
+  return;   // app-v1.16 (Lukáš 13. 12. 10:21): vypnuto – posouvání bloků pod lištu dělalo prázdné místo
   pojPosunute.forEach((e) => e.style.removeProperty('margin-top')); pojPosunute = [];
   if (!koren || koren.hidden || window.scrollY > 40) return;
   const posun = (el, cil) => { pojPosunute.push(el); for (let k = 0; k < 3; k++) { const d = cil - el.getBoundingClientRect().top; if (d <= 0.5) return; el.style.setProperty('margin-top', ((parseFloat(getComputedStyle(el).marginTop) || 0) + d) + 'px', 'important'); } };
