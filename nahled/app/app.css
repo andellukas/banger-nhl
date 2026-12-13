@@ -652,3 +652,5 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom))!important}
 .hero .why.druh8{margin:0 0 4px!important}
 /* app-v1.30 (kritik 3. kolo): kurz menší, ať soupeří jen jedno hlavní číslo */
 .kurz8 b{font-size:20px!important;font-weight:600!important;letter-spacing:-.01em!important}
+/* app-v1.31 (kritik 3. kolo bod 21–22): na mobilu den ukazuje přepínač, nadpis dne nad seznamem je navíc → pryč, aby se pod Tip dne vešel i řádek zápasu */
+@media (max-width:719px){#dny .sec-h{display:none!important}#dny > .sec{margin-top:12px!important}#dny .list{margin-top:0!important}}
