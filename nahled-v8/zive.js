@@ -1,9 +1,10 @@
-/* zive-v1.0 (Petr + Lukáš 13. 12. 2026 21:51): průběh zápasů naživo – skóre, třetina a čas.
-   Čte veřejné NHL skóre (api-web.nhle.com/v1/score/now, stejně jako Petrova appka) každých 30 s
+/* zive-v1.1 (Petr + Lukáš 13. 12. 2026 21:51): průběh zápasů naživo – skóre, třetina a čas.
+   Čte zive.json vedle sebe (NHL skóre, které každou 1–2 min ukládá workflow BANGER live – prohlížeč NHL přímo číst nesmí) každých 30 s
    a přepíše čas v řádcích zápasů, které se právě hrají. Řádek musí mít data-gid (id zápasu NHL).
    Když NHL neodpoví, nic se nemění – řádek ukazuje „Hraje se“ jako dřív. */
 (function () {
-  var URL = 'https://api-web.nhle.com/v1/score/now';
+  var SRC = (document.currentScript && document.currentScript.src) || location.href;
+  var ADR = new URL('zive.json', SRC).href;
   function popis(g) {
     var pd = g.periodDescriptor || {}, c = g.clock || {};
     if (g.gameState === 'FINAL' || g.gameState === 'OFF') return 'Konec';
@@ -28,7 +29,7 @@
   }
   function nacti() {
     if (!document.querySelector('[data-gid]')) return;
-    fetch(URL, { cache: 'no-store' }).then(function (o) { return o.ok ? o.json() : null; }).then(function (d) {
+    fetch(ADR + '?t=' + Date.now(), { cache: 'no-store' }).then(function (o) { return o.ok ? o.json() : null; }).then(function (d) {
       if (!d || !d.games) return;
       var hry = {}; d.games.forEach(function (g) { hry[String(g.id)] = g; });
       kresli(hry);

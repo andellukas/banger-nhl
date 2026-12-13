@@ -90,6 +90,23 @@ jobs:
           cp $LIVE_FILES _site/ 2>/dev/null || true
           touch _site/.nojekyll
 
+      # zive-v1.1 (Petr + Lukáš 13. 12. 2026): skóre, třetina a čas zápasů pro náhled – prohlížeč NHL číst nesmí (CORS), proto ho sem uloží tenhle krok
+      - name: Živé skóre pro náhled
+        continue-on-error: true
+        run: |
+          python - <<'PY'
+          import json, urllib.request
+          d = json.load(urllib.request.urlopen(urllib.request.Request("https://api-web.nhle.com/v1/score/now", headers={"User-Agent": "banger"}), timeout=20))
+          hry = [{"id": g.get("id"), "gameState": g.get("gameState"), "awayTeam": {"score": (g.get("awayTeam") or {}).get("score")},
+                  "homeTeam": {"score": (g.get("homeTeam") or {}).get("score")}, "periodDescriptor": g.get("periodDescriptor") or {}, "clock": g.get("clock") or {}}
+                 for g in d.get("games", [])]
+          t = json.dumps({"games": hry}, ensure_ascii=False, separators=(",", ":"))
+          for cesta in ("_site/nahled-v8/zive.json", "_site/nahled/app/zive.json"):
+              try: open(cesta, "w").write(t)
+              except OSError: pass
+          print(len(hry), "zápasů")
+          PY
+
       # cisla_testu-v1.0 (pořadník 4a-5): čísla „Náš výpočet od října 2019“ z posledního zpětného testu; když se nepovede, zůstane soubor z repa
       - name: Čísla ze zpětného testu
         continue-on-error: true
