@@ -638,3 +638,8 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom))!important}
 
 /* app-v1.22: řádek „odkud je Tip dne“ jako web v8 */
 .hero .why.druh8{font-size:13px;margin:4px 0 0;color:var(--mute,#868b92)}
+/* app-v1.23: Včerejší Tip dne (jako web v8-6.3) */
+.vt8{display:flex;align-items:center;gap:12px;min-height:56px;margin-top:16px;padding:10px 16px;border-radius:var(--r);background:var(--card);border:1px solid var(--line);color:var(--text)}
+.vt8-t{flex:1;min-width:0}.vt8-t small{display:block;font-size:13px;color:var(--mute)}.vt8-t b{display:block;font-size:16px;font-weight:700}
+.vt8-v{text-align:right}.vt8-v b{display:block;font-size:16px;font-weight:700}.vt8-v small{display:block;font-size:13px;color:var(--mute)}
+.vt8-v.ok b{color:var(--green)}.vt8-v.ko b{color:var(--red)}

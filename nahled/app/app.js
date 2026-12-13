@@ -4,7 +4,7 @@
 // Data: /data/dnes.json (generátor), účet a kredity: /api/*.php (server-v0.3).
 // Všechna data se vkládají přes textContent, nikdy jako HTML.
 'use strict';
-const VERZE = 'app-v1.22';   // app-v1.22: Tip dne vždycky (model / výhodný kurz / nejvyšší šance)   // app-v1.19: šedé texty čitelnější (kontrast 5:1)   // app-v1.18: Výsledky všechny dny jako web   // app-v1.15: pojistka první obrazovky, Účet bez ceny
+const VERZE = 'app-v1.23';   // app-v1.23: řádek Včerejší Tip dne   // app-v1.22: Tip dne vždycky (model / výhodný kurz / nejvyšší šance)   // app-v1.19: šedé texty čitelnější (kontrast 5:1)   // app-v1.18: Výsledky všechny dny jako web   // app-v1.15: pojistka první obrazovky, Účet bez ceny
 // app-v1.12:   // app-v1.12: Výsledky po dnech jako web (kritik 17)
 // app-v1.11:   // app-v1.11: kritik 16 (góly po dnech, bez dvojího „od 6. 12.“)
 // app-v1.10:   // app-v1.10: Účet – zaškrtávátka a spodní okraj (kritik 15)
@@ -250,6 +250,15 @@ function kresli() {
     w.appendChild(el('span', '', `Poslední data ${kdyAkt(d.aktualizace)}.`));
     w.appendChild(el('span', 'dl', ' Nové tipy se tu objeví, jakmile přijdou data.'));
     vb.appendChild(w);
+  }
+  const vt = d.vcera && d.vcera.tipDne;   // app-v1.23 (Petr 13. 12., Lukáš 18:10): jak dopadl včerejší Tip dne, stejně jako web v8-6.3
+  if (vt) {
+    const a = el('a', 'vt8'); a.href = vt.url;
+    a.appendChild(erbF(vt.tym, false));
+    const tx = el('span', 'vt8-t'); tx.appendChild(el('small', '', 'Včerejší Tip dne')); tx.appendChild(el('b', '', vt.kratce || vt.jmeno)); a.appendChild(tx);
+    const v = el('span', 'vt8-v ' + (vt.vyslo ? 'ok' : 'ko')); v.appendChild(el('b', '', vt.vyslo ? 'Vyšel' : 'Nevyšel'));
+    v.appendChild(el('small', 'num', vt.zisk != null ? `${vt.zisk > 0 ? '+' : vt.zisk < 0 ? '−' : ''}${Math.abs(vt.zisk)}\u00a0Kč` : vt.skore)); a.appendChild(v);
+    vb.appendChild(a);
   }
   const vz = (d.vcera && d.vcera.zapasy) || [];
   if (vz.length) {   // app-v0.59 (Petr 10. 12. 21:03): Včera jako vypsaný tiket – každý zápas na řádek, zelená fajfka / červený křížek

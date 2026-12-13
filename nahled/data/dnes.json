@@ -1,6 +1,6 @@
 {
  "model": "CORE 4.3 SE v2.5",
- "vytvoreno": "2026-12-13T16:57:27Z",
+ "vytvoreno": "2026-12-13T17:12:30Z",
  "tipDne": 2026020527,
  "tipyZamcene": false,
  "tipDneDruh": "kurz",
@@ -1345,6 +1345,19 @@
   "goly": {
    "vyslo": 7,
    "tipu": 13
+  },
+  "tipDne": {
+   "gameId": 2026020524,
+   "druh": "model",
+   "tym": "WSH",
+   "jmeno": "Washington Capitals",
+   "kratce": "Washington",
+   "vyslo": true,
+   "zisk": 114,
+   "kurz": 2.14,
+   "skore": "2:0",
+   "slug": "2026-12-12-washington-colorado",
+   "url": "../zapas/2026-12-12-washington-colorado.html"
   }
  },
  "bilance": {

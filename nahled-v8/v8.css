@@ -401,3 +401,9 @@ main .karta p.kurz b.num span{color:inherit;font:inherit}   /* v8-6.1: zelené +
 
 /* v8-6.2: poctivě, odkud Tip dne je (model / výhodný kurz / nejvyšší šance) */
 .tip .druh{margin-top:4px;font-size:13px;line-height:1.35;color:var(--m)}
+/* v8-6.3: řádek Včerejší Tip dne v kartě Jak nám to jde */
+.vt{grid-column:1/-1;display:flex;align-items:center;gap:12px;min-height:56px;padding:10px 20px;border-bottom:1px solid var(--ln)}
+.vt-t{flex:1;min-width:0}.vt-t small{display:block;font-size:13px;font-weight:500;color:var(--s)}.vt-t b{display:block;margin-top:1px;font-size:16px;font-weight:700}
+.vt-v{text-align:right}.vt-v b{display:block;margin:0;font-size:16px;font-weight:700;letter-spacing:0}.vt-v small{display:block;font-size:13px;color:var(--s)}
+.vt-v.ok b{color:var(--tip)}.vt-v.ko b{color:var(--red)}.vt .chev{color:var(--m);flex:none}
+.vys a.vt{border-top:0}
