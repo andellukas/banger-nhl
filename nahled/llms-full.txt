@@ -213,12 +213,12 @@ Jednoduše: Každý den se díváme, kde jsme se spletli. Model ale neměníme n
 
 # Dnešní stav
 
-Stav dat: 13. 12. 2026 22:48 (český čas). Model CORE 4.3 SE v2.5. Časy zápasů jsou v českém čase.
+Stav dat: 14. 12. 2026 00:20 (český čas). Model CORE 4.3 SE v2.5. Časy zápasů jsou v českém čase.
 Šance = odhad modelu, že tým vyhraje (včetně prodloužení a nájezdů). Tip = model vidí výhodu proti kurzu sázkovek; „vyplatí se od kurzu X“ = sázka má smysl jen při kurzu aspoň X. Bez tipu = model nevidí výhodnou sázku.
 
 == Zápasy dnes (13. 12. 2026, hokejový večer) ==
 - Boston Bruins (hosté) – Carolina Hurricanes (domácí), začátek Hraje se. Zápas už se hraje, výsledek ještě nemáme. Šance: Carolina 84 %, Boston 16 %. Kurz sázkovek (Draft Kings): Carolina 1,23, Boston 4,40. Bez tipu (favorit Carolina 84 %). Brankáři: Carolina Pyotr Kochetkov (potvrzený), Boston Michael DiPietro (potvrzený). Češi: Zacha (Boston). Tip uložen 13. 12. 18:15, kontrolní kód 7edcfa11af0a0882, detail https://banger.cz/zapas/2026-12-13-boston-carolina.html
-- Columbus Blue Jackets (hosté) – New York Rangers (domácí), začátek v noci 0:00. Šance: NY Rangers 59 %, Columbus 41 %. Kurz sázkovek (Draft Kings): NY Rangers 1,77, Columbus 2,10. Bez tipu (favorit NY Rangers 59 %). Brankáři: NY Rangers Dylan Garand (potvrzený), Columbus Jet Greaves (nepotvrzený). Tip uložen 13. 12. 21:32, kontrolní kód ca6af8359f048058, detail https://banger.cz/zapas/2026-12-13-columbus-ny-rangers.html
+- Columbus Blue Jackets (hosté) – New York Rangers (domácí), začátek Hraje se. Zápas už se hraje, výsledek ještě nemáme. Šance: NY Rangers 59 %, Columbus 41 %. Kurz sázkovek (Draft Kings): NY Rangers 1,77, Columbus 2,10. Bez tipu (favorit NY Rangers 59 %). Brankáři: NY Rangers Dylan Garand (potvrzený), Columbus Jet Greaves (nepotvrzený). Tip uložen 13. 12. 21:32, kontrolní kód ca6af8359f048058, detail https://banger.cz/zapas/2026-12-13-columbus-ny-rangers.html
 - Anaheim Ducks (hosté) – Toronto Maple Leafs (domácí), začátek v noci 1:00. Šance: Toronto 56 %, Anaheim 44 %. Kurz sázkovek (Draft Kings): Toronto 1,74, Anaheim 2,14. Bez tipu (favorit Toronto 56 %). Brankáři: Toronto Anthony Stolarz (podle posledního zápasu), Anaheim Ville Husso (podle posledního zápasu). Tip uložen 13. 12. 21:32, kontrolní kód fd341c730d8a2619, detail https://banger.cz/zapas/2026-12-13-anaheim-toronto.html
 - Tampa Bay Lightning (hosté) – St. Louis Blues (domácí), začátek v noci 2:00. Šance: St. Louis 47 %, Tampa Bay 53 %. Kurz sázkovek (Draft Kings): St. Louis 2,05, Tampa Bay 1,80. Bez tipu (favorit Tampa Bay 53 %). Brankáři: St. Louis Joel Hofer (podle posledního zápasu), Tampa Bay Andrei Vasilevskiy (podle posledního zápasu). Tip uložen 13. 12. 21:32, kontrolní kód e91acbf3e898971f, detail https://banger.cz/zapas/2026-12-13-tampa-bay-st-louis.html
 

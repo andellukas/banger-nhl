@@ -438,3 +438,13 @@ main .karta p.kurz b.num span{color:inherit;font:inherit}   /* v8-6.1: zelené +
 /* v8-7.4 (Lukáš 22:26): text karty Výsledků po řádcích – věta / (kolik vyšlo) / popis */
 .hk-p .hk-r2{display:block}
 .hk-p .hk-r1{display:block;text-wrap:balance}
+/* v8-7.6: stránka Tabulka · Forma · Play-off */
+.seg.seg3{grid-template-columns:1fr 1fr 1fr}
+.tl-r{display:grid;grid-template-columns:22px 24px 1fr auto;gap:12px;align-items:center;min-height:56px;padding:8px 16px;position:relative}
+.tl-r+.tl-r::before{content:"";position:absolute;top:0;left:74px;right:16px;height:1px;background:var(--ln)}
+.tl-r.hranice::before{left:16px;height:2px;background:var(--ice)}
+.tl-n{font-size:13px;font-weight:600;color:var(--m);text-align:right}
+.tl-t{min-width:0;font-size:15px;font-weight:600;text-align:left}.tl-t>span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tl-t small{display:block;margin-top:1px;font-size:13px;font-weight:500;color:var(--s);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tl-v b{font-size:16px;font-weight:700}.tl-v.ok b{color:var(--tip)}.tl-v.ko b{color:var(--s)}
+.tl-r .tl-t,.tl-r .tl-t>span,.tl-r .tl-t small{text-align:left!important}.tl-r .tl-v{text-align:right}
