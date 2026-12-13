@@ -1,6 +1,6 @@
 {
  "version": "players-v1.0",
- "updatedAt": "2026-12-12T14:45:28Z",
+ "updatedAt": "2026-12-13T07:33:29Z",
  "zdroj": "NHL (api-web.nhle.com), veřejná data",
  "hraci": {
   "8477956": {
@@ -68,12 +68,21 @@
    "tym": "BOS",
    "pozice": "C",
    "brankar": false,
-   "zapasy": 29,
+   "zapasy": 30,
    "goly": 7,
-   "asistence": 15,
-   "body": 22,
-   "plus_minus": -1,
+   "asistence": 16,
+   "body": 23,
+   "plus_minus": -2,
    "poslednich5": [
+    {
+     "datum": "2026-12-12",
+     "souper": "NJD",
+     "doma": true,
+     "goly": 0,
+     "asistence": 1,
+     "body": 1,
+     "cas": "18:16"
+    },
     {
      "datum": "2026-12-10",
      "souper": "TBL",
@@ -109,15 +118,6 @@
      "asistence": 0,
      "body": 0,
      "cas": "18:38"
-    },
-    {
-     "datum": "2026-11-29",
-     "souper": "VAN",
-     "doma": true,
-     "goly": 1,
-     "asistence": 1,
-     "body": 2,
-     "cas": "20:44"
     }
    ]
   },
@@ -127,12 +127,21 @@
    "tym": "COL",
    "pozice": "C",
    "brankar": false,
-   "zapasy": 27,
+   "zapasy": 28,
    "goly": 12,
    "asistence": 19,
    "body": 31,
-   "plus_minus": 12,
+   "plus_minus": 11,
    "poslednich5": [
+    {
+     "datum": "2026-12-12",
+     "souper": "WSH",
+     "doma": true,
+     "goly": 0,
+     "asistence": 0,
+     "body": 0,
+     "cas": "18:00"
+    },
     {
      "datum": "2026-12-08",
      "souper": "STL",
@@ -168,15 +177,6 @@
      "asistence": 2,
      "body": 3,
      "cas": "20:04"
-    },
-    {
-     "datum": "2026-11-19",
-     "souper": "ANA",
-     "doma": true,
-     "goly": 0,
-     "asistence": 2,
-     "body": 2,
-     "cas": "15:55"
     }
    ]
   },
@@ -186,12 +186,21 @@
    "tym": "VGK",
    "pozice": "C",
    "brankar": false,
-   "zapasy": 33,
+   "zapasy": 34,
    "goly": 12,
-   "asistence": 13,
-   "body": 25,
-   "plus_minus": 6,
+   "asistence": 14,
+   "body": 26,
+   "plus_minus": 5,
    "poslednich5": [
+    {
+     "datum": "2026-12-12",
+     "souper": "TOR",
+     "doma": false,
+     "goly": 0,
+     "asistence": 1,
+     "body": 1,
+     "cas": "14:58"
+    },
     {
      "datum": "2026-12-10",
      "souper": "OTT",
@@ -227,15 +236,6 @@
      "asistence": 0,
      "body": 0,
      "cas": "15:08"
-    },
-    {
-     "datum": "2026-12-01",
-     "souper": "LAK",
-     "doma": false,
-     "goly": 0,
-     "asistence": 2,
-     "body": 2,
-     "cas": "19:09"
     }
    ]
   },
@@ -304,12 +304,21 @@
    "tym": "VAN",
    "pozice": "D",
    "brankar": false,
-   "zapasy": 34,
+   "zapasy": 35,
    "goly": 3,
    "asistence": 21,
    "body": 24,
-   "plus_minus": -15,
+   "plus_minus": -14,
    "poslednich5": [
+    {
+     "datum": "2026-12-12",
+     "souper": "LAK",
+     "doma": false,
+     "goly": 0,
+     "asistence": 0,
+     "body": 0,
+     "cas": "26:31"
+    },
     {
      "datum": "2026-12-10",
      "souper": "NSH",
@@ -345,15 +354,6 @@
      "asistence": 1,
      "body": 1,
      "cas": "26:17"
-    },
-    {
-     "datum": "2026-12-01",
-     "souper": "WSH",
-     "doma": false,
-     "goly": 0,
-     "asistence": 0,
-     "body": 0,
-     "cas": "30:00"
     }
    ]
   },
@@ -481,12 +481,21 @@
    "tym": "BUF",
    "pozice": "C",
    "brankar": false,
-   "zapasy": 23,
+   "zapasy": 24,
    "goly": 6,
    "asistence": 6,
    "body": 12,
    "plus_minus": 4,
    "poslednich5": [
+    {
+     "datum": "2026-12-12",
+     "souper": "ANA",
+     "doma": true,
+     "goly": 0,
+     "asistence": 0,
+     "body": 0,
+     "cas": "14:41"
+    },
     {
      "datum": "2026-12-10",
      "souper": "EDM",
@@ -522,15 +531,6 @@
      "asistence": 1,
      "body": 1,
      "cas": "15:52"
-    },
-    {
-     "datum": "2026-12-01",
-     "souper": "EDM",
-     "doma": false,
-     "goly": 0,
-     "asistence": 0,
-     "body": 0,
-     "cas": "18:36"
     }
    ]
   },
@@ -771,12 +771,20 @@
    "tym": "UTA",
    "pozice": "G",
    "brankar": true,
-   "zapasy": 22,
-   "vyhry": 11,
-   "uspesnost": 0.87963,
-   "prumer_golu": 3.07529,
+   "zapasy": 23,
+   "vyhry": 12,
+   "uspesnost": 0.881932,
+   "prumer_golu": 2.982897,
    "nuly": 3,
    "poslednich5": [
+    {
+     "datum": "2026-12-12",
+     "souper": "CHI",
+     "doma": false,
+     "chytal": 0.947368,
+     "golu": 1,
+     "rozhodnuti": "W"
+    },
     {
      "datum": "2026-12-10",
      "souper": "STL",
@@ -808,14 +816,6 @@
      "chytal": 1.0,
      "golu": 0,
      "rozhodnuti": "W"
-    },
-    {
-     "datum": "2026-11-27",
-     "souper": "NSH",
-     "doma": false,
-     "chytal": 0.761905,
-     "golu": 5,
-     "rozhodnuti": "W"
     }
    ]
   },
@@ -825,12 +825,20 @@
    "tym": "MTL",
    "pozice": "G",
    "brankar": true,
-   "zapasy": 12,
-   "vyhry": 4,
-   "uspesnost": 0.861017,
-   "prumer_golu": 3.470818,
+   "zapasy": 13,
+   "vyhry": 5,
+   "uspesnost": 0.86646,
+   "prumer_golu": 3.356025,
    "nuly": 0,
    "poslednich5": [
+    {
+     "datum": "2026-12-12",
+     "souper": "CBJ",
+     "doma": false,
+     "chytal": 0.925926,
+     "golu": 2,
+     "rozhodnuti": "W"
+    },
     {
      "datum": "2026-12-06",
      "souper": "OTT",
@@ -862,14 +870,6 @@
      "chytal": 0.962963,
      "golu": 1,
      "rozhodnuti": "W"
-    },
-    {
-     "datum": "2026-11-14",
-     "souper": "COL",
-     "doma": true,
-     "chytal": 0.884615,
-     "golu": 3,
-     "rozhodnuti": "L"
     }
    ]
   }
