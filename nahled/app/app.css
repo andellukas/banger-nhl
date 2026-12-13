@@ -144,7 +144,7 @@ button.lock .go{margin-left:auto;color:var(--gold);font-weight:600;white-space:n
 /* app-v0.24: tablet a počítač – zápasy jako na webu (jeden řádek na zápas); od 1 100 px boční sloupec s nabídkou (stejně jako web) */
 @media (min-width:1000px){
   .bok{display:flex;flex-direction:column;gap:18px}
-  .bok #nabidka{order:-1}
+  .bok #nabidka-s{order:-1}
   .bok .sec{margin-top:0}
 }
 .btn-gold.maly2{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;font-size:15px;margin-top:10px}

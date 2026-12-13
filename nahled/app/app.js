@@ -4,7 +4,7 @@
 // Data: /data/dnes.json (generátor), účet a kredity: /api/*.php (server-v0.3).
 // Všechna data se vkládají přes textContent, nikdy jako HTML.
 'use strict';
-const VERZE = 'app-v1.28';   // app-v1.28: kritik 2. kolo   // app-v1.27: kritik – jedno hlavní číslo, legenda Včera, zisk ze 100 Kč   // app-v1.26: opravy podle kritika (kurz, popisky, zelený řádek Tipu dne)   // app-v1.25: srozumitelné popisky Tipu dne   // app-v1.24: „Naše tipy měsíc v minusu?“   // app-v1.23: řádek Včerejší Tip dne   // app-v1.22: Tip dne vždycky (model / výhodný kurz / nejvyšší šance)   // app-v1.19: šedé texty čitelnější (kontrast 5:1)   // app-v1.18: Výsledky všechny dny jako web   // app-v1.15: pojistka první obrazovky, Účet bez ceny
+const VERZE = 'app-v1.29';   // app-v1.29: nadpis Včera a Kdo dá gól nad panelem, podnadpis jako web   // app-v1.28: kritik 2. kolo   // app-v1.27: kritik – jedno hlavní číslo, legenda Včera, zisk ze 100 Kč   // app-v1.26: opravy podle kritika (kurz, popisky, zelený řádek Tipu dne)   // app-v1.25: srozumitelné popisky Tipu dne   // app-v1.24: „Naše tipy měsíc v minusu?“   // app-v1.23: řádek Včerejší Tip dne   // app-v1.22: Tip dne vždycky (model / výhodný kurz / nejvyšší šance)   // app-v1.19: šedé texty čitelnější (kontrast 5:1)   // app-v1.18: Výsledky všechny dny jako web   // app-v1.15: pojistka první obrazovky, Účet bez ceny
 // app-v1.12:   // app-v1.12: Výsledky po dnech jako web (kritik 17)
 // app-v1.11:   // app-v1.11: kritik 16 (góly po dnech, bez dvojího „od 6. 12.“)
 // app-v1.10:   // app-v1.10: Účet – zaškrtávátka a spodní okraj (kritik 15)
@@ -269,7 +269,7 @@ function kresli() {
     // app-v0.59 (Petr 11. 12.): řádek hodnotí favorita, tip je zvlášť jako štítek; nahoře „Favoriti x z y“ a „Tipy x z y“
     const favZ = (z) => (z.pHome >= 0.5 ? z.home : z.away), vitZ = (z) => (z.homeWin ? z.home : z.away), kr = (z, t) => t;
     const tp = vz.filter((z) => tipKdo(z)), to = tp.filter((z) => vitZ(z) === tipKdo(z)).length, fo = vz.filter((z) => vitZ(z) === favZ(z)).length, gg = d.vcera.goly;
-    h.appendChild(el('h2', 'k vc-nadpis', den.charAt(0).toUpperCase() + den.slice(1)));   // app-v0.71 (kritika R8): nadpis jako ostatní sekce
+    const ob = el('section', 'sec vc-sec'); const oh = el('div', 'sec-h'); oh.appendChild(el('h2', '', den.charAt(0).toUpperCase() + den.slice(1))); ob.appendChild(oh);   // app-v1.29 (kritik bod 4): nadpis nad panelem
     const s2 = el('span', 'souc-2');
     const sf = el('span', 'souc' + (fo * 2 > vz.length ? ' ok' : '')); sf.appendChild(el('small', '', 'Favoriti')); sf.append(`${fo} ${zze(vz.length)} ${vz.length}`); s2.appendChild(sf);
     if (tp.length) { const stp = el('span', 'souc' + (to && to * 2 >= tp.length ? ' ok' : '')); stp.appendChild(el('small', '', 'Tipy')); stp.append(`${to} ${zze(tp.length)} ${tp.length}`); s2.appendChild(stp); }
@@ -292,7 +292,7 @@ function kresli() {
     const pata = el('div', 'tik-pata'); pata.appendChild(el('span', '', gg && gg.tipu ? `Kdo dá gól: ${gg.vyslo} ${zze(gg.tipu)} ${gg.tipu}` : ''));
     const a = el('a', 'lnk', 'Ukázat včerejšek'); a.href = '#';
     a.addEventListener('click', (e) => { e.preventDefault(); st.den = 'vcera'; kresli(); $('#prepinac').scrollIntoView({ block: 'start', behavior: 'smooth' }); });
-    pata.appendChild(a); p.appendChild(pata); vb.appendChild(p);
+    pata.appendChild(a); p.appendChild(pata); ob.appendChild(p); vb.appendChild(ob);
   }
   // tip dne
   const hb = $('#hero'); hb.textContent = '';
@@ -355,7 +355,8 @@ function kresli() {
   const dny = [...new Set(d.zapasy.map((z) => z.gameDate))];
   $('#nadpis').textContent = 'Tipy na NHL';   // app-v1.13: stejně jako web
   const nd = d.zapasy.filter((z) => z.gameDate === dnes).length;   // app-v0.21: stejný podnadpis jako web
-  $('#podnadpis').textContent = nd ? `Dnes v noci ${nd} ${nd === 1 ? 'zápas' : nd < 5 ? 'zápasy' : 'zápasů'}, tipujeme jen výhodné.` : 'Tip dáváme jen tam, kde se sázka vyplatí.';   // app-v0.95: na 1 řádek
+  const nz = d.zapasy.filter((z) => z.gameDate === zitra).length, nh = d.zapasy.filter((z) => z.gameDate === dnes && hraje(z)).length;   // app-v1.29 (kritik bod 29): stejný podnadpis jako web
+  $('#podnadpis').textContent = nd ? `Dnes v noci ${nd} ${nd === 1 ? 'zápas' : nd < 5 ? 'zápasy' : 'zápasů'}${nh ? ` (${nh} se ${nh === 1 ? 'hraje' : 'hrají'})` : ''}${nz ? `, zítra ${nz}` : ''}` : (nz ? `Dnes NHL nehraje, zítra ${nz} ${nz === 1 ? 'zápas' : nz < 5 ? 'zápasy' : 'zápasů'}` : 'Tip dáváme jen tam, kde se sázka vyplatí.');   // app-v0.95: na 1 řádek
   // důvěra
   const b = d.bilance;
   if (b && b.tipu >= 30) {   // app-v0.20: čísla až od 30 tipů, malý vzorek mate
@@ -600,7 +601,7 @@ async function nactiMe() {
 
 function nastavNabidku() {
   const btn = $('#hlavniTlacitko'), pozn = $('#hlavniPozn');
-  $('#nabidka').hidden = !!(st.ja && st.ja.premium);
+  $('#nabidka-s').hidden = !!(st.ja && st.ja.premium);   // app-v1.29: i s nadpisem
   if (!st.ja) {
     btn.textContent = 'Vyzkoušet zdarma';
     pozn.textContent = `${vecery(st.uvitaci)} zdarma, bez karty a bez závazku.`;   // app-v1.15: v aplikaci bez ceny (platí se jen na webu – Lukáš 12. 12.)
