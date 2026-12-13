@@ -4,7 +4,7 @@
 // Data: /data/dnes.json (generátor), účet a kredity: /api/*.php (server-v0.3).
 // Všechna data se vkládají přes textContent, nikdy jako HTML.
 'use strict';
-const VERZE = 'app-v1.20';   // app-v1.19: šedé texty čitelnější (kontrast 5:1)   // app-v1.18: Výsledky všechny dny jako web   // app-v1.15: pojistka první obrazovky, Účet bez ceny
+const VERZE = 'app-v1.21';   // app-v1.19: šedé texty čitelnější (kontrast 5:1)   // app-v1.18: Výsledky všechny dny jako web   // app-v1.15: pojistka první obrazovky, Účet bez ceny
 // app-v1.12:   // app-v1.12: Výsledky po dnech jako web (kritik 17)
 // app-v1.11:   // app-v1.11: kritik 16 (góly po dnech, bez dvojího „od 6. 12.“)
 // app-v1.10:   // app-v1.10: Účet – zaškrtávátka a spodní okraj (kritik 15)
@@ -386,7 +386,7 @@ function hero(z, jeTip, goly) {   // app-v0.12: stejný Tip dne jako web (web-ge
   const kh = el('p', 'kdy kdy8'); kh.appendChild(el('span', '', jeTip ? `Tip dne · ${kdy}` : `Favorit · ${kdy}`));
   const pr = el('a', 'proc8', 'Proč'); pr.href = outs ? '../jak-to-funguje.html#outsider' : z.url; kh.appendChild(pr); s.appendChild(kh);
   s.appendChild(el('h2', 'hl', jeTip ? `Vsaď na ${AKUZ[kratce(z, t)] || kratce(z, t)}` : kratce(z, t)));
-  if (!jeTip) s.appendChild(el('p', 'why', 'Sázkovky tenhle večer odhadly dobře, výhoda tu zatím není. Jakmile se objeví, dáme tip.'));
+  if (!jeTip) s.appendChild(el('p', 'why', 'Sázkovky to odhadly dobře, výhoda tu zatím není. Jakmile se objeví, dáme tip.'));
   s.appendChild(tabule(z, t, jeTip));   // app-v0.80: tabule jako na webu v8
   if (jeTip) {   // app-v0.85: řádek kurzu jako web
     const trh = t === z.home ? z.marketPHome : 1 - z.marketPHome;
