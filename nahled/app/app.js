@@ -4,7 +4,7 @@
 // Data: /data/dnes.json (generátor), účet a kredity: /api/*.php (server-v0.3).
 // Všechna data se vkládají přes textContent, nikdy jako HTML.
 'use strict';
-const VERZE = 'app-v1.26';   // app-v1.26: opravy podle kritika (kurz, popisky, zelený řádek Tipu dne)   // app-v1.25: srozumitelné popisky Tipu dne   // app-v1.24: „Naše tipy měsíc v minusu?“   // app-v1.23: řádek Včerejší Tip dne   // app-v1.22: Tip dne vždycky (model / výhodný kurz / nejvyšší šance)   // app-v1.19: šedé texty čitelnější (kontrast 5:1)   // app-v1.18: Výsledky všechny dny jako web   // app-v1.15: pojistka první obrazovky, Účet bez ceny
+const VERZE = 'app-v1.28';   // app-v1.28: kritik 2. kolo   // app-v1.27: kritik – jedno hlavní číslo, legenda Včera, zisk ze 100 Kč   // app-v1.26: opravy podle kritika (kurz, popisky, zelený řádek Tipu dne)   // app-v1.25: srozumitelné popisky Tipu dne   // app-v1.24: „Naše tipy měsíc v minusu?“   // app-v1.23: řádek Včerejší Tip dne   // app-v1.22: Tip dne vždycky (model / výhodný kurz / nejvyšší šance)   // app-v1.19: šedé texty čitelnější (kontrast 5:1)   // app-v1.18: Výsledky všechny dny jako web   // app-v1.15: pojistka první obrazovky, Účet bez ceny
 // app-v1.12:   // app-v1.12: Výsledky po dnech jako web (kritik 17)
 // app-v1.11:   // app-v1.11: kritik 16 (góly po dnech, bez dvojího „od 6. 12.“)
 // app-v1.10:   // app-v1.10: Účet – zaškrtávátka a spodní okraj (kritik 15)
@@ -258,7 +258,8 @@ function kresli() {
     a.appendChild(erbF(vt.tym, false));
     const tx = el('span', 'vt8-t'); tx.appendChild(el('small', '', 'Včerejší Tip dne')); tx.appendChild(el('b', '', vt.kratce || vt.jmeno)); a.appendChild(tx);
     const v = el('span', 'vt8-v ' + (vt.vyslo ? 'ok' : 'ko')); v.appendChild(el('b', '', vt.vyslo ? 'Vyšel' : 'Nevyšel'));
-    v.appendChild(el('small', 'num', vt.zisk != null ? `${vt.zisk > 0 ? '+' : vt.zisk < 0 ? '−' : ''}${Math.abs(vt.zisk)}\u00a0Kč` : vt.skore)); a.appendChild(v);
+    v.appendChild(el('small', 'num', vt.zisk != null ? `${vt.zisk > 0 ? '+' : vt.zisk < 0 ? '−' : ''}${Math.abs(vt.zisk)}\u00a0Kč ze 100\u00a0Kč` : vt.skore)); a.appendChild(v);   // app-v1.27 (kritik): z čeho je zisk
+    const ch = el('span', 'chev8'); ch.setAttribute('aria-hidden', 'true'); a.appendChild(ch);
     vb.appendChild(a);
   }
   const vz = (d.vcera && d.vcera.zapasy) || [];
@@ -287,6 +288,7 @@ function kresli() {
       ol.appendChild(li);
     });
     p.appendChild(ol);
+    p.appendChild(el('p', 'vc-leg', 'Fajfka = favorit vyhrál, křížek = favorit prohrál. Náš tip je napsaný zvlášť.'));   // app-v1.27 (kritik bod 27)
     const pata = el('div', 'tik-pata'); pata.appendChild(el('span', '', gg && gg.tipu ? `Kdo dá gól: ${gg.vyslo} ${zze(gg.tipu)} ${gg.tipu}` : ''));
     const a = el('a', 'lnk', 'Ukázat včerejšek'); a.href = '#';
     a.addEventListener('click', (e) => { e.preventDefault(); st.den = 'vcera'; kresli(); $('#prepinac').scrollIntoView({ block: 'start', behavior: 'smooth' }); });

@@ -643,3 +643,10 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom))!important}
 .vt8-t{flex:1;min-width:0}.vt8-t small{display:block;font-size:13px;color:var(--mute)}.vt8-t b{display:block;font-size:16px;font-weight:700}
 .vt8-v{text-align:right}.vt8-v b{display:block;font-size:16px;font-weight:700}.vt8-v small{display:block;font-size:13px;color:var(--mute)}
 .vt8-v.ok b{color:var(--green)}.vt8-v.ko b{color:var(--red)}
+/* app-v1.27 (kritik 13. 12.): jedno hlavní číslo – šance soupeře menší */
+.tab8-c b:not(.tp):not(.hi){font-size:24px}.tab8-c b:not(.tp):not(.hi) small{font-size:13px}
+.vt8 .chev8{width:7px;height:7px;flex:none;border-right:2px solid var(--mute);border-top:2px solid var(--mute);transform:rotate(45deg)}
+.vc-leg{margin:10px 0 0;font-size:13px;line-height:1.4;color:var(--mute)}
+/* app-v1.28 (kritik 2. kolo): menší díry na první obrazovce */
+#v-zapasy .dny-prepinac{margin-top:20px!important}
+.hero .why.druh8{margin:0 0 4px!important}
