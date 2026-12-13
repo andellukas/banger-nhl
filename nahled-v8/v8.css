@@ -361,7 +361,7 @@ main p,footer p,.hk-p,.txt,.pozn,.gar,.cena{text-wrap:pretty}
 .srov b{display:block;margin-top:2px;font-size:20px;font-weight:800;letter-spacing:-.02em}
 .srov b small{display:inline;font-size:14px;color:var(--m);margin-left:1px}
 .gt-h{display:flex;align-items:center;justify-content:space-between}
-.gt-h .zamek{color:var(--zl)}
+.gt-h .zamek{color:var(--m)}   /* v8-6.0: zámek šedý jako v appce (DESIGN 6.4), zlaté je jen tlačítko */
 .gt-r{display:flex;align-items:center;gap:12px;min-height:44px;border-bottom:1px solid var(--ln)}
 .gt-r:first-of-type{margin-top:6px}
 .gt-r i{display:block;height:10px;border-radius:5px;background:var(--k2)}
