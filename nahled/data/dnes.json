@@ -1,9 +1,9 @@
 {
  "model": "CORE 4.3 SE v2.5",
- "vytvoreno": "2026-12-13T01:04:41Z",
- "tipDne": 2026020524,
+ "vytvoreno": "2026-12-13T02:06:32Z",
+ "tipDne": 2026020530,
  "tipyZamcene": false,
- "aktualizace": "2026-12-13T00:55:02Z",
+ "aktualizace": "2026-12-13T01:55:42Z",
  "zapasy": [
   {
    "gameId": 2026020514,
@@ -575,16 +575,16 @@
    "start": "2026-12-13T02:00:00Z",
    "home": "COL",
    "away": "WSH",
-   "predictedAt": "2026-12-13T00:55:02+00:00",
+   "predictedAt": "2026-12-13T01:55:42+00:00",
    "version": "shadow-v1.15",
    "tip": "away",
-   "sha": "715c1fef0a9168ef",
+   "sha": "4cec9e52944a199f",
    "homeShort": "Colorado",
    "awayShort": "Washington",
    "pHome": 0.5052,
-   "marketPHome": 0.5635,
-   "decHome": 1.704,
-   "decAway": 2.2,
+   "marketPHome": 0.5514,
+   "decHome": 1.741,
+   "decAway": 2.14,
    "homeScore": null,
    "awayScore": null,
    "homeWin": null,
@@ -598,13 +598,13 @@
    "awayName": "Washington Capitals",
    "slug": "2026-12-12-washington-colorado",
    "hasGoals": true,
-   "cas": "v noci 3:00",
+   "cas": "Hraje se",
    "kdy": "v noci na neděli 3:00",
    "fav": "COL",
    "favShort": "Colorado",
    "favP": 0.5052,
    "vyplatiOd": 2.03,
-   "edge": 0.0886,
+   "edge": 0.0589,
    "cesi": [],
    "brankari": {
     "COL": {
@@ -614,20 +614,13 @@
     },
     "WSH": {
      "jmeno": "Logan Thompson",
-     "stav": "projected",
+     "stav": "confirmed",
      "cech": null
     }
    },
    "tipZamceny": false,
-   "gkAlt": {
-    "WSH": [
-     "Lindgren",
-     0.4815
-    ]
-   },
-   "gkNepotvrzen": [
-    "WSH"
-   ]
+   "gkAlt": {},
+   "gkNepotvrzen": []
   },
   {
    "gameId": 2026020525,
@@ -635,13 +628,13 @@
    "start": "2026-12-13T03:00:00Z",
    "home": "LAK",
    "away": "VAN",
-   "predictedAt": "2026-12-13T00:55:02+00:00",
+   "predictedAt": "2026-12-13T01:55:42+00:00",
    "version": "shadow-v1.15",
    "tip": null,
-   "sha": "f7fbe4362bea36c7",
+   "sha": "60ecea0de0aac392",
    "homeShort": "Los Angeles",
    "awayShort": "Vancouver",
-   "pHome": 0.6791,
+   "pHome": 0.6884,
    "marketPHome": 0.6908,
    "decHome": 1.388,
    "decAway": 3.1,
@@ -662,8 +655,8 @@
    "kdy": "v noci na neděli 4:00",
    "fav": "LAK",
    "favShort": "Los Angeles",
-   "favP": 0.6791,
-   "vyplatiOd": 1.48,
+   "favP": 0.6884,
+   "vyplatiOd": 1.46,
    "edge": null,
    "cesi": [
     {
@@ -687,7 +680,7 @@
    "gkAlt": {
     "LAK": [
      "Forsberg",
-     0.68
+     0.6893
     ]
    },
    "gkNepotvrzen": [
@@ -700,7 +693,7 @@
    "start": "2026-12-13T03:00:00Z",
    "home": "SEA",
    "away": "NSH",
-   "predictedAt": "2026-12-13T00:55:02+00:00",
+   "predictedAt": "2026-12-13T01:55:42+00:00",
    "version": "shadow-v1.15",
    "tip": null,
    "sha": "0a9b632fa0f4dae3",
@@ -753,16 +746,16 @@
    "start": "2026-12-13T18:00:00Z",
    "home": "CAR",
    "away": "BOS",
-   "predictedAt": "2026-12-13T00:55:02+00:00",
+   "predictedAt": "2026-12-13T01:55:42+00:00",
    "version": "shadow-v1.15",
    "tip": "home",
    "sha": "b9737339b0693d5f",
    "homeShort": "Carolina",
    "awayShort": "Boston",
    "pHome": 0.8338,
-   "marketPHome": 0.7508,
-   "decHome": 1.278,
-   "decAway": 3.85,
+   "marketPHome": 0.76,
+   "decHome": 1.263,
+   "decAway": 4.0,
    "homeScore": null,
    "awayScore": null,
    "homeWin": null,
@@ -782,7 +775,7 @@
    "favShort": "Carolina",
    "favP": 0.8338,
    "vyplatiOd": 1.2,
-   "edge": 0.0654,
+   "edge": 0.0532,
    "cesi": [
     {
      "tym": "BOS",
@@ -823,7 +816,7 @@
    "start": "2026-12-13T23:00:00Z",
    "home": "NYR",
    "away": "CBJ",
-   "predictedAt": "2026-12-13T00:55:02+00:00",
+   "predictedAt": "2026-12-13T01:55:42+00:00",
    "version": "shadow-v1.15",
    "tip": null,
    "sha": "db8b9296f1e93da2",
@@ -888,7 +881,7 @@
    "start": "2026-12-14T00:00:00Z",
    "home": "TOR",
    "away": "ANA",
-   "predictedAt": "2026-12-13T00:55:02+00:00",
+   "predictedAt": "2026-12-13T01:55:42+00:00",
    "version": "shadow-v1.15",
    "tip": null,
    "sha": "23d44c4364285c59",
@@ -953,7 +946,7 @@
    "start": "2026-12-14T01:00:00Z",
    "home": "STL",
    "away": "TBL",
-   "predictedAt": "2026-12-13T00:55:02+00:00",
+   "predictedAt": "2026-12-13T01:55:42+00:00",
    "version": "shadow-v1.15",
    "tip": "home",
    "sha": "4ee2bce5b10037c8",
