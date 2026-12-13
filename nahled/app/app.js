@@ -4,7 +4,7 @@
 // Data: /data/dnes.json (generátor), účet a kredity: /api/*.php (server-v0.3).
 // Všechna data se vkládají přes textContent, nikdy jako HTML.
 'use strict';
-const VERZE = 'app-v1.24';   // app-v1.24: „Naše tipy měsíc v minusu?“   // app-v1.23: řádek Včerejší Tip dne   // app-v1.22: Tip dne vždycky (model / výhodný kurz / nejvyšší šance)   // app-v1.19: šedé texty čitelnější (kontrast 5:1)   // app-v1.18: Výsledky všechny dny jako web   // app-v1.15: pojistka první obrazovky, Účet bez ceny
+const VERZE = 'app-v1.25';   // app-v1.25: srozumitelné popisky Tipu dne   // app-v1.24: „Naše tipy měsíc v minusu?“   // app-v1.23: řádek Včerejší Tip dne   // app-v1.22: Tip dne vždycky (model / výhodný kurz / nejvyšší šance)   // app-v1.19: šedé texty čitelnější (kontrast 5:1)   // app-v1.18: Výsledky všechny dny jako web   // app-v1.15: pojistka první obrazovky, Účet bez ceny
 // app-v1.12:   // app-v1.12: Výsledky po dnech jako web (kritik 17)
 // app-v1.11:   // app-v1.11: kritik 16 (góly po dnech, bez dvojího „od 6. 12.“)
 // app-v1.10:   // app-v1.10: Účet – zaškrtávátka a spodní okraj (kritik 15)
@@ -399,7 +399,7 @@ function hero(z, jeTip, goly, dd) {   // app-v0.12: stejný Tip dne jako web (we
   const pr = el('a', 'proc8', 'Proč'); pr.href = outs ? '../jak-to-funguje.html#outsider' : z.url; kh.appendChild(pr); s.appendChild(kh);
   s.appendChild(el('h2', 'hl', druh === 'sance' ? `Nejspíš vyhraje ${kratce(z, t)}` : jeTip ? `Vsaď na ${AKUZ[kratce(z, t)] || kratce(z, t)}` : kratce(z, t)));
   if (!jeTip) s.appendChild(el('p', 'why', 'Sázkovky to odhadly dobře, výhoda tu zatím není. Jakmile se objeví, dáme tip.'));
-  else s.appendChild(el('p', 'why druh8', druh === 'kurz' ? 'Model tip nedal · nejjistější výhodný kurz' : druh === 'sance' ? 'Model tip nedal · zápas s nejvyšší šancí' : 'Vybral náš model · výhoda proti sázkovkám'));   // app-v1.22: poctivě, odkud tip je (stejně jako web v8-6.2)
+  else s.appendChild(el('p', 'why druh8', druh === 'kurz' ? 'Slabší tip · kurz je jen trochu výhodný' : druh === 'sance' ? 'Bez výhody · nejjistější zápas večera' : 'Silný tip · sázkovky ho podceňují'));   // app-v1.22: poctivě, odkud tip je (stejně jako web v8-6.2)
   s.appendChild(tabule(z, t, jeTip));   // app-v0.80: tabule jako na webu v8
   if (dd) {   // app-v1.22: kurz pro tým Tipu dne + skutečný kurz sázkovky
     const k = el('p', 'kurz8'); const ks = el('span', '', 'Vyplatí se od kurzu');
