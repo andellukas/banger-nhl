@@ -4,7 +4,7 @@
 // Data: /data/dnes.json (generátor), účet a kredity: /api/*.php (server-v0.3).
 // Všechna data se vkládají přes textContent, nikdy jako HTML.
 'use strict';
-const VERZE = 'app-v1.37';   // app-v1.37: Tip dne drží celý večer   // app-v1.36: „na každý náš tip“ na jeden řádek   // app-v1.35: Výsledky Góly po řádcích   // app-v1.34: Výsledky – trefa vítěze 60 %   // app-v1.33: kdy vsadit v hlavičce Tipu dne   // app-v1.32: Výsledky bez věty „Tak by to vyšlo…“   // app-v1.31: na první obrazovce i řádek zápasu (nadpis dne skrytý, den ukazuje přepínač)   // app-v1.30: kritik 3. kolo   // app-v1.29: nadpis Včera a Kdo dá gól nad panelem, podnadpis jako web   // app-v1.28: kritik 2. kolo   // app-v1.27: kritik – jedno hlavní číslo, legenda Včera, zisk ze 100 Kč   // app-v1.26: opravy podle kritika (kurz, popisky, zelený řádek Tipu dne)   // app-v1.25: srozumitelné popisky Tipu dne   // app-v1.24: „Naše tipy měsíc v minusu?“   // app-v1.23: řádek Včerejší Tip dne   // app-v1.22: Tip dne vždycky (model / výhodný kurz / nejvyšší šance)   // app-v1.19: šedé texty čitelnější (kontrast 5:1)   // app-v1.18: Výsledky všechny dny jako web   // app-v1.15: pojistka první obrazovky, Účet bez ceny
+const VERZE = 'app-v1.38';   // app-v1.38: Tabulka pod Výsledky (4a-25)   // app-v1.37: Tip dne drží celý večer   // app-v1.36: „na každý náš tip“ na jeden řádek   // app-v1.35: Výsledky Góly po řádcích   // app-v1.34: Výsledky – trefa vítěze 60 %   // app-v1.33: kdy vsadit v hlavičce Tipu dne   // app-v1.32: Výsledky bez věty „Tak by to vyšlo…“   // app-v1.31: na první obrazovce i řádek zápasu (nadpis dne skrytý, den ukazuje přepínač)   // app-v1.30: kritik 3. kolo   // app-v1.29: nadpis Včera a Kdo dá gól nad panelem, podnadpis jako web   // app-v1.28: kritik 2. kolo   // app-v1.27: kritik – jedno hlavní číslo, legenda Včera, zisk ze 100 Kč   // app-v1.26: opravy podle kritika (kurz, popisky, zelený řádek Tipu dne)   // app-v1.25: srozumitelné popisky Tipu dne   // app-v1.24: „Naše tipy měsíc v minusu?“   // app-v1.23: řádek Včerejší Tip dne   // app-v1.22: Tip dne vždycky (model / výhodný kurz / nejvyšší šance)   // app-v1.19: šedé texty čitelnější (kontrast 5:1)   // app-v1.18: Výsledky všechny dny jako web   // app-v1.15: pojistka první obrazovky, Účet bez ceny
 // app-v1.12:   // app-v1.12: Výsledky po dnech jako web (kritik 17)
 // app-v1.11:   // app-v1.11: kritik 16 (góly po dnech, bez dvojího „od 6. 12.“)
 // app-v1.10:   // app-v1.10: Účet – zaškrtávátka a spodní okraj (kritik 15)
@@ -867,12 +867,26 @@ async function nactiVysledky() {
     return a;
   };
   const dnyG = poDnech(gtip, radekG, (rr) => { const o = rr.filter((z) => z.golyVysel === 1).length; return `vyšlo ${o} ${zze(rr.length)} ${rr.length}`; });
-  pg.replaceChildren(tg, ...dnyG);   // app-v1.17 (Lukáš 12:47): bez souhrnu „Živé tipy od 6. 12.“ – neprodává
+  pg.replaceChildren(tg, ...dnyG, ...statOdkazy());   // app-v1.38 (4a-25): Tabulka pod Výsledky
+  pv.append(...statOdkazy());
+  { const a = el('a', 'r st8'); a.href = 'https://github.com/andellukas/banger-nhl/commits/shadow-data/data/shadow'; a.rel = 'noopener'; const tt = el('span', 't'); tt.appendChild(el('span', 'h', 'Ověř si naše tipy'));
+    tt.appendChild(el('span', 's', 'každý tip uložený předem i s časem')); a.appendChild(tt); const v = el('span', 'v'); v.appendChild(el('i', 'chev8')); a.appendChild(v); pv.lastChild.appendChild(a); }   // app-v1.38 (4a-27)   // app-v1.17 (Lukáš 12:47): bez souhrnu „Živé tipy od 6. 12.“ – neprodává
   const seg = el('div', 'seg8'); seg.setAttribute('role', 'tablist');
   [['Vítěz', pv], ['Góly', pg]].forEach(([t, p], i) => { const btn = el('button', '', t); btn.type = 'button'; btn.setAttribute('role', 'tab'); btn.setAttribute('aria-selected', i === 0 ? 'true' : 'false');
     btn.addEventListener('click', () => { [...seg.children].forEach((x, j) => x.setAttribute('aria-selected', j === i ? 'true' : 'false')); pv.hidden = i !== 0; pg.hidden = i !== 1; dorovnejVysledky(); }); seg.appendChild(btn); });
   box.replaceChildren(seg, pv, pg);
   requestAnimationFrame(() => dorovnejVysledky());
+}
+// app-v1.38 (pořadník 4a-25): vstup do Tabulky (Tabulka · Forma · Play-off) až pod Výsledky – na první obrazovce nic nového
+const WEB_V8 = /\bnahled\/app\b/.test(location.pathname) ? location.pathname.replace(/nahled\/app\/?.*$/, 'nahled-v8') : '';
+function statOdkazy() {
+  const h = el('div', 'sec-h'); h.appendChild(el('h2', null, 'Statistiky NHL'));
+  const k = el('div', 'skup');
+  [['Tabulka NHL', 'pořadí a body', 'tabulka.html'], ['Forma týmů', 'kdo je teď nejsilnější', 'tabulka.html#forma'], ['Šance na play-off', 'ze simulací zbytku sezóny', 'tabulka.html#playoff']].forEach(([t, s, u]) => {
+    const a = el('a', 'r st8'); a.href = `${WEB_V8}/${u}`;
+    const tt = el('span', 't'); tt.appendChild(el('span', 'h', t)); tt.appendChild(el('span', 's', s)); a.appendChild(tt);
+    const v = el('span', 'v'); v.appendChild(el('i', 'chev8')); a.appendChild(v); k.appendChild(a); });
+  return [h, k];
 }
 // app-v0.95 (kritik): první obrazovka Výsledků končí celou kartou – když další karta useknutá lištou, první karta se protáhne
 // (půlka dovnitř, půlka pod ni) tak, aby nadpis i useknutá karta odjely pod lištu; nejvýš o 140 px, jinak se nechá být

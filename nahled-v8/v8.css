@@ -453,3 +453,11 @@ main .karta p.kurz b.num span{color:inherit;font:inherit}   /* v8-6.1: zelené +
 /* v8-7.9 (kritik, DESIGN kap. 2): aktivní záložka podtržená modře */
 .zal a[aria-current]::after{background:var(--ice)}
 .tb-c small.zive{color:var(--ice);font-weight:600}   /* v8-7.12 (4a-23): živá třetina a čas v tabuli zápasu */
+.rz .tz{display:flex;align-items:center;gap:8px;align-self:stretch;min-height:56px;cursor:pointer}   /* v8-7.13 (4a-25): erb + zkratka = vstup do Tabulky */
+.rz .h .tz{justify-content:flex-end}
+a.tb-t{-webkit-tap-highlight-color:transparent}
+.tl-r.moje{background:var(--k2)}
+.tl-r.moje::after{content:"";position:absolute;left:0;top:12px;bottom:12px;width:3px;border-radius:0 3px 3px 0;background:var(--ice)}
+.tl-r.moje:first-child{border-radius:var(--r) var(--r) 0 0}.tl-r.moje:last-child{border-radius:0 0 var(--r) var(--r)}.tl-r.moje:only-child{border-radius:var(--r)}
+.tl-r.moje+.tl-r::before,.tl-r.moje::before{opacity:0}
+.tl-r.hranice.moje::before{opacity:1}

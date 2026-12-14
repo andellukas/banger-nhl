@@ -660,3 +660,7 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom))!important}
 .rz8 .st .zive{color:var(--text)}.rz8 .st small.zive{color:var(--ice,#7cc4ff);font-weight:600}
 .hk8-p .hk-r2{display:block}
 .hk8-p .hk-r1{display:block;text-wrap:balance}
+/* app-v1.38 (4a-25): řádky „Statistiky NHL“ pod Výsledky */
+.skup .r.st8 .v{display:flex;align-items:center;justify-content:flex-end}
+.st8 .chev8{display:block;width:7px;height:7px;flex:none;border-right:2px solid var(--mute);border-top:2px solid var(--mute);transform:rotate(45deg)}
+.skup a.r.st8{grid-template-columns:1fr auto!important}   /* app-v1.38: bez erbu – text vlevo, šipka vpravo */

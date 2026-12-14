@@ -114,3 +114,8 @@
     [].forEach.call(document.querySelectorAll('[data-t]'), function (e) { var t = m[e.getAttribute('data-t')]; if (t && e.textContent !== t) e.textContent = t; });
   }).catch(function () {});
 })();
+/* v8-7.13 (pořadník 4a-25): klik na erb a zkratku týmu v řádku zápasu → Tabulka se zvýrazněným týmem (zbytek řádku dál vede na zápas) */
+document.addEventListener('click', function (e) {
+  var z = e.target.closest && e.target.closest('.rz .tz[data-tym]'); if (!z) return;
+  e.preventDefault(); e.stopPropagation(); location.href = 'tabulka.html?tym=' + encodeURIComponent(z.getAttribute('data-tym'));
+}, true);
