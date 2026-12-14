@@ -19,6 +19,20 @@
 
 <section class="sek"><div class="sek-h"><h2>Co dál</h2></div><nav class="karta"><a class="odk" href="../">Dnešní tipy<span class="chev"></span></a><a class="odk" href="../vysledky.html">Výsledky tipů<span class="chev"></span></a><a class="odk" href="../tabulka.html">Tabulka NHL<span class="chev"></span></a></nav></section>
 <script>
+/* v8-7.3 (Petr + Lukáš 13. 12. 21:51): kdy vsadit – konečný tip je po potvrzení brankářů, nejpozději hodinu před zápasem */
+(function () {
+  var b = document.querySelector('.vsad'); if (!b) return;
+  function kresli() {
+    var st = Date.parse(b.dataset.start), ted = Date.now(), od = st - 3600000;
+    if (ted >= st) { b.className = 'vsad'; b.textContent = ' · hraje se'; return; }   /* v8-7.9: Tip dne drží celý večer */
+    var hned = b.dataset.pot === '1' || ted >= od;
+    b.className = 'vsad' + (hned ? ' hned' : '');
+    b.textContent = hned ? ' · vsaď teď' : ' · vsaď po ' + new Date(od).toLocaleTimeString('cs-CZ', { hour: 'numeric', minute: '2-digit', timeZone: 'Europe/Prague' });
+  }
+  kresli(); setInterval(kresli, 60000);
+})();
+</script>
+<script>
 /* v8-7.0 (kritik 2. kolo, zámek vzhledu): i stránka zápasu končí na první obrazovce celým řádkem – blok tipu se o pár px protáhne (volné místo dole v bloku) */
 (function () {
   function fit() {
