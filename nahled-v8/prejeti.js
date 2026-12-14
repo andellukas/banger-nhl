@@ -73,15 +73,15 @@
     if (document.querySelector('main [role=tabpanel]')) return;   /* v8-7.5 (Lukáš 22:47): Výsledky dorovnává jejich vlastní skript (v8-7.2+) – dvě dorovnání se rvala a po přepnutí na Góly dělala díru pod kartou */
     var k = [].filter.call(document.querySelectorAll('main .hk'), function (e) { return e.offsetParent; })[0]; if (!k) return;   // v8-3.5: viditelná karta (i záložka Góly)   // v8-3.2: úvodní stránku dorovnává její vlastní skript (karta .tip.roztazena) – dvě dorovnání se rvala a karta se rozbila (Lukáš 11:46)
     var hk = k.classList.contains('hk');
-    k.style.marginBottom = ''; k.style.minHeight = ''; k.style.marginTop = ''; delete k.dataset.rostl;
+    k.style.marginBottom = ''; k.style.minHeight = ''; k.style.marginTop = ''; k.style.paddingTop = ''; k.style.paddingBottom = ''; delete k.dataset.rostl;
     posunute.forEach(function (e) { e.style.marginTop = ''; }); posunute = [];
     var hv0 = k.querySelector('.hk-v, .hk-stat b'); if (hv0) { hv0.style.fontSize = ''; hv0.style.whiteSpace = ''; }
-    var mt0 = parseFloat(getComputedStyle(k).marginTop) || 0;
+    var mt0 = parseFloat(getComputedStyle(k).marginTop) || 0, pt0 = parseFloat(getComputedStyle(k).paddingTop) || 0, pb0 = parseFloat(getComputedStyle(k).paddingBottom) || 0;
     if (innerWidth >= 720 || scrollY > 40) return;
     var vh = innerHeight, celkem = 0, h0 = k.offsetHeight;   // v8-2.1: polovina místa do karty (rozdělí se mezi bloky), polovina pod kartu
     for (var i = 0; i < 4; i++) {
       var d = krok(k, vh); if (d <= 0.5) return;
-      if (celkem + d > 60) { k.style.marginBottom = ''; k.style.minHeight = ''; k.style.marginTop = ''; return; }   // v8-4.3: víc než 40 px díra, raději nic
+      if (celkem + d > 60) { k.style.marginBottom = ''; k.style.minHeight = ''; k.style.marginTop = ''; k.style.paddingTop = ''; k.style.paddingBottom = ''; return; }   // v8-4.3: víc než 40 px díra, raději nic
       celkem += d;
       var rz = krok.rez, cil = null;
       if (hk && rz) { cil = rz.classList.contains('sek-h') ? rz.parentElement : (rz.matches('.gar-k, .blok-s, .karta') ? rz : null); }
@@ -92,7 +92,7 @@
           for (var t = 0; t < 8; t++) { var d2 = krok(k, vh); if (d2 <= 0.5) break; fz += d2 / 1.25; if (fz > f0 + 24) break; hv.style.fontSize = fz + 'px'; if (hv.scrollWidth > hv.clientWidth + 1) { fz = 0; break; } }
           if (fz && fz <= f0 + 24 && krok(k, vh) <= 0.5) return;
           hv.style.fontSize = ''; hv.style.whiteSpace = ''; d = krok(k, vh); if (d <= 0.5) return; } }
-      if (hk) { k.style.marginBottom = celkem + 'px'; }
+      if (hk) { k.style.paddingTop = (pt0 + celkem / 2) + 'px'; k.style.paddingBottom = (pb0 + celkem / 2) + 'px'; }   /* v8-7.18 (kritik 2. kolo): místo díry pod kartou obsah karty svisle na střed (jako Výsledky v8-7.4) */
       else { k.style.marginTop = (mt0 + celkem / 2) + 'px'; k.style.marginBottom = (celkem / 2) + 'px'; }   // karta Tip dne: půlka nad, půlka pod
     }
   }
