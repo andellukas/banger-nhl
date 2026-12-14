@@ -32,9 +32,9 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
 .m a.z::after{content:"";position:absolute;inset:0;border-radius:inherit}
 .m .x,.m .lock,.m .goly{position:relative;z-index:1}
 .m.cil{border-color:var(--gold);box-shadow:0 0 0 2px rgba(245,184,61,.25)}
-button.lock{width:100%;text-align:left;color:var(--text);font-size:13.5px}
+button.lock{width:100%;text-align:left;color:var(--text);font-size:14px}
 .hero button.lock{margin-top:14px}
-.goly{grid-column:1 / -1;display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:10px;padding:10px 12px;border-radius:12px;background:var(--card2);border:1px solid var(--line2);font-size:13.5px;color:var(--sub)}
+.goly{grid-column:1 / -1;display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:10px;padding:10px 12px;border-radius:12px;background:var(--card2);border:1px solid var(--line2);font-size:14px;color:var(--sub)}
 .goly b{color:var(--text)}
 .goly b{color:var(--text)}
 
@@ -47,7 +47,7 @@ button.lock{width:100%;text-align:left;color:var(--text);font-size:13.5px}
 .form .zprava{margin:0 0 4px}
 .form{display:grid;gap:8px;margin-top:14px}
 .form label{font-size:13px;color:var(--sub);margin-top:4px}
-.form input,.ask input{width:100%;min-height:48px;padding:0 14px;border-radius:12px;border:1px solid var(--line2);background:var(--bg2);color:var(--text);font:inherit;font-size:16px}
+.form input,.ask input{width:100%;min-height:48px;padding:0 14px;border-radius:12px;border:1px solid var(--line2);background:var(--bg2);color:var(--text);font:inherit;font-size:15px}
 .form input:focus,.ask input:focus{outline:2px solid var(--ice);outline-offset:1px}
 .form .btn-gold{margin-top:8px}
 .tabs2{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:6px}
@@ -60,8 +60,8 @@ button.lock{width:100%;text-align:left;color:var(--text);font-size:13.5px}
 .btn-line:disabled,.btn-gold:disabled{opacity:.45;cursor:default}
 .cenik{display:grid;gap:10px}
 .plan{display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 12px;padding:14px 16px;border-radius:var(--r);background:var(--card);border:1px solid var(--line)}
-.plan b{font-size:16px}
-.plan .c{color:var(--sub);font-size:13.5px}
+.plan b{font-size:15px}
+.plan .c{color:var(--sub);font-size:14px}
 .plan .btn-line{grid-column:2;grid-row:1 / span 2}
 .plan.doporuc{border-color:var(--goldline);background:linear-gradient(180deg,var(--goldbg),var(--card))}
 .plan .stit{grid-column:1 / -1;justify-self:start;margin-bottom:2px;color:var(--gold);font-size:14px;font-weight:600}
@@ -73,7 +73,7 @@ button.lock{width:100%;text-align:left;color:var(--text);font-size:13.5px}
 .vzory .chip{cursor:pointer}
 .vzory .chip:hover{border-color:var(--ice)}
 .chat{display:grid;gap:10px;margin:16px 0 12px}
-.msg{padding:12px 14px;border-radius:14px;line-height:1.5;font-size:14.5px;white-space:pre-wrap}
+.msg{padding:12px 14px;border-radius:14px;line-height:1.5;font-size:15px;white-space:pre-wrap}
 .msg.q{justify-self:end;max-width:85%;background:var(--card2);color:var(--text)}
 .msg.a{background:var(--card);border:1px solid var(--line)}
 .msg.e{background:#1A0F10;border:1px solid #4A2226;color:var(--red)}
@@ -107,9 +107,9 @@ button.lock > span:not(.go){flex:1;min-width:0;white-space:nowrap;overflow:hidde
 @media (min-width:720px){.sheet{align-items:center}.sheet-in{border-radius:22px}}
 .sheet-in .k{margin:0;color:var(--sub);font-size:14px}
 .sheet-in h2{margin:0;font-size:28px}
-.sheet-in .cena{margin:0;font-size:22px;font-weight:700}
+.sheet-in .cena{margin:0;font-size:20px;font-weight:700}
 .sheet-in .pozn{margin:0}
-.prepinac b{display:block;font-family:inherit;font-size:15.5px;font-weight:700;letter-spacing:0;color:var(--text)}
+.prepinac b{display:block;font-family:inherit;font-size:15px;font-weight:700;letter-spacing:0;color:var(--text)}
 .ucet-info .row{align-items:baseline}
 .ucet-info .row b{font-family:inherit;letter-spacing:0}
 /* ceník: vlevo štítek, název, cena; vpravo tlačítko (app-v0.7) */
@@ -137,7 +137,7 @@ button.lock .go{margin-left:auto;color:var(--gold);font-weight:600;white-space:n
 .ucet-info .row:first-child{border-top:0}
 .plan .btn-gold.maly{grid-column:2;grid-row:1 / span 3;align-self:center;min-height:44px;padding:0 18px;font-size:15px;display:inline-flex}
 /* app-v0.23: hlídání brankářů */
-.hlidat{display:flex;align-items:center;gap:8px;width:100%;min-height:44px;margin-top:10px;padding:0 14px;border:1px solid var(--line2,#2a3a52);border-radius:10px;background:none;color:var(--ice,#8fd9f0);font:inherit;font-size:14.5px;font-weight:600;text-align:left;cursor:pointer}
+.hlidat{display:flex;align-items:center;gap:8px;width:100%;min-height:44px;margin-top:10px;padding:0 14px;border:1px solid var(--line2,#2a3a52);border-radius:10px;background:none;color:var(--ice,#8fd9f0);font:inherit;font-size:15px;font-weight:600;text-align:left;cursor:pointer}
 .hlidat::before{content:"";width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 1.5a4 4 0 0 0-4 4v2.8L2.7 10.6c-.3.5 0 1.1.6 1.1h9.4c.6 0 .9-.6.6-1.1L12 8.3V5.5a4 4 0 0 0-4-4zM6.3 12.8a1.8 1.8 0 0 0 3.4 0z'../%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 1.5a4 4 0 0 0-4 4v2.8L2.7 10.6c-.3.5 0 1.1.6 1.1h9.4c.6 0 .9-.6.6-1.1L12 8.3V5.5a4 4 0 0 0-4-4zM6.3 12.8a1.8 1.8 0 0 0 3.4 0z'../%3E%3C/svg%3E") center/contain no-repeat}
 .hlidat.on{border-color:#63d59766;color:#63d597}
 .m>.lock,.m>.hlidat,.m>.goly{grid-column:1 / -1;min-width:0}   /* app-v0.23: zámek a hlídání přes celou šířku karty (dřív přetékalo do strany) */
@@ -175,13 +175,13 @@ button.lock .go{margin-left:auto;color:var(--gold);font-weight:600;white-space:n
 
 /* oblíbený tým (app-v0.37) */
 .muj-tym-l{display:block;color:var(--sub);font-size:14px;margin:6px 0 8px}
-#mujTym{width:100%;min-height:48px;padding:0 12px;border-radius:12px;border:1px solid var(--line2);background:var(--bg2);color:var(--text);font:inherit;font-size:16px}
+#mujTym{width:100%;min-height:48px;padding:0 12px;border-radius:12px;border:1px solid var(--line2);background:var(--bg2);color:var(--text);font:inherit;font-size:15px}
 .m.muj{border-color:var(--ice);box-shadow:inset 0 1px 1px #d5f3ff48,0 0 0 1px var(--ice)}
 .m .muj-stitek{grid-area:s;justify-self:end;font-size:13px;font-weight:600;color:var(--ice)}
 
 /* app-v0.42: Včera jako klidná karta pod Tipem dne (jako web-gen-v4.2) */
 @media (max-width:719px){#vcera .vcera{margin:16px 0 0;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--card);font-size:15px;line-height:1.45}}
-@media (max-width:719px) and (min-height:740px){#vcera .vcera{font-size:16px;padding:14px 16px}}
+@media (max-width:719px) and (min-height:740px){#vcera .vcera{font-size:15px;padding:14px 16px}}
 /* app-v0.44: zvýraznění v klidném seznamu zápasů (web-gen-v5.1) – vnitřní rámeček místo okraje */
 .list>.m.cil{box-shadow:inset 0 0 0 2px var(--gold)}
 .list>.m.muj{box-shadow:inset 0 0 0 2px var(--ice)}
@@ -216,10 +216,10 @@ button.lock .go{margin-left:auto;color:var(--gold);font-weight:600;white-space:n
 
 /* app-v0.56: nízké telefony (360×640, 320×568) – Tip dne celý nad lištou i s dlouhým názvem týmu a českým brankářem */
 @media (max-width:400px) and (max-height:660px){
-  #nadpis{font-size:26px!important;margin:6px 0 8px!important}
+  #nadpis{font-size:28px!important;margin:6px 0 8px!important}
   #hero.hero{padding-top:12px!important;padding-bottom:12px!important}
   #hero .why{font-size:14px}
-  .hero .hl{font-size:31px;line-height:1.02}
+  .hero .hl{font-size:28px;line-height:1.02}
   .hero .duel.velky{gap:2px 8px}
   .hero .why{line-height:1.35}
 }
@@ -286,20 +286,20 @@ main *{animation:none!important}
 body{font-stretch:100%}
 h1,h2,h3,.lead-h,.hero .hl,.sec-h h2,.offer h2,.fakta b,.souhrn .velke b,.r .v b,.pruh-tip b,.plan .c,.stat5 dd,.vc-vse,
 .duel.velky.ta .ap,.duel.velky.th .hp,.duel.velky.af:not(.ta):not(.th) .ap,.duel.velky.hf:not(.ta):not(.th) .hp{font-stretch:100%!important}
-.lead-h{font-size:32px;font-weight:700;letter-spacing:-.025em;line-height:1.1}
-.lead-p{color:var(--sub);font-size:16px;line-height:1.5}
+.lead-h{font-size:34px;font-weight:700;letter-spacing:-.025em;line-height:1.1}
+.lead-p{color:var(--sub);font-size:15px;line-height:1.5}
 .sec-h h2{font-size:20px;font-weight:700;letter-spacing:-.015em}
-.hero .hl{font-size:36px;font-weight:700;letter-spacing:-.03em;line-height:1.05;margin:6px 0 16px}
-.duel.velky.ta .ap,.duel.velky.th .hp,.duel.velky.af:not(.ta):not(.th) .ap,.duel.velky.hf:not(.ta):not(.th) .hp{font-size:40px!important;font-weight:700!important;letter-spacing:-.03em}
-.fakta b{font-size:32px;font-weight:700;letter-spacing:-.025em}
-.souhrn .velke b{font-size:48px;font-weight:700;letter-spacing:-.03em}
+.hero .hl{font-size:34px;font-weight:700;letter-spacing:-.03em;line-height:1.05;margin:6px 0 16px}
+.duel.velky.ta .ap,.duel.velky.th .hp,.duel.velky.af:not(.ta):not(.th) .ap,.duel.velky.hf:not(.ta):not(.th) .hp{font-size:44px!important;font-weight:700!important;letter-spacing:-.03em}
+.fakta b{font-size:34px;font-weight:700;letter-spacing:-.025em}
+.souhrn .velke b{font-size:44px;font-weight:700;letter-spacing:-.03em}
 .offer h2{font-size:24px;font-weight:700;letter-spacing:-.02em;line-height:1.15}
 .vc-vse{font-size:24px;font-weight:700;letter-spacing:-.02em}
 .vc-vse .fajf{background:var(--tip)!important;box-shadow:none!important}
 @media (min-width:720px){
   .lead-h{font-size:44px}
-  .hero .hl{font-size:52px}
-  .duel.velky.ta .ap,.duel.velky.th .hp,.duel.velky.af:not(.ta):not(.th) .ap,.duel.velky.hf:not(.ta):not(.th) .hp{font-size:48px!important}
+  .hero .hl{font-size:44px}
+  .duel.velky.ta .ap,.duel.velky.th .hp,.duel.velky.af:not(.ta):not(.th) .ap,.duel.velky.hf:not(.ta):not(.th) .hp{font-size:44px!important}
 }
 /* popisky: věta, ne VELKÁ PÍSMENA */
 .hero .kdy,.souhrn .kdy,.pruh-tip .k,.sec-h .meta,.m .t,.fakta .k,.udaje dt,.vcera .vc-h .k,.plan .stit,.legenda{
@@ -309,7 +309,7 @@ h1,h2,h3,.lead-h,.hero .hl,.sec-h h2,.offer h2,.fakta b,.souhrn .velke b,.r .v b
 
 /* 4) hlavička: plná, klidná */
 .hdr{background:var(--bg)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:none!important;border-bottom:1px solid var(--line)!important}
-.logo{background:none!important;-webkit-text-fill-color:var(--text);color:var(--text)!important;font-weight:800!important;font-stretch:112%!important;letter-spacing:.02em!important;font-size:21px}
+.logo{background:none!important;-webkit-text-fill-color:var(--text);color:var(--text)!important;font-weight:800!important;font-stretch:112%!important;letter-spacing:.02em!important;font-size:20px}
 .logo span{-webkit-text-fill-color:var(--sub)!important;color:var(--sub)!important;text-transform:none!important;letter-spacing:0!important;font-weight:500!important;font-stretch:100%!important;font-size:14px!important}
 .menu a{color:var(--sub)!important;font-weight:500!important}
 .menu a[aria-current],.menu a.on{color:var(--text)!important;font-weight:600!important}
@@ -349,23 +349,23 @@ footer::before{background:var(--line)!important}
   .hero{display:flex;flex-direction:column;padding:20px 18px 18px}
   .hero>.duel{margin-block:auto}
   .hero .hl{font-size:34px;margin:6px 0 18px}
-  .duel.velky.ta .ap,.duel.velky.th .hp,.duel.velky.af:not(.ta):not(.th) .ap,.duel.velky.hf:not(.ta):not(.th) .hp{font-size:40px!important}
-  .lead-h{font-size:30px}
+  .duel.velky.ta .ap,.duel.velky.th .hp,.duel.velky.af:not(.ta):not(.th) .ap,.duel.velky.hf:not(.ta):not(.th) .hp{font-size:44px!important}
+  .lead-h{font-size:28px}
 }
 /* pořadí: tip vždy zeleně (přebíjí bílou favorita) */
 .duel.ta .bar .a,.duel.th .bar .h,.list>.m .duel.ta:not(.velky) .bar .a,.list>.m .duel.th:not(.velky) .bar .h{background:var(--tip)!important}
 .hero.s-tipem,.hero{box-shadow:none!important}
 @media (max-width:719px) and (min-height:780px){
-  .duel.velky.ta .ap,.duel.velky.th .hp,.duel.velky.af:not(.ta):not(.th) .ap,.duel.velky.hf:not(.ta):not(.th) .hp{font-size:56px!important;line-height:1}
+  .duel.velky.ta .ap,.duel.velky.th .hp,.duel.velky.af:not(.ta):not(.th) .ap,.duel.velky.hf:not(.ta):not(.th) .hp{font-size:44px!important;line-height:1}
   .duel.velky .bar{height:12px}
 }
 /* malý telefon (do 739 px výšky): Tip dne musí být celý vidět */
 @media (max-width:719px) and (max-height:739px){
-  .lead-h{font-size:26px}
+  .lead-h{font-size:28px}
   .lead-p{font-size:15px;line-height:1.4}
   .hero{padding:14px 16px 12px}
   .hero .hl{font-size:28px;margin:4px 0 12px}
-  .duel.velky.ta .ap,.duel.velky.th .hp,.duel.velky.af:not(.ta):not(.th) .ap,.duel.velky.hf:not(.ta):not(.th) .hp{font-size:32px!important}
+  .duel.velky.ta .ap,.duel.velky.th .hp,.duel.velky.af:not(.ta):not(.th) .ap,.duel.velky.hf:not(.ta):not(.th) .hp{font-size:34px!important}
   .hero .why{font-size:15px;line-height:1.4;margin-top:8px}
   .hero>.lnk{min-height:40px}
 }
@@ -399,7 +399,7 @@ h1,h2,h3,.lead-h,.hero .hl,.sec-h h2,.offer h2,.fakta b{letter-spacing:-.015em!i
 @media (min-width:1000px){
   .dva-sl{margin-top:28px}
   .bok{top:88px;padding-top:0!important}
-  .sirsi .lead-h{font-size:48px}
+  .sirsi .lead-h{font-size:44px}
 }
 .znak,.znak.m{font-size:9.5px!important}
 .zap-h .znak{font-size:11px!important}
@@ -421,7 +421,7 @@ h1,h2,h3,.lead-h,.hero .hl,.sec-h h2,.offer h2,.fakta b{letter-spacing:-.015em!i
 /* app-v0.70: vrstva v7 přebila zhuštění pro nízké telefony z app-v0.56 → znovu (Tip dne celý nad lištou i v nejhorším případě) */
 @media (max-width:400px) and (max-height:660px){
   #hero .hero{padding:12px 14px 10px!important}
-  #hero .hero .hl{font-size:26px!important;margin:2px 0 8px!important}
+  #hero .hero .hl{font-size:28px!important;margin:2px 0 8px!important}
   #hero .hero .why{font-size:14px!important;line-height:1.35!important;margin-top:6px!important}
   #hero .hero .lock{padding-top:10px!important;margin-top:10px!important}
 }
@@ -433,7 +433,7 @@ h1,h2,h3,.lead-h,.hero .hl,.sec-h h2,.offer h2,.fakta b{letter-spacing:-.015em!i
 /* app-v0.70 (kritika v9, 2. kolo): appka bez webové patičky, přihlášení jen v Účtu, výběr týmu jako řádek */
 footer{display:none!important}
 .hdr .btn-app{display:none!important}
-#mujTym{appearance:none;-webkit-appearance:none;width:100%;min-height:56px;padding:0 44px 0 16px;border:1px solid var(--line);border-radius:16px;background:var(--surf) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%239db0bf' stroke-width='1.6' fill='none'../%3E%3C/svg%3E") no-repeat right 16px center;color:var(--text);font:inherit;font-size:16px}
+#mujTym{appearance:none;-webkit-appearance:none;width:100%;min-height:56px;padding:0 44px 0 16px;border:1px solid var(--line);border-radius:16px;background:var(--surf) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%239db0bf' stroke-width='1.6' fill='none'../%3E%3C/svg%3E") no-repeat right 16px center;color:var(--text);font:inherit;font-size:15px}
 /* app-v0.70: spodní lišta plně neprůhledná – obsah pod ní není vidět */
 .tabbar{background:var(--bg)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border-top:1px solid var(--line)!important}
 /* app-v0.70 (kritika v9, 5. kolo) */
@@ -505,14 +505,14 @@ body::before,body::after{display:none!important}
 .tab8{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;margin:18px 0 6px}
 .tab8-t{display:flex;justify-content:center}
 .tab8-c{display:flex;align-items:baseline;gap:14px}
-.tab8-c b{font-size:40px;font-weight:800;letter-spacing:-.04em;line-height:1;color:var(--mute)}
-.tab8-c b small{font-size:18px;font-weight:700;letter-spacing:0;margin-left:2px}
+.tab8-c b{font-size:44px;font-weight:800;letter-spacing:-.04em;line-height:1;color:var(--mute)}
+.tab8-c b small{font-size:17px;font-weight:700;letter-spacing:0;margin-left:2px}
 .tab8-c b.hi{color:var(--text)}.tab8-c b.tp{color:var(--tip)}
 .tab8-c i{width:1px}
 .ef{display:inline-block;flex:none;width:26px;height:26px;filter:drop-shadow(0 1px 1px rgba(0,0,0,.55)) drop-shadow(0 4px 8px color-mix(in srgb,var(--sh) 32%,transparent))}
 .ef svg{display:block;width:100%;height:100%;overflow:visible;font-family:Inter,system-ui,sans-serif}
 .ef.v{width:52px;height:52px}
-@media (max-width:400px){.ef.v{width:46px;height:46px}.tab8-c b{font-size:36px}}
+@media (max-width:400px){.ef.v{width:46px;height:46px}.tab8-c b{font-size:34px}}
 .btn-gold{background:var(--gold)!important;color:#1a1405!important;border-radius:14px!important;box-shadow:none!important}
 .tabbar{background:#0a0b0dF2!important;border-top:1px solid var(--line)!important;-webkit-backdrop-filter:saturate(1.4) blur(14px);backdrop-filter:saturate(1.4) blur(14px)}
 .tabbar a.on{color:var(--text)!important}
@@ -528,7 +528,7 @@ select,input,textarea{background-color:var(--card)!important;border:1px solid va
 .tabbar a.on::before,.tabbar a.on::after{background:var(--text)!important}
 .list .m+.m,.m+.m{border-top:1px solid var(--line)!important}
 .m.s-tipem::before,.m.s-tipem::after{display:none!important}
-@media (max-width:380px){.hero h2.hl{font-size:22px}}
+@media (max-width:380px){.hero h2.hl{font-size:20px}}
 /* app-v0.81: řádek zápasu jako web v8 (.rz) */
 .m.m8{padding:0!important;background:transparent!important;border:0!important}
 .m.m8>.t,.m.m8>.tip,.m.m8>.ok,.m.m8>.ko,.m.m8>.duel-a,.m.m8>.muj-stitek,.m.m8>.mt,.m.m8>.mk,.m.m8>.mp{display:none!important}
@@ -551,7 +551,7 @@ select,input,textarea{background-color:var(--card)!important;border:1px solid va
 /* app-v0.82: Výsledky jako web v8 */
 .hk8{background:var(--card);border-radius:20px;padding:20px;margin-top:16px}
 .hk8 .kdy{font-size:13px;font-weight:600;color:var(--sub);margin:0}
-.hk8-v{margin:10px 0 0;font-size:46px;font-weight:800;letter-spacing:-.045em;line-height:1}
+.hk8-v{margin:10px 0 0;font-size:44px;font-weight:800;letter-spacing:-.045em;line-height:1}
 .hk8-v.ko{color:var(--red)}.hk8-v.ok{color:var(--tip)}
 .hk8-p{margin:6px 0 0;color:var(--sub);font-size:14px}
 .spark8{display:block;margin-top:14px}.spark8 svg{display:block;width:100%;height:44px}
@@ -591,15 +591,15 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom))!important}
 .zive8 .hk8-v{font-size:34px;margin-top:6px}
 #vys-obsah>.sec-h{margin:24px 4px 10px}
 .gar8-m{margin:8px 0 0!important;color:var(--text)!important}.gar8-m b.ko{color:var(--red)}.gar8-m b.ok{color:var(--tip)}
-.zive8 .hk8-v{font-size:26px!important}
+.zive8 .hk8-v{font-size:28px!important}
 /* app-v0.91: pruh Včera */
 .vcera .vc-h{display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:6px!important}
-.vcera .vc-nadpis{white-space:nowrap;font-size:19px!important}
+.vcera .vc-nadpis{white-space:nowrap;font-size:17px!important}
 .vcera .souc-2{display:flex;gap:16px}
 
 /* app-v0.94: garance nahoře jako hlavní argument (Lukáš 12. 12. 11:05) */
 .gar-box{margin:6px 0 8px!important;padding:9px 14px;border-radius:12px;background:var(--card2,#1e2125);border:1px solid var(--line)}
-.gar-box b{display:block;font-size:16px;font-weight:700;color:var(--text)}
+.gar-box b{display:block;font-size:15px;font-weight:700;color:var(--text)}
 .gar-box span{display:block;margin-top:4px;font-size:14px;color:var(--sub);text-wrap:pretty}
 #v-ucet .uc-p{margin-bottom:0}
 @media (max-width:719px){#v-ucet{padding-top:12px!important}#v-ucet .form{margin-top:0!important;gap:5px!important}#v-ucet .tabs2{margin-top:2px}}   /* app-v0.94: Účet celý nad lištou i s garancí (samozřejmosti, platby360) */
@@ -640,8 +640,8 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom))!important}
 .hero .why.druh8{font-size:13px;margin:4px 0 0;color:var(--mute,#868b92)}
 /* app-v1.23: Včerejší Tip dne (jako web v8-6.3) */
 .vt8{display:flex;align-items:center;gap:12px;min-height:56px;margin-top:16px;padding:10px 16px;border-radius:var(--r);background:var(--card);border:1px solid var(--line);color:var(--text)}
-.vt8-t{flex:1;min-width:0}.vt8-t small{display:block;font-size:13px;color:var(--mute)}.vt8-t b{display:block;font-size:16px;font-weight:700}
-.vt8-v{text-align:right}.vt8-v b{display:block;font-size:16px;font-weight:700}.vt8-v small{display:block;font-size:13px;color:var(--mute)}
+.vt8-t{flex:1;min-width:0}.vt8-t small{display:block;font-size:13px;color:var(--mute)}.vt8-t b{display:block;font-size:15px;font-weight:700}
+.vt8-v{text-align:right}.vt8-v b{display:block;font-size:15px;font-weight:700}.vt8-v small{display:block;font-size:13px;color:var(--mute)}
 .vt8-v.ok b{color:var(--green)}.vt8-v.ko b{color:var(--red)}
 /* app-v1.27 (kritik 13. 12.): jedno hlavní číslo – šance soupeře menší */
 .tab8-c b:not(.tp):not(.hi){font-size:24px}.tab8-c b:not(.tp):not(.hi) small{font-size:13px}
@@ -670,3 +670,5 @@ html body #dny .list>article.m.m8>:not(.rz8),html body article.m.m8>:not(.rz8){d
 html body #dny .list>article.m.m8>.rz8,html body article.m.m8>.rz8{display:grid!important;width:100%!important}
 @media (max-width:719px) and (max-height:700px){.gar8:has(.gar8-m)>p:not(.gar8-m){display:none}}   /* app-v1.40 (kritik 2. kolo): na nízkém telefonu záruka bez opakující se věty – karta končí nad lištou */
 .stav,#stav{white-space:normal;overflow-wrap:anywhere}   /* app-v1.43 (kritik 4. kolo): hláška o výpadku dat nesmí natáhnout stránku do strany */
+
+/* app-v1.45 (kritik 4. kolo, bod 11): velikosti písma na stupnici v8 (13/14/15/17/20/24/28/34/44) */
