@@ -4,7 +4,7 @@
 // Data: /data/dnes.json (generátor), účet a kredity: /api/*.php (server-v0.3).
 // Všechna data se vkládají přes textContent, nikdy jako HTML.
 'use strict';
-const VERZE = 'app-v1.39';   // app-v1.39: Tip dne zase stejný jako web; řádky na počítači; podnadpis Tipu dne se šancemi   // app-v1.38: Tabulka pod Výsledky (4a-25)   // app-v1.37: Tip dne drží celý večer   // app-v1.36: „na každý náš tip“ na jeden řádek   // app-v1.35: Výsledky Góly po řádcích   // app-v1.34: Výsledky – trefa vítěze 60 %   // app-v1.33: kdy vsadit v hlavičce Tipu dne   // app-v1.32: Výsledky bez věty „Tak by to vyšlo…“   // app-v1.31: na první obrazovce i řádek zápasu (nadpis dne skrytý, den ukazuje přepínač)   // app-v1.30: kritik 3. kolo   // app-v1.29: nadpis Včera a Kdo dá gól nad panelem, podnadpis jako web   // app-v1.28: kritik 2. kolo   // app-v1.27: kritik – jedno hlavní číslo, legenda Včera, zisk ze 100 Kč   // app-v1.26: opravy podle kritika (kurz, popisky, zelený řádek Tipu dne)   // app-v1.25: srozumitelné popisky Tipu dne   // app-v1.24: „Naše tipy měsíc v minusu?“   // app-v1.23: řádek Včerejší Tip dne   // app-v1.22: Tip dne vždycky (model / výhodný kurz / nejvyšší šance)   // app-v1.19: šedé texty čitelnější (kontrast 5:1)   // app-v1.18: Výsledky všechny dny jako web   // app-v1.15: pojistka první obrazovky, Účet bez ceny
+const VERZE = 'app-v1.41';   // app-v1.41: 149 Kč navždy pro prvních 200, pak 249 Kč   // app-v1.39: Tip dne zase stejný jako web; řádky na počítači; podnadpis Tipu dne se šancemi   // app-v1.38: Tabulka pod Výsledky (4a-25)   // app-v1.37: Tip dne drží celý večer   // app-v1.36: „na každý náš tip“ na jeden řádek   // app-v1.35: Výsledky Góly po řádcích   // app-v1.34: Výsledky – trefa vítěze 60 %   // app-v1.33: kdy vsadit v hlavičce Tipu dne   // app-v1.32: Výsledky bez věty „Tak by to vyšlo…“   // app-v1.31: na první obrazovce i řádek zápasu (nadpis dne skrytý, den ukazuje přepínač)   // app-v1.30: kritik 3. kolo   // app-v1.29: nadpis Včera a Kdo dá gól nad panelem, podnadpis jako web   // app-v1.28: kritik 2. kolo   // app-v1.27: kritik – jedno hlavní číslo, legenda Včera, zisk ze 100 Kč   // app-v1.26: opravy podle kritika (kurz, popisky, zelený řádek Tipu dne)   // app-v1.25: srozumitelné popisky Tipu dne   // app-v1.24: „Naše tipy měsíc v minusu?“   // app-v1.23: řádek Včerejší Tip dne   // app-v1.22: Tip dne vždycky (model / výhodný kurz / nejvyšší šance)   // app-v1.19: šedé texty čitelnější (kontrast 5:1)   // app-v1.18: Výsledky všechny dny jako web   // app-v1.15: pojistka první obrazovky, Účet bez ceny
 // app-v1.12:   // app-v1.12: Výsledky po dnech jako web (kritik 17)
 // app-v1.11:   // app-v1.11: kritik 16 (góly po dnech, bez dvojího „od 6. 12.“)
 // app-v1.10:   // app-v1.10: Účet – zaškrtávátka a spodní okraj (kritik 15)
@@ -86,7 +86,7 @@ const CHYBY = {
   not_enough_credits: 'Večery se střelci máš vyčerpané. Další večer odemkneš v Účtu.', login_required: 'Nejdřív se přihlas.',
   ai_unavailable: 'Asistent teď neodpovídá. Kredit jsme ti vrátili.', rate_limited: 'Moc dotazů za hodinu. Zkus to později.',
   payments_disabled: 'Platby zatím nejsou zapnuté.', gateway_error: 'Platební brána teď neodpovídá. Zkus to za chvíli.',
-  already_premium: 'Premium už máš.', offline: 'Nejsi připojený k internetu.', server_not_configured: 'Server zatím není nastavený.',
+  already_premium: 'Premium už máš.', offer_changed: 'Místa za 149 Kč se právě vyprodala. Obnov stránku, ukáže se aktuální cena.', offline: 'Nejsi připojený k internetu.', server_not_configured: 'Server zatím není nastavený.',
   not_found: 'Tipy na tento večer ještě nejsou hotové.',
   consent_required: 'Nejdřív zaškrtni souhlas.',
   monthly_limit: 'Tento měsíc už jsi vyčerpal dotazy na průvodce. Další půjdou zase od 1. dne příštího měsíce.',
@@ -639,6 +639,7 @@ async function nactiProdukty() {
     const c = el('span', 'c num', p.price_czk > 0 ? `${p.price_czk.toLocaleString('cs-CZ')} Kč` : 'cenu doplníme');
     if (p.monthly) c.appendChild(el('small', '', ' měsíčně'));
     d.appendChild(c);
+    if (p.zakladatel && p.cena_pozdeji) d.appendChild(el('span', 'ukotv', `cena pro prvních 200 navždy, pak ${p.cena_pozdeji} Kč`));   // app-v1.41 (Lukáš 14. 12. 20:03): 149 Kč navždy pro první předplatitele
     if (p.plan === 'sezona' && p.price_czk > 0) d.appendChild(el('span', 'ukotv', `vychází na ${Math.round(p.price_czk / 8).toLocaleString('cs-CZ')} Kč měsíčně`));   // ukotvení ceny (kritika D2), sezóna ≈ 8 měsíců
     const btn = el('button', p.plan === 'mesic' ? 'btn-gold maly' : 'btn-line', 'Koupit'); btn.type = 'button';   // app-v0.21: doporučený plán zlatě (zlatá = nákup)
     btn.disabled = !(p.price_czk > 0 && st.platbyZapnute);
@@ -658,7 +659,7 @@ function zaplat(produkt) {
   const prem = !!(p.monthly || p.plan === 'sezona' || p.plan === 'mesic');
   $('#nakupNazev').textContent = p.title;
   $('#nakupCena').textContent = `${p.price_czk.toLocaleString('cs-CZ')} Kč` + (p.monthly ? ' měsíčně' : '');
-  $('#nakupPozn').textContent = p.monthly ? 'Obnovuje se každý měsíc. Zrušíš kdykoli v Účtu jedním klepnutím, další platba se pak už nestrhne.'
+  $('#nakupPozn').textContent = p.monthly ? (p.zakladatel ? 'Cena pro první předplatitele – zůstane ti navždy. ' : '') + 'Obnovuje se každý měsíc. Zrušíš kdykoli v Účtu jedním klepnutím, další platba se pak už nestrhne.'
     : p.plan === 'sezona' ? `Jednorázová platba, nic se neobnovuje. Vychází zhruba na ${Math.round(p.price_czk / 8).toLocaleString('cs-CZ')} Kč měsíčně.`
     : 'Jednorázová platba, nic se neobnovuje.';
   $('#hnedText').textContent = prem ? 'Chci Premium hned po zaplacení. Když do 14 dnů odstoupím, vrátíte mi poměrnou část.'
