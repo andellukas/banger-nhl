@@ -1,4 +1,5 @@
-/* zive-v1.1 (Petr + Lukáš 13. 12. 2026 21:51): průběh zápasů naživo – skóre, třetina a čas.
+/* zive-v1.2 (pořadník 4a-23, 14. 12. 2026): i tabule stránky zápasu (.tb s data-gid) ukazuje živé skóre, třetinu a čas – stejná výška jako čas začátku.
+   zive-v1.1 (Petr + Lukáš 13. 12. 2026 21:51): průběh zápasů naživo – skóre, třetina a čas.
    Čte zive.json vedle sebe (NHL skóre, které každou 1–2 min ukládá workflow BANGER live – prohlížeč NHL přímo číst nesmí) každých 30 s
    a přepíše čas v řádcích zápasů, které se právě hrají. Řádek musí mít data-gid (id zápasu NHL).
    Když NHL neodpoví, nic se nemění – řádek ukazuje „Hraje se“ jako dřív. */
@@ -18,6 +19,15 @@
     for (var i = 0; i < rady.length; i++) {
       var r = rady[i], g = hry[r.getAttribute('data-gid')];
       if (!g || ['LIVE', 'CRIT', 'FINAL', 'OFF'].indexOf(g.gameState) < 0) continue;
+      var zive0 = g.gameState === 'LIVE' || g.gameState === 'CRIT';
+      if (r.classList.contains('tb')) {   // zive-v1.2: tabule na stránce zápasu
+        var c = r.querySelector('.tb-c'); if (!c) continue;
+        if (!zive0 && c.querySelector('.skore:not(.zv)')) continue;   // dohraný zápas už má skóre ze stavby stránky
+        var a0 = g.awayTeam && g.awayTeam.score != null ? g.awayTeam.score : 0, h0 = g.homeTeam && g.homeTeam.score != null ? g.homeTeam.score : 0;
+        c.innerHTML = '<b class="num skore zv">' + a0 + '<i>:</i>' + h0 + '</b><small class="' + (zive0 ? 'zive' : '') + '">' + popis(g) + '</small>';
+        r.classList.toggle('hraje-zive', zive0);
+        continue;
+      }
       var st = r.querySelector('.st'); if (!st) continue;
       var tip = st.querySelector('small.tipz, small.tipm');
       var skore = (g.awayTeam && g.awayTeam.score != null ? g.awayTeam.score : 0) + ':' + (g.homeTeam && g.homeTeam.score != null ? g.homeTeam.score : 0);
