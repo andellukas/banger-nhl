@@ -79,6 +79,18 @@ def evaluate(rows, names, test_from_code, odds):
             res["market"][n] = summary([(r["p"][n], r["g"]["homeWin"]) for r, _ in matched])
             res["market"][f"{n} betting"] = betting(
                 [(r["p"][n], o["pHome"], o["decHome"], o["decAway"], r["g"]["homeWin"]) for r, o in matched])
+        # mesice-v1.0 (Lukáš 14. 12. 10:35): záruka „naše tipy měsíc v minusu → další měsíc zdarma“ – kolik měsíců by skončilo v minusu
+        res["market"]["mesice"] = {}
+        for n in [x for x in ("core43se_v2_5_sestavy",) if x in names]:
+            mes = {}
+            for r, o in matched:
+                pm, pk = r["p"][n], o["pHome"]
+                if pm - pk >= 0.05 and pm - pk > 0: zisk = (o["decHome"] - 1) if r["g"]["homeWin"] == 1 else -1
+                elif pk - pm >= 0.05 and pk - pm > 0: zisk = (o["decAway"] - 1) if r["g"]["homeWin"] == 0 else -1
+                else: continue
+                m = mes.setdefault(r["g"]["date"][:7], {"tipu": 0, "zisk": 0.0})
+                m["tipu"] += 1; m["zisk"] += zisk
+            res["market"]["mesice"][n] = {k: {"tipu": v["tipu"], "zisk": round(v["zisk"] * 100)} for k, v in sorted(mes.items())}
     return res
 
 
