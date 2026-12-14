@@ -468,3 +468,4 @@ a.tb-t{-webkit-tap-highlight-color:transparent}
 .nab .cena,.nab .gar,.akce .cena,.akce .gar{text-align:left}   /* bod 16: texty pod tlačítkem vlevo všude (jako úvod) */
 
 /* v8-7.23 (kritik 3. kolo, bod 11): všechny velikosti písma na stupnici v8 – 13/14/15/17/20/24/28/34/44 (16→15, 18→17, 22→20, 26→24, 30→28, 32/36→34, 40–52→44) */
+@media (min-width:1024px){:root{--sl:792px}}   /* v8-7.24 (kritik 3. kolo, kap. 5): na počítači obsah 760 px jako appka (792 = 760 + 2×16 okraj) */
