@@ -40,7 +40,10 @@
     var k = document.querySelector('main .blok'); if (!k) return;
     k.style.paddingBottom = '';
     if (innerWidth >= 720 || scrollY > 40) return;
-    var vh = innerHeight; try { var pr = document.createElement('div'); pr.style.cssText = 'position:fixed;top:0;left:0;width:1px;height:100svh;visibility:hidden;pointer-events:none'; document.body.appendChild(pr); vh = Math.min(vh, pr.getBoundingClientRect().height || vh); pr.remove(); } catch (e) {} if (window.visualViewport) vh = Math.min(vh, visualViewport.height); var kb = k.getBoundingClientRect().bottom; if (kb > vh) return;
+    var vh = innerHeight; try { var pr = document.createElement('div'); pr.style.cssText = 'position:fixed;top:0;left:0;width:1px;height:100svh;visibility:hidden;pointer-events:none'; document.body.appendChild(pr); vh = Math.min(vh, pr.getBoundingClientRect().height || vh); pr.remove(); } catch (e) {} if (window.visualViewport) vh = Math.min(vh, visualViewport.height);
+    /* v8-7.17 (kritik 1. a 2. kolo): na nízkém telefonu ukázat skrytou větu „proč“, když se karta i s ní vejde – místo prázdného místa */
+    [].forEach.call(k.querySelectorAll('.txt'), function (t) { t.style.display = ''; if (getComputedStyle(t).display === 'none') { t.style.display = 'block'; if (k.getBoundingClientRect().bottom > vh) t.style.display = ''; } });
+    var kb = k.getBoundingClientRect().bottom; if (kb > vh) return;
     var bl = [].slice.call(document.querySelectorAll('main .sek-h, main .karta > *:not(.gt-h), main .co-dal a, main > p'));
     var posl = kb, rez = null, pred = kb, poslEl = null;
     bl.forEach(function (x) { var b = x.getBoundingClientRect(); if (b.height <= 0 || b.top < kb - 1) return;
