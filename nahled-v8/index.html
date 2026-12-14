@@ -52,17 +52,27 @@
 <script src="prejeti.js?v=v8-7.18" defer></script>
 <script src="zive.js?v=zive-v1.2" defer></script>
 <script>
-/* v8-7.3 (Petr + Lukáš 13. 12. 21:51): kdy vsadit – konečný tip je po potvrzení brankářů, nejpozději hodinu před zápasem */
+/* v8-7.3 (Petr + Lukáš 13. 12. 21:51): kdy vsadit; v8-7.21: „vsaď teď“ jen po potvrzení obou brankářů */
 (function () {
   var b = document.querySelector('.vsad'); if (!b) return;
   function kresli() {
     var st = Date.parse(b.dataset.start), ted = Date.now(), od = st - 3600000;
     if (ted >= st) { b.className = 'vsad'; b.textContent = ' · hraje se'; return; }   /* v8-7.9: Tip dne drží celý večer */
-    var hned = b.dataset.pot === '1' || ted >= od;
+    /* v8-7.21 (Lukáš 14. 12. 21:14, po BUF–OTT – tip zmizel 18 min před zápasem po potvrzení brankáře): „vsaď teď“ až po potvrzení obou brankářů;
+       do té doby „vsaď těsně před zápasem“ (na úzkém telefonu, kdyby se hlavička zalomila, „vsaď před zápasem“) */
+    var hned = b.dataset.pot === '1';
     b.className = 'vsad' + (hned ? ' hned' : '');
-    b.textContent = hned ? ' · vsaď teď' : ' · vsaď po ' + new Date(od).toLocaleTimeString('cs-CZ', { hour: 'numeric', minute: '2-digit', timeZone: 'Europe/Prague' });
+    if (hned) { b.textContent = ' · vsaď teď'; return; }
+    var r = b.closest('p') || b.parentElement, h1 = r.getBoundingClientRect().height;
+    b.textContent = ' · vsaď'; var h0 = r.getBoundingClientRect().height;
+    b.textContent = ' · vsaď těsně před zápasem';
+    var sp = b.parentElement; function moc() { return r.getBoundingClientRect().height > h0 + 2 || sp.scrollWidth > sp.clientWidth + 1; }
+    if (moc()) b.textContent = ' · vsaď před zápasem';
+    if (moc()) [].forEach.call(b.parentElement.childNodes, function (n) { if (n.nodeType === 3) n.textContent = n.textContent.replace(/(v[\s\u00a0]noci|dnes|zítra|ráno)[\s\u00a0]/, ''); });   /* na úzkém telefonu bez „v noci“ – čas zůstane */
+    if (moc()) [].forEach.call(sp.childNodes, function (n) { if (n.nodeType === 3) n.textContent = n.textContent.replace(/ · .*$/, ''); });   /* nejužší: bez času (je i v řádku zápasu) */
+    void h1; void od;
   }
-  kresli(); setInterval(kresli, 60000);
+  kresli(); setInterval(kresli, 60000); addEventListener('resize', kresli);
 })();
 </script>
 </body></html>

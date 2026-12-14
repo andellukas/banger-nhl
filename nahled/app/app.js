@@ -4,7 +4,7 @@
 // Data: /data/dnes.json (generátor), účet a kredity: /api/*.php (server-v0.3).
 // Všechna data se vkládají přes textContent, nikdy jako HTML.
 'use strict';
-const VERZE = 'app-v1.41';   // app-v1.41: 149 Kč navždy pro prvních 200, pak 249 Kč   // app-v1.39: Tip dne zase stejný jako web; řádky na počítači; podnadpis Tipu dne se šancemi   // app-v1.38: Tabulka pod Výsledky (4a-25)   // app-v1.37: Tip dne drží celý večer   // app-v1.36: „na každý náš tip“ na jeden řádek   // app-v1.35: Výsledky Góly po řádcích   // app-v1.34: Výsledky – trefa vítěze 60 %   // app-v1.33: kdy vsadit v hlavičce Tipu dne   // app-v1.32: Výsledky bez věty „Tak by to vyšlo…“   // app-v1.31: na první obrazovce i řádek zápasu (nadpis dne skrytý, den ukazuje přepínač)   // app-v1.30: kritik 3. kolo   // app-v1.29: nadpis Včera a Kdo dá gól nad panelem, podnadpis jako web   // app-v1.28: kritik 2. kolo   // app-v1.27: kritik – jedno hlavní číslo, legenda Včera, zisk ze 100 Kč   // app-v1.26: opravy podle kritika (kurz, popisky, zelený řádek Tipu dne)   // app-v1.25: srozumitelné popisky Tipu dne   // app-v1.24: „Naše tipy měsíc v minusu?“   // app-v1.23: řádek Včerejší Tip dne   // app-v1.22: Tip dne vždycky (model / výhodný kurz / nejvyšší šance)   // app-v1.19: šedé texty čitelnější (kontrast 5:1)   // app-v1.18: Výsledky všechny dny jako web   // app-v1.15: pojistka první obrazovky, Účet bez ceny
+const VERZE = 'app-v1.42';   // app-v1.42: vsaď teď až po potvrzení brankářů   // app-v1.41: 149 Kč navždy pro prvních 200, pak 249 Kč   // app-v1.39: Tip dne zase stejný jako web; řádky na počítači; podnadpis Tipu dne se šancemi   // app-v1.38: Tabulka pod Výsledky (4a-25)   // app-v1.37: Tip dne drží celý večer   // app-v1.36: „na každý náš tip“ na jeden řádek   // app-v1.35: Výsledky Góly po řádcích   // app-v1.34: Výsledky – trefa vítěze 60 %   // app-v1.33: kdy vsadit v hlavičce Tipu dne   // app-v1.32: Výsledky bez věty „Tak by to vyšlo…“   // app-v1.31: na první obrazovce i řádek zápasu (nadpis dne skrytý, den ukazuje přepínač)   // app-v1.30: kritik 3. kolo   // app-v1.29: nadpis Včera a Kdo dá gól nad panelem, podnadpis jako web   // app-v1.28: kritik 2. kolo   // app-v1.27: kritik – jedno hlavní číslo, legenda Včera, zisk ze 100 Kč   // app-v1.26: opravy podle kritika (kurz, popisky, zelený řádek Tipu dne)   // app-v1.25: srozumitelné popisky Tipu dne   // app-v1.24: „Naše tipy měsíc v minusu?“   // app-v1.23: řádek Včerejší Tip dne   // app-v1.22: Tip dne vždycky (model / výhodný kurz / nejvyšší šance)   // app-v1.19: šedé texty čitelnější (kontrast 5:1)   // app-v1.18: Výsledky všechny dny jako web   // app-v1.15: pojistka první obrazovky, Účet bez ceny
 // app-v1.12:   // app-v1.12: Výsledky po dnech jako web (kritik 17)
 // app-v1.11:   // app-v1.11: kritik 16 (góly po dnech, bez dvojího „od 6. 12.“)
 // app-v1.10:   // app-v1.10: Účet – zaškrtávátka a spodní okraj (kritik 15)
@@ -404,9 +404,14 @@ function hero(z, jeTip, goly, dd) {   // app-v0.12: stejný Tip dne jako web (we
   if (jeTip && z.start) {   // app-v1.33 (Petr + Lukáš 13. 12. 21:51): kdy vsadit – po potvrzení brankářů, nejpozději hodinu před zápasem
     const b = el('b', 'vsad'), pot = z.brankari && Object.keys(z.brankari).length && Object.values(z.brankari).every((v) => v && v.stav === 'confirmed');
     const kresli = () => { const st = Date.parse(z.start), ted = Date.now(), od = st - 3600000; if (ted >= st) { b.className = 'vsad'; b.textContent = ' · hraje se'; return; }
-      const hned = pot || ted >= od; b.className = 'vsad' + (hned ? ' hned' : '');
-      b.textContent = hned ? ' · vsaď teď' : ' · vsaď po ' + new Date(od).toLocaleTimeString('cs-CZ', { hour: 'numeric', minute: '2-digit', timeZone: 'Europe/Prague' }); };
-    kresli(); setInterval(kresli, 60000); khs.appendChild(b);
+      const hned = pot; b.className = 'vsad' + (hned ? ' hned' : ''); void od;   // app-v1.42 (Lukáš 14. 12. 21:14): „vsaď teď“ jen po potvrzení obou brankářů
+      if (hned) { b.textContent = ' · vsaď teď'; return; }
+      b.textContent = ' · vsaď'; const h0 = kh.getBoundingClientRect().height; b.textContent = ' · vsaď těsně před zápasem';
+      const moc = () => kh.getBoundingClientRect().height > h0 + 2 || khs.scrollWidth > khs.clientWidth + 1;
+      if (moc()) b.textContent = ' · vsaď před zápasem';
+      if (moc()) [...khs.childNodes].forEach((n) => { if (n.nodeType === 3) n.textContent = n.textContent.replace(/(v[\s\u00a0]noci|dnes|zítra|ráno)[\s\u00a0]/, ''); });
+      if (moc()) [...khs.childNodes].forEach((n) => { if (n.nodeType === 3) n.textContent = n.textContent.replace(/ · .*$/, ''); }); };   // čas je i v řádku zápasu
+    khs.appendChild(b); kresli(); setInterval(kresli, 60000); requestAnimationFrame(kresli); addEventListener('resize', kresli);
   }
   const pr = el('a', 'proc8', 'Proč'); pr.href = outs ? '../jak-to-funguje.html#outsider' : z.url; kh.appendChild(pr); s.appendChild(kh);
   s.appendChild(el('h2', 'hl', druh === 'sance' ? `Favorit večera: ${kratce(z, t)}` : jeTip ? `Vsaď na ${AKUZ[kratce(z, t)] || kratce(z, t)}` : kratce(z, t)));
