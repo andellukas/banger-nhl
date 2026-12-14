@@ -54,7 +54,7 @@
     /* v8-7.17 (kritik 1. a 2. kolo): na nízkém telefonu ukázat skrytou větu „proč“, když se karta i s ní vejde – místo prázdného místa */
     [].forEach.call(k.querySelectorAll('.txt'), function (t) { t.style.display = ''; if (getComputedStyle(t).display === 'none') { t.style.display = 'block'; if (k.getBoundingClientRect().bottom > vh) t.style.display = ''; } });
     var kb = k.getBoundingClientRect().bottom; if (kb > vh) return;
-    var bl = [].slice.call(document.querySelectorAll('main .sek-h, main .karta > *:not(.gt-h), main .co-dal a, main > p'));
+    var bl = [].slice.call(document.querySelectorAll('main .sek-h, main .karta > *:not(.gt-h), main .karta.blok:not(.nab), main .co-dal a, main > p'));   /* v8-7.25 (kritik 4. kolo): i celé karty – spodní okraj karty nesmí být useknutý */
     var posl = kb, rez = null, pred = kb, poslEl = null;
     bl.forEach(function (x) { var b = x.getBoundingClientRect(); if (b.height <= 0 || b.top < kb - 1) return;
       if (b.bottom <= vh) { if (!rez && b.bottom > posl) { pred = posl; posl = b.bottom; poslEl = x; } } else if (b.top < vh && !rez) rez = x; });

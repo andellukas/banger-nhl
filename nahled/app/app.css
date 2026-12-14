@@ -669,3 +669,4 @@ html body #dny .list>article.m.m8,html body article.m.m8{display:block!important
 html body #dny .list>article.m.m8>:not(.rz8),html body article.m.m8>:not(.rz8){display:none!important}
 html body #dny .list>article.m.m8>.rz8,html body article.m.m8>.rz8{display:grid!important;width:100%!important}
 @media (max-width:719px) and (max-height:700px){.gar8:has(.gar8-m)>p:not(.gar8-m){display:none}}   /* app-v1.40 (kritik 2. kolo): na nízkém telefonu záruka bez opakující se věty – karta končí nad lištou */
+.stav,#stav{white-space:normal;overflow-wrap:anywhere}   /* app-v1.43 (kritik 4. kolo): hláška o výpadku dat nesmí natáhnout stránku do strany */
