@@ -1,7 +1,7 @@
 {
  "season": 20262027,
  "version": "shadow-v1.15",
- "updatedAt": "2026-12-14T20:13:58Z",
+ "updatedAt": "2026-12-14T22:15:11Z",
  "source": "výsledky NHL (api-web.nhle.com), spočítáno BANGERem",
  "teams": [
   {
@@ -62,17 +62,17 @@
   },
   {
    "team": "OTT",
-   "gp": 35,
+   "gp": 36,
    "w": 22,
    "l": 9,
-   "otl": 4,
-   "pts": 48,
+   "otl": 5,
+   "pts": 49,
    "rw": 19,
    "row": 20,
-   "gf": 111,
-   "ga": 93,
-   "form": "PVPVPVVVVP",
-   "ptsPct": 0.686
+   "gf": 114,
+   "ga": 97,
+   "form": "VPVPVVVVPP",
+   "ptsPct": 0.681
   },
   {
    "team": "VGK",
@@ -257,6 +257,20 @@
    "ptsPct": 0.547
   },
   {
+   "team": "BUF",
+   "gp": 33,
+   "w": 15,
+   "l": 13,
+   "otl": 5,
+   "pts": 35,
+   "rw": 11,
+   "row": 15,
+   "gf": 104,
+   "ga": 108,
+   "form": "VVPPVVPPVV",
+   "ptsPct": 0.53
+  },
+  {
    "team": "ANA",
    "gp": 35,
    "w": 16,
@@ -283,20 +297,6 @@
    "ga": 102,
    "form": "PVPVVPVVVV",
    "ptsPct": 0.567
-  },
-  {
-   "team": "BUF",
-   "gp": 32,
-   "w": 14,
-   "l": 13,
-   "otl": 5,
-   "pts": 33,
-   "rw": 11,
-   "row": 14,
-   "gf": 100,
-   "ga": 105,
-   "form": "PVVPPVVPPV",
-   "ptsPct": 0.516
   },
   {
    "team": "SJS",
