@@ -52,7 +52,11 @@
   var t = ''; try { t = new URLSearchParams(location.search).get('tym') || ''; } catch (e) {} if (!/^[A-Z]{3}$/.test(t)) return;
   [].forEach.call(document.querySelectorAll('.tl-r[data-t="' + t + '"]'), function (r) { r.classList.add('moje'); r.setAttribute('aria-current', 'true'); });
   function jed() { var p = document.querySelector('[role=tabpanel]:not([hidden])'), r = p && p.querySelector('.tl-r.moje'); if (!r) return;
-    var b = r.getBoundingClientRect(); if (b.top > 120 && b.bottom < innerHeight - 20) return; scrollTo(0, scrollY + b.top - innerHeight / 2 + b.height / 2); }
+    var hl = document.querySelector('.hl'), top = hl ? hl.getBoundingClientRect().bottom : 0, b = r.getBoundingClientRect();
+    if (b.top >= top && b.bottom <= innerHeight) return;
+    /* v8-7.15 (kritik): nad týmem 2 celé řádky, nahoře pod lištou žádný useknutý řádek */
+    var c = r, i = 0; while (i < 2 && c.previousElementSibling && c.previousElementSibling.classList.contains('tl-r')) { c = c.previousElementSibling; i++; }
+    scrollTo(0, Math.max(0, scrollY + c.getBoundingClientRect().top - top)); }
   addEventListener('load', function () { setTimeout(jed, 60); }); addEventListener('banger:panel', function () { setTimeout(jed, 30); });
 })();
 </script><script src="prejeti.js?v=v8-7.13" defer></script>
