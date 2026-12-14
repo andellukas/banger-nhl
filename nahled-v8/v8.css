@@ -422,7 +422,7 @@ main .karta p.kurz b.num span{color:inherit;font:inherit}   /* v8-6.1: zelené +
 /* v8-7.0 (kritik: „Jak to fung…“ useknuté na 360): na mobilu se všech 5 záložek vejde – rozprostřené přes celou šířku, bez zeslabení */
 @media (max-width:719px){.zal,.zal.od{gap:0;justify-content:space-between;padding-left:0!important;padding-right:0!important;-webkit-mask-image:none!important;mask-image:none!important}}
 /* v8-7.0 (zámek vzhledu): na nízkých telefonech (do 640 px) se blok Tip dne na stránce zápasu vejde celý – menší mezery v tabuli, vysvětlující věta až na větších obrazovkách (šedý řádek říká to hlavní) */
-@media (max-width:719px) and (max-height:640px){.tabule{padding:14px 20px}.sance{margin-top:10px;padding-top:10px}.blok .druh+.txt{display:none}.blok .kurz{margin-top:12px;padding-top:12px}}
+@media (max-width:719px) and (max-height:640px){.tabule{padding:14px 20px}.sance{margin-top:10px;padding-top:10px}.blok .druh+.txt,.blok .txt{display:none}.blok .kurz{margin-top:12px;padding-top:12px}}
 /* v8-7.1 (kritik 3. kolo) */
 .tip .kurz b,.blok .kurz b{font-size:20px;font-weight:600;letter-spacing:-.01em}
 .rz:has(.tp){box-shadow:inset 3px 0 0 var(--tip)}
@@ -448,3 +448,5 @@ main .karta p.kurz b.num span{color:inherit;font:inherit}   /* v8-6.1: zelené +
 .tl-t small{display:block;margin-top:1px;font-size:13px;font-weight:500;color:var(--s);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tl-v b{font-size:16px;font-weight:700}.tl-v.ok b{color:var(--tip)}.tl-v.ko b{color:var(--s)}
 .tl-r .tl-t,.tl-r .tl-t>span,.tl-r .tl-t small{text-align:left!important}.tl-r .tl-v{text-align:right}
+/* v8-7.8 (kritik): čára postupu ne v barvě odkazů */
+.tl-r.hranice::before{background:rgba(255,255,255,.28)!important}
