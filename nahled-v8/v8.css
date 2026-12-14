@@ -48,14 +48,14 @@ a{color:inherit;text-decoration:none}
 .tab{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;margin-top:20px}
 .tab-t{display:flex;flex-direction:column;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--s)}
 .tab-c{display:flex;align-items:baseline;gap:14px}
-.tab-c b{font-size:40px;font-weight:800;letter-spacing:-.04em;line-height:1;color:var(--m)}
-.tab-c b small{font-size:18px;font-weight:700;letter-spacing:0;margin-left:2px}
+.tab-c b{font-size:44px;font-weight:800;letter-spacing:-.04em;line-height:1;color:var(--m)}
+.tab-c b small{font-size:17px;font-weight:700;letter-spacing:0;margin-left:2px}
 .tab-c b.hi{color:var(--t)}
 .tab-c b.tp{color:var(--tip)}
 .tab-c i{font-style:normal;font-size:13px;font-weight:600;color:var(--m);align-self:center}
 .kurz{margin-top:18px;padding-top:16px;border-top:1px solid var(--ln);display:flex;justify-content:space-between;align-items:baseline;gap:12px}
 .kurz span{color:var(--s);font-size:14px}
-.kurz b{font-size:16px;font-weight:700}
+.kurz b{font-size:15px;font-weight:700}
 .kurz b small{font-weight:500;color:var(--s);font-size:14px;margin-left:6px}
 .btn-z{display:flex;align-items:center;justify-content:center;height:48px;margin-top:16px;border-radius:14px;background:var(--zl);color:#1a1405;font-weight:700;font-size:15px;transition:transform .12s,filter .12s}
 .cena{margin-top:8px;text-align:center;font-size:13px;color:var(--m)}
@@ -96,16 +96,16 @@ a{color:inherit;text-decoration:none}
 /* dotyk jako v nativní appce */
 @media (hover:none){.rz:active,.odk:active{background:rgba(255,255,255,.04)}.btn-z:active,.btn-s:active{transform:scale(.98);filter:brightness(.92)}}
 @media (hover:hover){.rz:hover,.odk:hover{background:rgba(255,255,255,.03)}.btn-z:hover{filter:brightness(1.05)}}
-@media (min-width:720px){:root{--okraj:24px}.tit{padding-top:32px}.tit h1{font-size:28px}.tip{padding:28px}.tip h2{font-size:30px}.tab-c b{font-size:48px}.sek{margin-top:40px}.pata nav{grid-template-columns:repeat(4,1fr)}}
+@media (min-width:720px){:root{--okraj:24px}.tit{padding-top:32px}.tit h1{font-size:28px}.tip{padding:28px}.tip h2{font-size:28px}.tab-c b{font-size:44px}.sek{margin-top:40px}.pata nav{grid-template-columns:repeat(4,1fr)}}
 /* v8-0.2: tabule tipu se vejde i na 360 */
 .e.v{--v:44px}
 .tab{grid-template-columns:72px 1fr 72px;gap:4px}
 .tab-t{min-width:0}.tab-t span:last-child{max-width:72px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .tab-c{justify-content:center;gap:10px}
-.tab-c b{font-size:36px}
-.tab-c b small{font-size:16px}
-.tab-c i{font-size:16px;color:var(--m)}
-@media (min-width:720px){.tab{grid-template-columns:120px 1fr 120px}.e.v{--v:56px}.tab-c b{font-size:52px}.tab-c b small{font-size:20px}.tab-t span:last-child{max-width:120px}}
+.tab-c b{font-size:34px}
+.tab-c b small{font-size:15px}
+.tab-c i{font-size:15px;color:var(--m)}
+@media (min-width:720px){.tab{grid-template-columns:120px 1fr 120px}.e.v{--v:56px}.tab-c b{font-size:44px}.tab-c b small{font-size:20px}.tab-t span:last-child{max-width:120px}}
 /* v8-0.3 */
 .tab{grid-template-columns:56px 1fr 56px}
 @media (min-width:720px){.tab{grid-template-columns:72px 1fr 72px}}
@@ -114,7 +114,7 @@ a{color:inherit;text-decoration:none}
 .kurz b{font-size:24px;font-weight:800;letter-spacing:-.02em}
 .akce .btn-z{margin-top:0}
 /* v8-0.5 (slepý test 6,5/10): menší nadpis karty, % šedé a menší, bez dvojtečky, odkaz Proč nahoře */
-.tip h2{font-size:22px;font-weight:700;letter-spacing:-.02em}
+.tip h2{font-size:20px;font-weight:700;letter-spacing:-.02em}
 @media (min-width:720px){.tip h2{font-size:28px}}
 .tab-c{gap:24px}.tab-c i{display:none}
 .tab-c b small{font-size:.45em;font-weight:600;color:var(--m);margin-left:2px}
@@ -135,16 +135,16 @@ a{color:inherit;text-decoration:none}
 .tb-t{display:flex;flex-direction:column;align-items:center;gap:8px;font-size:14px;font-weight:600;text-align:center}
 .tb-c{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:96px}
 .tb-c b{font-weight:800;letter-spacing:-.02em}
-.tb-c .skore{font-size:36px;line-height:1}
+.tb-c .skore{font-size:34px;line-height:1}
 .tb-c .skore i{font-style:normal;color:var(--m);margin:0 4px}
 .tb-c .cas{font-size:24px}
 .tb-c .hraje{font-size:15px;color:var(--tip)}
 .tb-c small{font-size:13px;color:var(--s);font-weight:500}
 .sance{margin-top:18px;padding-top:16px;border-top:1px solid var(--ln);display:flex;flex-direction:column;align-items:center;gap:6px}
 .sance p{font-size:13px;color:var(--s);font-weight:500}
-.sance .tab-c b{font-size:32px}
+.sance .tab-c b{font-size:34px}
 .blok{margin-top:12px;padding:20px}
-.blok h2{margin-top:6px;font-size:22px;font-weight:800;letter-spacing:-.025em;line-height:1.15}
+.blok h2{margin-top:6px;font-size:20px;font-weight:800;letter-spacing:-.025em;line-height:1.15}
 .blok h3{margin-top:6px;font-size:17px;font-weight:700}
 .blok .txt{margin-top:8px;color:var(--s);font-size:15px;line-height:1.5}
 .vys-r{margin-top:6px;font-weight:700;font-size:15px}
@@ -220,7 +220,7 @@ a.karta.odk{padding:0 20px}
 .pr8{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--ln)}
 .pr8 b{font-size:14px;font-weight:700}
 .pr8 small{display:block;font-size:13px;color:var(--s)}
-.pr8>b{font-size:16px;font-weight:800;white-space:nowrap}
+.pr8>b{font-size:15px;font-weight:800;white-space:nowrap}
 .pr8 .ok{color:var(--tip)}.pr8 .ko{color:var(--red)}
 .pr8+.txt{margin-top:4px;padding-top:12px;border-top:1px solid var(--ln)}
 .ot{position:relative}
@@ -235,7 +235,7 @@ main{touch-action:pan-y pinch-zoom}   /* v8-1.1: vodorovný tah prstem patří p
 /* v8-1.7: přestavba Výsledky / Brankáři / Češi / Jak to funguje podle kritika – hlavní karta nahoře jako Tip dne */
 .zal{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 14px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent 0,#000 14px,#000 calc(100% - 28px),transparent);padding-left:2px}
 .hk h2{margin-top:6px}
-.hk-v{margin-top:10px;font-size:46px;font-weight:800;letter-spacing:-.045em;line-height:1}
+.hk-v{margin-top:10px;font-size:44px;font-weight:800;letter-spacing:-.045em;line-height:1}
 .hk-v.ko{color:var(--red)}.hk-v.ok{color:var(--tip)}
 .hk-p{margin-top:6px;color:var(--s);font-size:14px}
 .hk-c{margin-top:10px;text-align:center;color:var(--s);font-size:14px}
@@ -245,7 +245,7 @@ main{touch-action:pan-y pinch-zoom}   /* v8-1.1: vodorovný tah prstem patří p
 .spark{display:block;width:100%;height:56px;margin-top:14px}
 .pruh{height:6px;border-radius:3px;background:var(--k2);overflow:hidden;margin-top:10px}
 .pruh i{display:block;height:100%;background:var(--ice);border-radius:3px}
-.tab-c.sl1 b{font-size:48px}
+.tab-c.sl1 b{font-size:44px}
 .vic-b{display:block;width:100%;min-height:48px;margin-top:12px;border:0;border-radius:14px;background:var(--k);color:var(--t);font:inherit;font-size:15px;font-weight:600;cursor:pointer}
 .vr-v.n b{color:var(--t)}
 .vr-v small.ok{color:var(--tip)}.vr-v small.ko{color:var(--red)}
@@ -276,9 +276,9 @@ main{touch-action:pan-y pinch-zoom}   /* v8-1.1: vodorovný tah prstem patří p
 .dve{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .d1{padding:16px}
 .d1 small{display:block;font-size:13px;color:var(--s)}
-.d1 b{display:block;margin-top:6px;font-size:16px;font-weight:700}
+.d1 b{display:block;margin-top:6px;font-size:15px;font-weight:700}
 .d1 span{display:block;font-size:13px;color:var(--s)}
-.d1 p{margin-top:12px;font-size:26px;font-weight:800;letter-spacing:-.03em}
+.d1 p{margin-top:12px;font-size:24px;font-weight:800;letter-spacing:-.03em}
 .d1 .ok{color:var(--tip)}.d1 .ko{color:var(--red)}
 .mriz4{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:10px}
 .fk2{background:var(--k);border-radius:var(--r);padding:14px 16px}
@@ -300,7 +300,7 @@ main{touch-action:pan-y pinch-zoom}   /* v8-1.1: vodorovný tah prstem patří p
 /* v8-2.0: test na starých zápasech a garance na Výsledcích */
 .bt .bt-r{display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:baseline;padding:12px 0;border-top:1px solid var(--ln)}
 .bt .bt-r span{font-size:14px;font-weight:600;color:var(--t)}
-.bt .bt-r b{font-size:22px;font-weight:800;letter-spacing:-.02em;text-align:right;white-space:nowrap}
+.bt .bt-r b{font-size:20px;font-weight:800;letter-spacing:-.02em;text-align:right;white-space:nowrap}
 .bt .bt-r b small{font-size:13px;color:var(--m);margin-left:1px}
 .bt .bt-r b.ok{color:var(--tip)}
 .bt .bt-r em{grid-column:1/-1;font-style:normal;font-size:13px;color:var(--s)}
@@ -315,7 +315,7 @@ main{touch-action:pan-y pinch-zoom}   /* v8-1.1: vodorovný tah prstem patří p
 .gar-m{margin-top:8px!important;font-size:14px}
 .gar-m b{font-weight:800}.gar-m b.ko{color:var(--red)}.gar-m b.ok{color:var(--tip)}
 .hk-stat{margin-top:4px;font-size:15px;color:var(--s)}
-.hk-stat b{font-size:22px;font-weight:800;color:var(--t);letter-spacing:-.02em;margin-right:2px}
+.hk-stat b{font-size:20px;font-weight:800;color:var(--t);letter-spacing:-.02em;margin-right:2px}
 .hk-stat b small{font-size:15px;color:var(--s)}
 .tab-c.vs{flex-direction:column;align-items:center;gap:2px}
 .tab-c.vs b{font-size:28px;color:var(--t)}
@@ -329,11 +329,11 @@ nav.karta .odk+.odk{border-top:1px solid var(--ln)}
 .vys b.ok{color:var(--tip)}
 .hk-pozn{margin-top:10px;font-size:13px;line-height:1.4;color:var(--m)}
 .zive .hk-v{margin-top:0;font-size:34px}
-.zive.hk .hk-v{font-size:46px;margin-top:10px}
-.zive .hk-v,.zive.blok-s .hk-v{font-size:26px!important}
+.zive.hk .hk-v{font-size:44px;margin-top:10px}
+.zive .hk-v,.zive.blok-s .hk-v{font-size:24px!important}
 /* v8-2.7: Co je za každým tipem – 4 čísla místo seznamu */
 .fk3{background:var(--k);border-radius:var(--r);padding:14px 16px}
-.fk3 b{display:block;font-size:22px;font-weight:800;letter-spacing:-.02em;line-height:1.1}
+.fk3 b{display:block;font-size:20px;font-weight:800;letter-spacing:-.02em;line-height:1.1}
 .fk3 small{display:block;margin-top:4px;font-size:13px;line-height:1.35;color:var(--s)}
 main p,footer p,.hk-p,.txt,.pozn,.gar,.cena{text-wrap:pretty}
 .gar b{color:var(--t);font-weight:600;font-size:14px}   /* v8-2.9: garance jako argument (Lukáš 11:05) */
@@ -373,7 +373,7 @@ main p,footer p,.hk-p,.txt,.pozn,.gar,.cena{text-wrap:pretty}
 .srov>div+div{border-left:1px solid var(--ln);padding-left:16px}
 .zive .spark{height:32px;margin-top:10px}.zive .hk-r{margin-top:10px;padding-top:10px}   /* v8-3.5: živá karta nižší, ať se na 412 vejde celá */
 .zisk-r{margin-top:14px;padding-top:14px;border-top:1px solid var(--ln)}   /* v8-3.7 kritik: u trefy hned zisk */
-.zisk-r b{color:var(--tip);font-size:22px;font-weight:800}
+.zisk-r b{color:var(--tip);font-size:20px;font-weight:800}
 main .karta p.kurz.zisk-r b.num{color:var(--tip);font-size:24px;font-weight:800}
 .gt-j{flex:1;filter:blur(6px);color:var(--s);font-size:15px;font-weight:600;user-select:none}.gt-p{filter:blur(5px)}   /* v8-3.8 */
 .hk .tab-c.vs b{font-size:20px}.hk p.kurz b.num{font-size:20px}   /* v8-3.9 kritik 7: v hlavním boxu jedno velké číslo */
@@ -383,7 +383,7 @@ main .karta p.kurz.zisk-r b.num{color:var(--tip);font-size:24px;font-weight:800}
 .spark-m{position:absolute;left:0;transform:translateY(-120%);font-size:13px;color:var(--m)}.spark-m:not(.nah){transform:translateY(10%)}   /* v8-4.4 kritik 11: osa – nejnižší a nejvyšší hodnota */
 main .karta p.kurz.zisk-t b.num{color:var(--tip);font-size:24px;font-weight:800}
 .fk3 b{font-size:20px}.hk .tab-c.vs b{font-size:17px}   /* v8-4.5 kritik 12: méně velkých čísel */
-.srov>div+div b{font-size:18px;color:var(--s)}   /* v8-5.0 kritik 17: jedno hlavní číslo */
+.srov>div+div b{font-size:17px;color:var(--s)}   /* v8-5.0 kritik 17: jedno hlavní číslo */
 /* v8-5.2 kritik 19: lícování a stejné velikosti */
 .blok-s.zive{padding:20px}
 .ra{padding:0 20px}
@@ -400,8 +400,8 @@ main .karta p.kurz b.num span{color:inherit;font:inherit}   /* v8-6.1: zelené +
 .tip .druh{margin-top:4px;font-size:13px;line-height:1.35;color:var(--m)}
 /* v8-6.3: řádek Včerejší Tip dne v kartě Jak nám to jde */
 .vt{grid-column:1/-1;display:flex;align-items:center;gap:12px;min-height:56px;padding:10px 20px;border-bottom:1px solid var(--ln)}
-.vt-t{flex:1;min-width:0}.vt-t small{display:block;font-size:13px;font-weight:500;color:var(--s)}.vt-t b{display:block;margin-top:1px;font-size:16px;font-weight:700}
-.vt-v{text-align:right}.vt-v b{display:block;margin:0;font-size:16px;font-weight:700;letter-spacing:0}.vt-v small{display:block;font-size:13px;color:var(--s)}
+.vt-t{flex:1;min-width:0}.vt-t small{display:block;font-size:13px;font-weight:500;color:var(--s)}.vt-t b{display:block;margin-top:1px;font-size:15px;font-weight:700}
+.vt-v{text-align:right}.vt-v b{display:block;margin:0;font-size:15px;font-weight:700;letter-spacing:0}.vt-v small{display:block;font-size:13px;color:var(--s)}
 .vt-v.ok b{color:var(--tip)}.vt-v.ko b{color:var(--red)}.vt .chev{color:var(--m);flex:none}
 .vys a.vt{border-top:0}
 /* v8-6.7 (kritik): záruka jednou, šedě u nabídky; šedý řádek i na stránce zápasu */
@@ -446,7 +446,7 @@ main .karta p.kurz b.num span{color:inherit;font:inherit}   /* v8-6.1: zelené +
 .tl-n{font-size:13px;font-weight:600;color:var(--m);text-align:right}
 .tl-t{min-width:0;font-size:15px;font-weight:600;text-align:left}.tl-t>span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tl-t small{display:block;margin-top:1px;font-size:13px;font-weight:500;color:var(--s);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.tl-v b{font-size:16px;font-weight:700}.tl-v.ok b{color:var(--tip)}.tl-v.ko b{color:var(--s)}
+.tl-v b{font-size:15px;font-weight:700}.tl-v.ok b{color:var(--tip)}.tl-v.ko b{color:var(--s)}
 .tl-r .tl-t,.tl-r .tl-t>span,.tl-r .tl-t small{text-align:left!important}.tl-r .tl-v{text-align:right}
 /* v8-7.8 (kritik): čára postupu ne v barvě odkazů */
 .tl-r.hranice::before{background:rgba(255,255,255,.28)!important}
@@ -466,3 +466,5 @@ a.tb-t{-webkit-tap-highlight-color:transparent}
 .hl{background:var(--bg);backdrop-filter:none;-webkit-backdrop-filter:none}   /* bod 8: žádné sklo – plné pozadí */
 .tb-c .hraje{color:var(--t)}   /* bod 6: zelená jen u tipu */
 .nab .cena,.nab .gar,.akce .cena,.akce .gar{text-align:left}   /* bod 16: texty pod tlačítkem vlevo všude (jako úvod) */
+
+/* v8-7.23 (kritik 3. kolo, bod 11): všechny velikosti písma na stupnici v8 – 13/14/15/17/20/24/28/34/44 (16→15, 18→17, 22→20, 26→24, 30→28, 32/36→34, 40–52→44) */
