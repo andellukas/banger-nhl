@@ -1,13 +1,13 @@
 {
  "model": "CORE 4.3 SE v2.5",
- "vytvoreno": "2026-12-14T15:49:41Z",
+ "vytvoreno": "2026-12-14T16:11:08Z",
  "tipDne": 2026020531,
  "tipyZamcene": false,
  "tipDneDruh": "model",
  "tipDneTym": "BUF",
  "tipDneOd": 2.37,
  "tipDneKurz": 2.5,
- "aktualizace": "2026-12-14T15:40:23Z",
+ "aktualizace": "2026-12-14T15:55:36Z",
  "zapasy": [
   {
    "gameId": 2026020531,
@@ -15,7 +15,7 @@
    "start": "2026-12-14T19:00:00Z",
    "home": "OTT",
    "away": "BUF",
-   "predictedAt": "2026-12-14T15:40:23+00:00",
+   "predictedAt": "2026-12-14T15:55:36+00:00",
    "version": "shadow-v1.15",
    "tip": "away",
    "sha": "f8b4e7ac65553e88",
@@ -77,7 +77,8 @@
    "gkNepotvrzen": [
     "BUF",
     "OTT"
-   ]
+   ],
+   "tipDrive": null
   },
   {
    "gameId": 2026020532,
@@ -85,7 +86,7 @@
    "start": "2026-12-15T00:00:00Z",
    "home": "PHI",
    "away": "FLA",
-   "predictedAt": "2026-12-14T15:40:23+00:00",
+   "predictedAt": "2026-12-14T15:55:36+00:00",
    "version": "shadow-v1.15",
    "tip": null,
    "sha": "ed1bcca609830365",
@@ -142,7 +143,8 @@
    },
    "gkNepotvrzen": [
     "FLA"
-   ]
+   ],
+   "tipDrive": null
   },
   {
    "gameId": 2026020533,
@@ -150,10 +152,10 @@
    "start": "2026-12-15T00:30:00Z",
    "home": "MTL",
    "away": "EDM",
-   "predictedAt": "2026-12-14T15:40:23+00:00",
+   "predictedAt": "2026-12-14T15:55:36+00:00",
    "version": "shadow-v1.15",
    "tip": null,
-   "sha": "6454621a23d4a7a9",
+   "sha": "3ab0fa7d9aa1d43f",
    "homeShort": "Montréal",
    "awayShort": "Edmonton",
    "pHome": 0.5524,
@@ -190,7 +192,7 @@
    "brankari": {
     "MTL": {
      "jmeno": "Jakub Dobes",
-     "stav": "posledni zapas",
+     "stav": "confirmed",
      "cech": "Dobeš"
     },
     "EDM": {
@@ -201,19 +203,15 @@
    },
    "tipZamceny": false,
    "gkAlt": {
-    "MTL": [
-     "Fowler",
-     0.5569
-    ],
     "EDM": [
      "Jarry",
      0.442
     ]
    },
    "gkNepotvrzen": [
-    "EDM",
-    "MTL"
-   ]
+    "EDM"
+   ],
+   "tipDrive": null
   },
   {
    "gameId": 2026020534,
@@ -221,7 +219,7 @@
    "start": "2026-12-15T02:00:00Z",
    "home": "COL",
    "away": "UTA",
-   "predictedAt": "2026-12-14T15:40:23+00:00",
+   "predictedAt": "2026-12-14T15:55:36+00:00",
    "version": "shadow-v1.15",
    "tip": "away",
    "sha": "cec6a325c1bf2ec0",
@@ -284,7 +282,8 @@
    "gkNepotvrzen": [
     "COL",
     "UTA"
-   ]
+   ],
+   "tipDrive": null
   },
   {
    "gameId": 2026020535,
@@ -292,16 +291,16 @@
    "start": "2026-12-15T03:00:00Z",
    "home": "SJS",
    "away": "VAN",
-   "predictedAt": "2026-12-14T15:40:23+00:00",
+   "predictedAt": "2026-12-14T15:55:36+00:00",
    "version": "shadow-v1.15",
    "tip": null,
    "sha": "7bab53a93032641e",
    "homeShort": "San Jose",
    "awayShort": "Vancouver",
    "pHome": 0.6927,
-   "marketPHome": 0.6447,
-   "decHome": 1.488,
-   "decAway": 2.7,
+   "marketPHome": 0.6575,
+   "decHome": 1.459,
+   "decAway": 2.8,
    "homeScore": null,
    "awayScore": null,
    "homeWin": null,
@@ -354,7 +353,8 @@
    "gkNepotvrzen": [
     "SJS",
     "VAN"
-   ]
+   ],
+   "tipDrive": null
   },
   {
    "gameId": 2026020536,
@@ -424,7 +424,8 @@
    "gkNepotvrzen": [
     "BOS",
     "FLA"
-   ]
+   ],
+   "tipDrive": null
   },
   {
    "gameId": 2026020537,
@@ -498,7 +499,8 @@
    "gkNepotvrzen": [
     "BUF",
     "CGY"
-   ]
+   ],
+   "tipDrive": null
   },
   {
    "gameId": 2026020541,
@@ -563,7 +565,8 @@
    "gkNepotvrzen": [
     "CAR",
     "CBJ"
-   ]
+   ],
+   "tipDrive": null
   },
   {
    "gameId": 2026020539,
@@ -628,7 +631,8 @@
    "gkNepotvrzen": [
     "NJD",
     "NYR"
-   ]
+   ],
+   "tipDrive": null
   },
   {
    "gameId": 2026020540,
@@ -693,7 +697,8 @@
    "gkNepotvrzen": [
     "PIT",
     "TBL"
-   ]
+   ],
+   "tipDrive": null
   },
   {
    "gameId": 2026020538,
@@ -758,7 +763,8 @@
    "gkNepotvrzen": [
     "DET",
     "LAK"
-   ]
+   ],
+   "tipDrive": null
   },
   {
    "gameId": 2026020544,
@@ -823,7 +829,8 @@
    "gkNepotvrzen": [
     "MIN",
     "TOR"
-   ]
+   ],
+   "tipDrive": null
   },
   {
    "gameId": 2026020543,
@@ -888,7 +895,8 @@
    "gkNepotvrzen": [
     "NSH",
     "SEA"
-   ]
+   ],
+   "tipDrive": null
   },
   {
    "gameId": 2026020542,
@@ -953,7 +961,8 @@
    "gkNepotvrzen": [
     "STL",
     "WPG"
-   ]
+   ],
+   "tipDrive": null
   },
   {
    "gameId": 2026020545,
@@ -1028,7 +1037,8 @@
    "gkNepotvrzen": [
     "NYI",
     "UTA"
-   ]
+   ],
+   "tipDrive": null
   },
   {
    "gameId": 2026020546,
@@ -1093,7 +1103,8 @@
    "gkNepotvrzen": [
     "DAL",
     "WSH"
-   ]
+   ],
+   "tipDrive": null
   }
  ],
  "vcera": {
@@ -1155,7 +1166,8 @@
     },
     "tipZamceny": false,
     "gkAlt": {},
-    "gkNepotvrzen": []
+    "gkNepotvrzen": [],
+    "tipDrive": "CAR"
    },
    {
     "gameId": 2026020528,
@@ -1208,7 +1220,8 @@
     },
     "tipZamceny": false,
     "gkAlt": {},
-    "gkNepotvrzen": []
+    "gkNepotvrzen": [],
+    "tipDrive": null
    },
    {
     "gameId": 2026020529,
@@ -1261,7 +1274,8 @@
     },
     "tipZamceny": false,
     "gkAlt": {},
-    "gkNepotvrzen": []
+    "gkNepotvrzen": [],
+    "tipDrive": null
    },
    {
     "gameId": 2026020530,
@@ -1314,7 +1328,8 @@
     },
     "tipZamceny": false,
     "gkAlt": {},
-    "gkNepotvrzen": []
+    "gkNepotvrzen": [],
+    "tipDrive": "STL"
    }
   ],
   "goly": {
