@@ -450,3 +450,5 @@ main .karta p.kurz b.num span{color:inherit;font:inherit}   /* v8-6.1: zelené +
 .tl-r .tl-t,.tl-r .tl-t>span,.tl-r .tl-t small{text-align:left!important}.tl-r .tl-v{text-align:right}
 /* v8-7.8 (kritik): čára postupu ne v barvě odkazů */
 .tl-r.hranice::before{background:rgba(255,255,255,.28)!important}
+/* v8-7.9 (kritik, DESIGN kap. 2): aktivní záložka podtržená modře */
+.zal a[aria-current]::after{background:var(--ice)}
