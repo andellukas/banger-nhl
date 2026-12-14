@@ -1,7 +1,7 @@
 {
  "season": 20262027,
  "version": "shadow-v1.15",
- "updatedAt": "2026-12-14T00:05:05Z",
+ "updatedAt": "2026-12-14T02:06:27Z",
  "source": "výsledky NHL (api-web.nhle.com), spočítáno BANGERem",
  "teams": [
   {
@@ -229,6 +229,20 @@
    "ptsPct": 0.529
   },
   {
+   "team": "NYR",
+   "gp": 33,
+   "w": 17,
+   "l": 14,
+   "otl": 2,
+   "pts": 36,
+   "rw": 16,
+   "row": 17,
+   "gf": 94,
+   "ga": 102,
+   "form": "PPVPVPPPVV",
+   "ptsPct": 0.545
+  },
+  {
    "team": "NYI",
    "gp": 32,
    "w": 14,
@@ -255,20 +269,6 @@
    "ga": 102,
    "form": "PVPVVPVVVV",
    "ptsPct": 0.567
-  },
-  {
-   "team": "NYR",
-   "gp": 32,
-   "w": 16,
-   "l": 14,
-   "otl": 2,
-   "pts": 34,
-   "rw": 15,
-   "row": 16,
-   "gf": 92,
-   "ga": 101,
-   "form": "PPPVPVPPPV",
-   "ptsPct": 0.531
   },
   {
    "team": "BUF",
@@ -342,17 +342,17 @@
   },
   {
    "team": "CBJ",
-   "gp": 30,
+   "gp": 31,
    "w": 14,
-   "l": 15,
+   "l": 16,
    "otl": 1,
    "pts": 29,
    "rw": 8,
    "row": 11,
-   "gf": 77,
-   "ga": 92,
-   "form": "VPPPVVVVVP",
-   "ptsPct": 0.483
+   "gf": 78,
+   "ga": 94,
+   "form": "PPPVVVVVPP",
+   "ptsPct": 0.468
   },
   {
    "team": "TOR",
