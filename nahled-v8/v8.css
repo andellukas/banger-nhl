@@ -461,3 +461,4 @@ a.tb-t{-webkit-tap-highlight-color:transparent}
 .tl-r.moje:first-child{border-radius:var(--r) var(--r) 0 0}.tl-r.moje:last-child{border-radius:0 0 var(--r) var(--r)}.tl-r.moje:only-child{border-radius:var(--r)}
 .tl-r.moje+.tl-r::before,.tl-r.moje::before{opacity:0}
 .tl-r.hranice.moje::before{opacity:1}
+.pata nav a{justify-content:flex-start;gap:6px}.pata nav a::after{margin-right:0}   /* v8-7.14 (kritik C): šipka hned za textem (6.1) */

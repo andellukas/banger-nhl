@@ -664,3 +664,7 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom))!important}
 .skup .r.st8 .v{display:flex;align-items:center;justify-content:flex-end}
 .st8 .chev8{display:block;width:7px;height:7px;flex:none;border-right:2px solid var(--mute);border-top:2px solid var(--mute);transform:rotate(45deg)}
 .skup a.r.st8{grid-template-columns:1fr auto!important}   /* app-v1.38: bez erbu – text vlevo, šipka vpravo */
+/* app-v1.39 (kritik 14. 12., bod 19/23/26): na tabletu a počítači stejný řádek zápasu jako na mobilu – starý „duel“ se tam ukazoval vedle řádku v8 (překryv, dvojité erby) */
+html body #dny .list>article.m.m8,html body article.m.m8{display:block!important;grid-template-columns:none!important;padding:0!important}
+html body #dny .list>article.m.m8>:not(.rz8),html body article.m.m8>:not(.rz8){display:none!important}
+html body #dny .list>article.m.m8>.rz8,html body article.m.m8>.rz8{display:grid!important;width:100%!important}

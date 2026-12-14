@@ -4,7 +4,7 @@
 // Data: /data/dnes.json (generátor), účet a kredity: /api/*.php (server-v0.3).
 // Všechna data se vkládají přes textContent, nikdy jako HTML.
 'use strict';
-const VERZE = 'app-v1.38';   // app-v1.38: Tabulka pod Výsledky (4a-25)   // app-v1.37: Tip dne drží celý večer   // app-v1.36: „na každý náš tip“ na jeden řádek   // app-v1.35: Výsledky Góly po řádcích   // app-v1.34: Výsledky – trefa vítěze 60 %   // app-v1.33: kdy vsadit v hlavičce Tipu dne   // app-v1.32: Výsledky bez věty „Tak by to vyšlo…“   // app-v1.31: na první obrazovce i řádek zápasu (nadpis dne skrytý, den ukazuje přepínač)   // app-v1.30: kritik 3. kolo   // app-v1.29: nadpis Včera a Kdo dá gól nad panelem, podnadpis jako web   // app-v1.28: kritik 2. kolo   // app-v1.27: kritik – jedno hlavní číslo, legenda Včera, zisk ze 100 Kč   // app-v1.26: opravy podle kritika (kurz, popisky, zelený řádek Tipu dne)   // app-v1.25: srozumitelné popisky Tipu dne   // app-v1.24: „Naše tipy měsíc v minusu?“   // app-v1.23: řádek Včerejší Tip dne   // app-v1.22: Tip dne vždycky (model / výhodný kurz / nejvyšší šance)   // app-v1.19: šedé texty čitelnější (kontrast 5:1)   // app-v1.18: Výsledky všechny dny jako web   // app-v1.15: pojistka první obrazovky, Účet bez ceny
+const VERZE = 'app-v1.39';   // app-v1.39: Tip dne zase stejný jako web; řádky na počítači; podnadpis Tipu dne se šancemi   // app-v1.38: Tabulka pod Výsledky (4a-25)   // app-v1.37: Tip dne drží celý večer   // app-v1.36: „na každý náš tip“ na jeden řádek   // app-v1.35: Výsledky Góly po řádcích   // app-v1.34: Výsledky – trefa vítěze 60 %   // app-v1.33: kdy vsadit v hlavičce Tipu dne   // app-v1.32: Výsledky bez věty „Tak by to vyšlo…“   // app-v1.31: na první obrazovce i řádek zápasu (nadpis dne skrytý, den ukazuje přepínač)   // app-v1.30: kritik 3. kolo   // app-v1.29: nadpis Včera a Kdo dá gól nad panelem, podnadpis jako web   // app-v1.28: kritik 2. kolo   // app-v1.27: kritik – jedno hlavní číslo, legenda Včera, zisk ze 100 Kč   // app-v1.26: opravy podle kritika (kurz, popisky, zelený řádek Tipu dne)   // app-v1.25: srozumitelné popisky Tipu dne   // app-v1.24: „Naše tipy měsíc v minusu?“   // app-v1.23: řádek Včerejší Tip dne   // app-v1.22: Tip dne vždycky (model / výhodný kurz / nejvyšší šance)   // app-v1.19: šedé texty čitelnější (kontrast 5:1)   // app-v1.18: Výsledky všechny dny jako web   // app-v1.15: pojistka první obrazovky, Účet bez ceny
 // app-v1.12:   // app-v1.12: Výsledky po dnech jako web (kritik 17)
 // app-v1.11:   // app-v1.11: kritik 16 (góly po dnech, bez dvojího „od 6. 12.“)
 // app-v1.10:   // app-v1.10: Účet – zaškrtávátka a spodní okraj (kritik 15)
@@ -298,7 +298,7 @@ function kresli() {
   const hb = $('#hero'); hb.textContent = '';
   const ted = new Date().toISOString();
   const budouci = d.zapasy.filter((z) => !hotovo(z));
-  const h = d.zapasy.find((z) => z.gameId === d.tipDne && !('homeScore' in z));   // app-v1.37: Tip dne drží i během zápasu (web-gen-v8.9)
+  const h = d.zapasy.find((z) => z.gameId === d.tipDne && z.homeScore == null);   // app-v1.39: klíč homeScore je v datech i s null – appka pak Tip dne nenašla a ukazovala favorita   // app-v1.37: Tip dne drží i během zápasu (web-gen-v8.9)
   const druh = d.tipDneDruh || 'model';
   TIP_KURZ = druh === 'kurz' && d.tipDneTym ? { [d.tipDne]: d.tipDneTym } : {};   // app-v1.22 (Lukáš 13. 12. 17:53): Tip dne je vždycky – model / výhodný kurz / nejvyšší šance
   if (h && druh !== 'model') hb.appendChild(hero(h, true, gol[h.gameId], d));
@@ -411,7 +411,7 @@ function hero(z, jeTip, goly, dd) {   // app-v0.12: stejný Tip dne jako web (we
   const pr = el('a', 'proc8', 'Proč'); pr.href = outs ? '../jak-to-funguje.html#outsider' : z.url; kh.appendChild(pr); s.appendChild(kh);
   s.appendChild(el('h2', 'hl', druh === 'sance' ? `Favorit večera: ${kratce(z, t)}` : jeTip ? `Vsaď na ${AKUZ[kratce(z, t)] || kratce(z, t)}` : kratce(z, t)));
   if (!jeTip) s.appendChild(el('p', 'why', 'Sázkovky to odhadly dobře, výhoda tu zatím není. Jakmile se objeví, dáme tip.'));
-  else s.appendChild(el('p', 'why druh8', druh === 'kurz' ? 'Velká šance, ale malý zisk' : druh === 'sance' ? 'Bez výhody · sázkovky to odhadly dobře' : 'Silný tip · sázkovky ho podceňují'));   // app-v1.22: poctivě, odkud tip je (stejně jako web v8-6.2)
+  else s.appendChild(el('p', 'why druh8', druh === 'kurz' ? 'Velká šance, ale malý zisk' : druh === 'sance' ? 'Bez výhody · sázkovky to odhadly dobře' : (z.marketPHome != null ? `Sázkovky ${AKUZ[kratce(z, t)] ? 'jí' : 'mu'} dávají ${Math.round((t === z.home ? z.marketPHome : 1 - z.marketPHome) * 100)}\u00a0%, my ${Math.round(p * 100)}\u00a0%` : 'Silný tip · sázkovky ho podceňují')));   // app-v1.39 (kritik): jako web   // app-v1.22: poctivě, odkud tip je (stejně jako web v8-6.2)
   s.appendChild(tabule(z, t, jeTip && druh !== 'sance'));   // app-v0.80: tabule jako na webu v8
   if (dd) {   // app-v1.22: kurz pro tým Tipu dne + skutečný kurz sázkovky
     const k = el('p', 'kurz8'); const ks = el('span', '', dd.tipDneKurz ? 'Kurz u sázkovek teď' : 'Vyplatí se od kurzu');   // app-v1.26 (kritik): velké číslo = skutečný kurz
