@@ -462,3 +462,7 @@ a.tb-t{-webkit-tap-highlight-color:transparent}
 .tl-r.moje+.tl-r::before,.tl-r.moje::before{opacity:0}
 .tl-r.hranice.moje::before{opacity:1}
 .pata nav a{justify-content:flex-start;gap:6px}.pata nav a::after{margin-right:0}   /* v8-7.14 (kritik C): šipka hned za textem (6.1) */
+/* v8-7.20 (kritik 3. kolo) */
+.hl{background:var(--bg);backdrop-filter:none;-webkit-backdrop-filter:none}   /* bod 8: žádné sklo – plné pozadí */
+.tb-c .hraje{color:var(--t)}   /* bod 6: zelená jen u tipu */
+.nab .cena,.nab .gar,.akce .cena,.akce .gar{text-align:left}   /* bod 16: texty pod tlačítkem vlevo všude (jako úvod) */
