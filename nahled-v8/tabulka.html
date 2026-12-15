@@ -2,7 +2,7 @@
 <html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Tabulka NHL, forma a šance na play-off – BANGER (vzhled v8)</title><meta name="theme-color" content="#0a0b0d"><meta name="color-scheme" content="dark"><meta name="robots" content="noindex">
 <link rel="preload" href="fonty/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="v8.css?v=v8-7.29"></head>
+<link rel="stylesheet" href="v8.css?v=v8-7.30"></head>
 <body>
 <header class="hl"><div class="sl"><div class="hl-r"><a class="logo" href="./">BANGER<small>tipy na NHL</small></a><a class="btn-s" href="../nahled/app/">Aplikace</a></div><nav class="zal" aria-label="Hlavní menu"><a href="./">Tipy</a><a href="cesi-v-nhl.html">Češi</a><a href="kdo-chyta-dnes.html">Brankáři</a><a href="vysledky.html">Výsledky</a><a href="jak-to-funguje.html">Jak to funguje</a></nav></div></header>
 <main class="sl">
@@ -62,7 +62,10 @@
   if (r0 && hk) { var sek = r0.closest('.sek'), konf = sek && sek.querySelector('.sek-h h2');
     var jm = r0.querySelector('.tl-t > span'), sm = r0.querySelector('.tl-t small'), bd = r0.querySelector('.tl-v b'), n = r0.querySelector('.tl-n');
     var k = hk.querySelector('.tip-k span'), v = hk.querySelector('.hk-v'), pp = hk.querySelector('.hk-p');
-    if (jm && bd && n && k && v && pp) { k.textContent = jm.textContent + ' · ' + n.textContent + '. místo' + (konf ? (/Východ/.test(konf.textContent) ? ' na Východě' : ' na Západě') : ''); v.textContent = bd.textContent + ' bodů'; pp.textContent = sm ? sm.textContent : ''; } }
+    if (jm && bd && n && k && v && pp) { var misto = n.textContent + '. místo' + (konf ? (/Východ/.test(konf.textContent) ? ' na Východě' : ' na Západě') : '');
+      k.textContent = 'Body v sezóně'; v.textContent = bd.textContent + ' bodů'; pp.textContent = sm ? sm.textContent : '';
+      var h1 = document.querySelector('.tit h1'), pd = document.querySelector('.tit p'); if (h1) h1.textContent = jm.textContent; if (pd) pd.textContent = misto + ' · tabulka NHL';   /* v8-7.30 (kritik 5. kolo): stránka týmu – nadpis je tým */
+      document.title = jm.textContent + ' – ' + misto + ' – BANGER'; } }
   addEventListener('banger:panel', function () { setTimeout(jed, 30); });
   if (!r0 || !hk) addEventListener('load', function () { setTimeout(jed, 60); });
 })();

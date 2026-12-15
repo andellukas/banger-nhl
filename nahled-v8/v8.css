@@ -473,3 +473,4 @@ a.tb-t{-webkit-tap-highlight-color:transparent}
 .odk.odk-tip{position:relative}.odk.odk-tip::before{content:"";position:absolute;left:0;top:12px;bottom:12px;width:3px;border-radius:0 3px 3px 0;background:var(--tip)}   /* v8-7.27 (8b): pruh Tip dne v „Co dál“ */
 @media (min-width:720px){.tip{padding:24px 20px}.btn-z{display:inline-flex;width:auto;padding:0 28px}.akce{display:flex;flex-direction:column;align-items:flex-start}}   /* v8-7.28 (kritik 4. kolo, 1440): jeden vnitřní okraj karet 20 px, zlaté tlačítko podle textu (6.1) */
 .tip.roztazena{display:flex;flex-direction:column;justify-content:center}   /* v8-7.29 (kritik 5. kolo): dorovnaná karta Tipu dne – obsah na střed */
+.tab .tab-c b.hraje-m,.hk .tab-c b.hraje-m{font-size:17px!important;font-weight:600;color:var(--s)}   /* v8-7.30 (kritik 5. kolo): stav „hraje se“ malým písmem, ne jako hlavní číslo */
