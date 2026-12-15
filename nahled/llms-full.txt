@@ -213,7 +213,7 @@ Jednoduše: Každý den se díváme, kde jsme se spletli. Model ale neměníme n
 
 # Dnešní stav
 
-Stav dat: 15. 12. 2026 03:29 (český čas). Model CORE 4.3 SE v2.5. Časy zápasů jsou v českém čase.
+Stav dat: 15. 12. 2026 04:24 (český čas). Model CORE 4.3 SE v2.5. Časy zápasů jsou v českém čase.
 Šance = odhad modelu, že tým vyhraje (včetně prodloužení a nájezdů). Tip = model vidí výhodu proti kurzu sázkovek; „vyplatí se od kurzu X“ = sázka má smysl jen při kurzu aspoň X. Bez tipu = model nevidí výhodnou sázku.
 
 == Zápasy dnes (14. 12. 2026, hokejový večer) ==
@@ -221,7 +221,7 @@ Stav dat: 15. 12. 2026 03:29 (český čas). Model CORE 4.3 SE v2.5. Časy zápa
 - Florida Panthers (hosté) – Philadelphia Flyers (domácí), začátek Hraje se. Zápas už se hraje, výsledek ještě nemáme. Šance: Philadelphia 50 %, Florida 50 %. Kurz sázkovek (DraftKings): Philadelphia 2,02, Florida 1,82. Bez tipu (favorit Philadelphia 50 %). Brankáři: Philadelphia Joseph Woll (potvrzený), Florida Akira Schmid (potvrzený). Tip uložen 15. 12. 00:46, kontrolní kód 992e04dbd0f22f91, detail https://banger.cz/zapas/2026-12-14-florida-philadelphia.html
 - Edmonton Oilers (hosté) – Montréal Canadiens (domácí), začátek Hraje se. Zápas už se hraje, výsledek ještě nemáme. Šance: Montréal 55 %, Edmonton 45 %. Kurz sázkovek (DraftKings): Montréal 1,83, Edmonton 2,00. Bez tipu (favorit Montréal 55 %). Brankáři: Montréal Jakub Dobes (potvrzený), Edmonton Devon Levi (potvrzený). Češi: Dobeš (Montréal, brankář). Tip uložen 15. 12. 01:16, kontrolní kód a630028d17d7894e, detail https://banger.cz/zapas/2026-12-14-edmonton-montreal.html
 - Utah Mammoth (hosté) – Colorado Avalanche (domácí), začátek Hraje se. Zápas už se hraje, výsledek ještě nemáme. Šance: Colorado 54 %, Utah 46 %. Kurz sázkovek (Draft Kings): Colorado 1,62, Utah 2,36. TIP: Vsaď na tým Utah (outsider), vyplatí se od kurzu 2,18. (Tip dne) Brankáři: Colorado Scott Wedgewood (potvrzený), Utah Karel Vejmelka (potvrzený). Češi: Vejmelka (Utah, brankář). Tip uložen 15. 12. 02:47, kontrolní kód c135eeb5c3e2257f, detail https://banger.cz/zapas/2026-12-14-utah-colorado.html
-- Vancouver Canucks (hosté) – San Jose Sharks (domácí), začátek v noci 4:00. Šance: San Jose 68 %, Vancouver 32 %. Kurz sázkovek (DraftKings): San Jose 1,46, Vancouver 2,80. Bez tipu (favorit San Jose 68 %). Brankáři: San Jose Yaroslav Askarov (potvrzený), Vancouver Kevin Lankinen (potvrzený). Češi: Hronek (Vancouver). Tip uložen 15. 12. 03:02, kontrolní kód 2244c48d334eea39, detail https://banger.cz/zapas/2026-12-14-vancouver-san-jose.html
+- Vancouver Canucks (hosté) – San Jose Sharks (domácí), začátek Hraje se. Zápas už se hraje, výsledek ještě nemáme. Šance: San Jose 68 %, Vancouver 32 %. Kurz sázkovek (DraftKings): San Jose 1,46, Vancouver 2,80. Bez tipu (favorit San Jose 68 %). Brankáři: San Jose Yaroslav Askarov (potvrzený), Vancouver Kevin Lankinen (potvrzený). Češi: Hronek (Vancouver). Tip uložen 15. 12. 03:02, kontrolní kód 2244c48d334eea39, detail https://banger.cz/zapas/2026-12-14-vancouver-san-jose.html
 
 == Zápasy zítra (15. 12. 2026, hokejový večer) ==
 - Florida Panthers (hosté) – Boston Bruins (domácí), začátek v noci 1:00. Šance: Boston 43 %, Florida 57 %. Kurz sázkovek (DraftKings): Boston 1,82, Florida 2,02. TIP: Vsaď na tým Florida, vyplatí se od kurzu 1,77. Brankáři: Boston Michael DiPietro (podle posledního zápasu), Florida Jacob Markstrom (podle posledního zápasu). Češi: Zacha (Boston). Tip uložen 15. 12. 03:02, kontrolní kód 658db6913aebaf82, detail https://banger.cz/zapas/2026-12-15-florida-boston.html

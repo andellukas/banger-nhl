@@ -682,3 +682,8 @@ input::placeholder{color:var(--sub);opacity:1}
 /* app-v1.50 (kritik 6. kolo – oprava chyby z app-v1.48): vybraný den byl tmavý text na tmavém poli */
 .dny-prepinac button[aria-selected=true]{background:var(--card2)!important;color:var(--text)!important}
 .dny-prepinac button[aria-selected=true] small{color:var(--sub)!important}   /* vzhled jako před v1.48 (tmavé pole, bílý text), jen bez přechodu a záře */
+/* app-v1.51 (kritik 7. kolo): skóre a „Konec“ v řádku svisle na střed jako na webu; odkazy v souhlasu s větší klikací plochou */
+.rz8 .st{align-self:center;display:flex;flex-direction:column;justify-content:center}
+.rz8 .st b.skr{line-height:1.15}
+.souhlas a,label a{display:inline-block;padding:10px 0;margin:-10px 0}
+.rz8 .st small{min-height:0!important;height:auto!important;padding-top:0!important;padding-bottom:0!important}

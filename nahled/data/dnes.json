@@ -1,6 +1,6 @@
 {
  "model": "CORE 4.3 SE v2.5",
- "vytvoreno": "2026-12-15T02:29:44Z",
+ "vytvoreno": "2026-12-15T03:24:17Z",
  "tipDne": 2026020534,
  "tipyZamcene": false,
  "tipDneDruh": "model",
@@ -271,7 +271,7 @@
    "awayName": "Vancouver Canucks",
    "slug": "2026-12-14-vancouver-san-jose",
    "hasGoals": true,
-   "cas": "v noci 4:00",
+   "cas": "Hraje se",
    "kdy": "v noci na úterý 4:00",
    "fav": "SJS",
    "favShort": "San Jose",
