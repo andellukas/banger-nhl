@@ -492,11 +492,4 @@ a.tb-t{-webkit-tap-highlight-color:transparent}
 .spark-w:has(.osa)+.spark-p{padding-left:64px}
 .spark-w:has(.osa){margin-top:14px}.spark-w:has(.osa) .spark{margin-top:0}   /* v8-7.43: popisky osy přesně na linkách */
 
-/* v8-7.45 (Lukáš a Petr 15. 12. 19:16 – verze A): týmy jako zkratka v barvě týmu, bez koleček */
-.e.zk{width:auto!important;height:auto!important;filter:none!important;background:none!important;display:inline-block;font-weight:800;letter-spacing:-.01em;line-height:1;white-space:nowrap}
-.e.zk.x{font-size:15px;min-width:36px}
-.e.zk.v{font-size:30px}
-@media (min-width:720px){.e.zk.v{font-size:36px}}
-.vr,.bg{grid-template-columns:40px 1fr auto}.tl-r{grid-template-columns:22px 40px 1fr auto}
-.tab-t .e.zk,.tab-t span.e.zk:last-child{max-width:none!important;overflow:visible!important;text-overflow:clip!important}@media (max-width:719px){.e.zk.v{font-size:28px}}
-.tip .tab,.karta .tab{column-gap:16px}
+/* v8-7.46: blok zkratek v8-7.45 vrácen (Lukáš 20:01) */
