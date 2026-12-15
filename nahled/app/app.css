@@ -697,3 +697,11 @@ input::placeholder{color:var(--sub);opacity:1}
 /* app-v1.55 (kritik 11. kolo, bod 29): nadpis Tipu dne stejně jako web – 20/700 na mobilu, 28 na počítači */
 html body #hero .hero h2.hl,html body h2.hl{font-size:20px!important;font-weight:700!important;letter-spacing:-.02em;margin-top:8px!important}
 @media (min-width:720px){html body #hero .hero h2.hl,html body h2.hl{font-size:28px!important}}
+/* app-v1.56 (kritik 11. kolo): rozdělený seznam nad spodní lištou */
+.list.rozdel{background:transparent!important}
+.list.rozdel>*{background:#16181b!important}
+.list.rozdel>:first-child{border-radius:16px 16px 0 0}
+.list.rozdel>.kon{border-bottom-left-radius:16px;border-bottom-right-radius:16px}
+.list.rozdel>.zac{border-top-left-radius:16px;border-top-right-radius:16px}
+.list.rozdel>:last-child{border-bottom-left-radius:16px;border-bottom-right-radius:16px}
+.list.rozdel>:first-child.kon{border-radius:16px}

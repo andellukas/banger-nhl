@@ -4,7 +4,7 @@
 // Data: /data/dnes.json (generátor), účet a kredity: /api/*.php (server-v0.3).
 // Všechna data se vkládají přes textContent, nikdy jako HTML.
 'use strict';
-const VERZE = 'app-v1.55';   // app-v1.55: nadpis Tipu dne jako web   // app-v1.54: kritik 10. kolo (graf jako web, mezera Kdo dá gól)   // app-v1.53: kurz na vítěze vč. prodloužení (4a-31)   // app-v1.48: kritik 5. kolo   // app-v1.45: písmo na stupnici v8   // app-v1.44: Výsledky bez osamělého nadpisu nad lištou   // app-v1.43: hláška o výpadku se zalamuje   // app-v1.42: vsaď teď až po potvrzení brankářů   // app-v1.41: 149 Kč navždy pro prvních 200, pak 249 Kč   // app-v1.39: Tip dne zase stejný jako web; řádky na počítači; podnadpis Tipu dne se šancemi   // app-v1.38: Tabulka pod Výsledky (4a-25)   // app-v1.37: Tip dne drží celý večer   // app-v1.36: „na každý náš tip“ na jeden řádek   // app-v1.35: Výsledky Góly po řádcích   // app-v1.34: Výsledky – trefa vítěze 60 %   // app-v1.33: kdy vsadit v hlavičce Tipu dne   // app-v1.32: Výsledky bez věty „Tak by to vyšlo…“   // app-v1.31: na první obrazovce i řádek zápasu (nadpis dne skrytý, den ukazuje přepínač)   // app-v1.30: kritik 3. kolo   // app-v1.29: nadpis Včera a Kdo dá gól nad panelem, podnadpis jako web   // app-v1.28: kritik 2. kolo   // app-v1.27: kritik – jedno hlavní číslo, legenda Včera, zisk ze 100 Kč   // app-v1.26: opravy podle kritika (kurz, popisky, zelený řádek Tipu dne)   // app-v1.25: srozumitelné popisky Tipu dne   // app-v1.24: „Naše tipy měsíc v minusu?“   // app-v1.23: řádek Včerejší Tip dne   // app-v1.22: Tip dne vždycky (model / výhodný kurz / nejvyšší šance)   // app-v1.19: šedé texty čitelnější (kontrast 5:1)   // app-v1.18: Výsledky všechny dny jako web   // app-v1.15: pojistka první obrazovky, Účet bez ceny
+const VERZE = 'app-v1.56';   // app-v1.56: rozdělený panel nad lištou   // app-v1.55: nadpis Tipu dne jako web   // app-v1.54: kritik 10. kolo (graf jako web, mezera Kdo dá gól)   // app-v1.53: kurz na vítěze vč. prodloužení (4a-31)   // app-v1.48: kritik 5. kolo   // app-v1.45: písmo na stupnici v8   // app-v1.44: Výsledky bez osamělého nadpisu nad lištou   // app-v1.43: hláška o výpadku se zalamuje   // app-v1.42: vsaď teď až po potvrzení brankářů   // app-v1.41: 149 Kč navždy pro prvních 200, pak 249 Kč   // app-v1.39: Tip dne zase stejný jako web; řádky na počítači; podnadpis Tipu dne se šancemi   // app-v1.38: Tabulka pod Výsledky (4a-25)   // app-v1.37: Tip dne drží celý večer   // app-v1.36: „na každý náš tip“ na jeden řádek   // app-v1.35: Výsledky Góly po řádcích   // app-v1.34: Výsledky – trefa vítěze 60 %   // app-v1.33: kdy vsadit v hlavičce Tipu dne   // app-v1.32: Výsledky bez věty „Tak by to vyšlo…“   // app-v1.31: na první obrazovce i řádek zápasu (nadpis dne skrytý, den ukazuje přepínač)   // app-v1.30: kritik 3. kolo   // app-v1.29: nadpis Včera a Kdo dá gól nad panelem, podnadpis jako web   // app-v1.28: kritik 2. kolo   // app-v1.27: kritik – jedno hlavní číslo, legenda Včera, zisk ze 100 Kč   // app-v1.26: opravy podle kritika (kurz, popisky, zelený řádek Tipu dne)   // app-v1.25: srozumitelné popisky Tipu dne   // app-v1.24: „Naše tipy měsíc v minusu?“   // app-v1.23: řádek Včerejší Tip dne   // app-v1.22: Tip dne vždycky (model / výhodný kurz / nejvyšší šance)   // app-v1.19: šedé texty čitelnější (kontrast 5:1)   // app-v1.18: Výsledky všechny dny jako web   // app-v1.15: pojistka první obrazovky, Účet bez ceny
 // app-v1.12:   // app-v1.12: Výsledky po dnech jako web (kritik 17)
 // app-v1.11:   // app-v1.11: kritik 16 (góly po dnech, bez dvojího „od 6. 12.“)
 // app-v1.10:   // app-v1.10: Účet – zaškrtávátka a spodní okraj (kritik 15)
@@ -144,6 +144,7 @@ function dorovnejObrazovku() {
   const prep = document.querySelector('#prepinac');
   const rady = prep ? [prep].concat([...document.querySelectorAll('#dny > *:not([hidden]) > *, #dny .m8')].filter((e, i, a) => a.indexOf(e) === i && !e.querySelector('.m8') && e.getBoundingClientRect().left >= -2 && e.getBoundingClientRect().left < innerWidth - 10)) : [];
   document.querySelectorAll('#dny > *').forEach((e) => { e.style.removeProperty('margin-top'); });
+  document.querySelectorAll('.list.rozdel').forEach((l) => { l.classList.remove('rozdel'); l.querySelectorAll('.kon, .zac').forEach((e) => e.classList.remove('kon', 'zac')); });   // app-v1.56
   [hero, ...rady].forEach((e) => { if (e) { e.style.marginTop = ''; e.style.paddingTop = ''; e.style.paddingBottom = ''; e.style.minHeight = ''; } });
   if (obal) obal.style.paddingTop = '';
   if (!window.matchMedia('(max-width:719px)').matches || !hero || window.scrollY > 40 || $('#v-zapasy').hidden) return;
@@ -175,7 +176,16 @@ function dorovnejObrazovku() {
   // 3) první nevejdoucí věc až pod lištu (žádný useknutý řádek nad lištou)
   if (dalsi) { let t = dalsi; while (t.parentElement && t.parentElement.id !== 'dny' && t.parentElement.firstElementChild === t && t.parentElement !== document.body) t = t.parentElement;   // okraje se slévají → posunout celý blok
     if (t.parentElement && t.parentElement.id === 'dny' && t.parentElement.firstElementChild === t) t = t.parentElement.firstElementChild;
-    if (r(dalsi).top < dno) { t.style.setProperty('margin-top', cs(t, 'marginTop') + (dno - r(dalsi).top + 12) + 'px', 'important'); } }   // CSS má u sekcí !important
+    if (r(dalsi).top < dno) { t.style.setProperty('margin-top', cs(t, 'marginTop') + (dno - r(dalsi).top + 12) + 'px', 'important');
+      const ls = t.parentElement; if (ls && ls.classList.contains('list') && t.previousElementSibling) { ls.classList.add('rozdel'); t.previousElementSibling.classList.add('kon'); t.classList.add('zac'); mezeraPryc(t, ls); } } }   // app-v1.56 (kritik 11. kolo): panel se rozdělí – nad lištou končí zaobleným rohem, ne prázdným kusem panelu   // CSS má u sekcí !important
+}
+// app-v1.56: jakmile mezera pod prvním řádkem odjede nahoru z obrazovky, seznam se zase spojí (bez poskočení)
+let mezeraHl = null;
+function mezeraPryc(t, ls) {
+  if (mezeraHl) removeEventListener('scroll', mezeraHl);
+  mezeraHl = () => { if (!t.isConnected) { removeEventListener('scroll', mezeraHl); mezeraHl = null; return; }
+    const kn = t.previousElementSibling; if (kn && kn.getBoundingClientRect().bottom < 0) { const m = parseFloat(t.style.marginTop) || 0; t.style.removeProperty('margin-top'); ls.classList.remove('rozdel'); ls.querySelectorAll('.kon, .zac').forEach((e) => e.classList.remove('kon', 'zac')); if (m) scrollBy(0, -m); removeEventListener('scroll', mezeraHl); mezeraHl = null; } };
+  addEventListener('scroll', mezeraHl, { passive: true });
 }
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => dorovnejObrazovku());
 window.addEventListener('resize', () => { clearTimeout(dorovnejObrazovku.t); dorovnejObrazovku.t = setTimeout(dorovnejObrazovku, 150); });
