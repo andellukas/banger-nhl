@@ -61,7 +61,7 @@ gameId,gameDate,start,home,away,predictedAt,version,tip,sha,homeShort,awayShort,
 2026020535,2026-12-14,2026-12-15T03:00:00Z,SJS,VAN,2026-12-15T02:02:55+00:00,shadow-v1.15,,2244c48d334eea39,San Jose,Vancouver,0.6782,0.6575,1.459,2.8,5,2,1,,vic_5_5,0.5636,7,1,/zapas/2026-12-14-vancouver-san-jose.html
 2026020536,2026-12-15,2026-12-16T00:00:00Z,BOS,FLA,2026-12-15T08:05:20+00:00,shadow-v1.15,,99bb553775b9f49c,Boston,Florida,0.5034,0.5108,1.87,1.952,,,,,,,,,/zapas/2026-12-15-florida-boston.html
 2026020537,2026-12-15,2026-12-16T00:00:00Z,BUF,CGY,2026-12-15T08:05:20+00:00,shadow-v1.15,,13bef48a6396456a,Buffalo,Calgary,0.6345,0.5934,1.617,2.36,,,,,,,,,/zapas/2026-12-15-calgary-buffalo.html
-2026020541,2026-12-15,2026-12-16T00:00:00Z,CBJ,CAR,2026-12-15T08:05:20+00:00,shadow-v1.15,away,37f240ff47c562c6,Columbus,Carolina,0.2468,0.3146,3.05,1.4,,,,,,,,,/zapas/2026-12-15-carolina-columbus.html
+2026020541,2026-12-15,2026-12-16T00:00:00Z,CBJ,CAR,2026-12-15T09:05:21+00:00,shadow-v1.15,,37f240ff47c562c6,Columbus,Carolina,0.2468,0.3042,3.15,1.377,,,,,,,,,/zapas/2026-12-15-carolina-columbus.html
 2026020539,2026-12-15,2026-12-16T00:00:00Z,NJD,NYR,2026-12-15T08:05:20+00:00,shadow-v1.15,,ec53d0b8a11bf01f,New Jersey,NY Rangers,0.6791,0.6636,1.444,2.85,,,,,,,,,/zapas/2026-12-15-ny-rangers-new-jersey.html
 2026020540,2026-12-15,2026-12-16T00:00:00Z,PIT,TBL,2026-12-15T08:05:20+00:00,shadow-v1.15,,a91ba4ec5ab457ab,Pittsburgh,Tampa Bay,0.4644,0.4573,2.1,1.769,,,,,,,,,/zapas/2026-12-15-tampa-bay-pittsburgh.html
 2026020538,2026-12-15,2026-12-16T00:30:00Z,DET,LAK,2026-12-15T08:05:20+00:00,shadow-v1.15,,b8a26d473b0406c7,Detroit,Los Angeles,0.4654,0.5043,1.893,1.926,,,,,,,,,/zapas/2026-12-15-los-angeles-detroit.html
