@@ -685,5 +685,8 @@ input::placeholder{color:var(--sub);opacity:1}
 /* app-v1.51 (kritik 7. kolo): skóre a „Konec“ v řádku svisle na střed jako na webu; odkazy v souhlasu s větší klikací plochou */
 .rz8 .st{align-self:center;display:flex;flex-direction:column;justify-content:center}
 .rz8 .st b.skr{line-height:1.15}
-.souhlas a,label a{display:inline-block;padding:10px 0;margin:-10px 0}
+.souhlas a,label a{position:relative}.souhlas a::after,label a::after{content:"";position:absolute;left:-2px;right:-2px;top:-12px;bottom:-12px}   /* klikací plocha bez změny řádku */
 .rz8 .st small{min-height:0!important;height:auto!important;padding-top:0!important;padding-bottom:0!important}
+/* app-v1.52 (kritik 8. kolo, platby bez posouvání 360×640): záruka v Účtu tišeji a menší nadpis na úzkém telefonu */
+.gar-box b{font-weight:500;color:var(--sub);font-size:14px}
+@media (max-width:380px){.uc-h{font-size:24px}}
