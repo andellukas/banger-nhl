@@ -486,3 +486,5 @@ a.tb-t{-webkit-tap-highlight-color:transparent}
 /* v8-7.40 (kritik 11. kolo, bod 16): jeden vnitřní okraj 20 px ve všech panelech a seznamech */
 .rz,.ra,.vr,.brz,.kr,.fk,.blok-s,.ot summary,.ot p,.bz,.fk2,.tl-r{padding-left:20px;padding-right:20px}
 [role=tabpanel] > .sek + .karta.blok-s{margin-top:12px}   /* v8-7.40 (kritik 11. kolo): Góly – dvě karty od sebe 12 px */
+/* v8-7.41 (kritik 11. kolo, bod 29): erby v tabuli Tipu dne jako v appce – na středu svých polovin, ne na krajích karty */
+.tab{grid-template-columns:1fr auto 1fr}.tab-t{display:flex;justify-content:center}
