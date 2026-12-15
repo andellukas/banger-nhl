@@ -713,3 +713,9 @@ html body #hero .hero h2.hl,html body h2.hl{font-size:20px!important;font-weight
 html body h1.lead-h,html body #nadpis.lead-h,html body main[id] h1.lead-h,html body #v-zapasy h1.lead-h,html body #v-vysledky h1.lead-h,html body #v-ucet h1.lead-h{font-size:24px!important;font-weight:800!important;letter-spacing:-.02em!important;line-height:1.15!important}
 @media (min-width:720px){html body h1.lead-h,html body #nadpis.lead-h,html body #v-zapasy h1.lead-h,html body #v-vysledky h1.lead-h,html body #v-ucet h1.lead-h{font-size:28px!important}}
 html body .sec-h h2{font-size:17px!important;font-weight:700!important;letter-spacing:-.015em!important}
+/* app-v1.59 (kritik 12. kolo, bod 16): na počítači Výsledky a Účet ve stejném sloupci jako Tipy a logo (760 px) */
+@media (min-width:1000px){html body .wrap.uzky{max-width:760px!important;padding-left:0!important;padding-right:0!important}}
+/* app-v1.59 (kritik 12. kolo, bod 9): zaškrtávací políčka viditelná; karta Účtu na počítači s okrajem a zaoblením 20 jako ostatní */
+html body input[type=checkbox]{border:1.5px solid rgba(255,255,255,.4)!important;background-color:transparent!important}
+html body input[type=checkbox]:checked{background-color:var(--gold)!important;border-color:var(--gold)!important}
+@media (min-width:720px){html body #v-ucet .form{padding:20px!important;border-radius:20px!important}}
