@@ -64,7 +64,8 @@
     var posl = null, rez = null, iP = -1;
     rr.forEach(function (x, i) { var b = x.getBoundingClientRect(); if (b.bottom <= vh + 0.5) { posl = x; iP = i; } else if (!rez && b.top < vh - 0.5) rez = x; });
     var dalsi = rr[iP + 1];
-    if (posl && posl.classList.contains('sek-h') && (rez || !dalsi || dalsi.getBoundingClientRect().top >= vh)) rez = posl;   // nadpis sekce nesmí zůstat sám
+    if (posl && (posl.classList.contains('sek-h') || posl.classList.contains('bz-h')) &&   /* v8-7.40 (kritik 11. kolo): ani hlavička zápasu u Brankářů nesmí zůstat dole sama */
+        (rez || !dalsi || dalsi.getBoundingClientRect().top >= vh)) rez = posl;   // nadpis sekce nesmí zůstat sám
     krok.rez = rez;
     return rez ? vh - rez.getBoundingClientRect().top : 0;
   }

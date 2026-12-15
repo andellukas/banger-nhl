@@ -2,7 +2,7 @@
 <html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Tipy na NHL dnes – BANGER (vzhled v8)</title><meta name="theme-color" content="#0a0b0d"><meta name="color-scheme" content="dark"><meta name="robots" content="noindex">
 <link rel="preload" href="fonty/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="v8.css?v=v8-7.39"></head>
+<link rel="stylesheet" href="v8.css?v=v8-7.40"></head>
 <body>
 <header class="hl"><div class="sl"><div class="hl-r"><a class="logo" href="./">BANGER<small>tipy na NHL</small></a><a class="btn-s" href="../nahled/app/">Aplikace</a></div>
 <nav class="zal" aria-label="Hlavní menu"><a href="./" aria-current="page">Tipy</a><a href="cesi-v-nhl.html">Češi</a><a href="kdo-chyta-dnes.html">Brankáři</a><a href="vysledky.html">Výsledky</a><a href="jak-to-funguje.html">Jak to funguje</a></nav></div></header>
@@ -34,7 +34,7 @@
     var zb = vh - posl;                                          // o tolik kartu protáhnout, aby useknutý blok sjel pod okraj
     if (rez.classList.contains('sek-h') || rez.classList.contains('vt')) { /* nadpis nebo první řádek panelu bez dalšího řádku – sjede celý */ }
     if (zb <= 0 || zb > 160) return;
-    if (tb) { var tc = getComputedStyle(tb); tb.style.marginTop = (parseFloat(tc.marginTop) + zb / 2) + "px"; tb.style.marginBottom = (parseFloat(tc.marginBottom) + zb / 2) + "px"; k.classList.add("roztazena"); return; }   /* v8-7.39 (kritik 10. kolo): volné místo nad a pod řádek šancí, ne prázdné okraje karty */
+    if (tb) { var tc = getComputedStyle(tb); tb.style.marginTop = (parseFloat(tc.marginTop) + zb / 2) + "px"; tb.style.marginBottom = (parseFloat(tc.marginBottom) + zb / 2) + "px"; k.classList.add("roztazena"); return; }   /* v8-7.40 (kritik 10. kolo): volné místo nad a pod řádek šancí, ne prázdné okraje karty */
     k.style.minHeight = (k.getBoundingClientRect().height + zb) + "px"; k.classList.add("roztazena");
   }
   addEventListener('load', fit); addEventListener('resize', fit); if (document.fonts) document.fonts.ready.then(fit);
@@ -51,7 +51,7 @@
 </main>
 <footer class="sl pata"><nav><a href="tabulka.html">Tabulka NHL</a><a href="tabulka.html#forma">Forma týmů</a><a href="tabulka.html#playoff">Šance na play-off</a><a href="../nahled/kdo-da-gol.html">Kdo dá gól</a></nav>
 <p>Šance jsou odhad, ne jistota. Jen pro dospělé 18+, s rozumem. Nejsme spojení s NHL ani sázkovkami.</p></footer>
-<script src="prejeti.js?v=v8-7.18" defer></script>
+<script src="prejeti.js?v=v8-7.40" defer></script>
 <script src="zive.js?v=zive-v1.2" defer></script>
 <script>
 /* v8-7.3 (Petr + Lukáš 13. 12. 21:51): kdy vsadit; v8-7.21: „vsaď teď“ jen po potvrzení obou brankářů */
