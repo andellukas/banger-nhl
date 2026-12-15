@@ -676,3 +676,6 @@ html body #dny .list>article.m.m8>.rz8,html body article.m.m8>.rz8{display:grid!
 .dny-prepinac{background:var(--bg2);border:1px solid var(--line);box-shadow:none}
 .dny-prepinac button[aria-selected=true]{background:var(--text);color:var(--bg);box-shadow:none}
 .dny-prepinac button[aria-selected=true] small{color:#3b5164}
+/* app-v1.49 (kritik 5. kolo): nadpis účtu se vyváženě zalamuje, zástupný text polí s kontrastem aspoň 4,5 : 1 */
+.uc-h{text-wrap:balance}
+input::placeholder{color:var(--sub);opacity:1}
