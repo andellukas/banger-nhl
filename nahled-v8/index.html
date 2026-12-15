@@ -2,7 +2,7 @@
 <html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Tipy na NHL dnes – BANGER (vzhled v8)</title><meta name="theme-color" content="#0a0b0d"><meta name="color-scheme" content="dark"><meta name="robots" content="noindex">
 <link rel="preload" href="fonty/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="v8.css?v=v8-7.38"></head>
+<link rel="stylesheet" href="v8.css?v=v8-7.39"></head>
 <body>
 <header class="hl"><div class="sl"><div class="hl-r"><a class="logo" href="./">BANGER<small>tipy na NHL</small></a><a class="btn-s" href="../nahled/app/">Aplikace</a></div>
 <nav class="zal" aria-label="Hlavní menu"><a href="./" aria-current="page">Tipy</a><a href="cesi-v-nhl.html">Češi</a><a href="kdo-chyta-dnes.html">Brankáři</a><a href="vysledky.html">Výsledky</a><a href="jak-to-funguje.html">Jak to funguje</a></nav></div></header>
@@ -22,7 +22,7 @@
 (function () {
   function fit() {   /* v8-6.7 (zámek vzhledu): hlídá všechny bloky první obrazovky, nejen řádky zápasů */
     var k = document.querySelector('.tip'); if (!k) return;
-    k.style.minHeight = ''; k.classList.remove('roztazena');
+    k.style.minHeight = ''; k.classList.remove('roztazena'); var tb = k.querySelector('.tab'); if (tb) { tb.style.marginTop = ''; tb.style.marginBottom = ''; }
     if (innerWidth >= 720 || scrollY > 40) return;
     var vh = innerHeight; try { var pr = document.createElement('div'); pr.style.cssText = 'position:fixed;top:0;left:0;width:1px;height:100svh;visibility:hidden;pointer-events:none'; document.body.appendChild(pr); vh = Math.min(vh, pr.getBoundingClientRect().height || vh); pr.remove(); } catch (e) {} if (window.visualViewport) vh = Math.min(vh, visualViewport.height); var kb = k.getBoundingClientRect().bottom;
     var bl = [].slice.call(document.querySelectorAll('main .sek-h, main .rz, main .vys > *, main .nab, main .leg, main .pozn'));
@@ -34,6 +34,7 @@
     var zb = vh - posl;                                          // o tolik kartu protáhnout, aby useknutý blok sjel pod okraj
     if (rez.classList.contains('sek-h') || rez.classList.contains('vt')) { /* nadpis nebo první řádek panelu bez dalšího řádku – sjede celý */ }
     if (zb <= 0 || zb > 160) return;
+    if (tb) { var tc = getComputedStyle(tb); tb.style.marginTop = (parseFloat(tc.marginTop) + zb / 2) + "px"; tb.style.marginBottom = (parseFloat(tc.marginBottom) + zb / 2) + "px"; k.classList.add("roztazena"); return; }   /* v8-7.39 (kritik 10. kolo): volné místo nad a pod řádek šancí, ne prázdné okraje karty */
     k.style.minHeight = (k.getBoundingClientRect().height + zb) + "px"; k.classList.add("roztazena");
   }
   addEventListener('load', fit); addEventListener('resize', fit); if (document.fonts) document.fonts.ready.then(fit);

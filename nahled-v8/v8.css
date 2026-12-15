@@ -472,6 +472,14 @@ a.tb-t{-webkit-tap-highlight-color:transparent}
 .zive .spark{height:96px;margin-top:14px}   /* v8-7.26 (kritik 4. kolo, 6.5): graf vyšší (pod první obrazovkou), čára šedě, barevný jen koncový bod */
 .odk.odk-tip{position:relative}.odk.odk-tip::before{content:"";position:absolute;left:0;top:12px;bottom:12px;width:3px;border-radius:0 3px 3px 0;background:var(--tip)}   /* v8-7.27 (8b): pruh Tip dne v „Co dál“ */
 @media (min-width:720px){.tip{padding:24px 20px}.btn-z{display:inline-flex;width:auto;padding:0 28px}.akce{display:flex;flex-direction:column;align-items:flex-start}}   /* v8-7.28 (kritik 4. kolo, 1440): jeden vnitřní okraj karet 20 px, zlaté tlačítko podle textu (6.1) */
-.tip.roztazena{display:flex;flex-direction:column;justify-content:center}   /* v8-7.29 (kritik 5. kolo): dorovnaná karta Tipu dne – obsah na střed */
+.tip.roztazena{display:flex;flex-direction:column}   /* v8-7.39: volné místo dorovnává skript do mezer kolem řádku šancí */   /* v8-7.29 (kritik 5. kolo): dorovnaná karta Tipu dne – obsah na střed */
 .tab .tab-c b.hraje-m,.hk .tab-c b.hraje-m{font-size:17px!important;font-weight:600;color:var(--s)}   /* v8-7.30 (kritik 5. kolo): stav „hraje se“ malým písmem, ne jako hlavní číslo */
 .hk-p a.odk-d{color:var(--ice);text-decoration:none;display:inline-block;padding:12px 0;margin:-12px 0}.hk-p a.odk-d::after{content:" ›";color:var(--m)}   /* v8-7.35 */
+
+/* v8-7.39 (kritik 10. kolo): osa grafu vlevo – „0 Kč“ nad nulovou linkou, dole nejnižší hodnota; malé karty Jak se stejným okrajem 20; čísla v mřížce 700; forma V/P čitelněji */
+.spark-0,.spark-0.dole{left:0;right:auto;transform:translateY(-115%)}
+.spark-m.nah{transform:translateY(-110%)}
+.d1{padding:16px 20px}.fk3{padding:14px 20px}.fk3 b{font-weight:700}
+@media (max-width:419px){#outsider .sek-h span{display:none}}
+.tl-t small .fV{color:var(--t)}.tl-t small .fP{color:var(--m)}
+.h1-erb{display:flex;align-items:center;gap:10px}   /* v8-7.39 (kritik 10. kolo): stránka týmu – erb u nadpisu, bez výšky navíc */

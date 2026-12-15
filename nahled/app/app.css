@@ -690,3 +690,7 @@ input::placeholder{color:var(--sub);opacity:1}
 /* app-v1.52 (kritik 8. kolo, platby bez posouvání 360×640): záruka v Účtu tišeji a menší nadpis na úzkém telefonu */
 .gar-box b{font-weight:500;color:var(--sub);font-size:14px}
 @media (max-width:380px){.uc-h{font-size:24px}}
+
+/* app-v1.54 (kritik 10. kolo) */
+.spark8{position:relative}.spark8-0{position:absolute;left:0;transform:translateY(-115%);font-size:13px;color:var(--mute,#868b92)}
+#nabidka-s .offer{margin-top:0!important}
