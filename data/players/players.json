@@ -1,6 +1,6 @@
 {
  "version": "players-v1.0",
- "updatedAt": "2026-12-14T03:46:21Z",
+ "updatedAt": "2026-12-15T01:34:48Z",
  "zdroj": "NHL (api-web.nhle.com), veřejná data",
  "hraci": {
   "8477956": {
@@ -481,12 +481,21 @@
    "tym": "BUF",
    "pozice": "C",
    "brankar": false,
-   "zapasy": 24,
+   "zapasy": 25,
    "goly": 6,
-   "asistence": 6,
-   "body": 12,
-   "plus_minus": 4,
+   "asistence": 7,
+   "body": 13,
+   "plus_minus": 3,
    "poslednich5": [
+    {
+     "datum": "2026-12-14",
+     "souper": "OTT",
+     "doma": false,
+     "goly": 0,
+     "asistence": 1,
+     "body": 1,
+     "cas": "14:49"
+    },
     {
      "datum": "2026-12-12",
      "souper": "ANA",
@@ -522,15 +531,6 @@
      "asistence": 1,
      "body": 1,
      "cas": "17:17"
-    },
-    {
-     "datum": "2026-12-03",
-     "souper": "CGY",
-     "doma": false,
-     "goly": 0,
-     "asistence": 1,
-     "body": 1,
-     "cas": "15:52"
     }
    ]
   },
