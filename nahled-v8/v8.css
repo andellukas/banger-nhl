@@ -493,3 +493,10 @@ a.tb-t{-webkit-tap-highlight-color:transparent}
 .spark-w:has(.osa){margin-top:14px}.spark-w:has(.osa) .spark{margin-top:0}   /* v8-7.43: popisky osy přesně na linkách */
 
 /* v8-7.46: blok zkratek v8-7.45 vrácen (Lukáš 20:01) */
+/* v8-7.47 jedna plocha: panel se seznamem uzavřený za posledním celým řádkem první obrazovky (plocha.js) */
+.karta.rozdel{background:transparent!important}
+.karta.rozdel>*{background:var(--k)}
+.karta.rozdel>:first-child{border-top-left-radius:var(--r);border-top-right-radius:var(--r)}
+.karta.rozdel>.kon,.karta.rozdel>:last-child{border-bottom-left-radius:var(--r);border-bottom-right-radius:var(--r)}
+.karta.rozdel>.zac{border-top-left-radius:var(--r);border-top-right-radius:var(--r)}
+.kroky-k{margin-top:12px!important;padding:0!important;border-top:0!important;background:var(--k)!important}.kroky-k .kr{padding:16px 20px!important}.kroky-k .kr+.kr::before{left:20px!important;right:20px!important}   /* v8-7.47 */

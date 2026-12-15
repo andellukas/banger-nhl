@@ -2,7 +2,7 @@
 <html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>San Jose – Vegas: tip a šance – BANGER (vzhled v8)</title><meta name="theme-color" content="#0a0b0d"><meta name="color-scheme" content="dark"><meta name="robots" content="noindex">
 <link rel="preload" href="../fonty/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../v8.css?v=v8-7.46"></head>
+<link rel="stylesheet" href="../v8.css?v=v8-7.47"></head>
 <body>
 <header class="hl"><div class="sl"><div class="hl-r"><a class="logo" href="../">BANGER<small>tipy na NHL</small></a><a class="btn-s" href="../../nahled/app/">Aplikace</a></div><nav class="zal" aria-label="Hlavní menu"><a href=".././" aria-current=page>Tipy</a><a href="../cesi-v-nhl.html">Češi</a><a href="../kdo-chyta-dnes.html">Brankáři</a><a href="../vysledky.html">Výsledky</a><a href="../jak-to-funguje.html">Jak to funguje</a></nav></div></header>
 <main class="sl">
@@ -42,12 +42,12 @@
   kresli(); setInterval(kresli, 60000); addEventListener('resize', kresli);
 })();
 </script>
-<script src="../zive.js?v=zive-v1.2" defer></script>
+<script src="../plocha.js?v=v8-7.47"></script><script src="../zive.js?v=zive-v1.2" defer></script>
 <script>
 /* v8-7.0 (kritik 2. kolo, zámek vzhledu): i stránka zápasu končí na první obrazovce celým řádkem – blok tipu se o pár px protáhne (volné místo dole v bloku) */
 (function () {
   function fit() {
-    var k = document.querySelector('main .blok'); if (!k) return;
+    var k = document.querySelector('main .blok'); if (!k || window.BANGER_PLOCHA) return;   /* v8-7.47: dorovnává plocha.js */
     k.style.paddingBottom = ''; k.style.paddingTop = ''; var kz = k.querySelector('.kurz'); if (kz) kz.style.marginTop = '';
     if (innerWidth >= 720 || scrollY > 40) return;
     var vh = innerHeight; try { var pr = document.createElement('div'); pr.style.cssText = 'position:fixed;top:0;left:0;width:1px;height:100svh;visibility:hidden;pointer-events:none'; document.body.appendChild(pr); vh = Math.min(vh, pr.getBoundingClientRect().height || vh); pr.remove(); } catch (e) {} if (window.visualViewport) vh = Math.min(vh, visualViewport.height);

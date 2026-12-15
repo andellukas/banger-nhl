@@ -720,3 +720,9 @@ html body input[type=checkbox]{border:1.5px solid rgba(255,255,255,.4)!important
 html body input[type=checkbox]:checked{background-color:var(--gold)!important;border-color:var(--gold)!important}
 @media (min-width:720px){html body #v-ucet .form{padding:20px!important;border-radius:20px!important}}
 /* app-v1.62: blok zkratek app-v1.61 vrácen (Lukáš 20:01) */
+/* app-v1.63 jedna plocha: box uzavřený za posledním celým řádkem nad lištou (plocha.js) */
+html body .rozdel,html body #vys-obsah .skup.rozdel,html body #dny .rozdel{background:transparent!important}
+html body .rozdel>*{background:#16181b!important}
+.rozdel>:first-child{border-top-left-radius:16px;border-top-right-radius:16px}
+.rozdel>.kon,.rozdel>:last-child{border-bottom-left-radius:16px;border-bottom-right-radius:16px}
+.rozdel>.zac{border-top-left-radius:16px;border-top-right-radius:16px}

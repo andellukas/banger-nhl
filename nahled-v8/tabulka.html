@@ -2,7 +2,7 @@
 <html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Tabulka NHL, forma a šance na play-off – BANGER (vzhled v8)</title><meta name="theme-color" content="#0a0b0d"><meta name="color-scheme" content="dark"><meta name="robots" content="noindex">
 <link rel="preload" href="fonty/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="v8.css?v=v8-7.46"></head>
+<link rel="stylesheet" href="v8.css?v=v8-7.47"></head>
 <body>
 <header class="hl"><div class="sl"><div class="hl-r"><a class="logo" href="./">BANGER<small>tipy na NHL</small></a><a class="btn-s" href="../nahled/app/">Aplikace</a></div><nav class="zal" aria-label="Hlavní menu"><a href="./">Tipy</a><a href="cesi-v-nhl.html">Češi</a><a href="kdo-chyta-dnes.html">Brankáři</a><a href="vysledky.html">Výsledky</a><a href="jak-to-funguje.html">Jak to funguje</a></nav></div></header>
 <main class="sl">
@@ -24,7 +24,7 @@
   var hi = HASHE.indexOf(location.hash); if (hi > 0) ukaz(hi);
   /* v8-7.2 (Lukáš 19:59): i Výsledky jako jedna obrazovka – první obrazovka končí celým blokem, hlavní karta se o pár px protáhne (místo dole v kartě) */
   function fit() {
-    var p = document.querySelector('[role=tabpanel]:not([hidden])'), k = p && p.querySelector('.karta'); if (!k) return;
+    var p = document.querySelector('[role=tabpanel]:not([hidden])'), k = p && p.querySelector('.karta'); if (!k || window.BANGER_PLOCHA) return;   /* v8-7.47: dorovnává plocha.js */
     [].forEach.call(document.querySelectorAll('[role=tabpanel] .karta'), function (x) { x.style.paddingBottom = ''; x.style.paddingTop = ''; x.style.marginBottom = ''; x.style.minHeight = ''; x.style.marginTop = ''; });
     if (innerWidth >= 720 || scrollY > 40) return;
     var vh = innerHeight; try { var pr = document.createElement('div'); pr.style.cssText = 'position:fixed;top:0;left:0;width:1px;height:100svh;visibility:hidden;pointer-events:none'; document.body.appendChild(pr); vh = Math.min(vh, pr.getBoundingClientRect().height || vh); pr.remove(); } catch (e) {} if (window.visualViewport) vh = Math.min(vh, visualViewport.height); var kb = k.getBoundingClientRect().bottom; if (kb > vh) return;
@@ -70,5 +70,5 @@
   addEventListener('banger:panel', function () { setTimeout(jed, 30); });
   if (!r0 || !hk) addEventListener('load', function () { setTimeout(jed, 60); });
 })();
-</script><script src="prejeti.js?v=v8-7.40" defer></script>
+</script><script src="plocha.js?v=v8-7.47"></script><script src="prejeti.js?v=v8-7.47" defer></script>
 </body></html>
