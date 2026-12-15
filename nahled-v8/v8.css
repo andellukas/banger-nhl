@@ -471,3 +471,4 @@ a.tb-t{-webkit-tap-highlight-color:transparent}
 @media (min-width:1024px){:root{--sl:792px}}   /* v8-7.24 (kritik 3. kolo, kap. 5): na počítači obsah 760 px jako appka (792 = 760 + 2×16 okraj) */
 .zive .spark{height:96px;margin-top:14px}   /* v8-7.26 (kritik 4. kolo, 6.5): graf vyšší (pod první obrazovkou), čára šedě, barevný jen koncový bod */
 .odk.odk-tip{position:relative}.odk.odk-tip::before{content:"";position:absolute;left:0;top:12px;bottom:12px;width:3px;border-radius:0 3px 3px 0;background:var(--tip)}   /* v8-7.27 (8b): pruh Tip dne v „Co dál“ */
+@media (min-width:720px){.tip{padding:24px 20px}.btn-z{display:inline-flex;width:auto;padding:0 28px}.akce{display:flex;flex-direction:column;align-items:flex-start}}   /* v8-7.28 (kritik 4. kolo, 1440): jeden vnitřní okraj karet 20 px, zlaté tlačítko podle textu (6.1) */

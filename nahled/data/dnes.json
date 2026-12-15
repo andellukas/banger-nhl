@@ -1,6 +1,6 @@
 {
  "model": "CORE 4.3 SE v2.5",
- "vytvoreno": "2026-12-14T23:37:04Z",
+ "vytvoreno": "2026-12-15T00:19:14Z",
  "tipDne": 2026020534,
  "tipyZamcene": false,
  "tipDneDruh": "model",
@@ -97,7 +97,7 @@
    "awayName": "Florida Panthers",
    "slug": "2026-12-14-florida-philadelphia",
    "hasGoals": true,
-   "cas": "v noci 1:00",
+   "cas": "Hraje se",
    "kdy": "v noci na úterý 1:00",
    "fav": "PHI",
    "favShort": "Philadelphia",
