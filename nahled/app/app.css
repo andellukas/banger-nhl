@@ -672,3 +672,7 @@ html body #dny .list>article.m.m8>.rz8,html body article.m.m8>.rz8{display:grid!
 .stav,#stav{white-space:normal;overflow-wrap:anywhere}   /* app-v1.43 (kritik 4. kolo): hláška o výpadku dat nesmí natáhnout stránku do strany */
 
 /* app-v1.45 (kritik 4. kolo, bod 11): velikosti písma na stupnici v8 (13/14/15/17/20/24/28/34/44) */
+/* app-v1.48 (kritik 5. kolo, 6.9 a kap. 8): přepínač dnů bez přechodu, záře a stínu */
+.dny-prepinac{background:var(--bg2);border:1px solid var(--line);box-shadow:none}
+.dny-prepinac button[aria-selected=true]{background:var(--text);color:var(--bg);box-shadow:none}
+.dny-prepinac button[aria-selected=true] small{color:#3b5164}
