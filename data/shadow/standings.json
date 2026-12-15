@@ -1,7 +1,7 @@
 {
  "season": 20262027,
  "version": "shadow-v1.15",
- "updatedAt": "2026-12-15T02:02:55Z",
+ "updatedAt": "2026-12-15T04:04:07Z",
  "source": "výsledky NHL (api-web.nhle.com), spočítáno BANGERem",
  "teams": [
   {
@@ -20,17 +20,17 @@
   },
   {
    "team": "EDM",
-   "gp": 35,
+   "gp": 36,
    "w": 24,
-   "l": 7,
+   "l": 8,
    "otl": 4,
    "pts": 52,
    "rw": 18,
    "row": 22,
-   "gf": 127,
-   "ga": 93,
-   "form": "PPPVVVVVVV",
-   "ptsPct": 0.743
+   "gf": 128,
+   "ga": 97,
+   "form": "PPVVVVVVVP",
+   "ptsPct": 0.722
   },
   {
    "team": "NJD",
@@ -89,6 +89,20 @@
    "ptsPct": 0.662
   },
   {
+   "team": "FLA",
+   "gp": 34,
+   "w": 20,
+   "l": 10,
+   "otl": 4,
+   "pts": 44,
+   "rw": 17,
+   "row": 19,
+   "gf": 111,
+   "ga": 96,
+   "form": "VVPVVPVVVP",
+   "ptsPct": 0.647
+  },
+  {
    "team": "COL",
    "gp": 32,
    "w": 20,
@@ -101,20 +115,6 @@
    "ga": 87,
    "form": "VVVVVVVVPP",
    "ptsPct": 0.672
-  },
-  {
-   "team": "FLA",
-   "gp": 33,
-   "w": 20,
-   "l": 10,
-   "otl": 3,
-   "pts": 43,
-   "rw": 17,
-   "row": 19,
-   "gf": 108,
-   "ga": 93,
-   "form": "VVVPVVPVVV",
-   "ptsPct": 0.652
   },
   {
    "team": "DAL",
@@ -159,6 +159,20 @@
    "ptsPct": 0.625
   },
   {
+   "team": "MTL",
+   "gp": 35,
+   "w": 17,
+   "l": 12,
+   "otl": 6,
+   "pts": 40,
+   "rw": 12,
+   "row": 15,
+   "gf": 99,
+   "ga": 104,
+   "form": "PPPPVPPPVV",
+   "ptsPct": 0.571
+  },
+  {
    "team": "UTA",
    "gp": 34,
    "w": 18,
@@ -171,20 +185,6 @@
    "ga": 115,
    "form": "PVVPVVPPVV",
    "ptsPct": 0.574
-  },
-  {
-   "team": "MTL",
-   "gp": 34,
-   "w": 16,
-   "l": 12,
-   "otl": 6,
-   "pts": 38,
-   "rw": 11,
-   "row": 14,
-   "gf": 95,
-   "ga": 103,
-   "form": "PPPPPVPPPV",
-   "ptsPct": 0.559
   },
   {
    "team": "BOS",
@@ -341,6 +341,20 @@
    "ptsPct": 0.441
   },
   {
+   "team": "PHI",
+   "gp": 35,
+   "w": 12,
+   "l": 17,
+   "otl": 6,
+   "pts": 30,
+   "rw": 10,
+   "row": 11,
+   "gf": 91,
+   "ga": 113,
+   "form": "VPVPPPPPVV",
+   "ptsPct": 0.429
+  },
+  {
    "team": "CBJ",
    "gp": 31,
    "w": 14,
@@ -395,20 +409,6 @@
    "ga": 113,
    "form": "PVVPVPVVPV",
    "ptsPct": 0.424
-  },
-  {
-   "team": "PHI",
-   "gp": 34,
-   "w": 11,
-   "l": 17,
-   "otl": 6,
-   "pts": 28,
-   "rw": 10,
-   "row": 11,
-   "gf": 88,
-   "ga": 110,
-   "form": "VVPVPPPPPV",
-   "ptsPct": 0.412
   },
   {
    "team": "CHI",
