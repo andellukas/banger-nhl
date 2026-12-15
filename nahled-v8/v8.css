@@ -488,3 +488,6 @@ a.tb-t{-webkit-tap-highlight-color:transparent}
 [role=tabpanel] > .sek + .karta.blok-s{margin-top:12px}   /* v8-7.40 (kritik 11. kolo): Góly – dvě karty od sebe 12 px */
 /* v8-7.41 (kritik 11. kolo, bod 29): erby v tabuli Tipu dne jako v appce – na středu svých polovin, ne na krajích karty */
 .tab{grid-template-columns:1fr auto 1fr}.tab-t{display:flex;justify-content:center}
+.spark-w:has(.osa){padding-left:64px}.spark-w .osa{position:absolute;left:0;width:58px;text-align:right;font-size:13px;line-height:1;color:var(--m);transform:translateY(-50%);white-space:nowrap;pointer-events:none}   /* v8-7.43 osa grafu: popisky ve sloupci vlevo, na úrovni linek */
+.spark-w:has(.osa)+.spark-p{padding-left:64px}
+.spark-w:has(.osa){margin-top:14px}.spark-w:has(.osa) .spark{margin-top:0}   /* v8-7.43: popisky osy přesně na linkách */

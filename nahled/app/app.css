@@ -708,3 +708,8 @@ html body #hero .hero h2.hl,html body h2.hl{font-size:20px!important;font-weight
 /* app-v1.57 (kritik 12. kolo): vybraný den bez rámečku jako přepínač na webu; výběr týmu se šipkou */
 .dny-prepinac button[aria-selected=true]{border-color:transparent!important;box-shadow:none!important;outline:0}
 #mujTym{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2212%22%20height%3D%228%22%20viewBox%3D%220%200%2012%208%22%3E%3Cpath%20d%3D%22M1%201l5%205%205-5%22%20stroke%3D%22%23c9d1d9%22%20stroke-width%3D%221.8%22%20fill%3D%22none%22%2F%3E%3C%2Fsvg%3E")!important;background-size:12px 8px!important}
+.spark8:has(.spark8-0){padding-left:64px}.spark8 .spark8-0{left:0;width:58px;text-align:right;transform:translateY(-50%)!important;line-height:1;white-space:nowrap}.spark8:has(.spark8-0)+.spark8-p{padding-left:64px}   /* app-v1.58 */
+/* app-v1.58 (kritik 12. kolo, bod 29): nadpisy stejně jako web – stránka 24 (počítač 28), sekce 17 */
+html body h1.lead-h,html body #nadpis.lead-h,html body main[id] h1.lead-h,html body #v-zapasy h1.lead-h,html body #v-vysledky h1.lead-h,html body #v-ucet h1.lead-h{font-size:24px!important;font-weight:800!important;letter-spacing:-.02em!important;line-height:1.15!important}
+@media (min-width:720px){html body h1.lead-h,html body #nadpis.lead-h,html body #v-zapasy h1.lead-h,html body #v-vysledky h1.lead-h,html body #v-ucet h1.lead-h{font-size:28px!important}}
+html body .sec-h h2{font-size:17px!important;font-weight:700!important;letter-spacing:-.015em!important}
