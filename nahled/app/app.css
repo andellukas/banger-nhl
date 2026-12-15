@@ -719,3 +719,8 @@ html body .sec-h h2{font-size:17px!important;font-weight:700!important;letter-sp
 html body input[type=checkbox]{border:1.5px solid rgba(255,255,255,.4)!important;background-color:transparent!important}
 html body input[type=checkbox]:checked{background-color:var(--gold)!important;border-color:var(--gold)!important}
 @media (min-width:720px){html body #v-ucet .form{padding:20px!important;border-radius:20px!important}}
+/* app-v1.61 (verze A): týmy jako zkratka v barvě týmu, bez koleček */
+html body .ef.zk{width:auto!important;height:auto!important;filter:none!important;background:none!important;box-shadow:none!important;display:inline-block;font-weight:800;letter-spacing:-.01em;line-height:1;white-space:nowrap;font-size:15px;min-width:36px}
+html body .ef.zk.v{font-size:28px;min-width:0}
+@media (min-width:720px){html body .ef.zk.v{font-size:36px}}
+html body .tab8{column-gap:16px}
