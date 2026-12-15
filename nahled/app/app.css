@@ -679,3 +679,6 @@ html body #dny .list>article.m.m8>.rz8,html body article.m.m8>.rz8{display:grid!
 /* app-v1.49 (kritik 5. kolo): nadpis účtu se vyváženě zalamuje, zástupný text polí s kontrastem aspoň 4,5 : 1 */
 .uc-h{text-wrap:balance}
 input::placeholder{color:var(--sub);opacity:1}
+/* app-v1.50 (kritik 6. kolo – oprava chyby z app-v1.48): vybraný den byl tmavý text na tmavém poli */
+.dny-prepinac button[aria-selected=true]{background:var(--card2)!important;color:var(--text)!important}
+.dny-prepinac button[aria-selected=true] small{color:var(--sub)!important}   /* vzhled jako před v1.48 (tmavé pole, bílý text), jen bez přechodu a záře */
