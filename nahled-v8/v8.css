@@ -500,3 +500,5 @@ a.tb-t{-webkit-tap-highlight-color:transparent}
 .karta.rozdel>.kon,.karta.rozdel>:last-child{border-bottom-left-radius:var(--r);border-bottom-right-radius:var(--r)}
 .karta.rozdel>.zac{border-top-left-radius:var(--r);border-top-right-radius:var(--r)}
 .kroky-k{margin-top:12px!important;padding:0!important;border-top:0!important;background:var(--k)!important}.kroky-k .kr{padding:16px 20px!important}.kroky-k .kr+.kr::before{left:20px!important;right:20px!important}   /* v8-7.47 */
+.e.zk{filter:none!important}   /* v8-7.48: zkratky místo erbů – bez stínu kolečka, velikost prvku beze změny */
+.dup{visibility:hidden}   /* v8-7.48: zkratka už je v místě erbu – druhá se skryje, místo zůstane (nic se nepohne) */
