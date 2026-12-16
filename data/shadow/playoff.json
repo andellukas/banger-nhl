@@ -1,201 +1,201 @@
 {
  "verze": "playoff-v1.1",
- "updatedAt": "2026-12-16T04:14:48Z",
+ "updatedAt": "2026-12-16T06:00:20Z",
  "simulaci": 10000,
- "zbyvaZapasu": 800,
+ "zbyvaZapasu": 798,
  "season": 20262027,
  "metoda": "síla týmů z rozdílu skóre (stažená k průměru, s nejistotou), výhoda domácích, 23 % prodloužení",
  "tymy": {
   "BOS": {
-   "playoff": 0.793,
-   "vitezDivize": 0.137,
-   "bodyPrumer": 99.6,
+   "playoff": 0.779,
+   "vitezDivize": 0.14,
+   "bodyPrumer": 99.4,
    "divize": "Atlantická"
   },
   "BUF": {
-   "playoff": 0.335,
-   "vitezDivize": 0.013,
+   "playoff": 0.327,
+   "vitezDivize": 0.012,
    "bodyPrumer": 90.7,
    "divize": "Atlantická"
   },
   "DET": {
-   "playoff": 0.018,
+   "playoff": 0.016,
    "vitezDivize": 0.0,
    "bodyPrumer": 77.6,
    "divize": "Atlantická"
   },
   "FLA": {
-   "playoff": 0.891,
-   "vitezDivize": 0.236,
-   "bodyPrumer": 102.5,
+   "playoff": 0.881,
+   "vitezDivize": 0.229,
+   "bodyPrumer": 102.4,
    "divize": "Atlantická"
   },
   "MTL": {
-   "playoff": 0.515,
-   "vitezDivize": 0.035,
-   "bodyPrumer": 93.9,
+   "playoff": 0.499,
+   "vitezDivize": 0.032,
+   "bodyPrumer": 93.8,
    "divize": "Atlantická"
   },
   "OTT": {
-   "playoff": 0.961,
-   "vitezDivize": 0.471,
+   "playoff": 0.958,
+   "vitezDivize": 0.475,
    "bodyPrumer": 106.4,
    "divize": "Atlantická"
   },
   "TBL": {
-   "playoff": 0.742,
-   "vitezDivize": 0.106,
-   "bodyPrumer": 98.3,
+   "playoff": 0.733,
+   "vitezDivize": 0.111,
+   "bodyPrumer": 98.4,
    "divize": "Atlantická"
   },
   "TOR": {
-   "playoff": 0.05,
+   "playoff": 0.044,
    "vitezDivize": 0.001,
    "bodyPrumer": 81.6,
    "divize": "Atlantická"
   },
   "CAR": {
    "playoff": 1.0,
-   "vitezDivize": 0.895,
+   "vitezDivize": 0.898,
    "bodyPrumer": 128.3,
    "divize": "Metropolitní"
   },
   "CBJ": {
-   "playoff": 0.056,
+   "playoff": 0.054,
    "vitezDivize": 0.0,
    "bodyPrumer": 81.5,
    "divize": "Metropolitní"
   },
   "NJD": {
    "playoff": 0.998,
-   "vitezDivize": 0.104,
-   "bodyPrumer": 115.5,
+   "vitezDivize": 0.101,
+   "bodyPrumer": 115.6,
    "divize": "Metropolitní"
   },
   "NYI": {
-   "playoff": 0.444,
+   "playoff": 0.488,
    "vitezDivize": 0.0,
-   "bodyPrumer": 92.4,
+   "bodyPrumer": 93.5,
    "divize": "Metropolitní"
   },
   "NYR": {
-   "playoff": 0.392,
+   "playoff": 0.375,
    "vitezDivize": 0.0,
    "bodyPrumer": 91.4,
    "divize": "Metropolitní"
   },
   "PHI": {
-   "playoff": 0.026,
+   "playoff": 0.024,
    "vitezDivize": 0.0,
    "bodyPrumer": 79.1,
    "divize": "Metropolitní"
   },
   "PIT": {
-   "playoff": 0.053,
+   "playoff": 0.047,
    "vitezDivize": 0.0,
    "bodyPrumer": 81.2,
    "divize": "Metropolitní"
   },
   "WSH": {
-   "playoff": 0.727,
+   "playoff": 0.776,
    "vitezDivize": 0.001,
-   "bodyPrumer": 97.7,
+   "bodyPrumer": 99.2,
    "divize": "Metropolitní"
   },
   "CHI": {
-   "playoff": 0.001,
+   "playoff": 0.0,
    "vitezDivize": 0.0,
-   "bodyPrumer": 69.9,
+   "bodyPrumer": 69.7,
    "divize": "Centrální"
   },
   "COL": {
-   "playoff": 0.976,
-   "vitezDivize": 0.295,
-   "bodyPrumer": 109.9,
+   "playoff": 0.979,
+   "vitezDivize": 0.301,
+   "bodyPrumer": 109.8,
    "divize": "Centrální"
   },
   "DAL": {
-   "playoff": 0.925,
-   "vitezDivize": 0.138,
-   "bodyPrumer": 105.9,
+   "playoff": 0.899,
+   "vitezDivize": 0.106,
+   "bodyPrumer": 104.1,
    "divize": "Centrální"
   },
   "MIN": {
-   "playoff": 0.993,
-   "vitezDivize": 0.527,
-   "bodyPrumer": 113.3,
+   "playoff": 0.994,
+   "vitezDivize": 0.554,
+   "bodyPrumer": 113.4,
    "divize": "Centrální"
   },
   "NSH": {
-   "playoff": 0.716,
-   "vitezDivize": 0.022,
-   "bodyPrumer": 98.9,
+   "playoff": 0.723,
+   "vitezDivize": 0.023,
+   "bodyPrumer": 98.8,
    "divize": "Centrální"
   },
   "STL": {
-   "playoff": 0.368,
-   "vitezDivize": 0.003,
-   "bodyPrumer": 92.7,
+   "playoff": 0.378,
+   "vitezDivize": 0.004,
+   "bodyPrumer": 92.8,
    "divize": "Centrální"
   },
   "UTA": {
-   "playoff": 0.551,
-   "vitezDivize": 0.011,
-   "bodyPrumer": 95.8,
+   "playoff": 0.536,
+   "vitezDivize": 0.008,
+   "bodyPrumer": 95.4,
    "divize": "Centrální"
   },
   "WPG": {
-   "playoff": 0.37,
-   "vitezDivize": 0.003,
+   "playoff": 0.381,
+   "vitezDivize": 0.004,
    "bodyPrumer": 92.7,
    "divize": "Centrální"
   },
   "ANA": {
-   "playoff": 0.388,
+   "playoff": 0.394,
    "vitezDivize": 0.003,
-   "bodyPrumer": 88.9,
+   "bodyPrumer": 89.1,
    "divize": "Pacifická"
   },
   "CGY": {
-   "playoff": 0.029,
+   "playoff": 0.026,
    "vitezDivize": 0.0,
-   "bodyPrumer": 77.2,
+   "bodyPrumer": 77.0,
    "divize": "Pacifická"
   },
   "EDM": {
    "playoff": 0.999,
-   "vitezDivize": 0.778,
-   "bodyPrumer": 113.4,
+   "vitezDivize": 0.768,
+   "bodyPrumer": 113.3,
    "divize": "Pacifická"
   },
   "LAK": {
-   "playoff": 0.169,
+   "playoff": 0.173,
    "vitezDivize": 0.001,
    "bodyPrumer": 84.0,
    "divize": "Pacifická"
   },
   "SEA": {
-   "playoff": 0.489,
-   "vitezDivize": 0.007,
+   "playoff": 0.492,
+   "vitezDivize": 0.005,
    "bodyPrumer": 90.4,
    "divize": "Pacifická"
   },
   "SJS": {
-   "playoff": 0.054,
+   "playoff": 0.052,
    "vitezDivize": 0.0,
-   "bodyPrumer": 79.5,
+   "bodyPrumer": 79.6,
    "divize": "Pacifická"
   },
   "VAN": {
    "playoff": 0.0,
    "vitezDivize": 0.0,
-   "bodyPrumer": 55.8,
+   "bodyPrumer": 55.9,
    "divize": "Pacifická"
   },
   "VGK": {
-   "playoff": 0.975,
-   "vitezDivize": 0.21,
-   "bodyPrumer": 105.4,
+   "playoff": 0.974,
+   "vitezDivize": 0.223,
+   "bodyPrumer": 105.5,
    "divize": "Pacifická"
   }
  }

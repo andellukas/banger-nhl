@@ -1,7 +1,7 @@
 {
  "season": 20262027,
  "version": "shadow-v1.15",
- "updatedAt": "2026-12-16T04:14:48Z",
+ "updatedAt": "2026-12-16T06:00:20Z",
  "source": "výsledky NHL (api-web.nhle.com), spočítáno BANGERem",
  "teams": [
   {
@@ -118,17 +118,31 @@
   },
   {
    "team": "DAL",
-   "gp": 31,
+   "gp": 32,
    "w": 20,
-   "l": 9,
+   "l": 10,
    "otl": 2,
    "pts": 42,
    "rw": 14,
    "row": 18,
-   "gf": 97,
-   "ga": 78,
-   "form": "VVPPVVPVVV",
-   "ptsPct": 0.677
+   "gf": 98,
+   "ga": 81,
+   "form": "VPPVVPVVVP",
+   "ptsPct": 0.656
+  },
+  {
+   "team": "UTA",
+   "gp": 36,
+   "w": 19,
+   "l": 13,
+   "otl": 4,
+   "pts": 42,
+   "rw": 13,
+   "row": 17,
+   "gf": 118,
+   "ga": 120,
+   "form": "VPVVPPVVVP",
+   "ptsPct": 0.583
   },
   {
    "team": "NSH",
@@ -143,20 +157,6 @@
    "ga": 101,
    "form": "PVPVPPPVVP",
    "ptsPct": 0.603
-  },
-  {
-   "team": "UTA",
-   "gp": 35,
-   "w": 19,
-   "l": 13,
-   "otl": 3,
-   "pts": 41,
-   "rw": 13,
-   "row": 17,
-   "gf": 116,
-   "ga": 117,
-   "form": "VVPVVPPVVV",
-   "ptsPct": 0.586
   },
   {
    "team": "TBL",
@@ -243,6 +243,20 @@
    "ptsPct": 0.543
   },
   {
+   "team": "NYI",
+   "gp": 33,
+   "w": 15,
+   "l": 11,
+   "otl": 7,
+   "pts": 37,
+   "rw": 11,
+   "row": 13,
+   "gf": 93,
+   "ga": 91,
+   "form": "VPVPVPPPPV",
+   "ptsPct": 0.561
+  },
+  {
    "team": "BUF",
    "gp": 34,
    "w": 16,
@@ -257,18 +271,18 @@
    "ptsPct": 0.544
   },
   {
-   "team": "NYI",
-   "gp": 32,
-   "w": 14,
-   "l": 11,
-   "otl": 7,
-   "pts": 35,
-   "rw": 11,
-   "row": 12,
-   "gf": 90,
-   "ga": 89,
-   "form": "PVPVPVPPPP",
-   "ptsPct": 0.547
+   "team": "WSH",
+   "gp": 31,
+   "w": 18,
+   "l": 13,
+   "otl": 0,
+   "pts": 36,
+   "rw": 16,
+   "row": 18,
+   "gf": 115,
+   "ga": 103,
+   "form": "VPVVPVVVVV",
+   "ptsPct": 0.581
   },
   {
    "team": "ANA",
@@ -297,20 +311,6 @@
    "ga": 140,
    "form": "VPPPVPVPVV",
    "ptsPct": 0.473
-  },
-  {
-   "team": "WSH",
-   "gp": 30,
-   "w": 17,
-   "l": 13,
-   "otl": 0,
-   "pts": 34,
-   "rw": 15,
-   "row": 17,
-   "gf": 112,
-   "ga": 102,
-   "form": "PVPVVPVVVV",
-   "ptsPct": 0.567
   },
   {
    "team": "SEA",
