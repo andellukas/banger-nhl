@@ -70,15 +70,15 @@ gameId,gameDate,start,home,away,predictedAt,version,tip,sha,homeShort,awayShort,
 2026020542,2026-12-15,2026-12-16T01:00:00Z,STL,WPG,2026-12-16T00:57:47+00:00,shadow-v1.15,,a844ee69aae6fe11,St. Louis,Winnipeg,0.5476,0.5108,1.87,1.952,1,2,0,,vic_5_5,0.5782,3,0,/zapas/2026-12-15-winnipeg-st-louis.html
 2026020545,2026-12-15,2026-12-16T02:00:00Z,UTA,NYI,2026-12-16T01:43:08+00:00,shadow-v1.15,,89643e19e55ca2ed,Utah,NY Islanders,0.5433,0.5108,1.87,1.952,2,3,0,,vic_5_5,0.5383,5,0,/zapas/2026-12-15-ny-islanders-utah.html
 2026020546,2026-12-15,2026-12-16T02:30:00Z,DAL,WSH,2026-12-16T02:28:43+00:00,shadow-v1.15,,d82e7d9a106e8f94,Dallas,Washington,0.492,0.5174,1.847,1.98,1,3,0,,mene_5_5,0.5553,4,1,/zapas/2026-12-15-washington-dallas.html
-2026020547,2026-12-16,2026-12-17T00:30:00Z,PHI,NYR,2026-12-16T08:00:43+00:00,shadow-v1.15,home,98efb94ae1dc03a5,Philadelphia,NY Rangers,0.631,0.5721,1.676,2.24,,,,,,,,,/zapas/2026-12-16-ny-rangers-philadelphia.html
-2026020549,2026-12-16,2026-12-17T02:00:00Z,ANA,VAN,2026-12-16T08:00:43+00:00,shadow-v1.15,,97240ff2706c6286,Anaheim,Vancouver,0.7139,0.6958,1.377,3.15,,,,,,,,,/zapas/2026-12-16-vancouver-anaheim.html
-2026020548,2026-12-16,2026-12-17T02:00:00Z,COL,NYI,2026-12-16T08:00:43+00:00,shadow-v1.15,,0920b31ab795d667,Colorado,NY Islanders,0.6978,0.6958,1.377,3.15,,,,,,,,,/zapas/2026-12-16-ny-islanders-colorado.html
-2026020550,2026-12-16,2026-12-17T03:00:00Z,VGK,SJS,2026-12-16T08:00:43+00:00,shadow-v1.15,,a4aee331ba3c6fec,Vegas,San Jose,0.6666,0.669,1.435,2.9,,,,,,,,,/zapas/2026-12-16-san-jose-vegas.html
-2026020551,2026-12-17,2026-12-18T00:00:00Z,BOS,STL,2026-12-16T06:00:20+00:00,shadow-v1.15,,1139249e78ea1482,Boston,St. Louis,0.5098,,,,,,,,,,,,/zapas/2026-12-17-st-louis-boston.html
-2026020556,2026-12-17,2026-12-18T00:00:00Z,CBJ,SEA,2026-12-16T06:00:20+00:00,shadow-v1.15,,632dee0c97cc8fc6,Columbus,Seattle,0.6127,,,,,,,,,,,,/zapas/2026-12-17-seattle-columbus.html
-2026020554,2026-12-17,2026-12-18T00:00:00Z,PIT,LAK,2026-12-16T06:00:20+00:00,shadow-v1.15,,9b873228dd8d28c7,Pittsburgh,Los Angeles,0.5236,,,,,,,,,,,,/zapas/2026-12-17-los-angeles-pittsburgh.html
-2026020552,2026-12-17,2026-12-18T00:00:00Z,TBL,CGY,2026-12-16T06:00:20+00:00,shadow-v1.15,,edb398dff957ae27,Tampa Bay,Calgary,0.6641,,,,,,,,,,,,/zapas/2026-12-17-calgary-tampa-bay.html
-2026020555,2026-12-17,2026-12-18T00:00:00Z,WSH,DET,2026-12-16T06:00:20+00:00,shadow-v1.15,,0f389e61971732f4,Washington,Detroit,0.7144,,,,,,,,,,,,/zapas/2026-12-17-detroit-washington.html
-2026020553,2026-12-17,2026-12-18T00:30:00Z,NJD,TOR,2026-12-16T06:00:20+00:00,shadow-v1.15,,b2c6af50bd381742,New Jersey,Toronto,0.663,,,,,,,,,,,,/zapas/2026-12-17-toronto-new-jersey.html
-2026020557,2026-12-17,2026-12-18T01:00:00Z,EDM,DAL,2026-12-16T06:00:20+00:00,shadow-v1.15,,5a70d3e6aee35b60,Edmonton,Dallas,0.4777,,,,,,,,,,,,/zapas/2026-12-17-dallas-edmonton.html
-2026020558,2026-12-17,2026-12-18T02:00:00Z,UTA,CAR,2026-12-16T06:00:20+00:00,shadow-v1.15,,46e1b8a7b0eca05c,Utah,Carolina,0.3307,,,,,,,,,,,,/zapas/2026-12-17-carolina-utah.html
+2026020547,2026-12-16,2026-12-17T00:30:00Z,PHI,NYR,2026-12-17T00:08:09+00:00,shadow-v1.15,,4c1432daeca40f37,Philadelphia,NY Rangers,0.6213,0.583,1.645,2.3,,,,,,,,,/zapas/2026-12-16-ny-rangers-philadelphia.html
+2026020549,2026-12-16,2026-12-17T02:00:00Z,ANA,VAN,2026-12-17T01:54:26+00:00,shadow-v1.15,,4e83d637e63fd891,Anaheim,Vancouver,0.719,0.6806,1.408,3.0,,,,,,,,,/zapas/2026-12-16-vancouver-anaheim.html
+2026020548,2026-12-16,2026-12-17T02:00:00Z,COL,NYI,2026-12-17T01:39:14+00:00,shadow-v1.15,,5c315d300f757068,Colorado,NY Islanders,0.6961,0.705,1.36,3.25,,,,,,,,,/zapas/2026-12-16-ny-islanders-colorado.html
+2026020550,2026-12-16,2026-12-17T03:00:00Z,VGK,SJS,2026-12-17T02:55:05+00:00,shadow-v1.15,,e572ac39f6db1939,Vegas,San Jose,0.6567,0.6854,1.4,3.05,,,,,,,,,/zapas/2026-12-16-san-jose-vegas.html
+2026020551,2026-12-17,2026-12-18T00:00:00Z,BOS,STL,2026-12-17T03:10:17+00:00,shadow-v1.15,,b3437f1595986244,Boston,St. Louis,0.5098,0.5427,1.769,2.1,,,,,,,,,/zapas/2026-12-17-st-louis-boston.html
+2026020556,2026-12-17,2026-12-18T00:00:00Z,CBJ,SEA,2026-12-17T03:10:17+00:00,shadow-v1.15,,11cf59d3cdd8e9da,Columbus,Seattle,0.6127,0.6038,1.588,2.42,,,,,,,,,/zapas/2026-12-17-seattle-columbus.html
+2026020554,2026-12-17,2026-12-18T00:00:00Z,PIT,LAK,2026-12-17T03:10:17+00:00,shadow-v1.15,,83f6dad137bd16aa,Pittsburgh,Los Angeles,0.5236,0.5261,1.82,2.02,,,,,,,,,/zapas/2026-12-17-los-angeles-pittsburgh.html
+2026020552,2026-12-17,2026-12-18T00:00:00Z,TBL,CGY,2026-12-17T03:10:17+00:00,shadow-v1.15,,b3d3d552d5a400a9,Tampa Bay,Calgary,0.6641,0.6636,1.444,2.85,,,,,,,,,/zapas/2026-12-17-calgary-tampa-bay.html
+2026020555,2026-12-17,2026-12-18T00:00:00Z,WSH,DET,2026-12-17T03:10:17+00:00,shadow-v1.15,home,70117ecb54ad129f,Washington,Detroit,0.7144,0.6369,1.505,2.64,,,,,,,,,/zapas/2026-12-17-detroit-washington.html
+2026020553,2026-12-17,2026-12-18T00:30:00Z,NJD,TOR,2026-12-17T03:10:17+00:00,shadow-v1.15,,86fde558f8032679,New Jersey,Toronto,0.6458,0.669,1.435,2.9,,,,,,,,,/zapas/2026-12-17-toronto-new-jersey.html
+2026020557,2026-12-17,2026-12-18T01:00:00Z,EDM,DAL,2026-12-17T03:10:17+00:00,shadow-v1.15,,7af28c7ba070ae77,Edmonton,Dallas,0.4777,0.5,1.909,1.909,,,,,,,,,/zapas/2026-12-17-dallas-edmonton.html
+2026020558,2026-12-17,2026-12-18T02:00:00Z,UTA,CAR,2026-12-17T03:10:17+00:00,shadow-v1.15,,f8776d8bbc539a22,Utah,Carolina,0.3307,0.3691,2.6,1.521,,,,,,,,,/zapas/2026-12-17-carolina-utah.html

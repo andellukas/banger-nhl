@@ -720,3 +720,207 @@ html body input[type=checkbox]{border:1.5px solid rgba(255,255,255,.4)!important
 html body input[type=checkbox]:checked{background-color:var(--gold)!important;border-color:var(--gold)!important}
 @media (min-width:720px){html body #v-ucet .form{padding:20px!important;border-radius:20px!important}}
 html body .ef.zk{filter:none!important;box-shadow:none!important;background:none!important}   /* app-v1.65: zkratka místo erbu, velikost prvku beze změny */
+
+/* app-v1.66 (Lukáš 16. 12. 14:51: „všude jednoplochové, profesionální aplikace“) – stejně jako web v8-8.0: na mobilu je krabice jen hlavní karta
+   (Tip dne, první velké číslo Výsledků). Seznamy a další karty pod ní jsou ploché: bez pozadí, lícují s okrajem, řádky dělí linka. Účet se nemění (placení). */
+@media (max-width:719px){
+  :is(#dny .list,#vcera .vcera,#vcera .list,#vys-obsah .skup,.skup,.gar8,.hk8.zive8,.vt8):not(#v-ucet *){background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding-left:0!important;padding-right:0!important;border-top:1px solid var(--line)!important;border-bottom:1px solid var(--line)!important}
+  :is(.skup>.r,.list .m8>*,.list .m8):not(#v-ucet *){padding-left:0!important;padding-right:0!important}
+  .vt8:not(#v-ucet *){margin-top:16px}
+}
+
+/* app-v1.68 (kritik 13. kolo: web a appka stejně – bod 29) */
+.logo{font-size:17px!important;letter-spacing:.06em!important;font-stretch:100%!important}.logo span{font-size:13px!important}
+.skup .r .v b{font-size:16px!important;font-weight:700!important}   /* částky v řádcích dnů jako web (15–16), ne 20/800 */
+.gar8-m{color:var(--sub)!important}   /* text jako web (body/sub), jen částka barevně */
+.spark8{margin-right:6px}.spark8-k{right:-4.5px}   /* app-v1.68 (6.5): 3 linky osy jako web, koncový bod se neusekne o hranu */
+
+/* app-v1.69 (kritik 14. kolo) – jako web v8-8.3 */
+#dny .list>.m.s-tipem{box-shadow:inset 3px 0 0 var(--tip)!important;padding-left:12px!important}   /* zelený proužek u tipu jako web (bod 29) */
+.hk8.zive8 .hk8-v{font-size:20px!important}   /* jedno hlavní číslo na obrazovce */
+.gar8 h3{font-size:17px!important;font-weight:700!important;letter-spacing:-.015em}
+#hero .hero{padding-left:20px!important;padding-right:20px!important}   /* app-v1.71: vnitřní okraj karty jako web (20) */
+@media (max-width:719px){ .hk8+.gar8{border-top:0!important} }   /* app-v1.72: pod hlavní kartou žádná další linka (jako web) */
+/* app-v1.73 (kritik 18. kolo): nižší přepínač dnů (dva krátké řádky), ať se pod něj na 360 vejde celý řádek zápasu */
+@media (max-width:719px){
+  .dny-prepinac button{min-height:44px!important;line-height:1.15!important;padding:3px 4px!important}
+  .dny-prepinac button small{font-size:13px!important}
+}
+/* app-v1.74 (kritik 20. kolo) */
+.ef.zk:not(.v){width:40px!important}   /* malá zkratka od levé hrany v pevném sloupci – nic nepřetéká přes okraj (WSH) */
+.spark8 svg{height:96px!important}   /* graf jako web (6.5) */
+@media (max-width:719px){ #vys-obsah .gar8{border-top:0!important} }
+@media (max-width:719px){ .goly:not(#v-ucet *){background:none!important;border:0!important;border-radius:0!important;padding-left:0!important;padding-right:0!important;border-top:1px solid var(--line)!important} }   /* app-v1.76: Kdo dá gól plochý jako na webu – krabice jen hlavní karta */
+/* app-v1.78 (kritik 25. kolo): řádek zápasu jako web – bez prázdného místa po erbu, od kraje ke kraji */
+.rz8 .ef.zk:not(:has(text)){display:none!important}
+@media (max-width:719px){ #dny .rz8{padding:0!important} #dny .list>.m.s-tipem .rz8{padding-left:12px!important} .gar8{border-top:0!important} }
+/* app-v1.80 (kritik 27. kolo) */
+@media (max-width:719px){ #nabidka.offer{background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding-left:0!important;padding-right:0!important;border-top:1px solid var(--line)!important} }   /* Kdo dá gól plochý jako na webu */
+.tik-pata{border-top-style:solid!important}
+/* app-v1.81 (kritik 28. kolo) */
+body #v-vysledky #vys-obsah .gar8{border-top:0!important}
+#hero .hero .hl{line-height:1.2!important}
+/* app-v1.82 (kritik 29. kolo) */
+#hero .hero .hl{margin-bottom:4px!important}   /* titulek a podtitulek u sebe i na 412 a počítači */
+@media (max-width:719px){ .wrap{padding-left:16px!important;padding-right:16px!important} }   /* app-v1.83: okraj jako web (16) */
+@media (max-width:719px){ .vys-web{background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding-left:0!important;padding-right:0!important;border-top:1px solid var(--line)!important;border-bottom:1px solid var(--line)!important} }   /* app-v1.85: plochý řádek jako ostatní */
+/* app-v1.86 (kritik 36. kolo) */
+@media (max-width:719px){
+  #dny .list>.m.s-tipem{box-shadow:none!important}
+  #dny .list>.m.s-tipem .rz8{padding-left:0!important;position:relative}
+  #dny .list>.m.s-tipem .rz8::after{content:"";position:absolute;left:-10px;top:14px;bottom:14px;width:3px;border-radius:2px;background:var(--tip)}
+}
+@media (min-width:720px){ #dny .rz8{padding:0 20px!important} }
+@media (max-width:719px){ #dny .list{overflow:visible!important} }
+/* app-v1.87 (kritik 40. kolo): hláška o zpoždění dat bez zlaté a bez krabice – plochý řádek */
+.vypadek{background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:12px 0!important;border-top:1px solid var(--line)!important;border-bottom:1px solid var(--line)!important;color:var(--sub)!important}
+.vypadek b{color:var(--text)!important}
+@media (min-width:720px){ #v-zapasy{padding-top:24px!important} #v-zapasy .dva-sl{margin-top:0!important} }   /* app-v1.88 (kritik 41. kolo): na počítači nadpis Tipů ve stejné výšce jako na ostatních záložkách */
+@media (min-width:720px){ .hk8 + .gar8{margin-top:48px!important} }   /* app-v1.89: mezera jako na webu */
+/* app-v1.91 (kritik 44. kolo) */
+.skup>.r+.r::before{background:var(--line)!important}   /* neutrální linka v8 místo staré modré */
+@media (min-width:720px){ .vt8,.vcera.tiket,.vys-web{border:0!important;background:var(--card)!important;padding-left:20px!important;padding-right:20px!important} }   /* jeden styl panelu: plná plocha, bez obrysu, odsazení 20 */
+#poctive .lnk::after{content:"›";margin-left:6px}
+/* app-v1.92 (kritik 45. kolo) */
+.skup>.r .h b{margin-left:4px;color:var(--sub);font-weight:700}   /* skóre jako web */
+.vys-web::after{content:""!important;width:7px;height:7px;flex:none;border-right:2px solid var(--mute);border-top:2px solid var(--mute);transform:rotate(45deg);margin-left:8px;font-size:0}
+#poctive .lnk::after,.vcera a.lnk::after{content:""!important;display:inline-block;width:6px;height:6px;border-right:2px solid currentColor;border-top:2px solid currentColor;transform:rotate(45deg);margin-left:6px}
+@media (min-width:720px){ #nabidka .btn-gold{width:auto!important;align-self:flex-start;padding:0 28px!important} .hk8 + .gar-s{margin-top:48px!important} }
+.gar-s .gar8{margin-top:12px}
+@media (max-width:719px){ .gar-s .gar8{padding:12px 0 0!important} }
+/* app-v1.93 (kritik 46. kolo) */
+.tik-pata{border-top-color:var(--line)!important}   /* neutrální linka */
+#nabidka .pozn.gar{margin-top:8px!important}
+body #v-vysledky #vys-obsah .gar-s .gar8,body .gar-s .gar8{border-top:1px solid var(--line)!important}   /* linka pod nadpisem jako web */
+@media (min-width:720px){ .tab8{max-width:360px!important;margin-left:auto!important;margin-right:auto!important} #loginForm{max-width:440px} }
+.tabs2{background:var(--card2)!important}
+.skup>a.r{padding-top:8px!important;padding-bottom:8px!important;min-height:60px!important}   /* app-v1.93: řádek výsledku 60 px jako web */
+.tabs2 button.on{background:#2b2e33!important}   /* app-v1.93: v kartě: dráha surface2, vybraná část o stupeň světlejší (6.9) */
+/* app-v1.94 (kritik 47. kolo) */
+.skup>a.r,.vt8{column-gap:12px!important;gap:12px!important}
+.sec-h.den h2{font-size:15px!important;font-weight:600!important;letter-spacing:-.01em!important}
+.hero .why.druh8,.hero .why{font-size:13px!important}
+#nabidka>p:first-child{font-size:15px!important;color:var(--sub)!important}
+#nabidka #hlavniPozn{color:var(--sub)!important;margin-top:8px!important}
+.gar-s .gar8{padding-bottom:16px!important}
+@media (min-width:720px){ .gar-s + .sec-h,.gar-s + *{margin-top:48px!important} #loginForm{margin-left:auto!important;margin-right:auto!important} }
+.gar-box b{font-size:14px!important;font-weight:500}
+@media (min-width:720px){ #v-ucet h1,#v-ucet .lead-h{max-width:440px;margin-left:auto!important;margin-right:auto!important} }   /* app-v1.94: nadpis Účtu nad kartou ve stejném úzkém sloupci */
+/* app-v1.95 (kritik 48. kolo) */
+.vcera a.lnk::after,#poctive .lnk::after,.vys-web::after{box-sizing:border-box}
+.skup>a.r .t .h{font-size:15px;line-height:20px}.skup>a.r .t .s{font-size:14px;line-height:20px}
+.skup>a.r .v{display:flex;flex-direction:column;align-items:flex-end;justify-content:center}.skup>a.r .v b{font-size:15px;line-height:20px}.skup>a.r .v small{font-size:14px;line-height:20px;margin:0!important}
+.skup>a.r .t{display:flex;flex-direction:column;justify-content:center;gap:0!important;row-gap:0!important}
+@media (min-width:720px){ .skup>.r+.r::before{right:16px!important} #loginForm .btn-gold{width:auto!important;align-self:flex-start;padding:0 28px!important} }
+/* app-v1.96 (kritik 49. kolo) */
+.lead-p{font-size:14px!important;margin-top:2px!important}   /* podtitulek stránky jako web: 14 px, těsně pod nadpisem */
+.lead-p + *{margin-top:14px!important}
+#nabidka #hlavniPozn{margin-bottom:0!important}
+#poctive .lnk{font-size:15px!important;font-weight:600}
+@media (min-width:720px){
+  #dny .list>.m.m8{border-top:0!important}
+  #dny .list>.m.m8+.m.m8{background:linear-gradient(var(--line),var(--line)) 16px 0/calc(100% - 32px) 1px no-repeat!important}   /* čáry mezi zápasy odsazené 16 jako web */
+  #vys-obsah .sec-h.den,.sec-h.den{margin-top:40px!important}   /* mezera mezi dny jako web */
+  #loginForm,#v-ucet h1,#v-ucet .lead-h{margin-left:0!important;margin-right:auto!important}   /* úzký sloupec od levé hrany loga */
+}
+/* app-v1.97 (kritik 50. kolo) */
+@media (min-width:720px){
+  #dny .list>.m.m8+.m.m8{background:linear-gradient(var(--line),var(--line)) 20px 0/calc(100% - 40px) 1px no-repeat!important}
+  .skup>.r+.r::before{right:20px!important}
+  .skup>.r.st8+.r.st8::before,.skup>.r.st8::before{left:20px!important}
+  .gar-s .gar8{border-top:0!important}
+  #loginForm{max-width:none!important}#loginForm>*:not(.btn-gold){max-width:440px}
+}
+.skup>.r.st8+.r.st8::before,.skup>.r.st8::before{left:0!important}
+@media (min-width:720px){ .skup>.r.st8+.r.st8::before,.skup>.r.st8::before{left:20px!important} }
+.vcera ol>li{border-bottom:0!important;position:relative}.vcera ol>li::after{content:"";position:absolute;left:80px;right:0;bottom:0;height:1px;background:var(--line)}   /* čára od jména */
+#dny .rz8 b.tp small{color:var(--mute)!important}   /* „%“ šedé jako web */
+#poctive .text p{font-size:14px!important;color:var(--sub)!important}
+.muj-tym .sec-h,#poctive .sec-h{border-bottom:1px solid var(--line);padding-bottom:10px}.muj-tym .sec-h+*,#poctive .sec-h+*{margin-top:12px!important}
+#poctive{margin-top:48px!important}
+/* app-v1.98 (kritik 51. kolo) */
+.vypadek + .vt8{border-top:0!important}   /* žádná dvojitá čára */
+@media (min-width:720px){
+  .muj-tym,#poctive{background:var(--card);border-radius:16px;padding:16px 20px 20px}.muj-tym .sec-h,#poctive .sec-h{border-bottom:0!important;padding-bottom:0}   /* i tyto sekce v panelu jako na webu */
+  .skup>.r.s-tipem+.r::before,.skup>.r+.r.s-tipem::before{left:72px!important}
+  #loginForm{max-width:520px!important}#loginForm>*:not(.btn-gold){max-width:none!important}#loginForm .btn-gold{width:100%!important;align-self:stretch;padding:0!important}
+}
+.sec-h + .hk8.zive8{margin-top:0!important}
+@media (max-width:719px){ .sec-h + .hk8.zive8{padding-top:12px!important} }
+@media (min-width:720px){ body #v-vysledky #vys-obsah .gar-s .gar8,body .gar-s .gar8{border-top:0!important} }   /* app-v1.98: na počítači je záruka panel, bez čáry nahoře */
+/* app-v1.99 (kritik 52. kolo) */
+.vypadek:has(+ .vt8){border-bottom:0!important}   /* jedna čára pod hláškou */
+@media (min-width:720px){
+  .muj-tym,#poctive{background:none!important;border-radius:0!important;padding:0!important}   /* nadpis nad panelem jako ostatní sekce (ruší app-v1.98) */
+  .muj-tym .mt-in,#poctive .text{background:var(--card);border-radius:16px;padding:20px;margin-top:12px!important}
+  .muj-tym .mt-in .muj-tym-l{margin-top:0}#poctive .text p:last-child{margin-bottom:0}
+  .sec-h .meta{margin-right:20px}   /* údaje v hlavičce končí na hraně obsahu panelu */
+  .skup + .sec-h:not(.den){margin-top:48px!important}
+}
+/* app-v2.00 (kritik 53. kolo) */
+@media (min-width:720px){ #poctive .text{max-width:none!important;width:100%;box-sizing:border-box} }   /* panel na plnou šířku sloupce */
+.proc8::after{transform:rotate(45deg) scale(.66)!important}   /* šipka „Proč“ vizuálně 6 px jako web, šířka odkazu beze změny */
+/* app-v2.01 (kritik 54. kolo) */
+.tipst.ko{color:var(--red)!important}.tipst.ok{color:var(--tip)!important}   /* tip ✗ červeně souměrně se zeleným tip ✓ */
+.skup .vv.ok{color:var(--tip)!important}.skup .vv.ko{color:var(--red)!important}
+@media (min-width:720px){ .dny-prepinac,#prepinac{margin-top:48px!important} #dny > .sec:first-child,#dny .sec-h{margin-top:16px!important} }   /* přepínač dnů blíž seznamu než kartě */
+/* app-v2.02 (kritik 55. kolo) */
+.spark8 .spark8-0{text-align:left!important}
+.spark8-k{width:14px!important;height:14px!important;margin-top:-7px!important;right:-7px!important}
+.chev8,.vt8 .chev8,.st8 .chev8{box-sizing:border-box!important;width:7px!important;height:7px!important}   /* šipky stejně tenké jako web */
+body .bok #poctive{margin-top:32px!important}
+@media (min-width:720px){ body #prepinac.dny-prepinac{margin-top:48px!important} body #dny .sec-h{display:none!important} body #dny > .sec{margin-top:12px!important} body .bok #poctive{margin-top:48px!important} }   /* přepínač dnů = nadpis seznamu jako na mobilu (6.9) */
+/* app-v2.03 (kritik 56. kolo) */
+#dny .rz8 .a > span:not(.ef),#dny .rz8 .h > span:not(.ef){display:inline-block;width:34px;flex:none}#dny .rz8 .h > span:not(.ef){text-align:right}   /* pevný sloupec zkratky jako web – procenta pod sebou */
+.skup + .vys-web{border-top:0!important}
+@media (min-width:720px){
+  #dny .list>.m.s-tipem{box-shadow:none!important}
+  #dny .list>.m.s-tipem .rz8{position:relative}#dny .list>.m.s-tipem .rz8::after{content:"";position:absolute;left:0!important;top:12px;bottom:12px;width:3px;border-radius:0 3px 3px 0;background:var(--tip)}
+}
+/* app-v2.04 (kritik 57. kolo) */
+.hero .kdy.kdy8{font-size:13px!important;font-weight:600!important;color:var(--sub)!important}.hero .hl{letter-spacing:-.4px!important}   /* popisek a titulek karty přesně jako web */
+.vypadek{font-size:14px!important}
+@media (max-width:719px){ .muj-tym .mt-in,#poctive .text{border-bottom:1px solid var(--line);padding-bottom:16px} body .bok #poctive{margin-top:40px!important} }   /* sekce uzavřené čarou jako Včera, stejná mezera před nadpisem */
+.vys-web{border-top:0!important}
+@media (min-width:720px){ #vys-obsah .vys-web{margin-top:0!important;border-top:1px solid var(--line)!important;border-radius:0 0 16px 16px!important} #vys-obsah .vys-web ~ *{margin-top:48px} }
+label.souhlas{align-items:flex-start!important}label.souhlas input{margin-top:0}   /* políčko u prvního řádku textu */
+@media (min-width:720px){ body #v-vysledky .vys-web{margin-top:0!important;border-top:0!important;border-radius:0 0 16px 16px!important;background:linear-gradient(var(--line),var(--line)) 20px 0/calc(100% - 40px) 1px no-repeat,var(--card)!important} body #v-vysledky div:has(+ .vys-web) .skup:last-child,body #v-vysledky div:has(+ .vys-web) > :last-child{border-bottom-left-radius:0!important;border-bottom-right-radius:0!important} }   /* app-v2.04: „Celé výsledky po týdnech“ jako poslední řádek panelu Statistik */
+/* app-v2.05 (kritik 58. kolo) */
+.hero .kdy.kdy8 *:not(a):not(.proc8){font-weight:600!important;color:inherit!important}.hero .hl{letter-spacing:-.02em!important}   /* popisek jednou tloušťkou, titulek prostrkaný jako web */
+/* app-v2.06 (kritik 60. kolo) */
+#nabidka>p:first-child{font-size:14px!important;color:var(--sub)!important}@media (min-width:720px){ #nabidka>p:first-child{font-size:15px!important} }
+@media (max-width:719px){ body #v-vysledky .vys-web{margin-top:0!important;padding-top:0!important;padding-bottom:0!important;min-height:52px!important;display:flex!important;align-items:center!important} }
+.legenda{margin-top:16px!important}
+/* app-v2.07 (kritik 61. kolo) */
+#hero > .hero{padding-top:24px!important}@media (min-width:720px){ #hero > .hero{padding-top:24px!important} #hero{margin-top:16px!important} }   /* karta Tipu dne s okrajem jako web */
+body #v-vysledky .vys-web{min-height:60px!important}   /* stejná výška jako ostatní řádky seznamu */
+.btn-gold,#loginForm .btn-gold{border-radius:14px!important}   /* zlaté tlačítko všude stejný tvar (v8 SYSTEM.md) */
+/* app-v2.08 (kritik 62. kolo): karta Tipu dne a řádek výsledku přesně podle webu (naměřené hodnoty v8) */
+#hero .hero .kdy.kdy8{line-height:18.85px!important}
+#hero .hero .hl{line-height:1.1!important}
+#hero .hero .why{margin-top:4px!important;line-height:17.55px!important}
+#hero .hero .tab8{margin-top:20px!important}
+#hero .hero .kurz8{margin-top:18px!important;padding-top:16px!important}
+#nabidka>p:first-child{margin-bottom:0!important}#nabidka .btn-gold{margin-top:16px!important}
+.skup>a.r .t .h{font-size:14px!important;font-weight:600!important;line-height:20.3px!important}.skup>a.r .t .s{font-size:13px!important;font-weight:500!important;line-height:18.85px!important;margin-top:1px!important}
+@media (min-width:720px){ #v-vysledky .hk8{padding-top:24px!important} } .hk8 > .kdy{line-height:18.85px!important}   /* app-v2.08: souhrnná karta s okrajem jako web */
+/* app-v2.09 (kritik 63. kolo) */
+.vcera,.vcera *{border-color:var(--line)!important}   /* žádná stará modrá čára v bloku Včera */
+/* app-v2.10 (kritik 64. kolo): stejné hodnoty jako web */
+@media (max-width:719px){ #hero .hero .tab8 b.tp{font-size:34px!important;letter-spacing:-.04em!important} #hero .hero .tab8 .ef.zk.v{width:44px!important;height:44px!important} }   /* číslo šance a zkratky na mobilu jako web (roste až od 720) */
+.skup>a.r .v b{font-size:15px!important;font-weight:800!important;letter-spacing:-.01em!important}   /* částky jako web */
+.vys-web::after{transform:rotate(45deg)!important}
+/* app-v2.11 (kritik 65. kolo) */
+@media (min-width:720px){ #v-vysledky .hk8.zive8{padding-top:28px!important;padding-bottom:28px!important} }
+/* app-v2.12 (kritik 66. kolo) */
+#vys-obsah .sec-h.den,.sec-h.den{margin-top:24px!important}@media (min-width:720px){ #vys-obsah .sec-h.den,.sec-h.den{margin-top:28px!important} }
+/* app-v2.13 (kritik 67. kolo) */
+html body .vcera.tiket .vc-h{border-bottom:1px solid var(--line)!important}   /* neutrální čára pod „Tipy 2 ze 3“ */
+.vcera ol>li:last-child::after{left:0!important}   /* poslední řádek skupiny uzavírá čára od hrany obsahu */
+/* app-v2.14 (kritik 68. kolo) */
+#nabidka>p:first-child{margin-top:0!important}@media (max-width:719px){ #nabidka.offer{padding-top:12px!important} }   /* nadpis → obsah jako ostatní sekce */
+/* app-v2.15 (kritik 69. kolo) */
+@media (max-width:719px){ #poctive .text{padding-bottom:4px!important} }@media (min-width:720px){ #poctive .text{padding-bottom:8px!important} }   /* klikací plocha odkazu se nesčítá s okrajem sekce */
+body #v-vysledky .vys-web>span{font-size:15px!important;font-weight:600!important}   /* stejné písmo jako ostatní řádky seznamu */
+/* app-v2.16 (kritik 70. kolo) */
+@media (max-width:719px){ .skup>.r+.r::before{left:52px!important} .skup>.r.st8+.r.st8::before{left:0!important} }

@@ -1,13 +1,13 @@
 {
  "model": "CORE 4.3 SE v2.5",
- "vytvoreno": "2026-12-16T11:18:39Z",
- "tipDne": 2026020547,
+ "vytvoreno": "2026-12-17T03:44:38Z",
+ "tipDne": 2026020549,
  "tipyZamcene": false,
- "tipDneDruh": "model",
- "tipDneTym": "PHI",
- "tipDneOd": 1.59,
- "tipDneKurz": 1.676,
- "aktualizace": "2026-12-16T08:00:43Z",
+ "tipDneDruh": "kurz",
+ "tipDneTym": "ANA",
+ "tipDneOd": 1.4,
+ "tipDneKurz": 1.408,
+ "aktualizace": "2026-12-17T03:10:17Z",
  "zapasy": [
   {
    "gameId": 2026020547,
@@ -15,16 +15,16 @@
    "start": "2026-12-17T00:30:00Z",
    "home": "PHI",
    "away": "NYR",
-   "predictedAt": "2026-12-16T08:00:43+00:00",
+   "predictedAt": "2026-12-17T00:08:09+00:00",
    "version": "shadow-v1.15",
-   "tip": "home",
-   "sha": "98efb94ae1dc03a5",
+   "tip": null,
+   "sha": "4c1432daeca40f37",
    "homeShort": "Philadelphia",
    "awayShort": "NY Rangers",
-   "pHome": 0.631,
-   "marketPHome": 0.5721,
-   "decHome": 1.676,
-   "decAway": 2.24,
+   "pHome": 0.6213,
+   "marketPHome": 0.583,
+   "decHome": 1.645,
+   "decAway": 2.3,
    "homeScore": null,
    "awayScore": null,
    "homeWin": null,
@@ -38,42 +38,30 @@
    "awayName": "New York Rangers",
    "slug": "2026-12-16-ny-rangers-philadelphia",
    "hasGoals": true,
-   "cas": "v noci 1:30",
+   "cas": "Hraje se",
    "kdy": "v noci na čtvrtek 1:30",
    "fav": "PHI",
    "favShort": "Philadelphia",
-   "favP": 0.631,
-   "vyplatiOd": 1.59,
-   "edge": 0.0574,
+   "favP": 0.6213,
+   "vyplatiOd": 1.61,
+   "edge": null,
    "cesi": [],
    "brankari": {
     "PHI": {
      "jmeno": "Joseph Woll",
-     "stav": "projected",
+     "stav": "confirmed",
      "cech": null
     },
     "NYR": {
-     "jmeno": "Joonas Korpisalo",
-     "stav": "posledni zapas",
+     "jmeno": "Dylan Garand",
+     "stav": "confirmed",
      "cech": null
     }
    },
    "tipZamceny": false,
-   "gkAlt": {
-    "PHI": [
-     "Vladar",
-     0.6267
-    ],
-    "NYR": [
-     "Shesterkin",
-     0.3863
-    ]
-   },
-   "gkNepotvrzen": [
-    "NYR",
-    "PHI"
-   ],
-   "tipDrive": null
+   "gkAlt": {},
+   "gkNepotvrzen": [],
+   "tipDrive": "PHI"
   },
   {
    "gameId": 2026020549,
@@ -81,16 +69,16 @@
    "start": "2026-12-17T02:00:00Z",
    "home": "ANA",
    "away": "VAN",
-   "predictedAt": "2026-12-16T08:00:43+00:00",
+   "predictedAt": "2026-12-17T01:54:26+00:00",
    "version": "shadow-v1.15",
    "tip": null,
-   "sha": "97240ff2706c6286",
+   "sha": "4e83d637e63fd891",
    "homeShort": "Anaheim",
    "awayShort": "Vancouver",
-   "pHome": 0.7139,
-   "marketPHome": 0.6958,
-   "decHome": 1.377,
-   "decAway": 3.15,
+   "pHome": 0.719,
+   "marketPHome": 0.6806,
+   "decHome": 1.408,
+   "decAway": 3.0,
    "homeScore": null,
    "awayScore": null,
    "homeWin": null,
@@ -104,12 +92,12 @@
    "awayName": "Vancouver Canucks",
    "slug": "2026-12-16-vancouver-anaheim",
    "hasGoals": true,
-   "cas": "v noci 3:00",
+   "cas": "Hraje se",
    "kdy": "v noci na čtvrtek 3:00",
    "fav": "ANA",
    "favShort": "Anaheim",
-   "favP": 0.7139,
-   "vyplatiOd": 1.41,
+   "favP": 0.719,
+   "vyplatiOd": 1.4,
    "edge": null,
    "cesi": [
     {
@@ -120,30 +108,18 @@
    "brankari": {
     "ANA": {
      "jmeno": "Ville Husso",
-     "stav": "posledni zapas",
+     "stav": "confirmed",
      "cech": null
     },
     "VAN": {
-     "jmeno": "Kevin Lankinen",
-     "stav": "posledni zapas",
+     "jmeno": "Leevi Meriläinen",
+     "stav": "confirmed",
      "cech": null
     }
    },
    "tipZamceny": false,
-   "gkAlt": {
-    "ANA": [
-     "Dostal",
-     0.7158
-    ],
-    "VAN": [
-     "Demko",
-     0.3007
-    ]
-   },
-   "gkNepotvrzen": [
-    "ANA",
-    "VAN"
-   ],
+   "gkAlt": {},
+   "gkNepotvrzen": [],
    "tipDrive": null
   },
   {
@@ -152,16 +128,16 @@
    "start": "2026-12-17T02:00:00Z",
    "home": "COL",
    "away": "NYI",
-   "predictedAt": "2026-12-16T08:00:43+00:00",
+   "predictedAt": "2026-12-17T01:39:14+00:00",
    "version": "shadow-v1.15",
    "tip": null,
-   "sha": "0920b31ab795d667",
+   "sha": "5c315d300f757068",
    "homeShort": "Colorado",
    "awayShort": "NY Islanders",
-   "pHome": 0.6978,
-   "marketPHome": 0.6958,
-   "decHome": 1.377,
-   "decAway": 3.15,
+   "pHome": 0.6961,
+   "marketPHome": 0.705,
+   "decHome": 1.36,
+   "decAway": 3.25,
    "homeScore": null,
    "awayScore": null,
    "homeWin": null,
@@ -175,11 +151,11 @@
    "awayName": "New York Islanders",
    "slug": "2026-12-16-ny-islanders-colorado",
    "hasGoals": true,
-   "cas": "v noci 3:00",
+   "cas": "Hraje se",
    "kdy": "v noci na čtvrtek 3:00",
    "fav": "COL",
    "favShort": "Colorado",
-   "favP": 0.6978,
+   "favP": 0.6961,
    "vyplatiOd": 1.44,
    "edge": null,
    "cesi": [
@@ -190,32 +166,20 @@
    ],
    "brankari": {
     "COL": {
-     "jmeno": "Scott Wedgewood",
-     "stav": "posledni zapas",
+     "jmeno": "Ilya Nabokov",
+     "stav": "confirmed",
      "cech": null
     },
     "NYI": {
-     "jmeno": "Ilya Sorokin",
-     "stav": "posledni zapas",
+     "jmeno": "Semyon Varlamov",
+     "stav": "confirmed",
      "cech": null
     }
    },
    "tipZamceny": false,
-   "gkAlt": {
-    "COL": [
-     "Blackwood",
-     0.6974
-    ],
-    "NYI": [
-     "Varlamov",
-     0.2971
-    ]
-   },
-   "gkNepotvrzen": [
-    "COL",
-    "NYI"
-   ],
-   "tipDrive": null
+   "gkAlt": {},
+   "gkNepotvrzen": [],
+   "tipDrive": "NYI"
   },
   {
    "gameId": 2026020550,
@@ -223,16 +187,16 @@
    "start": "2026-12-17T03:00:00Z",
    "home": "VGK",
    "away": "SJS",
-   "predictedAt": "2026-12-16T08:00:43+00:00",
+   "predictedAt": "2026-12-17T02:55:05+00:00",
    "version": "shadow-v1.15",
    "tip": null,
-   "sha": "a4aee331ba3c6fec",
+   "sha": "e572ac39f6db1939",
    "homeShort": "Vegas",
    "awayShort": "San Jose",
-   "pHome": 0.6666,
-   "marketPHome": 0.669,
-   "decHome": 1.435,
-   "decAway": 2.9,
+   "pHome": 0.6567,
+   "marketPHome": 0.6854,
+   "decHome": 1.4,
+   "decAway": 3.05,
    "homeScore": null,
    "awayScore": null,
    "homeWin": null,
@@ -246,12 +210,12 @@
    "awayName": "San Jose Sharks",
    "slug": "2026-12-16-san-jose-vegas",
    "hasGoals": true,
-   "cas": "v noci 4:00",
+   "cas": "Hraje se",
    "kdy": "v noci na čtvrtek 4:00",
    "fav": "VGK",
    "favShort": "Vegas",
-   "favP": 0.6666,
-   "vyplatiOd": 1.51,
+   "favP": 0.6567,
+   "vyplatiOd": 1.53,
    "edge": null,
    "cesi": [
     {
@@ -262,30 +226,18 @@
    "brankari": {
     "VGK": {
      "jmeno": "Adin Hill",
-     "stav": "posledni zapas",
+     "stav": "confirmed",
      "cech": null
     },
     "SJS": {
      "jmeno": "Yaroslav Askarov",
-     "stav": "projected",
+     "stav": "confirmed",
      "cech": null
     }
    },
    "tipZamceny": false,
-   "gkAlt": {
-    "VGK": [
-     "Hart",
-     0.6656
-    ],
-    "SJS": [
-     "Nedeljkovic",
-     0.3365
-    ]
-   },
-   "gkNepotvrzen": [
-    "SJS",
-    "VGK"
-   ],
+   "gkAlt": {},
+   "gkNepotvrzen": [],
    "tipDrive": null
   },
   {
@@ -294,16 +246,16 @@
    "start": "2026-12-18T00:00:00Z",
    "home": "BOS",
    "away": "STL",
-   "predictedAt": "2026-12-16T06:00:20+00:00",
+   "predictedAt": "2026-12-17T03:10:17+00:00",
    "version": "shadow-v1.15",
    "tip": null,
-   "sha": "1139249e78ea1482",
+   "sha": "b3437f1595986244",
    "homeShort": "Boston",
    "awayShort": "St. Louis",
    "pHome": 0.5098,
-   "marketPHome": null,
-   "decHome": null,
-   "decAway": null,
+   "marketPHome": 0.5427,
+   "decHome": 1.769,
+   "decAway": 2.1,
    "homeScore": null,
    "awayScore": null,
    "homeWin": null,
@@ -365,16 +317,16 @@
    "start": "2026-12-18T00:00:00Z",
    "home": "CBJ",
    "away": "SEA",
-   "predictedAt": "2026-12-16T06:00:20+00:00",
+   "predictedAt": "2026-12-17T03:10:17+00:00",
    "version": "shadow-v1.15",
    "tip": null,
-   "sha": "632dee0c97cc8fc6",
+   "sha": "11cf59d3cdd8e9da",
    "homeShort": "Columbus",
    "awayShort": "Seattle",
    "pHome": 0.6127,
-   "marketPHome": null,
-   "decHome": null,
-   "decAway": null,
+   "marketPHome": 0.6038,
+   "decHome": 1.588,
+   "decAway": 2.42,
    "homeScore": null,
    "awayScore": null,
    "homeWin": null,
@@ -431,16 +383,16 @@
    "start": "2026-12-18T00:00:00Z",
    "home": "PIT",
    "away": "LAK",
-   "predictedAt": "2026-12-16T06:00:20+00:00",
+   "predictedAt": "2026-12-17T03:10:17+00:00",
    "version": "shadow-v1.15",
    "tip": null,
-   "sha": "9b873228dd8d28c7",
+   "sha": "83f6dad137bd16aa",
    "homeShort": "Pittsburgh",
    "awayShort": "Los Angeles",
    "pHome": 0.5236,
-   "marketPHome": null,
-   "decHome": null,
-   "decAway": null,
+   "marketPHome": 0.5261,
+   "decHome": 1.82,
+   "decAway": 2.02,
    "homeScore": null,
    "awayScore": null,
    "homeWin": null,
@@ -497,16 +449,16 @@
    "start": "2026-12-18T00:00:00Z",
    "home": "TBL",
    "away": "CGY",
-   "predictedAt": "2026-12-16T06:00:20+00:00",
+   "predictedAt": "2026-12-17T03:10:17+00:00",
    "version": "shadow-v1.15",
    "tip": null,
-   "sha": "edb398dff957ae27",
+   "sha": "b3d3d552d5a400a9",
    "homeShort": "Tampa Bay",
    "awayShort": "Calgary",
    "pHome": 0.6641,
-   "marketPHome": null,
-   "decHome": null,
-   "decAway": null,
+   "marketPHome": 0.6636,
+   "decHome": 1.444,
+   "decAway": 2.85,
    "homeScore": null,
    "awayScore": null,
    "homeWin": null,
@@ -568,16 +520,16 @@
    "start": "2026-12-18T00:00:00Z",
    "home": "WSH",
    "away": "DET",
-   "predictedAt": "2026-12-16T06:00:20+00:00",
+   "predictedAt": "2026-12-17T03:10:17+00:00",
    "version": "shadow-v1.15",
-   "tip": null,
-   "sha": "0f389e61971732f4",
+   "tip": "home",
+   "sha": "70117ecb54ad129f",
    "homeShort": "Washington",
    "awayShort": "Detroit",
    "pHome": 0.7144,
-   "marketPHome": null,
-   "decHome": null,
-   "decAway": null,
+   "marketPHome": 0.6369,
+   "decHome": 1.505,
+   "decAway": 2.64,
    "homeScore": null,
    "awayScore": null,
    "homeWin": null,
@@ -597,7 +549,7 @@
    "favShort": "Washington",
    "favP": 0.7144,
    "vyplatiOd": 1.4,
-   "edge": null,
+   "edge": 0.0752,
    "cesi": [],
    "brankari": {
     "WSH": {
@@ -634,16 +586,16 @@
    "start": "2026-12-18T00:30:00Z",
    "home": "NJD",
    "away": "TOR",
-   "predictedAt": "2026-12-16T06:00:20+00:00",
+   "predictedAt": "2026-12-17T03:10:17+00:00",
    "version": "shadow-v1.15",
    "tip": null,
-   "sha": "b2c6af50bd381742",
+   "sha": "86fde558f8032679",
    "homeShort": "New Jersey",
    "awayShort": "Toronto",
-   "pHome": 0.663,
-   "marketPHome": null,
-   "decHome": null,
-   "decAway": null,
+   "pHome": 0.6458,
+   "marketPHome": 0.669,
+   "decHome": 1.435,
+   "decAway": 2.9,
    "homeScore": null,
    "awayScore": null,
    "homeWin": null,
@@ -661,8 +613,8 @@
    "kdy": "v noci na pátek 1:30",
    "fav": "NJD",
    "favShort": "New Jersey",
-   "favP": 0.663,
-   "vyplatiOd": 1.51,
+   "favP": 0.6458,
+   "vyplatiOd": 1.55,
    "edge": null,
    "cesi": [],
    "brankari": {
@@ -681,11 +633,11 @@
    "gkAlt": {
     "NJD": [
      "Allen",
-     0.6539
+     0.6365
     ],
     "TOR": [
      "Bobrovsky",
-     0.3258
+     0.3427
     ]
    },
    "gkNepotvrzen": [
@@ -700,16 +652,16 @@
    "start": "2026-12-18T01:00:00Z",
    "home": "EDM",
    "away": "DAL",
-   "predictedAt": "2026-12-16T06:00:20+00:00",
+   "predictedAt": "2026-12-17T03:10:17+00:00",
    "version": "shadow-v1.15",
    "tip": null,
-   "sha": "5a70d3e6aee35b60",
+   "sha": "7af28c7ba070ae77",
    "homeShort": "Edmonton",
    "awayShort": "Dallas",
    "pHome": 0.4777,
-   "marketPHome": null,
-   "decHome": null,
-   "decAway": null,
+   "marketPHome": 0.5,
+   "decHome": 1.909,
+   "decAway": 1.909,
    "homeScore": null,
    "awayScore": null,
    "homeWin": null,
@@ -766,16 +718,16 @@
    "start": "2026-12-18T02:00:00Z",
    "home": "UTA",
    "away": "CAR",
-   "predictedAt": "2026-12-16T06:00:20+00:00",
+   "predictedAt": "2026-12-17T03:10:17+00:00",
    "version": "shadow-v1.15",
    "tip": null,
-   "sha": "46e1b8a7b0eca05c",
+   "sha": "f8776d8bbc539a22",
    "homeShort": "Utah",
    "awayShort": "Carolina",
    "pHome": 0.3307,
-   "marketPHome": null,
-   "decHome": null,
-   "decAway": null,
+   "marketPHome": 0.3691,
+   "decHome": 2.6,
+   "decAway": 1.521,
    "homeScore": null,
    "awayScore": null,
    "homeWin": null,

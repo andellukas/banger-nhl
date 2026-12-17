@@ -4,7 +4,7 @@
 // Data: /data/dnes.json (generátor), účet a kredity: /api/*.php (server-v0.3).
 // Všechna data se vkládají přes textContent, nikdy jako HTML.
 'use strict';
-const VERZE = 'app-v1.65';   // app-v1.65: vzhled app-v1.60 (vráceno) + malé zkratky místo erbů beze změny rozložení   // app-v1.60   // app-v1.60: Góly nahoře stejně jako Vítěz, bez „malý vzorek“   // app-v1.59: sloupec na počítači   // app-v1.58: osa grafu jako web   // app-v1.57: kritik 12. kolo   // app-v1.56: rozdělený panel nad lištou   // app-v1.55: nadpis Tipu dne jako web   // app-v1.54: kritik 10. kolo (graf jako web, mezera Kdo dá gól)   // app-v1.53: kurz na vítěze vč. prodloužení (4a-31)   // app-v1.48: kritik 5. kolo   // app-v1.45: písmo na stupnici v8   // app-v1.44: Výsledky bez osamělého nadpisu nad lištou   // app-v1.43: hláška o výpadku se zalamuje   // app-v1.42: vsaď teď až po potvrzení brankářů   // app-v1.41: 149 Kč navždy pro prvních 200, pak 249 Kč   // app-v1.39: Tip dne zase stejný jako web; řádky na počítači; podnadpis Tipu dne se šancemi   // app-v1.38: Tabulka pod Výsledky (4a-25)   // app-v1.37: Tip dne drží celý večer   // app-v1.36: „na každý náš tip“ na jeden řádek   // app-v1.35: Výsledky Góly po řádcích   // app-v1.34: Výsledky – trefa vítěze 60 %   // app-v1.33: kdy vsadit v hlavičce Tipu dne   // app-v1.32: Výsledky bez věty „Tak by to vyšlo…“   // app-v1.31: na první obrazovce i řádek zápasu (nadpis dne skrytý, den ukazuje přepínač)   // app-v1.30: kritik 3. kolo   // app-v1.29: nadpis Včera a Kdo dá gól nad panelem, podnadpis jako web   // app-v1.28: kritik 2. kolo   // app-v1.27: kritik – jedno hlavní číslo, legenda Včera, zisk ze 100 Kč   // app-v1.26: opravy podle kritika (kurz, popisky, zelený řádek Tipu dne)   // app-v1.25: srozumitelné popisky Tipu dne   // app-v1.24: „Naše tipy měsíc v minusu?“   // app-v1.23: řádek Včerejší Tip dne   // app-v1.22: Tip dne vždycky (model / výhodný kurz / nejvyšší šance)   // app-v1.19: šedé texty čitelnější (kontrast 5:1)   // app-v1.18: Výsledky všechny dny jako web   // app-v1.15: pojistka první obrazovky, Účet bez ceny
+const VERZE = 'app-v2.16';   // app-v2.16: kritik 70. kolo   // app-v2.15: kritik 69. kolo   // app-v2.14: kritik 68. kolo   // app-v2.13: kritik 67. kolo   // app-v2.12: kritik 66. kolo   // app-v2.11: kritik 65. kolo   // app-v2.10: kritik 64. kolo   // app-v2.09: kritik 63. kolo   // app-v2.08: kritik 62. kolo   // app-v2.07: kritik 61. kolo   // app-v2.06: kritik 60. kolo   // app-v2.05: kritik 58. kolo   // app-v2.04: kritik 57. kolo   // app-v2.03: kritik 56. kolo   // app-v2.02: kritik 55. kolo   // app-v2.01: kritik 54. kolo   // app-v2.00: kritik 53. kolo   // app-v1.99: kritik 52. kolo   // app-v1.98: kritik 51. kolo   // app-v1.97: kritik 50. kolo   // app-v1.96: kritik 49. kolo   // app-v1.95: kritik 48. kolo   // app-v1.94: kritik 47. kolo   // app-v1.93: kritik 46. kolo   // app-v1.92: kritik 45. kolo   // app-v1.91: kritik 44. kolo (řádek výsledku jako web, neutrální linky)   // app-v1.90: kritik 43. kolo (3 hodnoty na ose)   // app-v1.89: kritik 42. kolo   // app-v1.88: nadpis Tipů na počítači jako ostatní záložky   // app-v1.87: hláška o zpoždění plochá   // app-v1.86: proužek tipu v okraji   // app-v1.85: kritik 33. kolo   // app-v1.84: kritik 32. kolo (mezery, nic nevykukuje nad lištou)   // app-v1.83: okraj 16 jako web, dorovnání i bez useknutí   // app-v1.82: titulek karty u podtitulku   // app-v1.81: kritik 28. kolo   // app-v1.80: Výsledky zase načítají (chyba v grafu), Kdo dá gól plochý   // app-v1.79: graf s nulou a plnými linkami   // app-v1.78: řádek zápasu jako web   // app-v1.77: výplň první obrazovky zmizí po posunutí   // app-v1.76: kritik 23. kolo   // app-v1.75: plocha2 vybírá menší díru   // app-v1.74: zkratky v řádcích od levé hrany, graf 96 px, bez linky nad zárukou   // app-v1.73: přepínač dnů na jeden řádek   // app-v1.72: kritik 17. kolo   // app-v1.71: kritik 16. kolo   // app-v1.70: kritik 15. kolo (mezery mezi bloky, nadpis záruky)   // app-v1.69: kritik 14. kolo (proužek tipu, jedno hlavní číslo, nadpisy)   // app-v1.68: logo, částky a text záruky jako web   // app-v1.67: první obrazovka dorovnaná rozdělením po mezerách (plocha2.js)   // app-v1.66: jednoplochová obrazovka – krabice jen hlavní karta, seznamy ploché   // app-v1.65: vzhled app-v1.60 (vráceno) + malé zkratky místo erbů beze změny rozložení   // app-v1.60   // app-v1.60: Góly nahoře stejně jako Vítěz, bez „malý vzorek“   // app-v1.59: sloupec na počítači   // app-v1.58: osa grafu jako web   // app-v1.57: kritik 12. kolo   // app-v1.56: rozdělený panel nad lištou   // app-v1.55: nadpis Tipu dne jako web   // app-v1.54: kritik 10. kolo (graf jako web, mezera Kdo dá gól)   // app-v1.53: kurz na vítěze vč. prodloužení (4a-31)   // app-v1.48: kritik 5. kolo   // app-v1.45: písmo na stupnici v8   // app-v1.44: Výsledky bez osamělého nadpisu nad lištou   // app-v1.43: hláška o výpadku se zalamuje   // app-v1.42: vsaď teď až po potvrzení brankářů   // app-v1.41: 149 Kč navždy pro prvních 200, pak 249 Kč   // app-v1.39: Tip dne zase stejný jako web; řádky na počítači; podnadpis Tipu dne se šancemi   // app-v1.38: Tabulka pod Výsledky (4a-25)   // app-v1.37: Tip dne drží celý večer   // app-v1.36: „na každý náš tip“ na jeden řádek   // app-v1.35: Výsledky Góly po řádcích   // app-v1.34: Výsledky – trefa vítěze 60 %   // app-v1.33: kdy vsadit v hlavičce Tipu dne   // app-v1.32: Výsledky bez věty „Tak by to vyšlo…“   // app-v1.31: na první obrazovce i řádek zápasu (nadpis dne skrytý, den ukazuje přepínač)   // app-v1.30: kritik 3. kolo   // app-v1.29: nadpis Včera a Kdo dá gól nad panelem, podnadpis jako web   // app-v1.28: kritik 2. kolo   // app-v1.27: kritik – jedno hlavní číslo, legenda Včera, zisk ze 100 Kč   // app-v1.26: opravy podle kritika (kurz, popisky, zelený řádek Tipu dne)   // app-v1.25: srozumitelné popisky Tipu dne   // app-v1.24: „Naše tipy měsíc v minusu?“   // app-v1.23: řádek Včerejší Tip dne   // app-v1.22: Tip dne vždycky (model / výhodný kurz / nejvyšší šance)   // app-v1.19: šedé texty čitelnější (kontrast 5:1)   // app-v1.18: Výsledky všechny dny jako web   // app-v1.15: pojistka první obrazovky, Účet bez ceny
 // app-v1.12:   // app-v1.12: Výsledky po dnech jako web (kritik 17)
 // app-v1.11:   // app-v1.11: kritik 16 (góly po dnech, bez dvojího „od 6. 12.“)
 // app-v1.10:   // app-v1.10: Účet – zaškrtávátka a spodní okraj (kritik 15)
@@ -136,6 +136,7 @@ function kdyAkt(iso) {
 // 1) první obrazovka končí přesně nad spodní lištou, žádný useknutý řádek
 const AKUZ = { Carolina: 'Carolinu', Florida: 'Floridu', Minnesota: 'Minnesotu', Ottawa: 'Ottawu', Philadelphia: 'Philadelphii', 'Tampa Bay': 'Tampu Bay' };   // app-v1.00 kritik 7: 4. pád
 function dorovnejObrazovku() {
+  if (window.BANGER_P2) { if (window.BANGER_P2_FIT) window.BANGER_P2_FIT(); return; }   // app-v1.67: dorovnává plocha2.js (stejně jako web)
   // app-v0.93 (Lukáš 12. 12. 10:59, fotka „špatná práce s místem“): volné místo se nedává do děr ani do nafouknutého boxu.
   // 1) mezery stažené na 16 px, 2) pod Tipem dne se ukáže tolik celých věcí, kolik se vejde (přepínač dnů, nadpis dne, řádky zápasů),
   // 3) první věc, která se nevejde celá, jde až pod spodní lištu, 4) malý zbytek (< 1 řádek) se rovnoměrně rozdělí do mezer a boxu.
@@ -229,7 +230,7 @@ const ERB_ZK = {"ANA":"#f49567","BOS":"#dca744","BUF":"#85b1fe","CAR":"#f98e87",
 const ERB_ZK_ON = true;   // app-v1.65 (Lukáš 16. 12. 12:06): vzhled app-v1.60 + jen erby → malé zkratky ve STEJNĚ VELKÉM prvku
 function erbF(t, velky, prazdny) {
   if (ERB_ZK_ON) { const sp = document.createElement('span'); sp.className = 'ef zk' + (velky ? ' v' : ''); sp.setAttribute('aria-hidden', 'true');
-    sp.innerHTML = prazdny ? '<svg viewBox="0 0 100 100"></svg>' : `<svg viewBox="0 0 100 100" overflow="visible"><text x="50" y="50" dy=".35em" text-anchor="middle" font-size="${velky ? 34 : 50}" font-weight="800" letter-spacing="-.5" fill="${ERB_ZK[t] || '#9fc3d6'}">${t}</text></svg>`;
+    sp.innerHTML = prazdny ? '<svg viewBox="0 0 100 100"></svg>' : `<svg viewBox="0 0 100 100" overflow="visible"${velky ? '' : ' preserveAspectRatio="xMinYMid"'}><text x="${velky ? 50 : 0}" y="50" dy=".35em" text-anchor="${velky ? 'middle' : 'start'}" font-size="${velky ? 34 : 50}" font-weight="800" letter-spacing="-.5" fill="${ERB_ZK[t] || '#9fc3d6'}">${t}</text></svg>`;
     return sp; }
   return erbF_kruh(t, velky);
 }
@@ -803,7 +804,7 @@ const DNY_T = ['Neděle', 'Pondělí', 'Úterý', 'Středa', 'Čtvrtek', 'Pátek
 function poDnech(list, radek, souhrn) {
   const out = []; const dny = [...new Set(list.map((z) => z.gameDate))];
   for (const d of dny) { const rr = list.filter((z) => z.gameDate === d); const g = d.split('-'); const dt = new Date(d + 'T12:00:00');
-    const h = el('div', 'sec-h'); h.appendChild(el('h2', null, `${DNY_T[dt.getDay()]} ${+g[2]}.\u00a0${+g[1]}.`)); h.appendChild(el('span', 'meta', souhrn(rr)));
+    const h = el('div', 'sec-h den'); h.appendChild(el('h2', null, `${DNY_T[dt.getDay()]} ${+g[2]}.\u00a0${+g[1]}.`)); h.appendChild(el('span', 'meta', souhrn(rr)));
     const k = el('div', 'skup'); rr.forEach((z) => k.appendChild(radek(z))); out.push(h, k); }
   return out;
 }
@@ -836,14 +837,15 @@ async function nactiVysledky() {
   s.appendChild(el('p', 'hk8-p', 'kdybys vsadil 100 Kč na každý náš tip'));
   const body = [0]; let su = 0; for (const z of [...tipy].reverse()) { su += z.profit || 0; body.push(su); }
   if (body.length > 2) {
-    const lo = Math.min(0, ...body), hi = Math.max(0, ...body), rng = (hi - lo) || 1;
+    let lo = Math.min(0, ...body), hi = Math.max(0, ...body);   // app-v1.92 (kritik 45. kolo, 6.5): kulatá osa jako web
+    let krok = 0.5; for (const kk of [0.5, 1, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10, 15, 20, 25, 30, 40, 50, 60, 80, 100, 150, 200, 250, 300, 400, 500, 1000]) { krok = kk; if (Math.ceil(hi / kk - 1e-9) - Math.floor(lo / kk + 1e-9) <= 2) break; }
+    hi = Math.ceil(hi / krok - 1e-9) * krok; lo = Math.floor(lo / krok + 1e-9) * krok; const rng = (hi - lo) || 1;
     const pts = body.map((v, i) => `${(i * 300 / (body.length - 1)).toFixed(1)},${(6 + (hi - v) / rng * 40).toFixed(1)}`).join(' ');
-    const y0 = (6 + hi / rng * 40).toFixed(1);
-    const sv = el('span', 'spark8'); sv.innerHTML = `<svg viewBox="0 0 300 52" preserveAspectRatio="none" aria-hidden="true"><line x1="0" y1="${y0}" x2="300" y2="${y0}" stroke="rgba(255,255,255,.12)" stroke-dasharray="3 4" vector-effect="non-scaling-stroke"/><polyline points="${pts}" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="2" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>`;
-    const yk = 6 + (hi - body[body.length - 1]) / rng * 40; const kb = el('i', 'spark8-k ' + (zisk < 0 ? 'ko' : 'ok')); kb.style.top = (yk / 52 * 100).toFixed(1) + '%'; sv.appendChild(kb);   // app-v0.96: koncový bod
-    const kc8 = (v) => `${v > 0 ? '+' : v < 0 ? '−' : ''}${Math.abs(Math.round(v * 100)).toLocaleString('cs-CZ')}\u00a0Kč`;   // app-v1.58 (kritik 12. kolo): osa se sloupcem popisků vlevo jako web
-    const osa = [[6, hi], [+y0, 0], [46, lo]].filter(([y, v], i) => i === 1 || v !== 0); let py = null;
-    osa.forEach(([y, v]) => { if (py !== null && Math.abs(y - py) < 8) return; const n = el('span', 'spark8-0', kc8(v)); n.style.top = (y / 52 * 100).toFixed(1) + '%'; sv.appendChild(n); py = y; });   // app-v1.54 (kritik 10. kolo): popisek u nulové linky, čára šedě jako web
+    const nL = Math.round((hi - lo) / krok), osa = []; for (let q = 0; q <= nL; q++) { const v = hi - q * krok; osa.push([6 + q * krok / rng * 40, Math.abs(v) < 1e-9 ? 0 : v]); }
+    const sv = el('span', 'spark8'); sv.innerHTML = `<svg viewBox="0 0 300 52" preserveAspectRatio="none" aria-hidden="true">${osa.map(([y, v]) => `<line x1="0" y1="${y.toFixed(1)}" x2="300" y2="${y.toFixed(1)}" stroke="rgba(255,255,255,${v === 0 ? '.18' : '.07'})" vector-effect="non-scaling-stroke"/>`).join('')}<polyline points="${pts}" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="2" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>`;
+    const yk = 6 + (hi - body[body.length - 1]) / rng * 40; const kb = el('i', 'spark8-k ' + (zisk < 0 ? 'ko' : 'ok')); kb.style.top = (yk / 52 * 100).toFixed(1) + '%'; sv.appendChild(kb);
+    const kc8 = (v) => `${v > 0 ? '+' : v < 0 ? '−' : ''}${Math.abs(Math.round(v * 100)).toLocaleString('cs-CZ')}\u00a0Kč`;
+    osa.forEach(([y, v], q) => { const n = el('span', 'spark8-0', q === osa.length - 1 ? kc8(v) : kc8(v).slice(0, -3)); n.style.top = (y / 52 * 100).toFixed(1) + '%'; sv.appendChild(n); });
     s.appendChild(sv);
     const d1 = (g) => { const x = (g || '').split('-'); return x.length === 3 ? `${+x[2]}.\u00a0${+x[1]}.` : ''; };   // app-v0.85: data u grafu jako web
     const sp = el('div', 'spark8-p'); sp.appendChild(el('span', '', d1(tipy[tipy.length - 1].gameDate))); sp.appendChild(el('span', '', '')); sp.appendChild(el('span', '', d1(tipy[0].gameDate))); s.appendChild(sp);
@@ -853,18 +855,18 @@ async function nactiVysledky() {
   const radekV = (z) => {
     const t = z.tip === 'home' ? z.home : z.away, ok = vysel(z), kz = z.tip === 'home' ? z.decHome : z.decAway;
     const a = el('a', 'r s-tipem'); a.href = z.url; a.appendChild(znakEl(t));
-    const tt = el('span', 't'); tt.appendChild(el('span', 'h', `${z.away} – ${z.home}`));   // app-v1.02 kritik 8: zkratky, řádek na 2 řádky
-    const ss = el('span', 's'); ss.appendChild(el('b', 'num', `${z.awayScore}:${z.homeScore}`));
+    const tt = el('span', 't'); const hh = el('span', 'h', `${z.away} – ${z.home} `); hh.appendChild(el('b', 'num', `${z.awayScore}:${z.homeScore}`)); tt.appendChild(hh);   // app-v1.91 (kritik 44. kolo, bod 29): řádek jako web – skóre u zápasu, pod tím tip a kurz
+    const ss = el('span', 's');
     const gd = (z.gameDate || '').split('-');   // app-v0.82: datum hokejového večera jako na webu
     const dp = gd.length === 3 ? `${+gd[2]}.\u00a0${+gd[1]}.` : '';
-    ss.appendChild(document.createTextNode(` · tip ${t}${kz ? '\u00a0' + kurz(kz) : ''}`)); tt.appendChild(ss); a.appendChild(tt);
+    ss.appendChild(document.createTextNode(`tip ${t}${kz ? ' · kurz ' + kurz(kz) : ''}`)); tt.appendChild(ss); a.appendChild(tt);
     const v = el('span', 'v'); const zk = Math.round((z.profit || 0) * 100);
     v.appendChild(el('b', 'num ' + (ok ? 'ok' : 'ko'), `${zk >= 0 ? '+' : '−'}${Math.abs(zk)} Kč`)); v.appendChild(el('small', 'vv', ok ? 'vyšel' : 'nevyšel')); a.appendChild(v);   // app-v0.82: jediná barva = částka
     return a;
   };
   const kcS = (n) => `${n > 0 ? '+' : n < 0 ? '\u2212' : ''}${Math.abs(n)}\u00a0Kč`;
   const dnyV = poDnech(tipy, radekV, (rr) => kcS(Math.round(rr.reduce((a, z) => a + (z.profit || 0), 0) * 100)));   // app-v1.12: po dnech jako web
-  const gk = el('section', 'gar8'); gk.appendChild(el('h3', '', 'Naše tipy v minusu? Nevadí.')); gk.appendChild(el('p', '', 'Když naše tipy za měsíc skončí v minusu, další měsíc neplatíš.'));   // app-v0.94 (Lukáš 11:05)   // app-v0.85
+  const gsec = el('section', 'sec gar-s'); const gsh = el('div', 'sec-h'); gsh.appendChild(el('h2', '', 'Naše tipy v minusu? Nevadí.')); gsec.appendChild(gsh); const gk = el('div', 'gar8'); gsec.appendChild(gk);   // app-v1.92 (kritik 45. kolo, bod 4): nadpis nad blokem jako ostatní sekce gk.appendChild(el('p', '', 'Když naše tipy za měsíc skončí v minusu, další měsíc neplatíš.'));   // app-v0.94 (Lukáš 11:05)   // app-v0.85
   const MES = ['Leden', 'Únor', 'Březen', 'Duben', 'Květen', 'Červen', 'Červenec', 'Srpen', 'Září', 'Říjen', 'Listopad', 'Prosinec'];   // app-v0.87: měsíc v minusu = důvod ke koupi
   const tm = tipy.length ? tipy[0].gameDate.slice(0, 7) : null;
   if (tm) { const zm = Math.round(tipy.filter((z) => z.gameDate.slice(0, 7) === tm).reduce((a, z) => a + (z.profit || 0), 0) * 100);
@@ -872,8 +874,8 @@ async function nactiVysledky() {
     gm.append(zm < 0 ? `. Když to tak zůstane, celý ${MES[+tm.slice(5, 7) % 12].toLowerCase()} máš od nás zdarma.` : '.'); gk.appendChild(gm); }
   // app-v0.87 (Lukáš 10:14): co vychází, je nahoře – živé tipy až při aspoň 50 tipech v plusu, jinak dlouhodobý test
   const pv = el('div', 'vys-panel'); pv.id = 'vys-vitez';
-  if (tipy.length >= 50 && zisk >= 0) { zh.querySelector('h2').textContent = 'Od roku 2019'; zh.querySelector('.meta').textContent = `${tis(TE.zapasu)} zápasů`; pv.replaceChildren(s, zh, t8, gk, ...dnyV); }
-  else pv.replaceChildren(t8, gk, zh, s, ...dnyV);   // app-v1.00: garance pod zeleným číslem jako na webu
+  if (tipy.length >= 50 && zisk >= 0) { zh.querySelector('h2').textContent = 'Od roku 2019'; zh.querySelector('.meta').textContent = `${tis(TE.zapasu)} zápasů`; pv.replaceChildren(s, zh, t8, gsec, ...dnyV); }
+  else pv.replaceChildren(t8, gsec, zh, s, ...dnyV);   // app-v1.00: garance pod zeleným číslem jako na webu
   // app-v1.01 (kritik 6–7, bod 29): přepínač Vítěz / Góly jako na webu
   const pg = el('div', 'vys-panel'); pg.id = 'vys-goly'; pg.hidden = true;
   const TG = TE.goly || { zapasu: 5650, tipu: 2033, vyslo: 1073, zisk: 6447 };
@@ -890,7 +892,7 @@ async function nactiVysledky() {
     const a = el('a', 'r'); a.href = z.url;
     const tt = el('span', 't'); tt.appendChild(el('span', 'h', `${z.away} – ${z.home}`));
     tt.appendChild(el('span', 's', `tip: ${vic ? '6 a víc' : '5 a méně'} gólů`)); a.appendChild(tt);
-    const v = el('span', 'v'); v.appendChild(el('b', 'num', gol(z.golyCelkem))); v.appendChild(el('small', 'vv ' + (ok ? 'ok' : 'ko'), ok ? '✓ vyšel' : '✕ nevyšel')); a.appendChild(v);   // app-v1.04: jako web „7 gólů · nevyšel“
+    const v = el('span', 'v'); v.appendChild(el('b', 'num', gol(z.golyCelkem))); v.appendChild(el('small', 'vv ' + (ok ? 'ok' : 'ko'), ok ? 'vyšel' : 'nevyšel'));   // app-v2.01: jako web   // app-v1.94: barva jako ve Vítězi a.appendChild(v);   // app-v1.04: jako web „7 gólů · nevyšel“
     return a;
   };
   const dnyG = poDnech(gtip, radekG, (rr) => { const o = rr.filter((z) => z.golyVysel === 1).length; return `vyšlo ${o} ${zze(rr.length)} ${rr.length}`; });
@@ -919,6 +921,7 @@ function statOdkazy() {
 // app-v0.95 (kritik): první obrazovka Výsledků končí celou kartou – když další karta useknutá lištou, první karta se protáhne
 // (půlka dovnitř, půlka pod ni) tak, aby nadpis i useknutá karta odjely pod lištu; nejvýš o 140 px, jinak se nechá být
 function dorovnejVysledky() {
+  if (window.BANGER_P2) { if (window.BANGER_P2_FIT) window.BANGER_P2_FIT(); return; }   // app-v1.67
   const box = [...document.querySelectorAll('#vys-obsah .vys-panel')].find((p) => !p.hidden) || document.querySelector('#vys-obsah');   // app-v1.01: aktivní panel
   if (!box) return;
   const k = box.children[0], n = box.children[1], d2 = box.children[2];

@@ -492,3 +492,212 @@ a.tb-t{-webkit-tap-highlight-color:transparent}
 .spark-w:has(.osa)+.spark-p{padding-left:64px}
 .spark-w:has(.osa){margin-top:14px}.spark-w:has(.osa) .spark{margin-top:0}   /* v8-7.43: popisky osy přesně na linkách */
 .e.zk{filter:none!important}.dup{visibility:hidden}   /* v8-7.49: zkratky místo erbů – prvek stejně velký, zdvojená zkratka skrytá (místo zůstává) */
+
+/* v8-8.0 (Lukáš 16. 12. 14:51: „ať je to všude jednoplochové, profesionální aplikace“) – na mobilu je jediná krabice hlavní karta (Tip dne / odpověď stránky / tabule zápasu).
+   Všechno pod ní jsou ploché seznamy jako v Apple Sports a FotMob: bez pozadí, lícují s okrajem stránky, řádky dělí linka.
+   První obrazovka tak končí linkou celého řádku – nikdy rozjetou krabicí. Dorovnání (prejeti.js) dává volné místo do hlavní karty, takže dole nevzniká díra. */
+@media (max-width:719px){
+  main .karta:not(.hk):not(.hero):not(.tabule){background:none;border-radius:0;overflow:visible;padding-left:0;padding-right:0;border-top:1px solid var(--ln);border-bottom:1px solid var(--ln)}
+  main .karta:not(.hk):not(.hero):not(.tabule)>*:not(.spark-w):not(.spark-p){padding-left:0;padding-right:0}   /* graf si nechá sloupec pro popisky osy */
+  main .karta:not(.hk):not(.hero):not(.tabule) :is(.rz,.ra,.brz,.kr,.fk,.ot,.bz)::before{left:0;right:0}
+  main .karta:not(.hk):not(.hero):not(.tabule) .rz:has(.tp){padding-left:12px}
+  .fk2,.fk3{background:none;border-radius:0;padding-left:0;padding-right:0;border-top:1px solid var(--ln)}
+}
+.tb-c small{white-space:nowrap}   /* v8-8.0: „v noci na čtvrtek“ se na 360 nesmí lámat přes jména týmů */
+.sek .kroky.vl{margin-top:0}
+
+/* v8-8.2 (kritik 13. kolo, řemeslo) */
+svg.e.prazdny{display:none}   /* prázdné místo po erbu v řádcích pryč – zkratka začíná na levé hraně (bod 16) */
+.rz .tz>span{display:inline-block;min-width:2.4em}.rz .h .tz>span{text-align:right}   /* zkratky stejně široké → čísla pod sebou (bod 15) */
+.rz .a b.num,.rz .h b.num{min-width:2.6em}.rz .h b.num{text-align:right}
+.vic-b{background:none;border:1px solid rgba(255,255,255,.14);border-radius:999px;min-height:44px}   /* 6.1 vedlejší tlačítko = obrys */
+@media (max-width:719px){
+  main .karta:not(.hk):not(.hero):not(.tabule) :is(.rz,.ra,.vr,.brz,.kr,.fk,.ot summary,.ot p,.bz,.tl-r,.odk,.vt){padding-left:0;padding-right:0}
+  main .karta:not(.hk):not(.hero):not(.tabule) .rz:has(.tp),main .karta:not(.hk):not(.hero):not(.tabule) .odk.odk-tip{padding-left:12px}
+  main :is(.hk,.hero,.tabule)+.karta:not(.hk):not(.hero):not(.tabule){border-top:0}   /* hned pod krabicí žádná další linka */
+}
+.spark-w{margin-right:6px}   /* v8-8.2 (6.5): koncový bod se neusekne o hranu */
+
+/* v8-8.3 (kritik 14. kolo): hierarchie – na obrazovce jedno hlavní číslo, nadpisy bloků stejně */
+.blok .kurz b.num,.tip.blok .kurz b{font-size:17px;font-weight:600}
+.zive:not(.hk) .hk-v,.blok-s:not(.hk) .hk-v{font-size:20px!important}
+.gar-k h3,.blok h3{font-size:20px;font-weight:800;letter-spacing:-.025em}
+.bz-h b{font-size:14px;font-weight:600;color:var(--s)}
+
+/* v8-8.4 (kritik 15. kolo) */
+.gar-k h3{font-size:17px;font-weight:700;letter-spacing:-.015em}   /* nadpis bloku stejně jako nadpisy sekcí (bod 4) */
+@media (max-width:719px){ main .karta:not(.hk):not(.hero):not(.tabule)+.karta:not(.hk):not(.hero):not(.tabule){border-top:0} }   /* dva ploché bloky za sebou = jedna linka */
+/* v8-8.4 (6.6, kritik 14.–15. kolo): výsledek tipu jako štítek-pilulka s rámečkem v barvě výsledku */
+.vys-r{display:inline-flex;align-items:center;min-height:32px;margin-top:10px;padding:0 14px;border-radius:999px;font-size:15px;font-weight:600;color:var(--t)!important;border:1px solid}
+.vys-r.ok{border-color:rgba(50,209,122,.4)}.vys-r.ko{border-color:rgba(255,97,102,.4)}
+.hk .tab-c.vs b.num{font-size:20px}   /* v8-8.5 (kritik 16. kolo): na Češích je hlavní hráč a góly, ne čas */
+/* v8-8.6 (kritik 17. kolo) */
+@media (max-width:719px){ main .karta:not(.hk):not(.hero):not(.tabule) .tl-r::before{right:0} }
+main .karta .vys-r{padding:0 14px!important}
+.tb-c .skore i{color:inherit}
+.vr-v.vr-g{display:flex;align-items:baseline;gap:4px}.vr-v.vr-g small{display:inline;margin:0}   /* v8-8.9 (kritik 21. kolo): „3 góly“ na jednom řádku */
+/* v8-9.2 (kritik 24. kolo) */
+@media (max-width:719px){
+  .sek>.karta:is(.nab,.blok,.blok-s,.gar-k):not(.hk):not(.hero):not(.tabule){padding-top:12px}   /* nadpis sekce → text 12, ne 40 */
+  main .karta:not(.hk):not(.hero):not(.tabule) .srov{border-top:0}   /* jedna linka pod nadpisem, ne přerušená */
+}
+.tb{align-items:end}.tb-c small{line-height:20px}   /* v8-9.3 (kritik 25. kolo): „v noci“ / „Konec“ na stejném účaří jako jména týmů */
+@media (min-width:720px){ .tip .tab,.hk .tab{max-width:480px;margin-left:auto;margin-right:auto} }   /* v8-9.6 (kritik 28. kolo): na počítači šance sevřené u sebe */
+/* v8-9.7 (kritik 29. kolo) */
+.leg{margin-left:0;margin-right:0}
+
+/* v8-9.8 (kritik 30. kolo) */
+[role=tabpanel] > .karta:first-child{margin-top:12px!important}   /* všechny záložky přepínače stejně – nic neposkočí */
+.hk .fV{color:var(--t);font-weight:700}   /* forma v kartě týmu jako v řádcích */
+@media (min-width:720px){.zal,.zal.od{-webkit-mask-image:none!important;mask-image:none!important}}   /* v8-9.9 (kritik 31. kolo): na počítači linka pod záložkami přes celou šířku (lišta se nevejde jen na mobilu) */
+.zpet{margin-bottom:20px}   /* v8-10.1 (kritik 33. kolo): tabule zápasu se nelepí na „‹ Zápasy“ */
+@media (max-width:719px){ main > .karta.blok:not(.hk):not(.hero):not(.tabule){padding-top:16px;padding-bottom:16px} }   /* v8-10.1: plochý blok bez nafouknutých okrajů – vejde se celý */
+/* v8-10.2 (kritik 34. kolo): Čech dne – hlavní je hráč a góly, čas a šance tišeji */
+.hk .tab-c.vs b.num{font-size:17px;font-weight:600}
+.hk p.kurz b.num{font-size:17px;font-weight:600}
+/* v8-10.3 (kritik 35. kolo, DESIGN 6.7): rozbalovací řádek má vpravo „+“, ne šipku */
+.ot summary .chev{display:none}
+.ot summary::after{content:"+";margin-left:auto;font-size:20px;font-weight:400;line-height:1;color:var(--m)}
+.ot[open] summary::after{content:"−"}
+/* v8-10.4 (kritik 36. kolo) */
+@media (max-width:719px){
+  main .karta:not(.hk):not(.hero):not(.tabule) .rz:has(.tp){padding-left:0;box-shadow:none}
+  main .karta:not(.hk):not(.hero):not(.tabule) .rz:has(.tp)::after{content:"";display:block;position:absolute;left:-10px;top:14px;bottom:14px;width:3px;border-radius:2px;background:var(--tip)}   /* proužek tipu v okraji, text lícuje s ostatními řádky */
+}
+.zpet a{background:none;border:1px solid rgba(255,255,255,.14)}   /* zpět jako vedlejší tlačítko (6.1) */
+
+
+/* v8-10.5 (kritik 37. kolo) */
+svg.e.zk.x:not(.prazdny){width:40px;flex:none}   /* zkratka vlevo v pevném sloupci, za ní mezera z řádku */
+.pata{border-top:0;background:linear-gradient(var(--ln),var(--ln)) no-repeat center top/calc(100% - 2 * var(--okraj)) 1px}   /* linka patičky na šířku obsahu */
+@media (min-width:720px){ main > .karta + .karta{margin-top:24px} }   /* karty pod sebou na počítači nejsou slepené */
+/* v8-10.7 (kritik 39. kolo) */
+.tl-r{grid-template-columns:22px 40px 1fr auto}.bg{grid-template-columns:40px 1fr auto}   /* sloupec zkratek podle nejširší (WSH, WPG) */
+.bs-ok{color:var(--s)}   /* stav brankáře všude stejně tiše */
+@media (min-width:720px){ main .karta + .karta.gar-k{margin-top:48px} }
+.tl-r+.tl-r::before{left:90px}   /* linka od jména i se širším sloupcem zkratek */
+@media (min-width:720px){ .sek .kroky.vl{background:var(--k);border-radius:var(--r);padding:0 20px;border:0} }   /* v8-10.8 (kritik 40. kolo): kroky na počítači v panelu jako ostatní seznamy */
+/* v8-10.9 (kritik 42. kolo) */
+.tb-c .cas{font-size:34px;line-height:1}   /* čas v tabuli zápasu stejně velký jako skóre (6.6) */
+@media (max-width:719px){ main .karta:not(.hk):not(.hero):not(.tabule) .bz:has(.bz-h em){position:relative} main .karta:not(.hk):not(.hero):not(.tabule) .bz:has(.bz-h em)::after{content:"";position:absolute;left:-10px;top:14px;bottom:14px;width:3px;border-radius:2px;background:var(--tip)} }   /* skupina s tipem má proužek jako ostatní řádky s tipem */
+/* v8-11.0 (kritik 43. kolo, bod 29): na počítači stejný řádek šancí na úvodu i na Jak to funguje, zarovnaný vlevo s textem karty */
+@media (min-width:720px){ .tip .tab,.hk .tab{width:100%;max-width:480px;margin-left:0!important;margin-right:auto!important;grid-template-columns:1fr auto 1fr} }
+/* v8-11.1 (kritik 44. kolo) */
+@media (min-width:720px){ .tip .tab,.hk .tab{max-width:none!important;width:100%;grid-template-columns:1fr auto 1fr} }   /* řádek týmů přes celou šířku karty, jako v appce */
+.pozn{max-width:60ch;text-wrap:pretty}   /* poznámky: řádky nejvýš ~60 znaků, žádné osamělé slovo na konci */
+@media (max-width:719px){ .dve>.karta.d1{border-top:1px solid var(--ln)!important;border-bottom:1px solid var(--ln)!important;margin-top:0!important;padding-top:16px!important} }   /* dva sloupce se stejnou linkou nahoře i dole */
+@media (min-width:720px){ main .gar-k{background:none!important;padding:16px 0 0!important;border-top:1px solid var(--ln);border-radius:0} }   /* blok záruky jako ostatní sekce: nadpis nahoře, bez panelu */
+.hk-v small{font-size:.5em;font-weight:700;margin-left:2px;letter-spacing:0}
+.tl-r.hranice::before{left:0!important;height:2px!important;background:rgba(255,255,255,.32)!important}   /* hranice postupu přes celou šířku */
+/* v8-11.2 (kritik 45. kolo) */
+@media (min-width:720px){ main .gar-k{background:var(--k)!important;padding:16px 20px!important;border-top:0!important;border-radius:16px!important} main .karta + .gar-s{margin-top:48px} }   /* záruka: nadpis nad panelem jako ostatní sekce (ruší v8-11.1) */
+.nw{white-space:nowrap}
+@media (max-width:419px){ #outsider .sek-h{flex-wrap:wrap} #outsider .sek-h span{display:block!important;flex-basis:100%;margin-top:4px} }   /* základ „10 sázek po 100 Kč“ i na mobilu */
+.d1 p{font-size:20px!important;font-weight:700!important}   /* jediné velké číslo stránky zůstává v kartě */
+.s2-n b{font-size:30px}   /* šance v tabuli zápasu menší než čas (34) */
+@media (min-width:720px){ .tl-r+.tl-r::before{left:0!important} }   /* linky v tabulce přes celou šířku jako ostatní seznamy */
+/* v8-11.3 (kritik 46. kolo) */
+@media (min-width:720px){ .tip .tab,.hk .tab{max-width:360px!important;margin-left:auto!important;margin-right:auto!important} }   /* zkratky u svých čísel, řádek na střed karty */
+@media (min-width:720px){ .vic-b{display:inline-flex;align-items:center;width:auto!important;padding:0 28px} }   /* vedlejší tlačítko na počítači podle textu */
+@media (max-width:419px){ #outsider .sek-h{flex-wrap:nowrap} #outsider .sek-h span{display:none!important} }   /* hlavička sekce jednořádková jako jinde (ruší v8-11.2) */
+/* v8-11.4 (kritik 47. kolo) */
+.vr{grid-template-columns:40px 1fr auto!important;column-gap:12px!important}.bg{column-gap:12px!important}   /* jeden sloupec zkratky ve všech seznamech: 40 + 12, jméno od stejné hrany */
+.sek.den .sek-h h2{font-size:15px;font-weight:600;letter-spacing:-.01em}   /* nadpis dne = popisek skupiny, menší než nadpis sekce */
+.odk.odk-i{display:inline-flex;justify-content:flex-start;gap:6px;padding:0;margin-top:8px;color:var(--ice);min-height:44px}.odk.odk-i .chev{color:currentColor}   /* odkaz se šipkou hned za textem (6.1) */
+.s2-n b{font-size:24px!important}.s2-n b small{font-size:13px!important}   /* jedno hlavní číslo v tabuli: čas */
+.dve,.mriz4{gap:12px}
+@media (max-width:719px){ .tl-r.moje{margin-left:-16px;margin-right:-16px;padding-left:16px!important;padding-right:16px!important;border-radius:0!important} .tl-r.moje::after{border-radius:0 3px 3px 0} }   /* zvýraznění týmu přes celou šířku obrazovky, obsah na místě */
+/* v8-11.5 (kritik 48. kolo) */
+.zal a[aria-current]::after{bottom:0!important;z-index:1}   /* podtržení záložky celé 2 px nad linkou hlavičky */
+.chev,.pata nav a::after,.proc-m .chev{box-sizing:border-box}   /* jedna velikost šipky všude */
+@media (max-width:719px){ .vr+.vr::before{right:0!important} }   /* čáry až k pravému okraji obsahu jako v appce */
+@media (min-width:720px){ .tl-r+.tl-r::before{left:16px!important;right:16px!important} .tl-r.hranice::before{left:16px!important;right:16px!important} }   /* čáry v tabulce souměrně */
+@media (min-width:720px){ main .karta .bz:has(.bz-h em){position:relative} main .karta .bz:has(.bz-h em)::after{content:"";position:absolute;left:0;top:14px;bottom:14px;width:3px;border-radius:0 2px 2px 0;background:var(--tip)} }   /* proužek tipu u Brankářů i na počítači */
+@media (max-width:719px){ .tl-r.moje{margin-left:0!important;margin-right:0!important;padding-left:0!important;padding-right:0!important;border-radius:8px!important} .tl-r.moje::after{left:-10px!important;border-radius:2px!important} }   /* zvýraznění týmu jako proužek tipu (ruší v8-11.4) */
+@media (min-width:1024px){:root{--sl:808px}}   /* v8-11.5 (kritik 48. kolo, kap. 5): okraj na počítači je 24, takže 808 = 760 + 2×24 – lícuje s appkou */
+@media (max-width:719px){ .tl-r.moje{margin-left:-8px!important;margin-right:-8px!important;padding-left:8px!important;padding-right:8px!important} .tl-r.moje::after{left:0!important;border-radius:0 2px 2px 0!important} }   /* v8-11.5: podklad o 8 px širší než obsah, proužek uvnitř – číslo má vnitřní okraj, obsah na místě */
+/* v8-11.6 (kritik 49. kolo): čáry mezi řádky se zkratkou všude od jména (jako Češi a Výsledky) */
+@media (min-width:720px){ .tl-r+.tl-r::before,.tl-r.hranice::before{left:106px!important;right:16px!important} }
+.ra+.ra::before{left:52px!important}
+@media (min-width:720px){ .ra+.ra::before{left:72px!important} }
+@media (max-width:719px){ .tl-r.moje{margin-left:0!important;margin-right:0!important;padding-left:0!important;padding-right:0!important;border-radius:0!important} .tl-r.moje::after{left:-10px!important;border-radius:2px!important} }   /* zvýraznění v šíři řádku bez zaoblení, proužek na místě proužku tipu (ruší v8-11.5) */
+@media (min-width:720px){ main .karta + .gar-s{margin-top:40px!important} }   /* v8-11.6: stejná mezera nad nadpisem jako u ostatních sekcí */
+/* v8-11.7 (kritik 50. kolo): čáry v panelech na počítači přesně od hrany obsahu (20) k hraně obsahu, u řádků se zkratkou od jména */
+@media (min-width:720px){
+  .rz+.rz::before,.bz+.bz::before,.ot+.ot::before,.ot::before{left:20px!important;right:20px!important}
+  .vr+.vr::before{left:72px!important;right:20px!important}
+  .ra+.ra::before{right:20px!important}
+  main .karta .odk{border-top-color:transparent!important;background:linear-gradient(var(--ln),var(--ln)) 20px 0/calc(100% - 40px) 1px no-repeat}
+}
+.gt-r{border-bottom:0!important;position:relative}.gt-r::after{content:"";position:absolute;left:52px;right:0;bottom:0;height:1px;background:var(--ln)}   /* zamčené řádky se zkratkou: čára od jména */
+.gt-h{min-height:44px}.gt-r:first-of-type{margin-top:0!important}   /* řádek se zámkem ve stejném rytmu 44 px */
+.vic-b{margin-top:24px!important}
+@media (max-width:719px){ .tl-r.moje{background:none!important} }   /* zvýraznění týmu na mobilu jen proužkem, jako tip */
+/* v8-11.8 (kritik 51. kolo) */
+@media (min-width:720px){ .vys .vt{border-bottom-color:transparent!important;background:linear-gradient(var(--ln),var(--ln)) 20px 100%/calc(100% - 40px) 1px no-repeat} main .karta .odk.odk-i{background:none!important;border-top:0!important} .tl-r+.tl-r::before,.tl-r.hranice::before{right:20px!important} }
+@media (max-width:719px){ .tl-r+.tl-r::before{left:86px!important} }   /* čára přesně od levé hrany jména */
+.ot{min-height:56px}   /* rozbalovací řádek 56 px (6.7) */
+/* v8-11.9 (kritik 52. kolo) */
+@media (min-width:720px){ .sek-h>span{margin-right:20px} }   /* popisek sloupce a údaje v hlavičce končí jako čísla v panelu */
+.tb-t svg.e.zk{transform:translateY(11px)}@media (min-width:720px){ .tb-t svg.e.zk{transform:translateY(16px)} }   /* zkratka v tabuli svisle na střed času/skóre, výška beze změny */
+/* v8-12.1 (kritik 55. kolo) */
+.spark-w .osa{text-align:left!important}   /* sloupec osy začíná přesně na hraně obsahu */
+.spark-k{width:14px!important;height:14px!important;margin-top:-7px!important;right:-7px!important}   /* koncový bod 10 px (+ rámeček) */
+@media (max-width:719px){ .tl-r.moje+.tl-r::before,.tl-r.moje::before{opacity:1!important} }   /* bez podkladu zůstávají čáry kolem zvýrazněného řádku */
+/* v8-12.2 (kritik 56. kolo) */
+@media (max-width:719px){
+  main .karta:not(.hk):not(.hero):not(.tabule) .odk.odk-tip{padding-left:0!important}main .karta .odk.odk-tip::before{left:-10px!important;border-radius:2px!important}   /* proužek tipu v okraji, text od hrany jako ostatní řádky */
+  main > .sek:last-child > .karta{border-bottom:0!important}   /* žádná dvojitá čára nad patičkou */
+}
+@media (min-width:720px){
+  main .karta .rz:has(.tp){box-shadow:none!important;position:relative}main .karta .rz:has(.tp)::after{content:"";display:block;position:absolute;left:0;top:12px;bottom:12px;width:3px;border-radius:0 3px 3px 0;background:var(--tip)}   /* proužek odsazený, roh panelu ho neusekne */
+  main .karta .bz:has(.bz-h em)::after{top:16px!important;bottom:16px!important}
+}
+/* v8-12.3 (kritik 57. kolo) */
+.gt-r:last-of-type::after{left:0!important}   /* poslední řádek skupiny uzavírá čára od hrany obsahu */
+/* v8-12.4 (kritik 58. kolo): tabule zápasu bez prázdného místa po erbu – zkratka jen tak vysoká jako text, odsazení nahoře = dole */
+.tb-t svg.e.zk{transform:none!important;margin-top:-14px;margin-bottom:-12px}   /* písmena stejně velká, jen bez prázdného rámečku po erbu */
+@media (min-width:720px){ .tb-t svg.e.zk{transform:none!important;margin-top:-16px;margin-bottom:-14px} }
+/* v8-12.5 (kritik 59. kolo) */
+.tb-zk{display:block;font-size:18px;font-weight:800;letter-spacing:-.01em;line-height:28px}@media (min-width:720px){ .tb-zk{font-size:20px;line-height:32px} }   /* zkratka v tabuli jako text – lze ji zarovnat k hraně */
+.tb>.tb-t:first-child{align-items:flex-start;text-align:left}.tb>.tb-t:last-child{align-items:flex-end;text-align:right}   /* tým přesně nad svou šancí (levá/pravá hrana obsahu) */
+@media (max-width:719px){
+  .dve{border-top:1px solid var(--ln);border-bottom:1px solid var(--ln)}.dve>.karta.d1{border-top:0!important;border-bottom:0!important}   /* čára pod nadpisem v jednom kuse */
+  .mriz4{border-top:1px solid var(--ln);border-bottom:1px solid var(--ln)}.mriz4>.fk3:nth-child(-n+2){border-top:0!important}   /* uzavírací čára mřížky */
+}
+/* v8-12.6 (kritik 60. kolo) */
+@media (min-width:720px){ main .pozn{margin-top:16px!important} }   /* poznámka pod panelem vždy 16 px, jako v appce */
+@media (max-width:719px){ .mriz4{column-gap:0!important}.mriz4>.fk3:nth-child(odd){padding-right:12px!important} }   /* čára mezi řádky mřížky v jednom kuse */
+/* v8-12.7 (kritik 61. kolo) */
+.hk:has(.hk-stat) .tab{margin-top:16px!important}.hk:has(.hk-stat) .kurz{margin-top:16px!important}   /* karta Čech dne bez díry kolem řádku zápasu (rytmus 16/16) */
+/* v8-12.8 (kritik 63. kolo): sloupec pořadí jen tak široký jako „32“ – číslo začíná na hraně obsahu */
+.tl-r{grid-template-columns:16px 40px 1fr auto!important}
+@media (max-width:719px){ .tl-r+.tl-r::before{left:80px!important} }
+@media (min-width:720px){ .tl-r+.tl-r::before,.tl-r.hranice::before{left:100px!important} }
+/* v8-12.9 (kritik 65. kolo) */
+.hk:has(.hk-stat) .tab .tab-t svg.e.zk{margin-top:-12px;margin-bottom:-12px}@media (min-width:720px){ .hk:has(.hk-stat) .tab .tab-t svg.e.zk{margin-top:-16px;margin-bottom:-16px} }   /* řádek zápasu v kartě Čech dne jen tak vysoký jako text */
+@media (min-width:720px){ main .karta.zive{padding-top:28px!important;padding-bottom:28px!important} }   /* živý panel s okrajem jako hlavní karta a appka */
+.tl-r.hranice::before{left:0!important}@media (min-width:720px){ .tl-r.hranice::before{left:20px!important} }   /* hranice postupu odděluje skupiny – od hrany obsahu */
+/* v8-13.0 (kritik 66. kolo) */
+.sek.den{margin-top:24px!important}@media (min-width:720px){ .sek.den{margin-top:28px!important} }   /* dny jsou podskupiny Výsledků: menší nadpis i menší mezera než sekce */
+@media (min-width:720px){
+  .dve,.mriz4{gap:0!important;background:var(--k);border-radius:16px;overflow:hidden}
+  .dve>.karta.d1,.mriz4>.fk3{background:none!important;border-radius:0!important;margin:0!important}
+  .dve>.karta.d1+.karta.d1,.mriz4>.fk3:nth-child(even){border-left:1px solid var(--ln)!important}
+  .mriz4>.fk3:nth-child(n+3){border-top:1px solid var(--ln)!important}
+}   /* Jak to funguje: na počítači jeden panel rozdělený linkami místo dlaždic */
+/* v8-13.1 (kritik 67. kolo): čára mezi řádky mřížky na počítači 20 px od okrajů panelu */
+@media (min-width:720px){
+  .mriz4>.fk3:nth-child(n+3){border-top:0!important}
+  .mriz4>.fk3:nth-child(3){background:linear-gradient(var(--ln),var(--ln)) 20px 0/calc(100% - 20px) 1px no-repeat!important}
+  .mriz4>.fk3:nth-child(4){background:linear-gradient(var(--ln),var(--ln)) 0 0/calc(100% - 20px) 1px no-repeat!important}
+}
+/* v8-13.2 (kritik 68. kolo): svislá čára v panelech na počítači také 20 px od okrajů */
+@media (min-width:720px){
+  .dve>.karta.d1+.karta.d1{border-left:0!important;background:linear-gradient(var(--ln),var(--ln)) 0 20px/1px calc(100% - 40px) no-repeat!important}
+  .mriz4>.fk3:nth-child(even){border-left:0!important}
+  .mriz4>.fk3:nth-child(2){background:linear-gradient(var(--ln),var(--ln)) 0 20px/1px calc(100% - 20px) no-repeat!important}
+  .mriz4>.fk3:nth-child(4){background:linear-gradient(var(--ln),var(--ln)) 0 0/calc(100% - 20px) 1px no-repeat,linear-gradient(var(--ln),var(--ln)) 0 0/1px calc(100% - 20px) no-repeat!important}
+}
+/* v8-13.3 (kritik 70. kolo): čára přesně od levé hrany jména (web i appka) */
+@media (max-width:719px){ .vr+.vr::before{left:52px!important} }

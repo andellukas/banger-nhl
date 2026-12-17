@@ -23,6 +23,7 @@
     }
   }
   function pojistka() {
+    if (window.BANGER_P2) return;   // v8-8.1: dorovnává plocha2.js
     poj.forEach(function (e) { e.style.marginTop = (e.dataset.mt0 || '').trim(); delete e.dataset.mt0; }); poj = [];
     if (innerWidth >= 720 || scrollY > 40) return;
     var vh = innerHeight;

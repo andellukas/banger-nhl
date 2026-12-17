@@ -1,0 +1,182 @@
+// BANGER plocha2 v8-11.1 (dřív v8-8.1) / app-v1.67 – jednoplochová první obrazovka (Lukáš 15. 12. 18:17 a 16. 12. 14:51).
+// Na mobilu první obrazovka končí celým prvkem (řádkem nebo celou krabicí), nikdy useknutým, a bez díry.
+// Volné místo se nedává do jedné natažené karty (kritik 13. kolo: „díry“), ale rozdělí se po pár px
+// do všech mezer nad okrajem. Když je to výhodnější, mezery se naopak o pár px zmenší a další řádek se vejde celý.
+// Nahrazuje staré dorovnávací skripty (prejeti.js fit, pojistka.js, úvod, zápas, Výsledky, appka) – ty se při BANGER_P2 nespustí.
+(function () {
+  window.BANGER_P2 = true;
+  var upr = [], bezi = false;
+  var KAP = 14, MIN_M = 6, ATOM = '.zive:has(.spark-w), .zive8:has(.spark8), .nab, .gar-k, .gar8, .blok-s:has(.spark-w), .hk8:has(.spark8), .vt8';   // nejvýš +14 px na jednu mezeru; při zmenšování nechat aspoň 6 px
+  function zpet() { for (var i = upr.length - 1; i >= 0; i--) upr[i][0].style.setProperty(upr[i][1], upr[i][2], upr[i][3]); upr = []; }
+  function nastav(el, prop, px) { if (prop === 'margin-top' && !puvM.has(el)) puvM.set(el, parseFloat(getComputedStyle(el).marginTop) || 0); upr.push([el, prop, el.style.getPropertyValue(prop), el.style.getPropertyPriority(prop)]); el.style.setProperty(prop, px + 'px', 'important'); }
+  function R(e) { return e.getBoundingClientRect(); }
+  function vidMez(x) { var p = x.previousElementSibling; while (p && !vidi(p)) p = p.previousElementSibling; var nad = p ? R(p).bottom : R(x.parentElement).top; return R(x).top - nad + (parseFloat(getComputedStyle(x).paddingTop) || 0); }   // viditelná mezera nad prvkem (i jeho vnitřní okraj nahoře)
+  function kapac(x) { return Math.max(0, 48 - vidMez(x)); }   // v8-9.9 (kritik 31. kolo): žádná viditelná mezera nad ~48 px
+  var puvM = new Map(); function pridano(x) { var c = parseFloat(getComputedStyle(x).marginTop) || 0; return puvM.has(x) ? Math.max(0, c - puvM.get(x)) : 0; }
+  function vidi(e) { if (!e.getClientRects().length) return false; var s = getComputedStyle(e); return s.visibility !== 'hidden' && s.display !== 'none'; }
+  function krabice(e) { var s = getComputedStyle(e); return s.backgroundColor !== 'rgba(0, 0, 0, 0)' && s.backgroundColor !== 'transparent' && parseFloat(s.borderTopLeftRadius) >= 4 && e.tagName !== 'A' && e.tagName !== 'BUTTON'; }
+  function koren() { return document.querySelector('.app-view:not([hidden]) , #v-zapasy:not([hidden]), #v-vysledky:not([hidden]), #v-ucet:not([hidden])') || document.querySelector('main'); }
+  function dno() {
+    var lis = document.querySelector('.tabbar'); if (lis && getComputedStyle(lis).display !== 'none' && R(lis).top > 0) return R(lis).top;
+    var vh = innerHeight; try { var pr = document.createElement('div'); pr.style.cssText = 'position:fixed;top:0;left:0;width:1px;height:100svh;visibility:hidden;pointer-events:none'; document.body.appendChild(pr); vh = Math.min(vh, R(pr).height || vh); pr.remove(); } catch (e) {}
+    if (window.visualViewport) vh = Math.min(vh, visualViewport.height); return vh;
+  }
+  // první prvek, který spodní okraj přeřízne: text, obrázek, nebo krabice
+  function rez(k, d, D) {
+    D = D || d;
+    var out = null;
+    [].some.call(k.querySelectorAll('*'), function (e) {
+      var b = R(e); if (b.height <= 0 || b.bottom <= d + 0.5 || b.top >= D - 0.5) return false;   // začíná nad skutečným okrajem a končí v rezervě nebo pod ní
+      if (!vidi(e)) return false;
+      var t = e.tagName === 'svg' || e.tagName === 'IMG' || e.tagName === 'INPUT' || e.tagName === 'SELECT' || [].some.call(e.childNodes, function (n) { return n.nodeType === 3 && n.textContent.trim(); });
+      var blok = b.height <= 140 && getComputedStyle(e).display !== 'inline';   // i řádek, ze kterého nad okraj kouká jen jeho horní okraj
+      if (t || blok || krabice(e)) { out = e; return true; }
+      return false;
+    });
+    for (var dl = 0; out && dl < 6; dl++) {   // co nejmenší jednotka: když spodní okraj přetíná i dítě (řádek v seznamu), vzít to dítě
+      var ch = [].filter.call(out.children, function (c) { var b = R(c); return vidi(c) && b.height > 0 && b.top < D - 0.5 && b.bottom > d + 0.5; })[0]; if (!ch) break; out = ch; }
+    return out;
+  }
+  // celá jednotka, která musí být buď celá vidět, nebo celá pod okrajem
+  function jednotka(e, k, d, hero) {
+    var u = e, a = e;
+    while (a && a !== k) {
+      if (hero && (a === hero || a.contains(hero))) break;
+      var b = R(a); if (b.height > 96 || b.top < d - 96) break;   // větší už je to blok nebo seznam – stačí, když je celý řádek (kritik 19. kolo: méně volného místa)
+      u = a; a = a.parentElement;
+    }
+    // položky vedle sebe (dva sloupce, mřížka) patří k sobě – jednotkou je celý řádek mřížky
+    for (var an = u.parentElement, hl = 0; an && an !== k && hl < 3 && !(hero && an.contains(hero)); an = an.parentElement, hl++) { var ps = getComputedStyle(an), vedle = ps.display.indexOf('grid') > -1 || (ps.display.indexOf('flex') > -1 && ps.flexDirection.indexOf('row') === 0);
+      if (R(an).height > 220) break; if (vedle && an.children.length > 1) u = an; }
+    // nadpis sekce nesmí zůstat dole sám
+    var p = u.previousElementSibling, o = u;
+    while (!p && o.parentElement && o.parentElement !== k && R(o.parentElement).top >= R(u).top - 2) { o = o.parentElement; p = o.previousElementSibling; }   // první řádek seznamu → nadpis nad seznamem
+    if (p && p.matches('.sek-h, .sec-h, h2, h3') && R(p).top > (hero ? R(hero).bottom : 0)) return { top: R(p).top, bottom: R(u).bottom, el: p, cast: u };
+    return { top: R(u).top, bottom: R(u).bottom, el: u, cast: u };
+  }
+  function osamely(k, d, hero) {
+    var hb = hero ? R(hero).bottom : 0, out = null;
+    [].some.call(k.querySelectorAll('.sek-h, .sec-h, h2, h3'), function (h) {
+      if (!vidi(h) || (hero && hero.contains(h))) return false; var b = R(h); if (b.top <= hb || b.bottom > d + 0.5 || b.top < d - 90) return false;
+      var n = h.nextElementSibling || (h.parentElement && h.parentElement.nextElementSibling); if (!n) return false;
+      var c1 = [].filter.call(n.children, function (x) { return vidi(x) && R(x).height > 0 && !x.matches('.gt-h'); })[0] || n;   // podnadpis karty se nepočítá jako obsah
+      if (R(c1).bottom <= d + 0.5) return false;
+      out = { top: b.top, bottom: R(c1).bottom, el: h, cast: c1 }; return true;
+    });
+    return out;
+  }
+  // mezery nad jednotkou: jen mezi bloky (děti koření, sekcí a panelů), nikdy uvnitř karty, nadpisu stránky nebo bloku (kritik 16. kolo)
+  // a nikdy nad přepínačem částí (Vítěz/Góly, Tabulka/Forma) – přepínač nesmí při přepnutí skákat
+  function strop0(k) { var t = 60; [].forEach.call(k.querySelectorAll('.seg, .seg8'), function (sg) { if (vidi(sg)) t = Math.max(t, R(sg).bottom); }); return t; }
+  function mezery(k, hero, jt) {
+    var m = [], strop = 60;
+    [].forEach.call(k.querySelectorAll('.seg, .seg8'), function (sg) { if (vidi(sg)) strop = Math.max(strop, R(sg).bottom); });
+    function blok(c) { return c.matches('form, .tile, .tit, .karta, .hk, .hero, .hk8, .tabule, .blok, ol, ul, nav, .list, .skup, .gar8, .vt8, p, h1, h2, h3, a, button, .sek-h, .sec-h'); }
+    function vedle(rod) { var ps = getComputedStyle(rod); return (ps.display.indexOf('flex') > -1 && ps.flexDirection.indexOf('row') === 0) || (ps.display.indexOf('grid') > -1 && ps.gridTemplateColumns.trim().split(/\s+/).length > 1); }   // v8-11.1: prvky vedle sebe (přepínač, sloupce) nemají mezeru nad sebou – přidaná by je rozhodila
+    function deti(rod, hl) { if (vedle(rod)) return; [].forEach.call(rod.children, function (c, i) { if (c.tagName === 'SCRIPT' || c.tagName === 'STYLE' || !vidi(c)) return;
+      var b = R(c), pr = c.previousElementSibling; if (i > 0 && b.top > strop - 0.5 && b.top < jt - 0.5 && !(pr && pr.matches('.sek-h, .sec-h, h1, h2, h3, .tip-k, .tit, .seg, .seg8, #podnadpis, .lead-p')) && !(i === 0 || c.matches('[role=tabpanel], .vys-panel') || (c.parentElement.matches('[role=tabpanel], .vys-panel') && c === c.parentElement.firstElementChild))) m.push(c);   // pevně: nadpis → obsah, nadpis stránky → první karta, přepínač → karta   // nadpis a jeho obsah drží u sebe
+      if (hl > 0 && !blok(c)) deti(c, hl - 1); }); }
+    deti(k, 3);
+    return m;
+  }
+  // v8-11.1 (kritik 44. kolo, kap. 4): co se nevejde do mezer mezi bloky (každá nejvýš ~48), smí do hlavní karty – po pár px mezi její části, celkem nejvýš +48
+  function pridej(x, a) {   // v8-11.7 (kritik 50. kolo): má-li blok nahoře čáru, polovina místa nad ni, polovina pod ni – čára zůstane uprostřed mezery
+    var cs = getComputedStyle(x);
+    if (parseFloat(cs.borderTopWidth) > 0) { nastav(x, 'margin-top', (parseFloat(cs.marginTop) || 0) + a / 2); nastav(x, 'padding-top', (parseFloat(cs.paddingTop) || 0) + a / 2); }
+    else nastav(x, 'margin-top', (parseFloat(cs.marginTop) || 0) + a);
+  }
+  function heroFill(k, hero, zb) {   // v8-11.2 (kritik 45. kolo): jen na jedno místo – nad poslední oddělený řádek karty (čára), jinak pod poslední řádek; nikdy mezi číslo a popisek ani mezi pole formuláře
+    if (!hero || zb < 6) return 0; var st = strop0(k), add = Math.min(zb, 16), cil = null;   // nejvýš 16 – víc už v kartě vypadá jako díra (kontrola 412×760)
+    [].forEach.call(hero.children, function (x, q) { if (q > 0 && vidi(x) && R(x).top > st && parseFloat(getComputedStyle(x).borderTopWidth) > 0) cil = x; });
+    var prv = cil ? cil.previousElementSibling : hero.lastElementChild;   // v8-11.7: řádek před čárou (šance, zápas) má místo nad i pod sebou stejně
+    var pul = prv && vidi(prv) && prv.matches('.tab, .tab8, .tb') && R(prv).top > st;   // jen řádek týmů, nikdy popisek pod číslem
+    if (pul) nastav(prv, 'margin-top', (parseFloat(getComputedStyle(prv).marginTop) || 0) + add / 2);
+    if (cil) nastav(cil, 'margin-top', (parseFloat(getComputedStyle(cil).marginTop) || 0) + (pul ? add / 2 : add));
+    else nastav(hero, 'padding-bottom', (parseFloat(getComputedStyle(hero).paddingBottom) || 0) + (pul ? add / 2 : add));
+    return add;
+  }
+  var DBG = /p2dbg/.test(location.search); function L() { if (DBG) console.log([].join.call(arguments, ' ')); }
+  function fit() {
+    if (bezi) return; bezi = true;
+    try {
+      zpet(); puvM = new Map();
+      if (innerWidth >= 720 || scrollY > 40) return;
+      var k = koren(); if (!k) return;
+      var hero = [].filter.call(k.querySelectorAll('.hk, .hero, .tabule, .hk8'), vidi)[0] || null;
+      for (var krok = 0; krok < 6; krok++) {
+        var D = dno(), d = D - 8, e = rez(k, d, D), j = null; L('krok', krok, 'dno', d, 'rez', e && e.tagName + '.' + e.className);
+        if (!e) e = [].filter.call(k.querySelectorAll(ATOM), function (a) { var b = R(a); return vidi(a) && a !== hero && !a.contains(hero) && b.top < d - 0.5 && b.bottom > d + 0.5; })[0] || null;   // blok, který patří k sobě, je useknutý, i když žádný jeho řádek ne (číslo vidět, graf pod okrajem)
+        if (!e) j = osamely(k, d, hero);   // nadpis sekce dole sám, obsah až pod okrajem
+        if (!e && !j) {   // v8-9.8 (kritik 30. kolo): nic useknuté, ale dole zbylo volno – rozdělit ho do mezer mezi bloky (každá nejvýš 40)
+          var kon0 = 0; [].forEach.call(k.querySelectorAll('*'), function (x) { var b = R(x); if (b.height > 0 && b.bottom <= D + 0.5 && b.bottom > kon0 && vidi(x)) kon0 = b.bottom; });
+          var vol0 = D - 10 - kon0; if (vol0 < 14) return;
+          var mz0 = mezery(k, hero, kon0 + 1).filter(function (x) { return R(x).top < kon0; }); if (!mz0.length) return;
+          var kp0 = mz0.map(kapac), zb0 = vol0;
+          for (var r0 = 0; r0 < 3 && zb0 > 0.5; r0++) { var v0 = mz0.filter(function (x, q) { return kp0[q] > 0.5; }); if (!v0.length) break; var p0 = zb0 / v0.length;
+            mz0.forEach(function (x, q) { if (kp0[q] <= 0.5) return; var a = Math.min(p0, kp0[q]); pridej(x, a); kp0[q] -= a; zb0 -= a; }); }
+          if (zb0 > 6) { var m1 = upr.length; heroFill(k, hero, zb0); if (rez(k, d, D)) { for (var q1 = upr.length - 1; q1 >= m1; q1--) upr[q1][0].style.setProperty(upr[q1][1], upr[q1][2], upr[q1][3]); upr.length = m1; } }
+          if (rez(k, d, D)) zpet();   // pojistka: kdyby se tím něco usekl, vrátit
+          return;
+        }
+        if (e && hero && (e === hero || hero.contains(e)) && krok === 0 && R(hero).bottom > d) return;   // hlavní karta se nevejde – řeší zámek vzhledu, ne tady
+        if (!j) j = jednotka(e, k, d, hero);
+        var atom = j.cast.closest && j.cast.closest(ATOM);   // blok, který patří k sobě (číslo + graf, nabídka): celý vidět, nebo celý pod okrajem
+        if (atom && k.contains(atom) && atom !== hero && !atom.contains(hero) && R(atom).top <= j.top + 0.5) { var pa = atom.previousElementSibling, oa = atom;
+          while (!pa && oa.parentElement && oa.parentElement !== k) { oa = oa.parentElement; pa = oa.previousElementSibling; }
+          j = (pa && pa.matches('.sek-h, .sec-h, h2, h3') && (!hero || R(pa).top > R(hero).bottom)) ? { top: R(pa).top, bottom: R(atom).bottom, el: pa, cast: atom } : { top: R(atom).top, bottom: R(atom).bottom, el: atom, cast: atom }; }
+        var mz = mezery(k, hero, j.top);
+        var n = mz.length; L('jednotka', j.el.className, j.top, j.bottom, 'mezer', n);
+        var konec = 0; [].forEach.call(k.querySelectorAll('*'), function (x) { var b = R(x); if (b.height > 0 && b.bottom <= j.top + 0.5 && b.bottom > konec && vidi(x)) konec = b.bottom; });
+        var push = Math.max(d - j.top, konec ? d - 8 - konec : 0), pull = j.bottom - d + 6;   // po stažení zůstane pod řádkem 6 px a jeho linka   // po posunu končí obsah 8 px nad okrajem – dole žádná díra po mezeře mezi sekcemi
+        var pz = mz.slice(); if (hero) [].forEach.call(hero.children, function (x, q) { if (q > 0 && vidi(x) && R(x).top > strop0(k)) pz.push(x); });   // stáhnout se smí i mezery uvnitř hlavní karty (o pár px)
+        [].forEach.call(j.cast.children || [], function (x, q) { if (q > 0 && vidi(x)) pz.push(x); });   // i uvnitř bloku, který se má vejít
+        var pullKap = 0; pz.forEach(function (x) { pullKap += Math.max(0, Math.min(12 + pridano(x), (parseFloat(getComputedStyle(x).marginTop) || 0) - (mz.indexOf(x) > -1 ? 24 : 4))); });
+        function delejPush() {
+          var kap = mz.map(kapac), sumK = kap.reduce(function (a, b) { return a + b; }, 0);
+          var zbyva2 = push;
+          for (var r = 0; r < 3 && zbyva2 > 0.5; r++) { var vol2 = mz.filter(function (x, q) { return kap[q] > 0.5; }); if (!vol2.length) break; var po = zbyva2 / vol2.length;
+            mz.forEach(function (x, q) { if (kap[q] <= 0.5) return; var a = Math.min(po, kap[q]); pridej(x, a); kap[q] -= a; zbyva2 -= a; }); }
+          if (zbyva2 > 6) zbyva2 -= heroFill(k, hero, zbyva2);   // v8-11.1: zbytek díry do hlavní karty
+          if (false && zbyva2 > 0.5 && hero) { var hd = [].filter.call(hero.children, function (x, q) { var pr = x.previousElementSibling; return q > 0 && vidi(x) && R(x).top > strop0(k) && !(pr && pr.matches('h1, h2, h3, .tip-k, .hl, .kdy')); });   // titulek a podtitulek drží u sebe   // mezi bloky to nestačilo – pár px i dovnitř hlavní karty (nejvýš 12 na mezeru)
+            if (hd.length) { var ph = Math.min(12, zbyva2 / hd.length); hd.forEach(function (x) { nastav(x, 'margin-top', (parseFloat(getComputedStyle(x).marginTop) || 0) + ph); }); zbyva2 -= ph * hd.length; } }
+          var zb = d + 14 - R(j.el).top, ze = j.el;   // o kus pod lištu – ani háček nad písmenem nesmí vykouknout while (ze.parentElement && ze.parentElement !== k && ze.parentElement.firstElementChild === ze) ze = ze.parentElement; while (ze.parentElement && ze.parentElement !== k && ze.parentElement.firstElementChild === ze) ze = ze.parentElement;   // okraj prvního dítěte se slévá s rodičem – posunout celý blok
+          for (var z2 = 0; z2 < 4 && zb > 0.5 && ze && ze !== k; z2++) {   // zbytek (slévání okrajů): když se blok nepohne, posunout jeho rodiče odsazením
+            var t0 = R(j.el).top; nastav(ze, z2 ? 'padding-top' : 'margin-top', (parseFloat(getComputedStyle(ze)[z2 ? 'paddingTop' : 'marginTop']) || 0) + zb + 1);
+            zb = d + 14 - R(j.el).top; if (R(j.el).top - t0 < 0.5) ze = ze.parentElement; }
+          if (zb > 0.5) { ze = j.el; while (ze.parentElement && ze.parentElement !== k && ze.parentElement.firstElementChild === ze) ze = ze.parentElement;   // pojistka: zámek vzhledu nesmí najít useknutý řádek
+            for (var z3 = 0; z3 < 4 && zb > 0.5 && ze && ze !== k; z3++) { var t1 = R(j.el).top; nastav(ze, z3 ? 'padding-top' : 'margin-top', (parseFloat(getComputedStyle(ze)[z3 ? 'paddingTop' : 'marginTop']) || 0) + zb + 1); zb = d + 14 - R(j.el).top; if (R(j.el).top - t1 < 0.5) ze = ze.parentElement; } }
+        }
+        function delejPull() {
+          var zbyva = pull + 1;
+          for (var t = 0; t < 4 && zbyva > 0.5; t++) {
+            var vol = pz.filter(function (x) { return (parseFloat(getComputedStyle(x).marginTop) || 0) > (mz.indexOf(x) > -1 ? 24.5 : 4.5); }); if (!vol.length) break;
+            var po2 = zbyva / vol.length;
+            vol.forEach(function (x) { var c = parseFloat(getComputedStyle(x).marginTop) || 0, s = Math.max(0, Math.min(po2, c - (mz.indexOf(x) > -1 ? 24 : 4), 12 + pridano(x))); if (s > 0.1) nastav(x, 'margin-top', c - s); });
+            zbyva = R(j.cast).bottom - d + 1;
+          }
+        }
+        function stav() { var e2 = rez(k, d, D), o2 = e2 ? null : osamely(k, d, hero); var kon = 0; [].forEach.call(k.querySelectorAll('*'), function (x) { var b = R(x); if (b.height > 0 && b.bottom <= D + 0.5 && b.bottom > kon && vidi(x)) kon = b.bottom; }); return { ok: !e2 && !o2, dira: D - kon }; }
+        function vrat(m) { for (var q = upr.length - 1; q >= m; q--) upr[q][0].style.setProperty(upr[q][1], upr[q][2], upr[q][3]); upr.length = m; }
+        // v8-8.9 (kritik 21. kolo): obě cesty se vyzkouší a vybere se ta, po které dole zbude menší díra
+        var m0 = upr.length, sA = null, sB = null;
+        if (pullKap + 4 >= pull) { delejPull(); sA = stav(); vrat(m0); }
+        delejPush(); sB = stav();
+        L('pull', pull, 'kap', pullKap, 'A', JSON.stringify(sA), 'B', JSON.stringify(sB));
+        if (sA && ((sA.ok && !sB.ok) || sA.dira + 4 <= sB.dira || (sA.ok === sB.ok && sA.dira <= sB.dira))) { vrat(m0); delejPull(); }   // menší díra vyhrává; co po stažení přesahuje, srovná další krok
+      }
+    } finally { bezi = false; }
+  }
+  // výplň první obrazovky je jen pro první obrazovku: po posunutí stránky zmizí (bez cuknutí – obsah na obrazovce zůstane na místě), ať v seznamu nezůstane díra
+  addEventListener('scroll', function () { if (!upr.length || scrollY < 60) return;
+    var kotva = null, kt = 0; [].some.call(document.querySelectorAll('main *, .app-view *'), function (x) { var b = R(x); if (b.top >= 0 && b.height > 0 && b.height < 200) { kotva = x; kt = b.top; return true; } return false; });
+    zpet(); if (kotva) { var po = R(kotva).top - kt; if (Math.abs(po) > 0.5) scrollBy(0, po); } }, { passive: true });
+  var cas; function pozdeji() { clearTimeout(cas); cas = setTimeout(fit, 60); }
+  window.BANGER_P2_FIT = fit;
+  addEventListener('load', pozdeji); addEventListener('resize', fit); addEventListener('banger:panel', pozdeji); addEventListener('hashchange', pozdeji);
+  if (document.fonts) document.fonts.ready.then(pozdeji);
+  document.addEventListener('DOMContentLoaded', function () {
+    pozdeji();
+    var obs = document.querySelector('main') || document.body;
+    try { new MutationObserver(function () { if (!bezi) pozdeji(); }).observe(obs, { childList: true, subtree: true, characterData: true }); } catch (e) {}
+  });
+})();
