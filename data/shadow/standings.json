@@ -1,7 +1,7 @@
 {
  "season": 20262027,
  "version": "shadow-v1.15",
- "updatedAt": "2026-12-17T02:09:45Z",
+ "updatedAt": "2026-12-17T04:10:56Z",
  "source": "výsledky NHL (api-web.nhle.com), spočítáno BANGERem",
  "teams": [
   {
@@ -216,17 +216,17 @@
   },
   {
    "team": "NYR",
-   "gp": 34,
+   "gp": 35,
    "w": 18,
-   "l": 14,
+   "l": 15,
    "otl": 2,
    "pts": 38,
    "rw": 17,
    "row": 18,
-   "gf": 97,
-   "ga": 104,
-   "form": "PVPVPPPVVV",
-   "ptsPct": 0.559
+   "gf": 99,
+   "ga": 108,
+   "form": "VPVPPPVVVP",
+   "ptsPct": 0.543
   },
   {
    "team": "STL",
@@ -327,6 +327,20 @@
    "ptsPct": 0.531
   },
   {
+   "team": "PHI",
+   "gp": 36,
+   "w": 13,
+   "l": 17,
+   "otl": 6,
+   "pts": 32,
+   "rw": 11,
+   "row": 12,
+   "gf": 95,
+   "ga": 115,
+   "form": "PVPPPPPVVV",
+   "ptsPct": 0.444
+  },
+  {
    "team": "CGY",
    "gp": 35,
    "w": 14,
@@ -366,20 +380,6 @@
    "gf": 103,
    "ga": 115,
    "form": "VVPVPPPVPP",
-   "ptsPct": 0.429
-  },
-  {
-   "team": "PHI",
-   "gp": 35,
-   "w": 12,
-   "l": 17,
-   "otl": 6,
-   "pts": 30,
-   "rw": 10,
-   "row": 11,
-   "gf": 91,
-   "ga": 113,
-   "form": "VPVPPPPPVV",
    "ptsPct": 0.429
   },
   {
