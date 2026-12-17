@@ -701,3 +701,5 @@ svg.e.zk.x:not(.prazdny){width:40px;flex:none}   /* zkratka vlevo v pevném slou
 }
 /* v8-13.3 (kritik 70. kolo): čára přesně od levé hrany jména (web i appka) */
 @media (max-width:719px){ .vr+.vr::before{left:52px!important} }
+/* v8-13.4 (kritik 71. kolo, Lukáš schválil 17. 12. 9:42): bez dvojité čáry nad patičkou i na stránkách zápasu (za sekcí jsou ještě skripty, proto :last-of-type) */
+@media (max-width:719px){ main > section.sek:last-of-type > .karta{border-bottom:0!important} }
