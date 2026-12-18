@@ -1,6 +1,6 @@
 {
  "model": "CORE 4.3 SE v2.5",
- "vytvoreno": "2026-12-18T16:03:27Z",
+ "vytvoreno": "2026-12-18T18:26:16Z",
  "tipDne": 2026020562,
  "tipyZamcene": false,
  "tipDneDruh": "kurz",
@@ -38,7 +38,7 @@
    "awayName": "Chicago Blackhawks",
    "slug": "2026-12-18-chicago-ottawa",
    "hasGoals": true,
-   "cas": "19:00",
+   "cas": "Hraje se",
    "kdy": "dnes 19:00",
    "fav": "OTT",
    "favShort": "Ottawa",
@@ -73,7 +73,7 @@
     "CHI",
     "OTT"
    ],
-   "tipDrive": null
+   "tipDrive": "CHI"
   },
   {
    "gameId": 2026020561,

@@ -703,3 +703,7 @@ svg.e.zk.x:not(.prazdny){width:40px;flex:none}   /* zkratka vlevo v pevném slou
 @media (max-width:719px){ .vr+.vr::before{left:52px!important} }
 /* v8-13.4 (kritik 71. kolo, Lukáš schválil 17. 12. 9:42): bez dvojité čáry nad patičkou i na stránkách zápasu (za sekcí jsou ještě skripty, proto :last-of-type) */
 @media (max-width:719px){ main > section.sek:last-of-type > .karta{border-bottom:0!important} }
+
+/* v8-13.5 (Lukáš 18. 12. 2026): BANGER VIP – kroky bez popisku zarovnané na střed čísla; třída k1 je jen na stránce VIP */
+.kroky .kr.k1{grid-template-columns:1fr;align-items:center;min-height:56px;font-size:15px;font-weight:400;color:var(--t)}
+main .karta p.kurz.zisk-t b.num.vip-c,main .karta p.kurz.zisk-r b.num.vip-c{color:var(--t)}
