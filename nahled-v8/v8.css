@@ -708,3 +708,16 @@ svg.e.zk.x:not(.prazdny){width:40px;flex:none}   /* zkratka vlevo v pevném slou
 .kroky .kr.k1{grid-template-columns:1fr;align-items:center;min-height:56px;font-size:15px;font-weight:400;color:var(--t)}
 main .karta p.kurz.zisk-t b.num.vip-c,main .karta p.kurz.zisk-r b.num.vip-c{color:var(--t)}
 .odk.odk-x{color:var(--s)}.odk.odk-x small{color:var(--m);font-weight:500;font-size:13px}   /* v8-13.6: partner bez odkazu – jen na stránce VIP */
+/* v8-13.7 (Lukáš 18. 12. 2026 20:26): stránka BANGER VIP – ukázka zprávy z telefonu. Třídy vipz* jen na stránce VIP. */
+.vipz-chat{display:flex;flex-direction:column;gap:6px;margin-top:10px}
+.vipz-b{display:flex;flex-direction:column;gap:2px;width:100%;max-width:420px;padding:8px 14px;border-radius:16px 16px 16px 4px;background:var(--k2);font-size:15px;line-height:1.4;color:var(--t)}
+.vipz-b small{font-size:13px;color:var(--m);font-weight:500;margin-bottom:2px}
+.vipz-b b{font-weight:600}
+.vipz-b strong{font-weight:700;color:var(--tip)}
+.vipz-ja{align-self:flex-start}
+.vipz-ja strong{color:var(--t)}
+.kroky .kr.k1 small{display:block;color:var(--s);font-size:14px;font-weight:400;margin-top:2px}
+.kroky .kr.k1 b{display:block;font-weight:600}
+@media (min-width:720px){.vipz{display:grid;grid-template-columns:minmax(0,380px) 1fr;column-gap:32px;align-items:end}.vipz .tip-k{grid-column:1/-1}.vipz .akce{margin-top:0}}   /* v8-13.8 (kritik VIP): na počítači ukázka vlevo, cena a tlačítko vpravo */
+@media (min-width:720px){.vipz .btn-z{white-space:nowrap}}
+@media (min-width:720px){.vipz .akce{align-self:end}.pata nav{grid-template-columns:repeat(3,1fr)}}   /* v8-13.8 (kritik VIP 3. kolo): tlačítko dolů jen na počítači; patička 6 odkazů = 2 plné řádky */
