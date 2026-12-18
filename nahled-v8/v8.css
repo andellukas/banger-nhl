@@ -707,3 +707,4 @@ svg.e.zk.x:not(.prazdny){width:40px;flex:none}   /* zkratka vlevo v pevném slou
 /* v8-13.5 (Lukáš 18. 12. 2026): BANGER VIP – kroky bez popisku zarovnané na střed čísla; třída k1 je jen na stránce VIP */
 .kroky .kr.k1{grid-template-columns:1fr;align-items:center;min-height:56px;font-size:15px;font-weight:400;color:var(--t)}
 main .karta p.kurz.zisk-t b.num.vip-c,main .karta p.kurz.zisk-r b.num.vip-c{color:var(--t)}
+.odk.odk-x{color:var(--s)}.odk.odk-x small{color:var(--m);font-weight:500;font-size:13px}   /* v8-13.6: partner bez odkazu – jen na stránce VIP */
