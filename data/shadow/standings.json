@@ -1,7 +1,7 @@
 {
  "season": 20262027,
  "version": "shadow-v1.15",
- "updatedAt": "2026-12-18T18:03:30Z",
+ "updatedAt": "2026-12-18T22:07:45Z",
  "source": "výsledky NHL (api-web.nhle.com), spočítáno BANGERem",
  "teams": [
   {
@@ -62,17 +62,17 @@
   },
   {
    "team": "OTT",
-   "gp": 36,
+   "gp": 37,
    "w": 22,
-   "l": 9,
+   "l": 10,
    "otl": 5,
    "pts": 49,
    "rw": 19,
    "row": 20,
-   "gf": 114,
-   "ga": 97,
-   "form": "VPVPVVVVPP",
-   "ptsPct": 0.681
+   "gf": 115,
+   "ga": 102,
+   "form": "PVPVVVVPPP",
+   "ptsPct": 0.662
   },
   {
    "team": "COL",
@@ -426,17 +426,17 @@
   },
   {
    "team": "CHI",
-   "gp": 34,
-   "w": 12,
+   "gp": 35,
+   "w": 13,
    "l": 20,
    "otl": 2,
-   "pts": 26,
-   "rw": 9,
-   "row": 12,
-   "gf": 83,
-   "ga": 131,
-   "form": "VVVVPPPPPP",
-   "ptsPct": 0.382
+   "pts": 28,
+   "rw": 10,
+   "row": 13,
+   "gf": 88,
+   "ga": 132,
+   "form": "VVVPPPPPPV",
+   "ptsPct": 0.4
   },
   {
    "team": "VAN",
