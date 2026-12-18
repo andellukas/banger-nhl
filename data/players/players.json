@@ -1,6 +1,6 @@
 {
  "version": "players-v1.0",
- "updatedAt": "2026-12-17T22:02:00Z",
+ "updatedAt": "2026-12-18T05:17:25Z",
  "zdroj": "NHL (api-web.nhle.com), veřejná data",
  "hraci": {
   "8477956": {
@@ -9,12 +9,21 @@
    "tym": "BOS",
    "pozice": "R",
    "brankar": false,
-   "zapasy": 27,
+   "zapasy": 28,
    "goly": 11,
-   "asistence": 22,
-   "body": 33,
-   "plus_minus": 2,
+   "asistence": 23,
+   "body": 34,
+   "plus_minus": 1,
    "poslednich5": [
+    {
+     "datum": "2026-12-17",
+     "souper": "STL",
+     "doma": true,
+     "goly": 0,
+     "asistence": 1,
+     "body": 1,
+     "cas": "21:44"
+    },
     {
      "datum": "2026-12-08",
      "souper": "FLA",
@@ -50,15 +59,6 @@
      "asistence": 1,
      "body": 1,
      "cas": "17:34"
-    },
-    {
-     "datum": "2026-11-21",
-     "souper": "WSH",
-     "doma": true,
-     "goly": 1,
-     "asistence": 2,
-     "body": 3,
-     "cas": "20:00"
     }
    ]
   },
@@ -68,12 +68,21 @@
    "tym": "BOS",
    "pozice": "C",
    "brankar": false,
-   "zapasy": 32,
+   "zapasy": 33,
    "goly": 7,
-   "asistence": 17,
-   "body": 24,
+   "asistence": 18,
+   "body": 25,
    "plus_minus": -3,
    "poslednich5": [
+    {
+     "datum": "2026-12-17",
+     "souper": "STL",
+     "doma": true,
+     "goly": 0,
+     "asistence": 1,
+     "body": 1,
+     "cas": "20:08"
+    },
     {
      "datum": "2026-12-15",
      "souper": "FLA",
@@ -109,15 +118,6 @@
      "asistence": 1,
      "body": 1,
      "cas": "17:33"
-    },
-    {
-     "datum": "2026-12-08",
-     "souper": "FLA",
-     "doma": false,
-     "goly": 0,
-     "asistence": 1,
-     "body": 1,
-     "cas": "20:38"
     }
    ]
   },
@@ -599,12 +599,21 @@
    "tym": "CGY",
    "pozice": "R",
    "brankar": false,
-   "zapasy": 35,
+   "zapasy": 36,
    "goly": 4,
-   "asistence": 7,
-   "body": 11,
-   "plus_minus": -12,
+   "asistence": 8,
+   "body": 12,
+   "plus_minus": -11,
    "poslednich5": [
+    {
+     "datum": "2026-12-17",
+     "souper": "TBL",
+     "doma": false,
+     "goly": 0,
+     "asistence": 1,
+     "body": 1,
+     "cas": "11:27"
+    },
     {
      "datum": "2026-12-15",
      "souper": "BUF",
@@ -640,15 +649,6 @@
      "asistence": 0,
      "body": 0,
      "cas": "13:05"
-    },
-    {
-     "datum": "2026-12-05",
-     "souper": "WSH",
-     "doma": true,
-     "goly": 0,
-     "asistence": 0,
-     "body": 0,
-     "cas": "16:01"
     }
    ]
   },
@@ -771,12 +771,20 @@
    "tym": "UTA",
    "pozice": "G",
    "brankar": true,
-   "zapasy": 24,
-   "vyhry": 13,
-   "uspesnost": 0.88296,
-   "prumer_golu": 2.937559,
-   "nuly": 3,
+   "zapasy": 25,
+   "vyhry": 14,
+   "uspesnost": 0.888525,
+   "prumer_golu": 2.817604,
+   "nuly": 4,
    "poslednich5": [
+    {
+     "datum": "2026-12-17",
+     "souper": "CAR",
+     "doma": true,
+     "chytal": 1.0,
+     "golu": 0,
+     "rozhodnuti": "W"
+    },
     {
      "datum": "2026-12-14",
      "souper": "COL",
@@ -808,14 +816,6 @@
      "chytal": 0.888889,
      "golu": 4,
      "rozhodnuti": "L"
-    },
-    {
-     "datum": "2026-12-02",
-     "souper": "WPG",
-     "doma": true,
-     "chytal": 0.84375,
-     "golu": 5,
-     "rozhodnuti": "W"
     }
    ]
   },
