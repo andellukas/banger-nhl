@@ -1,7 +1,7 @@
 {
  "season": 20262027,
  "version": "shadow-v1.15",
- "updatedAt": "2026-12-19T02:11:42Z",
+ "updatedAt": "2026-12-19T04:13:44Z",
  "source": "výsledky NHL (api-web.nhle.com), spočítáno BANGERem",
  "teams": [
   {
@@ -17,6 +17,20 @@
    "ga": 69,
    "form": "VVVPVVVVVP",
    "ptsPct": 0.809
+  },
+  {
+   "team": "MIN",
+   "gp": 37,
+   "w": 24,
+   "l": 7,
+   "otl": 6,
+   "pts": 54,
+   "rw": 21,
+   "row": 24,
+   "gf": 129,
+   "ga": 92,
+   "form": "PPVVVPPVVV",
+   "ptsPct": 0.73
   },
   {
    "team": "EDM",
@@ -45,20 +59,6 @@
    "ga": 98,
    "form": "VVVVVVVVPV",
    "ptsPct": 0.743
-  },
-  {
-   "team": "MIN",
-   "gp": 36,
-   "w": 23,
-   "l": 7,
-   "otl": 6,
-   "pts": 52,
-   "rw": 20,
-   "row": 23,
-   "gf": 126,
-   "ga": 90,
-   "form": "PPPVVVPPVV",
-   "ptsPct": 0.722
   },
   {
    "team": "OTT",
@@ -131,6 +131,20 @@
    "ptsPct": 0.595
   },
   {
+   "team": "NSH",
+   "gp": 35,
+   "w": 18,
+   "l": 10,
+   "otl": 7,
+   "pts": 43,
+   "rw": 14,
+   "row": 16,
+   "gf": 113,
+   "ga": 102,
+   "form": "VPVPPPVVPV",
+   "ptsPct": 0.614
+  },
+  {
    "team": "DAL",
    "gp": 33,
    "w": 20,
@@ -159,32 +173,18 @@
    "ptsPct": 0.618
   },
   {
-   "team": "NSH",
-   "gp": 34,
-   "w": 17,
-   "l": 10,
-   "otl": 7,
-   "pts": 41,
-   "rw": 13,
-   "row": 15,
-   "gf": 108,
-   "ga": 101,
-   "form": "PVPVPPPVVP",
-   "ptsPct": 0.603
-  },
-  {
    "team": "MTL",
-   "gp": 35,
+   "gp": 36,
    "w": 17,
    "l": 12,
-   "otl": 6,
-   "pts": 40,
+   "otl": 7,
+   "pts": 41,
    "rw": 12,
    "row": 15,
-   "gf": 99,
-   "ga": 104,
-   "form": "PPPPVPPPVV",
-   "ptsPct": 0.571
+   "gf": 102,
+   "ga": 108,
+   "form": "PPPVPPPVVP",
+   "ptsPct": 0.569
   },
   {
    "team": "STL",
@@ -215,6 +215,20 @@
    "ptsPct": 0.574
   },
   {
+   "team": "BUF",
+   "gp": 35,
+   "w": 17,
+   "l": 13,
+   "otl": 5,
+   "pts": 39,
+   "rw": 11,
+   "row": 17,
+   "gf": 112,
+   "ga": 114,
+   "form": "PPVVPPVVVV",
+   "ptsPct": 0.557
+  },
+  {
    "team": "WPG",
    "gp": 36,
    "w": 17,
@@ -230,31 +244,17 @@
   },
   {
    "team": "NYR",
-   "gp": 35,
+   "gp": 36,
    "w": 18,
-   "l": 15,
+   "l": 16,
    "otl": 2,
    "pts": 38,
    "rw": 17,
    "row": 18,
-   "gf": 99,
-   "ga": 108,
-   "form": "VPVPPPVVVP",
-   "ptsPct": 0.543
-  },
-  {
-   "team": "BUF",
-   "gp": 34,
-   "w": 16,
-   "l": 13,
-   "otl": 5,
-   "pts": 37,
-   "rw": 11,
-   "row": 16,
-   "gf": 108,
-   "ga": 111,
-   "form": "VPPVVPPVVV",
-   "ptsPct": 0.544
+   "gf": 100,
+   "ga": 113,
+   "form": "PVPPPVVVPP",
+   "ptsPct": 0.528
   },
   {
    "team": "NYI",
@@ -272,17 +272,17 @@
   },
   {
    "team": "ANA",
-   "gp": 36,
+   "gp": 37,
    "w": 17,
-   "l": 16,
+   "l": 17,
    "otl": 3,
    "pts": 37,
    "rw": 15,
    "row": 17,
-   "gf": 133,
-   "ga": 134,
-   "form": "PPPVVPVPVV",
-   "ptsPct": 0.514
+   "gf": 135,
+   "ga": 137,
+   "form": "PPVVPVPVVP",
+   "ptsPct": 0.5
   },
   {
    "team": "SJS",
@@ -314,17 +314,45 @@
   },
   {
    "team": "SEA",
-   "gp": 33,
+   "gp": 34,
    "w": 15,
    "l": 13,
-   "otl": 5,
-   "pts": 35,
+   "otl": 6,
+   "pts": 36,
    "rw": 12,
    "row": 13,
-   "gf": 110,
-   "ga": 118,
-   "form": "PPVPVPPPVP",
-   "ptsPct": 0.53
+   "gf": 114,
+   "ga": 123,
+   "form": "PVPVPPPVPP",
+   "ptsPct": 0.529
+  },
+  {
+   "team": "PHI",
+   "gp": 37,
+   "w": 14,
+   "l": 17,
+   "otl": 6,
+   "pts": 34,
+   "rw": 12,
+   "row": 13,
+   "gf": 100,
+   "ga": 117,
+   "form": "VPPPPPVVVV",
+   "ptsPct": 0.459
+  },
+  {
+   "team": "PIT",
+   "gp": 36,
+   "w": 15,
+   "l": 18,
+   "otl": 3,
+   "pts": 33,
+   "rw": 7,
+   "row": 12,
+   "gf": 109,
+   "ga": 122,
+   "form": "PVPVVPVVPV",
+   "ptsPct": 0.458
   },
   {
    "team": "CGY",
@@ -341,20 +369,6 @@
    "ptsPct": 0.444
   },
   {
-   "team": "PHI",
-   "gp": 36,
-   "w": 13,
-   "l": 17,
-   "otl": 6,
-   "pts": 32,
-   "rw": 11,
-   "row": 12,
-   "gf": 95,
-   "ga": 115,
-   "form": "PVPPPPPVVV",
-   "ptsPct": 0.444
-  },
-  {
    "team": "CBJ",
    "gp": 33,
    "w": 15,
@@ -367,20 +381,6 @@
    "ga": 105,
    "form": "PVVVVVPPPV",
    "ptsPct": 0.47
-  },
-  {
-   "team": "PIT",
-   "gp": 35,
-   "w": 14,
-   "l": 18,
-   "otl": 3,
-   "pts": 31,
-   "rw": 7,
-   "row": 11,
-   "gf": 104,
-   "ga": 118,
-   "form": "VPVPVVPVVP",
-   "ptsPct": 0.443
   },
   {
    "team": "LAK",
@@ -412,17 +412,17 @@
   },
   {
    "team": "DET",
-   "gp": 34,
+   "gp": 35,
    "w": 12,
-   "l": 17,
+   "l": 18,
    "otl": 5,
    "pts": 29,
    "rw": 10,
    "row": 10,
-   "gf": 87,
-   "ga": 103,
-   "form": "VPPPPPPPVV",
-   "ptsPct": 0.426
+   "gf": 89,
+   "ga": 108,
+   "form": "PPPPPPPVVP",
+   "ptsPct": 0.414
   },
   {
    "team": "CHI",
