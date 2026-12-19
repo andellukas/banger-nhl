@@ -1,6 +1,6 @@
 {
  "version": "players-v1.0",
- "updatedAt": "2026-12-19T17:00:30Z",
+ "updatedAt": "2026-12-19T21:14:49Z",
  "zdroj": "NHL (api-web.nhle.com), veřejná data",
  "hraci": {
   "8477956": {
@@ -9,12 +9,21 @@
    "tym": "BOS",
    "pozice": "R",
    "brankar": false,
-   "zapasy": 28,
+   "zapasy": 29,
    "goly": 11,
-   "asistence": 23,
-   "body": 34,
+   "asistence": 24,
+   "body": 35,
    "plus_minus": 1,
    "poslednich5": [
+    {
+     "datum": "2026-12-19",
+     "souper": "NJD",
+     "doma": false,
+     "goly": 0,
+     "asistence": 1,
+     "body": 1,
+     "cas": "19:28"
+    },
     {
      "datum": "2026-12-17",
      "souper": "STL",
@@ -50,15 +59,6 @@
      "asistence": 0,
      "body": 0,
      "cas": "5:50"
-    },
-    {
-     "datum": "2026-11-25",
-     "souper": "WPG",
-     "doma": true,
-     "goly": 0,
-     "asistence": 1,
-     "body": 1,
-     "cas": "17:34"
     }
    ]
   },
@@ -68,12 +68,21 @@
    "tym": "BOS",
    "pozice": "C",
    "brankar": false,
-   "zapasy": 33,
+   "zapasy": 34,
    "goly": 7,
    "asistence": 18,
    "body": 25,
-   "plus_minus": -3,
+   "plus_minus": -4,
    "poslednich5": [
+    {
+     "datum": "2026-12-19",
+     "souper": "NJD",
+     "doma": false,
+     "goly": 0,
+     "asistence": 0,
+     "body": 0,
+     "cas": "17:49"
+    },
     {
      "datum": "2026-12-17",
      "souper": "STL",
@@ -109,15 +118,6 @@
      "asistence": 1,
      "body": 1,
      "cas": "18:16"
-    },
-    {
-     "datum": "2026-12-10",
-     "souper": "TBL",
-     "doma": false,
-     "goly": 0,
-     "asistence": 1,
-     "body": 1,
-     "cas": "17:33"
     }
    ]
   },
@@ -599,12 +599,21 @@
    "tym": "CGY",
    "pozice": "R",
    "brankar": false,
-   "zapasy": 36,
+   "zapasy": 37,
    "goly": 4,
    "asistence": 8,
    "body": 12,
    "plus_minus": -11,
    "poslednich5": [
+    {
+     "datum": "2026-12-19",
+     "souper": "FLA",
+     "doma": false,
+     "goly": 0,
+     "asistence": 0,
+     "body": 0,
+     "cas": "11:56"
+    },
     {
      "datum": "2026-12-17",
      "souper": "TBL",
@@ -640,15 +649,6 @@
      "asistence": 0,
      "body": 0,
      "cas": "9:31"
-    },
-    {
-     "datum": "2026-12-08",
-     "souper": "NSH",
-     "doma": true,
-     "goly": 0,
-     "asistence": 0,
-     "body": 0,
-     "cas": "13:05"
     }
    ]
   },
