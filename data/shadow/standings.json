@@ -1,7 +1,7 @@
 {
  "season": 20262027,
  "version": "shadow-v1.15",
- "updatedAt": "2026-12-19T18:06:05Z",
+ "updatedAt": "2026-12-19T20:08:12Z",
  "source": "výsledky NHL (api-web.nhle.com), spočítáno BANGERem",
  "teams": [
   {
@@ -17,6 +17,20 @@
    "ga": 72,
    "form": "VVPVVVVVPV",
    "ptsPct": 0.814
+  },
+  {
+   "team": "NJD",
+   "gp": 36,
+   "w": 27,
+   "l": 9,
+   "otl": 0,
+   "pts": 54,
+   "rw": 21,
+   "row": 25,
+   "gf": 146,
+   "ga": 100,
+   "form": "VVVVVVVPVV",
+   "ptsPct": 0.75
   },
   {
    "team": "MIN",
@@ -45,20 +59,6 @@
    "ga": 98,
    "form": "PVVVVVVVPV",
    "ptsPct": 0.73
-  },
-  {
-   "team": "NJD",
-   "gp": 35,
-   "w": 26,
-   "l": 9,
-   "otl": 0,
-   "pts": 52,
-   "rw": 20,
-   "row": 24,
-   "gf": 141,
-   "ga": 98,
-   "form": "VVVVVVVVPV",
-   "ptsPct": 0.743
   },
   {
    "team": "OTT",
@@ -202,17 +202,17 @@
   },
   {
    "team": "BOS",
-   "gp": 34,
+   "gp": 35,
    "w": 19,
-   "l": 14,
+   "l": 15,
    "otl": 1,
    "pts": 39,
    "rw": 14,
    "row": 18,
-   "gf": 117,
-   "ga": 105,
-   "form": "PVPVPVPPVP",
-   "ptsPct": 0.574
+   "gf": 119,
+   "ga": 110,
+   "form": "VPVPVPPVPP",
+   "ptsPct": 0.557
   },
   {
    "team": "BUF",
