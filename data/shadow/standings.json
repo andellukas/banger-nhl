@@ -1,7 +1,7 @@
 {
  "season": 20262027,
  "version": "shadow-v1.15",
- "updatedAt": "2026-12-19T20:08:12Z",
+ "updatedAt": "2026-12-19T22:10:14Z",
  "source": "výsledky NHL (api-web.nhle.com), spočítáno BANGERem",
  "teams": [
   {
@@ -89,6 +89,20 @@
    "ptsPct": 0.671
   },
   {
+   "team": "FLA",
+   "gp": 36,
+   "w": 21,
+   "l": 10,
+   "otl": 5,
+   "pts": 47,
+   "rw": 18,
+   "row": 20,
+   "gf": 118,
+   "ga": 101,
+   "form": "PVVPVVVPPV",
+   "ptsPct": 0.653
+  },
+  {
    "team": "VGK",
    "gp": 36,
    "w": 19,
@@ -101,20 +115,6 @@
    "ga": 105,
    "form": "PVPVVVPPPP",
    "ptsPct": 0.653
-  },
-  {
-   "team": "FLA",
-   "gp": 35,
-   "w": 20,
-   "l": 10,
-   "otl": 5,
-   "pts": 45,
-   "rw": 17,
-   "row": 19,
-   "gf": 114,
-   "ga": 100,
-   "form": "VPVVPVVVPP",
-   "ptsPct": 0.643
   },
   {
    "team": "UTA",
@@ -356,17 +356,17 @@
   },
   {
    "team": "CGY",
-   "gp": 36,
+   "gp": 37,
    "w": 14,
-   "l": 18,
+   "l": 19,
    "otl": 4,
    "pts": 32,
    "rw": 13,
    "row": 14,
-   "gf": 91,
-   "ga": 129,
-   "form": "PPVPPVVPPP",
-   "ptsPct": 0.444
+   "gf": 92,
+   "ga": 133,
+   "form": "PVPPVVPPPP",
+   "ptsPct": 0.432
   },
   {
    "team": "CBJ",
