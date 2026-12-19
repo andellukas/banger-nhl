@@ -1,6 +1,6 @@
 {
  "version": "players-v1.0",
- "updatedAt": "2026-12-18T21:56:59Z",
+ "updatedAt": "2026-12-19T05:07:03Z",
  "zdroj": "NHL (api-web.nhle.com), veřejná data",
  "hraci": {
   "8477956": {
@@ -481,12 +481,21 @@
    "tym": "BUF",
    "pozice": "C",
    "brankar": false,
-   "zapasy": 26,
+   "zapasy": 27,
    "goly": 6,
    "asistence": 7,
    "body": 13,
    "plus_minus": 5,
    "poslednich5": [
+    {
+     "datum": "2026-12-18",
+     "souper": "MTL",
+     "doma": true,
+     "goly": 0,
+     "asistence": 0,
+     "body": 0,
+     "cas": "17:36"
+    },
     {
      "datum": "2026-12-15",
      "souper": "CGY",
@@ -522,15 +531,6 @@
      "asistence": 0,
      "body": 0,
      "cas": "15:32"
-    },
-    {
-     "datum": "2026-12-06",
-     "souper": "SEA",
-     "doma": false,
-     "goly": 0,
-     "asistence": 0,
-     "body": 0,
-     "cas": "16:37"
     }
    ]
   },
@@ -825,12 +825,20 @@
    "tym": "MTL",
    "pozice": "G",
    "brankar": true,
-   "zapasy": 14,
+   "zapasy": 15,
    "vyhry": 6,
-   "uspesnost": 0.87172,
-   "prumer_golu": 3.185456,
+   "uspesnost": 0.872679,
+   "prumer_golu": 3.239656,
    "nuly": 0,
    "poslednich5": [
+    {
+     "datum": "2026-12-18",
+     "souper": "BUF",
+     "doma": false,
+     "chytal": 0.882353,
+     "golu": 4,
+     "rozhodnuti": "O"
+    },
     {
      "datum": "2026-12-14",
      "souper": "EDM",
@@ -861,14 +869,6 @@
      "doma": false,
      "chytal": 0.736842,
      "golu": 5,
-     "rozhodnuti": "L"
-    },
-    {
-     "datum": "2026-11-23",
-     "souper": "LAK",
-     "doma": true,
-     "chytal": 0.909091,
-     "golu": 2,
      "rozhodnuti": "L"
     }
    ]
