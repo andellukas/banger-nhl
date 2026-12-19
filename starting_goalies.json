@@ -1,0 +1,228 @@
+{
+  "date": "2026-12-19",
+  "updatedAt": "2026-12-19T17:13:58.413002+00:00",
+  "teams": {
+    "CBJ": {
+      "name": "Jet Greaves",
+      "status": "confirmed",
+      "date": "2026-12-19",
+      "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
+      "goalieId": "8482982",
+      "sourceLabel": "RotoWire",
+      "checkedAt": "2026-12-19T16:12:36.485801+00:00",
+      "gameId": 2026020572,
+      "confirmationBasis": "rotowire_status_page",
+      "confirmationEvidence": "RotoWire Starting Goalies: Confirmed"
+    },
+    "CGY": {
+      "name": "Dustin Wolf",
+      "status": "projected",
+      "date": "2026-12-19",
+      "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
+      "goalieId": "8481692",
+      "sourceLabel": "RotoWire",
+      "checkedAt": "2026-12-19T17:13:56.156714+00:00",
+      "gameId": 2026020568
+    },
+    "DAL": {
+      "name": "Casey DeSmith",
+      "status": "projected",
+      "date": "2026-12-19",
+      "source": "https://themorningpuck.com/starting-goalies",
+      "sourceLabel": "The Morning Puck",
+      "goalieId": "8479193",
+      "checkedAt": "2026-12-19T17:13:55.978476+00:00",
+      "sourceEvidence": {
+        "dateHeader": "Starting Goalies | The Morning Puck menu The Morning Puck Starting Goalies Line Combinations Anaheim Ducks Boston Bruins Buffalo Sabres Calgary Flames Carolina Hurricanes Chicago Blackhawks Colorado Avalanche Columbus Blue Jackets Dallas Stars Detroit Red Wings Edmonton Oilers Florida Panthers Los Angeles Kings Minnesota Wild Montréal Canadiens Nashville Predators New Jersey Devils New York Islanders New York Rangers Ottawa Senators Philadelphia Flyers Pittsburgh Penguins San Jose Sharks Seattle Kraken St. Louis Blues Tampa Bay Lightning Toronto Maple Leafs Utah Mammoth Vancouver Canucks Vegas Golden Knights Washington Capitals Winnipeg Jets Stats The Morning Puck Starting Goalies Line Combinations Stats Starting Goalies chevron_left Previous DayNext Day chevron_right 2026-12-19 New Jersey Devils Hellebuyck37 Connor Hellebuyck LIKELY vs Boston Bruins DiPietro30 Michael DiPietro LIKELY Florida Panthers Markstrom25 Jacob Markstrom LIKELY vs Calgary Flames Wolf32 Dustin Wolf LIKELY Edmonton Oilers Jarry35 Tristan Jarry LIKELY vs Utah Mammoth Vejmelka70 Karel Vejmelka LIKELY Toronto Maple Leafs Stolarz41 Anthony Stolarz LIKELY vs Tampa Bay Lightning Hildeby35 Dennis Hildeby PROJECTED Washington Capitals Thompson48 Logan Thompson LIKELY vs St. Louis Blues Hofer30 Joel Hofer LIKELY Columbus Blue Jackets Talbot33 Cam Talbot LIKELY vs Los Angeles Kings Kuemper35 Darcy Kuemper LIKELY Minnesota Wild Gustavsson32 Filip Gustavsson LIKELY vs Montréal Canadiens Dobes75 Jakub Dobes LIKELY Winnipeg Jets Daws35 Nico Daws PROJECTED vs Dallas Stars DeSmith1 Casey DeSmith LIKELY Vancouver Canucks Lankinen32 Kevin Lankinen PROJECTED vs San Jose Sharks Askarov30 Yaroslav Askarov PROJECTED Contact Us | Privacy Policy TheMorningPuck.com is not affiliated with the NHL or NHLPA.",
+        "teamContext": "Winnipeg Jets Daws35 Nico Daws PROJECTED vs Dallas Stars DeSmith1",
+        "goalieText": "Casey DeSmith",
+        "statusContext": "LIKELY VANCOUVER CANUCKS LANKINEN32",
+        "team": "DAL",
+        "date": "2026-12-19",
+        "gameId": 2026020574,
+        "startTimeUTC": "2026-12-20T00:00:00Z"
+      },
+      "gameId": 2026020574
+    },
+    "EDM": {
+      "name": "Tristan Jarry",
+      "status": "confirmed",
+      "date": "2026-12-19",
+      "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
+      "goalieId": "8477465",
+      "sourceLabel": "RotoWire",
+      "checkedAt": "2026-12-19T05:00:13.319025+00:00",
+      "gameId": 2026020569,
+      "confirmationBasis": "rotowire_status_page",
+      "confirmationEvidence": "RotoWire Starting Goalies: Confirmed"
+    },
+    "FLA": {
+      "name": "Jacob Markstrom",
+      "status": "confirmed",
+      "date": "2026-12-19",
+      "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
+      "goalieId": "8474593",
+      "sourceLabel": "RotoWire",
+      "checkedAt": "2026-12-19T15:50:04.616075+00:00",
+      "gameId": 2026020568,
+      "confirmationBasis": "rotowire_status_page",
+      "confirmationEvidence": "RotoWire Starting Goalies: Confirmed"
+    },
+    "LAK": {
+      "name": "Anton Forsberg",
+      "status": "confirmed",
+      "date": "2026-12-19",
+      "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
+      "goalieId": "8476341",
+      "sourceLabel": "RotoWire",
+      "checkedAt": "2026-12-19T17:01:07.312844+00:00",
+      "gameId": 2026020572,
+      "confirmationBasis": "rotowire_status_page",
+      "confirmationEvidence": "RotoWire Starting Goalies: Confirmed"
+    },
+    "MIN": {
+      "name": "Jesper Wallstedt",
+      "status": "confirmed",
+      "date": "2026-12-19",
+      "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
+      "goalieId": "8482661",
+      "sourceLabel": "RotoWire",
+      "checkedAt": "2026-12-19T05:00:13.319025+00:00",
+      "gameId": 2026020573,
+      "confirmationBasis": "rotowire_status_page",
+      "confirmationEvidence": "RotoWire Starting Goalies: Confirmed"
+    },
+    "MTL": {
+      "name": "Jacob Fowler",
+      "status": "confirmed",
+      "date": "2026-12-19",
+      "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
+      "goalieId": "8484170",
+      "sourceLabel": "RotoWire",
+      "checkedAt": "2026-12-19T05:00:13.319025+00:00",
+      "gameId": 2026020573,
+      "confirmationBasis": "rotowire_status_page",
+      "confirmationEvidence": "RotoWire Starting Goalies: Confirmed"
+    },
+    "SJS": {
+      "name": "Yaroslav Askarov",
+      "status": "projected",
+      "date": "2026-12-19",
+      "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
+      "goalieId": "8482137",
+      "sourceLabel": "RotoWire",
+      "checkedAt": "2026-12-19T17:13:56.156714+00:00",
+      "gameId": 2026020575
+    },
+    "TBL": {
+      "name": "Dennis Hildeby",
+      "status": "confirmed",
+      "date": "2026-12-19",
+      "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
+      "goalieId": "8483710",
+      "sourceLabel": "RotoWire",
+      "checkedAt": "2026-12-19T16:42:37.470378+00:00",
+      "gameId": 2026020570,
+      "confirmationBasis": "rotowire_status_page",
+      "confirmationEvidence": "RotoWire Starting Goalies: Confirmed"
+    },
+    "TOR": {
+      "name": "Anthony Stolarz",
+      "status": "projected",
+      "date": "2026-12-19",
+      "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
+      "goalieId": "8476932",
+      "sourceLabel": "RotoWire",
+      "checkedAt": "2026-12-19T17:13:56.156714+00:00",
+      "gameId": 2026020570
+    },
+    "UTA": {
+      "name": "Karel Vejmelka",
+      "status": "projected",
+      "date": "2026-12-19",
+      "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
+      "goalieId": "8478872",
+      "sourceLabel": "RotoWire",
+      "checkedAt": "2026-12-19T17:13:56.156714+00:00",
+      "gameId": 2026020569
+    },
+    "WPG": {
+      "name": "Nico Daws",
+      "status": "projected",
+      "date": "2026-12-19",
+      "source": "https://themorningpuck.com/starting-goalies",
+      "sourceLabel": "The Morning Puck",
+      "goalieId": "8482076",
+      "checkedAt": "2026-12-19T17:13:55.991239+00:00",
+      "sourceEvidence": {
+        "dateHeader": "Starting Goalies | The Morning Puck menu The Morning Puck Starting Goalies Line Combinations Anaheim Ducks Boston Bruins Buffalo Sabres Calgary Flames Carolina Hurricanes Chicago Blackhawks Colorado Avalanche Columbus Blue Jackets Dallas Stars Detroit Red Wings Edmonton Oilers Florida Panthers Los Angeles Kings Minnesota Wild Montréal Canadiens Nashville Predators New Jersey Devils New York Islanders New York Rangers Ottawa Senators Philadelphia Flyers Pittsburgh Penguins San Jose Sharks Seattle Kraken St. Louis Blues Tampa Bay Lightning Toronto Maple Leafs Utah Mammoth Vancouver Canucks Vegas Golden Knights Washington Capitals Winnipeg Jets Stats The Morning Puck Starting Goalies Line Combinations Stats Starting Goalies chevron_left Previous DayNext Day chevron_right 2026-12-19 New Jersey Devils Hellebuyck37 Connor Hellebuyck LIKELY vs Boston Bruins DiPietro30 Michael DiPietro LIKELY Florida Panthers Markstrom25 Jacob Markstrom LIKELY vs Calgary Flames Wolf32 Dustin Wolf LIKELY Edmonton Oilers Jarry35 Tristan Jarry LIKELY vs Utah Mammoth Vejmelka70 Karel Vejmelka LIKELY Toronto Maple Leafs Stolarz41 Anthony Stolarz LIKELY vs Tampa Bay Lightning Hildeby35 Dennis Hildeby PROJECTED Washington Capitals Thompson48 Logan Thompson LIKELY vs St. Louis Blues Hofer30 Joel Hofer LIKELY Columbus Blue Jackets Talbot33 Cam Talbot LIKELY vs Los Angeles Kings Kuemper35 Darcy Kuemper LIKELY Minnesota Wild Gustavsson32 Filip Gustavsson LIKELY vs Montréal Canadiens Dobes75 Jakub Dobes LIKELY Winnipeg Jets Daws35 Nico Daws PROJECTED vs Dallas Stars DeSmith1 Casey DeSmith LIKELY Vancouver Canucks Lankinen32 Kevin Lankinen PROJECTED vs San Jose Sharks Askarov30 Yaroslav Askarov PROJECTED Contact Us | Privacy Policy TheMorningPuck.com is not affiliated with the NHL or NHLPA.",
+        "teamContext": "vs Montréal Canadiens Dobes75 Jakub Dobes LIKELY Winnipeg Jets Daws35",
+        "goalieText": "Nico Daws",
+        "statusContext": "PROJECTED VS DALLAS STARS",
+        "team": "WPG",
+        "date": "2026-12-19",
+        "gameId": 2026020574,
+        "startTimeUTC": "2026-12-20T00:00:00Z"
+      },
+      "gameId": 2026020574
+    },
+    "WSH": {
+      "name": "Logan Thompson",
+      "status": "confirmed",
+      "date": "2026-12-19",
+      "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
+      "goalieId": "8480313",
+      "sourceLabel": "RotoWire",
+      "checkedAt": "2026-12-19T16:16:23.299365+00:00",
+      "gameId": 2026020571,
+      "confirmationBasis": "rotowire_status_page",
+      "confirmationEvidence": "RotoWire Starting Goalies: Confirmed"
+    },
+    "BOS": {
+      "name": "Michael DiPietro",
+      "status": "confirmed",
+      "date": "2026-12-19",
+      "source": "https://www.rotowire.com/hockey/headlines/michael-dipietro-news-set-to-start-saturday-604087",
+      "goalieId": "8480022",
+      "sourcePublishedAt": "2026-12-18T17:29:23Z",
+      "sourceLabel": "RotoWire",
+      "checkedAt": "2026-12-19T05:00:13.319025+00:00",
+      "gameId": 2026020567,
+      "confirmationBasis": "explicit_pregame_report",
+      "confirmationEvidence": "DiPietro will start Saturday's road game against New Jersey, Steve Conroy of the Boston Herald reports."
+    },
+    "NJD": {
+      "name": "Jake Allen",
+      "status": "confirmed",
+      "date": "2026-12-19",
+      "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
+      "goalieId": "8474596",
+      "sourceLabel": "RotoWire",
+      "checkedAt": "2026-12-19T15:39:10.322483+00:00",
+      "gameId": 2026020567,
+      "confirmationBasis": "rotowire_status_page",
+      "confirmationEvidence": "RotoWire Starting Goalies: Confirmed"
+    }
+  },
+  "conflicts": [
+    {
+      "date": "2026-12-19",
+      "team": "STL",
+      "gameId": 2026020571,
+      "reason": "cross_source_conflicting_goalies",
+      "previous": "Jordan Binnington",
+      "rotowire": "Joel Hofer"
+    },
+    {
+      "date": "2026-12-19",
+      "team": "VAN",
+      "gameId": 2026020575,
+      "reason": "cross_source_conflicting_goalies",
+      "previous": "Kevin Lankinen",
+      "rotowire": "Leevi Meriläinen"
+    }
+  ],
+  "sourceErrors": [],
+  "status": "partial",
+  "resolved": []
+}
