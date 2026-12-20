@@ -1,6 +1,6 @@
 {
  "version": "players-v1.0",
- "updatedAt": "2026-12-19T21:14:49Z",
+ "updatedAt": "2026-12-20T04:55:50Z",
  "zdroj": "NHL (api-web.nhle.com), veřejná data",
  "hraci": {
   "8477956": {
@@ -771,12 +771,20 @@
    "tym": "UTA",
    "pozice": "G",
    "brankar": true,
-   "zapasy": 25,
+   "zapasy": 26,
    "vyhry": 14,
-   "uspesnost": 0.888525,
-   "prumer_golu": 2.817604,
+   "uspesnost": 0.88854,
+   "prumer_golu": 2.823683,
    "nuly": 4,
    "poslednich5": [
+    {
+     "datum": "2026-12-19",
+     "souper": "EDM",
+     "doma": false,
+     "chytal": 0.888889,
+     "golu": 3,
+     "rozhodnuti": "O"
+    },
     {
      "datum": "2026-12-17",
      "souper": "CAR",
@@ -808,14 +816,6 @@
      "chytal": 0.961538,
      "golu": 1,
      "rozhodnuti": "W"
-    },
-    {
-     "datum": "2026-12-05",
-     "souper": "LAK",
-     "doma": false,
-     "chytal": 0.888889,
-     "golu": 4,
-     "rozhodnuti": "L"
     }
    ]
   },
