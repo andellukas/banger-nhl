@@ -1,7 +1,7 @@
 {
  "season": 20262027,
  "version": "shadow-v1.15",
- "updatedAt": "2026-12-20T20:09:37Z",
+ "updatedAt": "2026-12-20T22:13:09Z",
  "source": "výsledky NHL (api-web.nhle.com), spočítáno BANGERem",
  "teams": [
   {
@@ -215,20 +215,6 @@
    "ptsPct": 0.554
   },
   {
-   "team": "BOS",
-   "gp": 35,
-   "w": 19,
-   "l": 15,
-   "otl": 1,
-   "pts": 39,
-   "rw": 14,
-   "row": 18,
-   "gf": 119,
-   "ga": 110,
-   "form": "VPVPVPPVPP",
-   "ptsPct": 0.557
-  },
-  {
    "team": "BUF",
    "gp": 35,
    "w": 17,
@@ -255,6 +241,20 @@
    "ga": 98,
    "form": "VPVPPPPVPV",
    "ptsPct": 0.557
+  },
+  {
+   "team": "BOS",
+   "gp": 36,
+   "w": 19,
+   "l": 16,
+   "otl": 1,
+   "pts": 39,
+   "rw": 14,
+   "row": 18,
+   "gf": 120,
+   "ga": 114,
+   "form": "PVPVPPVPPP",
+   "ptsPct": 0.542
   },
   {
    "team": "SJS",
@@ -328,17 +328,17 @@
   },
   {
    "team": "PHI",
-   "gp": 37,
-   "w": 14,
+   "gp": 38,
+   "w": 15,
    "l": 17,
    "otl": 6,
-   "pts": 34,
-   "rw": 12,
-   "row": 13,
-   "gf": 100,
-   "ga": 117,
-   "form": "VPPPPPVVVV",
-   "ptsPct": 0.459
+   "pts": 36,
+   "rw": 13,
+   "row": 14,
+   "gf": 104,
+   "ga": 118,
+   "form": "PPPPPVVVVV",
+   "ptsPct": 0.474
   },
   {
    "team": "CBJ",
