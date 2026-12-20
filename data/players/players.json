@@ -1,6 +1,6 @@
 {
  "version": "players-v1.0",
- "updatedAt": "2026-12-20T04:55:50Z",
+ "updatedAt": "2026-12-20T12:09:42Z",
  "zdroj": "NHL (api-web.nhle.com), veřejná data",
  "hraci": {
   "8477956": {
@@ -304,12 +304,21 @@
    "tym": "VAN",
    "pozice": "D",
    "brankar": false,
-   "zapasy": 37,
+   "zapasy": 38,
    "goly": 3,
    "asistence": 21,
    "body": 24,
-   "plus_minus": -19,
+   "plus_minus": -21,
    "poslednich5": [
+    {
+     "datum": "2026-12-19",
+     "souper": "SJS",
+     "doma": true,
+     "goly": 0,
+     "asistence": 0,
+     "body": 0,
+     "cas": "30:47"
+    },
     {
      "datum": "2026-12-16",
      "souper": "ANA",
@@ -345,15 +354,6 @@
      "asistence": 1,
      "body": 1,
      "cas": "25:04"
-    },
-    {
-     "datum": "2026-12-07",
-     "souper": "WSH",
-     "doma": true,
-     "goly": 1,
-     "asistence": 0,
-     "body": 1,
-     "cas": "27:08"
     }
    ]
   },
