@@ -1,0 +1,73 @@
+name: BANGER náhled (web v8 a appka)
+
+# nahled-v1.0 (20. 12. 2026): náhled nahled-v8/ a nahled/ se obnovuje sám.
+# Dřív ho stavěl Claude ručně (web/postav_nahled.sh v soukromém banger-interni), proto 18.–20. 12. visel starý den.
+# Staví se jen z dat automatu (shadow-data, live-data) a vydá se jen když projde zámek vzhledu (e2e/zamek_vzhledu.py).
+# Potřebuje secret INTERNI_TOKEN (jen čtení repa andellukas/banger-interni). Bez něj se nic nestane.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '7,37 * * * *'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: banger-nahled
+  cancel-in-progress: false
+
+jobs:
+  nahled:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - name: Je klíč?
+        id: klic
+        env:
+          T: ${{ secrets.INTERNI_TOKEN }}
+        run: if [ -n "$T" ]; then echo "ok=1" >> "$GITHUB_OUTPUT"; else echo "Chybí secret INTERNI_TOKEN – náhled se zatím obnovuje ručně."; fi
+      - uses: actions/checkout@v4
+        if: steps.klic.outputs.ok == '1'
+        with:
+          ref: main
+          path: nhl
+      - uses: actions/checkout@v4
+        if: steps.klic.outputs.ok == '1'
+        with:
+          repository: andellukas/banger-interni
+          token: ${{ secrets.INTERNI_TOKEN }}
+          path: interni
+      - uses: actions/checkout@v4
+        if: steps.klic.outputs.ok == '1'
+        with:
+          ref: shadow-data
+          path: shadow
+      - uses: actions/checkout@v4
+        if: steps.klic.outputs.ok == '1'
+        with:
+          ref: live-data
+          path: live
+      - uses: actions/setup-python@v5
+        if: steps.klic.outputs.ok == '1'
+        with:
+          python-version: '3.12'
+      - name: Prohlížeč pro zámek vzhledu
+        if: steps.klic.outputs.ok == '1'
+        run: pip install -q playwright && python -m playwright install --with-deps chromium
+      - name: Postavit náhled (se zámkem vzhledu)
+        if: steps.klic.outputs.ok == '1'
+        run: bash interni/web/postav_nahled.sh "$PWD/shadow/data/shadow" "$PWD/live" "$PWD/nhl"
+      - name: Nahrát, jen když se něco změnilo
+        if: steps.klic.outputs.ok == '1'
+        working-directory: nhl
+        run: |
+          git config user.name "Lukáš Anděl"
+          git config user.email "info@vyskovepraceandel.cz"
+          git add -A nahled nahled-v8
+          if git diff --cached --quiet; then echo "beze změny"; exit 0; fi
+          git commit -q -m "Náhled: automatická obnova $(date -u +%Y-%m-%dT%H:%MZ)"
+          for i in 1 2 3 4 5; do
+            git pull -q --rebase origin main && git push -q origin HEAD:main && { echo "nahráno"; exit 0; }
+            sleep 5
+          done
+          exit 1
