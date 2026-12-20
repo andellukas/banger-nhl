@@ -1,7 +1,7 @@
 {
  "season": 20262027,
  "version": "shadow-v1.15",
- "updatedAt": "2026-12-19T22:10:14Z",
+ "updatedAt": "2026-12-20T00:12:05Z",
  "source": "výsledky NHL (api-web.nhle.com), spočítáno BANGERem",
  "teams": [
   {
@@ -17,6 +17,20 @@
    "ga": 72,
    "form": "VVPVVVVVPV",
    "ptsPct": 0.814
+  },
+  {
+   "team": "EDM",
+   "gp": 38,
+   "w": 26,
+   "l": 8,
+   "otl": 4,
+   "pts": 56,
+   "rw": 19,
+   "row": 24,
+   "gf": 136,
+   "ga": 100,
+   "form": "VVVVVVVPVV",
+   "ptsPct": 0.737
   },
   {
    "team": "NJD",
@@ -44,20 +58,6 @@
    "gf": 129,
    "ga": 92,
    "form": "PPVVVPPVVV",
-   "ptsPct": 0.73
-  },
-  {
-   "team": "EDM",
-   "gp": 37,
-   "w": 25,
-   "l": 8,
-   "otl": 4,
-   "pts": 54,
-   "rw": 19,
-   "row": 23,
-   "gf": 133,
-   "ga": 98,
-   "form": "PVVVVVVVPV",
    "ptsPct": 0.73
   },
   {
@@ -118,17 +118,17 @@
   },
   {
    "team": "UTA",
-   "gp": 37,
+   "gp": 38,
    "w": 20,
    "l": 13,
-   "otl": 4,
-   "pts": 44,
+   "otl": 5,
+   "pts": 45,
    "rw": 14,
    "row": 18,
-   "gf": 119,
-   "ga": 120,
-   "form": "PVVPPVVVPV",
-   "ptsPct": 0.595
+   "gf": 121,
+   "ga": 123,
+   "form": "VVPPVVVPVP",
+   "ptsPct": 0.592
   },
   {
    "team": "NSH",
