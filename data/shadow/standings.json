@@ -1,7 +1,7 @@
 {
  "season": 20262027,
  "version": "shadow-v1.15",
- "updatedAt": "2026-12-20T04:01:07Z",
+ "updatedAt": "2026-12-20T06:02:30Z",
  "source": "výsledky NHL (api-web.nhle.com), spočítáno BANGERem",
  "teams": [
   {
@@ -257,6 +257,20 @@
    "ptsPct": 0.557
   },
   {
+   "team": "SJS",
+   "gp": 39,
+   "w": 18,
+   "l": 18,
+   "otl": 3,
+   "pts": 39,
+   "rw": 9,
+   "row": 14,
+   "gf": 108,
+   "ga": 144,
+   "form": "PPVPVPVVVV",
+   "ptsPct": 0.5
+  },
+  {
    "team": "NYR",
    "gp": 36,
    "w": 18,
@@ -283,20 +297,6 @@
    "ga": 137,
    "form": "PPVVPVPVVP",
    "ptsPct": 0.5
-  },
-  {
-   "team": "SJS",
-   "gp": 38,
-   "w": 17,
-   "l": 18,
-   "otl": 3,
-   "pts": 37,
-   "rw": 8,
-   "row": 13,
-   "gf": 106,
-   "ga": 143,
-   "form": "PPPVPVPVVV",
-   "ptsPct": 0.487
   },
   {
    "team": "WSH",
@@ -440,17 +440,17 @@
   },
   {
    "team": "VAN",
-   "gp": 37,
+   "gp": 38,
    "w": 7,
-   "l": 28,
+   "l": 29,
    "otl": 2,
    "pts": 16,
    "rw": 4,
    "row": 6,
-   "gf": 95,
-   "ga": 162,
-   "form": "PPPPPPPVPP",
-   "ptsPct": 0.216
+   "gf": 96,
+   "ga": 164,
+   "form": "PPPPPPVPPP",
+   "ptsPct": 0.211
   }
  ]
 }
