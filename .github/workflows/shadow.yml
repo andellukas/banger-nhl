@@ -79,6 +79,8 @@ jobs:
         run: python -m unittest -q backtest.test_backtest
 
       - name: Shadow tips
+        env:
+          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}   # shadow-v1.16: kurzy na góly (The Odds API, free); bez klíče se přeskočí
         run: python -m backtest.shadow --mode "$MODE" --goalies /tmp/live/starting_goalies.json --lineups /tmp/live/lineups.json --rosters /tmp/live/nhl_rosters.json
 
       - name: Save data cache (full only)

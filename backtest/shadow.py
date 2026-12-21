@@ -25,7 +25,7 @@ from core43se import engine as E
 from .history import ET, load_seasons, season_code
 from .odds import parse_espn_day
 
-VERSION = "shadow-v1.15"   # v1.15: tiché sledování tipu proti unavenému týmu (unava); v1.14: zápis i při změně goalieAlt; v1.13: goalieAlt – šance s druhým brankářem u nepotvrzených (Petr 11. 12.); v1.12: mapa střel ukládá, kdo skutečně chytal (shotmap-v1.2); v1.11: play-off s nejistotou síly (playoff-v1.1); v1.10: + data/shadow/playoff.json (šance na play-off, playoff-v1); v1.9: + mapa střel a xG odehraných zápasů (data/shadow/strely, shotmap-v1); v1.8: tipy na střelce se zapíšou i k zápasům, které už tip mají; v1.7: tipy na střelce scorers-v1.1; v1.6: + tipy na střelce (scorers-v1) a po zápase skuteční střelci; v1.5: + data/shadow/standings.json (tabulka z odehraných zápasů, nic jiného se nemění)
+VERSION = "shadow-v1.16"   # v1.16: kurzy na počet gólů z The Odds API (free 500 kreditů/měs., secret ODDS_API_KEY, nejvýš 1× za 3 h, Lukáš 21. 12.); v1.15: tiché sledování tipu proti unavenému týmu (unava); v1.14: zápis i při změně goalieAlt; v1.13: goalieAlt – šance s druhým brankářem u nepotvrzených (Petr 11. 12.); v1.12: mapa střel ukládá, kdo skutečně chytal (shotmap-v1.2); v1.11: play-off s nejistotou síly (playoff-v1.1); v1.10: + data/shadow/playoff.json (šance na play-off, playoff-v1); v1.9: + mapa střel a xG odehraných zápasů (data/shadow/strely, shotmap-v1); v1.8: tipy na střelce se zapíšou i k zápasům, které už tip mají; v1.7: tipy na střelce scorers-v1.1; v1.6: + tipy na střelce (scorers-v1) a po zápase skuteční střelci; v1.5: + data/shadow/standings.json (tabulka z odehraných zápasů, nic jiného se nemění)
 STATE = Path(__file__).resolve().parent / "cache" / "shadow_state.pkl"
 OUT = Path(__file__).resolve().parent.parent / "data" / "shadow"
 MODELS = ("core43se_v2_kandidat", "core43se_v2_5_sestavy")
@@ -108,6 +108,82 @@ def scorer_tips(scorer, ids, mu, names, top=5):
     return [[int(pid), names.get(int(pid), ""), round(p, 3)] for pid, p in best]
 
 
+NHL_FULL = {"Anaheim Ducks": "ANA", "Boston Bruins": "BOS", "Buffalo Sabres": "BUF", "Calgary Flames": "CGY",
+            "Carolina Hurricanes": "CAR", "Chicago Blackhawks": "CHI", "Colorado Avalanche": "COL",
+            "Columbus Blue Jackets": "CBJ", "Dallas Stars": "DAL", "Detroit Red Wings": "DET", "Edmonton Oilers": "EDM",
+            "Florida Panthers": "FLA", "Los Angeles Kings": "LAK", "Minnesota Wild": "MIN", "Montreal Canadiens": "MTL",
+            "Montréal Canadiens": "MTL", "Nashville Predators": "NSH", "New Jersey Devils": "NJD",
+            "New York Islanders": "NYI", "New York Rangers": "NYR", "Ottawa Senators": "OTT",
+            "Philadelphia Flyers": "PHI", "Pittsburgh Penguins": "PIT", "San Jose Sharks": "SJS", "Seattle Kraken": "SEA",
+            "St Louis Blues": "STL", "St. Louis Blues": "STL", "Tampa Bay Lightning": "TBL", "Toronto Maple Leafs": "TOR",
+            "Utah Hockey Club": "UTA", "Utah Mammoth": "UTA", "Vancouver Canucks": "VAN", "Vegas Golden Knights": "VGK",
+            "Washington Capitals": "WSH", "Winnipeg Jets": "WPG"}
+TOTALS_CACHE = OUT / "totals_cache.json"
+TOTALS_EVERY_MIN = 180      # 500 kreditů/měsíc: ~8 dotazů denně (1 dotaz = 1 kredit, region eu, trh totals)
+
+
+def _totals_from_books(books):
+    """Nejčastější čára mezi sázkovkami, kurzy over/under = průměr sázkovek s touto čárou, P(over) bez marže."""
+    rows = []
+    for b in books:
+        for m in b.get("markets", []):
+            if m.get("key") != "totals":
+                continue
+            oc = {o.get("name"): o for o in m.get("outcomes", [])}
+            o, u = oc.get("Over"), oc.get("Under")
+            if o and u and o.get("point") == u.get("point"):
+                rows.append((float(o["point"]), float(o["price"]), float(u["price"]), b.get("key")))
+    if not rows:
+        return None
+    lines = [r[0] for r in rows]
+    line = max(set(lines), key=lines.count)
+    sel = [r for r in rows if r[0] == line]
+    do, du = sum(r[1] for r in sel) / len(sel), sum(r[2] for r in sel) / len(sel)
+    io, iu = 1 / do, 1 / du
+    return {"line": line, "decOver": do, "decUnder": du, "pOver": io / (io + iu), "vig": io + iu - 1,
+            "books": len(sel), "source": "the-odds-api:eu"}
+
+
+def load_totals(now):
+    """Kurzy na počet gólů (The Odds API). Bez klíče nic. Dotaz nejvýš 1× za TOTALS_EVERY_MIN, jinak z cache."""
+    key = os.environ.get("ODDS_API_KEY", "").strip()
+    cache = {}
+    if TOTALS_CACHE.exists():
+        try:
+            cache = json.loads(TOTALS_CACHE.read_text(encoding="utf-8"))
+        except ValueError:
+            cache = {}
+    fresh = cache.get("fetchedAt") and (now - datetime.fromisoformat(cache["fetchedAt"])).total_seconds() < TOTALS_EVERY_MIN * 60
+    if key and not fresh:
+        try:
+            url = ("https://api.the-odds-api.com/v4/sports/icehockey_nhl/odds?regions=eu&markets=totals"
+                   "&oddsFormat=decimal&apiKey=" + key)
+            data = E.get_json(url)
+            games = {}
+            for ev in data:
+                h, a = NHL_FULL.get(ev.get("home_team")), NHL_FULL.get(ev.get("away_team"))
+                t = _totals_from_books(ev.get("bookmakers", []))
+                if h and a and t:
+                    games[f"{ev.get('commence_time', '')[:10]}|{h}|{a}"] = dict(t, start=ev.get("commence_time"))
+            cache = {"fetchedAt": now.isoformat(timespec="seconds"), "games": games}
+            TOTALS_CACHE.parent.mkdir(parents=True, exist_ok=True)
+            TOTALS_CACHE.write_text(json.dumps(cache, ensure_ascii=False), encoding="utf-8")
+            print(f"The Odds API: kurzy na góly u {len(games)} zápasů")
+        except Exception as err:      # noqa: BLE001
+            print(f"The Odds API: {type(err).__name__}")
+    return cache.get("games", {})
+
+
+def totals_for(start, home, away, totals):
+    """Zápas podle začátku (UTC den, případně den před/po kvůli časovým pásmům) a týmů."""
+    d = datetime.fromisoformat(start.replace("Z", "+00:00")).date()
+    for dd in (d, d - timedelta(days=1), d + timedelta(days=1)):
+        t = totals.get(f"{dd.isoformat()}|{home}|{away}")
+        if t:
+            return t
+    return None
+
+
 def market_for(day, home, away, cache):
     if day not in cache:
         try:
@@ -173,6 +249,7 @@ def predict_upcoming(now, models, xg_games, last_roster, last_starter, goalies, 
     d0 = now.astimezone(ET).date()
     id_name = {int(i): n for t in (rosters.get("teams") or {}).values() for n, i in (t.get("playerIds") or {}).items()}
     written, odds_cache = 0, {}
+    totals = load_totals(now)
     starters = goalies.get("teams") or {}
     for day in (d0.isoformat(), (d0 + timedelta(days=1)).isoformat()):
         score = E.get_json(f"{E.NHL}/score/{day}")
@@ -206,6 +283,10 @@ def predict_upcoming(now, models, xg_games, last_roster, last_starter, goalies, 
             gm = next((m for m in models if m.name == "goals_v1"), None)
             gl = getattr(gm, "last", None) if gm else None
             mk = market_for(day, g["home"], g["away"], odds_cache)
+            if mk is not None and not mk.get("total"):
+                tt = totals_for(g["start"], g["home"], g["away"], totals)
+                if tt:
+                    mk = dict(mk, total=tt)
             # v1.13 (Petr 11. 12.): u nepotvrzeného brankáře šance i s druhým brankářem týmu („s X 41 %, s Y 46 %“)
             alt = goalie_alternatives(g, gk, gk_src, models, xg_games, rosters, id_name)
             rec = {"version": VERSION, "gameId": g["id"], "gameDate": day, "start": g["start"],
