@@ -1,6 +1,6 @@
 {
  "version": "players-v1.0",
- "updatedAt": "2026-12-21T05:35:03Z",
+ "updatedAt": "2026-12-21T15:11:06Z",
  "zdroj": "NHL (api-web.nhle.com), veřejná data",
  "hraci": {
   "8477956": {
@@ -131,7 +131,7 @@
    "goly": 12,
    "asistence": 21,
    "body": 33,
-   "plus_minus": 8,
+   "plus_minus": 7,
    "poslednich5": [
     {
      "datum": "2026-12-20",
