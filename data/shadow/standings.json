@@ -1,7 +1,7 @@
 {
  "season": 20262027,
  "version": "shadow-v1.16",
- "updatedAt": "2026-12-21T20:13:38Z",
+ "updatedAt": "2026-12-21T22:00:21Z",
  "source": "výsledky NHL (api-web.nhle.com), spočítáno BANGERem",
  "teams": [
   {
@@ -285,6 +285,20 @@
    "ptsPct": 0.5
   },
   {
+   "team": "WSH",
+   "gp": 34,
+   "w": 19,
+   "l": 15,
+   "otl": 0,
+   "pts": 38,
+   "rw": 17,
+   "row": 19,
+   "gf": 121,
+   "ga": 112,
+   "form": "VPVVVVVPPV",
+   "ptsPct": 0.559
+  },
+  {
    "team": "SEA",
    "gp": 35,
    "w": 15,
@@ -311,20 +325,6 @@
    "ga": 140,
    "form": "PVVPVPVVPP",
    "ptsPct": 0.487
-  },
-  {
-   "team": "WSH",
-   "gp": 33,
-   "w": 18,
-   "l": 15,
-   "otl": 0,
-   "pts": 36,
-   "rw": 16,
-   "row": 18,
-   "gf": 118,
-   "ga": 112,
-   "form": "VVPVVVVVPP",
-   "ptsPct": 0.545
   },
   {
    "team": "PHI",
@@ -412,17 +412,17 @@
   },
   {
    "team": "TOR",
-   "gp": 37,
+   "gp": 38,
    "w": 12,
-   "l": 19,
+   "l": 20,
    "otl": 6,
    "pts": 30,
    "rw": 10,
    "row": 12,
    "gf": 105,
-   "ga": 122,
-   "form": "PVPPPVPPPP",
-   "ptsPct": 0.405
+   "ga": 125,
+   "form": "VPPPVPPPPP",
+   "ptsPct": 0.395
   },
   {
    "team": "CHI",
