@@ -1,6 +1,6 @@
 {
  "model": "CORE 4.3 SE v2.5",
- "vytvoreno": "2026-12-21T22:46:43Z",
+ "vytvoreno": "2026-12-21T23:02:01Z",
  "tipDne": 2026020587,
  "tipyZamcene": false,
  "tipDneDruh": "model",
@@ -39,7 +39,7 @@
    "slug": "2026-12-21-washington-toronto",
    "hasGoals": true,
    "cas": "20:00",
-   "kdy": "dnes 20:00",
+   "kdy": "v pondělí 20:00",
    "fav": "WSH",
    "favShort": "Washington",
    "favP": 0.5929,
