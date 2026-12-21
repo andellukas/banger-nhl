@@ -213,7 +213,7 @@ Jednoduše: Každý den se díváme, kde jsme se spletli. Model ale neměníme n
 
 # Dnešní stav
 
-Stav dat: 21. 12. 2026 23:03 (český čas). Model CORE 4.3 SE v2.5. Časy zápasů jsou v českém čase.
+Stav dat: 21. 12. 2026 23:16 (český čas). Model CORE 4.3 SE v2.5. Časy zápasů jsou v českém čase.
 Šance = odhad modelu, že tým vyhraje (včetně prodloužení a nájezdů). Tip = model vidí výhodu proti kurzu sázkovek; „vyplatí se od kurzu X“ = sázka má smysl jen při kurzu aspoň X. Bez tipu = model nevidí výhodnou sázku.
 
 == Zápasy dnes (21. 12. 2026, hokejový večer) ==
@@ -225,7 +225,7 @@ Stav dat: 21. 12. 2026 23:03 (český čas). Model CORE 4.3 SE v2.5. Časy zápa
 
 == Zápasy zítra (22. 12. 2026, hokejový večer) ==
 - Montréal Canadiens (hosté) – Columbus Blue Jackets (domácí), začátek v noci 1:00. Šance: Columbus 44 %, Montréal 56 %. Kurz sázkovek (DraftKings): Columbus 2,36, Montréal 1,62. Bez tipu (favorit Montréal 56 %). Brankáři: Columbus Jet Greaves (podle posledního zápasu), Montréal Jacob Fowler (podle posledního zápasu). Tip uložen 21. 12. 23:00, kontrolní kód 8b65e9a207e019d5, detail https://banger.cz/zapas/2026-12-22-montreal-columbus.html
-- Toronto Maple Leafs (hosté) – Detroit Red Wings (domácí), začátek v noci 1:00. Šance: Detroit 61 %, Toronto 39 %. Kurz sázkovek (DraftKings): Detroit 1,68, Toronto 2,24. Bez tipu (favorit Detroit 61 %). Brankáři: Detroit Michal Postava (podle posledního zápasu), Toronto Sergei Bobrovsky (podle posledního zápasu). Tip uložen 21. 12. 23:00, kontrolní kód ef5ad77f554d1e9a, detail https://banger.cz/zapas/2026-12-22-toronto-detroit.html
+- Toronto Maple Leafs (hosté) – Detroit Red Wings (domácí), začátek v noci 1:00. Šance: Detroit 61 %, Toronto 39 %. Kurz sázkovek (DraftKings): Detroit 1,65, Toronto 2,30. Bez tipu (favorit Detroit 61 %). Brankáři: Detroit Michal Postava (podle posledního zápasu), Toronto Sergei Bobrovsky (podle posledního zápasu). Tip uložen 21. 12. 23:15, kontrolní kód ef5ad77f554d1e9a, detail https://banger.cz/zapas/2026-12-22-toronto-detroit.html
 - Boston Bruins (hosté) – New York Islanders (domácí), začátek v noci 1:00. Šance: NY Islanders 54 %, Boston 46 %. Kurz sázkovek (DraftKings): NY Islanders 1,91, Boston 1,91. Bez tipu (favorit NY Islanders 54 %). Brankáři: NY Islanders Ilya Sorokin (podle posledního zápasu), Boston Jeremy Swayman (podle posledního zápasu). Češi: Pastrňák (Boston), Zacha (Boston), Palát (NY Islanders). Tip uložen 21. 12. 23:00, kontrolní kód 991eb92472ac6ebe, detail https://banger.cz/zapas/2026-12-22-boston-ny-islanders.html
 - New Jersey Devils (hosté) – New York Rangers (domácí), začátek v noci 1:00. Šance: NY Rangers 37 %, New Jersey 63 %. Kurz sázkovek (DraftKings): NY Rangers 2,36, New Jersey 1,62. Bez tipu (favorit New Jersey 63 %). Brankáři: NY Rangers Dylan Garand (podle posledního zápasu), New Jersey Connor Hellebuyck (podle posledního zápasu). Tip uložen 21. 12. 23:00, kontrolní kód 82c5870d04ae147d, detail https://banger.cz/zapas/2026-12-22-new-jersey-ny-rangers.html
 - Buffalo Sabres (hosté) – Pittsburgh Penguins (domácí), začátek v noci 1:00. Šance: Pittsburgh 45 %, Buffalo 55 %. Kurz sázkovek (DraftKings): Pittsburgh 1,98, Buffalo 1,85. Bez tipu (favorit Buffalo 55 %). Brankáři: Pittsburgh Arturs Silovs (podle posledního zápasu), Buffalo Ukko-Pekka Luukkonen (podle posledního zápasu). Češi: Kulich (Buffalo). Tip uložen 21. 12. 23:00, kontrolní kód 364412ab54ad2cc0, detail https://banger.cz/zapas/2026-12-22-buffalo-pittsburgh.html
