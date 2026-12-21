@@ -1,13 +1,13 @@
 {
  "model": "CORE 4.3 SE v2.5",
- "vytvoreno": "2026-12-21T21:00:14Z",
+ "vytvoreno": "2026-12-21T21:15:14Z",
  "tipDne": 2026020587,
  "tipyZamcene": false,
  "tipDneDruh": "model",
  "tipDneTym": "PHI",
  "tipDneOd": 1.7,
  "tipDneKurz": 1.926,
- "aktualizace": "2026-12-21T20:59:20Z",
+ "aktualizace": "2026-12-21T21:14:30Z",
  "zapasy": [
   {
    "gameId": 2026020585,
@@ -264,13 +264,13 @@
    "start": "2026-12-22T03:00:00Z",
    "home": "VGK",
    "away": "CAR",
-   "predictedAt": "2026-12-21T20:59:20+00:00",
+   "predictedAt": "2026-12-21T21:14:30+00:00",
    "version": "shadow-v1.16",
    "tip": "away",
-   "sha": "876492b9109d4a31",
+   "sha": "f93c7adb554b9833",
    "homeShort": "Vegas",
    "awayShort": "Carolina",
-   "pHome": 0.3156,
+   "pHome": 0.3171,
    "marketPHome": 0.4066,
    "decHome": 2.36,
    "decAway": 1.617,
@@ -291,9 +291,9 @@
    "kdy": "v noci na úterý 4:00",
    "fav": "CAR",
    "favShort": "Carolina",
-   "favP": 0.6844,
+   "favP": 0.6829,
    "vyplatiOd": 1.47,
-   "edge": 0.1069,
+   "edge": 0.1044,
    "cesi": [
     {
      "tym": "VGK",
@@ -307,22 +307,15 @@
      "cech": null
     },
     "CAR": {
-     "jmeno": "Pyotr Kochetkov",
-     "stav": "posledni zapas",
+     "jmeno": "Brandon Bussi",
+     "stav": "confirmed",
      "cech": null
     }
    },
    "tipZamceny": false,
-   "gkAlt": {
-    "CAR": [
-     "Bussi",
-     0.6829
-    ]
-   },
-   "gkNepotvrzen": [
-    "CAR"
-   ],
-   "verdikt": "Vsadit na Carolinu, ale jen při kurzu 1,47 a vyšším. Nejlíp až po potvrzení brankáře.",
+   "gkAlt": {},
+   "gkNepotvrzen": [],
+   "verdikt": "Vsadit na Carolinu, ale jen při kurzu 1,47 a vyšším.",
    "tipDrive": null
   },
   {
