@@ -721,3 +721,37 @@ main .karta p.kurz.zisk-t b.num.vip-c,main .karta p.kurz.zisk-r b.num.vip-c{colo
 @media (min-width:720px){.vipz{display:grid;grid-template-columns:minmax(0,380px) 1fr;column-gap:32px;align-items:end}.vipz .tip-k{grid-column:1/-1}.vipz .akce{margin-top:0}}   /* v8-13.8 (kritik VIP): na počítači ukázka vlevo, cena a tlačítko vpravo */
 @media (min-width:720px){.vipz .btn-z{white-space:nowrap}}
 @media (min-width:720px){.vipz .akce{align-self:end}.pata nav{grid-template-columns:repeat(3,1fr)}}   /* v8-13.8 (kritik VIP 3. kolo): tlačítko dolů jen na počítači; patička 6 odkazů = 2 plné řádky */
+
+/* v8-14.0 (Lukáš 21. 12. 2026): Debata k zápasu – seznam hlasů v jedné kartě (DESIGN 6.7), zamčený řádek (6.4), dotaz průvodci (VIP); v8-14.1 opravy po kritikovi */
+.deb .sek-h span{white-space:nowrap}
+.db-r{display:flex;gap:12px;align-items:flex-start;padding:12px 20px;position:relative}
+.db-r+.db-r::before,.db-z::before,.db-q::before,.deb-k>.db-vip::before{content:"";position:absolute;top:0;left:20px;right:20px;height:1px;background:var(--ln)}
+.db-a{flex:none;width:28px;height:28px;margin-top:-4px;border-radius:50%;background:var(--k2);color:var(--s);display:grid;place-items:center;font-size:13px;font-weight:600;line-height:1}
+.db-t{flex:1;min-width:0}
+.db-t b{display:block;font-size:15px;font-weight:600;line-height:20px}
+.db-t b small{font-size:13px;font-weight:400;color:var(--m)}
+.db-bot{margin-left:6px;font-size:13px;font-weight:400;color:var(--m)}   /* v8-14.3: malé „bot“ za jménem (Lukáš 21. 12.) */
+.db-t p{margin-top:4px;font-size:15px;line-height:1.45;color:var(--t);text-wrap:pretty}
+.db-z{display:flex;align-items:center;gap:12px;min-height:52px;padding:0 20px;position:relative}
+.db-z .zamek{flex:none;color:var(--m)}
+.db-zt{flex:1;min-width:0;font-size:15px;font-weight:400;white-space:nowrap}
+.db-go{flex:none;font-size:15px;font-weight:600;color:var(--zl)}
+.deb-k>.db-vip{position:relative}
+.db-vip small{font-size:14px;font-weight:400;color:var(--m);margin-left:6px}
+.db-q{padding:16px 20px 20px 60px;position:relative}
+.db-ql{display:block;font-size:13px;font-weight:400;color:var(--m)}
+.db-qr{display:flex;gap:8px;margin-top:8px}
+.db-qr input{flex:1;min-width:0;height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--ln);background:var(--k2);color:var(--t);font:inherit;font-size:15px;font-weight:400;line-height:1}
+.db-qr input::placeholder{color:var(--m)}
+.db-qr input:focus{outline:none;border-color:rgba(143,216,239,.6)}
+.db-qb{flex:none;height:44px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.14);background:none;color:var(--t);font:inherit;font-size:15px;font-weight:600;line-height:1;cursor:pointer}
+.db-qb:disabled{opacity:.5}
+.db-odp{margin-top:12px;font-size:15px;line-height:1.45}
+.db-odp.e{color:var(--red)}
+@media (max-width:719px){
+  main .deb-k :is(.db-r,.db-z){padding-left:0;padding-right:0}
+  main .deb-k .db-q{margin-left:40px}
+  .db-qr input,.db-qb{padding:0 12px}   /* text sloupec hlasů (28 + 12); padding nuluje plochý seznam */
+  .db-r+.db-r::before,.db-z::before,.deb-k>.db-vip::before{left:0;right:0}
+  .db-q::before{left:-40px;right:0}
+}
