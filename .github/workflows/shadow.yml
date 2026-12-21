@@ -104,6 +104,16 @@ jobs:
           git commit -q -m "shadow tipy $(date -u +%Y-%m-%dT%H:%MZ)" || echo "beze změny"
           for i in 1 2 3; do git push -q origin shadow-data && break; sleep 5; git pull -q --rebase origin shadow-data; done
 
+      - name: Obnovit web a pustit hlídače (shadow-v1.16, 21. 12. 2026)
+        # GitHub cron pouští nahled.yml a watchdog.yml jen pár× denně a workflow_run po běhu spuštěném
+        # GITHUB_TOKENem se nespustí, proto je pouští přímo tenhle běh (po každém novém tipu).
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh workflow run nahled.yml --ref main --repo "$GITHUB_REPOSITORY" || echo "nahled: nepovedlo se spustit"
+          gh workflow run watchdog.yml --ref main --repo "$GITHUB_REPOSITORY" || echo "watchdog: nepovedlo se spustit"
+
       - name: Start next cycle
         if: always()
         env:
