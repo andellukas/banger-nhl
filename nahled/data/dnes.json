@@ -1,13 +1,13 @@
 {
  "model": "CORE 4.3 SE v2.5",
- "vytvoreno": "2026-12-22T18:16:36Z",
+ "vytvoreno": "2026-12-22T18:30:32Z",
  "tipDne": 2026020590,
  "tipyZamcene": false,
  "tipDneDruh": "model",
  "tipDneTym": "STL",
  "tipDneOd": 2.53,
  "tipDneKurz": 2.95,
- "aktualizace": "2026-12-22T18:14:01Z",
+ "aktualizace": "2026-12-22T18:29:13Z",
  "zapasy": [
   {
    "gameId": 2026020594,
@@ -15,7 +15,7 @@
    "start": "2026-12-23T00:00:00Z",
    "home": "CBJ",
    "away": "MTL",
-   "predictedAt": "2026-12-22T18:14:01+00:00",
+   "predictedAt": "2026-12-22T18:29:13+00:00",
    "version": "shadow-v1.16",
    "tip": "away",
    "sha": "f0832415e00fa8bf",
@@ -77,7 +77,7 @@
    "start": "2026-12-23T00:00:00Z",
    "home": "DET",
    "away": "TOR",
-   "predictedAt": "2026-12-22T18:14:01+00:00",
+   "predictedAt": "2026-12-22T18:29:13+00:00",
    "version": "shadow-v1.16",
    "tip": null,
    "sha": "b5bb99ccd5034860",
@@ -132,7 +132,7 @@
    "start": "2026-12-23T00:00:00Z",
    "home": "NYI",
    "away": "BOS",
-   "predictedAt": "2026-12-22T18:14:01+00:00",
+   "predictedAt": "2026-12-22T18:29:13+00:00",
    "version": "shadow-v1.16",
    "tip": null,
    "sha": "ee58ea3c7bbcd630",
@@ -207,7 +207,7 @@
    "start": "2026-12-23T00:00:00Z",
    "home": "NYR",
    "away": "NJD",
-   "predictedAt": "2026-12-22T18:14:01+00:00",
+   "predictedAt": "2026-12-22T18:29:13+00:00",
    "version": "shadow-v1.16",
    "tip": null,
    "sha": "402c6fd1833c7a77",
@@ -262,7 +262,7 @@
    "start": "2026-12-23T00:00:00Z",
    "home": "PIT",
    "away": "BUF",
-   "predictedAt": "2026-12-22T18:14:01+00:00",
+   "predictedAt": "2026-12-22T18:29:13+00:00",
    "version": "shadow-v1.16",
    "tip": null,
    "sha": "855e7786d6381067",
@@ -324,7 +324,7 @@
    "start": "2026-12-23T00:00:00Z",
    "home": "TBL",
    "away": "STL",
-   "predictedAt": "2026-12-22T18:14:01+00:00",
+   "predictedAt": "2026-12-22T18:29:13+00:00",
    "version": "shadow-v1.16",
    "tip": "away",
    "sha": "da1acffd87746c75",
@@ -379,13 +379,13 @@
    "start": "2026-12-23T01:00:00Z",
    "home": "DAL",
    "away": "CGY",
-   "predictedAt": "2026-12-22T18:14:01+00:00",
+   "predictedAt": "2026-12-22T18:29:13+00:00",
    "version": "shadow-v1.16",
-   "tip": null,
-   "sha": "9e57b60f44573902",
+   "tip": "away",
+   "sha": "e97f7919b0d07702",
    "homeShort": "Dallas",
    "awayShort": "Calgary",
-   "pHome": 0.7302,
+   "pHome": 0.6374,
    "marketPHome": 0.669,
    "decHome": 1.435,
    "decAway": 2.9,
@@ -406,9 +406,9 @@
    "kdy": "v noci na středu 2:00",
    "fav": "DAL",
    "favShort": "Dallas",
-   "favP": 0.7302,
-   "vyplatiOd": 1.37,
-   "edge": null,
+   "favP": 0.6374,
+   "vyplatiOd": 2.76,
+   "edge": 0.0515,
    "cesi": [
     {
      "tym": "CGY",
@@ -430,7 +430,7 @@
    "tipZamceny": false,
    "gkAlt": {},
    "gkNepotvrzen": [],
-   "verdikt": "Bez sázky na vítěze. Výhoda proti sázkovkám nestačí.",
+   "verdikt": "Vsadit na Calgary, ale jen při kurzu 2,76 a vyšším.",
    "tipDrive": null
   },
   {
@@ -439,7 +439,7 @@
    "start": "2026-12-23T01:00:00Z",
    "home": "MIN",
    "away": "LAK",
-   "predictedAt": "2026-12-22T18:14:01+00:00",
+   "predictedAt": "2026-12-22T18:29:13+00:00",
    "version": "shadow-v1.16",
    "tip": null,
    "sha": "b1e7957befbaa3bc",
@@ -494,7 +494,7 @@
    "start": "2026-12-23T01:00:00Z",
    "home": "NSH",
    "away": "WPG",
-   "predictedAt": "2026-12-22T18:14:01+00:00",
+   "predictedAt": "2026-12-22T18:29:13+00:00",
    "version": "shadow-v1.16",
    "tip": null,
    "sha": "72cb49f5e6086ab8",
@@ -556,10 +556,10 @@
    "start": "2026-12-23T02:30:00Z",
    "home": "ANA",
    "away": "VGK",
-   "predictedAt": "2026-12-22T18:14:01+00:00",
+   "predictedAt": "2026-12-22T18:29:13+00:00",
    "version": "shadow-v1.16",
    "tip": "home",
-   "sha": "716cbeca334e88aa",
+   "sha": "6716fbe375bf9e0a",
    "homeShort": "Anaheim",
    "awayShort": "Vegas",
    "pHome": 0.5398,
@@ -595,7 +595,7 @@
    "brankari": {
     "ANA": {
      "jmeno": "Ville Husso",
-     "stav": "projected",
+     "stav": "confirmed",
      "cech": null
     },
     "VGK": {
@@ -606,20 +606,15 @@
    },
    "tipZamceny": false,
    "gkAlt": {
-    "ANA": [
-     "Dostal",
-     0.5424
-    ],
     "VGK": [
      "Hart",
      0.4588
     ]
    },
    "gkNepotvrzen": [
-    "ANA",
     "VGK"
    ],
-   "verdikt": "Vsadit na Anaheim, ale jen při kurzu 1,86 a vyšším. Nejlíp až po potvrzení brankáře.",
+   "verdikt": "Vsadit na Anaheim, ale jen při kurzu 1,86 a vyšším.",
    "tipDrive": null
   },
   {
@@ -628,7 +623,7 @@
    "start": "2026-12-23T02:40:00Z",
    "home": "SEA",
    "away": "SJS",
-   "predictedAt": "2026-12-22T18:14:01+00:00",
+   "predictedAt": "2026-12-22T18:29:13+00:00",
    "version": "shadow-v1.16",
    "tip": null,
    "sha": "f85c49fbeeda62cf",
