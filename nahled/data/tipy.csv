@@ -121,6 +121,6 @@ gameId,gameDate,start,home,away,predictedAt,version,tip,sha,homeShort,awayShort,
 2026020590,2026-12-22,2026-12-23T00:00:00Z,TBL,STL,2026-12-22T13:08:58+00:00,shadow-v1.16,away,a5e13c0592cd8321,Tampa Bay,St. Louis,0.5956,0.6806,1.408,3.0,,,,,,,,,/zapas/2026-12-22-st-louis-tampa-bay.html
 2026020597,2026-12-22,2026-12-23T01:00:00Z,DAL,CGY,2026-12-22T14:09:17+00:00,shadow-v1.16,,d7845936b55ffd8e,Dallas,Calgary,0.7275,0.6806,1.408,3.0,,,,,,,,,/zapas/2026-12-22-calgary-dallas.html
 2026020598,2026-12-22,2026-12-23T01:00:00Z,MIN,LAK,2026-12-22T14:09:17+00:00,shadow-v1.16,,a9a809089e35c168,Minnesota,Los Angeles,0.6721,0.6309,1.521,2.6,,,,,,,,,/zapas/2026-12-22-los-angeles-minnesota.html
-2026020596,2026-12-22,2026-12-23T01:00:00Z,NSH,WPG,2026-12-22T14:09:17+00:00,shadow-v1.16,,8403fa2c001c4df6,Nashville,Winnipeg,0.5882,0.5934,1.617,2.36,,,,,,,,,/zapas/2026-12-22-winnipeg-nashville.html
+2026020596,2026-12-22,2026-12-23T01:00:00Z,NSH,WPG,2026-12-22T15:09:27+00:00,shadow-v1.16,,8403fa2c001c4df6,Nashville,Winnipeg,0.5882,0.6092,1.571,2.45,,,,,,,,,/zapas/2026-12-22-winnipeg-nashville.html
 2026020600,2026-12-22,2026-12-23T02:30:00Z,ANA,VGK,2026-12-22T14:09:17+00:00,shadow-v1.16,home,34ce20d135b183cf,Anaheim,Vegas,0.5398,0.4826,1.98,1.847,,,,,,,,,/zapas/2026-12-22-vegas-anaheim.html
 2026020599,2026-12-22,2026-12-23T02:40:00Z,SEA,SJS,2026-12-22T14:09:17+00:00,shadow-v1.16,,9f637a57eb4717ca,Seattle,San Jose,0.4371,0.4739,2.02,1.82,,,,,,,,,/zapas/2026-12-22-san-jose-seattle.html
