@@ -1,13 +1,13 @@
 {
  "model": "CORE 4.3 SE v2.5",
- "vytvoreno": "2026-12-22T17:43:17Z",
+ "vytvoreno": "2026-12-22T17:59:40Z",
  "tipDne": 2026020590,
  "tipyZamcene": false,
  "tipDneDruh": "model",
  "tipDneTym": "STL",
  "tipDneOd": 2.53,
  "tipDneKurz": 2.95,
- "aktualizace": "2026-12-22T17:42:13Z",
+ "aktualizace": "2026-12-22T17:57:24Z",
  "zapasy": [
   {
    "gameId": 2026020594,
@@ -15,13 +15,13 @@
    "start": "2026-12-23T00:00:00Z",
    "home": "CBJ",
    "away": "MTL",
-   "predictedAt": "2026-12-22T17:42:13+00:00",
+   "predictedAt": "2026-12-22T17:57:24+00:00",
    "version": "shadow-v1.16",
-   "tip": null,
-   "sha": "f0699108cab7bb0d",
+   "tip": "away",
+   "sha": "f8c1fa9470b324b8",
    "homeShort": "Columbus",
    "awayShort": "Montréal",
-   "pHome": 0.3601,
+   "pHome": 0.3477,
    "marketPHome": 0.4066,
    "decHome": 2.36,
    "decAway": 1.617,
@@ -42,9 +42,9 @@
    "kdy": "v noci na středu 1:00",
    "fav": "MTL",
    "favShort": "Montréal",
-   "favP": 0.6399,
-   "vyplatiOd": 1.57,
-   "edge": null,
+   "favP": 0.6523,
+   "vyplatiOd": 1.54,
+   "edge": 0.055,
    "cesi": [],
    "brankari": {
     "CBJ": {
@@ -62,13 +62,13 @@
    "gkAlt": {
     "CBJ": [
      "Greaves",
-     0.3701
+     0.3576
     ]
    },
    "gkNepotvrzen": [
     "CBJ"
    ],
-   "verdikt": "Bez sázky na vítěze. Výhoda proti sázkovkám nestačí.",
+   "verdikt": "Vsadit na Montréal, ale jen při kurzu 1,54 a vyšším.",
    "tipDrive": null
   },
   {
@@ -379,10 +379,10 @@
    "start": "2026-12-23T01:00:00Z",
    "home": "DAL",
    "away": "CGY",
-   "predictedAt": "2026-12-22T17:42:13+00:00",
+   "predictedAt": "2026-12-22T17:57:24+00:00",
    "version": "shadow-v1.16",
    "tip": null,
-   "sha": "1efc23d805f701ce",
+   "sha": "13d801a20bc58fee",
    "homeShort": "Dallas",
    "awayShort": "Calgary",
    "pHome": 0.7302,
@@ -423,20 +423,13 @@
     },
     "CGY": {
      "jmeno": "Dustin Wolf",
-     "stav": "projected",
+     "stav": "confirmed",
      "cech": null
     }
    },
    "tipZamceny": false,
-   "gkAlt": {
-    "CGY": [
-     "Cooley",
-     0.2731
-    ]
-   },
-   "gkNepotvrzen": [
-    "CGY"
-   ],
+   "gkAlt": {},
+   "gkNepotvrzen": [],
    "verdikt": "Bez sázky na vítěze. Výhoda proti sázkovkám nestačí.",
    "tipDrive": null
   },
