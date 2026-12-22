@@ -119,7 +119,7 @@ gameId,gameDate,start,home,away,predictedAt,version,tip,sha,homeShort,awayShort,
 2026020592,2026-12-22,2026-12-23T00:00:00Z,NYR,NJD,2026-12-22T17:11:52+00:00,shadow-v1.16,,253048041b124f01,NY Rangers,New Jersey,0.402,0.4066,2.36,1.617,,,,,,,,,/zapas/2026-12-22-new-jersey-ny-rangers.html
 2026020593,2026-12-22,2026-12-23T00:00:00Z,PIT,BUF,2026-12-22T17:11:52+00:00,shadow-v1.16,,713bf2ec7cd1fe09,Pittsburgh,Buffalo,0.459,0.4826,1.98,1.847,,,,,,,,,/zapas/2026-12-22-buffalo-pittsburgh.html
 2026020590,2026-12-22,2026-12-23T00:00:00Z,TBL,STL,2026-12-22T17:11:52+00:00,shadow-v1.16,away,68aaaea734570ec7,Tampa Bay,St. Louis,0.604,0.675,1.42,2.95,,,,,,,,,/zapas/2026-12-22-st-louis-tampa-bay.html
-2026020597,2026-12-22,2026-12-23T01:00:00Z,DAL,CGY,2026-12-22T17:11:52+00:00,shadow-v1.16,,c3f40edfdda1a7d8,Dallas,Calgary,0.7275,0.669,1.435,2.9,,,,,,,,,/zapas/2026-12-22-calgary-dallas.html
+2026020597,2026-12-22,2026-12-23T01:00:00Z,DAL,CGY,2026-12-22T17:27:05+00:00,shadow-v1.16,,1efc23d805f701ce,Dallas,Calgary,0.7302,0.669,1.435,2.9,,,,,,,,,/zapas/2026-12-22-calgary-dallas.html
 2026020598,2026-12-22,2026-12-23T01:00:00Z,MIN,LAK,2026-12-22T17:11:52+00:00,shadow-v1.16,,a714bccd3124bcc2,Minnesota,Los Angeles,0.6721,0.6309,1.521,2.6,,,,,,,,,/zapas/2026-12-22-los-angeles-minnesota.html
 2026020596,2026-12-22,2026-12-23T01:00:00Z,NSH,WPG,2026-12-22T17:11:52+00:00,shadow-v1.16,,68781698bc42fe62,Nashville,Winnipeg,0.5876,0.6092,1.571,2.45,,,,,,,,,/zapas/2026-12-22-winnipeg-nashville.html
 2026020600,2026-12-22,2026-12-23T02:30:00Z,ANA,VGK,2026-12-22T17:11:52+00:00,shadow-v1.16,home,61376a883e6ab927,Anaheim,Vegas,0.5398,0.4826,1.98,1.847,,,,,,,,,/zapas/2026-12-22-vegas-anaheim.html
