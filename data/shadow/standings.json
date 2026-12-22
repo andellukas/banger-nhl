@@ -1,7 +1,7 @@
 {
  "season": 20262027,
  "version": "shadow-v1.16",
- "updatedAt": "2026-12-22T04:06:04Z",
+ "updatedAt": "2026-12-22T06:07:13Z",
  "source": "výsledky NHL (api-web.nhle.com), spočítáno BANGERem",
  "teams": [
   {
@@ -20,17 +20,17 @@
   },
   {
    "team": "CAR",
-   "gp": 35,
+   "gp": 36,
    "w": 27,
-   "l": 5,
+   "l": 6,
    "otl": 3,
    "pts": 57,
    "rw": 23,
    "row": 27,
-   "gf": 142,
-   "ga": 72,
-   "form": "VVPVVVVVPV",
-   "ptsPct": 0.814
+   "gf": 143,
+   "ga": 76,
+   "form": "VPVVVVVPVP",
+   "ptsPct": 0.792
   },
   {
    "team": "MIN",
@@ -90,17 +90,17 @@
   },
   {
    "team": "VGK",
-   "gp": 36,
-   "w": 19,
+   "gp": 37,
+   "w": 20,
    "l": 8,
    "otl": 9,
-   "pts": 47,
-   "rw": 16,
-   "row": 17,
-   "gf": 122,
-   "ga": 105,
-   "form": "PVPVVVPPPP",
-   "ptsPct": 0.653
+   "pts": 49,
+   "rw": 17,
+   "row": 18,
+   "gf": 126,
+   "ga": 106,
+   "form": "VPVVVPPPPV",
+   "ptsPct": 0.662
   },
   {
    "team": "FLA",
@@ -132,17 +132,17 @@
   },
   {
    "team": "UTA",
-   "gp": 38,
+   "gp": 39,
    "w": 20,
-   "l": 13,
+   "l": 14,
    "otl": 5,
    "pts": 45,
    "rw": 14,
    "row": 18,
-   "gf": 121,
-   "ga": 123,
-   "form": "VVPPVVVPVP",
-   "ptsPct": 0.592
+   "gf": 122,
+   "ga": 128,
+   "form": "VPPVVVPVPP",
+   "ptsPct": 0.577
   },
   {
    "team": "DAL",
@@ -440,17 +440,17 @@
   },
   {
    "team": "VAN",
-   "gp": 38,
-   "w": 7,
+   "gp": 39,
+   "w": 8,
    "l": 29,
    "otl": 2,
-   "pts": 16,
-   "rw": 4,
-   "row": 6,
-   "gf": 96,
-   "ga": 164,
-   "form": "PPPPPPVPPP",
-   "ptsPct": 0.211
+   "pts": 18,
+   "rw": 5,
+   "row": 7,
+   "gf": 101,
+   "ga": 165,
+   "form": "PPPPPVPPPV",
+   "ptsPct": 0.231
   }
  ]
 }
