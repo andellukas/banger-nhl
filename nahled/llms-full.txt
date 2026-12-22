@@ -213,7 +213,7 @@ Jednoduše: Každý den se díváme, kde jsme se spletli. Model ale neměníme n
 
 # Dnešní stav
 
-Stav dat: 22. 12. 2026 03:50 (český čas). Model CORE 4.3 SE v2.5. Časy zápasů jsou v českém čase.
+Stav dat: 22. 12. 2026 04:05 (český čas). Model CORE 4.3 SE v2.5. Časy zápasů jsou v českém čase.
 Šance = odhad modelu, že tým vyhraje (včetně prodloužení a nájezdů). Tip = model vidí výhodu proti kurzu sázkovek; „vyplatí se od kurzu X“ = sázka má smysl jen při kurzu aspoň X. Bez tipu = model nevidí výhodnou sázku.
 
 == Zápasy dnes (21. 12. 2026, hokejový večer) ==
@@ -221,7 +221,7 @@ Stav dat: 22. 12. 2026 03:50 (český čas). Model CORE 4.3 SE v2.5. Časy zápa
 - St. Louis Blues (hosté) – Florida Panthers (domácí), začátek Hraje se. Zápas už se hraje, výsledek ještě nemáme. Šance: Florida 61 %, St. Louis 39 %. Kurz sázkovek (DraftKings): Florida 1,44, St. Louis 2,85. TIP: Vsaď na tým St. Louis (outsider), vyplatí se od kurzu 2,57. Brankáři: Florida Jacob Markstrom (potvrzený), St. Louis Jordan Binnington (potvrzený). Tip uložen 22. 12. 00:47, kontrolní kód bf42b55e46cb491a, detail https://banger.cz/zapas/2026-12-21-st-louis-florida.html
 - Columbus Blue Jackets (hosté) – Philadelphia Flyers (domácí), začátek Hraje se. Zápas už se hraje, výsledek ještě nemáme. Šance: Philadelphia 59 %, Columbus 41 %. Kurz sázkovek (DraftKings): Philadelphia 1,93, Columbus 1,89. TIP: Vsaď na tým Philadelphia, vyplatí se od kurzu 1,70. (Tip dne) Brankáři: Philadelphia Joseph Woll (potvrzený), Columbus Cam Talbot (potvrzený). Tip uložen 22. 12. 00:47, kontrolní kód 5834b50cc34ef0ae, detail https://banger.cz/zapas/2026-12-21-columbus-philadelphia.html
 - Utah Mammoth (hosté) – Vancouver Canucks (domácí), začátek Hraje se. Zápas už se hraje, výsledek ještě nemáme. Šance: Vancouver 25 %, Utah 75 %. Kurz sázkovek (DraftKings): Vancouver 3,35, Utah 1,34. Bez tipu (favorit Utah 75 %). Brankáři: Vancouver Leevi Meriläinen (potvrzený), Utah Karel Vejmelka (potvrzený). Češi: Hronek (Vancouver), Vejmelka (Utah, brankář). Tip uložen 22. 12. 02:48, kontrolní kód 917a96c855d422e6, detail https://banger.cz/zapas/2026-12-21-utah-vancouver.html
-- Carolina Hurricanes (hosté) – Vegas Golden Knights (domácí), začátek v noci 4:00. Šance: Vegas 32 %, Carolina 68 %. Kurz sázkovek (DraftKings): Vegas 2,36, Carolina 1,62. TIP: Vsaď na tým Carolina, vyplatí se od kurzu 1,47. Brankáři: Vegas Adin Hill (potvrzený), Carolina Brandon Bussi (potvrzený). Češi: Hertl (Vegas). Tip uložen 22. 12. 03:49, kontrolní kód 777bd714c104d257, detail https://banger.cz/zapas/2026-12-21-carolina-vegas.html
+- Carolina Hurricanes (hosté) – Vegas Golden Knights (domácí), začátek Hraje se. Zápas už se hraje, výsledek ještě nemáme. Šance: Vegas 32 %, Carolina 68 %. Kurz sázkovek (DraftKings): Vegas 2,36, Carolina 1,62. TIP: Vsaď na tým Carolina, vyplatí se od kurzu 1,47. Brankáři: Vegas Adin Hill (potvrzený), Carolina Brandon Bussi (potvrzený). Češi: Hertl (Vegas). Tip uložen 22. 12. 03:49, kontrolní kód 777bd714c104d257, detail https://banger.cz/zapas/2026-12-21-carolina-vegas.html
 
 == Zápasy zítra (22. 12. 2026, hokejový večer) ==
 - Montréal Canadiens (hosté) – Columbus Blue Jackets (domácí), začátek v noci 1:00. Šance: Columbus 44 %, Montréal 56 %. Kurz sázkovek (DraftKings): Columbus 2,36, Montréal 1,62. Bez tipu (favorit Montréal 56 %). Brankáři: Columbus Jet Greaves (podle posledního zápasu), Montréal Jacob Fowler (podle posledního zápasu). Tip uložen 22. 12. 03:49, kontrolní kód ed26c2e8ffe9b81b, detail https://banger.cz/zapas/2026-12-22-montreal-columbus.html
