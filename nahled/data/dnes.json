@@ -1,13 +1,13 @@
 {
  "model": "CORE 4.3 SE v2.5",
- "vytvoreno": "2026-12-22T04:52:23Z",
+ "vytvoreno": "2026-12-22T05:08:12Z",
  "tipDne": 2026020590,
  "tipyZamcene": false,
  "tipDneDruh": "model",
  "tipDneTym": "STL",
- "tipDneOd": 2.47,
+ "tipDneOd": 2.48,
  "tipDneKurz": 3.0,
- "aktualizace": "2026-12-22T04:51:43Z",
+ "aktualizace": "2026-12-22T05:06:56Z",
  "zapasy": [
   {
    "gameId": 2026020585,
@@ -305,13 +305,13 @@
    "start": "2026-12-23T00:00:00Z",
    "home": "CBJ",
    "away": "MTL",
-   "predictedAt": "2026-12-22T04:51:43+00:00",
+   "predictedAt": "2026-12-22T05:06:56+00:00",
    "version": "shadow-v1.16",
    "tip": null,
-   "sha": "c1e13bd885afb2f8",
+   "sha": "50698fdd69d1db65",
    "homeShort": "Columbus",
    "awayShort": "Montréal",
-   "pHome": 0.3601,
+   "pHome": 0.3701,
    "marketPHome": 0.4066,
    "decHome": 2.36,
    "decAway": 1.617,
@@ -332,31 +332,31 @@
    "kdy": "v noci na středu 1:00",
    "fav": "MTL",
    "favShort": "Montréal",
-   "favP": 0.6399,
-   "vyplatiOd": 1.57,
+   "favP": 0.6299,
+   "vyplatiOd": 1.59,
    "edge": null,
    "cesi": [],
    "brankari": {
     "CBJ": {
-     "jmeno": "Cam Talbot",
-     "stav": "posledni zapas",
+     "jmeno": "Jet Greaves",
+     "stav": "projected",
      "cech": null
     },
     "MTL": {
      "jmeno": "Jacob Fowler",
-     "stav": "posledni zapas",
+     "stav": "projected",
      "cech": null
     }
    },
    "tipZamceny": false,
    "gkAlt": {
     "CBJ": [
-     "Greaves",
-     0.3701
+     "Talbot",
+     0.3601
     ],
     "MTL": [
      "Dobes",
-     0.6351
+     0.6249
     ]
    },
    "gkNepotvrzen": [
@@ -372,13 +372,13 @@
    "start": "2026-12-23T00:00:00Z",
    "home": "DET",
    "away": "TOR",
-   "predictedAt": "2026-12-22T04:51:43+00:00",
+   "predictedAt": "2026-12-22T05:06:56+00:00",
    "version": "shadow-v1.16",
    "tip": null,
-   "sha": "d4910941ade0ecfb",
+   "sha": "d4dc9059ade76aeb",
    "homeShort": "Detroit",
    "awayShort": "Toronto",
-   "pHome": 0.6124,
+   "pHome": 0.6008,
    "marketPHome": 0.583,
    "decHome": 1.645,
    "decAway": 2.3,
@@ -399,35 +399,30 @@
    "kdy": "v noci na středu 1:00",
    "fav": "DET",
    "favShort": "Detroit",
-   "favP": 0.6124,
-   "vyplatiOd": 1.64,
+   "favP": 0.6008,
+   "vyplatiOd": 1.67,
    "edge": null,
    "cesi": [],
    "brankari": {
     "DET": {
      "jmeno": "Michal Postava",
-     "stav": "posledni zapas",
+     "stav": "confirmed",
      "cech": null
     },
     "TOR": {
-     "jmeno": "Sergei Bobrovsky",
-     "stav": "posledni zapas",
+     "jmeno": "Anthony Stolarz",
+     "stav": "projected",
      "cech": null
     }
    },
    "tipZamceny": false,
    "gkAlt": {
-    "DET": [
-     "Gibson",
-     0.6044
-    ],
     "TOR": [
-     "Stolarz",
-     0.3992
+     "Bobrovsky",
+     0.3876
     ]
    },
    "gkNepotvrzen": [
-    "DET",
     "TOR"
    ],
    "verdikt": "Bez sázky na vítěze. Výhoda proti sázkovkám nestačí.",
@@ -439,13 +434,13 @@
    "start": "2026-12-23T00:00:00Z",
    "home": "NYI",
    "away": "BOS",
-   "predictedAt": "2026-12-22T04:51:43+00:00",
+   "predictedAt": "2026-12-22T05:06:56+00:00",
    "version": "shadow-v1.16",
    "tip": null,
-   "sha": "aa5788cf2efb6274",
+   "sha": "a184c279760743c5",
    "homeShort": "NY Islanders",
    "awayShort": "Boston",
-   "pHome": 0.5417,
+   "pHome": 0.5355,
    "marketPHome": 0.5,
    "decHome": 1.909,
    "decAway": 1.909,
@@ -466,8 +461,8 @@
    "kdy": "v noci na středu 1:00",
    "fav": "NYI",
    "favShort": "NY Islanders",
-   "favP": 0.5417,
-   "vyplatiOd": 1.85,
+   "favP": 0.5355,
+   "vyplatiOd": 1.87,
    "edge": null,
    "cesi": [
     {
@@ -485,25 +480,25 @@
    ],
    "brankari": {
     "NYI": {
-     "jmeno": "Ilya Sorokin",
-     "stav": "posledni zapas",
+     "jmeno": "Semyon Varlamov",
+     "stav": "projected",
      "cech": null
     },
     "BOS": {
      "jmeno": "Jeremy Swayman",
-     "stav": "posledni zapas",
+     "stav": "projected",
      "cech": null
     }
    },
    "tipZamceny": false,
    "gkAlt": {
     "NYI": [
-     "Varlamov",
-     0.5355
+     "Sorokin",
+     0.5417
     ],
     "BOS": [
      "DiPietro",
-     0.4515
+     0.4578
     ]
    },
    "gkNepotvrzen": [
@@ -519,13 +514,13 @@
    "start": "2026-12-23T00:00:00Z",
    "home": "NYR",
    "away": "NJD",
-   "predictedAt": "2026-12-22T04:51:43+00:00",
+   "predictedAt": "2026-12-22T05:06:56+00:00",
    "version": "shadow-v1.16",
    "tip": null,
-   "sha": "36723d9ecc0f8c8c",
+   "sha": "ec4ff28bb329129a",
    "homeShort": "NY Rangers",
    "awayShort": "New Jersey",
-   "pHome": 0.3677,
+   "pHome": 0.36,
    "marketPHome": 0.4066,
    "decHome": 2.36,
    "decAway": 1.617,
@@ -546,19 +541,19 @@
    "kdy": "v noci na středu 1:00",
    "fav": "NJD",
    "favShort": "New Jersey",
-   "favP": 0.6323,
-   "vyplatiOd": 1.59,
+   "favP": 0.64,
+   "vyplatiOd": 1.57,
    "edge": null,
    "cesi": [],
    "brankari": {
     "NYR": {
-     "jmeno": "Dylan Garand",
-     "stav": "posledni zapas",
+     "jmeno": "Joonas Korpisalo",
+     "stav": "projected",
      "cech": null
     },
     "NJD": {
      "jmeno": "Connor Hellebuyck",
-     "stav": "posledni zapas",
+     "stav": "projected",
      "cech": null
     }
    },
@@ -570,7 +565,7 @@
     ],
     "NJD": [
      "Allen",
-     0.6231
+     0.6309
     ]
    },
    "gkNepotvrzen": [
@@ -586,13 +581,13 @@
    "start": "2026-12-23T00:00:00Z",
    "home": "PIT",
    "away": "BUF",
-   "predictedAt": "2026-12-22T04:51:43+00:00",
+   "predictedAt": "2026-12-22T05:06:56+00:00",
    "version": "shadow-v1.16",
    "tip": null,
-   "sha": "75a11862b566bfa6",
+   "sha": "c7f7b4a6c219700e",
    "homeShort": "Pittsburgh",
    "awayShort": "Buffalo",
-   "pHome": 0.4513,
+   "pHome": 0.4569,
    "marketPHome": 0.4826,
    "decHome": 1.98,
    "decAway": 1.847,
@@ -613,8 +608,8 @@
    "kdy": "v noci na středu 1:00",
    "fav": "BUF",
    "favShort": "Buffalo",
-   "favP": 0.5487,
-   "vyplatiOd": 1.83,
+   "favP": 0.5431,
+   "vyplatiOd": 1.85,
    "edge": null,
    "cesi": [
     {
@@ -624,25 +619,25 @@
    ],
    "brankari": {
     "PIT": {
-     "jmeno": "Arturs Silovs",
-     "stav": "posledni zapas",
+     "jmeno": "Sergei Murashov",
+     "stav": "projected",
      "cech": null
     },
     "BUF": {
      "jmeno": "Ukko-Pekka Luukkonen",
-     "stav": "posledni zapas",
+     "stav": "projected",
      "cech": null
     }
    },
    "tipZamceny": false,
    "gkAlt": {
     "PIT": [
-     "Murashov",
-     0.4569
+     "Silovs",
+     0.4513
     ],
     "BUF": [
      "Lyon",
-     0.5516
+     0.546
     ]
    },
    "gkNepotvrzen": [
@@ -658,13 +653,13 @@
    "start": "2026-12-23T00:00:00Z",
    "home": "TBL",
    "away": "STL",
-   "predictedAt": "2026-12-22T04:51:43+00:00",
+   "predictedAt": "2026-12-22T05:06:56+00:00",
    "version": "shadow-v1.16",
    "tip": "away",
-   "sha": "592d0de90867c80a",
+   "sha": "1494e655730cc997",
    "homeShort": "Tampa Bay",
    "awayShort": "St. Louis",
-   "pHome": 0.5942,
+   "pHome": 0.5956,
    "marketPHome": 0.6806,
    "decHome": 1.408,
    "decAway": 3.0,
@@ -685,14 +680,19 @@
    "kdy": "v noci na středu 1:00",
    "fav": "TBL",
    "favShort": "Tampa Bay",
-   "favP": 0.5942,
-   "vyplatiOd": 2.47,
-   "edge": 0.2174,
+   "favP": 0.5956,
+   "vyplatiOd": 2.48,
+   "edge": 0.2132,
    "cesi": [],
    "brankari": {
+    "TBL": {
+     "jmeno": "Dennis Hildeby",
+     "stav": "projected",
+     "cech": null
+    },
     "STL": {
-     "jmeno": "Jordan Binnington",
-     "stav": "posledni zapas",
+     "jmeno": "Joel Hofer",
+     "stav": "confirmed",
      "cech": null
     }
    },
@@ -700,18 +700,13 @@
    "gkAlt": {
     "TBL": [
      "Vasilevskiy",
-     0.6213
-    ],
-    "STL": [
-     "Hofer",
-     0.4235
+     0.604
     ]
    },
    "gkNepotvrzen": [
-    "STL",
     "TBL"
    ],
-   "verdikt": "Vsadit na St. Louis, ale jen při kurzu 2,47 a vyšším. Nejlíp až po potvrzení brankáře.",
+   "verdikt": "Vsadit na St. Louis, ale jen při kurzu 2,48 a vyšším.",
    "tipDrive": null
   },
   {
@@ -720,13 +715,13 @@
    "start": "2026-12-23T01:00:00Z",
    "home": "DAL",
    "away": "CGY",
-   "predictedAt": "2026-12-22T04:51:43+00:00",
+   "predictedAt": "2026-12-22T05:06:56+00:00",
    "version": "shadow-v1.16",
    "tip": null,
-   "sha": "8262a4a07f646c5c",
+   "sha": "fbf5f317c55e87f1",
    "homeShort": "Dallas",
    "awayShort": "Calgary",
-   "pHome": 0.7242,
+   "pHome": 0.7302,
    "marketPHome": 0.6806,
    "decHome": 1.408,
    "decAway": 3.0,
@@ -747,8 +742,8 @@
    "kdy": "v noci na středu 2:00",
    "fav": "DAL",
    "favShort": "Dallas",
-   "favP": 0.7242,
-   "vyplatiOd": 1.39,
+   "favP": 0.7302,
+   "vyplatiOd": 1.37,
    "edge": null,
    "cesi": [
     {
@@ -758,25 +753,25 @@
    ],
    "brankari": {
     "DAL": {
-     "jmeno": "Casey DeSmith",
-     "stav": "posledni zapas",
+     "jmeno": "Jake Oettinger",
+     "stav": "projected",
      "cech": null
     },
     "CGY": {
-     "jmeno": "Devin Cooley",
-     "stav": "posledni zapas",
+     "jmeno": "Dustin Wolf",
+     "stav": "projected",
      "cech": null
     }
    },
    "tipZamceny": false,
    "gkAlt": {
     "DAL": [
-     "Oettinger",
-     0.7269
+     "DeSmith",
+     0.7275
     ],
     "CGY": [
-     "Wolf",
-     0.2725
+     "Cooley",
+     0.2731
     ]
    },
    "gkNepotvrzen": [
@@ -792,13 +787,13 @@
    "start": "2026-12-23T01:00:00Z",
    "home": "MIN",
    "away": "LAK",
-   "predictedAt": "2026-12-22T04:51:43+00:00",
+   "predictedAt": "2026-12-22T05:06:56+00:00",
    "version": "shadow-v1.16",
    "tip": null,
-   "sha": "9e8fec519fa0604a",
+   "sha": "440721e2d6c1f2be",
    "homeShort": "Minnesota",
    "awayShort": "Los Angeles",
-   "pHome": 0.6721,
+   "pHome": 0.6673,
    "marketPHome": 0.6309,
    "decHome": 1.521,
    "decAway": 2.6,
@@ -819,36 +814,31 @@
    "kdy": "v noci na středu 2:00",
    "fav": "MIN",
    "favShort": "Minnesota",
-   "favP": 0.6721,
-   "vyplatiOd": 1.49,
+   "favP": 0.6673,
+   "vyplatiOd": 1.5,
    "edge": null,
    "cesi": [],
    "brankari": {
     "MIN": {
      "jmeno": "Jesper Wallstedt",
-     "stav": "posledni zapas",
+     "stav": "confirmed",
      "cech": null
     },
     "LAK": {
-     "jmeno": "Carter George",
-     "stav": "posledni zapas",
+     "jmeno": "Anton Forsberg",
+     "stav": "projected",
      "cech": null
     }
    },
    "tipZamceny": false,
    "gkAlt": {
-    "MIN": [
-     "Gustavsson",
-     0.6684
-    ],
     "LAK": [
      "Kuemper",
      0.3318
     ]
    },
    "gkNepotvrzen": [
-    "LAK",
-    "MIN"
+    "LAK"
    ],
    "verdikt": "Bez sázky na vítěze. Výhoda proti sázkovkám nestačí.",
    "tipDrive": null
@@ -859,13 +849,13 @@
    "start": "2026-12-23T01:00:00Z",
    "home": "NSH",
    "away": "WPG",
-   "predictedAt": "2026-12-22T04:51:43+00:00",
+   "predictedAt": "2026-12-22T05:06:56+00:00",
    "version": "shadow-v1.16",
    "tip": null,
-   "sha": "1303a50c4699ffdf",
+   "sha": "a0d713a925b2748e",
    "homeShort": "Nashville",
    "awayShort": "Winnipeg",
-   "pHome": 0.5882,
+   "pHome": 0.5876,
    "marketPHome": 0.583,
    "decHome": 1.645,
    "decAway": 2.3,
@@ -886,31 +876,31 @@
    "kdy": "v noci na středu 2:00",
    "fav": "NSH",
    "favShort": "Nashville",
-   "favP": 0.5882,
+   "favP": 0.5876,
    "vyplatiOd": 1.71,
    "edge": null,
    "cesi": [],
    "brankari": {
     "NSH": {
-     "jmeno": "Justus Annunen",
-     "stav": "posledni zapas",
+     "jmeno": "Juuse Saros",
+     "stav": "projected",
      "cech": null
     },
     "WPG": {
      "jmeno": "Stuart Skinner",
-     "stav": "posledni zapas",
+     "stav": "projected",
      "cech": null
     }
    },
    "tipZamceny": false,
    "gkAlt": {
     "NSH": [
-     "Saros",
-     0.5876
+     "Annunen",
+     0.5882
     ],
     "WPG": [
      "Daws",
-     0.4074
+     0.408
     ]
    },
    "gkNepotvrzen": [
@@ -926,13 +916,13 @@
    "start": "2026-12-23T02:30:00Z",
    "home": "ANA",
    "away": "VGK",
-   "predictedAt": "2026-12-22T04:51:43+00:00",
+   "predictedAt": "2026-12-22T05:06:56+00:00",
    "version": "shadow-v1.16",
    "tip": null,
-   "sha": "8b5b600c01bd2d50",
+   "sha": "bbbe5dc6d6660d69",
    "homeShort": "Anaheim",
    "awayShort": "Vegas",
-   "pHome": 0.4727,
+   "pHome": 0.4702,
    "marketPHome": 0.4739,
    "decHome": 2.02,
    "decAway": 1.82,
@@ -953,41 +943,36 @@
    "kdy": "v noci na středu 3:30",
    "fav": "VGK",
    "favShort": "Vegas",
-   "favP": 0.5273,
-   "vyplatiOd": 1.9,
+   "favP": 0.5298,
+   "vyplatiOd": 1.89,
    "edge": null,
    "cesi": [
     {
      "tym": "VGK",
      "jmeno": "Hertl"
-    },
-    {
-     "tym": "ANA",
-     "jmeno": "Dostál",
-     "brankar": true
     }
    ],
    "brankari": {
     "ANA": {
-     "jmeno": "Lukas Dostal",
-     "stav": "posledni zapas",
-     "cech": "Dostál"
+     "jmeno": "Ville Husso",
+     "stav": "projected",
+     "cech": null
     },
     "VGK": {
      "jmeno": "Carter Hart",
-     "stav": "posledni zapas",
+     "stav": "projected",
      "cech": null
     }
    },
    "tipZamceny": false,
    "gkAlt": {
     "ANA": [
-     "Husso",
-     0.4702
+     "Dostal",
+     0.4727
     ],
     "VGK": [
      "Hill",
-     0.528
+     0.5306
     ]
    },
    "gkNepotvrzen": [
@@ -1003,13 +988,13 @@
    "start": "2026-12-23T02:40:00Z",
    "home": "SEA",
    "away": "SJS",
-   "predictedAt": "2026-12-22T04:51:43+00:00",
+   "predictedAt": "2026-12-22T05:06:56+00:00",
    "version": "shadow-v1.16",
    "tip": null,
-   "sha": "eae8ab082290526c",
+   "sha": "d5726a699eb4e9e1",
    "homeShort": "Seattle",
    "awayShort": "San Jose",
-   "pHome": 0.4371,
+   "pHome": 0.4332,
    "marketPHome": 0.4739,
    "decHome": 2.02,
    "decAway": 1.82,
@@ -1030,19 +1015,19 @@
    "kdy": "v noci na středu 3:40",
    "fav": "SJS",
    "favShort": "San Jose",
-   "favP": 0.5629,
-   "vyplatiOd": 1.78,
+   "favP": 0.5668,
+   "vyplatiOd": 1.77,
    "edge": null,
    "cesi": [],
    "brankari": {
     "SEA": {
      "jmeno": "Philipp Grubauer",
-     "stav": "posledni zapas",
+     "stav": "projected",
      "cech": null
     },
     "SJS": {
-     "jmeno": "Yaroslav Askarov",
-     "stav": "posledni zapas",
+     "jmeno": "Alex Nedeljkovic",
+     "stav": "projected",
      "cech": null
     }
    },
@@ -1050,11 +1035,11 @@
    "gkAlt": {
     "SEA": [
      "Daccord",
-     0.4372
+     0.4332
     ],
     "SJS": [
-     "Nedeljkovic",
-     0.5668
+     "Comrie",
+     0.5676
     ]
    },
    "gkNepotvrzen": [
