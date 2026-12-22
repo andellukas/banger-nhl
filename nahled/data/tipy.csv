@@ -118,7 +118,7 @@ gameId,gameDate,start,home,away,predictedAt,version,tip,sha,homeShort,awayShort,
 2026020591,2026-12-22,2026-12-23T00:00:00Z,NYI,BOS,2026-12-22T15:24:42+00:00,shadow-v1.16,home,84ca16c8ae26a109,NY Islanders,Boston,0.5417,0.4892,1.952,1.87,,,,,,,,,/zapas/2026-12-22-boston-ny-islanders.html
 2026020592,2026-12-22,2026-12-23T00:00:00Z,NYR,NJD,2026-12-22T15:24:42+00:00,shadow-v1.16,,4b3ef3c74470d8b2,NY Rangers,New Jersey,0.3677,0.4066,2.36,1.617,,,,,,,,,/zapas/2026-12-22-new-jersey-ny-rangers.html
 2026020593,2026-12-22,2026-12-23T00:00:00Z,PIT,BUF,2026-12-22T15:24:42+00:00,shadow-v1.16,,8651665cdeb2859f,Pittsburgh,Buffalo,0.4513,0.4739,2.02,1.82,,,,,,,,,/zapas/2026-12-22-buffalo-pittsburgh.html
-2026020590,2026-12-22,2026-12-23T00:00:00Z,TBL,STL,2026-12-22T15:24:42+00:00,shadow-v1.16,away,a5e13c0592cd8321,Tampa Bay,St. Louis,0.5956,0.6806,1.408,3.0,,,,,,,,,/zapas/2026-12-22-st-louis-tampa-bay.html
+2026020590,2026-12-22,2026-12-23T00:00:00Z,TBL,STL,2026-12-22T15:40:14+00:00,shadow-v1.16,away,bcf92d3a6326544c,Tampa Bay,St. Louis,0.5765,0.6806,1.408,3.0,,,,,,,,,/zapas/2026-12-22-st-louis-tampa-bay.html
 2026020597,2026-12-22,2026-12-23T01:00:00Z,DAL,CGY,2026-12-22T15:24:42+00:00,shadow-v1.16,,d7845936b55ffd8e,Dallas,Calgary,0.7275,0.6806,1.408,3.0,,,,,,,,,/zapas/2026-12-22-calgary-dallas.html
 2026020598,2026-12-22,2026-12-23T01:00:00Z,MIN,LAK,2026-12-22T15:24:42+00:00,shadow-v1.16,,a9a809089e35c168,Minnesota,Los Angeles,0.6721,0.6309,1.521,2.6,,,,,,,,,/zapas/2026-12-22-los-angeles-minnesota.html
 2026020596,2026-12-22,2026-12-23T01:00:00Z,NSH,WPG,2026-12-22T15:24:42+00:00,shadow-v1.16,,8403fa2c001c4df6,Nashville,Winnipeg,0.5882,0.6092,1.571,2.45,,,,,,,,,/zapas/2026-12-22-winnipeg-nashville.html
