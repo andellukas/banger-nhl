@@ -7,13 +7,14 @@ permissions: { contents: read }
 jobs:
   server:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
         with: { repository: andellukas/banger-interni, token: "${{ secrets.INTERNI_TOKEN }}" }
       - name: Test serveru před nasazením (MariaDB 10.11)
         run: |
-          sudo apt-get install -y -qq mariadb-server >/dev/null && sudo service mariadb start
+          export DEBIAN_FRONTEND=noninteractive
+          timeout 300 sudo -E apt-get install -y -qq mariadb-server >/dev/null && sudo service mariadb start
           sudo mysql -e "CREATE USER IF NOT EXISTS 'root'@'localhost'" || true
           sudo bash server/tools/test.sh
       - name: Složit config.php ze Secrets
