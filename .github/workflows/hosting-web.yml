@@ -41,7 +41,7 @@ jobs:
           RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
           H
           sed -i 's/^          //' site/.htaccess
-          printf 'User-agent: *\nDisallow: /\n' > site/robots.txt
+          printf 'User-agent: facebookexternalhit\nAllow: /\n\nUser-agent: Facebot\nAllow: /\n\nUser-agent: Twitterbot\nAllow: /\n\nUser-agent: WhatsApp\nAllow: /\n\nUser-agent: TelegramBot\nAllow: /\n\nUser-agent: LinkedInBot\nAllow: /\n\nUser-agent: Slackbot\nAllow: /\n\nUser-agent: *\nDisallow: /\n' > site/robots.txt   # náhledy odkazů na sítích ano, vyhledávače ne
           cat > site/index.html <<'H'
           <!DOCTYPE html><html lang="cs"><head><meta charset="utf-8"><meta name="robots" content="noindex">
           <meta http-equiv="refresh" content="0; url=/nahled-v8/"><title>BANGER</title></head>
