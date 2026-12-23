@@ -7,6 +7,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
+      - name: Odkud běží GitHub (země podle IP)
+        run: curl -s -m 10 https://ipinfo.io/json | grep -E '"(ip|country|region|org)"' || true
       - name: FTP – přihlášení a výpis složek
         env: { FTP_HOST: "${{ secrets.FTP_HOST }}", FTP_USER: "${{ secrets.FTP_USER }}", FTP_PASS: "${{ secrets.FTP_PASS }}" }
         run: |
