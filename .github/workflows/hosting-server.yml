@@ -50,6 +50,7 @@ jobs:
         run: |
           sudo apt-get install -y -qq lftp >/dev/null
           lftp -e "set ftp:ssl-force true; set ssl:verify-certificate yes; \
+            cls -la /; mkdir -f /lib; cls -la /; \
             mirror -R server/lib /lib; \
             mirror -R --exclude-glob data/ --exclude-glob .htaccess server/public /html; \
             put config.php -o /config.php; bye" -u "$FTP_USER","$FTP_PASS" "$FTP_HOST"
