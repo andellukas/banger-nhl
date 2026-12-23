@@ -1,7 +1,7 @@
 {
  "season": 20262027,
  "version": "shadow-v1.16",
- "updatedAt": "2026-12-23T04:08:52Z",
+ "updatedAt": "2026-12-23T06:10:32Z",
  "source": "výsledky NHL (api-web.nhle.com), spočítáno BANGERem",
  "teams": [
   {
@@ -90,17 +90,17 @@
   },
   {
    "team": "VGK",
-   "gp": 37,
+   "gp": 38,
    "w": 20,
-   "l": 8,
+   "l": 9,
    "otl": 9,
    "pts": 49,
    "rw": 17,
    "row": 18,
-   "gf": 126,
-   "ga": 106,
-   "form": "VPVVVPPPPV",
-   "ptsPct": 0.662
+   "gf": 127,
+   "ga": 109,
+   "form": "PVVVPPPPVP",
+   "ptsPct": 0.645
   },
   {
    "team": "FLA",
@@ -257,6 +257,20 @@
    "ptsPct": 0.539
   },
   {
+   "team": "SJS",
+   "gp": 40,
+   "w": 19,
+   "l": 18,
+   "otl": 3,
+   "pts": 41,
+   "rw": 10,
+   "row": 15,
+   "gf": 113,
+   "ga": 146,
+   "form": "PVPVPVVVVV",
+   "ptsPct": 0.512
+  },
+  {
    "team": "BOS",
    "gp": 37,
    "w": 19,
@@ -271,17 +285,17 @@
    "ptsPct": 0.527
   },
   {
-   "team": "SJS",
+   "team": "ANA",
    "gp": 39,
    "w": 18,
    "l": 18,
    "otl": 3,
    "pts": 39,
-   "rw": 9,
-   "row": 14,
-   "gf": 108,
-   "ga": 144,
-   "form": "PPVPVPVVVV",
+   "rw": 16,
+   "row": 18,
+   "gf": 140,
+   "ga": 141,
+   "form": "VVPVPVVPPV",
    "ptsPct": 0.5
   },
   {
@@ -300,17 +314,17 @@
   },
   {
    "team": "SEA",
-   "gp": 35,
+   "gp": 36,
    "w": 15,
-   "l": 13,
+   "l": 14,
    "otl": 7,
    "pts": 37,
    "rw": 12,
    "row": 13,
-   "gf": 118,
-   "ga": 128,
-   "form": "VPVPPPVPPP",
-   "ptsPct": 0.529
+   "gf": 120,
+   "ga": 133,
+   "form": "PVPPPVPPPP",
+   "ptsPct": 0.514
   },
   {
    "team": "CBJ",
@@ -325,20 +339,6 @@
    "ga": 116,
    "form": "VVVPPPVVVV",
    "ptsPct": 0.514
-  },
-  {
-   "team": "ANA",
-   "gp": 38,
-   "w": 17,
-   "l": 18,
-   "otl": 3,
-   "pts": 37,
-   "rw": 15,
-   "row": 17,
-   "gf": 137,
-   "ga": 140,
-   "form": "PVVPVPVVPP",
-   "ptsPct": 0.487
   },
   {
    "team": "PHI",
