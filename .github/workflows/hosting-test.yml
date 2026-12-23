@@ -1,0 +1,25 @@
+# BANGER – zkouška spojení s hostingem WEB4U (hosting-test-v1.0). Jen čte, nic nemění.
+name: BANGER hosting test
+on: { workflow_dispatch: {} }
+permissions: { contents: read }
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: FTP – přihlášení a výpis složek
+        env: { FTP_HOST: "${{ secrets.FTP_HOST }}", FTP_USER: "${{ secrets.FTP_USER }}", FTP_PASS: "${{ secrets.FTP_PASS }}" }
+        run: |
+          sudo apt-get install -y -qq lftp >/dev/null
+          lftp -e "set ftp:ssl-force true; set ssl:verify-certificate yes; pwd; cls -la /; cls -la /html; bye" -u "$FTP_USER","$FTP_PASS" "$FTP_HOST" || \
+          lftp -e "set ftp:ssl-allow true; set ssl:verify-certificate no; pwd; cls -la /; cls -la /html; bye" -u "$FTP_USER","$FTP_PASS" "$FTP_HOST"
+      - name: Databáze – jde se připojit zvenku?
+        env: { DB_PASS: "${{ secrets.DB_PASS }}" }
+        run: |
+          sudo apt-get install -y -qq mariadb-client >/dev/null
+          timeout 20 mysql -h sql24.web4u.cz -u bangerti -p"$DB_PASS" bangerti -e "SELECT VERSION();" && echo "DB zvenku: ANO" || echo "DB zvenku: NE (jen z hostingu)"
+      - name: Web odpovídá?
+        run: |
+          for u in http://banger-tipy-cz.vasestranky.cz/ https://banger-tipy-cz.vasestranky.cz/ http://banger-tipy.cz/ https://banger-tipy.cz/; do
+            echo "$u -> $(curl -s -o /dev/null -w '%{http_code}' -m 15 $u)"; done
+          dig +short banger-tipy.cz NS; dig +short banger-tipy.cz A
