@@ -1,52 +1,39 @@
-# BANGER – nahrání webu a tipů na hosting (deploy-v0.2: + rozeslání Tipu dne)
-# deploy-v0.3: zatím jen ručně; automatika po stínovém běhu se zapne po první úspěšné kontrole.
-# Běží po každém dokončeném stínovém běhu: vygeneruje statické stránky a data a nahraje jen změněné soubory.
+# BANGER – nahrání webu na hosting WEB4U (deploy-v0.4)
+# Nahraje přesně ten náhled, který prošel zámkem vzhledu (složky nahled/ a nahled-v8/ z tohoto repa),
+# takže na doméně je stejný vzhled jako na náhledu, nic se neskládá znovu.
+# Do veřejného spuštění (10/10) je celé /html zamčené heslem (.htlockin) – .htaccess se nikdy nepřepisuje.
+# Spouští se ručně a po každé nové stavbě náhledu (nahled.yml).
 name: BANGER hosting web
-on:
-  workflow_dispatch:
-concurrency: { group: banger-web, cancel-in-progress: false }
+on: { workflow_dispatch: {} }
+concurrency: { group: banger-hosting-web, cancel-in-progress: false }
 permissions: { contents: read }
 jobs:
   web:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
-      - name: Stínové tipy (větev shadow-data, jen čtení)
-        uses: actions/checkout@v4
-        with: { ref: shadow-data, path: shadow, sparse-checkout: data/shadow }
-      - name: Generátor (soukromé repo banger-interni, jen čtení)
-        uses: actions/checkout@v4
-        with: { repository: andellukas/banger-interni, token: "${{ secrets.INTERNI_TOKEN }}", path: interni, sparse-checkout: "web\nserver/tools" }
-      - name: Vygenerovat web
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: "nahled\nnahled-v8" }
+      - name: Úvodní stránka domény → web v8
         run: |
-          python3 interni/web/generator/generuj.py shadow/data/shadow site --domena "banger-tipy.cz" --baliky baliky
-          cp -r interni/web/app site/app
-      - name: Nahrát na hosting (FTPS, jen změny; nikdy nemaže api/ ani data uživatelů)
+          mkdir -p uvod
+          cat > uvod/index.html <<'H'
+          <!DOCTYPE html><html lang="cs"><head><meta charset="utf-8"><meta name="robots" content="noindex">
+          <meta http-equiv="refresh" content="0; url=/nahled-v8/"><title>BANGER</title></head>
+          <body><a href="/nahled-v8/">BANGER</a></body></html>
+          H
+      - name: Nahrát na hosting (FTPS, jen změny; api/ a .htaccess se nemění)
         env: { FTP_HOST: "${{ secrets.FTP_HOST }}", FTP_USER: "${{ secrets.FTP_USER }}", FTP_PASS: "${{ secrets.FTP_PASS }}" }
         run: |
           sudo apt-get install -y -qq lftp >/dev/null
           lftp -e "set ftp:ssl-force true; set ssl:verify-certificate yes; set net:max-retries 3; \
-            mirror -R --only-newer --parallel=4 --exclude-glob api/ --exclude-glob .htaccess site /html; bye" \
-            -u "$FTP_USER","$FTP_PASS" "$FTP_HOST"
-      - name: Klíč pro podepsané API (z Secrets, nikdy do logu)
-        env: { DB_PASS: "${{ secrets.DB_PASS }}", INGEST_SECRET: "${{ secrets.INGEST_SECRET }}" }
+            mirror -R --only-newer --parallel=4 --exclude-glob .htaccess nahled /html/nahled; \
+            mirror -R --only-newer --parallel=4 --exclude-glob .htaccess nahled-v8 /html/nahled-v8; \
+            put uvod/index.html -o /html/index.html; \
+            cls -la /html; bye" -u "$FTP_USER","$FTP_PASS" "$FTP_HOST"
+      - name: Kontrola – web je zamčený (čekáme 401 bez hesla)
         run: |
-          K="$INGEST_SECRET"
-          [ -n "$K" ] || K=$(python3 -c 'import hmac,hashlib,os;print(hmac.new(os.environ["DB_PASS"].encode(),b"banger-ingest-v1",hashlib.sha256).hexdigest())')
-          echo "::add-mask::$K"; echo "BANGER_INGEST_SECRET=$K" >> "$GITHUB_ENV"
-      - name: Nahrát placené sady (tipy na góly) přes podepsané API
-        env: { BANGER_URL: "https://banger-tipy.cz" }
-        run: |
-          for f in baliky/*.json; do
-            [ -e "$f" ] || continue
-            python3 - "$f" <<'PY'
-          import json, subprocess, sys
-          j = json.load(open(sys.argv[1])); json.dump(j["data"], open("/tmp/p.json", "w"), ensure_ascii=False)
-          subprocess.run(["python3", "interni/server/tools/upload.py", "pack", j["name"], "/tmp/p.json", j["model_version"]], check=True)
-          PY
+          for u in https://banger-tipy.cz/ https://banger-tipy.cz/nahled-v8/ https://banger-tipy.cz/nahled/app/ https://banger-tipy.cz/api/health.php; do
+            c=$(curl -s -o /dev/null -w '%{http_code}' -m 15 "$u"); echo "$u -> $c"
+            [ "$c" = "401" ] || { echo "POZOR: $u není zamčené"; exit 1; }
           done
-      - name: Rozeslat Tip dne e-mailem (server-v0.5; server sám pozná, jestli je na to čas, a nikomu nepošle dvakrát)
-        env: { BANGER_URL: "https://banger-tipy.cz" }
-        run: python3 interni/server/tools/notify.py
-      - name: Kontrola, že web žije
-        run: curl -fsS "https://banger-tipy.cz/api/health.php"
