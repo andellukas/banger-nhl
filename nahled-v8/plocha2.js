@@ -1,4 +1,6 @@
-// BANGER plocha2 v8-11.1 (dřív v8-8.1) / app-v1.67 – jednoplochová první obrazovka (Lukáš 15. 12. 18:17 a 16. 12. 14:51).
+// BANGER plocha2 v8-15.1 (kritik: sloučit s Co dál, žádný osamělý řádek, nenafukovat kartu) / v8-15.0 (Lukáš 24. 12. 0:33: „žádné obří mezery, místo vyplnit něčím užitečným“) – volné místo na první obrazovce
+// nejdřív vyplní řádky „Další na BANGERu“ (šablona #p2-dopln, jen celé řádky, nic na aktuální stránku ani dvakrát), teprve zbytek jde do mezer.
+// v8-11.1 (dřív v8-8.1) / app-v1.67 – jednoplochová první obrazovka (Lukáš 15. 12. 18:17 a 16. 12. 14:51).
 // Na mobilu první obrazovka končí celým prvkem (řádkem nebo celou krabicí), nikdy useknutým, a bez díry.
 // Volné místo se nedává do jedné natažené karty (kritik 13. kolo: „díry“), ale rozdělí se po pár px
 // do všech mezer nad okrajem. Když je to výhodnější, mezery se naopak o pár px zmenší a další řádek se vejde celý.
@@ -6,12 +8,12 @@
 (function () {
   window.BANGER_P2 = true;
   var upr = [], bezi = false;
-  var KAP = 14, MIN_M = 6, ATOM = '.zive:has(.spark-w), .zive8:has(.spark8), .nab, .gar-k, .gar8, .blok-s:has(.spark-w), .hk8:has(.spark8), .vt8';   // nejvýš +14 px na jednu mezeru; při zmenšování nechat aspoň 6 px
+  var P2_DOPLNENO = false, KAP = 14, MIN_M = 6, ATOM = '.zive:has(.spark-w), .zive8:has(.spark8), .nab, .gar-k, .gar8, .blok-s:has(.spark-w), .hk8:has(.spark8), .vt8';   // nejvýš +14 px na jednu mezeru; při zmenšování nechat aspoň 6 px
   function zpet() { for (var i = upr.length - 1; i >= 0; i--) upr[i][0].style.setProperty(upr[i][1], upr[i][2], upr[i][3]); upr = []; }
   function nastav(el, prop, px) { if (prop === 'margin-top' && !puvM.has(el)) puvM.set(el, parseFloat(getComputedStyle(el).marginTop) || 0); upr.push([el, prop, el.style.getPropertyValue(prop), el.style.getPropertyPriority(prop)]); el.style.setProperty(prop, px + 'px', 'important'); }
   function R(e) { return e.getBoundingClientRect(); }
   function vidMez(x) { var p = x.previousElementSibling; while (p && !vidi(p)) p = p.previousElementSibling; var nad = p ? R(p).bottom : R(x.parentElement).top; return R(x).top - nad + (parseFloat(getComputedStyle(x).paddingTop) || 0); }   // viditelná mezera nad prvkem (i jeho vnitřní okraj nahoře)
-  function kapac(x) { return Math.max(0, 48 - vidMez(x)); }   // v8-9.9 (kritik 31. kolo): žádná viditelná mezera nad ~48 px
+  function kapac(x) { return Math.max(0, (P2_DOPLNENO ? 36 : 44) - vidMez(x)); }   // v8-15.1 (kritik): mezery méně roztažené   // v8-9.9 (kritik 31. kolo): žádná viditelná mezera nad ~48 px
   var puvM = new Map(); function pridano(x) { var c = parseFloat(getComputedStyle(x).marginTop) || 0; return puvM.has(x) ? Math.max(0, c - puvM.get(x)) : 0; }
   function vidi(e) { if (!e.getClientRects().length) return false; var s = getComputedStyle(e); return s.visibility !== 'hidden' && s.display !== 'none'; }
   function krabice(e) { var s = getComputedStyle(e); return s.backgroundColor !== 'rgba(0, 0, 0, 0)' && s.backgroundColor !== 'transparent' && parseFloat(s.borderTopLeftRadius) >= 4 && e.tagName !== 'A' && e.tagName !== 'BUTTON'; }
@@ -86,7 +88,7 @@
     else nastav(x, 'margin-top', (parseFloat(cs.marginTop) || 0) + a);
   }
   function heroFill(k, hero, zb) {   // v8-11.2 (kritik 45. kolo): jen na jedno místo – nad poslední oddělený řádek karty (čára), jinak pod poslední řádek; nikdy mezi číslo a popisek ani mezi pole formuláře
-    if (!hero || zb < 6) return 0; var st = strop0(k), add = Math.min(zb, 16), cil = null;   // nejvýš 16 – víc už v kartě vypadá jako díra (kontrola 412×760)
+    if (!hero || zb < 6 || P2_DOPLNENO) return 0; var st = strop0(k), add = Math.min(zb, 16), cil = null;   // nejvýš 16 – víc už v kartě vypadá jako díra (kontrola 412×760)
     [].forEach.call(hero.children, function (x, q) { if (q > 0 && vidi(x) && R(x).top > st && parseFloat(getComputedStyle(x).borderTopWidth) > 0) cil = x; });
     var prv = cil ? cil.previousElementSibling : hero.lastElementChild;   // v8-11.7: řádek před čárou (šance, zápas) má místo nad i pod sebou stejně
     var pul = prv && vidi(prv) && prv.matches('.tab, .tab8, .tb') && R(prv).top > st;   // jen řádek týmů, nikdy popisek pod číslem
@@ -94,6 +96,50 @@
     if (cil) nastav(cil, 'margin-top', (parseFloat(getComputedStyle(cil).marginTop) || 0) + (pul ? add / 2 : add));
     else nastav(hero, 'padding-bottom', (parseFloat(getComputedStyle(hero).paddingBottom) || 0) + (pul ? add / 2 : add));
     return add;
+  }
+
+  // v8-15.0: doplnění volného místa užitečnými řádky (šablona #p2-dopln) – vloží se před první blok, který se už nevejde (nebo na konec)
+  function normH(h) { return String(h).split('#')[0].split('?')[0].replace(/index\.html$/, ''); }
+  function doplnSmaz() { var o = document.getElementById('p2-dopln-zive'); if (o) o.remove(); [].forEach.call(document.querySelectorAll('.p2-pridany'), function (x) { x.remove(); }); }
+  function dopln(k, d, D, hero) {
+    var tpl = document.getElementById('p2-dopln'); if (!tpl || !tpl.content || !tpl.content.firstElementChild) return false;
+    var e = rez(k, d, D), j = null, top;
+    if (!e) e = [].filter.call(k.querySelectorAll(ATOM), function (a) { var b = R(a); return vidi(a) && a !== hero && !a.contains(hero) && b.top < d - 0.5 && b.bottom > d + 0.5; })[0] || null;
+    if (!e) j = osamely(k, d, hero);
+    var pred = null;
+    if (e || j) { if (e && hero && (e === hero || hero.contains(e))) return false; if (!j) j = jednotka(e, k, d, hero);
+      var at = j.cast.closest && j.cast.closest(ATOM); pred = (at && k.contains(at) && at !== hero && !at.contains(hero) && R(at).top <= j.top + 0.5) ? at : j.el; top = Math.min(j.top, R(pred).top); }
+    else top = D;
+    var a = pred; while (a && a.parentElement && a.parentElement !== k) a = a.parentElement;
+    if (a && a.parentElement !== k) a = null;
+    if (a) { var pa = a.previousElementSibling; if (pa && pa.matches('.sek-h, .sec-h, h2, h3')) a = pa; top = Math.min(top, R(a).top); }   // celý blok (sekce) jde pod okraj – doplnit před něj
+    if (a && hero && (a === hero || a.contains(hero))) return false;
+    var konec = 0; [].forEach.call(k.querySelectorAll('*'), function (x) { var b = R(x); if (b.height > 0 && b.bottom <= top + 0.5 && b.bottom > konec && vidi(x)) konec = b.bottom; });
+    L('dopln?', 'top', top, 'konec', konec, 'volno', d - 8 - konec); if (d - 8 - konec < 54) return false;   // aspoň jeden celý řádek
+    var ted = normH(location.href), vid = {};
+    [].forEach.call(k.querySelectorAll('a[href]'), function (x) { if (vidi(x) && R(x).top < d) vid[normH(x.href)] = 1; });
+    var sec = document.importNode(tpl.content.firstElementChild, true); sec.id = 'p2-dopln-zive';   // importNode: odkazy se počítají vůči stránce, ne vůči šabloně
+    k.insertBefore(sec, a ? (a.parentElement === k ? a : null) : null);
+    [].slice.call(sec.querySelectorAll('a[href]')).forEach(function (x) { var h = normH(x.href); if (h === ted || vid[h]) x.remove(); });   // nic na tuhle stránku ani podruhé
+    var rows = [].slice.call(sec.querySelectorAll('a.odk')), all = rows.slice();
+    // v8-15.1 (kritik): hned nad místem je už seznam odkazů (Co dál) → řádky do něj, žádná druhá sekce
+    var pred2 = sec.previousElementSibling; while (pred2 && !vidi(pred2)) pred2 = pred2.previousElementSibling;
+    var navP = pred2 && pred2.matches('section.sek') && !/reklama/.test(pred2.textContent) && pred2.querySelector(':scope > nav.karta');
+    if (navP && [].every.call(navP.children, function (x) { return x.matches('a.odk'); })) {
+      sec.remove(); var hrefy = {}; [].forEach.call(navP.children, function (x) { hrefy[normH(x.href)] = 1; });
+      rows = []; all.forEach(function (x) { if (!hrefy[normH(x.href)]) { x.classList.add('p2-pridany'); navP.appendChild(x); rows.push(x); } });
+      while (rows.length && R(rows[rows.length - 1]).bottom > d - 8) rows.pop().remove();
+      if (!rows.length) return false; L('dopln do Co dál', rows.length); return true;
+    }
+    while (rows.length && R(sec).bottom > d - 8) rows.pop().remove();
+    if (rows.length === 1) { rows.pop().remove(); }   // v8-15.1 (kritik): jeden řádek pod nadpisem vypadá jako vycpávka
+    if (!rows.length) {   // nadpis + 2 řádky se nevejdou – řádky bez nadpisu; pod reklamou s odstupem, ať nevypadají jako partneři
+      var h = sec.querySelector('.sek-h'); if (h) h.remove(); sec.classList.add('p2-bez-h'); if (pred2 && /reklama/.test(pred2.textContent)) sec.classList.add('p2-odstup');
+      var nv = sec.querySelector('nav'); all.forEach(function (x) { nv.appendChild(x); }); rows = all.slice();
+      while (rows.length && R(sec).bottom > d - 8) rows.pop().remove();
+    }
+    if (!rows.length) { L('dopln: nic se nevešlo', R(sec).top, R(sec).bottom); sec.remove(); return false; }
+    L('dopln', rows.length); return true;
   }
   var DBG = /p2dbg/.test(location.search); function L() { if (DBG) console.log([].join.call(arguments, ' ')); }
   function fit() {
@@ -103,6 +149,7 @@
       if (innerWidth >= 720 || scrollY > 40) return;
       var k = koren(); if (!k) return;
       var hero = [].filter.call(k.querySelectorAll('.hk, .hero, .tabule, .hk8'), vidi)[0] || null;
+      doplnSmaz(); { var D0 = dno(); P2_DOPLNENO = dopln(k, D0 - 8, D0, hero); }   // v8-15.0
       for (var krok = 0; krok < 6; krok++) {
         var D = dno(), d = D - 8, e = rez(k, d, D), j = null; L('krok', krok, 'dno', d, 'rez', e && e.tagName + '.' + e.className);
         if (!e) e = [].filter.call(k.querySelectorAll(ATOM), function (a) { var b = R(a); return vidi(a) && a !== hero && !a.contains(hero) && b.top < d - 0.5 && b.bottom > d + 0.5; })[0] || null;   // blok, který patří k sobě, je useknutý, i když žádný jeho řádek ne (číslo vidět, graf pod okrajem)
@@ -177,6 +224,6 @@
   document.addEventListener('DOMContentLoaded', function () {
     pozdeji();
     var obs = document.querySelector('main') || document.body;
-    try { new MutationObserver(function () { if (!bezi) pozdeji(); }).observe(obs, { childList: true, subtree: true, characterData: true }); } catch (e) {}
+    try { new MutationObserver(function (ms) { if (bezi) return; if (ms.every(function (m) { var t = m.target; return (t.closest && t.closest('#p2-dopln-zive')) || [].some.call(m.addedNodes, function (n) { return n.classList && n.classList.contains('p2-pridany'); }) || [].some.call(m.addedNodes, function (n) { return n.id === 'p2-dopln-zive'; }) || [].some.call(m.removedNodes, function (n) { return n.id === 'p2-dopln-zive' || (n.matches && n.matches('a.odk')); }); })) return; pozdeji(); }).observe(obs, { childList: true, subtree: true, characterData: true }); } catch (e) {}
   });
 })();
