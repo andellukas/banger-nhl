@@ -1,8 +1,8 @@
-# BANGER – nahrání webu na hosting WEB4U (deploy-v0.4)
-# Nahraje přesně ten náhled, který prošel zámkem vzhledu (složky nahled/ a nahled-v8/ z tohoto repa),
-# takže na doméně je stejný vzhled jako na náhledu, nic se neskládá znovu.
+# BANGER – nahrání webu na hosting WEB4U (deploy-v0.5)
+# Nahraje přesně ten náhled, který prošel zámkem vzhledu (složky nahled/ a nahled-v8/ z tohoto repa).
+# v0.5: soubory se porovnávají podle obsahu (otisk SHA-256 v /data/web-manifest.txt mimo web), ne podle data –
+#       napůl nahraný soubor se tak vždy nahraje znovu. Každý soubor se po nahrání zkontroluje podle velikosti.
 # Do veřejného spuštění (10/10) je celé /html zamčené heslem (.htlockin) – .htaccess se nikdy nepřepisuje.
-# Spouští se ručně a po každé nové stavbě náhledu (nahled.yml).
 name: BANGER hosting web
 on: { workflow_dispatch: {} }
 concurrency: { group: banger-hosting-web, cancel-in-progress: false }
@@ -11,26 +11,72 @@ jobs:
   web:
     runs-on: ubuntu-latest
     timeout-minutes: 40
+    env:
+      LFTP_SET: "set ftp:ssl-force true; set ssl:verify-certificate yes; set ftp:ssl-protect-data false; set ftp:passive-mode true; set net:max-retries 5; set net:reconnect-interval-base 5; set net:timeout 30;"
     steps:
       - uses: actions/checkout@v4
         with: { sparse-checkout: "nahled\nnahled-v8" }
-      - name: Úvodní stránka domény → web v8
+      - name: Připravit soubory
         run: |
-          mkdir -p uvod
-          cat > uvod/index.html <<'H'
+          sudo apt-get install -y -qq lftp >/dev/null
+          mkdir -p site/nahled site/nahled-v8
+          cp -r nahled/. site/nahled/; cp -r nahled-v8/. site/nahled-v8/
+          find site -name .htaccess -delete
+          cat > site/index.html <<'H'
           <!DOCTYPE html><html lang="cs"><head><meta charset="utf-8"><meta name="robots" content="noindex">
           <meta http-equiv="refresh" content="0; url=/nahled-v8/"><title>BANGER</title></head>
           <body><a href="/nahled-v8/">BANGER</a></body></html>
           H
-      - name: Nahrát na hosting (FTPS, jen změny; api/ a .htaccess se nemění)
+          (cd site && find . -type f -print0 | sort -z | xargs -0 sha256sum) > novy.txt
+          wc -l novy.txt
+      - name: Co se změnilo proti hostingu
         env: { FTP_HOST: "${{ secrets.FTP_HOST }}", FTP_USER: "${{ secrets.FTP_USER }}", FTP_PASS: "${{ secrets.FTP_PASS }}" }
         run: |
-          sudo apt-get install -y -qq lftp >/dev/null
-          lftp -e "set ftp:ssl-force true; set ssl:verify-certificate yes; set net:max-retries 5; set net:reconnect-interval-base 5; set ftp:passive-mode true; set ftp:ssl-protect-data false; set net:timeout 30; \
-            mirror -R --only-newer --exclude-glob .htaccess nahled /html/nahled; \
-            mirror -R --only-newer --exclude-glob .htaccess nahled-v8 /html/nahled-v8; \
-            put uvod/index.html -o /html/index.html; \
-            cls -la /html; bye" -u "$FTP_USER","$FTP_PASS" "$FTP_HOST"
+          lftp -e "$LFTP_SET get /data/web-manifest.txt -o stary.txt; bye" -u "$FTP_USER","$FTP_PASS" "$FTP_HOST" || true
+          [ -f stary.txt ] || : > stary.txt
+          python3 - <<'PY'
+          old = {}
+          for l in open("stary.txt", encoding="utf-8"):
+              h, _, p = l.rstrip("\n").partition("  "); old[p] = h
+          zmeny = []
+          for l in open("novy.txt", encoding="utf-8"):
+              h, _, p = l.rstrip("\n").partition("  ")
+              if old.get(p) != h: zmeny.append(p[2:])
+          dirs = sorted({"/".join(p.split("/")[:i]) for p in zmeny for i in range(1, p.count("/") + 1)})
+          with open("nahrat.lftp", "w", encoding="utf-8") as f:
+              for d in dirs: f.write(f'mkdir -f "/html/{d}"\n')
+              for p in zmeny: f.write(f'put "site/{p}" -o "/html/{p}"\n')
+          open("pocet.txt", "w").write(str(len(zmeny)))
+          print("změněných souborů:", len(zmeny))
+          PY
+      - name: Nahrát změněné soubory a zkontrolovat velikosti
+        env: { FTP_HOST: "${{ secrets.FTP_HOST }}", FTP_USER: "${{ secrets.FTP_USER }}", FTP_PASS: "${{ secrets.FTP_PASS }}" }
+        run: |
+          if [ "$(cat pocet.txt)" = "0" ]; then echo "beze změny"; exit 0; fi
+          for pokus in 1 2 3; do
+            lftp -e "$LFTP_SET source nahrat.lftp; bye" -u "$FTP_USER","$FTP_PASS" "$FTP_HOST" || true
+            lftp -e "$LFTP_SET find -l /html; bye" -u "$FTP_USER","$FTP_PASS" "$FTP_HOST" > vzdalene.txt || true
+            python3 - <<'PY'
+          import os, re
+          remote = {}
+          for l in open("vzdalene.txt", encoding="utf-8", errors="replace"):
+              m = re.match(r"^-\S+\s+\S+\s+(\d+)\s+\S+\s+\S+\s+(/html/.+)$", l.strip())
+              if m: remote[m.group(2)[len("/html/"):]] = int(m.group(1))
+          print("souborů na hostingu:", len(remote))
+          spatne = []
+          for l in open("nahrat.lftp", encoding="utf-8"):
+              if l.startswith("put "):
+                  p = l.split('-o "/html/')[1].rstrip('"\n')
+                  if remote.get(p) != os.path.getsize("site/" + p): spatne.append(p)
+          with open("nahrat.lftp", "w", encoding="utf-8") as f:
+              for p in spatne: f.write(f'put "site/{p}" -o "/html/{p}"\n')
+          print("nesedí velikost:", len(spatne), spatne[:10])
+          open("pocet.txt", "w").write(str(len(spatne)))
+          PY
+            [ "$(cat pocet.txt)" = "0" ] && break
+          done
+          [ "$(cat pocet.txt)" = "0" ] || { echo "Některé soubory se nenahrály celé"; exit 1; }
+          lftp -e "$LFTP_SET put novy.txt -o /data/web-manifest.txt; bye" -u "$FTP_USER","$FTP_PASS" "$FTP_HOST"
       - name: Kontrola – web je zamčený (čekáme 401 bez hesla)
         run: |
           for u in https://banger-tipy.cz/ https://banger-tipy.cz/nahled-v8/ https://banger-tipy.cz/nahled/app/ https://banger-tipy.cz/api/health.php; do
