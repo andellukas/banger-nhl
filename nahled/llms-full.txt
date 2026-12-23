@@ -28,32 +28,32 @@
 
 ## Stránky
 
-- [Tipy na NHL dnes – tip dne a šance u každého zápasu](https://banger.cz/)
-- [Češi v NHL dnes – kdo hraje a kdo chytá](https://banger.cz/cesi-v-nhl.html)
-- [Slováci v NHL dnes – kdo hraje a kdo chytá](https://banger.cz/slovaci-v-nhl.html)
-- [Kdo chytá dnes v NHL – brankáři a jestli jsou potvrzení](https://banger.cz/kdo-chyta-dnes.html)
-- [Kdo dá gól v NHL dnes – nejpravděpodobnější střelci (ukázka zdarma, šance Čechů a Slováků)](https://banger.cz/kdo-da-gol.html)
-- [NHL tabulka – pořadí základní části podle konferencí, s formou](https://banger.cz/nhl-tabulka.html)
-- [Power ranking NHL – kdo je teď nejsilnější (sezóna, forma, skóre)](https://banger.cz/power-ranking.html)
-- [Šance na play-off NHL – kdo postoupí, simulace zbytku sezóny](https://banger.cz/sance-na-play-off.html)
+- [Tipy na NHL dnes – tip dne a šance u každého zápasu](https://banger-tipy.cz/nahled/)
+- [Češi v NHL dnes – kdo hraje a kdo chytá](https://banger-tipy.cz/nahled/cesi-v-nhl.html)
+- [Slováci v NHL dnes – kdo hraje a kdo chytá](https://banger-tipy.cz/nahled/slovaci-v-nhl.html)
+- [Kdo chytá dnes v NHL – brankáři a jestli jsou potvrzení](https://banger-tipy.cz/nahled/kdo-chyta-dnes.html)
+- [Kdo dá gól v NHL dnes – nejpravděpodobnější střelci (ukázka zdarma, šance Čechů a Slováků)](https://banger-tipy.cz/nahled/kdo-da-gol.html)
+- [NHL tabulka – pořadí základní části podle konferencí, s formou](https://banger-tipy.cz/nahled/nhl-tabulka.html)
+- [Power ranking NHL – kdo je teď nejsilnější (sezóna, forma, skóre)](https://banger-tipy.cz/nahled/power-ranking.html)
+- [Šance na play-off NHL – kdo postoupí, simulace zbytku sezóny](https://banger-tipy.cz/nahled/sance-na-play-off.html)
 - U odehraných zápasů na stránce zápasu: mapa střel a očekávané góly (xG) obou týmů.
-- [Výsledky všech tipů včetně proher, i tipů na góly](https://banger.cz/vysledky.html)
-- [Jak to funguje](https://banger.cz/jak-to-funguje.html)
-- [Metodika – rozcestník](https://banger.cz/metodika/)
-  - [Kvalita šancí: vlastní xG model](https://banger.cz/metodika/kvalita-strel-xg.html)
-  - [Brankáři: GSAx](https://banger.cz/metodika/brankari-gsax.html)
-  - [Síla sestavy](https://banger.cz/metodika/sila-sestavy.html)
-  - [Únava, domácí led a Elo](https://banger.cz/metodika/unava-elo.html)
-  - [Učení jen z minulosti (walk-forward)](https://banger.cz/metodika/uceni-bez-podvadeni.html)
-  - [Férový kurz a kdy tipujeme](https://banger.cz/metodika/ferovy-kurz-a-vyhoda.html)
-  - [Model počtu gólů](https://banger.cz/metodika/model-golu.html)
-  - [Poctivé měření: tipy uložené předem](https://banger.cz/metodika/poctive-mereni.html)
-  - [Co jsme zkusili a nefungovalo](https://banger.cz/metodika/co-jsme-zkusili.html)
-  - [Jak se model učí z vlastních chyb](https://banger.cz/metodika/uceni-z-chyb.html)
-- [Týmy NHL](https://banger.cz/tymy/)
-- [Data ke stažení – historie tipů (CSV)](https://banger.cz/data/tipy.csv), [JSON](https://banger.cz/data/tipy.json)
-- [Data dnešních zápasů (JSON)](https://banger.cz/data/dnes.json)
-- [Dnešní a zítřejší zápasy česky v jednom textu – šance, tipy, kurzy, brankáři, Češi, historie tipů (JSON, pole „text“)](https://banger.cz/data/ai_kontext.json)
+- [Výsledky všech tipů včetně proher, i tipů na góly](https://banger-tipy.cz/nahled/vysledky.html)
+- [Jak to funguje](https://banger-tipy.cz/nahled/jak-to-funguje.html)
+- [Metodika – rozcestník](https://banger-tipy.cz/nahled/metodika/)
+  - [Kvalita šancí: vlastní xG model](https://banger-tipy.cz/nahled/metodika/kvalita-strel-xg.html)
+  - [Brankáři: GSAx](https://banger-tipy.cz/nahled/metodika/brankari-gsax.html)
+  - [Síla sestavy](https://banger-tipy.cz/nahled/metodika/sila-sestavy.html)
+  - [Únava, domácí led a Elo](https://banger-tipy.cz/nahled/metodika/unava-elo.html)
+  - [Učení jen z minulosti (walk-forward)](https://banger-tipy.cz/nahled/metodika/uceni-bez-podvadeni.html)
+  - [Férový kurz a kdy tipujeme](https://banger-tipy.cz/nahled/metodika/ferovy-kurz-a-vyhoda.html)
+  - [Model počtu gólů](https://banger-tipy.cz/nahled/metodika/model-golu.html)
+  - [Poctivé měření: tipy uložené předem](https://banger-tipy.cz/nahled/metodika/poctive-mereni.html)
+  - [Co jsme zkusili a nefungovalo](https://banger-tipy.cz/nahled/metodika/co-jsme-zkusili.html)
+  - [Jak se model učí z vlastních chyb](https://banger-tipy.cz/nahled/metodika/uceni-z-chyb.html)
+- [Týmy NHL](https://banger-tipy.cz/nahled/tymy/)
+- [Data ke stažení – historie tipů (CSV)](https://banger-tipy.cz/nahled/data/tipy.csv), [JSON](https://banger-tipy.cz/nahled/data/tipy.json)
+- [Data dnešních zápasů (JSON)](https://banger-tipy.cz/nahled/data/dnes.json)
+- [Dnešní a zítřejší zápasy česky v jednom textu – šance, tipy, kurzy, brankáři, Češi, historie tipů (JSON, pole „text“)](https://banger-tipy.cz/nahled/data/ai_kontext.json)
 
 ## Upozornění pro strojové zpracování
 
@@ -64,7 +64,7 @@
 
 ## Podmínky citace
 
-Obsah (metodika, historie tipů, analýzy) lze citovat s uvedením zdroje: „BANGER (AxisLab Systems), banger.cz“,
+Obsah (metodika, historie tipů, analýzy) lze citovat s uvedením zdroje: „BANGER (AxisLab Systems), banger-tipy.cz/nahled“,
 u modelu i s verzí (např. CORE 4.3 SE v2.5).
 
 ## Provozovatel a ekosystém
@@ -75,16 +75,16 @@ u modelu i s verzí (např. CORE 4.3 SE v2.5).
 
 ## Další strojově čitelné zdroje
 
-- [Celý text pro jazykové modely (přehled + celá metodika + dnešní stav)](https://banger.cz/llms-full.txt)
-- [RSS kanál tipů a výsledků](https://banger.cz/tipy.xml)
-- [Historie tipů CSV](https://banger.cz/data/tipy.csv) a [JSON](https://banger.cz/data/tipy.json)
+- [Celý text pro jazykové modely (přehled + celá metodika + dnešní stav)](https://banger-tipy.cz/nahled/llms-full.txt)
+- [RSS kanál tipů a výsledků](https://banger-tipy.cz/nahled/tipy.xml)
+- [Historie tipů CSV](https://banger-tipy.cz/nahled/data/tipy.csv) a [JSON](https://banger-tipy.cz/nahled/data/tipy.json)
 
 
 # Celá metodika
 
 
 ## Kvalita šancí: vlastní xG model
-Zdroj: https://banger.cz/metodika/kvalita-strel-xg.html
+Zdroj: https://banger-tipy.cz/nahled/metodika/kvalita-strel-xg.html
 
 Každou střelu v NHL od roku 2019 ohodnotíme pravděpodobností, že z ní padne gól. Tak poznáme tým, který si vytváří šance, i když zrovna nedává góly.
 
@@ -96,7 +96,7 @@ Proč: Góly jsou v hokeji hodně náhodné. Tým může tři zápasy prohrát a
 Jednoduše: Nepočítáme jen góly, ale i to, jak dobré šance si tým vytváří. Tým, který má hodně šancí, začne dřív nebo později vyhrávat, i když mu to zrovna nepadá.
 
 ## Brankáři: góly chycené navíc (GSAx)
-Zdroj: https://banger.cz/metodika/brankari-gsax.html
+Zdroj: https://banger-tipy.cz/nahled/metodika/brankari-gsax.html
 
 U každého brankáře počítáme, kolik gólů chytil navíc oproti tomu, kolik by podle kvality střel chytil průměrný brankář. A sledujeme, kdo dnes opravdu chytá.
 
@@ -109,7 +109,7 @@ Proč: Brankář je v hokeji nejdůležitější hráč na ledě. Když místo j
 Jednoduše: Brankář umí zápas vyhrát sám. Sledujeme, jak dobře který brankář chytá a kdo dnes opravdu stojí v bráně. Když chytá náhradník, šance týmu přepočítáme.
 
 ## Síla sestavy: kdo opravdu nastoupí
-Zdroj: https://banger.cz/metodika/sila-sestavy.html
+Zdroj: https://banger-tipy.cz/nahled/metodika/sila-sestavy.html
 
 Model zná dnešní sestavu a hodnotu každého hráče z jeho vlastních šancí. Když chybí opora, šance týmu se hned přepočítá.
 
@@ -121,7 +121,7 @@ Proč: Tým bez svého nejlepšího útočníka nebo obránce není stejný tým
 Jednoduše: Když týmu chybí nejlepší hráč, je slabší. Díváme se, kdo dnes opravdu nastoupí, a podle toho šanci upravíme.
 
 ## Únava, domácí led a Elo
-Zdroj: https://banger.cz/metodika/unava-elo.html
+Zdroj: https://banger-tipy.cz/nahled/metodika/unava-elo.html
 
 Druhý zápas za dva dny, cestování a domácí prostředí mění šance. Elo hodnocení k tomu přidává dlouhodobou formu týmu.
 
@@ -133,7 +133,7 @@ Proč: Unavený tým na cizím ledě prohrává častěji, než by odpovídalo j
 Jednoduše: Tým, který hrál včera a cestoval, bývá unavený. Doma se hraje líp. A dlouhodobá forma týmu taky něco říká. Tohle všechno do šance započítáme.
 
 ## Učení jen z minulosti (walk-forward)
-Zdroj: https://banger.cz/metodika/uceni-bez-podvadeni.html
+Zdroj: https://banger-tipy.cz/nahled/metodika/uceni-bez-podvadeni.html
 
 Model se nikdy neučí z budoucnosti. Každý zápas v testu předpovídáme jen z toho, co bylo známo před ním. Proto čísla z testů odpovídají skutečnosti.
 
@@ -145,7 +145,7 @@ Proč: Nejčastější chyba tipovacích modelů je, že se nevědomky učí z b
 Jednoduše: Náš výpočet jsme vyzkoušeli na tisících starých zápasů a nikdy nesměl „nahlížet do budoucnosti“. Proto čísla z testů nejsou přikrášlená.
 
 ## Férový kurz a kdy tipujeme
-Zdroj: https://banger.cz/metodika/ferovy-kurz-a-vyhoda.html
+Zdroj: https://banger-tipy.cz/nahled/metodika/ferovy-kurz-a-vyhoda.html
 
 Ze šance spočítáme férový kurz, tedy kurz bez marže sázkovky. Tip dáme jen tam, kde sázkovka nabízí výrazně víc. Proto u většiny zápasů tip není.
 
@@ -157,7 +157,7 @@ Proč: Sázkovky jsou na hokej velmi přesné. Vydělat se dá jen tam, kde se s
 Jednoduše: Spočítáme, jaký kurz by byl férový. Když sázkovka nabízí víc, sázka se vyplatí a dáme tip. Když ne, tip nedáme. Proto netipujeme každý zápas.
 
 ## Model počtu gólů
-Zdroj: https://banger.cz/metodika/model-golu.html
+Zdroj: https://banger-tipy.cz/nahled/metodika/model-golu.html
 
 Pro sázky na víc nebo méně gólů máme samostatný model. Počítá, kolik gólů dá každý tým, a z toho šanci na víc než 5,5 a 6,5 gólu.
 
@@ -168,7 +168,7 @@ Proč: Sázka na góly je v Česku velmi oblíbená a sázkovky ji oceňují mé
 Jednoduše: Zvlášť počítáme, kolik gólů v zápase padne. Z toho poznáš, jestli vsadit na víc, nebo na méně gólů.
 
 ## Poctivé měření: tipy uložené předem
-Zdroj: https://banger.cz/metodika/poctive-mereni.html
+Zdroj: https://banger-tipy.cz/nahled/metodika/poctive-mereni.html
 
 Každý tip se uloží před zápasem i s časem a kurzem a dostane kontrolní kód. Nejde ho dodatečně změnit ani smazat. Ukazujeme všechny tipy, i ty, které nevyšly.
 
@@ -181,7 +181,7 @@ Proč: Většina tipařů ukazuje jen výhry. Bez úplné historie se nedá pozn
 Jednoduše: Každý tip uložíme ještě před zápasem a už ho nejde změnit. Ukazujeme všechny, i ty, které nevyšly. Nic neschováváme.
 
 ## Co jsme zkusili a nefungovalo
-Zdroj: https://banger.cz/metodika/co-jsme-zkusili.html
+Zdroj: https://banger-tipy.cz/nahled/metodika/co-jsme-zkusili.html
 
 Každý nápad testujeme na historii. Když nezlepší přesnost, do modelu nejde. Tady je seznam, i s tím, co nevyšlo.
 
@@ -197,7 +197,7 @@ Proč: Ukazujeme i slepé uličky, protože každý může zkontrolovat, že nic
 Jednoduše: Ne každý nápad funguje. Co nezlepšilo tipy, jsme vyhodili. Tady je seznam, ať vidíš, že to bereme vážně.
 
 ## Jak se model učí z vlastních chyb
-Zdroj: https://banger.cz/metodika/uceni-z-chyb.html
+Zdroj: https://banger-tipy.cz/nahled/metodika/uceni-z-chyb.html
 
 Každé ráno porovnáme včerejší tipy s výsledky a zapíšeme, kde se model spletl. Model se ale sám nepřepisuje – změnu musí potvrdit test a lidé.
 
@@ -213,7 +213,7 @@ Jednoduše: Každý den se díváme, kde jsme se spletli. Model ale neměníme n
 
 # Dnešní stav
 
-Stav dat: 23. 12. 2026 23:50 (český čas). Model CORE 4.3 SE v2.5. Časy zápasů jsou v českém čase.
+Stav dat: 23. 12. 2026 23:56 (český čas). Model CORE 4.3 SE v2.5. Časy zápasů jsou v českém čase.
 Šance = odhad modelu, že tým vyhraje (včetně prodloužení a nájezdů). Tip = model vidí výhodu proti kurzu sázkovek; „vyplatí se od kurzu X“ = sázka má smysl jen při kurzu aspoň X. Bez tipu = model nevidí výhodnou sázku.
 
 == Historie živých tipů (uložených předem, od 6. 12. 2026): počet tipů 27, vyšlo 14, kdo sázel 100 Kč na každý: +99 Kč. Vzorek je zatím malý. ==
