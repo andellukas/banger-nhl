@@ -26,7 +26,7 @@ jobs:
         run: |
           sudo apt-get install -y -qq lftp >/dev/null
           lftp -e "set ftp:ssl-force true; set ssl:verify-certificate yes; set net:max-retries 3; \
-            mirror -R --only-newer --parallel=4 --exclude-glob api/ site /html; bye" \
+            mirror -R --only-newer --parallel=4 --exclude-glob api/ --exclude-glob .htaccess site /html; bye" \
             -u "$FTP_USER","$FTP_PASS" "$FTP_HOST"
       - name: Klíč pro podepsané API (z Secrets, nikdy do logu)
         env: { DB_PASS: "${{ secrets.DB_PASS }}", INGEST_SECRET: "${{ secrets.INGEST_SECRET }}" }
