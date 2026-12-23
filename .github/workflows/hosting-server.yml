@@ -50,7 +50,17 @@ jobs:
         run: |
           sudo apt-get install -y -qq lftp >/dev/null
           lftp -e "set ftp:ssl-force true; set ssl:verify-certificate yes; \
-            mirror -R server/lib /data/banger/lib; \
+            mirror -R server/lib /lib; \
             mirror -R --exclude-glob data/ --exclude-glob .htaccess server/public /html; \
-            put config.php -o /data/banger/config.php; bye" -u "$FTP_USER","$FTP_PASS" "$FTP_HOST"
+            put config.php -o /config.php; bye" -u "$FTP_USER","$FTP_PASS" "$FTP_HOST"
           rm -f config.php
+      - name: Databáze – založit a doplnit tabulky (schema.sql nic nemaže)
+        env: { DB_PASS: "${{ secrets.DB_PASS }}" }
+        run: |
+          sudo apt-get install -y -qq mariadb-client >/dev/null
+          mysql -h sql24.web4u.cz -u bangerti -p"$DB_PASS" bangerti < server/schema.sql
+          mysql -h sql24.web4u.cz -u bangerti -p"$DB_PASS" bangerti -e "SELECT version FROM schema_version ORDER BY version; SHOW TABLES;"
+      - name: Server žije? (za zámkem webu čekáme 401)
+        run: |
+          for u in https://banger-tipy-cz.vasestranky.cz/api/health.php http://banger-tipy-cz.vasestranky.cz/api/health.php https://banger-tipy.cz/api/health.php; do
+            echo "$u -> $(curl -sk -o /dev/null -w '%{http_code}' -m 15 $u)"; done
