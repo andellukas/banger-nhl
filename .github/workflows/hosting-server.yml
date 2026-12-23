@@ -1,0 +1,56 @@
+# BANGER – nasazení serverové části (deploy-v0.1)
+# deploy-v0.3: přesunuto do banger-nhl (všechna hesla na jednom místě). Spouští se jen ručně. Hosting WEB4U HIT, banger-tipy.cz.
+# config.php se složí z GitHub Secrets přímo na serveru – klíče nikdy nejsou v repu ani v logu.
+name: BANGER hosting server
+on: { workflow_dispatch: {} }
+permissions: { contents: read }
+jobs:
+  server:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with: { repository: andellukas/banger-interni, token: "${{ secrets.INTERNI_TOKEN }}" }
+      - name: Test serveru před nasazením (MariaDB 10.11)
+        run: |
+          sudo apt-get install -y -qq mariadb-server >/dev/null && sudo service mariadb start
+          sudo mysql -e "CREATE USER IF NOT EXISTS 'root'@'localhost'" || true
+          sudo bash server/tools/test.sh
+      - name: Složit config.php ze Secrets
+        env:
+          DB_PASS: ${{ secrets.DB_PASS }}
+          INGEST_SECRET: ${{ secrets.INGEST_SECRET }}
+          AI_API_KEY: ${{ secrets.AI_API_KEY }}
+          GOPAY_GOID: ${{ secrets.GOPAY_GOID }}
+          GOPAY_CLIENT_ID: ${{ secrets.GOPAY_CLIENT_ID }}
+          GOPAY_CLIENT_SECRET: ${{ secrets.GOPAY_CLIENT_SECRET }}
+        run: |
+          umask 077
+          python3 - <<'PY'
+          import os, re
+          s = open("server/config.example.php", encoding="utf-8").read()
+          dom = "banger-tipy.cz"
+          def put(key, env):
+              global s
+              s = re.sub(rf"('{key}'\s*=>\s*)''", lambda m: m.group(1) + "'" + os.environ[env].replace("\\", "\\\\").replace("'", "\\'") + "'", s, count=1)
+          if not os.environ.get("INGEST_SECRET"):  # bez další ruční práce: odvodí se z hesla DB (stejně v hosting-web.yml)
+              import hmac, hashlib
+              os.environ["INGEST_SECRET"] = hmac.new(os.environ["DB_PASS"].encode(), b"banger-ingest-v1", hashlib.sha256).hexdigest()
+          for k, e in [("pass", "DB_PASS"), ("ingest_secret", "INGEST_SECRET"), ("api_key", "AI_API_KEY"),
+                       ("goid", "GOPAY_GOID"), ("client_id", "GOPAY_CLIENT_ID"), ("client_secret", "GOPAY_CLIENT_SECRET")]:
+              put(k, e)
+          s = s.replace("mysql:host=localhost;dbname=banger", "mysql:host=sql24.web4u.cz;dbname=bangerti").replace("'user' => 'banger'", "'user' => 'bangerti'")
+          s = s.replace("[DOMÉNA]", dom).replace("https://gw.sandbox.gopay.com", "https://gw.sandbox.gopay.com")
+          # e-maily (server-v0.5): zapnout až po nastavení SPF/DKIM u domény – proměnná MAIL_TRANSPORT = mail
+          s = s.replace("'transport' => 'off'", "'transport' => '${{ vars.MAIL_TRANSPORT || 'off' }}'")
+          open("config.php", "w", encoding="utf-8").write(s)
+          PY
+      - name: Nahrát lib/, api/ a config.php (FTPS)
+        env: { FTP_HOST: "${{ secrets.FTP_HOST }}", FTP_USER: "${{ secrets.FTP_USER }}", FTP_PASS: "${{ secrets.FTP_PASS }}" }
+        run: |
+          sudo apt-get install -y -qq lftp >/dev/null
+          lftp -e "set ftp:ssl-force true; set ssl:verify-certificate yes; \
+            mirror -R server/lib /banger_app/lib; \
+            mirror -R --exclude-glob data/ server/public /html; \
+            put config.php -o /banger_app/config.php; bye" -u "$FTP_USER","$FTP_PASS" "$FTP_HOST"
+          rm -f config.php
