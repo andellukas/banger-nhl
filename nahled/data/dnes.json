@@ -1,6 +1,6 @@
 {
  "model": "CORE 4.3 SE v2.5",
- "vytvoreno": "2026-12-23T02:38:05Z",
+ "vytvoreno": "2026-12-23T02:53:10Z",
  "tipDne": 2026020590,
  "tipyZamcene": false,
  "tipDneDruh": "model",
@@ -611,7 +611,7 @@
    "awayName": "San Jose Sharks",
    "slug": "2026-12-22-san-jose-seattle",
    "hasGoals": true,
-   "cas": "v noci 3:40",
+   "cas": "Hraje se",
    "kdy": "v noci na středu 3:40",
    "fav": "SJS",
    "favShort": "San Jose",

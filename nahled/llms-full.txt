@@ -213,7 +213,7 @@ Jednoduše: Každý den se díváme, kde jsme se spletli. Model ale neměníme n
 
 # Dnešní stav
 
-Stav dat: 23. 12. 2026 03:38 (český čas). Model CORE 4.3 SE v2.5. Časy zápasů jsou v českém čase.
+Stav dat: 23. 12. 2026 03:53 (český čas). Model CORE 4.3 SE v2.5. Časy zápasů jsou v českém čase.
 Šance = odhad modelu, že tým vyhraje (včetně prodloužení a nájezdů). Tip = model vidí výhodu proti kurzu sázkovek; „vyplatí se od kurzu X“ = sázka má smysl jen při kurzu aspoň X. Bez tipu = model nevidí výhodnou sázku.
 
 == Zápasy dnes (22. 12. 2026, hokejový večer) ==
@@ -227,7 +227,7 @@ Stav dat: 23. 12. 2026 03:38 (český čas). Model CORE 4.3 SE v2.5. Časy zápa
 - Los Angeles Kings (hosté) – Minnesota Wild (domácí), začátek Hraje se. Zápas už se hraje, výsledek ještě nemáme. Šance: Minnesota 68 %, Los Angeles 32 %. Kurz sázkovek (DraftKings): Minnesota 1,49, Los Angeles 2,70. Bez tipu (favorit Minnesota 68 %). Brankáři: Minnesota Jesper Wallstedt (potvrzený), Los Angeles Anton Forsberg (potvrzený). Tip uložen 23. 12. 01:04, kontrolní kód 05229d4d43b9d27c, detail https://banger.cz/zapas/2026-12-22-los-angeles-minnesota.html
 - Winnipeg Jets (hosté) – Nashville Predators (domácí), začátek Hraje se. Zápas už se hraje, výsledek ještě nemáme. Šance: Nashville 58 %, Winnipeg 42 %. Kurz sázkovek (DraftKings): Nashville 1,60, Winnipeg 2,40. Bez tipu (favorit Nashville 58 %). Brankáři: Nashville Juuse Saros (potvrzený), Winnipeg Stuart Skinner (potvrzený). Tip uložen 23. 12. 01:04, kontrolní kód 1f775e512c311597, detail https://banger.cz/zapas/2026-12-22-winnipeg-nashville.html
 - Vegas Golden Knights (hosté) – Anaheim Ducks (domácí), začátek Hraje se. Zápas už se hraje, výsledek ještě nemáme. Šance: Anaheim 53 %, Vegas 47 %. Kurz sázkovek (Draft Kings): Anaheim 1,95, Vegas 1,87. Bez tipu (favorit Anaheim 53 %). Brankáři: Anaheim Ville Husso (potvrzený), Vegas Carter Hart (potvrzený). Češi: Hertl (Vegas). Tip uložen 23. 12. 03:22, kontrolní kód cd93993ad6911e71, detail https://banger.cz/zapas/2026-12-22-vegas-anaheim.html
-- San Jose Sharks (hosté) – Seattle Kraken (domácí), začátek v noci 3:40. Šance: Seattle 43 %, San Jose 57 %. Kurz sázkovek (Draft Kings): Seattle 2,02, San Jose 1,82. Bez tipu (favorit San Jose 57 %). Brankáři: Seattle Philipp Grubauer (potvrzený), San Jose Alex Nedeljkovic (potvrzený). Tip uložen 23. 12. 03:22, kontrolní kód 69390faddb61c54f, detail https://banger.cz/zapas/2026-12-22-san-jose-seattle.html
+- San Jose Sharks (hosté) – Seattle Kraken (domácí), začátek Hraje se. Zápas už se hraje, výsledek ještě nemáme. Šance: Seattle 43 %, San Jose 57 %. Kurz sázkovek (Draft Kings): Seattle 2,02, San Jose 1,82. Bez tipu (favorit San Jose 57 %). Brankáři: Seattle Philipp Grubauer (potvrzený), San Jose Alex Nedeljkovic (potvrzený). Tip uložen 23. 12. 03:22, kontrolní kód 69390faddb61c54f, detail https://banger.cz/zapas/2026-12-22-san-jose-seattle.html
 
 == Historie živých tipů (uložených předem, od 6. 12. 2026): počet tipů 24, vyšlo 12, kdo sázel 100 Kč na každý: -94 Kč. Vzorek je zatím malý. ==
 - 21. 12.: Carolina – Vegas 1:4, tip Carolina NEVYŠEL.
