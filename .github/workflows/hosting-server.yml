@@ -50,10 +50,10 @@ jobs:
         run: |
           sudo apt-get install -y -qq lftp >/dev/null
           lftp -e "set ftp:ssl-force true; set ssl:verify-certificate yes; \
-            cls -la /; mkdir -f /lib; cls -la /; \
-            mirror -R server/lib /lib; \
+            \
+            mirror -R server/lib /data/lib; \
             mirror -R --exclude-glob data/ --exclude-glob .htaccess server/public /html; \
-            put config.php -o /config.php; bye" -u "$FTP_USER","$FTP_PASS" "$FTP_HOST"
+            put config.php -o /data/config.php; bye" -u "$FTP_USER","$FTP_PASS" "$FTP_HOST"
           rm -f config.php
       - name: Databáze – založit a doplnit tabulky (schema.sql nic nemaže)
         env: { DB_PASS: "${{ secrets.DB_PASS }}" }
