@@ -50,7 +50,7 @@ jobs:
         run: |
           sudo apt-get install -y -qq lftp >/dev/null
           lftp -e "set ftp:ssl-force true; set ssl:verify-certificate yes; \
-            mirror -R server/lib /banger_app/lib; \
+            mirror -R server/lib /data/banger/lib; \
             mirror -R --exclude-glob data/ server/public /html; \
-            put config.php -o /banger_app/config.php; bye" -u "$FTP_USER","$FTP_PASS" "$FTP_HOST"
+            put config.php -o /data/banger/config.php; bye" -u "$FTP_USER","$FTP_PASS" "$FTP_HOST"
           rm -f config.php
