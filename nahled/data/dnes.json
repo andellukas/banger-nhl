@@ -1,6 +1,6 @@
 {
  "model": "CORE 4.3 SE v2.5",
- "vytvoreno": "2026-12-23T02:22:46Z",
+ "vytvoreno": "2026-12-23T02:38:05Z",
  "tipDne": 2026020590,
  "tipyZamcene": false,
  "tipDneDruh": "model",
@@ -551,7 +551,7 @@
    "awayName": "Vegas Golden Knights",
    "slug": "2026-12-22-vegas-anaheim",
    "hasGoals": true,
-   "cas": "v noci 3:30",
+   "cas": "Hraje se",
    "kdy": "v noci na středu 3:30",
    "fav": "ANA",
    "favShort": "Anaheim",
@@ -580,7 +580,7 @@
    "gkAlt": {},
    "gkNepotvrzen": [],
    "verdikt": "Bez sázky na vítěze. Výhoda proti sázkovkám nestačí.",
-   "tipDrive": null
+   "tipDrive": "ANA"
   },
   {
    "gameId": 2026020599,
