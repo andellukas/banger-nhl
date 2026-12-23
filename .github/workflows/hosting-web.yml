@@ -26,9 +26,9 @@ jobs:
         env: { FTP_HOST: "${{ secrets.FTP_HOST }}", FTP_USER: "${{ secrets.FTP_USER }}", FTP_PASS: "${{ secrets.FTP_PASS }}" }
         run: |
           sudo apt-get install -y -qq lftp >/dev/null
-          lftp -e "set ftp:ssl-force true; set ssl:verify-certificate yes; set net:max-retries 3; \
-            mirror -R --only-newer --parallel=4 --exclude-glob .htaccess nahled /html/nahled; \
-            mirror -R --only-newer --parallel=4 --exclude-glob .htaccess nahled-v8 /html/nahled-v8; \
+          lftp -e "set ftp:ssl-force true; set ssl:verify-certificate yes; set net:max-retries 5; set net:reconnect-interval-base 5; set ftp:passive-mode true; \
+            mirror -R --only-newer --exclude-glob .htaccess nahled /html/nahled; \
+            mirror -R --only-newer --exclude-glob .htaccess nahled-v8 /html/nahled-v8; \
             put uvod/index.html -o /html/index.html; \
             cls -la /html; bye" -u "$FTP_USER","$FTP_PASS" "$FTP_HOST"
       - name: Kontrola – web je zamčený (čekáme 401 bez hesla)
