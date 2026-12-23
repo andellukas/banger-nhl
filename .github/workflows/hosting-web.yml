@@ -2,7 +2,8 @@
 # Nahraje přesně ten náhled, který prošel zámkem vzhledu (složky nahled/ a nahled-v8/ z tohoto repa).
 # v0.5: soubory se porovnávají podle obsahu (otisk SHA-256 v /data/web-manifest.txt mimo web), ne podle data –
 #       napůl nahraný soubor se tak vždy nahraje znovu. Každý soubor se po nahrání zkontroluje podle velikosti.
-# Do veřejného spuštění (10/10) je celé /html zamčené heslem (.htlockin) – .htaccess se nikdy nepřepisuje.
+# v0.6 (Lukáš 23. 12. 23:40): heslo zrušeno, web je vidět, ale do spuštění NEINDEXOVAT:
+#   hlavička X-Robots-Tag noindex na všem + robots.txt Disallow. PŘED SPUŠTĚNÍM noindex zrušit (PORADNIK).
 name: BANGER hosting web
 on: { workflow_dispatch: {} }
 concurrency: { group: banger-hosting-web, cancel-in-progress: false }
@@ -22,6 +23,24 @@ jobs:
           mkdir -p site/nahled site/nahled-v8
           cp -r nahled/. site/nahled/; cp -r nahled-v8/. site/nahled-v8/
           find site -name .htaccess -delete
+          cat > site/.htaccess <<'H'
+          # BANGER deploy-v0.6 – Apache (WEB4U). Do spuštění noindex (Lukáš 23. 12. 2026), před spuštěním odstranit X-Robots-Tag.
+          Options -Indexes
+          <FilesMatch "^\.">
+            Require all denied
+          </FilesMatch>
+          <IfModule mod_headers.c>
+            Header always set X-Robots-Tag "noindex, nofollow, noarchive"
+            Header always set X-Content-Type-Options "nosniff"
+            Header always set Referrer-Policy "strict-origin-when-cross-origin"
+            Header always set X-Frame-Options "DENY"
+          </IfModule>
+          RewriteEngine On
+          RewriteCond %{HTTPS} !=on
+          RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+          H
+          sed -i 's/^          //' site/.htaccess
+          printf 'User-agent: *\nDisallow: /\n' > site/robots.txt
           cat > site/index.html <<'H'
           <!DOCTYPE html><html lang="cs"><head><meta charset="utf-8"><meta name="robots" content="noindex">
           <meta http-equiv="refresh" content="0; url=/nahled-v8/"><title>BANGER</title></head>
@@ -77,9 +96,11 @@ jobs:
           done
           [ "$(cat pocet.txt)" = "0" ] || { echo "Některé soubory se nenahrály celé"; exit 1; }
           lftp -e "$LFTP_SET put novy.txt -o /data/web-manifest.txt; bye" -u "$FTP_USER","$FTP_PASS" "$FTP_HOST"
-      - name: Kontrola – web je zamčený (čekáme 401 bez hesla)
+      - name: Kontrola – web běží a nesmí se indexovat
         run: |
-          for u in https://banger-tipy.cz/ https://banger-tipy.cz/nahled-v8/ https://banger-tipy.cz/nahled/app/ https://banger-tipy.cz/api/health.php; do
-            c=$(curl -s -o /dev/null -w '%{http_code}' -m 15 "$u"); echo "$u -> $c"
-            [ "$c" = "401" ] || { echo "POZOR: $u není zamčené"; exit 1; }
+          for u in https://banger-tipy.cz/nahled-v8/ https://banger-tipy.cz/nahled/app/ https://banger-tipy.cz/api/health.php; do
+            h=$(curl -sI -m 15 "$u"); c=$(echo "$h" | head -1); echo "$u -> $c"
+            echo "$h" | grep -qi '^x-robots-tag: noindex' || { echo "POZOR: $u nemá noindex"; exit 1; }
+            echo "$c" | grep -q ' 200' || { echo "POZOR: $u neodpovídá 200"; exit 1; }
           done
+          curl -s -m 15 https://banger-tipy.cz/robots.txt | grep -q 'Disallow: /' || { echo "POZOR: robots.txt"; exit 1; }
