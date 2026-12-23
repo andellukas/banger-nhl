@@ -11,6 +11,7 @@ on:
 
 permissions:
   contents: write
+  actions: write
 
 concurrency:
   group: banger-nahled
@@ -58,6 +59,7 @@ jobs:
         if: steps.klic.outputs.ok == '1'
         run: bash interni/web/postav_nahled.sh "$PWD/shadow/data/shadow" "$PWD/live" "$PWD/nhl"
       - name: Nahrát, jen když se něco změnilo
+        id: nahrat
         if: steps.klic.outputs.ok == '1'
         working-directory: nhl
         run: |
@@ -66,8 +68,13 @@ jobs:
           git add -A nahled nahled-v8
           if git diff --cached --quiet; then echo "beze změny"; exit 0; fi
           git commit -q -m "Náhled: automatická obnova $(date -u +%Y-%m-%dT%H:%MZ)"
+          echo "zmena=1" >> "$GITHUB_OUTPUT"
           for i in 1 2 3 4 5; do
             git pull -q --rebase origin main && git push -q origin HEAD:main && { echo "nahráno"; exit 0; }
             sleep 5
           done
           exit 1
+      - name: Poslat novou verzi i na hosting banger-tipy.cz (nahled-v1.1)
+        if: steps.nahrat.outputs.zmena == '1'
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: gh workflow run hosting-web.yml -R "${{ github.repository }}" || echo "hosting-web se nepodařilo spustit"
