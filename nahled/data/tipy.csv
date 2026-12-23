@@ -122,5 +122,5 @@ gameId,gameDate,start,home,away,predictedAt,version,tip,sha,homeShort,awayShort,
 2026020597,2026-12-22,2026-12-23T01:00:00Z,DAL,CGY,2026-12-23T00:04:56+00:00,shadow-v1.16,away,0bf7c16f769e08bc,Dallas,Calgary,0.6374,0.675,1.42,2.95,,,,,,,,,/zapas/2026-12-22-calgary-dallas.html
 2026020598,2026-12-22,2026-12-23T01:00:00Z,MIN,LAK,2026-12-23T00:04:56+00:00,shadow-v1.16,,05229d4d43b9d27c,Minnesota,Los Angeles,0.6766,0.6447,1.488,2.7,,,,,,,,,/zapas/2026-12-22-los-angeles-minnesota.html
 2026020596,2026-12-22,2026-12-23T01:00:00Z,NSH,WPG,2026-12-23T00:04:56+00:00,shadow-v1.16,,1f775e512c311597,Nashville,Winnipeg,0.58,0.5996,1.602,2.4,,,,,,,,,/zapas/2026-12-22-winnipeg-nashville.html
-2026020600,2026-12-22,2026-12-23T02:30:00Z,ANA,VGK,2026-12-23T01:36:24+00:00,shadow-v1.16,,c00d82f81f71aa97,Anaheim,Vegas,0.534,0.4892,1.952,1.87,,,,,,,,,/zapas/2026-12-22-vegas-anaheim.html
-2026020599,2026-12-22,2026-12-23T02:40:00Z,SEA,SJS,2026-12-23T01:36:24+00:00,shadow-v1.16,,0c24bf0decf621c3,Seattle,San Jose,0.4332,0.4739,2.02,1.82,,,,,,,,,/zapas/2026-12-22-san-jose-seattle.html
+2026020600,2026-12-22,2026-12-23T02:30:00Z,ANA,VGK,2026-12-23T02:06:54+00:00,shadow-v1.16,,cd93993ad6911e71,Anaheim,Vegas,0.534,0.4892,1.952,1.87,,,,,,,,,/zapas/2026-12-22-vegas-anaheim.html
+2026020599,2026-12-22,2026-12-23T02:40:00Z,SEA,SJS,2026-12-23T02:06:54+00:00,shadow-v1.16,,3f9248d5b15b2811,Seattle,San Jose,0.4332,0.4739,2.02,1.82,,,,,,,,,/zapas/2026-12-22-san-jose-seattle.html
