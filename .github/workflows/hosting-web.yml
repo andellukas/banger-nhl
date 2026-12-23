@@ -44,7 +44,17 @@ jobs:
           printf 'User-agent: facebookexternalhit\nAllow: /\n\nUser-agent: Facebot\nAllow: /\n\nUser-agent: Twitterbot\nAllow: /\n\nUser-agent: WhatsApp\nAllow: /\n\nUser-agent: TelegramBot\nAllow: /\n\nUser-agent: LinkedInBot\nAllow: /\n\nUser-agent: Slackbot\nAllow: /\n\nUser-agent: *\nDisallow: /\n' > site/robots.txt   # náhledy odkazů na sítích ano, vyhledávače ne
           cat > site/index.html <<'H'
           <!DOCTYPE html><html lang="cs"><head><meta charset="utf-8"><meta name="robots" content="noindex">
-          <meta http-equiv="refresh" content="0; url=/nahled-v8/"><title>BANGER</title></head>
+          <title>Tipy na NHL dnes – tip dne a šance na výhru | BANGER</title>
+          <meta name="description" content="Tipy na NHL na dnešní noc: šance na výhru u každého zápasu a jeden tip dne. Výsledky veřejně, včetně proher.">
+          <meta property="og:type" content="website"><meta property="og:site_name" content="BANGER – tipy na NHL"><meta property="og:locale" content="cs_CZ">
+          <meta property="og:title" content="Tipy na NHL dnes – tip dne a šance na výhru | BANGER">
+          <meta property="og:description" content="Tipy na NHL na dnešní noc: šance na výhru u každého zápasu a jeden tip dne. Výsledky veřejně, včetně proher.">
+          <meta property="og:url" content="https://banger-tipy.cz/">
+          <meta property="og:image" content="https://banger-tipy.cz/nahled-v8/obrazky/banger-sdileni.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+          <meta property="og:image" content="https://banger-tipy.cz/nahled-v8/obrazky/banger-sdileni-ctverec.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="1200">
+          <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://banger-tipy.cz/nahled-v8/obrazky/banger-sdileni.png">
+          <link rel="icon" type="image/png" href="/nahled-v8/obrazky/banger-logo-192.png">
+          <meta http-equiv="refresh" content="0; url=/nahled-v8/"></head>
           <body><a href="/nahled-v8/">BANGER</a></body></html>
           H
           (cd site && find . -type f -print0 | sort -z | xargs -0 sha256sum) > novy.txt
