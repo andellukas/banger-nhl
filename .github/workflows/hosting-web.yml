@@ -35,8 +35,9 @@ jobs:
             Header always set Referrer-Policy "strict-origin-when-cross-origin"
             Header always set X-Frame-Options "DENY"
           </IfModule>
+          # přesměrování na https: WEB4U posílá https přes proxy (HTTPS=off) – řídí se hlavičkou X-Forwarded-Proto
           RewriteEngine On
-          RewriteCond %{HTTPS} !=on
+          RewriteCond %{HTTP:X-Forwarded-Proto} =http
           RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
           H
           sed -i 's/^          //' site/.htaccess
@@ -99,7 +100,7 @@ jobs:
       - name: Kontrola – web běží a nesmí se indexovat
         run: |
           for u in https://banger-tipy.cz/nahled-v8/ https://banger-tipy.cz/nahled/app/ https://banger-tipy.cz/api/health.php; do
-            h=$(curl -sI -m 15 "$u"); c=$(echo "$h" | head -1); echo "$u -> $c"
+            h=$(curl -sI -m 15 --max-redirs 0 "$u"); c=$(echo "$h" | head -1); echo "$u -> $c"
             echo "$h" | grep -qi '^x-robots-tag: noindex' || { echo "POZOR: $u nemá noindex"; exit 1; }
             echo "$c" | grep -q ' 200' || { echo "POZOR: $u neodpovídá 200"; exit 1; }
           done
