@@ -76,7 +76,7 @@ async function api(cesta, telo) {
   const opt = telo === undefined ? { credentials: 'same-origin' }
     : { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(telo) };
   try {
-    const r = await fetch('../api/' + cesta, opt);
+    const r = await fetch('/api/' + cesta, opt);
     const j = await r.json().catch(() => ({}));
     return { ok: r.ok, status: r.status, ...j };
   } catch (e) { return { ok: false, status: 0, error: 'offline' }; }
