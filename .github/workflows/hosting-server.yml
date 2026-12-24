@@ -2,13 +2,28 @@
 # deploy-v0.3: přesunuto do banger-nhl (všechna hesla na jednom místě). Spouští se jen ručně. Hosting WEB4U HIT, banger-tipy.cz.
 # config.php se složí z GitHub Secrets přímo na serveru – klíče nikdy nejsou v repu ani v logu.
 name: BANGER hosting server
-on: { workflow_dispatch: {} }
-permissions: { contents: read }
+# deploy-v0.4 (24. 12.): nejdřív zkusí FTP; zablokovaná země → úloha se hned pustí znovu (max 6×).
+on:
+  workflow_dispatch:
+    inputs:
+      pokus: { description: 'kolikátý pokus (při zablokované zemi se úloha pustí znovu)', default: '1' }
+concurrency: { group: banger-hosting-server, cancel-in-progress: false }
+permissions: { contents: read, actions: write }
 jobs:
   server:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
+      - name: Pustí nás WEB4U? (FTP jen z povolených zemí – jinak hned znovu na jiném počítači)
+        env: { FTP_HOST: "${{ secrets.FTP_HOST }}", FTP_USER: "${{ secrets.FTP_USER }}", FTP_PASS: "${{ secrets.FTP_PASS }}", GH_TOKEN: "${{ github.token }}" }
+        run: |
+          sudo apt-get install -y -qq lftp >/dev/null
+          curl -s -m 10 https://ipinfo.io/country || true
+          if timeout 60 lftp -e "set ftp:ssl-force true; set ftp:passive-mode true; set net:max-retries 1; set net:timeout 30; cls /data; bye" -u "$FTP_USER","$FTP_PASS" "$FTP_HOST" > /tmp/ls.txt 2>&1; then echo "FTP OK"; exit 0; fi
+          head -3 /tmp/ls.txt
+          P=${{ inputs.pokus || '1' }}
+          if [ "$P" -lt 6 ]; then gh workflow run hosting-server.yml -R "${{ github.repository }}" -f pokus=$((P+1)); echo "spuštěno znovu (pokus $((P+1)))"; fi
+          exit 1
       - uses: actions/checkout@v4
         with: { repository: andellukas/banger-interni, token: "${{ secrets.INTERNI_TOKEN }}" }
       - name: Test serveru před nasazením (MariaDB 10.11)
