@@ -2,6 +2,7 @@
 # deploy-v0.3: přesunuto do banger-nhl (všechna hesla na jednom místě). Spouští se jen ručně. Hosting WEB4U HIT, banger-tipy.cz.
 # config.php se složí z GitHub Secrets přímo na serveru – klíče nikdy nejsou v repu ani v logu.
 name: BANGER hosting server
+# deploy-v0.6 (24. 12.): token hlídače ze Secrets HLIDAC_TOKEN do config.php.
 # deploy-v0.5 (24. 12.): i hlídač /data/tools/hlidac.php (mimo web, jen pro Správce úloh WEB4U).
 # deploy-v0.4 (24. 12.): nejdřív zkusí FTP; zablokovaná země → úloha se hned pustí znovu (max 6×).
 on:
@@ -41,6 +42,7 @@ jobs:
           GOPAY_GOID: ${{ secrets.GOPAY_GOID }}
           GOPAY_CLIENT_ID: ${{ secrets.GOPAY_CLIENT_ID }}
           GOPAY_CLIENT_SECRET: ${{ secrets.GOPAY_CLIENT_SECRET }}
+          HLIDAC_TOKEN: ${{ secrets.HLIDAC_TOKEN }}
         run: |
           umask 077
           python3 - <<'PY'
@@ -56,6 +58,8 @@ jobs:
           for k, e in [("pass", "DB_PASS"), ("ingest_secret", "INGEST_SECRET"), ("api_key", "AI_API_KEY"),
                        ("goid", "GOPAY_GOID"), ("client_id", "GOPAY_CLIENT_ID"), ("client_secret", "GOPAY_CLIENT_SECRET")]:
               put(k, e)
+          if os.environ.get("HLIDAC_TOKEN"):  # deploy-v0.6: hlídač mimo GitHub smí znovu spustit live/shadow
+              put("github_token", "HLIDAC_TOKEN")
           s = s.replace("mysql:host=localhost;dbname=banger", "mysql:host=sql24.web4u.cz;dbname=bangerti").replace("'user' => 'banger'", "'user' => 'bangerti'")
           s = s.replace("[DOMÉNA]", dom).replace("https://gw.sandbox.gopay.com", "https://gw.sandbox.gopay.com")
           # e-maily (server-v0.5): zapnout až po nastavení SPF/DKIM u domény – proměnná MAIL_TRANSPORT = mail
