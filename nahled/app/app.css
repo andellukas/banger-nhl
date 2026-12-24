@@ -924,3 +924,13 @@ html body .vcera.tiket .vc-h{border-bottom:1px solid var(--line)!important}   /*
 body #v-vysledky .vys-web>span{font-size:15px!important;font-weight:600!important}   /* stejné písmo jako ostatní řádky seznamu */
 /* app-v2.16 (kritik 70. kolo) */
 @media (max-width:719px){ .skup>.r+.r::before{left:52px!important} .skup>.r.st8+.r.st8::before{left:0!important} }
+
+/* app-v2.20: doplněné odkazy (plocha2.js) – stejný řádek jako ostatní seznamy v appce */
+.p2-dopln,main #p2-dopln-zive,main .wrap > section#p2-dopln-zive{margin-top:0!important;background:none!important;border:0!important;padding:0!important;box-shadow:none!important;border-radius:0!important}
+.p2-dopln .sek-h{margin:24px 0 10px}
+.p2-dopln .sek-h{display:block!important}.p2-dopln .sek-h h2{font-size:17px!important;font-weight:700!important;letter-spacing:-.015em!important;margin:0!important}
+.p2-dopln.p2-bez-h{margin-top:6px}
+.p2-dopln nav.karta{display:block;border-top:1px solid var(--line);background:none;padding:0}
+.p2-dopln a.odk{display:flex;align-items:center;justify-content:space-between;min-height:48px;padding:0;border-bottom:1px solid var(--line);font-size:14px;font-weight:600;color:var(--text);text-decoration:none}
+.p2-dopln a.odk:active{background:rgba(255,255,255,.04)}
+.p2-dopln .chev{width:6px;height:6px;border-right:2px solid currentColor;border-top:2px solid currentColor;transform:rotate(45deg);border-radius:1px;color:var(--mute);margin-right:4px;flex:none}

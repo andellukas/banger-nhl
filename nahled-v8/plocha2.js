@@ -1,4 +1,4 @@
-// BANGER plocha2 v8-15.2 (patička celá nebo pod okrajem, doplnění i před patičku) / v8-15.1 (kritik: sloučit s Co dál, žádný osamělý řádek, nenafukovat kartu) / v8-15.0 (Lukáš 24. 12. 0:33: „žádné obří mezery, místo vyplnit něčím užitečným“) – volné místo na první obrazovce
+// BANGER plocha2 v8-15.3 (appka: doplnění i do jednoho obalu, uvnitř okrajů) / v8-15.2 (patička celá nebo pod okrajem, doplnění i před patičku) / v8-15.1 (kritik: sloučit s Co dál, žádný osamělý řádek, nenafukovat kartu) / v8-15.0 (Lukáš 24. 12. 0:33: „žádné obří mezery, místo vyplnit něčím užitečným“) – volné místo na první obrazovce
 // nejdřív vyplní řádky „Další na BANGERu“ (šablona #p2-dopln, jen celé řádky, nic na aktuální stránku ani dvakrát), teprve zbytek jde do mezer.
 // v8-11.1 (dřív v8-8.1) / app-v1.67 – jednoplochová první obrazovka (Lukáš 15. 12. 18:17 a 16. 12. 14:51).
 // Na mobilu první obrazovka končí celým prvkem (řádkem nebo celou krabicí), nikdy useknutým, a bez díry.
@@ -102,6 +102,7 @@
   function normH(h) { return String(h).split('#')[0].split('?')[0].replace(/index\.html$/, ''); }
   function doplnSmaz() { var o = document.getElementById('p2-dopln-zive'); if (o) o.remove(); [].forEach.call(document.querySelectorAll('.p2-pridany'), function (x) { x.remove(); }); }
   function dopln(k, d, D, hero) {
+    var APKA = !!document.querySelector('nav.tabbar');   // v8-15.3: jen v appce (web beze změny)
     var tpl = document.getElementById('p2-dopln'); if (!tpl || !tpl.content || !tpl.content.firstElementChild) return false;
     var e = rez(k, d, D), j = null, top;
     if (!e) e = [].filter.call(k.querySelectorAll(ATOM), function (a) { var b = R(a); return vidi(a) && a !== hero && !a.contains(hero) && b.top < d - 0.5 && b.bottom > d + 0.5; })[0] || null;
@@ -110,16 +111,20 @@
     if (e || j) { if (e && hero && (e === hero || hero.contains(e))) return false; if (!j) j = jednotka(e, k, d, hero);
       var at = j.cast.closest && j.cast.closest(ATOM); pred = (at && k.contains(at) && at !== hero && !at.contains(hero) && R(at).top <= j.top + 0.5) ? at : j.el; top = Math.min(j.top, R(pred).top); }
     else { top = D; var ft = document.querySelector('footer.pata'); if (ft && vidi(ft) && R(ft).top < D) top = R(ft).top; }   // v8-15.2 (kritik): patička na první obrazovce – doplnit před ni
-    var a = pred; while (a && a.parentElement && a.parentElement !== k) a = a.parentElement;
-    if (a && a.parentElement !== k) a = null;
+    var a = pred, cesta = []; while (a && a.parentElement && a.parentElement !== k && !(APKA && hero && a.parentElement.contains(hero))) { cesta.push(a); a = a.parentElement; }   // v8-15.3 (appka): blok vedle větve s hlavní kartou, i když je všechno v jednom obalu
+    while (APKA && a && cesta.length && R(a).top < D * 0.35) a = cesta.pop();   // v8-15.3: obal, který začíná nahoře (celá appka v jednom), nikdy celý dolů – jen jeho blok u okraje
+    if (a && (APKA ? !k.contains(a.parentElement) : a.parentElement !== k)) a = null;
+    var cil = a ? a.parentElement : k;
+    if (!a && APKA) { for (var g = 0; g < 4; g++) { var vc = [].filter.call(cil.children, function (x) { return vidi(x) && x.tagName !== 'TEMPLATE' && x.tagName !== 'SCRIPT'; }); if (vc.length === 1 && /^(DIV|SECTION)$/.test(vc[0].tagName) && vc[0].children.length) cil = vc[0]; else break; } }   // v8-15.3: v appce dovnitř obalu (.wrap), ať má doplnění stejné okraje
     if (a) { var pa = a.previousElementSibling; if (pa && pa.matches('.sek-h, .sec-h, h2, h3')) a = pa; top = Math.min(top, R(a).top); }   // celý blok (sekce) jde pod okraj – doplnit před něj
     if (a && hero && (a === hero || a.contains(hero))) return false;
+    if (APKA && a && pred && !(pred.matches && pred.matches(ATOM)) && d - R(a).top > 120) { L('dopln: seznam se dá useknout po řádcích – obsah nevytlačovat'); return false; }   // v8-15.3: odkazy jen místo díry, nikdy místo skutečného obsahu
     var konec = 0; [].forEach.call(k.querySelectorAll('*'), function (x) { var b = R(x); if (b.height > 0 && b.bottom <= top + 0.5 && b.bottom > konec && vidi(x)) konec = b.bottom; });
     L('dopln?', 'top', top, 'konec', konec, 'volno', d - 8 - konec); if (d - 8 - konec < 54) return false;   // aspoň jeden celý řádek
     var ted = normH(location.href), vid = {};
     [].forEach.call(k.querySelectorAll('a[href]'), function (x) { if (vidi(x) && R(x).top < d) vid[normH(x.href)] = 1; });   // v8-15.2: nic, co je už na první obrazovce vidět (i v patičce)
     var sec = document.importNode(tpl.content.firstElementChild, true); sec.id = 'p2-dopln-zive';   // importNode: odkazy se počítají vůči stránce, ne vůči šabloně
-    k.insertBefore(sec, a ? (a.parentElement === k ? a : null) : null);
+    cil.insertBefore(sec, a || null);
     [].slice.call(sec.querySelectorAll('a[href]')).forEach(function (x) { var h = normH(x.href); if (h === ted || vid[h]) x.remove(); });   // nic na tuhle stránku ani podruhé
     var rows = [].slice.call(sec.querySelectorAll('a.odk')), all = rows.slice();
     // v8-15.1 (kritik): hned nad místem je už seznam odkazů (Co dál) → řádky do něj, žádná druhá sekce
@@ -133,11 +138,13 @@
     }
     while (rows.length && R(sec).bottom > d - 8) rows.pop().remove();
     if (rows.length === 1) { rows.pop().remove(); }   // v8-15.1 (kritik): jeden řádek pod nadpisem vypadá jako vycpávka
+    if (!rows.length && APKA) { L('dopln: v appce jen celá sekce s nadpisem'); sec.remove(); return false; }   // v8-15.3 (kritik): bez nadpisu řádky vypadají jako pokračování jiné sekce
     if (!rows.length) {   // nadpis + 2 řádky se nevejdou – řádky bez nadpisu; pod reklamou s odstupem, ať nevypadají jako partneři
       var h = sec.querySelector('.sek-h'); if (h) h.remove(); sec.classList.add('p2-bez-h'); if (pred2 && /reklama/.test(pred2.textContent)) sec.classList.add('p2-odstup');
       var nv = sec.querySelector('nav'); all.forEach(function (x) { nv.appendChild(x); }); rows = all.slice();
       while (rows.length && R(sec).bottom > d - 8) rows.pop().remove();
     }
+    if (APKA && rows.length === 1) rows.pop().remove();   // v8-15.3 (kritik): v appce nikdy jeden osamělý řádek
     if (!rows.length) { L('dopln: nic se nevešlo', R(sec).top, R(sec).bottom); sec.remove(); return false; }
     L('dopln', rows.length); return true;
   }
