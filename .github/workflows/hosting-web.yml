@@ -41,6 +41,8 @@ jobs:
           cat > site/.htaccess <<'H'
           # BANGER deploy-v0.6 – Apache (WEB4U). Do spuštění noindex (Lukáš 23. 12. 2026), před spuštěním odstranit X-Robots-Tag.
           Options -Indexes
+          AddDefaultCharset UTF-8
+          AddCharset UTF-8 .txt .xml .json .html
           <FilesMatch "^\.">
             Require all denied
           </FilesMatch>
