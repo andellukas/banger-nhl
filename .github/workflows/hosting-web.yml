@@ -32,6 +32,7 @@ jobs:
           P=${{ inputs.pokus || '1' }}
           if [ "$P" -lt 6 ]; then gh workflow run hosting-web.yml -R "${{ github.repository }}" -f pokus=$((P+1)); echo "spuštěno znovu (pokus $((P+1)))"; fi
           exit 1
+      - name: Připravit soubory
         run: |
           mkdir -p site/nahled site/nahled-v8
           cp -r nahled/. site/nahled/; cp -r nahled-v8/. site/nahled-v8/
