@@ -2,6 +2,7 @@
 # deploy-v0.3: přesunuto do banger-nhl (všechna hesla na jednom místě). Spouští se jen ručně. Hosting WEB4U HIT, banger-tipy.cz.
 # config.php se složí z GitHub Secrets přímo na serveru – klíče nikdy nejsou v repu ani v logu.
 name: BANGER hosting server
+# deploy-v0.5 (24. 12.): i hlídač /data/tools/hlidac.php (mimo web, jen pro Správce úloh WEB4U).
 # deploy-v0.4 (24. 12.): nejdřív zkusí FTP; zablokovaná země → úloha se hned pustí znovu (max 6×).
 on:
   workflow_dispatch:
@@ -68,6 +69,7 @@ jobs:
           lftp -e "set ftp:ssl-force true; set ssl:verify-certificate yes; \
             \
             mirror -R server/lib /data/lib; \
+            mkdir -p /data/tools; put server/tools/hlidac.php -o /data/tools/hlidac.php; \
             mirror -R --exclude-glob data/ --exclude-glob .htaccess server/public /html; \
             put config.php -o /data/config.php; bye" -u "$FTP_USER","$FTP_PASS" "$FTP_HOST"
           rm -f config.php
