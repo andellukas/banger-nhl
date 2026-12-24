@@ -1,4 +1,4 @@
-// BANGER plocha2 v8-15.1 (kritik: sloučit s Co dál, žádný osamělý řádek, nenafukovat kartu) / v8-15.0 (Lukáš 24. 12. 0:33: „žádné obří mezery, místo vyplnit něčím užitečným“) – volné místo na první obrazovce
+// BANGER plocha2 v8-15.2 (patička celá nebo pod okrajem, doplnění i před patičku) / v8-15.1 (kritik: sloučit s Co dál, žádný osamělý řádek, nenafukovat kartu) / v8-15.0 (Lukáš 24. 12. 0:33: „žádné obří mezery, místo vyplnit něčím užitečným“) – volné místo na první obrazovce
 // nejdřív vyplní řádky „Další na BANGERu“ (šablona #p2-dopln, jen celé řádky, nic na aktuální stránku ani dvakrát), teprve zbytek jde do mezer.
 // v8-11.1 (dřív v8-8.1) / app-v1.67 – jednoplochová první obrazovka (Lukáš 15. 12. 18:17 a 16. 12. 14:51).
 // Na mobilu první obrazovka končí celým prvkem (řádkem nebo celou krabicí), nikdy useknutým, a bez díry.
@@ -109,7 +109,7 @@
     var pred = null;
     if (e || j) { if (e && hero && (e === hero || hero.contains(e))) return false; if (!j) j = jednotka(e, k, d, hero);
       var at = j.cast.closest && j.cast.closest(ATOM); pred = (at && k.contains(at) && at !== hero && !at.contains(hero) && R(at).top <= j.top + 0.5) ? at : j.el; top = Math.min(j.top, R(pred).top); }
-    else top = D;
+    else { top = D; var ft = document.querySelector('footer.pata'); if (ft && vidi(ft) && R(ft).top < D) top = R(ft).top; }   // v8-15.2 (kritik): patička na první obrazovce – doplnit před ni
     var a = pred; while (a && a.parentElement && a.parentElement !== k) a = a.parentElement;
     if (a && a.parentElement !== k) a = null;
     if (a) { var pa = a.previousElementSibling; if (pa && pa.matches('.sek-h, .sec-h, h2, h3')) a = pa; top = Math.min(top, R(a).top); }   // celý blok (sekce) jde pod okraj – doplnit před něj
@@ -117,7 +117,7 @@
     var konec = 0; [].forEach.call(k.querySelectorAll('*'), function (x) { var b = R(x); if (b.height > 0 && b.bottom <= top + 0.5 && b.bottom > konec && vidi(x)) konec = b.bottom; });
     L('dopln?', 'top', top, 'konec', konec, 'volno', d - 8 - konec); if (d - 8 - konec < 54) return false;   // aspoň jeden celý řádek
     var ted = normH(location.href), vid = {};
-    [].forEach.call(k.querySelectorAll('a[href]'), function (x) { if (vidi(x) && R(x).top < d) vid[normH(x.href)] = 1; });
+    [].forEach.call(k.querySelectorAll('a[href]'), function (x) { if (vidi(x) && R(x).top < d) vid[normH(x.href)] = 1; });   // v8-15.2: nic, co je už na první obrazovce vidět (i v patičce)
     var sec = document.importNode(tpl.content.firstElementChild, true); sec.id = 'p2-dopln-zive';   // importNode: odkazy se počítají vůči stránce, ne vůči šabloně
     k.insertBefore(sec, a ? (a.parentElement === k ? a : null) : null);
     [].slice.call(sec.querySelectorAll('a[href]')).forEach(function (x) { var h = normH(x.href); if (h === ted || vid[h]) x.remove(); });   // nic na tuhle stránku ani podruhé
@@ -141,6 +141,16 @@
     if (!rows.length) { L('dopln: nic se nevešlo', R(sec).top, R(sec).bottom); sec.remove(); return false; }
     L('dopln', rows.length); return true;
   }
+
+  function patickaPryc(D) {   // v8-15.2 (kritik): patička nesmí být na první obrazovce useknutá – celá vidět, nebo celá pod okrajem
+    var ft = document.querySelector('footer.pata'); if (!ft || !vidi(ft)) return; var b = R(ft);
+    if (!(b.top < D - 0.5 && b.bottom > D + 0.5)) return;
+    var dop = [].slice.call(document.querySelectorAll('#p2-dopln-zive a.odk, a.odk.p2-pridany'));   // radši méně doplněných řádků a celá patička (konec stránky), než díra dole
+    var lze = dop.reduce(function (a, x) { return a + R(x).height; }, 0);
+    if (lze >= R(ft).bottom - D) while (dop.length && R(ft).bottom > D + 0.5) dop.pop().remove();   // jen když se pak patička celá vejde
+    var z = document.getElementById('p2-dopln-zive'); if (z && !z.querySelector('a.odk')) z.remove();
+    b = R(ft); if (b.top < D - 0.5 && b.bottom > D + 0.5) nastav(ft, 'margin-top', (parseFloat(getComputedStyle(ft).marginTop) || 0) + (D - b.top) + 14);
+  }
   var DBG = /p2dbg/.test(location.search); function L() { if (DBG) console.log([].join.call(arguments, ' ')); }
   function fit() {
     if (bezi) return; bezi = true;
@@ -163,6 +173,7 @@
             mz0.forEach(function (x, q) { if (kp0[q] <= 0.5) return; var a = Math.min(p0, kp0[q]); pridej(x, a); kp0[q] -= a; zb0 -= a; }); }
           if (zb0 > 6) { var m1 = upr.length; heroFill(k, hero, zb0); if (rez(k, d, D)) { for (var q1 = upr.length - 1; q1 >= m1; q1--) upr[q1][0].style.setProperty(upr[q1][1], upr[q1][2], upr[q1][3]); upr.length = m1; } }
           if (rez(k, d, D)) zpet();   // pojistka: kdyby se tím něco usekl, vrátit
+          patickaPryc(D);
           return;
         }
         if (e && hero && (e === hero || hero.contains(e)) && krok === 0 && R(hero).bottom > d) return;   // hlavní karta se nevejde – řeší zámek vzhledu, ne tady
@@ -211,6 +222,7 @@
         L('pull', pull, 'kap', pullKap, 'A', JSON.stringify(sA), 'B', JSON.stringify(sB));
         if (sA && ((sA.ok && !sB.ok) || sA.dira + 4 <= sB.dira || (sA.ok === sB.ok && sA.dira <= sB.dira))) { vrat(m0); delejPull(); }   // menší díra vyhrává; co po stažení přesahuje, srovná další krok
       }
+      patickaPryc(dno());
     } finally { bezi = false; }
   }
   // výplň první obrazovky je jen pro první obrazovku: po posunutí stránky zmizí (bez cuknutí – obsah na obrazovce zůstane na místě), ať v seznamu nezůstane díra
