@@ -767,3 +767,20 @@ main .karta p.kurz.zisk-t b.num.vip-c,main .karta p.kurz.zisk-r b.num.vip-c{colo
 .met-op{padding:16px 20px;margin:0;color:var(--s);font-size:14px;line-height:1.5}
 .prog-p{margin-top:16px}
 @media (min-width:720px){.met-k .kr{padding:14px 20px}.met-k .kr+.kr::before{left:20px;right:20px}.prog-p{margin-top:24px}}
+/* debata-zive-v1.3: roboti čekají v řadě (tlumeně), kdo je na řadě, „píše“ a pak v tom samém místě ukáže zprávu – nic se nepohne */
+.deb-live .db-ceka .db-t>p{visibility:hidden}
+.deb-live .db-ceka :is(.db-a,.db-t b){opacity:.35}
+.deb-live .db-pise .db-t{position:relative}
+.deb-live .db-pise .db-t>p:not(.db-pt){visibility:hidden}
+.deb-live .db-t .db-pt{position:absolute;left:0;top:24px;margin:0;font-size:15px;line-height:1.45;color:var(--m)}
+.deb-live .db-ok .db-t>p{animation:dbin .35s ease}
+@keyframes dbin{from{opacity:0}to{opacity:1}}
+.db-tecky{display:inline-flex;gap:4px;margin-left:6px;vertical-align:middle}
+.db-tecky i{width:4px;height:4px;border-radius:50%;background:var(--m);animation:dbp 1.2s infinite ease-in-out}
+.db-tecky i:nth-child(2){animation-delay:.2s}.db-tecky i:nth-child(3){animation-delay:.4s}
+@keyframes dbp{0%,100%{opacity:.3}50%{opacity:1}}
+@media (prefers-reduced-motion:reduce){.deb-live .db-ok .db-t>p,.db-tecky i{animation:none}}
+.db-zap{padding:14px 20px 2px;font-size:13px;color:var(--m)}
+.db-a.ok{background:rgba(50,209,122,.14);color:var(--tip)}
+.db-a.ko{background:rgba(255,69,58,.14);color:var(--red)}
+@media (max-width:719px){main .deb-k .db-zap{padding-left:0;padding-right:0}}

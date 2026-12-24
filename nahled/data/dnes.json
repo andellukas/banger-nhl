@@ -1,6 +1,6 @@
 {
  "model": "CORE 4.3 SE v2.5",
- "vytvoreno": "2026-12-24T15:05:03Z",
+ "vytvoreno": "2026-12-24T15:12:33Z",
  "tipDne": null,
  "tipyZamcene": false,
  "tipDneDruh": null,
@@ -658,6 +658,38 @@
    "slug": "2026-12-22-st-louis-tampa-bay",
    "url": "../zapas/2026-12-22-st-louis-tampa-bay.html"
   }
+ },
+ "ukazkaDebaty": {
+  "slug": "2026-12-22-boston-ny-islanders",
+  "datum": "2026-12-22",
+  "away": "Boston",
+  "home": "NY Islanders",
+  "skore": "5:2",
+  "tipTym": "NY Islanders",
+  "vyslo": true,
+  "kurz": 1.98,
+  "hlasy": [
+   {
+    "kdo": "model",
+    "text": "Šance na výhru: Boston 46 %, NY Islanders 54 %. V bráně počítáme: Swayman (Boston) a Varlamov (NY Islanders)."
+   },
+   {
+    "kdo": "trh",
+    "text": "U sázkovek má NY Islanders 48 %, kurz 1,98. U nás 54 %, proto se ten kurz vyplatí."
+   },
+   {
+    "kdo": "skeptik",
+    "text": "Výhoda je jen 6 %. Na jednom zápase rozhoduje hlavně štěstí."
+   },
+   {
+    "kdo": "goly",
+    "text": "Čekáme 6,1 gólu. Sázkovka má hranici 6,5, na góly tu výhodu nevidíme."
+   },
+   {
+    "kdo": "verdikt",
+    "text": "Vsadit na NY Islanders, ale jen při kurzu 1,87 a vyšším."
+   }
+  ]
  },
  "bilance": {
   "tipu": 27,

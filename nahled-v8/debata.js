@@ -53,7 +53,7 @@
       api('unlock.php', { slug: bal.slug }).then(function (u) {
         if (!u.ok || !u.pack) return;
         var g = (u.pack.content || []).filter(function (x) { return String(x.gameId) === k.dataset.gid; })[0];
-        if (g && g.debata && g.debata.length) cela(g.debata);
+        if (g && g.debata && g.debata.length) { cela(g.debata); if (window.bangerDebata) window.bangerDebata(k); }   // debata-v1.5: celá debata se taky „napíše“ živě
         pruvodce(!!ja.vip);
       });
     });
