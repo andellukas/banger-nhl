@@ -213,7 +213,7 @@ Jednoduše: Každý den se díváme, kde jsme se spletli. Model ale neměníme n
 
 # Dnešní stav
 
-Stav dat: 24. 12. 2026 03:11 (český čas). Model CORE 4.3 SE v2.5. Časy zápasů jsou v českém čase.
+Stav dat: 24. 12. 2026 03:24 (český čas). Model CORE 4.3 SE v2.5. Časy zápasů jsou v českém čase.
 Šance = odhad modelu, že tým vyhraje (včetně prodloužení a nájezdů). Tip = model vidí výhodu proti kurzu sázkovek; „vyplatí se od kurzu X“ = sázka má smysl jen při kurzu aspoň X. Bez tipu = model nevidí výhodnou sázku.
 
 == Historie živých tipů (uložených předem, od 6. 12. 2026): počet tipů 27, vyšlo 14, kdo sázel 100 Kč na každý: +99 Kč. Vzorek je zatím malý. ==
