@@ -43,6 +43,11 @@ jobs:
           Options -Indexes
           AddDefaultCharset UTF-8
           AddCharset UTF-8 .txt .xml .json .html
+          <IfModule mod_headers.c>
+            <FilesMatch "\.(html|webmanifest)$|sw\.js$">
+              Header set Cache-Control "no-cache"
+            </FilesMatch>
+          </IfModule>
           <FilesMatch "^\.">
             Require all denied
           </FilesMatch>
