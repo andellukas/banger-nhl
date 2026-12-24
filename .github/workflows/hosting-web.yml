@@ -1,13 +1,17 @@
 # BANGER – nahrání webu na hosting WEB4U (deploy-v0.5)
+# deploy-v0.7 (24. 12.): kontrola přihlášení na začátku; zablokovaná země → hned znovu (max 6×); nikdy nenahrávat všechno naslepo.
 # Nahraje přesně ten náhled, který prošel zámkem vzhledu (složky nahled/ a nahled-v8/ z tohoto repa).
 # v0.5: soubory se porovnávají podle obsahu (otisk SHA-256 v /data/web-manifest.txt mimo web), ne podle data –
 #       napůl nahraný soubor se tak vždy nahraje znovu. Každý soubor se po nahrání zkontroluje podle velikosti.
 # v0.6 (Lukáš 23. 12. 23:40): heslo zrušeno, web je vidět, ale do spuštění NEINDEXOVAT:
 #   hlavička X-Robots-Tag noindex na všem + robots.txt Disallow. PŘED SPUŠTĚNÍM noindex zrušit (PORADNIK).
 name: BANGER hosting web
-on: { workflow_dispatch: {} }
+on:
+  workflow_dispatch:
+    inputs:
+      pokus: { description: 'kolikátý pokus (při zablokované zemi se úloha pustí znovu)', default: '1' }
 concurrency: { group: banger-hosting-web, cancel-in-progress: false }
-permissions: { contents: read }
+permissions: { contents: read, actions: write }
 jobs:
   web:
     runs-on: ubuntu-latest
@@ -17,9 +21,18 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with: { sparse-checkout: "nahled\nnahled-v8" }
-      - name: Připravit soubory
+      - name: Pustí nás WEB4U? (FTP jen z povolených zemí – jinak hned znovu na jiném počítači)
+        id: ftp
+        env: { FTP_HOST: "${{ secrets.FTP_HOST }}", FTP_USER: "${{ secrets.FTP_USER }}", FTP_PASS: "${{ secrets.FTP_PASS }}", GH_TOKEN: "${{ github.token }}" }
         run: |
           sudo apt-get install -y -qq lftp >/dev/null
+          curl -s -m 10 https://ipinfo.io/country || true
+          if timeout 60 lftp -e "$LFTP_SET set net:max-retries 1; cls /data; bye" -u "$FTP_USER","$FTP_PASS" "$FTP_HOST" > /tmp/ls.txt 2>&1; then echo "FTP OK"; exit 0; fi
+          cat /tmp/ls.txt | head -3
+          P=${{ inputs.pokus || '1' }}
+          if [ "$P" -lt 6 ]; then gh workflow run hosting-web.yml -R "${{ github.repository }}" -f pokus=$((P+1)); echo "spuštěno znovu (pokus $((P+1)))"; fi
+          exit 1
+        run: |
           mkdir -p site/nahled site/nahled-v8
           cp -r nahled/. site/nahled/; cp -r nahled-v8/. site/nahled-v8/
           find site -name .htaccess -delete
@@ -62,8 +75,8 @@ jobs:
       - name: Co se změnilo proti hostingu
         env: { FTP_HOST: "${{ secrets.FTP_HOST }}", FTP_USER: "${{ secrets.FTP_USER }}", FTP_PASS: "${{ secrets.FTP_PASS }}" }
         run: |
-          lftp -e "$LFTP_SET get /data/web-manifest.txt -o stary.txt; bye" -u "$FTP_USER","$FTP_PASS" "$FTP_HOST" || true
-          [ -f stary.txt ] || : > stary.txt
+          lftp -e "$LFTP_SET get /data/web-manifest.txt -o stary.txt; bye" -u "$FTP_USER","$FTP_PASS" "$FTP_HOST" || { echo "otisky z hostingu nejdou stáhnout – konec"; exit 1; }
+          [ -s stary.txt ] || { echo "prázdné otisky – konec, ať se zbytečně nenahrává všechno"; exit 1; }
           python3 - <<'PY'
           old = {}
           for l in open("stary.txt", encoding="utf-8"):
@@ -84,7 +97,7 @@ jobs:
         run: |
           if [ "$(cat pocet.txt)" = "0" ]; then echo "beze změny"; exit 0; fi
           for pokus in 1 2 3; do
-            lftp -e "$LFTP_SET source nahrat.lftp; bye" -u "$FTP_USER","$FTP_PASS" "$FTP_HOST" || true
+            timeout 900 lftp -e "$LFTP_SET source nahrat.lftp; bye" -u "$FTP_USER","$FTP_PASS" "$FTP_HOST" || true
             lftp -e "$LFTP_SET find -l /html; bye" -u "$FTP_USER","$FTP_PASS" "$FTP_HOST" > vzdalene.txt || true
             python3 - <<'PY'
           import os, re
