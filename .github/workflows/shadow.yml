@@ -83,6 +83,13 @@ jobs:
           ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}   # shadow-v1.16: kurzy na góly (The Odds API, free); bez klíče se přeskočí
         run: python -m backtest.shadow --mode "$MODE" --goalies /tmp/live/starting_goalies.json --lineups /tmp/live/lineups.json --rosters /tmp/live/nhl_rosters.json
 
+      - name: Kurzy českých sázkovek (kurzy-cz-v1.0, pořadník 0e)
+        # Betano CZ + Pinnacle z OddsPapi, nejvýš každých 8 h (free 250 dotazů/měsíc). Chyba nesmí zastavit tipy.
+        continue-on-error: true
+        env:
+          ODDSPAPI_KEY: ${{ secrets.ODDSPAPI_KEY }}
+        run: python -m backtest.kurzy_cz
+
       - name: Save data cache (full only)
         if: env.MODE == 'full'
         uses: actions/cache/save@v4
