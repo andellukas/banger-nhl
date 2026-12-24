@@ -759,3 +759,11 @@ main .karta p.kurz.zisk-t b.num.vip-c,main .karta p.kurz.zisk-r b.num.vip-c{colo
 /* v8-15.0 (Lukáš 24. 12.): řádky „Další na BANGERu“ do volného místa první obrazovky (plocha2.js) */
 .p2-bez-h{margin-top:6px}
 .p2-bez-h.p2-odstup{margin-top:10px}
+/* seo-v3.0: metodika – seznamy uvnitř rozbalovacích kapitol */
+.ot .met-l{margin:0 16px 14px 34px;color:var(--s);font-size:14px;line-height:1.5}
+.ot .met-l li+li{margin-top:4px}
+.ot .met-h{padding-bottom:4px;color:var(--t);font-weight:600;font-size:15px}
+.ot .met-h+p,.ot .met-h+ul{margin-top:0}
+.met-op{padding:16px 20px;margin:0;color:var(--s);font-size:14px;line-height:1.5}
+.prog-p{margin-top:16px}
+@media (min-width:720px){.met-k .kr{padding:14px 20px}.met-k .kr+.kr::before{left:20px;right:20px}.prog-p{margin-top:24px}}
