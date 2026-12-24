@@ -7,6 +7,7 @@
 #   hlavička X-Robots-Tag noindex na všem + robots.txt Disallow. PŘED SPUŠTĚNÍM noindex zrušit (PORADNIK).
 name: BANGER hosting web
 on:
+  push: { branches: [main], paths: ['nahled/**', 'nahled-v8/**'] }   # deploy-v0.8.1: i ruční náhled jde hned na doménu (push robota úlohy nespouští – ten volá dispatch)
   workflow_dispatch:
     inputs:
       pokus: { description: 'kolikátý pokus (při zablokované zemi se úloha pustí znovu)', default: '1' }
