@@ -53,6 +53,11 @@ jobs:
           RewriteEngine On
           RewriteCond %{HTTP:X-Forwarded-Proto} =http
           RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+          # deploy-v0.8: hezké adresy – web v8 přímo na banger-tipy.cz/ (staré /nahled-v8/ dál funguje)
+          RewriteRule ^$ nahled-v8/index.html [L]
+          RewriteCond %{REQUEST_URI} !^/(nahled|nahled-v8|api|data|statistika|robots\.txt)
+          RewriteCond %{DOCUMENT_ROOT}/nahled-v8/$1 -f
+          RewriteRule ^(.+)$ nahled-v8/$1 [L]
           H
           sed -i 's/^          //' site/.htaccess
           printf 'User-agent: facebookexternalhit\nAllow: /\n\nUser-agent: Facebot\nAllow: /\n\nUser-agent: Twitterbot\nAllow: /\n\nUser-agent: WhatsApp\nAllow: /\n\nUser-agent: TelegramBot\nAllow: /\n\nUser-agent: LinkedInBot\nAllow: /\n\nUser-agent: Slackbot\nAllow: /\n\nUser-agent: *\nDisallow: /\n' > site/robots.txt   # náhledy odkazů na sítích ano, vyhledávače ne
