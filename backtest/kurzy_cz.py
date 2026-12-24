@@ -17,7 +17,7 @@ import urllib.parse
 import urllib.request
 from datetime import datetime, timezone
 
-VERZE = "kurzy-cz-v1.0"
+VERZE = "kurzy-cz-v1.1"   # v1.1: i názvy trhů (markets)
 HOST = "https://api.oddspapi.io/v4"
 NHL = 234
 HOKEJ = 15
@@ -72,6 +72,11 @@ def main():
         k, t = _get("participants", {"sportId": HOKEJ}, klic, stav)
         if k == 200 and isinstance(t, dict):
             json.dump(t, open(pp, "w", encoding="utf-8"), ensure_ascii=False); stav["tymy_kdy"] = ted
+    mp = os.path.join(ADR, "trhy.json")   # kurzy-cz-v1.1: názvy trhů (vítěz, góly, střelci) – jednou za 30 dní
+    if not os.path.exists(mp) or ted - stav.get("trhy_kdy", 0) > 30 * 86400:
+        k, t = _get("markets", {"sportId": HOKEJ}, klic, stav)
+        if k == 200:
+            json.dump(t, open(mp, "w", encoding="utf-8"), ensure_ascii=False); stav["trhy_kdy"] = ted
     den = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H%MZ")
     souhrn = {}
     for s in SAZKOVKY:
