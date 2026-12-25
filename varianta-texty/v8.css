@@ -799,3 +799,6 @@ img.petr-f.velka{width:96px;height:96px}
 .petr-c{font-size:17px;font-weight:600;line-height:1.35}
 .petr-cp{color:var(--s);font-size:13px;margin-top:6px}
 .petr-p{margin-top:12px}.petr-p p+p{margin-top:12px}
+/* v8-16.5: Proč BANGER – roboti */
+.kroky.boti .kr.k1{grid-template-columns:32px 1fr}
+.boti .db-a{width:32px;height:32px;margin-top:0}
