@@ -4,7 +4,8 @@
 // Data: /data/dnes.json (generátor), účet a kredity: /api/*.php (server-v0.3).
 // Všechna data se vkládají přes textContent, nikdy jako HTML.
 'use strict';
-const VERZE = 'app-v2.23';   // app-v2.23: góly proti čáře sázkovky
+const VERZE = 'app-v2.24';   // app-v2.24: nabídka Celý BANGER za 149 Kč místo jen Kdo dá gól (Lukáš 25. 12. 20:30)
+// app-v2.23: góly proti čáře sázkovky
 // app-v2.22:   // app-v2.22: oprava service workeru (stránka vždy čerstvá)
 // app-v2.21:   // app-v2.21: jen nová verze souborů, aby prohlížeče načetly opravu přihlášení (nahled-v1.2, 24. 12.) / app-v2.20: volné místo první obrazovky doplní odkazy na web (plocha2.js, Lukáš 24. 12.) / app-v2.19: „Kurz na vítěze do rozhodnutí“ (Petr 18. 12. 22:31)
 // app-v2.18:   // app-v2.18: BANGER VIP – nákup přes ?koupit=vip_month, vstup do Telegram kanálu jen pro členy (ostatním beze změny)
