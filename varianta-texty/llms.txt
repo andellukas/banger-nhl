@@ -36,7 +36,6 @@
 - [Tabulka NHL, forma týmů a šance na play-off](https://banger-tipy.cz/tabulka.html) – Aktuální tabulka NHL, forma týmů a šance každého týmu na postup do play-off.
 - [Metodika CORE 4.3 SE – jak počítáme tipy na NHL](https://banger-tipy.cz/metodika.html) – Podrobná metodika výpočtu BANGER: kvalita střel (xG), brankáři (GSAx), sestavy, únava a Elo, ověřeno na 8 828 zápasech NHL 2019–2026.
 - [Program NHL dnes v noci – zápasy v českém čase](https://banger-tipy.cz/program-nhl.html) – Program zápasů NHL na dnešní noc a zítřek v českém čase, u každého zápasu šance na výhru a tip, když se sázka vyplatí.
-- [Petr Malát – autor algoritmu na tipy NHL](https://banger-tipy.cz/petr.html) – Petr Malát z Tábora, fanoušek NHL od finále 1999, vymyslel algoritmus BANGER a každý den ho ladí. Každý tip zapsaný předem, výhry i prohry.
 - [BANGER VIP – AI průvodce NHL v češtině](https://banger-tipy.cz/vip.html) – BANGER VIP: AI průvodce NHL v češtině a celá debata ke každému zápasu – proč tip, kdo chytá a na co si dát pozor.
 - Stránka každého zápasu: https://banger-tipy.cz/zapas/RRRR-MM-DD-hoste-domaci.html (tip, šance, brankáři, po zápase vyhodnocení)
 
