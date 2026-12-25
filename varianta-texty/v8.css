@@ -787,3 +787,9 @@ main .karta p.kurz.zisk-t b.num.vip-c,main .karta p.kurz.zisk-r b.num.vip-c{colo
 /* v8-15.6: „Co dostaneš za 149 Kč“ – seznam výhod nad nabídkou */
 .co-k{margin-top:0}
 .co-k+.karta.nab{margin-top:12px}
+/* v8-16.0: Petr – tvář BANGERu */
+.petr-k{display:grid;grid-template-columns:48px 1fr auto;gap:12px;align-items:center;padding:14px 16px;color:inherit;text-decoration:none;min-height:44px}
+.petr-f{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--k2);font-weight:800;font-size:16px}
+.petr-f.velka{width:96px;height:96px;font-size:28px;margin:0 auto 16px}
+.petr-t b{display:block;font-size:15px}.petr-t small{display:block;color:var(--s);font-size:13px;margin-top:2px}
+.petr-o{padding:20px 16px}.petr-o .txt p+p{margin-top:12px}
