@@ -1,0 +1,61 @@
+/* debata-v1.0 (Lukáš 21. 12. 2026): Debata k zápasu a AI průvodce na stránce zápasu.
+   Bez přihlášení (a na náhledu bez serveru) zůstane jen Verdikt a zamčený řádek – stránka se nijak nemění.
+   Premium: celá debata z placené sady dne (api/unlock.php). VIP: navíc otázky AI průvodci (api/ai.php).
+   Všechno se vkládá přes textContent (žádné HTML z dat). */
+(function () {
+  var k = document.querySelector('.deb-k'); if (!k) return;
+  /* debata-v1.2 (Lukáš 21. 12. 20:21): role ze světa sázek, jméno + malé „bot“, ať je jasné, že píše robot */
+  var HLASY = { model: ['Pr', 'Profesor', 'počítá šance'], trh: ['Ku', 'Kurzař', 'čte kurzy sázkovek'],
+    skeptik: ['Br', 'Brzdař', 'hledá, co se může pokazit'], goly: ['Gó', 'Gólomat', 'počítá góly'], verdikt: ['Šé', 'Šéftipér', 'má poslední slovo'],
+    pruvodce: ['Ko', 'Kouč', 'odpovídá jen tobě'] };
+  function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }
+  function api(cesta, telo) {
+    var o = telo === undefined ? { credentials: 'same-origin' } : { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(telo) };
+    return fetch('/api/' + cesta, o).then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { j.ok = r.ok; return j; }); })
+      .catch(function () { return { ok: false }; });
+  }
+  function radek(kdo, text) {
+    var h = HLASY[kdo] || ['·', kdo, ''];
+    var r = el('div', 'db-r' + (kdo === 'verdikt' ? ' db-v' : '')); var a = el('span', 'db-a', h[0]); a.setAttribute('aria-hidden', 'true'); r.appendChild(a);
+    var t = el('div', 'db-t'); var n = el('b', '', h[1]); n.appendChild(el('span', 'db-bot', 'bot')); n.appendChild(el('small', '', ' · ' + h[2])); t.appendChild(n); t.appendChild(el('p', '', text)); r.appendChild(t); return r;
+  }
+  function cela(hlasy) {
+    var v = hlasy.filter(function (h) { return h.kdo === 'verdikt'; })[0], ost = hlasy.filter(function (h) { return h.kdo !== 'verdikt'; });
+    while (k.firstChild) k.removeChild(k.firstChild);
+    if (v) k.appendChild(radek('verdikt', v.text));
+    ost.forEach(function (h) { k.appendChild(radek(h.kdo, h.text)); });
+  }
+  function pruvodce(vip) {
+    if (!vip) { var a = el('a', 'odk db-vip'); a.href = '../vip.html'; var sp = el('span', '', 'Ptej se Kouče na zápas'); sp.appendChild(el('small', '', 'BANGER VIP')); a.appendChild(sp); a.appendChild(el('span', 'chev')); k.appendChild(a); return; }
+    var f = el('form', 'db-q'); var l = el('label', 'db-ql', 'Zeptej se Kouče na tenhle zápas'); l.setAttribute('for', 'db-otazka');
+    var i = el('input'); i.id = 'db-otazka'; i.type = 'text'; i.maxLength = 500; i.autocomplete = 'off'; i.placeholder = 'Na co se zeptáš?';
+    var b = el('button', 'db-qb', 'Zeptat se'); b.type = 'submit';
+    var row = el('div', 'db-qr'); row.appendChild(i); row.appendChild(b);
+    var out = el('p', 'db-odp'); out.setAttribute('aria-live', 'polite'); out.hidden = true;
+    f.appendChild(l); f.appendChild(row); f.appendChild(out); k.appendChild(f);
+    var odp = null;   /* v8-14.1 (kritik): odpověď jako další hlas debaty, ne volný text pod formulářem */
+    var hist = [];
+    f.addEventListener('submit', function (e) {
+      e.preventDefault(); var q = i.value.trim(); if (!q) { out.hidden = false; out.className = 'db-odp e'; out.textContent = 'Napiš otázku.'; return; }
+      b.disabled = true; out.hidden = false; out.className = 'db-odp'; out.textContent = 'Kouč přemýšlí…';
+      api('ai.php', { question: q, zapas: k.dataset.gid, history: hist.slice(-2) }).then(function (r) {
+        b.disabled = false;
+        if (r.ok && r.answer) { out.hidden = true; var nr = radek('pruvodce', r.answer); if (odp) k.replaceChild(nr, odp); else k.insertBefore(nr, f); odp = nr; hist.push({ q: q, a: r.answer }); i.value = ''; }
+        else { out.className = 'db-odp e'; out.textContent = r.error === 'monthly_limit' ? 'Tento měsíc už jsi vyčerpal dotazy. Další půjdou od 1. dne příštího měsíce.'
+          : r.error === 'rate_limited' ? 'Moc dotazů za hodinu. Zkus to později.' : 'Kouč teď neodpovídá. Zkus to za chvíli.'; }
+      });
+    });
+  }
+  api('me.php').then(function (ja) {
+    if (!ja.ok || !(ja.premium || ja.vip)) return;
+    api('packs.php?date=' + encodeURIComponent(k.dataset.den)).then(function (p) {
+      var bal = ((p && p.packs) || []).filter(function (x) { return /^goly-/.test(x.slug); })[0]; if (!bal) return;
+      api('unlock.php', { slug: bal.slug }).then(function (u) {
+        if (!u.ok || !u.pack) return;
+        var g = (u.pack.content || []).filter(function (x) { return String(x.gameId) === k.dataset.gid; })[0];
+        if (g && g.debata && g.debata.length) { cela(g.debata); if (window.bangerDebata) window.bangerDebata(k); }   // debata-v1.5: celá debata se taky „napíše“ živě
+        pruvodce(!!ja.vip);
+      });
+    });
+  });
+})();
