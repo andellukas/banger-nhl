@@ -28,7 +28,7 @@ def spocitej(d):
     v = sazky(trh[f"{MODEL} betting"])
     tipu = int(v["bets"])
     out = {
-        "verze": "cisla_testu-v1.0",
+        "verze": "cisla_testu-v1.1",   # v1.1: průběžný zisk po měsících pro graf na Výsledcích (Lukáš 25. 12. 21:42)
         "zdroj": d.get("version"),
         "vytvoreno": d.get("generatedAt"),
         "zapasu": int(m["games"]),
@@ -37,6 +37,12 @@ def spocitej(d):
         "vitez": {"tipu": tipu, "vyslo": round(v["hitRate"] * tipu), "zisk": round(v["profitUnits"] * 100)},
         "strel": sum(int(s.get("shots", 0)) for s in (d.get("xgReport") or {}).values()),
     }
+    mes = (trh.get("mesice") or {}).get(MODEL) or {}
+    if mes:
+        kum, krivka = 0, []
+        for k in sorted(mes):
+            kum += int(mes[k]["zisk"]); krivka.append([k, kum])
+        out["vitezKrivka"] = krivka   # [[RRRR-MM, zisk v Kč na sázky po 100 Kč od začátku], …]
     g = (d.get("goals") or {}).get("market") or {}
     if g.get(f"{GOLY} betting"):
         gs = sazky(g[f"{GOLY} betting"])
