@@ -17,7 +17,7 @@ import urllib.parse
 import urllib.request
 from datetime import datetime, timezone
 
-VERZE = "kurzy-cz-v1.1"   # v1.1: i názvy trhů (markets)
+VERZE = "kurzy-cz-v1.2"   # v1.1: i názvy trhů (markets); v1.2: malý souhrn posledni.json (vítěz, 1X2, góly) napárovaný na NHL zkratky, surová data jen 3 dny
 HOST = "https://api.oddspapi.io/v4"
 NHL = 234
 HOKEJ = 15
@@ -45,6 +45,54 @@ def _get(cesta, params, klic, stav, platit=True):
         return e.code, {"chyba": telo}
     except Exception as e:   # síť
         return 0, {"chyba": str(e)[:300]}
+
+
+ZKR = {"TB": "TBL", "NJ": "NJD", "LA": "LAK", "SJ": "SJS", "WAS": "WSH", "MON": "MTL", "CLB": "CBJ", "NAS": "NSH", "UTAH": "UTA", "VEG": "VGK"}
+TRH_VITEZ, TRH_RD = "151", "153"            # vítěz vč. prodloužení a nájezdů / výsledek po 60 minutách (1 X 2)
+TRH_GOLY = "Total (incl. overtime and penalties)"   # góly vč. prodloužení, hlavní čára (mainLine)
+
+
+def _cena(trh, oid):
+    for pl in ((trh or {}).get("outcomes", {}).get(oid, {}).get("players") or {}).values():
+        if pl.get("active", True) and pl.get("price"):
+            return round(float(pl["price"]), 3)
+    return None
+
+
+def souhrn_kurzu(adr=ADR):
+    """Z posledních surových souborů udělá posledni.json: {"YYYY-MM-DD HOME AWAY": {sazkovka: {vitez, rd, goly}}}.
+    Klíč = den startu v UTC + zkratky NHL. Nic se nestahuje, jen čte, co už je na disku."""
+    try: trhy = {str(t["marketId"]): t for t in json.load(open(os.path.join(adr, "trhy.json"), encoding="utf-8"))}
+    except Exception: trhy = {}
+    goly_ids = {k for k, t in trhy.items() if t.get("marketName") == TRH_GOLY}
+    out, kdy = {}, {}
+    for f in sorted(os.listdir(adr)):
+        if not (f[:4].isdigit() and f.endswith(".json") and "_" in f): continue
+        s = f.split("_", 1)[1][:-5]
+        try: data = json.load(open(os.path.join(adr, f), encoding="utf-8"))
+        except Exception: continue
+        for z in data if isinstance(data, list) else []:
+            bo = (z.get("bookmakerOdds") or {}).get(s) or {}
+            ms = bo.get("markets") or {}
+            if not ms: continue
+            h = ZKR.get(z.get("participant1Abbr"), z.get("participant1Abbr"))
+            a = ZKR.get(z.get("participant2Abbr"), z.get("participant2Abbr"))
+            klic = f'{(z.get("startTime") or "")[:10]} {h} {a}'
+            r = {"start": z.get("startTime"), "kdy": f[:16]}
+            v = ms.get(TRH_VITEZ)
+            if v: r["vitez"] = {"home": _cena(v, "151"), "away": _cena(v, "152")}
+            d = ms.get(TRH_RD)
+            if d: r["rd"] = {"home": _cena(d, "153"), "x": _cena(d, "154"), "away": _cena(d, "155")}
+            for mid in goly_ids & set(ms):
+                t = trhy[mid]; o = [str(x["outcomeId"]) for x in t.get("outcomes", [])]
+                hlavni = any(pl.get("mainLine") for oc in ms[mid].get("outcomes", {}).values() for pl in (oc.get("players") or {}).values())
+                if hlavni and len(o) == 2:
+                    r["goly"] = {"hranice": t.get("handicap"), "over": _cena(ms[mid], o[0]), "under": _cena(ms[mid], o[1])}
+            if bo.get("fixturePath"): r["odkaz"] = bo["fixturePath"]
+            out.setdefault(klic, {})[s] = r   # novější soubor přepíše starší (soubory jdou podle času)
+            kdy[s] = f[:16]
+    json.dump({"verze": VERZE, "kdy": kdy, "zapasy": out}, open(os.path.join(adr, "posledni.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=0)
+    return out
 
 
 def main():
@@ -89,8 +137,12 @@ def main():
             stav["chyby"] = stav["chyby"][-20:]
     stav.update({"posledni": ted, "verze": VERZE, "naposledy": souhrn, "kdy": den})
     json.dump(stav, open(sp, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-    # úklid: surová data jen za posledních 30 dní (velikost větve)
-    hranice = datetime.fromtimestamp(ted - 30 * 86400, timezone.utc).strftime("%Y-%m-%d")
+    try:
+        n = len(souhrn_kurzu()); print("kurzy-cz: souhrn posledni.json,", n, "zápasů")
+    except Exception as e:
+        print("kurzy-cz: souhrn se nepovedl:", e)
+    # úklid: surová data jen 3 dny (1,7 MB na běh by nafukovalo větev), malý souhrn zůstává
+    hranice = datetime.fromtimestamp(ted - 3 * 86400, timezone.utc).strftime("%Y-%m-%d")
     for f in os.listdir(ADR):
         if f[:4].isdigit() and f.endswith(".json") and f[:10] < hranice:
             os.remove(os.path.join(ADR, f))
