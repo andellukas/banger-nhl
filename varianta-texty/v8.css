@@ -795,3 +795,7 @@ main .karta p.kurz.zisk-t b.num.vip-c,main .karta p.kurz.zisk-r b.num.vip-c{colo
 .petr-o{padding:20px 16px}.petr-o .txt p+p{margin-top:12px}
 img.petr-f{object-fit:cover;object-position:50% 20%;display:block}
 img.petr-f.velka{width:96px;height:96px}
+.petr-o{text-align:center}
+.petr-c{font-size:17px;font-weight:600;line-height:1.35}
+.petr-cp{color:var(--s);font-size:13px;margin-top:6px}
+.petr-p{margin-top:12px}.petr-p p+p{margin-top:12px}
