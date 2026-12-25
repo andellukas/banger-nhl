@@ -1,13 +1,13 @@
 {
  "model": "CORE 4.3 SE v2.5",
- "vytvoreno": "2026-12-25T12:16:24Z",
+ "vytvoreno": "2026-12-25T13:14:25Z",
  "tipDne": 2026020611,
  "tipyZamcene": false,
  "tipDneDruh": "model",
  "tipDneTym": "SJS",
  "tipDneOd": 2.29,
  "tipDneKurz": 2.4,
- "aktualizace": "2026-12-25T12:13:42Z",
+ "aktualizace": "2026-12-25T13:13:40Z",
  "zapasy": [
   {
    "gameId": 2026020601,
@@ -15,7 +15,7 @@
    "start": "2026-12-26T23:00:00Z",
    "home": "FLA",
    "away": "TBL",
-   "predictedAt": "2026-12-25T12:13:42+00:00",
+   "predictedAt": "2026-12-25T13:13:40+00:00",
    "version": "shadow-v1.16",
    "tip": null,
    "sha": "58b6676b4de920ce",
@@ -62,6 +62,7 @@
     }
    },
    "tipZamceny": false,
+   "kurzyCZ": null,
    "gkAlt": {
     "FLA": [
      "Schmid",
@@ -85,7 +86,7 @@
    "start": "2026-12-27T00:00:00Z",
    "home": "BOS",
    "away": "NYI",
-   "predictedAt": "2026-12-25T12:13:42+00:00",
+   "predictedAt": "2026-12-25T13:13:40+00:00",
    "version": "shadow-v1.16",
    "tip": null,
    "sha": "49b0754955127885",
@@ -145,6 +146,7 @@
     }
    },
    "tipZamceny": false,
+   "kurzyCZ": null,
    "gkAlt": {
     "BOS": [
      "DiPietro",
@@ -168,7 +170,7 @@
    "start": "2026-12-27T00:00:00Z",
    "home": "BUF",
    "away": "NJD",
-   "predictedAt": "2026-12-25T12:13:42+00:00",
+   "predictedAt": "2026-12-25T13:13:40+00:00",
    "version": "shadow-v1.16",
    "tip": null,
    "sha": "9677ec6641ca7c65",
@@ -215,6 +217,7 @@
     }
    },
    "tipZamceny": false,
+   "kurzyCZ": null,
    "gkAlt": {
     "BUF": [
      "Luukkonen",
@@ -238,7 +241,7 @@
    "start": "2026-12-27T00:00:00Z",
    "home": "CAR",
    "away": "PIT",
-   "predictedAt": "2026-12-25T12:13:42+00:00",
+   "predictedAt": "2026-12-25T13:13:40+00:00",
    "version": "shadow-v1.16",
    "tip": null,
    "sha": "8117a87ee4bf506c",
@@ -285,6 +288,7 @@
     }
    },
    "tipZamceny": false,
+   "kurzyCZ": null,
    "gkAlt": {
     "CAR": [
      "Kochetkov",
@@ -308,7 +312,7 @@
    "start": "2026-12-27T00:00:00Z",
    "home": "MIN",
    "away": "WPG",
-   "predictedAt": "2026-12-25T12:13:42+00:00",
+   "predictedAt": "2026-12-25T13:13:40+00:00",
    "version": "shadow-v1.16",
    "tip": null,
    "sha": "2fedb3798c8479a8",
@@ -355,6 +359,7 @@
     }
    },
    "tipZamceny": false,
+   "kurzyCZ": null,
    "gkAlt": {
     "MIN": [
      "Gustavsson",
@@ -378,7 +383,7 @@
    "start": "2026-12-27T00:00:00Z",
    "home": "MTL",
    "away": "TOR",
-   "predictedAt": "2026-12-25T12:13:42+00:00",
+   "predictedAt": "2026-12-25T13:13:40+00:00",
    "version": "shadow-v1.16",
    "tip": null,
    "sha": "21035688a0869f3c",
@@ -425,6 +430,7 @@
     }
    },
    "tipZamceny": false,
+   "kurzyCZ": null,
    "gkAlt": {
     "MTL": [
      "Dobes",
@@ -448,7 +454,7 @@
    "start": "2026-12-27T00:00:00Z",
    "home": "NSH",
    "away": "DET",
-   "predictedAt": "2026-12-25T12:13:42+00:00",
+   "predictedAt": "2026-12-25T13:13:40+00:00",
    "version": "shadow-v1.16",
    "tip": null,
    "sha": "1543b992bc974f5e",
@@ -495,6 +501,7 @@
     }
    },
    "tipZamceny": false,
+   "kurzyCZ": null,
    "gkAlt": {
     "NSH": [
      "Annunen",
@@ -518,7 +525,7 @@
    "start": "2026-12-27T01:00:00Z",
    "home": "WSH",
    "away": "CBJ",
-   "predictedAt": "2026-12-25T12:13:42+00:00",
+   "predictedAt": "2026-12-25T13:13:40+00:00",
    "version": "shadow-v1.16",
    "tip": null,
    "sha": "a9422aa538640a7c",
@@ -565,6 +572,7 @@
     }
    },
    "tipZamceny": false,
+   "kurzyCZ": null,
    "gkAlt": {
     "WSH": [
      "Lindgren",
@@ -588,7 +596,7 @@
    "start": "2026-12-27T03:00:00Z",
    "home": "CGY",
    "away": "VAN",
-   "predictedAt": "2026-12-25T12:13:42+00:00",
+   "predictedAt": "2026-12-25T13:13:40+00:00",
    "version": "shadow-v1.16",
    "tip": null,
    "sha": "0f30bc86e3753906",
@@ -644,6 +652,7 @@
     }
    },
    "tipZamceny": false,
+   "kurzyCZ": null,
    "gkAlt": {
     "CGY": [
      "Cooley",
@@ -667,7 +676,7 @@
    "start": "2026-12-27T03:00:00Z",
    "home": "LAK",
    "away": "UTA",
-   "predictedAt": "2026-12-25T12:13:42+00:00",
+   "predictedAt": "2026-12-25T13:13:40+00:00",
    "version": "shadow-v1.16",
    "tip": null,
    "sha": "5217270be3f9d183",
@@ -720,6 +729,7 @@
     }
    },
    "tipZamceny": false,
+   "kurzyCZ": null,
    "gkAlt": {
     "LAK": [
      "Kuemper",
@@ -743,7 +753,7 @@
    "start": "2026-12-27T03:00:00Z",
    "home": "SJS",
    "away": "VGK",
-   "predictedAt": "2026-12-25T12:13:42+00:00",
+   "predictedAt": "2026-12-25T13:13:40+00:00",
    "version": "shadow-v1.16",
    "tip": "home",
    "sha": "ada3f5b08822734f",
@@ -795,6 +805,7 @@
     }
    },
    "tipZamceny": false,
+   "kurzyCZ": null,
    "gkAlt": {
     "SJS": [
      "Comrie",
@@ -869,6 +880,7 @@
      }
     },
     "tipZamceny": false,
+    "kurzyCZ": null,
     "gkAlt": {},
     "gkNepotvrzen": [],
     "verdikt": null,
@@ -927,6 +939,7 @@
      }
     },
     "tipZamceny": false,
+    "kurzyCZ": null,
     "gkAlt": {},
     "gkNepotvrzen": [],
     "verdikt": null,
@@ -998,6 +1011,7 @@
      }
     },
     "tipZamceny": false,
+    "kurzyCZ": null,
     "gkAlt": {},
     "gkNepotvrzen": [],
     "verdikt": null,
@@ -1056,6 +1070,7 @@
      }
     },
     "tipZamceny": false,
+    "kurzyCZ": null,
     "gkAlt": {},
     "gkNepotvrzen": [],
     "verdikt": null,
@@ -1114,6 +1129,7 @@
      }
     },
     "tipZamceny": false,
+    "kurzyCZ": null,
     "gkAlt": {},
     "gkNepotvrzen": [],
     "verdikt": null,
@@ -1172,6 +1188,7 @@
      }
     },
     "tipZamceny": false,
+    "kurzyCZ": null,
     "gkAlt": {},
     "gkNepotvrzen": [],
     "verdikt": null,
@@ -1235,6 +1252,7 @@
      }
     },
     "tipZamceny": false,
+    "kurzyCZ": null,
     "gkAlt": {},
     "gkNepotvrzen": [],
     "verdikt": null,
@@ -1293,6 +1311,7 @@
      }
     },
     "tipZamceny": false,
+    "kurzyCZ": null,
     "gkAlt": {},
     "gkNepotvrzen": [],
     "verdikt": null,
@@ -1351,6 +1370,7 @@
      }
     },
     "tipZamceny": false,
+    "kurzyCZ": null,
     "gkAlt": {},
     "gkNepotvrzen": [],
     "verdikt": null,
@@ -1414,6 +1434,7 @@
      }
     },
     "tipZamceny": false,
+    "kurzyCZ": null,
     "gkAlt": {},
     "gkNepotvrzen": [],
     "verdikt": null,
@@ -1472,6 +1493,7 @@
      }
     },
     "tipZamceny": false,
+    "kurzyCZ": null,
     "gkAlt": {},
     "gkNepotvrzen": [],
     "verdikt": null,
