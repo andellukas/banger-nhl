@@ -57,7 +57,19 @@ jobs:
         run: pip install -q playwright && python -m playwright install --with-deps chromium
       - name: Postavit náhled (se zámkem vzhledu)
         if: steps.klic.outputs.ok == '1'
+        env: { NAHLED_TMP: "${{ runner.temp }}/stavba" }
         run: bash interni/web/postav_nahled.sh "$PWD/shadow/data/shadow" "$PWD/live" "$PWD/nhl"
+      - name: Data a sady dne na server banger-tipy.cz (ingest-v1.0, 26. 12. 2026)
+        # Bez tohohle neměl server sady dne (Kdo dá gól, zamčené tipy, debata) ani dnes.json – Premium a VIP by nic nedostaly.
+        if: steps.klic.outputs.ok == '1'
+        continue-on-error: true
+        env: { DB_PASS: "${{ secrets.DB_PASS }}", INGEST_SECRET: "${{ secrets.INGEST_SECRET }}", BANGER_URL: "https://banger-tipy.cz" }
+        run: |
+          if [ -z "$DB_PASS$INGEST_SECRET" ]; then echo "chybí DB_PASS – data na server nejdou"; exit 0; fi
+          export BANGER_INGEST_SECRET="${INGEST_SECRET:-$(python3 -c 'import hmac,hashlib,os;print(hmac.new(os.environ["DB_PASS"].encode(),b"banger-ingest-v1",hashlib.sha256).hexdigest())')}"
+          S="${{ runner.temp }}/stavba"
+          python3 interni/server/tools/upload.py file dnes "$S/web/data/dnes.json" web-gen
+          for f in "$S"/baliky/goly-*.json; do [ -f "$f" ] || continue; n=$(basename "$f" .json); python3 interni/server/tools/upload.py pack "$n" "$f" goals-v1+scorers-v1.1; done
       - name: Nahrát, jen když se něco změnilo
         id: nahrat
         if: steps.klic.outputs.ok == '1'
