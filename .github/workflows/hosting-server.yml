@@ -46,8 +46,8 @@ jobs:
           HLIDAC_TOKEN: ${{ secrets.HLIDAC_TOKEN }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_WEBHOOK_SECRET: ${{ secrets.TELEGRAM_WEBHOOK_SECRET }}
-          TELEGRAM_VIP_CHAT_ID: ${{ secrets.TELEGRAM_VIP_CHAT_ID }}
-          TELEGRAM_KLUB_CHAT_ID: ${{ secrets.TELEGRAM_KLUB_CHAT_ID }}
+          TELEGRAM_VIP_CHAT_ID: ${{ secrets.TELEGRAM_VIP_CHAT_ID || '-1005993055231' }}    # kanál BANGER VIP (26. 12.), číslo není tajné
+          TELEGRAM_KLUB_CHAT_ID: ${{ secrets.TELEGRAM_KLUB_CHAT_ID || '-1005855107976' }}  # skupina BANGER klub (26. 12.)
         run: |
           umask 077
           python3 - <<'PY'
@@ -63,7 +63,12 @@ jobs:
           for k, e in [("pass", "DB_PASS"), ("ingest_secret", "INGEST_SECRET"), ("api_key", "AI_API_KEY"),
                        ("goid", "GOPAY_GOID"), ("client_id", "GOPAY_CLIENT_ID"), ("client_secret", "GOPAY_CLIENT_SECRET")]:
               put(k, e)
-          # deploy-v0.7 (26. 12.): Telegram VIP – kanál s tipy a klub (skupina); bez Secrets zůstane vypnutý
+          # deploy-v0.7 (26. 12.): Telegram VIP – kanál s tipy a klub (skupina); bez tokenu robota zůstane vypnutý
+          if os.environ.get("TELEGRAM_BOT_TOKEN") and not os.environ.get("TELEGRAM_WEBHOOK_SECRET"):   # tajný klíč webhooku odvozený z hesla DB (stejně v telegram-nastaveni.yml)
+              import hmac, hashlib
+              os.environ["TELEGRAM_WEBHOOK_SECRET"] = hmac.new(os.environ["DB_PASS"].encode(), b"banger-telegram-v1", hashlib.sha256).hexdigest()
+          if not os.environ.get("TELEGRAM_BOT_TOKEN"):
+              os.environ.pop("TELEGRAM_VIP_CHAT_ID", None); os.environ.pop("TELEGRAM_KLUB_CHAT_ID", None)
           for k, e in [("bot_token", "TELEGRAM_BOT_TOKEN"), ("webhook_secret", "TELEGRAM_WEBHOOK_SECRET"), ("vip_chat_id", "TELEGRAM_VIP_CHAT_ID"), ("klub_chat_id", "TELEGRAM_KLUB_CHAT_ID")]:
               if os.environ.get(e):
                   put(k, e)

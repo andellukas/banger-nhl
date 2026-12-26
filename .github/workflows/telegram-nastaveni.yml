@@ -1,0 +1,41 @@
+name: BANGER Telegram nastavení
+# telegram-v1.0 (26. 12. 2026): propojí robota @banger_tipy_vip_bot se serverem (webhook), ověří kanál BANGER VIP a skupinu BANGER klub
+# a nastaví příkazy. Token robota jen ze Secrets TELEGRAM_BOT_TOKEN, nikdy se nevypisuje.
+on: { workflow_dispatch: {} }
+permissions: { contents: read }
+jobs:
+  nastavit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Webhook, kontrola chatů a příkazy
+        env:
+          TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          DB_PASS: ${{ secrets.DB_PASS }}
+          TAJNE: ${{ secrets.TELEGRAM_WEBHOOK_SECRET }}
+          VIP: ${{ secrets.TELEGRAM_VIP_CHAT_ID || '-1005993055231' }}
+          KLUB: ${{ secrets.TELEGRAM_KLUB_CHAT_ID || '-1005855107976' }}
+        run: |
+          python3 - <<'PY'
+          import hashlib, hmac, json, os, urllib.parse, urllib.request
+          t = os.environ.get("TOKEN")
+          if not t: raise SystemExit("Chybí secret TELEGRAM_BOT_TOKEN")
+          tajne = os.environ.get("TAJNE") or hmac.new(os.environ["DB_PASS"].encode(), b"banger-telegram-v1", hashlib.sha256).hexdigest()
+          def tg(m, **p):
+              req = urllib.request.Request(f"https://api.telegram.org/bot{t}/{m}", data=json.dumps(p).encode(), headers={"Content-Type": "application/json"})
+              try:
+                  return json.load(urllib.request.urlopen(req, timeout=20))
+              except urllib.error.HTTPError as e:
+                  return json.load(e)
+          me = tg("getMe"); print("robot:", me.get("result", {}).get("username"), me.get("ok"))
+          for n, c in (("kanál VIP", os.environ["VIP"]), ("klub", os.environ["KLUB"])):
+              r = tg("getChat", chat_id=c); print(n, c, "→", r.get("ok"), r.get("result", {}).get("title"), r.get("result", {}).get("type"), r.get("description", ""))
+              a = tg("getChatMember", chat_id=c, user_id=me["result"]["id"]); print("   robot je", a.get("result", {}).get("status"))
+          r = tg("setWebhook", url="https://banger-tipy.cz/api/telegram.php", secret_token=tajne, drop_pending_updates=True,
+                 allowed_updates=["message", "chat_join_request", "my_chat_member", "chat_member"])
+          print("webhook:", r.get("ok"), r.get("description"))
+          print("příkazy:", tg("setMyCommands", commands=[{"command": "tip", "description": "Tipni vítěze zápasu, např. /tip BOS"},
+                {"command": "tabulka", "description": "Pořadí Klubu proti robotům"}, {"command": "pravidla", "description": "Jak klub funguje"}]).get("ok"))
+          tg("setMyDescription", description="Robot BANGER VIP: tipy na NHL po potvrzení brankářů a Klub proti robotům. Jen pro členy VIP. 18+")
+          info = tg("getWebhookInfo").get("result", {}); print("webhook info:", info.get("url"), "čeká:", info.get("pending_update_count"), "chyba:", info.get("last_error_message"))
+          PY
