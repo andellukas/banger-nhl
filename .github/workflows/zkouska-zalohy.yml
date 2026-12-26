@@ -35,3 +35,27 @@ jobs:
           assert g or v, "záloha nevrátila zápasy"
           print("ZÁLOHA FUNGUJE")
           PY
+      - name: Záloha střel (MoneyPuck) proti NHL
+        run: |
+          python - <<'PY'
+          from core43se import engine as E
+          from backtest import pbp
+          from datetime import datetime, timedelta, timezone
+          dnes = datetime.now(timezone.utc).date()
+          for i in range(2, 8):
+              d = (dnes - timedelta(days=i)).isoformat()
+              hry = [g for g in E.get_json(f"{E.NHL}/score/{d}")["games"] if g.get("gameState") in ("OFF", "FINAL") and g.get("gameType") == 2]
+              if hry: break
+          gid = hry[0]["id"]; code = int(str(gid)[:4]) * 10000 + int(str(gid)[:4]) + 1
+          nhl = pbp.compact(E.get_json(f"{E.NHL}/gamecenter/{gid}/play-by-play"))
+          mp = pbp.moneypuck_shots(code, {gid}).get(gid)
+          print("zápas", gid, d, nhl["away"], "–", nhl["home"])
+          if not mp:
+              print("MoneyPuck zápas zatím nemá (data se plní v noci)"); raise SystemExit(0)
+          for k, c in (("NHL", nhl), ("MoneyPuck", mp)):
+              s = c["shots"]
+              print(f"{k:10} střel {len(s):3}  gólů {sum(x['goal'] for x in s)}  domácí střel {sum(x['h'] for x in s):3}  prům. vzdálenost {sum(x['dist'] for x in s)/len(s):.1f}  brankáři {c['starters']}")
+          assert abs(len(nhl["shots"]) - len(mp["shots"])) <= max(5, len(nhl["shots"]) // 10), "počet střel se moc liší"
+          assert sum(x["goal"] for x in nhl["shots"]) == sum(x["goal"] for x in mp["shots"]), "góly nesedí"
+          print("ZÁLOHA STŘEL SEDÍ")
+          PY

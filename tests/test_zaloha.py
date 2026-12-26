@@ -36,3 +36,14 @@ def test_tyden_pro_skripty(tmp_path, monkeypatch):
     _pripravit(tmp_path, monkeypatch)
     w = Z.nahrada("https://api-web.nhle.com/v1/schedule/2026-12-26")
     assert w["gameWeek"][0]["date"] == "2026-12-26" and w["gameWeek"][0]["games"][0]["id"] == 1
+
+
+def test_moneypuck_strely_ve_tvaru_nhl():
+    from backtest import pbp
+    rows = [{"game_id": "20611", "isHomeTeam": "1", "xCordAdjusted": "80", "yCordAdjusted": "-5", "homeSkatersOnIce": "5", "awaySkatersOnIce": "4",
+             "shotType": "WRIST", "shotOnEmptyNet": "0", "shotRebound": "1", "shotRush": "0", "timeSinceLastEvent": "2", "period": "2",
+             "time": "1500", "goal": "1", "goalieIdForShot": "8475883", "shooterPlayerId": "8478402", "homeTeamCode": "SJS", "awayTeamCode": "VGK"}]
+    g = pbp.mp_compact_rows(rows, 20252026)[2025020611]
+    s = g["shots"][0]
+    assert g["home"] == "SJS" and s["h"] == 1 and s["own"] == 5 and s["opp"] == 4 and s["type"] == "wrist" and s["goal"] == 1
+    assert s["dist"] == round(((89 - 80) ** 2 + 5 ** 2) ** 0.5, 1) and s["rx"] == 80 and g["starters"]["away"] == 8475883

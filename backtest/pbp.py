@@ -14,6 +14,7 @@ from pathlib import Path
 from core43se import engine as E
 
 CACHE = Path(__file__).resolve().parent / "cache"
+FAIL = {"pbp": 0, "roster": 0}   # zaloha-v1.3: kolikrát NHL play-by-play selhala
 SHOTS = {"shot-on-goal", "missed-shot", "goal"}
 TYPES = ["wrist", "snap", "slap", "backhand", "tip-in", "deflected", "wrap-around", "poke", "bat",
          "between-legs", "cradle"]
@@ -80,6 +81,63 @@ def compact(game: dict) -> dict | None:
             "shots": out, "starters": starters}
 
 
+# --------------------------------------------------------------- záloha MoneyPuck (zaloha-v1.3, 26. 12. 2026)
+MP_URL = "https://peter-tanner.com/moneypuck/downloads/shots_{}.zip"
+MP_TYP = {"WRIST": "wrist", "SNAP": "snap", "SLAP": "slap", "BACK": "backhand", "TIP": "tip-in", "DEFL": "deflected", "WRAP": "wrap-around"}
+_MP = {}
+
+
+def mp_compact_rows(rows, code):
+    """Řádky střel MoneyPuck (csv.DictReader) -> {gameId: compact} ve stejném tvaru jako compact() z play-by-play NHL."""
+    rok = int(str(code)[:4])
+    hry = {}
+    for r in rows:
+        try:
+            gid = rok * 1000000 + int(float(r["game_id"]))
+            is_home = int(float(r["isHomeTeam"])) == 1
+            x, y = float(r["xCordAdjusted"]), float(r["yCordAdjusted"])
+        except (KeyError, ValueError, TypeError):
+            continue
+        def i(k, d=0):
+            try:
+                return int(float(r.get(k) or d))
+            except ValueError:
+                return d
+        hs, as_ = i("homeSkatersOnIce", 5), i("awaySkatersOnIce", 5)
+        dx, dy = abs(89.0 - x), abs(y)
+        gk = i("goalieIdForShot") or None
+        g = hry.setdefault(gid, {"id": gid, "home": r.get("homeTeamCode"), "away": r.get("awayTeamCode"), "shots": [], "starters": {}})
+        g["shots"].append({
+            "t": i("time"), "h": int(is_home), "dist": round(math.hypot(dx, dy), 1), "ang": round(math.degrees(math.atan2(dy, max(dx, 0.1))), 1),
+            "type": MP_TYP.get(str(r.get("shotType") or "").upper(), "unknown"), "own": hs if is_home else as_, "opp": as_ if is_home else hs,
+            "en": i("shotOnEmptyNet"), "reb": i("shotRebound"), "rush": i("shotRush"), "gap": min(i("timeSinceLastEvent", 99), 99),
+            "per": i("period", 1), "goal": i("goal"), "gk": gk, "sh": i("shooterPlayerId") or None, "rx": round(x), "ry": round(y)})
+        side = "away" if is_home else "home"
+        if gk and side not in g["starters"]:
+            g["starters"][side] = gk
+    for g in hry.values():
+        g["shots"].sort(key=lambda s: s["t"])
+    return hry
+
+
+def moneypuck_shots(code, ids):
+    """Záloha play-by-play: střely odehraných zápasů ze souboru MoneyPuck (stejné ID zápasů jako NHL)."""
+    if code not in _MP:
+        import csv, io, urllib.request, zipfile
+        rok = int(str(code)[:4])
+        try:
+            req = urllib.request.Request(MP_URL.format(rok), headers={"User-Agent": "Mozilla/5.0 (BANGER NHL)"})
+            with urllib.request.urlopen(req, timeout=90) as r:
+                z = zipfile.ZipFile(io.BytesIO(r.read()))
+            with z.open(z.namelist()[0]) as f:
+                _MP[code] = mp_compact_rows(csv.DictReader(io.TextIOWrapper(f, encoding="utf-8")), code)
+            print(f"ZÁLOHA MoneyPuck {rok}: {len(_MP[code])} zápasů")
+        except Exception as err:   # noqa: BLE001
+            print(f"ZÁLOHA MoneyPuck {rok}: {type(err).__name__}")
+            _MP[code] = {}
+    return {g: _MP[code][g] for g in ids if g in _MP[code]}
+
+
 def season_path(code):
     return CACHE / f"shots_{code}.json.gz"
 
@@ -99,6 +157,7 @@ def load_shots(code, game_ids, get_json=E.get_json, workers=6):
             return gid, compact(get_json(f"{E.NHL}/gamecenter/{gid}/play-by-play"))
         except Exception as err:
             print(f"pbp {gid}: {type(err).__name__}")
+            FAIL["pbp"] += 1
             return gid, None
 
     if missing:
@@ -106,6 +165,9 @@ def load_shots(code, game_ids, get_json=E.get_json, workers=6):
             for gid, c in ex.map(one, missing):
                 if c:
                     have[gid] = c
+        # zaloha-v1.3: když NHL play-by-play nedala, odehrané zápasy doplní MoneyPuck (jen když NHL opravdu selhala)
+        if any(g not in have for g in missing) and FAIL["pbp"]:
+            have.update(moneypuck_shots(code, {g for g in missing if g not in have}))
         with gzip.open(path, "wt", encoding="utf-8") as f:
             json.dump(have, f)
         print(f"shots {code}: {len(have)} games ({len(missing)} fetched)")
@@ -138,6 +200,7 @@ def load_rosters(code, game_ids, get_json=E.get_json, workers=6):
             return gid, roster(get_json(f"{E.NHL}/gamecenter/{gid}/play-by-play"))
         except Exception as err:
             print(f"roster {gid}: {type(err).__name__}")
+            FAIL["roster"] += 1
             return gid, None
 
     if missing:
@@ -148,6 +211,12 @@ def load_rosters(code, game_ids, get_json=E.get_json, workers=6):
         with gzip.open(path, "wt", encoding="utf-8") as f:
             json.dump(have, f)
         print(f"rosters {code}: {len(have)} games ({len(missing)} fetched)")
+        # zaloha-v1.3: soupiska ze střelců MoneyPuck – jen do paměti, neukládá se (až NHL zase odpoví, doplní se celá)
+        if FAIL["roster"] and any(g not in have for g in missing):
+            for gid, c in moneypuck_shots(code, {g for g in missing if g not in have}).items():
+                r = {"h": sorted({s["sh"] for s in c["shots"] if s["h"] and s["sh"]}), "a": sorted({s["sh"] for s in c["shots"] if not s["h"] and s["sh"]})}
+                if r["h"] and r["a"]:
+                    have[gid] = r
     return have
 
 
