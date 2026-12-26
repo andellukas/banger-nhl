@@ -1,13 +1,13 @@
 {
  "model": "CORE 4.3 SE v2.5",
- "vytvoreno": "2026-12-26T20:35:39Z",
+ "vytvoreno": "2026-12-26T20:50:54Z",
  "tipDne": 2026020601,
  "tipyZamcene": false,
  "tipDneDruh": "model",
  "tipDneTym": "FLA",
  "tipDneOd": 1.75,
  "tipDneKurz": 1.909,
- "aktualizace": "2026-12-26T20:34:59Z",
+ "aktualizace": "2026-12-26T20:50:13Z",
  "zapasy": [
   {
    "gameId": 2026020601,
@@ -1032,13 +1032,13 @@
    "start": "2026-12-27T03:00:00Z",
    "home": "SJS",
    "away": "VGK",
-   "predictedAt": "2026-12-26T20:34:59+00:00",
+   "predictedAt": "2026-12-26T20:50:13+00:00",
    "version": "shadow-v1.16",
    "tip": null,
-   "sha": "3dd8a55ba73215bf",
+   "sha": "4f5c3a879553e444",
    "homeShort": "San Jose",
    "awayShort": "Vegas",
-   "pHome": 0.4381,
+   "pHome": 0.4432,
    "marketPHome": 0.4004,
    "decHome": 2.4,
    "decAway": 1.602,
@@ -1062,8 +1062,8 @@
    "kdy": "v noci na neděli 4:00",
    "fav": "VGK",
    "favShort": "Vegas",
-   "favP": 0.5619,
-   "vyplatiOd": 1.78,
+   "favP": 0.5568,
+   "vyplatiOd": 1.8,
    "edge": null,
    "cesi": [
     {
@@ -1123,7 +1123,7 @@
    "gkAlt": {
     "VGK": [
      "Hill",
-     0.5629
+     0.5579
     ]
    },
    "gkNepotvrzen": [

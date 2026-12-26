@@ -134,7 +134,7 @@ gameId,gameDate,start,home,away,predictedAt,version,tip,sha,homeShort,awayShort,
 2026020605,2026-12-26,2026-12-27T01:00:00Z,WSH,CBJ,2026-12-26T20:34:59+00:00,shadow-v1.16,,a065f7b6aa081609,Washington,Columbus,0.6784,0.6309,1.521,2.6,,,,,,,,,,,,/zapas/2026-12-26-columbus-washington.html
 2026020609,2026-12-26,2026-12-27T03:00:00Z,CGY,VAN,2026-12-26T20:34:59+00:00,shadow-v1.16,,b6da331c5564885f,Calgary,Vancouver,0.6428,0.6164,1.556,2.5,,,,,,,,,,,,/zapas/2026-12-26-vancouver-calgary.html
 2026020610,2026-12-26,2026-12-27T03:00:00Z,LAK,UTA,2026-12-26T20:34:59+00:00,shadow-v1.16,,00b7c00188f98725,Los Angeles,Utah,0.4624,0.4573,2.1,1.769,,,,,,,,,,,,/zapas/2026-12-26-utah-los-angeles.html
-2026020611,2026-12-26,2026-12-27T03:00:00Z,SJS,VGK,2026-12-26T20:34:59+00:00,shadow-v1.16,,3dd8a55ba73215bf,San Jose,Vegas,0.4381,0.4004,2.4,1.602,,,,,,,,,,,,/zapas/2026-12-26-vegas-san-jose.html
+2026020611,2026-12-26,2026-12-27T03:00:00Z,SJS,VGK,2026-12-26T20:50:13+00:00,shadow-v1.16,,4f5c3a879553e444,San Jose,Vegas,0.4432,0.4004,2.4,1.602,,,,,,,,,,,,/zapas/2026-12-26-vegas-san-jose.html
 2026020612,2026-12-27,2026-12-27T20:00:00Z,CHI,PHI,2026-12-26T20:34:59+00:00,shadow-v1.16,,9f52295bca327b0d,Chicago,Philadelphia,0.394,0.417,2.3,1.645,,,,,,,,,,,,/zapas/2026-12-27-philadelphia-chicago.html
 2026020614,2026-12-27,2026-12-27T22:00:00Z,STL,NYR,2026-12-26T20:34:59+00:00,shadow-v1.16,,93b9cc1049457de1,St. Louis,NY Rangers,0.5861,0.5427,1.769,2.1,,,,,,,,,,,,/zapas/2026-12-27-ny-rangers-st-louis.html
 2026020613,2026-12-27,2026-12-27T23:00:00Z,CBJ,EDM,2026-12-26T20:34:59+00:00,shadow-v1.16,,567bdfcdae8d1b5c,Columbus,Edmonton,0.4065,0.4066,2.36,1.617,,,,,,,,,,,,/zapas/2026-12-27-edmonton-columbus.html
