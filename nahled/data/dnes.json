@@ -1,13 +1,13 @@
 {
  "model": "CORE 4.3 SE v2.5",
- "vytvoreno": "2026-12-26T18:12:47Z",
+ "vytvoreno": "2026-12-26T18:18:35Z",
  "tipDne": 2026020601,
  "tipyZamcene": false,
  "tipDneDruh": "model",
  "tipDneTym": "FLA",
  "tipDneOd": 1.75,
  "tipDneKurz": 1.87,
- "aktualizace": "2026-12-26T17:47:10Z",
+ "aktualizace": "2026-12-26T18:17:52Z",
  "zapasy": [
   {
    "gameId": 2026020601,
@@ -15,10 +15,10 @@
    "start": "2026-12-26T23:00:00Z",
    "home": "FLA",
    "away": "TBL",
-   "predictedAt": "2026-12-26T17:31:56+00:00",
+   "predictedAt": "2026-12-26T18:17:52+00:00",
    "version": "shadow-v1.16",
    "tip": "home",
-   "sha": "ee8e281fe19eae64",
+   "sha": "f6f5959037ebf27c",
    "homeShort": "Florida",
    "awayShort": "Tampa Bay",
    "pHome": 0.5743,
@@ -117,13 +117,13 @@
    "start": "2026-12-27T00:00:00Z",
    "home": "BOS",
    "away": "NYI",
-   "predictedAt": "2026-12-26T17:31:56+00:00",
+   "predictedAt": "2026-12-26T18:17:52+00:00",
    "version": "shadow-v1.16",
    "tip": null,
-   "sha": "5eac66181a9e681a",
+   "sha": "5f6f906f83a48c58",
    "homeShort": "Boston",
    "awayShort": "NY Islanders",
-   "pHome": 0.509,
+   "pHome": 0.5874,
    "marketPHome": 0.5427,
    "decHome": 1.769,
    "decAway": 2.1,
@@ -147,8 +147,8 @@
    "kdy": "v noci na neděli 1:00",
    "fav": "BOS",
    "favShort": "Boston",
-   "favP": 0.509,
-   "vyplatiOd": 1.97,
+   "favP": 0.5874,
+   "vyplatiOd": 1.71,
    "edge": null,
    "cesi": [
     {
@@ -157,11 +157,11 @@
     },
     {
      "tym": "BOS",
-     "jmeno": "Pastrňák"
+     "jmeno": "Zacha"
     },
     {
      "tym": "BOS",
-     "jmeno": "Zacha"
+     "jmeno": "Pastrňák"
     }
    ],
    "brankari": {
@@ -225,13 +225,13 @@
    "start": "2026-12-27T00:00:00Z",
    "home": "BUF",
    "away": "NJD",
-   "predictedAt": "2026-12-26T17:31:56+00:00",
+   "predictedAt": "2026-12-26T18:17:52+00:00",
    "version": "shadow-v1.16",
    "tip": null,
-   "sha": "b62444dd458a6bb5",
+   "sha": "8ed332fdd6144d1e",
    "homeShort": "Buffalo",
    "awayShort": "New Jersey",
-   "pHome": 0.4442,
+   "pHome": 0.4372,
    "marketPHome": 0.4365,
    "decHome": 2.2,
    "decAway": 1.704,
@@ -255,8 +255,8 @@
    "kdy": "v noci na neděli 1:00",
    "fav": "NJD",
    "favShort": "New Jersey",
-   "favP": 0.5558,
-   "vyplatiOd": 1.8,
+   "favP": 0.5628,
+   "vyplatiOd": 1.78,
    "edge": null,
    "cesi": [],
    "brankari": {
@@ -267,7 +267,7 @@
     },
     "NJD": {
      "jmeno": "Connor Hellebuyck",
-     "stav": "projected",
+     "stav": "confirmed",
      "cech": null
     }
    },
@@ -311,16 +311,11 @@
    "gkAlt": {
     "BUF": [
      "Luukkonen",
-     0.4472
-    ],
-    "NJD": [
-     "Allen",
-     0.5463
+     0.4402
     ]
    },
    "gkNepotvrzen": [
-    "BUF",
-    "NJD"
+    "BUF"
    ],
    "verdikt": null,
    "rozborZamceny": true,
@@ -332,10 +327,10 @@
    "start": "2026-12-27T00:00:00Z",
    "home": "CAR",
    "away": "PIT",
-   "predictedAt": "2026-12-26T17:31:56+00:00",
+   "predictedAt": "2026-12-26T18:17:52+00:00",
    "version": "shadow-v1.16",
    "tip": null,
-   "sha": "008bfb865f99e635",
+   "sha": "a586ca93d93f76f5",
    "homeShort": "Carolina",
    "awayShort": "Pittsburgh",
    "pHome": 0.7833,
@@ -434,10 +429,10 @@
    "start": "2026-12-27T00:00:00Z",
    "home": "MIN",
    "away": "WPG",
-   "predictedAt": "2026-12-26T17:31:56+00:00",
+   "predictedAt": "2026-12-26T18:17:52+00:00",
    "version": "shadow-v1.16",
    "tip": null,
-   "sha": "948f948b6c1abbe7",
+   "sha": "3dcca9bbda52a078",
    "homeShort": "Minnesota",
    "awayShort": "Winnipeg",
    "pHome": 0.6817,
@@ -536,10 +531,10 @@
    "start": "2026-12-27T00:00:00Z",
    "home": "MTL",
    "away": "TOR",
-   "predictedAt": "2026-12-26T17:31:56+00:00",
+   "predictedAt": "2026-12-26T18:17:52+00:00",
    "version": "shadow-v1.16",
    "tip": null,
-   "sha": "d3b605b893fe4583",
+   "sha": "1bddc80dd5d6b23f",
    "homeShort": "Montréal",
    "awayShort": "Toronto",
    "pHome": 0.6198,
@@ -637,10 +632,10 @@
    "start": "2026-12-27T00:00:00Z",
    "home": "NSH",
    "away": "DET",
-   "predictedAt": "2026-12-26T17:31:56+00:00",
+   "predictedAt": "2026-12-26T18:17:52+00:00",
    "version": "shadow-v1.16",
    "tip": null,
-   "sha": "5f00e477ef8e5bc1",
+   "sha": "85432b45c3a1b89c",
    "homeShort": "Nashville",
    "awayShort": "Detroit",
    "pHome": 0.5702,
@@ -744,10 +739,10 @@
    "start": "2026-12-27T01:00:00Z",
    "home": "WSH",
    "away": "CBJ",
-   "predictedAt": "2026-12-26T17:31:56+00:00",
+   "predictedAt": "2026-12-26T18:17:52+00:00",
    "version": "shadow-v1.16",
    "tip": null,
-   "sha": "98bdfcaedd10841c",
+   "sha": "a065f7b6aa081609",
    "homeShort": "Washington",
    "awayShort": "Columbus",
    "pHome": 0.6784,
@@ -846,10 +841,10 @@
    "start": "2026-12-27T03:00:00Z",
    "home": "CGY",
    "away": "VAN",
-   "predictedAt": "2026-12-26T17:31:56+00:00",
+   "predictedAt": "2026-12-26T18:17:52+00:00",
    "version": "shadow-v1.16",
    "tip": null,
-   "sha": "e68475740aea5cf7",
+   "sha": "47580eca33abf031",
    "homeShort": "Calgary",
    "awayShort": "Vancouver",
    "pHome": 0.6428,
@@ -957,10 +952,10 @@
    "start": "2026-12-27T03:00:00Z",
    "home": "LAK",
    "away": "UTA",
-   "predictedAt": "2026-12-26T17:31:56+00:00",
+   "predictedAt": "2026-12-26T18:17:52+00:00",
    "version": "shadow-v1.16",
    "tip": null,
-   "sha": "5d5816565a37b481",
+   "sha": "5fa00a664a4ca463",
    "homeShort": "Los Angeles",
    "awayShort": "Utah",
    "pHome": 0.4624,
@@ -1070,10 +1065,10 @@
    "start": "2026-12-27T03:00:00Z",
    "home": "SJS",
    "away": "VGK",
-   "predictedAt": "2026-12-26T17:31:56+00:00",
+   "predictedAt": "2026-12-26T18:17:52+00:00",
    "version": "shadow-v1.16",
    "tip": null,
-   "sha": "1dd12e2ae12aaa35",
+   "sha": "7d9ef1b87fc25e31",
    "homeShort": "San Jose",
    "awayShort": "Vegas",
    "pHome": 0.4381,
@@ -1182,10 +1177,10 @@
    "start": "2026-12-27T20:00:00Z",
    "home": "CHI",
    "away": "PHI",
-   "predictedAt": "2026-12-26T17:31:56+00:00",
+   "predictedAt": "2026-12-26T18:17:52+00:00",
    "version": "shadow-v1.16",
    "tip": null,
-   "sha": "4136e2cee6da7365",
+   "sha": "9f52295bca327b0d",
    "homeShort": "Chicago",
    "awayShort": "Philadelphia",
    "pHome": 0.394,
@@ -1254,10 +1249,10 @@
    "start": "2026-12-27T22:00:00Z",
    "home": "STL",
    "away": "NYR",
-   "predictedAt": "2026-12-26T17:31:56+00:00",
+   "predictedAt": "2026-12-26T18:17:52+00:00",
    "version": "shadow-v1.16",
    "tip": null,
-   "sha": "ca264d1239f1452c",
+   "sha": "93b9cc1049457de1",
    "homeShort": "St. Louis",
    "awayShort": "NY Rangers",
    "pHome": 0.5861,
@@ -1326,10 +1321,10 @@
    "start": "2026-12-27T23:00:00Z",
    "home": "CBJ",
    "away": "EDM",
-   "predictedAt": "2026-12-26T17:31:56+00:00",
+   "predictedAt": "2026-12-26T18:17:52+00:00",
    "version": "shadow-v1.16",
    "tip": null,
-   "sha": "c55ee2dc44cd459f",
+   "sha": "567bdfcdae8d1b5c",
    "homeShort": "Columbus",
    "awayShort": "Edmonton",
    "pHome": 0.4065,
@@ -1398,16 +1393,16 @@
    "start": "2026-12-28T00:00:00Z",
    "home": "MTL",
    "away": "DAL",
-   "predictedAt": "2026-12-26T17:31:56+00:00",
+   "predictedAt": "2026-12-26T18:17:52+00:00",
    "version": "shadow-v1.16",
    "tip": null,
-   "sha": "d4cabd5de13947c6",
+   "sha": "c2ab3d9526ef5a11",
    "homeShort": "Montréal",
    "awayShort": "Dallas",
    "pHome": 0.5664,
-   "marketPHome": 0.4826,
-   "decHome": 1.98,
-   "decAway": 1.847,
+   "marketPHome": 0.4957,
+   "decHome": 1.926,
+   "decAway": 1.893,
    "homeScore": null,
    "awayScore": null,
    "homeWin": null,
@@ -1470,13 +1465,13 @@
    "start": "2026-12-28T00:00:00Z",
    "home": "NJD",
    "away": "BOS",
-   "predictedAt": "2026-12-26T17:31:56+00:00",
+   "predictedAt": "2026-12-26T18:17:52+00:00",
    "version": "shadow-v1.16",
    "tip": null,
-   "sha": "ac3b76a5edf673a5",
+   "sha": "0996955f6b86c1b3",
    "homeShort": "New Jersey",
    "awayShort": "Boston",
-   "pHome": 0.6621,
+   "pHome": 0.6684,
    "marketPHome": 0.6447,
    "decHome": 1.488,
    "decAway": 2.7,
@@ -1500,17 +1495,17 @@
    "kdy": "v noci na pondělí 1:00",
    "fav": "NJD",
    "favShort": "New Jersey",
-   "favP": 0.6621,
-   "vyplatiOd": 1.52,
+   "favP": 0.6684,
+   "vyplatiOd": 1.5,
    "edge": null,
    "cesi": [
     {
      "tym": "BOS",
-     "jmeno": "Pastrňák"
+     "jmeno": "Zacha"
     },
     {
      "tym": "BOS",
-     "jmeno": "Zacha"
+     "jmeno": "Pastrňák"
     }
    ],
    "brankari": {
@@ -1530,11 +1525,11 @@
    "gkAlt": {
     "NJD": [
      "Allen",
-     0.6535
+     0.6599
     ],
     "BOS": [
      "DiPietro",
-     0.3327
+     0.3264
     ]
    },
    "gkNepotvrzen": [
@@ -1551,13 +1546,13 @@
    "start": "2026-12-28T00:00:00Z",
    "home": "NYI",
    "away": "OTT",
-   "predictedAt": "2026-12-26T17:47:10+00:00",
+   "predictedAt": "2026-12-26T18:17:52+00:00",
    "version": "shadow-v1.16",
    "tip": null,
-   "sha": "a79735dbb470996a",
+   "sha": "437191fc66e77281",
    "homeShort": "NY Islanders",
    "awayShort": "Ottawa",
-   "pHome": 0.4538,
+   "pHome": 0.3769,
    "marketPHome": 0.4066,
    "decHome": 2.36,
    "decAway": 1.617,
@@ -1581,8 +1576,8 @@
    "kdy": "v noci na pondělí 1:00",
    "fav": "OTT",
    "favShort": "Ottawa",
-   "favP": 0.5462,
-   "vyplatiOd": 1.84,
+   "favP": 0.6231,
+   "vyplatiOd": 1.61,
    "edge": null,
    "cesi": [
     {
@@ -1602,16 +1597,16 @@
      "cech": null
     }
    },
-   "tipZamceny": true,
+   "tipZamceny": false,
    "kurzyCZ": null,
    "gkAlt": {
     "NYI": [
      "Sorokin",
-     0.4601
+     0.3829
     ],
     "OTT": [
      "Ersson",
-     0.5267
+     0.6045
     ]
    },
    "gkNepotvrzen": [
@@ -1628,16 +1623,16 @@
    "start": "2026-12-28T01:00:00Z",
    "home": "ANA",
    "away": "COL",
-   "predictedAt": "2026-12-26T17:31:56+00:00",
+   "predictedAt": "2026-12-26T18:17:52+00:00",
    "version": "shadow-v1.16",
    "tip": null,
-   "sha": "88f66f1b3370369e",
+   "sha": "d6aa73a81787fa41",
    "homeShort": "Anaheim",
    "awayShort": "Colorado",
    "pHome": 0.3439,
-   "marketPHome": 0.4066,
-   "decHome": 2.36,
-   "decAway": 1.617,
+   "marketPHome": 0.3908,
+   "decHome": 2.45,
+   "decAway": 1.571,
    "homeScore": null,
    "awayScore": null,
    "homeWin": null,
@@ -1674,7 +1669,7 @@
      "cech": null
     }
    },
-   "tipZamceny": true,
+   "tipZamceny": false,
    "kurzyCZ": null,
    "gkAlt": {
     "ANA": [
@@ -1860,11 +1855,11 @@
     "cesi": [
      {
       "tym": "BOS",
-      "jmeno": "Pastrňák"
+      "jmeno": "Zacha"
      },
      {
       "tym": "BOS",
-      "jmeno": "Zacha"
+      "jmeno": "Pastrňák"
      },
      {
       "tym": "NYI",
