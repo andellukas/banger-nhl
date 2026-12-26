@@ -1,13 +1,13 @@
 {
  "model": "CORE 4.3 SE v2.5",
- "vytvoreno": "2026-12-26T22:22:55Z",
+ "vytvoreno": "2026-12-26T22:38:01Z",
  "tipDne": 2026020601,
  "tipyZamcene": false,
  "tipDneDruh": "model",
  "tipDneTym": "FLA",
  "tipDneOd": 1.75,
  "tipDneKurz": 1.952,
- "aktualizace": "2026-12-26T22:21:45Z",
+ "aktualizace": "2026-12-26T22:36:56Z",
  "zapasy": [
   {
    "gameId": 2026020601,
@@ -15,10 +15,10 @@
    "start": "2026-12-26T23:00:00Z",
    "home": "FLA",
    "away": "TBL",
-   "predictedAt": "2026-12-26T22:21:45+00:00",
+   "predictedAt": "2026-12-26T22:36:56+00:00",
    "version": "shadow-v1.16",
    "tip": "home",
-   "sha": "bacd41b7ba8339af",
+   "sha": "65d6f485467978ca",
    "homeShort": "Florida",
    "awayShort": "Tampa Bay",
    "pHome": 0.5743,
@@ -57,7 +57,7 @@
     },
     "TBL": {
      "jmeno": "Andrei Vasilevskiy",
-     "stav": "posledni zapas",
+     "stav": "confirmed",
      "cech": null
     }
    },
@@ -98,15 +98,8 @@
      }
     }
    },
-   "gkAlt": {
-    "TBL": [
-     "Hildeby",
-     0.4166
-    ]
-   },
-   "gkNepotvrzen": [
-    "TBL"
-   ],
+   "gkAlt": {},
+   "gkNepotvrzen": [],
    "verdikt": "Vsadit na Floridu, ale jen při kurzu 1,75 a vyšším.",
    "rozborZamceny": false,
    "tipDrive": null
@@ -713,10 +706,10 @@
    "start": "2026-12-27T01:00:00Z",
    "home": "WSH",
    "away": "CBJ",
-   "predictedAt": "2026-12-26T22:21:45+00:00",
+   "predictedAt": "2026-12-26T22:36:56+00:00",
    "version": "shadow-v1.16",
    "tip": null,
-   "sha": "5c3f61c4e46cec96",
+   "sha": "41eb7f0ca7bb6b27",
    "homeShort": "Washington",
    "awayShort": "Columbus",
    "pHome": 0.6784,
@@ -755,7 +748,7 @@
     },
     "CBJ": {
      "jmeno": "Jet Greaves",
-     "stav": "projected",
+     "stav": "confirmed",
      "cech": null
     }
    },
@@ -796,15 +789,8 @@
      }
     }
    },
-   "gkAlt": {
-    "CBJ": [
-     "Talbot",
-     0.3125
-    ]
-   },
-   "gkNepotvrzen": [
-    "CBJ"
-   ],
+   "gkAlt": {},
+   "gkNepotvrzen": [],
    "verdikt": null,
    "rozborZamceny": true,
    "tipDrive": null
@@ -1134,13 +1120,13 @@
    "start": "2026-12-27T20:00:00Z",
    "home": "CHI",
    "away": "PHI",
-   "predictedAt": "2026-12-26T22:21:45+00:00",
+   "predictedAt": "2026-12-26T22:36:56+00:00",
    "version": "shadow-v1.16",
    "tip": null,
-   "sha": "9192d1bd9d72c4a7",
+   "sha": "7e1777d59bfa47a6",
    "homeShort": "Chicago",
    "awayShort": "Philadelphia",
-   "pHome": 0.394,
+   "pHome": 0.4072,
    "marketPHome": 0.417,
    "decHome": 2.3,
    "decAway": 1.645,
@@ -1164,8 +1150,8 @@
    "kdy": "zítra 21:00",
    "fav": "PHI",
    "favShort": "Philadelphia",
-   "favP": 0.606,
-   "vyplatiOd": 1.66,
+   "favP": 0.5928,
+   "vyplatiOd": 1.69,
    "edge": null,
    "cesi": [],
    "brankari": {
@@ -1203,11 +1189,11 @@
    "gkAlt": {
     "CHI": [
      "Knight",
-     0.3939
+     0.4072
     ],
     "PHI": [
      "Vladar",
-     0.6023
+     0.589
     ]
    },
    "gkNepotvrzen": [
@@ -1404,16 +1390,16 @@
    "start": "2026-12-28T00:00:00Z",
    "home": "MTL",
    "away": "DAL",
-   "predictedAt": "2026-12-26T22:21:45+00:00",
+   "predictedAt": "2026-12-26T22:36:56+00:00",
    "version": "shadow-v1.16",
    "tip": null,
    "sha": "2ec6308c154b8649",
    "homeShort": "Montréal",
    "awayShort": "Dallas",
    "pHome": 0.5728,
-   "marketPHome": 0.4957,
-   "decHome": 1.926,
-   "decAway": 1.893,
+   "marketPHome": 0.5108,
+   "decHome": 1.87,
+   "decAway": 1.952,
    "homeScore": null,
    "awayScore": null,
    "homeWin": null,
