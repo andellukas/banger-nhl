@@ -22,12 +22,14 @@ import csv
 import hashlib
 import io
 import json
+import os
 import math
 import re
 import sys
 import time
 import unicodedata
 import urllib.request
+import urllib.error
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -92,6 +94,8 @@ def get_json(url):
     """zaloha-v1.0 (26. 12. 2026): když NHL selže, odpověď se složí z uloženého rozpisu a ESPN (core43se/zaloha.py)."""
     nhl = url.startswith(NHL)
     try:
+        if nhl and os.environ.get("BANGER_BEZ_NHL"):   # zkouška zálohy: dělá, jako by NHL neodpovídala
+            raise urllib.error.HTTPError(url, 403, "zkouska zalohy", None, None)
         req = urllib.request.Request(url, headers=UA)
         with urllib.request.urlopen(req, timeout=30) as r:
             data = json.load(r)

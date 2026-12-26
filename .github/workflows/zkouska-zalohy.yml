@@ -1,0 +1,32 @@
+name: BANGER zkouška zálohy dat
+# zaloha-v1.2: dělá, jako by NHL neodpovídala, a ověří, že model dostane zápasy, výsledky a tabulku ze zálohy (ESPN + rozpis).
+on: { workflow_dispatch: {} }
+permissions: { contents: read }
+jobs:
+  zkouska:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: Model bez NHL
+        env: { BANGER_BEZ_NHL: '1' }
+        run: |
+          python - <<'PY'
+          from datetime import datetime, timedelta, timezone
+          from core43se import engine as E
+          dnes = datetime.now(timezone.utc).date()
+          vcera = (dnes - timedelta(days=1)).isoformat()
+          g = E.get_json(f"{E.NHL}/score/{dnes.isoformat()}")["games"]
+          v = E.get_json(f"{E.NHL}/score/{vcera}")["games"]
+          t = E.get_json(f"{E.NHL}/standings/now")["standings"]
+          r = E.get_json(f"{E.NHL}/club-schedule-season/BOS/now")["games"]
+          w = E.get_json(f"{E.NHL}/schedule/{vcera}")["gameWeek"]
+          print("dnes zápasů:", len(g), "| včera:", len(v), "s výsledkem:", sum(1 for x in v if x["homeTeam"].get("score") is not None))
+          print("tabulka týmů:", len(t), "| rozpis BOS:", len(r), "| týden dní:", len(w))
+          for x in v[:3]: print(" ", x["awayTeam"], x["homeTeam"], x["gameState"], x.get("gameOutcome"))
+          assert g or v, "záloha nevrátila zápasy"
+          assert t, "záloha nevrátila tabulku"
+          print("ZÁLOHA FUNGUJE")
+          PY
