@@ -840,3 +840,41 @@ img.petr-f.velka{width:96px;height:96px}
 }
 .vipz .vipz-chat+.hk-p{margin-top:14px}
 @media (max-width:719px) and (max-height:640px){.vipz .vipz-b+.vipz-b,.vipz .vipz-chat+.hk-p{display:none}}   /* v8-17.2: VIP karta celá i na nízkém telefonu (zámek 560 px) – druhá ukázková zpráva a věta pod ní jen na vyšších */
+
+/* ===== v8-18.0 barvy (Lukáš 26. 12. 19:11 „napošuj to živě“) – jen barvy, stíny, světlo. Žádný rozměr, odsazení ani poloha se nemění. ===== */
+:root{--bg:#07080b;--k:#13161b;--k2:#1c2027;--ln:rgba(255,255,255,.065);--s:#a7adb7;--m:#7d8591;--zl:#f2c75e;--ice:#7cd4f2;--red:#ff6b72}
+html,body{background:var(--bg)}
+/* jemné světlo nahoře stránky – stránka už není jedna černá plocha */
+body{background:radial-gradient(1200px 520px at 50% -180px,rgba(124,212,242,.075),transparent 70%) no-repeat,var(--bg)}
+/* hlavička: tenká linka při scrollu */
+.hl{background:rgba(7,8,11,.78);box-shadow:0 1px 0 rgba(255,255,255,.05)}
+.zal a[aria-current]::after{background:var(--ice);box-shadow:0 0 12px rgba(124,212,242,.55)}
+.btn-s{box-shadow:inset 0 0 0 1px rgba(255,255,255,.09),inset 0 1px 0 rgba(255,255,255,.06)}
+/* karty: hloubka – světlá horní hrana, jemný rámeček, měkký stín */
+.karta{box-shadow:inset 0 1px 0 rgba(255,255,255,.05),inset 0 0 0 1px rgba(255,255,255,.035),0 12px 32px -16px rgba(0,0,0,.9)}
+@media (max-width:719px){ main .karta:not(.hk):not(.hero):not(.tabule):not(.tip){box-shadow:none;background:transparent} }
+/* HLAVNÍ karta (Tip dne a hlavní karty stránek): vlastní identita – zelené světlo shora, výraznější hrana */
+.karta.tip,.karta.hk{background:radial-gradient(120% 90% at 50% -30%,rgba(50,209,122,.13),transparent 60%),linear-gradient(180deg,#1a1e24,#14171c);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08),inset 0 0 0 1px rgba(50,209,122,.16),0 24px 48px -20px rgba(0,0,0,.95),0 0 60px -30px rgba(50,209,122,.35)}
+/* nabídky (koupit, VIP): teplé zlaté světlo – na první pohled jiná věc než tipy */
+@media (min-width:720px){ .karta.nab{background:radial-gradient(120% 100% at 100% 0,rgba(242,199,94,.08),transparent 55%),var(--k)} }
+/* velká čísla šancí: tip svítí, druhé číslo tichá šedá */
+.tab-c b.tp,.num.tp{text-shadow:0 0 24px rgba(50,209,122,.35)}
+/* týmové zkratky: stejné barvy, ale stejně syté – nekřičí, nepletou se se zlatým tlačítkem */
+svg.e.zk{filter:saturate(.62) brightness(1.06)!important}
+/* zlaté tlačítko: sytější, lesk nahoře, zlatý stín, stisk */
+.btn-z{background:linear-gradient(180deg,#f6d27a,#ebbd4c);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -1px 0 rgba(0,0,0,.12),0 8px 22px -10px rgba(242,199,94,.7)}
+.btn-z:active{filter:brightness(.93)}
+/* nadpisy sekcí: barevná značka vlevo (v okraji, nic neposune) – při scrollu je jasné, kde začíná nová část */
+section.sek:not(.den) > .sek-h h2{position:relative}
+section.sek:not(.den) > .sek-h h2::before{content:"";position:absolute;left:-10px;top:50%;margin-top:-7px;height:14px;width:3px;border-radius:3px;background:var(--ice)}
+section.deb > .sek-h h2::before{background:#b69cff}
+section.p2-dopln > .sek-h h2::before{background:var(--zl)}
+/* řádky zápasů: jemná odezva na dotyk / najetí */
+.rz:hover,.odk:hover{background:rgba(255,255,255,.03)}
+/* výsledky: výhra zeleně svítí, prohra tlumeně červená */
+.vys b{text-shadow:0 0 22px rgba(50,209,122,.25)}.vys b.ko{text-shadow:none;color:var(--red)}
+.vr-i.ok{box-shadow:inset 0 0 0 1px rgba(50,209,122,.25)}.vr-i.ko{box-shadow:inset 0 0 0 1px rgba(255,107,114,.22)}
+/* odkazy v patičce a „Proč“ v barvě značky */
+.pata{border-top-color:rgba(255,255,255,.05)}
+section.gar-s > .sek-h h2::before{background:var(--zl)}

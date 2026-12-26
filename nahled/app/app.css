@@ -934,3 +934,15 @@ body #v-vysledky .vys-web>span{font-size:15px!important;font-weight:600!importan
 .p2-dopln a.odk{display:flex;align-items:center;justify-content:space-between;min-height:48px;padding:0;border-bottom:1px solid var(--line);font-size:14px;font-weight:600;color:var(--text);text-decoration:none}
 .p2-dopln a.odk:active{background:rgba(255,255,255,.04)}
 .p2-dopln .chev{width:6px;height:6px;border-right:2px solid currentColor;border-top:2px solid currentColor;transform:rotate(45deg);border-radius:1px;color:var(--mute);margin-right:4px;flex:none}
+
+/* ===== app-v2.27 barvy (Lukáš 26. 12. 19:11) – jen barvy, stíny, světlo; žádný rozměr se nemění ===== */
+html,body{background:#07080b}
+body{background:radial-gradient(1000px 460px at 50% -160px,rgba(124,212,242,.075),transparent 70%) no-repeat,#07080b}
+#hero section.hero.s-tipem,#hero section.hero{background:radial-gradient(120% 90% at 50% -30%,rgba(50,209,122,.13),transparent 60%),linear-gradient(180deg,#1a1e24,#14171c)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08),inset 0 0 0 1px rgba(50,209,122,.16),0 24px 48px -20px rgba(0,0,0,.95),0 0 60px -30px rgba(50,209,122,.35)!important}
+.btn-gold{background:linear-gradient(180deg,#f6d27a,#ebbd4c)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -1px 0 rgba(0,0,0,.12),0 8px 22px -10px rgba(242,199,94,.7)!important}
+svg.e.zk{filter:saturate(.62) brightness(1.06)!important}
+.dny-prepinac{box-shadow:inset 0 0 0 1px rgba(255,255,255,.05)}
+.tabbar{background:rgba(9,10,13,.98)!important;backdrop-filter:saturate(1.4) blur(18px);-webkit-backdrop-filter:saturate(1.4) blur(18px);box-shadow:0 -1px 0 rgba(255,255,255,.06)}
+.tabbar a.on svg{filter:drop-shadow(0 0 8px rgba(124,212,242,.5))}
+.tile{box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 12px 32px -16px rgba(0,0,0,.9)}
