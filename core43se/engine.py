@@ -79,6 +79,15 @@ def cached(key, ttl_s, loader):
     return value
 
 
+def _zaloha():
+    """zaloha-v1.1: engine běží i jako skript (python core43se/engine.py), proto kořen repa do sys.path."""
+    import sys
+    if str(ROOT) not in sys.path:
+        sys.path.insert(0, str(ROOT))
+    from core43se import zaloha
+    return zaloha
+
+
 def get_json(url):
     """zaloha-v1.0 (26. 12. 2026): když NHL selže, odpověď se složí z uloženého rozpisu a ESPN (core43se/zaloha.py)."""
     nhl = url.startswith(NHL)
@@ -88,14 +97,15 @@ def get_json(url):
             data = json.load(r)
     except Exception:
         if nhl:
-            from core43se import zaloha
-            d = zaloha.nahrada(url)
+            d = _zaloha().nahrada(url)
             if d is not None:
                 return d
         raise
     if nhl:
-        from core43se import zaloha
-        zaloha.zapamatuj(url, data)
+        try:
+            _zaloha().zapamatuj(url, data)
+        except Exception:   # noqa: BLE001 – záloha nikdy nesmí shodit model
+            pass
     return data
 
 
