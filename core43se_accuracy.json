@@ -1,0 +1,520 @@
+{
+ "core31": {
+  "games": 141,
+  "winnerPct": 56.7,
+  "mae": 1.409,
+  "brier": 0.682,
+  "logLoss": 0.6799
+ },
+ "core43se": {
+  "games": 141,
+  "winnerPct": 56.7,
+  "mae": 1.413,
+  "brier": 0.6867,
+  "logLoss": 0.6864
+ },
+ "note": "Párové srovnání na stejných zápasech, predikce uložená před začátkem utkání.",
+ "updatedAt": "2026-12-26T15:20:55.138370Z",
+ "recent": [
+  {
+   "away": "SJS",
+   "core31": {
+    "absErr": 3.3,
+    "brier": 0.6271,
+    "correct": false,
+    "logLossWinner": 0.7927,
+    "pick": "home"
+   },
+   "core43se": {
+    "absErr": 3.443,
+    "brier": 0.6719,
+    "correct": false,
+    "logLossWinner": 0.8391,
+    "pick": "home"
+   },
+   "gameDate": "2026-12-22",
+   "gameId": 2026020599,
+   "home": "SEA",
+   "kickoff": "2026-12-23T02:40:00Z",
+   "period": "REG",
+   "predictionAt": "2026-12-23T02:20:16.518929Z",
+   "predictionSha256": "c635b474baf72cb6929071fe4a4108853d156589da535c34c52acc939c407167",
+   "score": "5:2"
+  },
+  {
+   "away": "VGK",
+   "core31": {
+    "absErr": 2.902,
+    "brier": 0.5599,
+    "correct": false,
+    "logLossWinner": 0.7109,
+    "pick": "away"
+   },
+   "core43se": {
+    "absErr": 3.108,
+    "brier": 0.5877,
+    "correct": false,
+    "logLossWinner": 0.7398,
+    "pick": "away"
+   },
+   "gameDate": "2026-12-22",
+   "gameId": 2026020600,
+   "home": "ANA",
+   "kickoff": "2026-12-23T02:30:00Z",
+   "period": "REG",
+   "predictionAt": "2026-12-23T02:17:31.649447Z",
+   "predictionSha256": "558c37484abc989cf6506b7dc4b84ef9918c2df77d91960c8662fbe7750d1556",
+   "score": "1:3"
+  },
+  {
+   "away": "WPG",
+   "core31": {
+    "absErr": 1.41,
+    "brier": 1.0564,
+    "correct": false,
+    "logLossWinner": 0.7273,
+    "pick": "home"
+   },
+   "core43se": {
+    "absErr": 1.275,
+    "brier": 1.0527,
+    "correct": false,
+    "logLossWinner": 0.7432,
+    "pick": "home"
+   },
+   "gameDate": "2026-12-22",
+   "gameId": 2026020596,
+   "home": "NSH",
+   "kickoff": "2026-12-23T01:00:00Z",
+   "period": "SO",
+   "predictionAt": "2026-12-23T00:58:29.943278Z",
+   "predictionSha256": "2847c9a1634b8937d84ac9187696be685f08a2f5c19d63947ef14ead0cec93d1",
+   "score": "3:2"
+  },
+  {
+   "away": "LAK",
+   "core31": {
+    "absErr": 6.581,
+    "brier": 0.7386,
+    "correct": false,
+    "logLossWinner": 0.9029,
+    "pick": "home"
+   },
+   "core43se": {
+    "absErr": 6.868,
+    "brier": 0.8531,
+    "correct": false,
+    "logLossWinner": 1.0255,
+    "pick": "home"
+   },
+   "gameDate": "2026-12-22",
+   "gameId": 2026020598,
+   "home": "MIN",
+   "kickoff": "2026-12-23T01:00:00Z",
+   "period": "REG",
+   "predictionAt": "2026-12-23T00:58:29.943278Z",
+   "predictionSha256": "fcc407efea411b78cbc18560d003fabd2702e99f87924fd0c044c443d411bba1",
+   "score": "9:3"
+  },
+  {
+   "away": "CGY",
+   "core31": {
+    "absErr": 2.17,
+    "brier": 0.3117,
+    "correct": true,
+    "logLossWinner": 0.4579,
+    "pick": "home"
+   },
+   "core43se": {
+    "absErr": 1.714,
+    "brier": 0.2131,
+    "correct": true,
+    "logLossWinner": 0.3524,
+    "pick": "home"
+   },
+   "gameDate": "2026-12-22",
+   "gameId": 2026020597,
+   "home": "DAL",
+   "kickoff": "2026-12-23T01:00:00Z",
+   "period": "REG",
+   "predictionAt": "2026-12-23T00:58:29.943278Z",
+   "predictionSha256": "f973e8af5e07f696d7ae119e041d92dc13a177bb492215acf9b571d0efb56438",
+   "score": "2:5"
+  },
+  {
+   "away": "STL",
+   "core31": {
+    "absErr": 3.511,
+    "brier": 1.0657,
+    "correct": false,
+    "logLossWinner": 0.7947,
+    "pick": "home"
+   },
+   "core43se": {
+    "absErr": 3.11,
+    "brier": 1.0461,
+    "correct": false,
+    "logLossWinner": 0.7244,
+    "pick": "home"
+   },
+   "gameDate": "2026-12-22",
+   "gameId": 2026020590,
+   "home": "TBL",
+   "kickoff": "2026-12-23T00:00:00Z",
+   "period": "SO",
+   "predictionAt": "2026-12-22T22:53:00.859853Z",
+   "predictionSha256": "a92eab0d86abd99c051fb799cabf1aa30ebbaee41ca4631023ca6dfe0dc064db",
+   "score": "2:1"
+  },
+  {
+   "away": "NJD",
+   "core31": {
+    "absErr": 1.922,
+    "brier": 0.8535,
+    "correct": false,
+    "logLossWinner": 1.0131,
+    "pick": "away"
+   },
+   "core43se": {
+    "absErr": 2.152,
+    "brier": 0.9454,
+    "correct": false,
+    "logLossWinner": 1.1163,
+    "pick": "away"
+   },
+   "gameDate": "2026-12-22",
+   "gameId": 2026020592,
+   "home": "NYR",
+   "kickoff": "2026-12-23T00:00:00Z",
+   "period": "REG",
+   "predictionAt": "2026-12-22T22:53:00.859853Z",
+   "predictionSha256": "121e1e6061e7f7fdf9943c62bc6a193e62cd7c765cb1d7591f634b304bd0df87",
+   "score": "2:3"
+  },
+  {
+   "away": "BOS",
+   "core31": {
+    "absErr": 3.113,
+    "brier": 0.5769,
+    "correct": false,
+    "logLossWinner": 0.7228,
+    "pick": "away"
+   },
+   "core43se": {
+    "absErr": 2.84,
+    "brier": 0.4923,
+    "correct": true,
+    "logLossWinner": 0.637,
+    "pick": "home"
+   },
+   "gameDate": "2026-12-22",
+   "gameId": 2026020591,
+   "home": "NYI",
+   "kickoff": "2026-12-23T00:00:00Z",
+   "period": "REG",
+   "predictionAt": "2026-12-22T22:53:00.859853Z",
+   "predictionSha256": "770bea3e2e673e53b4bcdb967e7f00cbdb37c7853eb26edada9a284d900a9dd5",
+   "score": "2:5"
+  },
+  {
+   "away": "BUF",
+   "core31": {
+    "absErr": 1.116,
+    "brier": 0.576,
+    "correct": false,
+    "logLossWinner": 0.7367,
+    "pick": "home"
+   },
+   "core43se": {
+    "absErr": 1.112,
+    "brier": 0.575,
+    "correct": false,
+    "logLossWinner": 0.7354,
+    "pick": "home"
+   },
+   "gameDate": "2026-12-22",
+   "gameId": 2026020593,
+   "home": "PIT",
+   "kickoff": "2026-12-23T00:00:00Z",
+   "period": "REG",
+   "predictionAt": "2026-12-22T22:53:00.859853Z",
+   "predictionSha256": "631a48fba48ecb93c9b8ad0ee9ee82d09202d7edb9468c13ddaed84ae3741f69",
+   "score": "4:3"
+  },
+  {
+   "away": "MTL",
+   "core31": {
+    "absErr": 1.266,
+    "brier": 1.0489,
+    "correct": false,
+    "logLossWinner": 0.7741,
+    "pick": "away"
+   },
+   "core43se": {
+    "absErr": 1.574,
+    "brier": 1.0625,
+    "correct": false,
+    "logLossWinner": 0.8887,
+    "pick": "away"
+   },
+   "gameDate": "2026-12-22",
+   "gameId": 2026020594,
+   "home": "CBJ",
+   "kickoff": "2026-12-23T00:00:00Z",
+   "period": "OT",
+   "predictionAt": "2026-12-22T22:53:00.859853Z",
+   "predictionSha256": "04222bcf3bbdf04e6c15cb5c48ae3cf93890626d53ca8b2b2982db79fad9d6a7",
+   "score": "3:4"
+  },
+  {
+   "away": "TOR",
+   "core31": {
+    "absErr": 3.052,
+    "brier": 0.4961,
+    "correct": true,
+    "logLossWinner": 0.6409,
+    "pick": "home"
+   },
+   "core43se": {
+    "absErr": 3.143,
+    "brier": 0.3879,
+    "correct": true,
+    "logLossWinner": 0.5331,
+    "pick": "home"
+   },
+   "gameDate": "2026-12-22",
+   "gameId": 2026020595,
+   "home": "DET",
+   "kickoff": "2026-12-23T00:00:00Z",
+   "period": "REG",
+   "predictionAt": "2026-12-22T23:34:20.591914Z",
+   "predictionSha256": "5cf32ef4414619f6ad4feaa0f13a2610376134df5cc9d0d19d4f561e860e11d0",
+   "score": "3:6"
+  },
+  {
+   "away": "CAR",
+   "core31": {
+    "absErr": 3.875,
+    "brier": 0.84,
+    "correct": false,
+    "logLossWinner": 0.9972,
+    "pick": "away"
+   },
+   "core43se": {
+    "absErr": 3.91,
+    "brier": 0.8616,
+    "correct": false,
+    "logLossWinner": 1.0192,
+    "pick": "away"
+   },
+   "gameDate": "2026-12-21",
+   "gameId": 2026020589,
+   "home": "VGK",
+   "kickoff": "2026-12-22T03:00:00Z",
+   "period": "REG",
+   "predictionAt": "2026-12-22T02:11:58.290137Z",
+   "predictionSha256": "92dbd2ba27994b08bfd54833382315268686b88edf4dea7af388beb5351a3bd1",
+   "score": "1:4"
+  },
+  {
+   "away": "UTA",
+   "core31": {
+    "absErr": 4.987,
+    "brier": 0.8745,
+    "correct": false,
+    "logLossWinner": 1.037,
+    "pick": "away"
+   },
+   "core43se": {
+    "absErr": 5.169,
+    "brier": 0.9313,
+    "correct": false,
+    "logLossWinner": 1.1038,
+    "pick": "away"
+   },
+   "gameDate": "2026-12-21",
+   "gameId": 2026020588,
+   "home": "VAN",
+   "kickoff": "2026-12-22T02:00:00Z",
+   "period": "REG",
+   "predictionAt": "2026-12-22T01:45:14.783963Z",
+   "predictionSha256": "ff0b12669f99f4db2703035c4c2285b51631edb0cc66dc692bc89350d3f9784d",
+   "score": "1:5"
+  },
+  {
+   "away": "STL",
+   "core31": {
+    "absErr": 5.47,
+    "brier": 0.724,
+    "correct": false,
+    "logLossWinner": 0.8904,
+    "pick": "home"
+   },
+   "core43se": {
+    "absErr": 5.189,
+    "brier": 0.9539,
+    "correct": false,
+    "logLossWinner": 1.1479,
+    "pick": "home"
+   },
+   "gameDate": "2026-12-21",
+   "gameId": 2026020586,
+   "home": "FLA",
+   "kickoff": "2026-12-22T00:00:00Z",
+   "period": "REG",
+   "predictionAt": "2026-12-21T23:35:31.686696Z",
+   "predictionSha256": "f774159f8edae8ac5e6e1f13687ab686ce9d4164e0f8cd45f34b0a04c1704aa4",
+   "score": "7:5"
+  },
+  {
+   "away": "CBJ",
+   "core31": {
+    "absErr": 1.437,
+    "brier": 1.0603,
+    "correct": false,
+    "logLossWinner": 0.8489,
+    "pick": "home"
+   },
+   "core43se": {
+    "absErr": 1.313,
+    "brier": 1.0476,
+    "correct": false,
+    "logLossWinner": 0.8056,
+    "pick": "home"
+   },
+   "gameDate": "2026-12-21",
+   "gameId": 2026020587,
+   "home": "PHI",
+   "kickoff": "2026-12-22T00:00:00Z",
+   "period": "OT",
+   "predictionAt": "2026-12-21T23:35:31.686696Z",
+   "predictionSha256": "bf66b4d65583f27b80a2e05d1e8958a704b4636ffd4d5727c63ec78f7d8622be",
+   "score": "4:3"
+  },
+  {
+   "away": "WSH",
+   "core31": {
+    "absErr": 3.278,
+    "brier": 0.4207,
+    "correct": true,
+    "logLossWinner": 0.5802,
+    "pick": "away"
+   },
+   "core43se": {
+    "absErr": 3.438,
+    "brier": 0.388,
+    "correct": true,
+    "logLossWinner": 0.5484,
+    "pick": "away"
+   },
+   "gameDate": "2026-12-21",
+   "gameId": 2026020585,
+   "home": "TOR",
+   "kickoff": "2026-12-21T19:00:00Z",
+   "period": "REG",
+   "predictionAt": "2026-12-21T18:24:57.208657Z",
+   "predictionSha256": "63ef57e35cce5a498a216a770f339709a79092f7ec50d6427964004969a800fe",
+   "score": "3:0"
+  },
+  {
+   "away": "SEA",
+   "core31": {
+    "absErr": 2.258,
+    "brier": 1.088,
+    "correct": true,
+    "logLossWinner": 0.536,
+    "pick": "home"
+   },
+   "core43se": {
+    "absErr": 2.335,
+    "brier": 1.0891,
+    "correct": true,
+    "logLossWinner": 0.5253,
+    "pick": "home"
+   },
+   "gameDate": "2026-12-20",
+   "gameId": 2026020584,
+   "home": "COL",
+   "kickoff": "2026-12-21T01:00:00Z",
+   "period": "OT",
+   "predictionAt": "2026-12-20T22:48:32.044193Z",
+   "predictionSha256": "8fc44846c191598def25aa225f893b5da398bf0ca21edc24934560f02d659676",
+   "score": "4:5"
+  },
+  {
+   "away": "ANA",
+   "core31": {
+    "absErr": 1.607,
+    "brier": 0.3522,
+    "correct": true,
+    "logLossWinner": 0.5025,
+    "pick": "home"
+   },
+   "core43se": {
+    "absErr": 1.676,
+    "brier": 0.2849,
+    "correct": true,
+    "logLossWinner": 0.4343,
+    "pick": "home"
+   },
+   "gameDate": "2026-12-20",
+   "gameId": 2026020583,
+   "home": "EDM",
+   "kickoff": "2026-12-21T00:00:00Z",
+   "period": "REG",
+   "predictionAt": "2026-12-20T22:48:32.044193Z",
+   "predictionSha256": "d908b28fb88bad4fa01f1c5f9dd4158c76615a20ef7924f92a28a37685937d4b",
+   "score": "2:3"
+  },
+  {
+   "away": "NYR",
+   "core31": {
+    "absErr": 1.215,
+    "brier": 1.037,
+    "correct": true,
+    "logLossWinner": 0.6249,
+    "pick": "home"
+   },
+   "core43se": {
+    "absErr": 1.695,
+    "brier": 1.0334,
+    "correct": true,
+    "logLossWinner": 0.5442,
+    "pick": "home"
+   },
+   "gameDate": "2026-12-20",
+   "gameId": 2026020582,
+   "home": "NYI",
+   "kickoff": "2026-12-21T00:00:00Z",
+   "period": "OT",
+   "predictionAt": "2026-12-20T22:48:32.044193Z",
+   "predictionSha256": "0468453bf6dd54f1e9b1d22203a010dcb2c37334b93ac289ac433426b4e32601",
+   "score": "3:4"
+  },
+  {
+   "away": "NSH",
+   "core31": {
+    "absErr": 1.917,
+    "brier": 0.8389,
+    "correct": false,
+    "logLossWinner": 1.0161,
+    "pick": "home"
+   },
+   "core43se": {
+    "absErr": 2.24,
+    "brier": 0.9579,
+    "correct": false,
+    "logLossWinner": 1.1523,
+    "pick": "home"
+   },
+   "gameDate": "2026-12-20",
+   "gameId": 2026020581,
+   "home": "NJD",
+   "kickoff": "2026-12-21T00:00:00Z",
+   "period": "REG",
+   "predictionAt": "2026-12-20T22:48:32.044193Z",
+   "predictionSha256": "83726fb94559d56a1e69aeaa5ff7f7dfaf0ee06d5f938acce55ef5d25c1e0d1e",
+   "score": "3:2"
+  }
+ ]
+}

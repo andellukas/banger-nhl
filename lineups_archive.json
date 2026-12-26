@@ -1,0 +1,1679 @@
+{
+  "teams": {
+    "golden knights": {
+      "name": "Golden Knights",
+      "forwards": [
+        [
+          "Ivan Barbashev",
+          "Jack Eichel",
+          "Mark Stone"
+        ],
+        [
+          "Trevor Connelly",
+          "William Karlsson",
+          "Mitch Marner"
+        ],
+        [
+          "Braeden Bowman",
+          "Tomas Hertl",
+          "Raphael Lavoie"
+        ],
+        [
+          "Jonas Rondbjerg",
+          "Nic Dowd",
+          "Marc Gatcomb"
+        ]
+      ],
+      "defense": [
+        [
+          "Brayden McNabb",
+          "Shea Theodore"
+        ],
+        [
+          "Parker Wotherspoon",
+          "Rasmus Andersson"
+        ],
+        [
+          "Jeremy Lauzon",
+          "Noah Hanifin"
+        ]
+      ],
+      "goalies": [
+        "Carter Hart",
+        "Adin Hill"
+      ],
+      "injured": "Brett Howden (upper body), Victor Olofsson (undisclosed)",
+      "scratched": "Dylan Coghlan, Kai Uchacz",
+      "source": "https://www.nhl.com/news/nhl-lineup-projections-2026-27-season",
+      "publishedAt": "2026-12-22T19:25:00+00:00",
+      "partialFormations": [],
+      "asOf": "2026-12-22",
+      "dateVerified": true,
+      "sourceLabel": "NHL.com",
+      "basis": "Archiv projekce NHL (nemusí platit pro další zápas)"
+    },
+    "bruins": {
+      "name": "Bruins",
+      "forwards": [
+        [
+          "Marat Khusnutdinov",
+          "Fraser Minten",
+          "David Pastrnak"
+        ],
+        [
+          "James Hagens",
+          "Pavel Zacha",
+          "Morgan Geekie"
+        ],
+        [
+          "Casey Mittelstadt",
+          "Ivan Ivan",
+          "JJ Peterka"
+        ],
+        [
+          "Tanner Jeannot",
+          "Matthew Poitras",
+          "Mark Kastelic"
+        ]
+      ],
+      "defense": [
+        [
+          "Jonathan Aspirot",
+          "Charlie McAvoy"
+        ],
+        [
+          "Mason Lohrei",
+          "Henri Jokiharju"
+        ],
+        [
+          "Frederic Brunet",
+          "Connor Clifton"
+        ]
+      ],
+      "goalies": [
+        "Jeremy Swayman",
+        "Michael DiPietro"
+      ],
+      "injured": "Elias Lindholm (hand), Nikita Zadorov (forearm fracture), Hampus Lindholm (upper body), Will Borgen (undisclosed)",
+      "scratched": "Jordan Harris, Sean Kuraly",
+      "source": "https://www.nhl.com/news/nhl-lineup-projections-2026-27-season",
+      "publishedAt": "2026-12-22T19:25:00+00:00",
+      "partialFormations": [],
+      "asOf": "2026-12-22",
+      "dateVerified": true,
+      "sourceLabel": "NHL.com",
+      "basis": "Archiv projekce NHL (nemusí platit pro další zápas)"
+    },
+    "red wings": {
+      "name": "Red Wings",
+      "forwards": [
+        [
+          "Alex DeBrincat",
+          "Emmitt Finnie",
+          "Michael Brandsegg-Nygard"
+        ],
+        [
+          "Viktor Arvidsson",
+          "Andrew Copp",
+          "Lucas Raymond"
+        ],
+        [
+          "Marco Kasper",
+          "Nate Danielson",
+          "Carter Mazur"
+        ],
+        [
+          "J.T. Compher",
+          "Kirby Dach",
+          "Keegan Kolesar"
+        ]
+      ],
+      "defense": [
+        [
+          "Albert Johansson",
+          "Moritz Seider"
+        ],
+        [
+          "Simon Edvinsson",
+          "Justin Faulk"
+        ],
+        [
+          "William Wallinder",
+          "Anton Johansson"
+        ]
+      ],
+      "goalies": [
+        "Michal Postava",
+        "Daniil Tarasov"
+      ],
+      "injured": "Mason Appleton (undisclosed), Sam Montembeault (lower body), Ben Chiarot (upper body)",
+      "scratched": "John Gibson, Michael Rasmussen",
+      "source": "https://www.nhl.com/news/nhl-lineup-projections-2026-27-season",
+      "publishedAt": "2026-12-22T19:25:00+00:00",
+      "partialFormations": [],
+      "asOf": "2026-12-22",
+      "dateVerified": true,
+      "sourceLabel": "NHL.com",
+      "basis": "Archiv projekce NHL (nemusí platit pro další zápas)"
+    },
+    "panthers": {
+      "name": "Panthers",
+      "forwards": [
+        [
+          "Brady Tkachuk",
+          "Aleksander Barkov",
+          "Sam Reinhart"
+        ],
+        [
+          "Carter Verhaeghe",
+          "Sam Bennett",
+          "Matthew Tkachuk"
+        ],
+        [
+          "Eetu Luostarinen",
+          "Anton Lundell",
+          "Brad Marchand"
+        ],
+        [
+          "Garnet Hathaway",
+          "Lars Eller",
+          "Sandis Vilmanis"
+        ]
+      ],
+      "defense": [
+        [
+          "Gustav Forsling",
+          "Aaron Ekblad"
+        ],
+        [
+          "Niko Mikkola",
+          "Seth Jones"
+        ],
+        [
+          "Uvis Balinskis",
+          "Dmitry Kulikov"
+        ]
+      ],
+      "goalies": [
+        "Jacob Markstrom",
+        "Akira Schmid"
+      ],
+      "injured": "Jonah Gadjovich (neck)",
+      "scratched": "Radko Gudas, Bokondji Imama",
+      "source": "https://www.nhl.com/news/nhl-lineup-projections-2026-27-season",
+      "publishedAt": "2026-12-21T23:30:00+00:00",
+      "partialFormations": [],
+      "asOf": "2026-12-21",
+      "dateVerified": true,
+      "sourceLabel": "NHL.com",
+      "basis": "Archiv projekce NHL (nemusí platit pro další zápas)"
+    },
+    "avalanche": {
+      "name": "Avalanche",
+      "forwards": [
+        [
+          "Artturi Lehkonen",
+          "Brock Nelson",
+          "T.J. Hughes"
+        ],
+        [
+          "Gabriel Landeskog",
+          "Nazem Kadri",
+          "Nicolas Roy"
+        ],
+        [
+          "Jaden Schwartz",
+          "Parker Kelly",
+          "Adam Beckman"
+        ]
+      ],
+      "defense": [
+        [
+          "Devon Toews",
+          "Sam Malinski"
+        ],
+        [
+          "Brett Kulak",
+          "Cale Makar"
+        ],
+        [
+          "Mike Reilly",
+          "Brent Burns"
+        ]
+      ],
+      "goalies": [
+        "Scott Wedgewood",
+        "Mackenzie Blackwood"
+      ],
+      "injured": "Martin Necas (upper body), Gavin Brindley (upper body), Nathan MacKinnon (lower body), Zachary L'Heureux (upper body), Josh Manson (lower body), Fedor Svechkov (lower body)",
+      "scratched": "Noah Juulsen",
+      "source": "https://www.nhl.com/news/colorado-avalanche-detroit-red-wings-game-preview-december-3-2026",
+      "publishedAt": "2026-12-03T18:17:34.622000+00:00",
+      "projectedAlignment": {
+        "forwards": 11,
+        "defense": 7,
+        "extraForwardUnit": [
+          "Taylor Makar",
+          "Logan O’Connor"
+        ],
+        "extraDefenders": [
+          "Noah Juulsen"
+        ]
+      },
+      "partialFormations": [],
+      "asOf": "2026-12-03",
+      "dateVerified": true,
+      "sourceLabel": "NHL.com",
+      "basis": "Archiv projekce NHL (nemusí platit pro další zápas)"
+    },
+    "blackhawks": {
+      "name": "Blackhawks",
+      "forwards": [
+        [
+          "Anton Frondell",
+          "Roman Kantserov",
+          "Tyler Bertuzzi"
+        ],
+        [
+          "Oliver Moore",
+          "Frank Nazar",
+          "Ryan Donato"
+        ],
+        [
+          "Jordan Greenway",
+          "Ryan Greene",
+          "Teuvo Teravainen"
+        ],
+        [
+          "Cole Smith",
+          "Luke Glendening",
+          "Andrew Mangiapane"
+        ]
+      ],
+      "defense": [
+        [
+          "Alex Vlasic",
+          "Sam Rinzel"
+        ],
+        [
+          "Wyatt Kaiser",
+          "Ian Cole"
+        ],
+        [
+          "Ethan Del Mastro",
+          "Artyom Levshunov"
+        ]
+      ],
+      "goalies": [
+        "Drew Commesso",
+        "Spencer Knight"
+      ],
+      "injured": "Connor Bedard (shoulder), Patrick Kane (lower body), Bowen Byram (upper body)",
+      "scratched": "Dillon Boucher, Kevin Korchinski",
+      "source": "https://www.nhl.com/news/nhl-lineup-projections-2026-27-season",
+      "publishedAt": "2026-12-19T22:45:00+00:00",
+      "partialFormations": [],
+      "asOf": "2026-12-19",
+      "dateVerified": true,
+      "sourceLabel": "NHL.com",
+      "basis": "Archiv projekce NHL (nemusí platit pro další zápas)"
+    },
+    "flames": {
+      "name": "Flames",
+      "forwards": [
+        [
+          "Jonathan Huberdeau",
+          "Martin Pospisil",
+          "Matvei Gridin"
+        ],
+        [
+          "Joel Farabee",
+          "Morgan Frost",
+          "Aydar Suniev"
+        ],
+        [
+          "Yegor Sharangovich",
+          "Mikael Backlund",
+          "Matt Coronato"
+        ],
+        [
+          "Ryan Strome",
+          "Jonathan Castagna",
+          "Adam Klapka"
+        ]
+      ],
+      "defense": [
+        [
+          "Jake Middleton",
+          "Zach Whitecloud"
+        ],
+        [
+          "Joel Hanley",
+          "Simon Nemec"
+        ],
+        [
+          "Yan Kuznetsov",
+          "Brayden Pachal"
+        ]
+      ],
+      "goalies": [
+        "Dustin Wolf",
+        "Devin Cooley"
+      ],
+      "injured": "Kevin Bahl (lower body), Brennan Othmann (undisclosed), Zayne Parekh (upper body)",
+      "scratched": "Maxim Tsyplakov, Andreas Englund",
+      "source": "https://www.nhl.com/news/nhl-lineup-projections-2026-27-season",
+      "publishedAt": "2026-12-22T19:25:00+00:00",
+      "partialFormations": [],
+      "asOf": "2026-12-22",
+      "dateVerified": true,
+      "sourceLabel": "NHL.com",
+      "basis": "Archiv projekce NHL (nemusí platit pro další zápas)"
+    },
+    "sharks": {
+      "name": "Sharks",
+      "forwards": [
+        [
+          "Ivar Stenberg",
+          "Macklin Celebrini",
+          "Will Smith"
+        ],
+        [
+          "Tyler Toffoli",
+          "Alexander Wennberg",
+          "Collin Graf"
+        ],
+        [
+          "Mason Marchment",
+          "Michael Misa",
+          "Kiefer Sherwood"
+        ],
+        [
+          "Barclay Goodrow",
+          "Zack Ostapchuk",
+          "Cam Lund"
+        ]
+      ],
+      "defense": [
+        [
+          "Darnell Nurse",
+          "Michael Kesselring"
+        ],
+        [
+          "Sam Dickinson",
+          "Jacob Trouba"
+        ],
+        [
+          "Dmitry Orlov",
+          "Luca Cagnoni"
+        ]
+      ],
+      "goalies": [
+        "Alex Nedeljkovic",
+        "Eric Comrie"
+      ],
+      "injured": "Igor Chernyshov (upper body), Yaroslav Askarov (left hand)",
+      "scratched": "Nolan Allan, Adam Gaudette, Ty Dellandrea",
+      "source": "https://www.nhl.com/news/nhl-lineup-projections-2026-27-season",
+      "publishedAt": "2026-12-22T19:25:00+00:00",
+      "partialFormations": [],
+      "asOf": "2026-12-22",
+      "dateVerified": true,
+      "sourceLabel": "NHL.com",
+      "basis": "Archiv projekce NHL (nemusí platit pro další zápas)"
+    },
+    "ducks": {
+      "name": "Ducks",
+      "forwards": [
+        [
+          "Nikita Nesterenko",
+          "Leo Carlsson",
+          "Cutter Gauthier"
+        ],
+        [
+          "Alex Killorn",
+          "Mikael Granlund",
+          "Beckett Sennecke"
+        ],
+        [
+          "Nico Myatovic",
+          "Ryan Poehling",
+          "Judd Caulfield"
+        ],
+        [
+          "A.J. Greer",
+          "Anton Wahlberg",
+          "Sam Colangelo"
+        ]
+      ],
+      "defense": [
+        [
+          "Jackson LaCombe",
+          "Ian Moore"
+        ],
+        [
+          "Stian Solberg",
+          "Tristan Luneau"
+        ],
+        [
+          "Pavel Mintyukov",
+          "Drew Helleson"
+        ]
+      ],
+      "goalies": [
+        "Ville Husso",
+        "Lukas Dostal"
+      ],
+      "injured": "Troy Terry (lower body), Tim Washe (hamstring), Jeff Malott (lower body)",
+      "scratched": "Tyson Hinds, Frank Vatrano",
+      "source": "https://www.nhl.com/news/nhl-lineup-projections-2026-27-season",
+      "publishedAt": "2026-12-22T19:25:00+00:00",
+      "partialFormations": [],
+      "asOf": "2026-12-22",
+      "dateVerified": true,
+      "sourceLabel": "NHL.com",
+      "basis": "Archiv projekce NHL (nemusí platit pro další zápas)"
+    },
+    "wild": {
+      "name": "Wild",
+      "forwards": [
+        [
+          "Kirill Kaprizov",
+          "Joel Eriksson Ek",
+          "Matt Boldy"
+        ],
+        [
+          "Maxim Shabanov",
+          "Ryan Hartman",
+          "Bobby Brink"
+        ],
+        [
+          "Blake Coleman",
+          "Danila Yurov",
+          "Michael McCarron"
+        ],
+        [
+          "Marcus Foligno",
+          "Nico Sturm",
+          "Nick Foligno"
+        ]
+      ],
+      "defense": [
+        [
+          "Quinn Hughes",
+          "Brock Faber"
+        ],
+        [
+          "Jonas Brodin",
+          "Jared Spurgeon"
+        ],
+        [
+          "Olli Maatta",
+          "Zach Bogosian"
+        ]
+      ],
+      "goalies": [
+        "Jesper Wallstedt",
+        "Filip Gustavsson"
+      ],
+      "injured": "Yakov Trenin (lower body)",
+      "scratched": "Matt Kiersted, David Spacek, Charlie Stramel",
+      "source": "https://www.nhl.com/news/nhl-lineup-projections-2026-27-season",
+      "publishedAt": "2026-12-22T19:25:00+00:00",
+      "partialFormations": [],
+      "asOf": "2026-12-22",
+      "dateVerified": true,
+      "sourceLabel": "NHL.com",
+      "basis": "Archiv projekce NHL (nemusí platit pro další zápas)"
+    },
+    "oilers": {
+      "name": "Oilers",
+      "forwards": [
+        [
+          "Vasily Podkolzin",
+          "Connor McDavid",
+          "Leon Draisaitl"
+        ],
+        [
+          "Colton Dach",
+          "Ryan Nugent-Hopkins",
+          "Kasperi Kapanen"
+        ],
+        [
+          "Alex Formenton",
+          "Jason Dickinson",
+          "Mathieu Joseph"
+        ],
+        [
+          "Matt Savoie",
+          "Owen Michaels",
+          "Justin Brazeau"
+        ]
+      ],
+      "defense": [
+        [
+          "Mattias Ekholm",
+          "Evan Bouchard"
+        ],
+        [
+          "Ryan Shea",
+          "Connor Murphy"
+        ],
+        [
+          "Jake Walman",
+          "Ty Emberson"
+        ]
+      ],
+      "goalies": [
+        "Devon Levi"
+      ],
+      "injured": "Frederik Andersen (knee), Trent Frederic (upper body), Zach Hyman (migraine), Filip Hallander (knee), Shakir Mukhamadullin (undisclosed)",
+      "scratched": "Tristan Jarry, Max Jones",
+      "source": "https://www.nhl.com/news/nhl-lineup-projections-2026-27-season",
+      "publishedAt": "2026-12-20T20:29:00+00:00",
+      "partialFormations": [],
+      "asOf": "2026-12-20",
+      "dateVerified": true,
+      "sourceLabel": "NHL.com",
+      "basis": "Archiv projekce NHL (nemusí platit pro další zápas)"
+    },
+    "stars": {
+      "name": "Stars",
+      "forwards": [
+        [
+          "Jason Robertson",
+          "Roope Hintz",
+          "Arttu Hyry"
+        ],
+        [
+          "Justin Hryckowian",
+          "Wyatt Johnston",
+          "Jamie Benn"
+        ],
+        [
+          "Joel Kiviranta",
+          "Sam Steel",
+          "David Perron"
+        ]
+      ],
+      "defense": [
+        [
+          "Esa Lindell",
+          "Miro Heiskanen"
+        ],
+        [
+          "Thomas Harley",
+          "Nils Lundkvist"
+        ],
+        [
+          "Lian Bichsel",
+          "Tyler Myers"
+        ]
+      ],
+      "goalies": [
+        "Jake Oettinger",
+        "Casey DeSmith"
+      ],
+      "injured": "Radek Faksa (lower body), Matt Duchene (lower body), Tyler Seguin (lower body), Mikko Rantanen (hand)",
+      "scratched": "Kyle Burroughs, Matthew Seminoff, Dylan Hryckowian",
+      "source": "https://www.nhl.com/news/nhl-lineup-projections-2026-27-season",
+      "publishedAt": "2026-12-22T19:25:00+00:00",
+      "projectedAlignment": {
+        "forwards": 11,
+        "defense": 7,
+        "extraForwardUnit": [
+          "Oskar Back",
+          "Colin Blackwell"
+        ],
+        "extraDefenders": [
+          "Kyle Capobianco"
+        ]
+      },
+      "partialFormations": [],
+      "asOf": "2026-12-22",
+      "dateVerified": true,
+      "sourceLabel": "NHL.com",
+      "basis": "Archiv projekce NHL (nemusí platit pro další zápas)"
+    },
+    "penguins": {
+      "name": "Penguins",
+      "forwards": [
+        [
+          "Tommy Novak",
+          "Sidney Crosby",
+          "Bryan Rust"
+        ],
+        [
+          "Rutger McGroarty",
+          "Ben Kindel",
+          "Ville Koivunen"
+        ],
+        [
+          "Elmer Soderblom",
+          "Hendrix Lapierre",
+          "Nick Robertson"
+        ],
+        [
+          "Connor Dewar",
+          "Bill Zonnon",
+          "Atley Calvert"
+        ]
+      ],
+      "defense": [
+        [
+          "Spencer Stastney",
+          "Erik Karlsson"
+        ],
+        [
+          "Nick Blankenburg",
+          "Kaedan Korczak"
+        ],
+        [
+          "Declan Carlile",
+          "Kris Letang"
+        ]
+      ],
+      "goalies": [
+        "Sergei Murashov",
+        "Arturs Silovs"
+      ],
+      "injured": "Evgeni Malkin (upper body), Samuel Girard (undisclosed), Rickard Rakell (upper body), Ryan Graves (knee), Egor Chinakhov (lower body), Trevor van Riemsdyk (upper body), Blake Lizotte (lower body)",
+      "scratched": "None",
+      "source": "https://www.nhl.com/news/nhl-lineup-projections-2026-27-season",
+      "publishedAt": "2026-12-22T19:25:00+00:00",
+      "partialFormations": [],
+      "asOf": "2026-12-22",
+      "dateVerified": true,
+      "sourceLabel": "NHL.com",
+      "basis": "Archiv projekce NHL (nemusí platit pro další zápas)"
+    },
+    "canadiens": {
+      "name": "Canadiens",
+      "forwards": [
+        [
+          "Cole Caufield",
+          "Nick Suzuki",
+          "Juraj Slafkovsky"
+        ],
+        [
+          "Alex Newhook",
+          "Dylan Larkin",
+          "Oliver Kapanen"
+        ],
+        [
+          "Chris Kreider",
+          "Jake Evans",
+          "Josh Anderson"
+        ],
+        [
+          "Zachary Bolduc",
+          "Phillip Danault",
+          "Owen Beck"
+        ]
+      ],
+      "defense": [
+        [
+          "Lane Hutson",
+          "Noah Dobson"
+        ],
+        [
+          "Mike Matheson",
+          "Alexandre Carrier"
+        ],
+        [
+          "Arber Xhekaj",
+          "David Reinbacher"
+        ]
+      ],
+      "goalies": [
+        "Jacob Fowler",
+        "Jakub Dobes"
+      ],
+      "injured": "Ivan Demidov (undisclosed), Kaiden Guhle (upper body)",
+      "scratched": "Alexandre Texier",
+      "source": "https://www.nhl.com/news/nhl-lineup-projections-2026-27-season",
+      "publishedAt": "2026-12-22T19:25:00+00:00",
+      "partialFormations": [],
+      "asOf": "2026-12-22",
+      "dateVerified": true,
+      "sourceLabel": "NHL.com",
+      "basis": "Archiv projekce NHL (nemusí platit pro další zápas)"
+    },
+    "maple leafs": {
+      "name": "Maple Leafs",
+      "forwards": [
+        [
+          "Jack Roslovic",
+          "Auston Matthews",
+          "Kirill Marchenko"
+        ],
+        [
+          "Nick Paul",
+          "John Tavares",
+          "Easton Cowan"
+        ],
+        [
+          "Gavin McKenna",
+          "Colton Sissons",
+          "William Nylander"
+        ],
+        [
+          "Brandon Duhaime",
+          "Teddy Blueger",
+          "Dakota Joshua"
+        ]
+      ],
+      "defense": [
+        [
+          "Jake McCabe",
+          "Darren Raddysh"
+        ],
+        [
+          "Morgan Rielly",
+          "Troy Stecher"
+        ],
+        [
+          "Oliver Ekman-Larsson",
+          "Ben Danford"
+        ]
+      ],
+      "goalies": [
+        "Anthony Stolarz",
+        "Sergei Bobrovsky"
+      ],
+      "injured": "Marshall Rifai (lower body), Chris Tanev (lower body)",
+      "scratched": "Dakota Mermis, Zack MacEwen",
+      "source": "https://www.nhl.com/news/nhl-lineup-projections-2026-27-season",
+      "publishedAt": "2026-12-22T19:25:00+00:00",
+      "partialFormations": [],
+      "asOf": "2026-12-22",
+      "dateVerified": true,
+      "sourceLabel": "NHL.com",
+      "basis": "Archiv projekce NHL (nemusí platit pro další zápas)"
+    },
+    "kings": {
+      "name": "Kings",
+      "forwards": [
+        [
+          "Artemi Panarin",
+          "Alex Laferriere",
+          "Adrian Kempe"
+        ],
+        [
+          "Corey Perry",
+          "Quinton Byfield",
+          "Mats Zuccarello"
+        ],
+        [
+          "Trevor Moore",
+          "Erik Haula",
+          "Joel Armia"
+        ],
+        [
+          "Andre Lee",
+          "Scott Laughton",
+          "Alex Turcotte"
+        ]
+      ],
+      "defense": [
+        [
+          "Erik Gustafsson",
+          "Brandt Clarke"
+        ],
+        [
+          "Joel Edmundson",
+          "Drew Doughty"
+        ],
+        [
+          "Mikey Anderson",
+          "Brian Dumoulin"
+        ]
+      ],
+      "goalies": [
+        "Anton Forsberg",
+        "Carter George"
+      ],
+      "injured": "Darcy Kuemper (lower body)",
+      "scratched": "Cody Ceci, Samuel Helenius, Kevin Fiala",
+      "source": "https://www.nhl.com/news/nhl-lineup-projections-2026-27-season",
+      "publishedAt": "2026-12-22T19:25:00+00:00",
+      "partialFormations": [],
+      "asOf": "2026-12-22",
+      "dateVerified": true,
+      "sourceLabel": "NHL.com",
+      "basis": "Archiv projekce NHL (nemusí platit pro další zápas)"
+    },
+    "blues": {
+      "name": "Blues",
+      "forwards": [
+        [
+          "Jake Neighbours",
+          "Robert Thomas",
+          "Jimmy Snuggerud"
+        ],
+        [
+          "Connor McMichael",
+          "Mason McTavish",
+          "Jonatan Berggren"
+        ],
+        [
+          "Aleksanteri Kaskimaki",
+          "Dylan Holloway",
+          "Pavel Buchnevich"
+        ],
+        [
+          "Otto Stenberg",
+          "Pius Suter",
+          "Alexey Toropchenko"
+        ]
+      ],
+      "defense": [
+        [
+          "Philip Broberg",
+          "Colton Parayko"
+        ],
+        [
+          "Justin Barron",
+          "Logan Mailloux"
+        ],
+        [
+          "Cam Fowler",
+          "Brandon Carlo"
+        ]
+      ],
+      "goalies": [
+        "Joel Hofer",
+        "Jordan Binnington"
+      ],
+      "injured": "Dillon Dube (neck)",
+      "scratched": "Nathan Walker, Tyler Tucker, Ross Johnston",
+      "source": "https://www.nhl.com/news/nhl-lineup-projections-2026-27-season",
+      "publishedAt": "2026-12-22T19:25:00+00:00",
+      "partialFormations": [],
+      "asOf": "2026-12-22",
+      "dateVerified": true,
+      "sourceLabel": "NHL.com",
+      "basis": "Archiv projekce NHL (nemusí platit pro další zápas)"
+    },
+    "devils": {
+      "name": "Devils",
+      "forwards": [
+        [
+          "Timo Meier",
+          "Jack Hughes",
+          "Connor Brown"
+        ],
+        [
+          "Arseny Gritsyuk",
+          "Nico Hischier",
+          "Luke Evangelista"
+        ],
+        [
+          "Anthony Mantha",
+          "Evan Rodrigues",
+          "Jesper Bratt"
+        ],
+        [
+          "Amadeus Lombardi",
+          "Cody Glass",
+          "Jesper Boqvist"
+        ]
+      ],
+      "defense": [
+        [
+          "Jonas Siegenthaler",
+          "Luke Hughes"
+        ],
+        [
+          "Anton Silaev",
+          "Dougie Hamilton"
+        ],
+        [
+          "Declan Chisholm",
+          "Brenden Dillon"
+        ]
+      ],
+      "goalies": [
+        "Connor Hellebuyck",
+        "Jake Allen"
+      ],
+      "injured": "Brett Pesce (throat), Johnathan Kovacevic (ankle)",
+      "scratched": "Topias Vilen, Stefan Noesen",
+      "source": "https://www.nhl.com/news/nhl-lineup-projections-2026-27-season",
+      "publishedAt": "2026-12-22T19:25:00+00:00",
+      "partialFormations": [],
+      "asOf": "2026-12-22",
+      "dateVerified": true,
+      "sourceLabel": "NHL.com",
+      "basis": "Archiv projekce NHL (nemusí platit pro další zápas)"
+    },
+    "mammoth": {
+      "name": "Mammoth",
+      "forwards": [
+        [
+          "Clayton Keller",
+          "Vincent Trocheck",
+          "Nick Schmaltz"
+        ],
+        [
+          "Anders Lee",
+          "Logan Cooley",
+          "Dylan Guenther"
+        ],
+        [
+          "Lawson Crouse",
+          "Barrett Hayton",
+          "Jack McBain"
+        ],
+        [
+          "Kailer Yamamoto",
+          "Kevin Stenlund",
+          "Yegor Borikov"
+        ]
+      ],
+      "defense": [
+        [
+          "Mikhail Sergachev",
+          "Andrew Peeke"
+        ],
+        [
+          "Dmitri Simashev",
+          "Mackenzie Weegar"
+        ],
+        [
+          "Nate Schmidt",
+          "John Marino"
+        ]
+      ],
+      "goalies": [
+        "Karel Vejmelka",
+        "Sebastian Cossa"
+      ],
+      "injured": "Michael Carcone (upper body)",
+      "scratched": "Nick Desimone, Zac Jones, Liam O'Brien",
+      "source": "https://www.nhl.com/news/nhl-lineup-projections-2026-27-season",
+      "publishedAt": "2026-12-21T23:30:00+00:00",
+      "partialFormations": [],
+      "asOf": "2026-12-21",
+      "dateVerified": true,
+      "sourceLabel": "NHL.com",
+      "basis": "Archiv projekce NHL (nemusí platit pro další zápas)"
+    },
+    "flyers": {
+      "name": "Flyers",
+      "forwards": [
+        [
+          "Trevor Zegras",
+          "Christian Dvorak",
+          "Travis Konecny"
+        ],
+        [
+          "Porter Martone",
+          "Noah Cates",
+          "Matvei Michkov"
+        ],
+        [
+          "Tyson Foerster",
+          "Denver Barkey",
+          "Cole Knuble"
+        ],
+        [
+          "Michael Bunting",
+          "Sean Couturier",
+          "Noel Acciari"
+        ]
+      ],
+      "defense": [
+        [
+          "Travis Sanheim",
+          "Rasmus Ristolainen"
+        ],
+        [
+          "Simon Benoit",
+          "Jamie Drysdale"
+        ],
+        [
+          "Cam York",
+          "Nick Seeler"
+        ]
+      ],
+      "goalies": [
+        "Joseph Woll",
+        "Aleksei Kolosov"
+      ],
+      "injured": "Nikita Grebenkin (back), Dan Vladar (lower body), Owen Tippett (undisclosed)",
+      "scratched": "Oliver Bonk, David Jiricek",
+      "source": "https://www.nhl.com/news/nhl-lineup-projections-2026-27-season",
+      "publishedAt": "2026-12-21T20:33:00+00:00",
+      "partialFormations": [],
+      "asOf": "2026-12-21",
+      "dateVerified": true,
+      "sourceLabel": "NHL.com",
+      "basis": "Archiv projekce NHL (nemusí platit pro další zápas)"
+    },
+    "capitals": {
+      "name": "Capitals",
+      "forwards": [
+        [
+          "Aliaksei Protas",
+          "Pierre-Luc Dubois",
+          "Jordan Kyrou"
+        ],
+        [
+          "Ryan Leonard",
+          "Ilya Protas",
+          "Alex Tuch"
+        ],
+        [
+          "Alex Ovechkin",
+          "Dylan Strome",
+          "Anthony Beauvillier"
+        ],
+        [
+          "Ivan Miroshnichenko",
+          "Justin Sourdif",
+          "Tom Wilson"
+        ]
+      ],
+      "defense": [
+        [
+          "Rasmus Sandin",
+          "Matt Roy"
+        ],
+        [
+          "Martin Fehervary",
+          "Vincent Desharnais"
+        ],
+        [
+          "Cole Hutson",
+          "Jack St. Ivany"
+        ]
+      ],
+      "goalies": [
+        "Logan Thompson",
+        "Charlie Lindgren"
+      ],
+      "injured": "Jakob Chychrun (upper body), Boone Jenner (upper body)",
+      "scratched": "Timothy Liljegren, Ethen Frank",
+      "source": "https://www.nhl.com/news/nhl-lineup-projections-2026-27-season",
+      "publishedAt": "2026-12-21T20:33:00+00:00",
+      "partialFormations": [],
+      "asOf": "2026-12-21",
+      "dateVerified": true,
+      "sourceLabel": "NHL.com",
+      "basis": "Archiv projekce NHL (nemusí platit pro další zápas)"
+    },
+    "blue jackets": {
+      "name": "Blue Jackets",
+      "forwards": [
+        [
+          "Matthew Knies",
+          "Adam Fantilli",
+          "Conor Garland"
+        ],
+        [
+          "Cole Sillinger",
+          "Luca Del Bel Belluz",
+          "Kent Johnson"
+        ],
+        [
+          "Valeri Nichushkin",
+          "Sean Monahan",
+          "Charlie Coyle"
+        ],
+        [
+          "Mikael Pyyhtia",
+          "Isac Lundestrom",
+          "Jack Williams"
+        ]
+      ],
+      "defense": [
+        [
+          "Zach Werenski",
+          "Damon Severson"
+        ],
+        [
+          "Ivan Provorov",
+          "Denton Mateychuk"
+        ],
+        [
+          "Jake Christiansen",
+          "Dante Fabbro"
+        ]
+      ],
+      "goalies": [
+        "Jet Greaves",
+        "Cam Talbot"
+      ],
+      "injured": "Mathieu Olivier (upper body)",
+      "scratched": "Ryan Lomberg, Erik Gudbranson, Dmitri Voronkov",
+      "source": "https://www.nhl.com/news/nhl-lineup-projections-2026-27-season",
+      "publishedAt": "2026-12-22T19:25:00+00:00",
+      "partialFormations": [],
+      "asOf": "2026-12-22",
+      "dateVerified": true,
+      "sourceLabel": "NHL.com",
+      "basis": "Archiv projekce NHL (nemusí platit pro další zápas)"
+    },
+    "canucks": {
+      "name": "Canucks",
+      "forwards": [
+        [
+          "Jake DeBrusk",
+          "Marco Rossi",
+          "Brock Boeser"
+        ],
+        [
+          "Liam Ohgren",
+          "Jacob Quillan",
+          "Jonathan Lekkerimaki"
+        ],
+        [
+          "Drew O'Connor",
+          "Ty Mueller",
+          "Linus Karlsson"
+        ],
+        [
+          "Paul Cotter",
+          "Chase Wouters",
+          "Cole Reinhardt"
+        ]
+      ],
+      "defense": [
+        [
+          "Zeev Buium",
+          "Filip Hronek"
+        ],
+        [
+          "Elias Pettersson",
+          "Luke Schenn"
+        ],
+        [
+          "Jamie Oleksiak",
+          "Tom Willander"
+        ]
+      ],
+      "goalies": [
+        "Kevin Lankinen",
+        "Leevi Merilainen"
+      ],
+      "injured": "Filip Chytil (upper body), Elias Pettersson (upper body), Brendan Gallagher (lower body), Thatcher Demko (hip), Guillaume Brisebois (undisclosed)",
+      "scratched": "Arshdeep Bains, Cameron Crotty, Kirill Kudryatsev",
+      "source": "https://www.nhl.com/news/vancouver-canucks-washington-capitals-game-preview-december-1-2026",
+      "publishedAt": "2026-12-01T17:26:45.207000+00:00",
+      "partialFormations": [],
+      "asOf": "2026-12-01",
+      "dateVerified": true,
+      "sourceLabel": "NHL.com",
+      "basis": "Archiv projekce NHL (nemusí platit pro další zápas)"
+    },
+    "sabres": {
+      "name": "Sabres",
+      "forwards": [
+        [
+          "Zach Benson",
+          "Tage Thompson",
+          "Josh Doan"
+        ],
+        [
+          "Peyton Krebs",
+          "Konsta Helenius",
+          "Jack Quinn"
+        ],
+        [
+          "Tyson Kozak",
+          "Josh Norris",
+          "Justin Danforth"
+        ],
+        [
+          "Beck Malenstyn",
+          "Sam Carrick",
+          "Jason Polin"
+        ]
+      ],
+      "defense": [
+        [
+          "Olen Zellweger",
+          "Rasmus Dahlin"
+        ],
+        [
+          "Owen Power",
+          "Braden Schneider"
+        ],
+        [
+          "Conor Timmins",
+          "Zach Metsa"
+        ]
+      ],
+      "goalies": [
+        "Colten Ellis",
+        "Alex Lyon"
+      ],
+      "injured": "Ukko-Pekka Luukkonen (lower body), Jiri Kulich (lower body), Jason Zucker (upper body), Mattias Samuelsson (lower body), Noah Ostlund (lower body), Matt Grzelcyk (lower body)",
+      "scratched": "Louis Crevier",
+      "source": "https://www.nhl.com/news/nhl-lineup-projections-2026-27-season",
+      "publishedAt": "2026-12-22T19:25:00+00:00",
+      "partialFormations": [],
+      "asOf": "2026-12-22",
+      "dateVerified": true,
+      "sourceLabel": "NHL.com",
+      "basis": "Archiv projekce NHL (nemusí platit pro další zápas)"
+    },
+    "lightning": {
+      "name": "Lightning",
+      "forwards": [
+        [
+          "Anthony Cirelli",
+          "Brayden Point",
+          "Jake Guentzel"
+        ],
+        [
+          "Ilya Mikheyev",
+          "Yanni Gourde",
+          "Zemgus Girgensons"
+        ],
+        [
+          "Dominic James",
+          "Sam O'Reilly",
+          "Gage Goncalves"
+        ],
+        [
+          "Jeffrey Viel",
+          "Lucas Mercuri",
+          "Scott Sabourin"
+        ]
+      ],
+      "defense": [
+        [
+          "Charle-Edouard D'Astous",
+          "John Carlson"
+        ],
+        [
+          "Ryan McDonagh",
+          "Max Crozier"
+        ],
+        [
+          "Emil Lilleberg",
+          "J.J. Moser"
+        ]
+      ],
+      "goalies": [
+        "Andrei Vasilevskiy",
+        "Dennis Hildeby"
+      ],
+      "injured": "Erik Cernak (undisclosed), Conor Geekie (shoulder surgery), Brandon Hagel (lower body), Victor Hedman (undisclosed), Pontus Holmberg (undisclosed), Nikita Kucherov (undisclosed)",
+      "scratched": "Nicholas Abruzzese",
+      "source": "https://www.nhl.com/news/tampa-bay-lightning-montreal-canadiens-game-preview-december-2-2026",
+      "publishedAt": "2026-12-02T18:03:00+00:00",
+      "partialFormations": [],
+      "asOf": "2026-12-02",
+      "dateVerified": true,
+      "sourceLabel": "NHL.com",
+      "basis": "Archiv projekce NHL (nemusí platit pro další zápas)"
+    },
+    "kraken": {
+      "name": "Kraken",
+      "forwards": [
+        [
+          "Kaapo Kakko",
+          "Matty Beniers",
+          "Mackie Samoskevich"
+        ],
+        [
+          "Ryan Winterton",
+          "Chandler Stephenson",
+          "Jordan Eberle"
+        ],
+        [
+          "Jani Nyman",
+          "Frederick Gaudreau",
+          "Matthew Wood"
+        ],
+        [
+          "Jacob Melanson",
+          "Ben Meyers",
+          "Jagger Firkus"
+        ]
+      ],
+      "defense": [
+        [
+          "Vince Dunn",
+          "Adam Larsson"
+        ],
+        [
+          "Ryker Evans",
+          "Brandon Montour"
+        ],
+        [
+          "Ryan Lindgren",
+          "Josh Mahura"
+        ]
+      ],
+      "goalies": [
+        "Nikke Kokko",
+        "Joey Daccord"
+      ],
+      "injured": "Jared McCann (lower body), Philipp Grubauer (upper body), Berkly Catton (lower body), Bobby McMann (upper body)",
+      "scratched": "Cale Fleury, Ville Ottavainen, Curtis Douglas",
+      "source": "https://www.nhl.com/news/dallas-stars-seattle-kraken-game-preview-december-3-2026",
+      "publishedAt": "2026-12-03T20:26:50.886000+00:00",
+      "partialFormations": [],
+      "asOf": "2026-12-03",
+      "dateVerified": true,
+      "sourceLabel": "NHL.com",
+      "basis": "Archiv projekce NHL (nemusí platit pro další zápas)"
+    },
+    "islanders": {
+      "name": "Islanders",
+      "forwards": [
+        [
+          "Simon Holmstrom",
+          "Bo Horvat",
+          "Mathew Barzal"
+        ],
+        [
+          "Emil Heineman",
+          "Brayden Schenn",
+          "Victor Eklund"
+        ],
+        [
+          "Ondrej Palat",
+          "Jean-Gabriel Pageau",
+          "Quinn Finley"
+        ],
+        [
+          "Matias Maccelli",
+          "Casey Cizikas",
+          "Mitchell Chaffee"
+        ]
+      ],
+      "defense": [
+        [
+          "Logan Stanley",
+          "Matthew Schaefer"
+        ],
+        [
+          "Adam Pelech",
+          "Matthew Kessel"
+        ],
+        [
+          "Ben Hutton",
+          "Scott Mayfield"
+        ]
+      ],
+      "goalies": [
+        "Ilya Sorokin",
+        "Semyon Varlamov"
+      ],
+      "injured": "Ryan Pulock (shoulder), Anthony Duclair (lower body), Kyle Palmieri (knee), Alexander Romanov (knee)",
+      "scratched": "Pierre Engvall, Tony DeAngelo",
+      "source": "https://www.nhl.com/news/nhl-lineup-projections-2026-27-season",
+      "publishedAt": "2026-12-18T23:21:00+00:00",
+      "partialFormations": [],
+      "asOf": "2026-12-18",
+      "dateVerified": true,
+      "sourceLabel": "NHL.com",
+      "basis": "Archiv projekce NHL (nemusí platit pro další zápas)"
+    },
+    "predators": {
+      "name": "Predators",
+      "forwards": [
+        [
+          "Steven Stamkos",
+          "Ryan O'Reilly",
+          "Mavrik Bourque"
+        ],
+        [
+          "Filip Forsberg",
+          "Shane Wright",
+          "Nils Hoglander"
+        ],
+        [
+          "Nino Niederreiter",
+          "Alexander Kerfoot",
+          "Jonathan Marchessault"
+        ],
+        [
+          "Ross Colton",
+          "Jack Drury",
+          "Adam Edstrom"
+        ]
+      ],
+      "defense": [
+        [
+          "Roman Josi",
+          "Adam Wilsby"
+        ],
+        [
+          "Brady Skjei",
+          "Daemon Hunt"
+        ],
+        [
+          "Nicolas Hague",
+          "Jayden Struble"
+        ]
+      ],
+      "goalies": [
+        "Juuse Saros",
+        "Justus Annunen"
+      ],
+      "injured": "None",
+      "scratched": "Nick Perbix, Vitali Pinchuk, Reid Schaefer",
+      "source": "https://www.nhl.com/news/winnipeg-jets-nashville-predators-game-preview-december-22-2026",
+      "publishedAt": "2026-12-22T19:25:55.983000+00:00",
+      "partialFormations": [],
+      "asOf": "2026-12-22",
+      "dateVerified": true,
+      "sourceLabel": "NHL.com",
+      "basis": "Archiv projekce NHL (nemusí platit pro další zápas)"
+    },
+    "jets": {
+      "name": "Jets",
+      "forwards": [
+        [
+          "Kyle Connor",
+          "Mark Scheifele",
+          "Viggo Bjorck"
+        ],
+        [
+          "Cole Perfetti",
+          "Morgan Barron",
+          "Gabriel Vilardi"
+        ],
+        [
+          "Alex Iafallo",
+          "Adam Lowry",
+          "Dawson Mercer"
+        ],
+        [
+          "Cole Koepke",
+          "Vladislav Namestnikov",
+          "Isak Rosen"
+        ]
+      ],
+      "defense": [
+        [
+          "Josh Morrissey",
+          "Mario Ferraro"
+        ],
+        [
+          "Dylan Samberg",
+          "Neal Pionk"
+        ],
+        [
+          "Haydn Fleury",
+          "Henry Thrun"
+        ]
+      ],
+      "goalies": [
+        "Stuart Skinner",
+        "Domenic DiVincentiis"
+      ],
+      "injured": "Nick Bjugstad (undisclosed), Dylan DeMelo (lower body), Elias Salomonsson (lower body)",
+      "scratched": "Nico Daws, Lucas Wahlin, Tyrel Bauer",
+      "source": "https://www.nhl.com/news/winnipeg-jets-nashville-predators-game-preview-december-22-2026",
+      "publishedAt": "2026-12-22T19:25:55.983000+00:00",
+      "partialFormations": [],
+      "asOf": "2026-12-22",
+      "dateVerified": true,
+      "sourceLabel": "NHL.com",
+      "basis": "Archiv projekce NHL (nemusí platit pro další zápas)"
+    },
+    "rangers": {
+      "name": "Rangers",
+      "forwards": [
+        [
+          "Gabe Perreault",
+          "Mika Zibanejad",
+          "Alexis Lafreniere"
+        ],
+        [
+          "Tye Kartye",
+          "J.T. Miller",
+          "Pavel Dorofeyev"
+        ],
+        [
+          "Will Cuylle",
+          "Ryan McLeod",
+          "Vladimir Tarasenko"
+        ],
+        [
+          "Max Sasson",
+          "Noah Laba",
+          "Jaroslav Chmelar"
+        ]
+      ],
+      "defense": [
+        [
+          "Vladislav Gavrikov",
+          "Adam Fox"
+        ],
+        [
+          "Marcus Pettersson",
+          "Sean Durzi"
+        ],
+        [
+          "Matthew Robertson",
+          "Scott Morrow"
+        ]
+      ],
+      "goalies": [
+        "Joonas Korpisalo",
+        "Dylan Garand"
+      ],
+      "injured": "Igor Shesterkin (lower body), Joseph Veleno (lower body), Alberts Smits (upper body), Oliver Bjorkstrand (upper body), Eeli Tolvanen (lower body)",
+      "scratched": "Matt Rempe, Taylor Raddysh, Marc Del Gaizo",
+      "source": "https://www.nhl.com/news/nhl-lineup-projections-2026-27-season",
+      "publishedAt": "2026-12-22T19:25:00+00:00",
+      "partialFormations": [],
+      "asOf": "2026-12-22",
+      "dateVerified": true,
+      "sourceLabel": "NHL.com",
+      "basis": "Archiv projekce NHL (nemusí platit pro další zápas)"
+    },
+    "hurricanes": {
+      "name": "Hurricanes",
+      "forwards": [
+        [
+          "William Carrier",
+          "Sebastian Aho",
+          "Andrei Svechnikov"
+        ],
+        [
+          "Taylor Hall",
+          "Logan Stankoven",
+          "Jackson Blake"
+        ],
+        [
+          "Nikolaj Ehlers",
+          "Jordan Staal",
+          "Seth Jarvis"
+        ],
+        [
+          "Eric Robinson",
+          "Mark Jankowski",
+          "Jordan Martinook"
+        ]
+      ],
+      "defense": [
+        [
+          "Jaccob Slavin",
+          "Jalen Chatfield"
+        ],
+        [
+          "K'Andre Miller",
+          "Sean Walker"
+        ],
+        [
+          "Shayne Gostisbehere",
+          "Alexander Nikishin"
+        ]
+      ],
+      "goalies": [
+        "Brandon Bussi",
+        "Pyotr Kochetkov"
+      ],
+      "injured": "None",
+      "scratched": "Juuso Valimaki, Jesperi Kotkaniemi, Nicolas Deslauriers",
+      "source": "https://www.nhl.com/news/nhl-lineup-projections-2026-27-season",
+      "publishedAt": "2026-12-21T23:30:00+00:00",
+      "partialFormations": [],
+      "asOf": "2026-12-21",
+      "dateVerified": true,
+      "sourceLabel": "NHL.com",
+      "basis": "Archiv projekce NHL (nemusí platit pro další zápas)"
+    },
+    "senators": {
+      "name": "Senators",
+      "forwards": [
+        [
+          "Andre Burakovsky",
+          "Tim Stutzle",
+          "Dylan Cozens"
+        ],
+        [
+          "Philip Tomasino",
+          "Shane Pinto",
+          "Drake Batherson"
+        ],
+        [
+          "Michael Amadio",
+          "Ridly Greig",
+          "Claude Giroux"
+        ],
+        [
+          "Nick Cousins",
+          "Stephen Halliday",
+          "Fabian Zetterlund"
+        ]
+      ],
+      "defense": [
+        [
+          "Jake Sanderson",
+          "Artem Zub"
+        ],
+        [
+          "Thomas Chabot",
+          "Jordan Spence"
+        ],
+        [
+          "Tyler Kleven",
+          "Nikolas Matinpalo"
+        ]
+      ],
+      "goalies": [
+        "Linus Ullmark",
+        "Samuel Ersson"
+      ],
+      "injured": "William Eklund (ankle), Warren Foegele (fractured jaw)",
+      "scratched": "Hayden Hodgson",
+      "source": "https://www.nhl.com/news/nhl-lineup-projections-2026-27-season",
+      "publishedAt": "2026-12-19T22:45:00+00:00",
+      "partialFormations": [],
+      "asOf": "2026-12-19",
+      "dateVerified": true,
+      "sourceLabel": "NHL.com",
+      "basis": "Archiv projekce NHL (nemusí platit pro další zápas)"
+    }
+  }
+}
