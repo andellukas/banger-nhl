@@ -1,5 +1,6 @@
 """Fetch dated projected NHL starting goalies. Never infer confirmed starts."""
 import json,re,datetime,urllib.request,urllib.error,html
+import os,sys;sys.path.insert(0,os.path.dirname(os.path.dirname(os.path.abspath(__file__))));from core43se.zaloha import nhl_json   # zaloha-v1.0
 from html.parser import HTMLParser
 from zoneinfo import ZoneInfo
 def den_nhl():
@@ -137,8 +138,7 @@ def main():
  # The first goalie listed in an NHL projected lineup is a projection, not confirmation.
  schedule_url="https://api-web.nhle.com/v1/schedule/"+today
  try:
-  request=urllib.request.Request(schedule_url,headers={"User-Agent":"BangerNHL/1.0"})
-  with urllib.request.urlopen(request,timeout=12) as response:schedule=json.load(response)
+  schedule=nhl_json(schedule_url)   # zaloha-v1.0: při výpadku NHL rozpis ze zálohy
   games={}
   ambiguous=set()
   for day in schedule.get("gameWeek",[]):

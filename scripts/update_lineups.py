@@ -1,4 +1,5 @@
 import json,re,datetime,urllib.request,html,unicodedata
+import os,sys;sys.path.insert(0,os.path.dirname(os.path.dirname(os.path.abspath(__file__))));from core43se.zaloha import nhl_json   # zaloha-v1.0
 from html.parser import HTMLParser
 URL="https://www.nhl.com/news/nhl-lineup-projections-2026-27-season"
 class Parser(HTMLParser):
@@ -183,8 +184,7 @@ schedule_games=set()
 for offset in (0,1,2):
  date=today+datetime.timedelta(days=offset)
  try:
-  request=urllib.request.Request("https://api-web.nhle.com/v1/schedule/"+date.isoformat(),headers={"User-Agent":"BangerNHL/1.0"})
-  with urllib.request.urlopen(request,timeout=12) as resp:schedule=json.load(resp)
+  schedule=nhl_json("https://api-web.nhle.com/v1/schedule/"+date.isoformat())   # zaloha-v1.0: při výpadku NHL rozpis ze zálohy
   for week in schedule.get("gameWeek",[]):
    for game in week.get("games",[]):
     away=game.get("awayTeam",{}).get("abbrev")

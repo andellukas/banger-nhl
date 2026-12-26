@@ -80,9 +80,23 @@ def cached(key, ttl_s, loader):
 
 
 def get_json(url):
-    req = urllib.request.Request(url, headers=UA)
-    with urllib.request.urlopen(req, timeout=30) as r:
-        return json.load(r)
+    """zaloha-v1.0 (26. 12. 2026): když NHL selže, odpověď se složí z uloženého rozpisu a ESPN (core43se/zaloha.py)."""
+    nhl = url.startswith(NHL)
+    try:
+        req = urllib.request.Request(url, headers=UA)
+        with urllib.request.urlopen(req, timeout=30) as r:
+            data = json.load(r)
+    except Exception:
+        if nhl:
+            from core43se import zaloha
+            d = zaloha.nahrada(url)
+            if d is not None:
+                return d
+        raise
+    if nhl:
+        from core43se import zaloha
+        zaloha.zapamatuj(url, data)
+    return data
 
 
 def get_text(url):
