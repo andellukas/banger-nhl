@@ -818,3 +818,25 @@ img.petr-f.velka{width:96px;height:96px}
 .plan .akce,.plan .odk{margin-top:12px}
 .cen-o{display:inline-block;padding:12px 0;margin:-12px 0;color:inherit;text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(255,255,255,.35)}
 @media (min-width:720px){.pl-2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.pl-2 .plan+.plan{margin-top:0}}
+/* v8-17.0: VIP – srovnání 149 Kč a VIP */
+.vs{list-style:none;padding:4px 16px}
+.vs-r{display:grid;grid-template-columns:1fr 56px 56px;align-items:center;min-height:48px;border-top:1px solid var(--ln);font-size:15px}
+.vs-r:first-child{border-top:0}
+.vs-h{min-height:40px;font-size:13px;font-weight:600;color:var(--s)}
+.vs-r>span:nth-child(n+2){text-align:center}
+.vs-h>span:last-child{color:var(--t)}
+.vs-a{color:var(--t);font-weight:600}.vs-n{color:var(--m)}
+.vipz h2{margin-top:6px}
+.vipz .vipz-chat{margin-top:14px}
+/* v8-17.1 kritik: zprávy bez krabičky, na počítači karta v jednom sloupci, odsazení tabulky jako panely */
+.vipz .vipz-b{background:none;border-radius:0;border-left:2px solid var(--ln);padding:2px 0 2px 12px;max-width:none}
+.vipz .vipz-chat{gap:12px}
+.vipz .hk-p{max-width:none}
+@media (min-width:720px){
+ .karta.vipz{display:flex!important;flex-direction:column!important;justify-content:flex-start!important}
+ .karta.vipz>*{grid-column:auto!important;grid-row:auto!important;align-self:stretch!important}
+ .vipz .akce{margin-top:16px}
+ .vs{padding:4px 20px}
+}
+.vipz .vipz-chat+.hk-p{margin-top:14px}
+@media (max-width:719px) and (max-height:640px){.vipz .vipz-b+.vipz-b,.vipz .vipz-chat+.hk-p{display:none}}   /* v8-17.2: VIP karta celá i na nízkém telefonu (zámek 560 px) – druhá ukázková zpráva a věta pod ní jen na vyšších */
