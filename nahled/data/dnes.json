@@ -1,13 +1,13 @@
 {
  "model": "CORE 4.3 SE v2.5",
- "vytvoreno": "2026-12-26T08:15:35Z",
+ "vytvoreno": "2026-12-26T09:13:47Z",
  "tipDne": 2026020611,
  "tipyZamcene": false,
  "tipDneDruh": "model",
  "tipDneTym": "SJS",
  "tipDneOd": 2.29,
  "tipDneKurz": 2.4,
- "aktualizace": "2026-12-26T08:12:52Z",
+ "aktualizace": "2026-12-26T09:13:01Z",
  "zapasy": [
   {
    "gameId": 2026020601,
@@ -15,7 +15,7 @@
    "start": "2026-12-26T23:00:00Z",
    "home": "FLA",
    "away": "TBL",
-   "predictedAt": "2026-12-26T08:12:52+00:00",
+   "predictedAt": "2026-12-26T09:13:01+00:00",
    "version": "shadow-v1.16",
    "tip": null,
    "sha": "91eaceb2e7e926c1",
@@ -112,7 +112,8 @@
     "FLA",
     "TBL"
    ],
-   "verdikt": "Bez sázky na vítěze. Výhoda proti sázkovkám nestačí.",
+   "verdikt": null,
+   "rozborZamceny": true,
    "tipDrive": null
   },
   {
@@ -121,16 +122,16 @@
    "start": "2026-12-27T00:00:00Z",
    "home": "BOS",
    "away": "NYI",
-   "predictedAt": "2026-12-26T08:12:52+00:00",
+   "predictedAt": "2026-12-26T09:13:01+00:00",
    "version": "shadow-v1.16",
    "tip": null,
    "sha": "296a43357f45f2a8",
    "homeShort": "Boston",
    "awayShort": "NY Islanders",
    "pHome": 0.5085,
-   "marketPHome": 0.5325,
-   "decHome": 1.8,
-   "decAway": 2.05,
+   "marketPHome": 0.5427,
+   "decHome": 1.769,
+   "decAway": 2.1,
    "homeScore": null,
    "awayScore": null,
    "homeWin": null,
@@ -231,7 +232,8 @@
     "BOS",
     "NYI"
    ],
-   "verdikt": "Bez sázky na vítěze. Výhoda proti sázkovkám nestačí.",
+   "verdikt": null,
+   "rozborZamceny": true,
    "tipDrive": null
   },
   {
@@ -240,7 +242,7 @@
    "start": "2026-12-27T00:00:00Z",
    "home": "BUF",
    "away": "NJD",
-   "predictedAt": "2026-12-26T08:12:52+00:00",
+   "predictedAt": "2026-12-26T09:13:01+00:00",
    "version": "shadow-v1.16",
    "tip": null,
    "sha": "8e8e35f6398b251d",
@@ -337,7 +339,8 @@
     "BUF",
     "NJD"
    ],
-   "verdikt": "Bez sázky na vítěze. Výhoda proti sázkovkám nestačí.",
+   "verdikt": null,
+   "rozborZamceny": true,
    "tipDrive": null
   },
   {
@@ -346,7 +349,7 @@
    "start": "2026-12-27T00:00:00Z",
    "home": "CAR",
    "away": "PIT",
-   "predictedAt": "2026-12-26T08:12:52+00:00",
+   "predictedAt": "2026-12-26T09:13:01+00:00",
    "version": "shadow-v1.16",
    "tip": null,
    "sha": "190ccfa31050fb4e",
@@ -443,7 +446,8 @@
     "CAR",
     "PIT"
    ],
-   "verdikt": "Bez sázky na vítěze. Výhoda proti sázkovkám nestačí.",
+   "verdikt": null,
+   "rozborZamceny": true,
    "tipDrive": null
   },
   {
@@ -452,7 +456,7 @@
    "start": "2026-12-27T00:00:00Z",
    "home": "MIN",
    "away": "WPG",
-   "predictedAt": "2026-12-26T08:12:52+00:00",
+   "predictedAt": "2026-12-26T09:13:01+00:00",
    "version": "shadow-v1.16",
    "tip": null,
    "sha": "f19883ef6a8e9921",
@@ -549,7 +553,8 @@
     "MIN",
     "WPG"
    ],
-   "verdikt": "Bez sázky na vítěze. Výhoda proti sázkovkám nestačí.",
+   "verdikt": null,
+   "rozborZamceny": true,
    "tipDrive": null
   },
   {
@@ -558,16 +563,16 @@
    "start": "2026-12-27T00:00:00Z",
    "home": "MTL",
    "away": "TOR",
-   "predictedAt": "2026-12-26T08:12:52+00:00",
+   "predictedAt": "2026-12-26T09:13:01+00:00",
    "version": "shadow-v1.16",
    "tip": null,
    "sha": "cfb132fe11a7872e",
    "homeShort": "Montréal",
    "awayShort": "Toronto",
    "pHome": 0.6346,
-   "marketPHome": 0.6309,
-   "decHome": 1.521,
-   "decAway": 2.6,
+   "marketPHome": 0.6225,
+   "decHome": 1.541,
+   "decAway": 2.54,
    "homeScore": null,
    "awayScore": null,
    "homeWin": null,
@@ -655,7 +660,8 @@
     "MTL",
     "TOR"
    ],
-   "verdikt": "Bez sázky na vítěze. Výhoda proti sázkovkám nestačí.",
+   "verdikt": null,
+   "rozborZamceny": true,
    "tipDrive": null
   },
   {
@@ -664,7 +670,7 @@
    "start": "2026-12-27T00:00:00Z",
    "home": "NSH",
    "away": "DET",
-   "predictedAt": "2026-12-26T08:12:52+00:00",
+   "predictedAt": "2026-12-26T09:13:01+00:00",
    "version": "shadow-v1.16",
    "tip": null,
    "sha": "9ceb59e6dc10d8cb",
@@ -761,7 +767,8 @@
     "DET",
     "NSH"
    ],
-   "verdikt": "Bez sázky na vítěze. Výhoda proti sázkovkám nestačí.",
+   "verdikt": null,
+   "rozborZamceny": true,
    "tipDrive": null
   },
   {
@@ -770,7 +777,7 @@
    "start": "2026-12-27T01:00:00Z",
    "home": "WSH",
    "away": "CBJ",
-   "predictedAt": "2026-12-26T08:12:52+00:00",
+   "predictedAt": "2026-12-26T09:13:01+00:00",
    "version": "shadow-v1.16",
    "tip": null,
    "sha": "ea997aaf9d3ae434",
@@ -867,7 +874,8 @@
     "CBJ",
     "WSH"
    ],
-   "verdikt": "Bez sázky na vítěze. Výhoda proti sázkovkám nestačí.",
+   "verdikt": null,
+   "rozborZamceny": true,
    "tipDrive": null
   },
   {
@@ -876,7 +884,7 @@
    "start": "2026-12-27T03:00:00Z",
    "home": "CGY",
    "away": "VAN",
-   "predictedAt": "2026-12-26T08:12:52+00:00",
+   "predictedAt": "2026-12-26T09:13:01+00:00",
    "version": "shadow-v1.16",
    "tip": null,
    "sha": "a30460c2ef7cfb71",
@@ -982,7 +990,8 @@
     "CGY",
     "VAN"
    ],
-   "verdikt": "Bez sázky na vítěze. Výhoda proti sázkovkám nestačí.",
+   "verdikt": null,
+   "rozborZamceny": true,
    "tipDrive": null
   },
   {
@@ -991,7 +1000,7 @@
    "start": "2026-12-27T03:00:00Z",
    "home": "LAK",
    "away": "UTA",
-   "predictedAt": "2026-12-26T07:12:35+00:00",
+   "predictedAt": "2026-12-26T09:13:01+00:00",
    "version": "shadow-v1.16",
    "tip": null,
    "sha": "82f9aa7896f555dd",
@@ -1094,7 +1103,8 @@
     "LAK",
     "UTA"
    ],
-   "verdikt": "Bez sázky na vítěze. Výhoda proti sázkovkám nestačí.",
+   "verdikt": null,
+   "rozborZamceny": true,
    "tipDrive": null
   },
   {
@@ -1103,7 +1113,7 @@
    "start": "2026-12-27T03:00:00Z",
    "home": "SJS",
    "away": "VGK",
-   "predictedAt": "2026-12-26T08:12:52+00:00",
+   "predictedAt": "2026-12-26T09:13:01+00:00",
    "version": "shadow-v1.16",
    "tip": "home",
    "sha": "8e9b6a7922c303f1",
@@ -1206,6 +1216,7 @@
     "VGK"
    ],
    "verdikt": "Vsadit na San Jose, ale jen při kurzu 2,29 a vyšším. Nejlíp až po potvrzení brankáře.",
+   "rozborZamceny": false,
    "tipDrive": null
   },
   {
@@ -1276,7 +1287,8 @@
     "CHI",
     "PHI"
    ],
-   "verdikt": "Bez sázky na vítěze. Výhoda proti sázkovkám nestačí.",
+   "verdikt": null,
+   "rozborZamceny": true,
    "tipDrive": null
   },
   {
@@ -1347,7 +1359,8 @@
     "NYR",
     "STL"
    ],
-   "verdikt": "Bez sázky na vítěze. Výhoda proti sázkovkám nestačí.",
+   "verdikt": null,
+   "rozborZamceny": true,
    "tipDrive": null
   },
   {
@@ -1418,7 +1431,8 @@
     "CBJ",
     "EDM"
    ],
-   "verdikt": "Bez sázky na vítěze. Výhoda proti sázkovkám nestačí.",
+   "verdikt": null,
+   "rozborZamceny": true,
    "tipDrive": null
   },
   {
@@ -1489,7 +1503,8 @@
     "DAL",
     "MTL"
    ],
-   "verdikt": "Bez sázky na vítěze. Výhoda proti sázkovkám nestačí.",
+   "verdikt": null,
+   "rozborZamceny": true,
    "tipDrive": null
   },
   {
@@ -1569,7 +1584,8 @@
     "BOS",
     "NJD"
    ],
-   "verdikt": "Bez sázky na vítěze. Výhoda proti sázkovkám nestačí.",
+   "verdikt": null,
+   "rozborZamceny": true,
    "tipDrive": null
   },
   {
@@ -1645,7 +1661,8 @@
     "NYI",
     "OTT"
    ],
-   "verdikt": "Bez sázky na vítěze. Výhoda proti sázkovkám nestačí.",
+   "verdikt": null,
+   "rozborZamceny": true,
    "tipDrive": null
   },
   {
@@ -1716,7 +1733,8 @@
     "ANA",
     "COL"
    ],
-   "verdikt": "Bez sázky na vítěze. Výhoda proti sázkovkám nestačí.",
+   "verdikt": null,
+   "rozborZamceny": true,
    "tipDrive": null
   }
  ],
@@ -1780,6 +1798,7 @@
     "gkAlt": {},
     "gkNepotvrzen": [],
     "verdikt": null,
+    "rozborZamceny": false,
     "tipDrive": "MTL"
    },
    {
@@ -1839,6 +1858,7 @@
     "gkAlt": {},
     "gkNepotvrzen": [],
     "verdikt": null,
+    "rozborZamceny": false,
     "tipDrive": null
    },
    {
@@ -1911,6 +1931,7 @@
     "gkAlt": {},
     "gkNepotvrzen": [],
     "verdikt": null,
+    "rozborZamceny": false,
     "tipDrive": null
    },
    {
@@ -1970,6 +1991,7 @@
     "gkAlt": {},
     "gkNepotvrzen": [],
     "verdikt": null,
+    "rozborZamceny": false,
     "tipDrive": null
    },
    {
@@ -2029,6 +2051,7 @@
     "gkAlt": {},
     "gkNepotvrzen": [],
     "verdikt": null,
+    "rozborZamceny": false,
     "tipDrive": null
    },
    {
@@ -2088,6 +2111,7 @@
     "gkAlt": {},
     "gkNepotvrzen": [],
     "verdikt": null,
+    "rozborZamceny": false,
     "tipDrive": null
    },
    {
@@ -2152,6 +2176,7 @@
     "gkAlt": {},
     "gkNepotvrzen": [],
     "verdikt": null,
+    "rozborZamceny": false,
     "tipDrive": null
    },
    {
@@ -2211,6 +2236,7 @@
     "gkAlt": {},
     "gkNepotvrzen": [],
     "verdikt": null,
+    "rozborZamceny": false,
     "tipDrive": null
    },
    {
@@ -2270,6 +2296,7 @@
     "gkAlt": {},
     "gkNepotvrzen": [],
     "verdikt": null,
+    "rozborZamceny": false,
     "tipDrive": null
    },
    {
@@ -2334,6 +2361,7 @@
     "gkAlt": {},
     "gkNepotvrzen": [],
     "verdikt": null,
+    "rozborZamceny": false,
     "tipDrive": "ANA"
    },
    {
@@ -2393,6 +2421,7 @@
     "gkAlt": {},
     "gkNepotvrzen": [],
     "verdikt": null,
+    "rozborZamceny": false,
     "tipDrive": null
    }
   ],

@@ -4,7 +4,8 @@
 // Data: /data/dnes.json (generátor), účet a kredity: /api/*.php (server-v0.3).
 // Všechna data se vkládají přes textContent, nikdy jako HTML.
 'use strict';
-const VERZE = 'app-v2.24';   // app-v2.24: nabídka Celý BANGER za 149 Kč místo jen Kdo dá gól (Lukáš 25. 12. 20:30)
+const VERZE = 'app-v2.25';   // app-v2.25: zamčené tipy kromě Tipu dne, hlídání brankářů jen v předplatném
+//   // app-v2.24: nabídka Celý BANGER za 149 Kč místo jen Kdo dá gól (Lukáš 25. 12. 20:30)
 // app-v2.23: góly proti čáře sázkovky
 // app-v2.22:   // app-v2.22: oprava service workeru (stránka vždy čerstvá)
 // app-v2.21:   // app-v2.21: jen nová verze souborů, aby prohlížeče načetly opravu přihlášení (nahled-v1.2, 24. 12.) / app-v2.20: volné místo první obrazovky doplní odkazy na web (plocha2.js, Lukáš 24. 12.) / app-v2.19: „Kurz na vítěze do rozhodnutí“ (Petr 18. 12. 22:31)
@@ -592,7 +593,8 @@ async function hlidej(z, b) {
   b.disabled = true;
   const r = await api('watch.php', { slug: z.slug, on });
   b.disabled = false;
-  if (!r.ok) { b.textContent = r.error === 'already_confirmed' ? 'Brankáři už jsou potvrzení' : r.error === 'too_many' ? 'Hlídáš už 20 zápasů' : chyba(r); return; }
+  if (!r.ok) { if (r.error === 'premium_required') { prepni('ucet'); return; }   // app-v2.25: hlídání brankářů jen v předplatném
+    b.textContent = r.error === 'already_confirmed' ? 'Brankáři už jsou potvrzení' : r.error === 'too_many' ? 'Hlídáš už 20 zápasů' : chyba(r); return; }
   st.ja.hlidam = r.hlidam || []; kresli();
 }
 

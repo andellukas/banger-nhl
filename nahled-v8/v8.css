@@ -804,3 +804,17 @@ img.petr-f.velka{width:96px;height:96px}
 .kroky.boti .kr.k1{grid-template-columns:32px 1fr}
 .boti .db-a{width:32px;height:32px;margin-top:0}
 @media (max-height:600px){.zive.hk .spark{height:72px}}   /* v8-16.9: Výsledky – hlavní karta s grafem se vejde i na nízký telefon (zámek 360×560) */
+.tipz.zk svg{width:10px;height:12px;vertical-align:-1px;margin-left:2px}
+/* v8-17.0: Ceník */
+.plan{padding:20px 16px}
+.plan+.plan,.pl-2 .plan+.plan{margin-top:12px}
+.pl-2{margin-top:12px}
+.pl-c{display:flex;align-items:baseline;gap:8px;margin-top:8px}
+.pl-c b{font-size:28px;font-weight:700}
+.pl-c small{color:var(--s);font-size:13px}
+.pl-l{list-style:none;margin-top:12px}
+.pl-l li{display:grid;grid-template-columns:20px 1fr;gap:8px;padding:6px 0;font-size:15px;line-height:1.4}
+.pl-ok{color:var(--t);font-weight:700}
+.plan .akce,.plan .odk{margin-top:12px}
+.cen-o{display:inline-block;padding:12px 0;margin:-12px 0;color:inherit;text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(255,255,255,.35)}
+@media (min-width:720px){.pl-2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.pl-2 .plan+.plan{margin-top:0}}
