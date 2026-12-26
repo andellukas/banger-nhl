@@ -202,10 +202,16 @@ def nahrada(url):
         d = _tyden(m2.group(1))
     elif "/v1/standings/now" in url:
         d = _cti(TABULKA)
+        if not d:   # záloha tabulky z mezipaměti modelu ({tým: gp, gf, ga})
+            try:
+                c = json.loads((ROOT / ".state" / "cache" / "standings.json").read_text(encoding="utf-8"))
+                d = {"standings": [{"teamAbbrev": {"default": k}, "gamesPlayed": v["gp"], "goalFor": v["gf"], "goalAgainst": v["ga"]} for k, v in c.items()]}
+            except (OSError, ValueError, KeyError, AttributeError):
+                d = None
     else:
         m = re.search(r"/v1/club-schedule-season/([A-Z]{3})/now", url)
         d = _rozpis_tymu(m.group(1)) if m else None
-    if d and (d.get("games") or d.get("standings")):
+    if d and (d.get("games") or d.get("standings") or ("games" in d and (m or m2) and _vse())):   # den bez zápasů je taky platná odpověď
         POUZITO.append(url)
         print(f"ZÁLOHA: NHL neodpovídá, data pro {url.split('/v1/')[-1]} jsou z uloženého rozpisu a ESPN ({VERZE})")
         return d
