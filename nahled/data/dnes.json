@@ -1,13 +1,13 @@
 {
  "model": "CORE 4.3 SE v2.5",
- "vytvoreno": "2026-12-26T04:57:38Z",
+ "vytvoreno": "2026-12-26T05:13:07Z",
  "tipDne": 2026020611,
  "tipyZamcene": false,
  "tipDneDruh": "model",
  "tipDneTym": "SJS",
  "tipDneOd": 2.29,
  "tipDneKurz": 2.4,
- "aktualizace": "2026-12-26T04:26:32Z",
+ "aktualizace": "2026-12-26T05:12:07Z",
  "zapasy": [
   {
    "gameId": 2026020601,
@@ -15,10 +15,10 @@
    "start": "2026-12-26T23:00:00Z",
    "home": "FLA",
    "away": "TBL",
-   "predictedAt": "2026-12-26T04:26:32+00:00",
+   "predictedAt": "2026-12-26T05:12:07+00:00",
    "version": "shadow-v1.16",
    "tip": null,
-   "sha": "0f88263700922251",
+   "sha": "bb35b6889323c271",
    "homeShort": "Florida",
    "awayShort": "Tampa Bay",
    "pHome": 0.5743,
@@ -52,7 +52,7 @@
    "brankari": {
     "FLA": {
      "jmeno": "Jacob Markstrom",
-     "stav": "posledni zapas",
+     "stav": "projected",
      "cech": null
     },
     "TBL": {
@@ -121,13 +121,13 @@
    "start": "2026-12-27T00:00:00Z",
    "home": "BOS",
    "away": "NYI",
-   "predictedAt": "2026-12-26T04:26:32+00:00",
+   "predictedAt": "2026-12-26T05:12:07+00:00",
    "version": "shadow-v1.16",
    "tip": null,
-   "sha": "b33fb5711332f23c",
+   "sha": "30121a3459500836",
    "homeShort": "Boston",
    "awayShort": "NY Islanders",
-   "pHome": 0.5148,
+   "pHome": 0.5085,
    "marketPHome": 0.5325,
    "decHome": 1.8,
    "decAway": 2.05,
@@ -151,8 +151,8 @@
    "kdy": "v noci na neděli 1:00",
    "fav": "BOS",
    "favShort": "Boston",
-   "favP": 0.5148,
-   "vyplatiOd": 1.95,
+   "favP": 0.5085,
+   "vyplatiOd": 1.97,
    "edge": null,
    "cesi": [
     {
@@ -171,12 +171,12 @@
    "brankari": {
     "BOS": {
      "jmeno": "Jeremy Swayman",
-     "stav": "posledni zapas",
+     "stav": "projected",
      "cech": null
     },
     "NYI": {
-     "jmeno": "Semyon Varlamov",
-     "stav": "posledni zapas",
+     "jmeno": "Ilya Sorokin",
+     "stav": "projected",
      "cech": null
     }
    },
@@ -220,11 +220,11 @@
    "gkAlt": {
     "BOS": [
      "DiPietro",
-     0.509
+     0.5027
     ],
     "NYI": [
-     "Sorokin",
-     0.4915
+     "Varlamov",
+     0.4852
     ]
    },
    "gkNepotvrzen": [
@@ -240,10 +240,10 @@
    "start": "2026-12-27T00:00:00Z",
    "home": "BUF",
    "away": "NJD",
-   "predictedAt": "2026-12-26T04:26:32+00:00",
+   "predictedAt": "2026-12-26T05:12:07+00:00",
    "version": "shadow-v1.16",
    "tip": null,
-   "sha": "9d002f5c97d49f98",
+   "sha": "069c6644b491c3f7",
    "homeShort": "Buffalo",
    "awayShort": "New Jersey",
    "pHome": 0.4442,
@@ -282,7 +282,7 @@
     },
     "NJD": {
      "jmeno": "Connor Hellebuyck",
-     "stav": "posledni zapas",
+     "stav": "projected",
      "cech": null
     }
    },
@@ -452,10 +452,10 @@
    "start": "2026-12-27T00:00:00Z",
    "home": "MIN",
    "away": "WPG",
-   "predictedAt": "2026-12-26T04:26:32+00:00",
+   "predictedAt": "2026-12-26T05:12:07+00:00",
    "version": "shadow-v1.16",
    "tip": null,
-   "sha": "1980957ef989825c",
+   "sha": "5c3ea311e15f7da4",
    "homeShort": "Minnesota",
    "awayShort": "Winnipeg",
    "pHome": 0.6817,
@@ -489,12 +489,12 @@
    "brankari": {
     "MIN": {
      "jmeno": "Jesper Wallstedt",
-     "stav": "posledni zapas",
+     "stav": "projected",
      "cech": null
     },
     "WPG": {
      "jmeno": "Stuart Skinner",
-     "stav": "posledni zapas",
+     "stav": "projected",
      "cech": null
     }
    },
@@ -558,10 +558,10 @@
    "start": "2026-12-27T00:00:00Z",
    "home": "MTL",
    "away": "TOR",
-   "predictedAt": "2026-12-26T04:26:32+00:00",
+   "predictedAt": "2026-12-26T05:12:07+00:00",
    "version": "shadow-v1.16",
    "tip": null,
-   "sha": "a736afcab985af3a",
+   "sha": "671fbbe1f9d4fa4d",
    "homeShort": "Montréal",
    "awayShort": "Toronto",
    "pHome": 0.6346,
@@ -595,7 +595,7 @@
    "brankari": {
     "MTL": {
      "jmeno": "Jacob Fowler",
-     "stav": "posledni zapas",
+     "stav": "projected",
      "cech": null
     },
     "TOR": {
@@ -664,10 +664,10 @@
    "start": "2026-12-27T00:00:00Z",
    "home": "NSH",
    "away": "DET",
-   "predictedAt": "2026-12-26T04:26:32+00:00",
+   "predictedAt": "2026-12-26T05:12:07+00:00",
    "version": "shadow-v1.16",
    "tip": null,
-   "sha": "97b9671e25308751",
+   "sha": "181698cd5cab7429",
    "homeShort": "Nashville",
    "awayShort": "Detroit",
    "pHome": 0.5702,
@@ -701,12 +701,12 @@
    "brankari": {
     "NSH": {
      "jmeno": "Juuse Saros",
-     "stav": "posledni zapas",
+     "stav": "projected",
      "cech": null
     },
     "DET": {
      "jmeno": "Michal Postava",
-     "stav": "posledni zapas",
+     "stav": "projected",
      "cech": null
     }
    },
@@ -770,10 +770,10 @@
    "start": "2026-12-27T01:00:00Z",
    "home": "WSH",
    "away": "CBJ",
-   "predictedAt": "2026-12-26T04:26:32+00:00",
+   "predictedAt": "2026-12-26T05:12:07+00:00",
    "version": "shadow-v1.16",
    "tip": null,
-   "sha": "2c0ea6d9a3a66a23",
+   "sha": "ad06fa0a361686a2",
    "homeShort": "Washington",
    "awayShort": "Columbus",
    "pHome": 0.6594,
@@ -807,12 +807,12 @@
    "brankari": {
     "WSH": {
      "jmeno": "Logan Thompson",
-     "stav": "posledni zapas",
+     "stav": "projected",
      "cech": null
     },
     "CBJ": {
      "jmeno": "Jet Greaves",
-     "stav": "posledni zapas",
+     "stav": "projected",
      "cech": null
     }
    },
@@ -876,10 +876,10 @@
    "start": "2026-12-27T03:00:00Z",
    "home": "CGY",
    "away": "VAN",
-   "predictedAt": "2026-12-26T04:26:32+00:00",
+   "predictedAt": "2026-12-26T05:12:07+00:00",
    "version": "shadow-v1.16",
    "tip": null,
-   "sha": "abd8f8e792ff8f54",
+   "sha": "2d7069d5d9642623",
    "homeShort": "Calgary",
    "awayShort": "Vancouver",
    "pHome": 0.6428,
@@ -922,12 +922,12 @@
    "brankari": {
     "CGY": {
      "jmeno": "Dustin Wolf",
-     "stav": "posledni zapas",
+     "stav": "projected",
      "cech": null
     },
     "VAN": {
      "jmeno": "Leevi Meriläinen",
-     "stav": "posledni zapas",
+     "stav": "projected",
      "cech": null
     }
    },
@@ -991,10 +991,10 @@
    "start": "2026-12-27T03:00:00Z",
    "home": "LAK",
    "away": "UTA",
-   "predictedAt": "2026-12-26T04:26:32+00:00",
+   "predictedAt": "2026-12-26T05:12:07+00:00",
    "version": "shadow-v1.16",
    "tip": null,
-   "sha": "66629d88ba8d5a11",
+   "sha": "82f9aa7896f555dd",
    "homeShort": "Los Angeles",
    "awayShort": "Utah",
    "pHome": 0.4624,
@@ -1034,12 +1034,12 @@
    "brankari": {
     "LAK": {
      "jmeno": "Anton Forsberg",
-     "stav": "posledni zapas",
+     "stav": "projected",
      "cech": null
     },
     "UTA": {
      "jmeno": "Karel Vejmelka",
-     "stav": "posledni zapas",
+     "stav": "projected",
      "cech": "Vejmelka"
     }
    },
@@ -1103,10 +1103,10 @@
    "start": "2026-12-27T03:00:00Z",
    "home": "SJS",
    "away": "VGK",
-   "predictedAt": "2026-12-26T04:26:32+00:00",
+   "predictedAt": "2026-12-26T05:12:07+00:00",
    "version": "shadow-v1.16",
    "tip": "home",
-   "sha": "8d58766c1f96c756",
+   "sha": "0a833e8a18d100de",
    "homeShort": "San Jose",
    "awayShort": "Vegas",
    "pHome": 0.4381,
@@ -1150,7 +1150,7 @@
     },
     "VGK": {
      "jmeno": "Carter Hart",
-     "stav": "posledni zapas",
+     "stav": "projected",
      "cech": null
     }
    },
