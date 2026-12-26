@@ -4,7 +4,8 @@
 // Data: /data/dnes.json (generátor), účet a kredity: /api/*.php (server-v0.3).
 // Všechna data se vkládají přes textContent, nikdy jako HTML.
 'use strict';
-const VERZE = 'app-v2.25';   // app-v2.25: zamčené tipy kromě Tipu dne, hlídání brankářů jen v předplatném
+const VERZE = 'app-v2.26';   // app-v2.26: tlačítko Vstoupit do klubu VIP
+//   // app-v2.25: zamčené tipy kromě Tipu dne, hlídání brankářů jen v předplatném
 //   // app-v2.24: nabídka Celý BANGER za 149 Kč místo jen Kdo dá gól (Lukáš 25. 12. 20:30)
 // app-v2.23: góly proti čáře sázkovky
 // app-v2.22:   // app-v2.22: oprava service workeru (stránka vždy čerstvá)
@@ -654,7 +655,11 @@ function vipBlok() {
   d.appendChild(el('b', '', 'BANGER VIP do ' + new Date(st.ja.vip_until.replace(' ', 'T')).toLocaleDateString('cs-CZ')));
   const b = el('button', 'btn-line', st.ja.vip_telegram ? 'Otevřít VIP kanál' : 'Vstoupit do VIP kanálu'); b.type = 'button';
   b.addEventListener('click', async () => { const r = await api('vip-pozvanka.php', {}); if (r.ok && r.url) location.href = r.url; else b.textContent = 'Zkus to prosím za chvíli'; });
-  d.appendChild(b); $('#prihlasen').prepend(d);
+  d.appendChild(b);
+  // app-v2.26: druhý Telegram – klub (skupina 100 členů, Klub proti robotům); tlačítko jen když server klub nabízí
+  const k = el('button', 'btn-line', 'Vstoupit do klubu VIP'); k.type = 'button'; k.hidden = true;
+  api('vip-pozvanka.php', {}).then((r) => { if (r && r.ok && r.klub_url) { k.hidden = false; k.onclick = () => { location.href = r.klub_url; }; } });
+  d.appendChild(k); $('#prihlasen').prepend(d);
 }
 
 function nastavNabidku() {
