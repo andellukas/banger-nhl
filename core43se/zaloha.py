@@ -16,7 +16,7 @@ import urllib.request
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-VERZE = "zaloha-v1.0"
+VERZE = "zaloha-v1.2"   # v1.2: i sezónní rozpisy týmů z mezipaměti modelu
 ROOT = Path(__file__).resolve().parent.parent
 MISTA = [ROOT / "data" / "core43se", ROOT / "data" / "shadow"]   # live-data i shadow-data – obojí se ukládá do gitu
 ROZPIS, TABULKA = "rozpis_nhl.json", "tabulka_nhl.json"
@@ -126,8 +126,21 @@ def _doplnit_skore(g, e):
 
 
 # ------------------------------------------------------------------ náhradní odpovědi
+def _vse():
+    """Rozpis + celé sezónní rozpisy týmů z mezipaměti modelu (.state/cache/schedule_*.json) – ty už tam jsou."""
+    r = dict((_cti(ROZPIS) or {}).get("zapasy", {}))
+    for f in sorted((ROOT / ".state" / "cache").glob("schedule_*.json")):
+        try:
+            for g in json.loads(f.read_text(encoding="utf-8")):
+                if g.get("id") and str(g["id"]) not in r and g.get("homeTeam", {}).get("abbrev"):
+                    r[str(g["id"])] = _zapas(g)
+        except (OSError, ValueError, KeyError, TypeError):
+            continue
+    return r
+
+
 def _score(den):
-    r = (_cti(ROZPIS) or {}).get("zapasy", {})
+    r = _vse()
     hry = [g for g in r.values() if g.get("gameDate") == den]
     try:
         esp = _espn_den(den)
@@ -144,14 +157,14 @@ def _score(den):
 
 
 def _rozpis_tymu(tym):
-    r = (_cti(ROZPIS) or {}).get("zapasy", {})
+    r = _vse()
     hry = [g for g in r.values() if tym in (g["homeTeam"]["abbrev"], g["awayTeam"]["abbrev"])]
     return {"games": sorted(hry, key=lambda g: g.get("startTimeUTC") or ""), "zaloha": VERZE}
 
 
 def _tyden(den):   # /v1/schedule/{den}: týden od daného dne jako gameWeek
     d0 = datetime.fromisoformat(den).date()
-    r = (_cti(ROZPIS) or {}).get("zapasy", {})
+    r = _vse()
     tyden = []
     for i in range(7):
         dd = (d0 + timedelta(days=i)).isoformat()
