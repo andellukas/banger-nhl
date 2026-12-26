@@ -131,9 +131,9 @@ gameId,gameDate,start,home,away,predictedAt,version,tip,sha,homeShort,awayShort,
 2026020608,2026-12-26,2026-12-27T00:00:00Z,MIN,WPG,2026-12-26T21:20:50+00:00,shadow-v1.16,,9aba1098d6368995,Minnesota,Winnipeg,0.7397,0.6575,1.459,2.8,,,,,,,,,,,,/zapas/2026-12-26-winnipeg-minnesota.html
 2026020604,2026-12-26,2026-12-27T00:00:00Z,MTL,TOR,2026-12-26T21:20:50+00:00,shadow-v1.16,,5a5b4e47e2a96bc9,Montréal,Toronto,0.6355,0.5721,1.676,2.24,,,,,,,,,,,,/zapas/2026-12-26-toronto-montreal.html
 2026020607,2026-12-26,2026-12-27T00:00:00Z,NSH,DET,2026-12-26T21:20:50+00:00,shadow-v1.16,,b198c5097829b857,Nashville,Detroit,0.5702,0.5514,1.741,2.14,,,,,,,,,,,,/zapas/2026-12-26-detroit-nashville.html
-2026020605,2026-12-26,2026-12-27T01:00:00Z,WSH,CBJ,2026-12-26T21:20:50+00:00,shadow-v1.16,,a6d11b10f60a57f4,Washington,Columbus,0.6784,0.6309,1.521,2.6,,,,,,,,,,,,/zapas/2026-12-26-columbus-washington.html
+2026020605,2026-12-26,2026-12-27T01:00:00Z,WSH,CBJ,2026-12-26T21:36:02+00:00,shadow-v1.16,,a6d11b10f60a57f4,Washington,Columbus,0.6784,0.6225,1.541,2.54,,,,,,,,,,,,/zapas/2026-12-26-columbus-washington.html
 2026020609,2026-12-26,2026-12-27T03:00:00Z,CGY,VAN,2026-12-26T21:20:50+00:00,shadow-v1.16,,ecbe161d7c7a176b,Calgary,Vancouver,0.6428,0.6164,1.556,2.5,,,,,,,,,,,,/zapas/2026-12-26-vancouver-calgary.html
-2026020610,2026-12-26,2026-12-27T03:00:00Z,LAK,UTA,2026-12-26T21:20:50+00:00,shadow-v1.16,,635235db73010883,Los Angeles,Utah,0.4624,0.4573,2.1,1.769,,,,,,,,,,,,/zapas/2026-12-26-utah-los-angeles.html
+2026020610,2026-12-26,2026-12-27T03:00:00Z,LAK,UTA,2026-12-26T21:36:02+00:00,shadow-v1.16,,32af14be1f1bbede,Los Angeles,Utah,0.473,0.4573,2.1,1.769,,,,,,,,,,,,/zapas/2026-12-26-utah-los-angeles.html
 2026020611,2026-12-26,2026-12-27T03:00:00Z,SJS,VGK,2026-12-26T21:20:50+00:00,shadow-v1.16,,e45e6a0ed3522292,San Jose,Vegas,0.4432,0.4004,2.4,1.602,,,,,,,,,,,,/zapas/2026-12-26-vegas-san-jose.html
 2026020612,2026-12-27,2026-12-27T20:00:00Z,CHI,PHI,2026-12-26T21:20:50+00:00,shadow-v1.16,,783092b9cd8f178f,Chicago,Philadelphia,0.394,0.417,2.3,1.645,,,,,,,,,,,,/zapas/2026-12-27-philadelphia-chicago.html
 2026020614,2026-12-27,2026-12-27T22:00:00Z,STL,NYR,2026-12-26T21:20:50+00:00,shadow-v1.16,,29eb82e693c1a4c5,St. Louis,NY Rangers,0.5861,0.5427,1.769,2.1,,,,,,,,,,,,/zapas/2026-12-27-ny-rangers-st-louis.html
