@@ -111,7 +111,7 @@
   fetch(url, { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
     if (!d || !d.vitez || !(d.zapasu > 1000)) return;
     var v = d.vitez, g = d.goly || null;
-    var m = { zapasu: tis(d.zapasu), v_zisk: kc(v.zisk), v_fraze: fraze(v.vyslo, v.tipu, true), v_proc: Math.round(v.vyslo / v.tipu * 100) + ' %', strel: tis(Math.floor(d.strel / 1000) * 1000) };
+    var m = { zapasu: tis(d.zapasu), v_zisk: kc(v.zisk), v_fraze: fraze(v.vyslo, v.tipu, true), v_proc: Math.round(v.vyslo / v.tipu * 100) + ' %', strel: tis(Math.floor(d.strel / 1000) * 1000), v_vyslo: tis(v.vyslo), v_tipu: tis(v.tipu) };
     if (g) { m.g_zapasu = tis(g.zapasu); m.g_zisk = kc(g.zisk); m.g_fraze = fraze(g.vyslo, g.tipu); }
     [].forEach.call(document.querySelectorAll('[data-t]'), function (e) { var t = m[e.getAttribute('data-t')]; if (t && e.textContent !== t) e.textContent = t; });
   }).catch(function () {});

@@ -803,3 +803,4 @@ img.petr-f.velka{width:96px;height:96px}
 /* v8-16.5: Proč BANGER – roboti */
 .kroky.boti .kr.k1{grid-template-columns:32px 1fr}
 .boti .db-a{width:32px;height:32px;margin-top:0}
+@media (max-height:600px){.zive.hk .spark{height:72px}}   /* v8-16.9: Výsledky – hlavní karta s grafem se vejde i na nízký telefon (zámek 360×560) */
