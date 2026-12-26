@@ -3,6 +3,7 @@
 # config.php se složí z GitHub Secrets přímo na serveru – klíče nikdy nejsou v repu ani v logu.
 name: BANGER hosting server
 # deploy-v0.6 (24. 12.): token hlídače ze Secrets HLIDAC_TOKEN do config.php.
+# deploy-v0.7 (26. 12.): Telegram VIP a klub ze Secrets TELEGRAM_BOT_TOKEN, TELEGRAM_WEBHOOK_SECRET, TELEGRAM_VIP_CHAT_ID, TELEGRAM_KLUB_CHAT_ID.
 # deploy-v0.5 (24. 12.): i hlídač /data/tools/hlidac.php (mimo web, jen pro Správce úloh WEB4U).
 # deploy-v0.4 (24. 12.): nejdřív zkusí FTP; zablokovaná země → úloha se hned pustí znovu (max 6×).
 on:
@@ -43,6 +44,10 @@ jobs:
           GOPAY_CLIENT_ID: ${{ secrets.GOPAY_CLIENT_ID }}
           GOPAY_CLIENT_SECRET: ${{ secrets.GOPAY_CLIENT_SECRET }}
           HLIDAC_TOKEN: ${{ secrets.HLIDAC_TOKEN }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_WEBHOOK_SECRET: ${{ secrets.TELEGRAM_WEBHOOK_SECRET }}
+          TELEGRAM_VIP_CHAT_ID: ${{ secrets.TELEGRAM_VIP_CHAT_ID }}
+          TELEGRAM_KLUB_CHAT_ID: ${{ secrets.TELEGRAM_KLUB_CHAT_ID }}
         run: |
           umask 077
           python3 - <<'PY'
@@ -58,6 +63,10 @@ jobs:
           for k, e in [("pass", "DB_PASS"), ("ingest_secret", "INGEST_SECRET"), ("api_key", "AI_API_KEY"),
                        ("goid", "GOPAY_GOID"), ("client_id", "GOPAY_CLIENT_ID"), ("client_secret", "GOPAY_CLIENT_SECRET")]:
               put(k, e)
+          # deploy-v0.7 (26. 12.): Telegram VIP – kanál s tipy a klub (skupina); bez Secrets zůstane vypnutý
+          for k, e in [("bot_token", "TELEGRAM_BOT_TOKEN"), ("webhook_secret", "TELEGRAM_WEBHOOK_SECRET"), ("vip_chat_id", "TELEGRAM_VIP_CHAT_ID"), ("klub_chat_id", "TELEGRAM_KLUB_CHAT_ID")]:
+              if os.environ.get(e):
+                  put(k, e)
           if os.environ.get("HLIDAC_TOKEN"):  # deploy-v0.6: hlídač mimo GitHub smí znovu spustit live/shadow
               put("github_token", "HLIDAC_TOKEN")
           s = s.replace("mysql:host=localhost;dbname=banger", "mysql:host=sql24.web4u.cz;dbname=bangerti").replace("'user' => 'banger'", "'user' => 'bangerti'")
