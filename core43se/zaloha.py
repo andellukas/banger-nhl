@@ -166,9 +166,14 @@ def _tyden(den):   # /v1/schedule/{den}: týden od daného dne jako gameWeek
     d0 = datetime.fromisoformat(den).date()
     r = _vse()
     tyden = []
+    dnes = datetime.now(timezone.utc).date().isoformat()
     for i in range(7):
         dd = (d0 + timedelta(days=i)).isoformat()
-        tyden.append({"date": dd, "games": sorted([g for g in r.values() if g.get("gameDate") == dd], key=lambda g: g.get("startTimeUTC") or "")})
+        if dd <= dnes:   # odehrané dny: skóre z ESPN (stejně jako /score)
+            hry = _score(dd)["games"]
+        else:
+            hry = sorted([g for g in r.values() if g.get("gameDate") == dd], key=lambda g: g.get("startTimeUTC") or "")
+        tyden.append({"date": dd, "games": hry})
     return {"gameWeek": tyden, "games": [g for t in tyden for g in t["games"]], "zaloha": VERZE}
 
 
