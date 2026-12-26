@@ -140,5 +140,5 @@ gameId,gameDate,start,home,away,predictedAt,version,tip,sha,homeShort,awayShort,
 2026020613,2026-12-27,2026-12-27T23:00:00Z,CBJ,EDM,2026-12-26T17:31:56+00:00,shadow-v1.16,,c55ee2dc44cd459f,Columbus,Edmonton,0.4065,0.4066,2.36,1.617,,,,,,,,,,,,/zapas/2026-12-27-edmonton-columbus.html
 2026020615,2026-12-27,2026-12-28T00:00:00Z,MTL,DAL,2026-12-26T17:31:56+00:00,shadow-v1.16,,d4cabd5de13947c6,Montréal,Dallas,0.5664,0.4826,1.98,1.847,,,,,,,,,,,,/zapas/2026-12-27-dallas-montreal.html
 2026020616,2026-12-27,2026-12-28T00:00:00Z,NJD,BOS,2026-12-26T17:31:56+00:00,shadow-v1.16,,ac3b76a5edf673a5,New Jersey,Boston,0.6621,0.6447,1.488,2.7,,,,,,,,,,,,/zapas/2026-12-27-boston-new-jersey.html
-2026020617,2026-12-27,2026-12-28T00:00:00Z,NYI,OTT,2026-12-26T17:31:56+00:00,shadow-v1.16,,a79735dbb470996a,NY Islanders,Ottawa,0.4538,0.3962,2.42,1.588,,,,,,,,,,,,/zapas/2026-12-27-ottawa-ny-islanders.html
+2026020617,2026-12-27,2026-12-28T00:00:00Z,NYI,OTT,2026-12-26T17:47:10+00:00,shadow-v1.16,,a79735dbb470996a,NY Islanders,Ottawa,0.4538,0.4066,2.36,1.617,,,,,,,,,,,,/zapas/2026-12-27-ottawa-ny-islanders.html
 2026020618,2026-12-27,2026-12-28T01:00:00Z,ANA,COL,2026-12-26T17:31:56+00:00,shadow-v1.16,,88f66f1b3370369e,Anaheim,Colorado,0.3439,0.4066,2.36,1.617,,,,,,,,,,,,/zapas/2026-12-27-colorado-anaheim.html
