@@ -8,15 +8,22 @@ jobs:
     steps:
       - run: |
           python3 - <<'PY'
-          import json, urllib.request
+          import json, urllib.request, sys
+          sys.path.insert(0, ".")
+          from backtest.pbp import compact, espn_compact, _jmena_nhl
+          from core43se import zaloha as Z
           def j(u): return json.load(urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0"}), timeout=20))
-          s = j("https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/summary?event=401892994")
-          pl = s["plays"]
-          print("ESPN header", json.dumps(s["header"]["competitions"][0]["competitors"][0]["team"])[:200])
-          for p in [x for x in pl if (x.get("type") or {}).get("text") in ("Shot", "Goal", "Missed")][:12]:
-              print("E", p["period"]["number"], p["clock"]["displayValue"], (p.get("team") or {}).get("id"), p.get("coordinate"), p["text"][:60], [k for k in p.keys() if k not in ("participants","text")])
-          n = j("https://api-web.nhle.com/v1/gamecenter/2026020601/play-by-play")
-          print("NHL home", n["homeTeam"]["abbrev"], n["homeTeam"]["id"])
-          for p in [x for x in n["plays"] if x.get("typeDescKey") in ("shot-on-goal", "goal", "missed-shot")][:12]:
-              d = p["details"]; print("N", p["periodDescriptor"]["number"], p["timeInPeriod"], d.get("eventOwnerTeamId"), d.get("xCoord"), d.get("yCoord"), d.get("shotType"), p.get("situationCode"), p.get("homeTeamDefendingSide"))
+          ok = bad = 0
+          for gid, den in ((2026020601, "2026-12-26"), (2026020602, "2026-12-26"), (2026020605, "2026-12-26")):
+              n = compact(j(f"https://api-web.nhle.com/v1/gamecenter/{gid}/play-by-play"))
+              m = Z._espn_den(den)[(n["home"], n["away"])]
+              e = espn_compact(j(f"https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/summary?event={m['espn_id']}"), gid, n["home"], n["away"], {})
+              sn, se = n["shots"], e["shots"]
+              klic = lambda s: (s["per"], s["t"])
+              dn = {klic(s): s for s in sn}
+              shoda = [(dn[klic(s)], s) for s in se if klic(s) in dn]
+              stejna = sum(1 for a, b in shoda if abs(a["dist"] - b["dist"]) < 0.6 and a["goal"] == b["goal"] and a["type"] == b["type"])
+              print(f"{gid} {n['away']}-{n['home']}: NHL {len(sn)} střel ({sum(s['goal'] for s in sn)} gólů), ESPN {len(se)} ({sum(s['goal'] for s in se)} gólů), spárováno {len(shoda)}, stejná vzdálenost+typ {stejna}")
+              rozdil = [(a["type"], b["type"]) for a, b in shoda if a["type"] != b["type"]][:5]
+              print("  jiný typ:", rozdil)
           PY

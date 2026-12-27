@@ -138,6 +138,123 @@ def moneypuck_shots(code, ids):
     return {g: _MP[code][g] for g in ids if g in _MP[code]}
 
 
+# --------------------------------------------------------------- záloha ESPN (zaloha-v2.0, 27. 12. 2026)
+# MoneyPuck je jen pro nekomerční použití → záloha střel z ESPN (zdarma). Sonda 27. 12.: souřadnice střel ESPN = NHL
+# (Tampa – Florida, každá střela stejná). Hráče páruje na ID NHL podle jména (nhl_rosters.json).
+ESPN_SUMMARY = "https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/summary?event={}"
+ESPN_TYP = (("slap", "slap"), ("wrist", "wrist"), ("snap", "snap"), ("backhand", "backhand"), ("tip-in", "tip-in"), ("tip in", "tip-in"),
+            ("deflect", "deflected"), ("wrap", "wrap-around"), ("batted", "bat"), ("poke", "poke"), ("between", "between-legs"), ("cradle", "cradle"))
+ESPN_DRUH = {"Shot": "shot-on-goal", "Missed": "missed-shot", "Goal": "goal", "Blocked": "blocked-shot", "Giveaway": "giveaway", "Takeaway": "takeaway"}
+
+
+def _jm(s):
+    import unicodedata
+    s = unicodedata.normalize("NFKD", str(s or "")).encode("ascii", "ignore").decode().lower()
+    return "".join(ch for ch in s if ch.isalpha())
+
+
+def _jmena_nhl():
+    """{normované jméno: ID NHL} ze soupisek (nhl_rosters.json – v repu nebo ze vstupů běhu)."""
+    out = {}
+    for m in (Path(__file__).resolve().parent.parent / "nhl_rosters.json", Path("/tmp/live/nhl_rosters.json")):
+        try:
+            ro = json.loads(m.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+        for t in (ro.get("teams") or {}).values():
+            for jm, pid in (t.get("playerIds") or {}).items():
+                out.setdefault(_jm(jm), int(pid))
+    return out
+
+
+def espn_compact(summary, gid, home, away, jmena=None):
+    """ESPN summary -> stejný tvar jako compact() z play-by-play NHL (střely, brankáři)."""
+    jmena = jmena if jmena is not None else {}
+    comp = ((summary.get("header") or {}).get("competitions") or [{}])[0]
+    tid = {c.get("homeAway"): str((c.get("team") or {}).get("id")) for c in comp.get("competitors", [])}
+    plays = summary.get("plays") or []
+    # směr útoku: v každé třetině pro každý tým podle většiny střel (ESPN nemá homeTeamDefendingSide)
+    smer = {}
+    for p in plays:
+        c, typ = p.get("coordinate") or {}, (p.get("type") or {}).get("text")
+        if typ in ("Shot", "Missed", "Goal") and c.get("x") is not None:
+            k = ((p.get("period") or {}).get("number"), str((p.get("team") or {}).get("id")))
+            smer[k] = smer.get(k, 0) + (1 if c["x"] >= 0 else -1)
+    out, prev, starters = [], None, {}
+    for p in plays:
+        per = (p.get("period") or {}).get("number", 1)
+        if per > 4 and int(str(gid)[4:6] or 2) == 2:   # nájezdy v základní části
+            break
+        typ = ESPN_DRUH.get((p.get("type") or {}).get("text"))
+        tm = str((p.get("team") or {}).get("id"))
+        t = (per - 1) * 1200 + secs((p.get("clock") or {}).get("displayValue", "0:00"))
+        c = p.get("coordinate") or {}
+        if typ in SHOTS and c.get("x") is not None and c.get("y") is not None:
+            is_home = tm == tid.get("home")
+            x, y = float(c["x"]), float(c["y"])
+            attack_right = smer.get((per, tm), 1 if x >= 0 else -1) >= 0
+            net = 89.0 if attack_right else -89.0
+            dx, dy = abs(net - x), abs(y)
+            gap = t - prev["t"] if prev else 99
+            rebound = bool(prev and prev["typ"] in SHOTS | {"blocked-shot"} and prev["team"] == tm and gap <= 3)
+            rush = bool(prev and gap <= 4 and prev["team"] != tm and prev["typ"] in ("giveaway", "takeaway"))
+            sila = ((p.get("strength") or {}).get("text") or "").lower()
+            own, opp = (5, 4) if "power" in sila else (4, 5) if "short" in sila else (5, 5)
+            txt = (p.get("text") or "").lower()
+            druh = next((v for k, v in ESPN_TYP if k in txt), "unknown")
+            ucast = {(u.get("type") or ""): (u.get("athlete") or {}).get("displayName") for u in p.get("participants") or []}
+            gk = jmena.get(_jm(ucast.get("goalie"))) if ucast.get("goalie") else None
+            sh = jmena.get(_jm(ucast.get("shooter") or ucast.get("scorer")))
+            out.append({"t": t, "h": int(is_home), "dist": round(math.hypot(dx, dy), 1), "ang": round(math.degrees(math.atan2(dy, max(dx, 0.1))), 1),
+                        "type": druh, "own": own, "opp": opp, "en": int("empty net" in txt), "reb": int(rebound), "rush": int(rush),
+                        "gap": min(gap, 99), "per": per, "goal": int(typ == "goal"), "gk": gk, "sh": sh,
+                        "rx": round(x if attack_right else -x), "ry": round(y if attack_right else -y)})
+            side_key = "away" if is_home else "home"
+            if gk and side_key not in starters:
+                starters[side_key] = gk
+        if typ:
+            prev = {"t": t, "typ": typ, "team": tm}
+    if not out:
+        return None
+    return {"id": gid, "home": home, "away": away, "shots": out, "starters": starters, "zdroj": "espn"}
+
+
+def espn_shots(code, ids):
+    """Záloha play-by-play: střely odehraných zápasů z ESPN (zdarma). Data zápasu (datum, týmy) z uloženého rozpisu."""
+    import urllib.request
+    try:
+        from core43se import zaloha as Z
+    except Exception:   # noqa: BLE001
+        return {}
+    rozpis = (Z._cti(Z.ROZPIS) or {}).get("zapasy", {})
+    jmena, out, dny = _jmena_nhl(), {}, {}
+    for gid in ids:
+        g = rozpis.get(str(gid))
+        if g:
+            dny.setdefault(g.get("gameDate"), []).append(g)
+    for den, hry in dny.items():
+        try:
+            mapa = Z._espn_den(den)
+        except Exception as err:   # noqa: BLE001
+            print(f"ZÁLOHA ESPN {den}: {type(err).__name__}")
+            continue
+        for g in hry:
+            h, a = g["homeTeam"]["abbrev"], g["awayTeam"]["abbrev"]
+            e = mapa.get((h, a)) or {}
+            if not e.get("espn_id"):
+                continue
+            try:
+                req = urllib.request.Request(ESPN_SUMMARY.format(e["espn_id"]), headers=Z.UA)
+                with urllib.request.urlopen(req, timeout=30) as r:
+                    c = espn_compact(json.load(r), int(g["id"]), h, a, jmena)
+                if c:
+                    out[int(g["id"])] = c
+            except Exception as err:   # noqa: BLE001
+                print(f"ZÁLOHA ESPN {g['id']}: {type(err).__name__}")
+    print(f"ZÁLOHA ESPN {code}: {len(out)} zápasů")
+    return out
+
+
 def season_path(code):
     return CACHE / f"shots_{code}.json.gz"
 
@@ -165,9 +282,9 @@ def load_shots(code, game_ids, get_json=E.get_json, workers=6):
             for gid, c in ex.map(one, missing):
                 if c:
                     have[gid] = c
-        # zaloha-v1.3: když NHL play-by-play nedala, odehrané zápasy doplní MoneyPuck (jen když NHL opravdu selhala)
+        # zaloha-v2.0 (27. 12.): když NHL play-by-play nedala, odehrané zápasy doplní ESPN (dřív MoneyPuck – jen nekomerčně)
         if any(g not in have for g in missing) and FAIL["pbp"]:
-            have.update(moneypuck_shots(code, {g for g in missing if g not in have}))
+            have.update(espn_shots(code, {g for g in missing if g not in have}))
         with gzip.open(path, "wt", encoding="utf-8") as f:
             json.dump(have, f)
         print(f"shots {code}: {len(have)} games ({len(missing)} fetched)")
@@ -211,9 +328,9 @@ def load_rosters(code, game_ids, get_json=E.get_json, workers=6):
         with gzip.open(path, "wt", encoding="utf-8") as f:
             json.dump(have, f)
         print(f"rosters {code}: {len(have)} games ({len(missing)} fetched)")
-        # zaloha-v1.3: soupiska ze střelců MoneyPuck – jen do paměti, neukládá se (až NHL zase odpoví, doplní se celá)
+        # zaloha-v2.0: soupiska ze střelců ESPN – jen do paměti, neukládá se (až NHL zase odpoví, doplní se celá)
         if FAIL["roster"] and any(g not in have for g in missing):
-            for gid, c in moneypuck_shots(code, {g for g in missing if g not in have}).items():
+            for gid, c in espn_shots(code, {g for g in missing if g not in have}).items():
                 r = {"h": sorted({s["sh"] for s in c["shots"] if s["h"] and s["sh"]}), "a": sorted({s["sh"] for s in c["shots"] if not s["h"] and s["sh"]})}
                 if r["h"] and r["a"]:
                     have[gid] = r

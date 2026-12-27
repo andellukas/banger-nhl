@@ -16,7 +16,7 @@ import urllib.request
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-VERZE = "zaloha-v1.2"   # v1.2: i sezónní rozpisy týmů z mezipaměti modelu
+VERZE = "zaloha-v2.0"   # v2.0 (27. 12.): záloha střel z ESPN místo MoneyPucku (MoneyPuck jen nekomerčně); v1.2: i sezónní rozpisy týmů z mezipaměti modelu
 ROOT = Path(__file__).resolve().parent.parent
 MISTA = [ROOT / "data" / "core43se", ROOT / "data" / "shadow"]   # live-data i shadow-data – obojí se ukládá do gitu
 ROZPIS, TABULKA = "rozpis_nhl.json", "tabulka_nhl.json"
@@ -110,7 +110,8 @@ def _espn_den(den):
                 return int(c.get("score"))
             except (TypeError, ValueError):
                 return None
-        out[(h, a)] = {"state": stav, "start": ev.get("date"), "home": skore(tymy["home"]), "away": skore(tymy["away"]), "konec": konec}
+        out[(h, a)] = {"state": stav, "start": ev.get("date"), "home": skore(tymy["home"]), "away": skore(tymy["away"]), "konec": konec,
+                       "espn_id": ev.get("id")}   # zaloha-v2.0: pro střely z ESPN
     return out
 
 
