@@ -970,3 +970,9 @@ section.sec.vc-sec.z-vysl::before{display:none}
   box-shadow:inset 0 1px 0 rgba(255,255,255,.07),inset 0 0 0 1px rgba(242,199,94,.16),0 20px 44px -20px rgba(0,0,0,.95)!important}
 .sek-h h2{position:relative}
 .sek-h h2::before{content:"";position:absolute;left:-10px;top:50%;margin-top:-8px;height:16px;width:3px;border-radius:3px;background:#868b92}
+/* app-v2.30 (Lukáš 27. 12.: obrazovky po přihlášení): členství VIP jako zlatá karta, tlačítka do Telegramu přes celou šířku */
+#prihlasen #vipBlok{display:flex;flex-direction:column;gap:10px;padding:16px!important;margin:0 0 12px!important;border-radius:16px!important;border:0!important;
+  background:radial-gradient(120% 90% at 50% -30%,rgba(242,199,94,.13),transparent 60%),linear-gradient(180deg,#1a1e24,#14171c)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.07),inset 0 0 0 1px rgba(242,199,94,.18),0 16px 36px -18px rgba(0,0,0,.9)}
+#prihlasen #vipBlok > b{color:#f2c75e;font-size:15px}
+#vipBlok > button{width:100%;min-height:44px}

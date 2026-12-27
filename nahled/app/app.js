@@ -613,7 +613,8 @@ function ukazCil() {
 async function nactiBaliky() {
   const r = await api('packs.php');
   st.nabidka = r.ok ? r.packs : [];
-  for (const b of st.nabidka.filter((x) => x.unlocked)) {   // Premium: sada se odemkne klepnutím zdarma
+  // app-v2.30 (27. 12.): předplatitel dostane sady (doporučení u každého zápasu, góly) rovnou – dřív až po klepnutí, takže tipy neviděl
+  for (const b of st.nabidka.filter((x) => x.unlocked || (st.ja && st.ja.premium))) {
     if (st.baliky[b.slug]) continue;
     const u = await api('unlock.php', { slug: b.slug });
     if (u.ok) st.baliky[b.slug] = u.pack;
@@ -632,9 +633,13 @@ async function nactiMe() {
     $('#uEmail').textContent = st.ja.email; $('#uKredit').textContent = vecery(st.ja.credits);
     $('#uPremium').textContent = st.ja.premium && st.ja.premium_until ? 'ano, do ' + new Date(st.ja.premium_until.replace(' ', 'T')).toLocaleDateString('cs-CZ') : 'ne';
     $('#zrusit').hidden = !st.ja.premium;
+    // app-v2.30 (Lukáš 27. 12.: obrazovky po registraci): předplatitel nevidí řádek „Střelci a góly zbývají na 0 večerů“ (má je v Premium)
+    // ani ceník s tlačítkem Koupit na to, co už má
+    $('#uKredit').closest('.row').hidden = !!st.ja.premium;
     $('#tipEmail').checked = !!st.ja.tip_dne_email;
     $('#aiCenaText').textContent = st.ja.ai_free_left > 0 ? `Máš ${st.ja.ai_free_left === 1 ? 'první dotaz' : st.ja.ai_free_left + ' dotazy'} zdarma, pak jeden dotaz = 1 kredit.` : 'Jeden dotaz = 1 kredit.';
   }
+  { const c = $('#produkty').closest('section'); if (c) c.hidden = !!(st.ja && st.ja.premium); }   // app-v2.30
   nastavNabidku(); vipBlok(); zkusKoupit();
 }
 

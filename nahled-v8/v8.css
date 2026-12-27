@@ -909,3 +909,22 @@ section.sek[class*=" z-"] .kr-n{color:var(--zc);background:color-mix(in srgb,var
 .z-tipy .karta > a.bz:nth-child(even){background:rgba(124,212,242,.06);box-shadow:0 0 0 100vmax rgba(124,212,242,.06);clip-path:inset(0 -100vmax)}
 @media (min-width:720px){.z-tipy .karta > a.bz:nth-child(even){box-shadow:none;clip-path:none}}
 .z-tipy .bz-h b{color:var(--ice)}
+
+/* v8-19.2 (Lukáš 27. 12. 10:18: „mnoho stránek, na které jsi ani nešáhl“): barvy i tam, kde části nemají nadpis
+   – stránka zápasu: blok tipu zeleně, tip na góly ledově; Ceník: Premium zlatě, VIP fialově; dlouhé seznamy po řádcích jemně střídané */
+main > .karta.blok:has(.kurz){--zc:#32d17a;--zb:rgba(50,209,122,.075);--zln:rgba(50,209,122,.22)}
+main > .karta.blok:has(h3){--zc:#7cd4f2;--zb:rgba(124,212,242,.06);--zln:rgba(124,212,242,.2)}
+.karta.plan-h{--zc:#f2c75e;--zb:rgba(242,199,94,.08);--zln:rgba(242,199,94,.26)}
+.karta.pl-vip{--zc:#b69cff;--zb:rgba(182,156,255,.085);--zln:rgba(182,156,255,.26)}
+main > .karta.blok:has(.kurz) .tip-k > span:first-child,main > .karta.blok:has(h3) .tip-k > span:first-child,
+.karta.plan-h .tip-k > span:first-child,.karta.pl-vip .tip-k > span:first-child{color:var(--zc)}
+@media (max-width:719px){
+  main > .karta.blok:has(.kurz),main > .karta.blok:has(h3),.karta.plan-h,.karta.pl-vip{position:relative;isolation:isolate}
+  main > .karta.blok:has(.kurz)::before,main > .karta.blok:has(h3)::before,.karta.plan-h::before,.karta.pl-vip::before{content:"";position:absolute;z-index:-1;top:-14px;bottom:-14px;left:50%;width:100vw;transform:translateX(-50%);
+    background:linear-gradient(180deg,var(--zb),color-mix(in srgb,var(--zb) 45%,transparent));border-top:1px solid var(--zln)}
+  .karta.plan-h::before,.karta.pl-vip::before,main > .karta.blok:has(.kurz)::before,main > .karta.blok:has(h3)::before{top:-6px}
+  .z-tipy .karta > .rz:nth-child(even),.z-tipy .karta > .tl-r:nth-child(even),.z-tipy .karta > .vr:nth-child(even){background:rgba(255,255,255,.028);box-shadow:0 0 0 100vmax rgba(255,255,255,.028);clip-path:inset(0 -100vmax)}
+}
+@media (min-width:720px){
+  main > .karta.blok:has(.kurz),main > .karta.blok:has(h3),.karta.plan-h,.karta.pl-vip{background:linear-gradient(180deg,var(--zb),transparent 70%),var(--k);box-shadow:inset 0 1px 0 var(--zln),inset 0 0 0 1px rgba(255,255,255,.035),0 12px 32px -16px rgba(0,0,0,.9)}
+}

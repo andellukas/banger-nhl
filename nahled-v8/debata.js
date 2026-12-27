@@ -46,6 +46,21 @@
       });
     });
   }
+  function odemkniDoporuceni(g) {
+    var bloky = document.querySelectorAll('section.karta.blok'), c = null;
+    for (var i = 0; i < bloky.length; i++) if (bloky[i].querySelector('.tip-k .zamek') && bloky[i].querySelector('.akce .btn-z')) { c = bloky[i]; break; }
+    if (!c || !g) return;
+    var tymy = document.querySelectorAll('.tabule .tb-t span'), jm = g.tip === 'home' ? tymy[1] : g.tip === 'away' ? tymy[0] : null;
+    while (c.firstChild) c.removeChild(c.firstChild);
+    var tk = el('p', 'tip-k'); tk.appendChild(el('span', '', 'Doporučení · máš v předplatném')); c.appendChild(tk);
+    if (jm) {
+      c.appendChild(el('h2', '', 'Tip: ' + jm.textContent));
+      c.appendChild(el('p', 'txt', g.vyplatiOd ? 'Vyplatí se od kurzu ' + String(g.vyplatiOd.toFixed(2)).replace('.', ',') + '. Při nižším kurzu nesázej.' : 'Kurz je vyšší, než by měl být.'));
+    } else {
+      c.appendChild(el('h2', '', 'Tady nesázej'));
+      c.appendChild(el('p', 'txt', 'Kurz odpovídá šancím, výhodu tu nevidíme.'));
+    }
+  }
   api('me.php').then(function (ja) {
     if (!ja.ok || !(ja.premium || ja.vip)) return;
     api('packs.php?date=' + encodeURIComponent(k.dataset.den)).then(function (p) {
@@ -53,6 +68,7 @@
       api('unlock.php', { slug: bal.slug }).then(function (u) {
         if (!u.ok || !u.pack) return;
         var g = (u.pack.content || []).filter(function (x) { return String(x.gameId) === k.dataset.gid; })[0];
+        odemkniDoporuceni(g);   // debata-v1.6 (Lukáš 27. 12.: stránky po registraci): předplatitel vidí místo zámku rovnou doporučení
         if (g && g.debata && g.debata.length) { cela(g.debata); if (window.bangerDebata) window.bangerDebata(k); }   // debata-v1.5: celá debata se taky „napíše“ živě
         pruvodce(!!ja.vip);
       });
