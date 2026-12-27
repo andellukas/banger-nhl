@@ -1,13 +1,13 @@
 {
  "model": "CORE 4.3 SE v2.5",
- "vytvoreno": "2026-12-27T16:55:50Z",
+ "vytvoreno": "2026-12-27T17:11:04Z",
  "tipDne": 2026020617,
  "tipyZamcene": false,
  "tipDneDruh": "kurz",
  "tipDneTym": "OTT",
  "tipDneOd": 1.45,
  "tipDneKurz": 1.505,
- "aktualizace": "2026-12-27T16:24:50Z",
+ "aktualizace": "2026-12-27T17:10:24Z",
  "zapasy": [
   {
    "gameId": 2026020612,
@@ -15,7 +15,7 @@
    "start": "2026-12-27T20:00:00Z",
    "home": "CHI",
    "away": "PHI",
-   "predictedAt": "2026-12-27T16:24:50+00:00",
+   "predictedAt": "2026-12-27T17:10:24+00:00",
    "version": "shadow-v1.19",
    "tip": null,
    "sha": "a2378133b62dd793",
@@ -122,7 +122,7 @@
    "start": "2026-12-27T22:00:00Z",
    "home": "STL",
    "away": "NYR",
-   "predictedAt": "2026-12-27T16:24:50+00:00",
+   "predictedAt": "2026-12-27T17:10:24+00:00",
    "version": "shadow-v1.19",
    "tip": null,
    "sha": "9fa78c0e59e945af",
@@ -229,7 +229,7 @@
    "start": "2026-12-27T23:00:00Z",
    "home": "CBJ",
    "away": "EDM",
-   "predictedAt": "2026-12-27T16:24:50+00:00",
+   "predictedAt": "2026-12-27T17:10:24+00:00",
    "version": "shadow-v1.19",
    "tip": null,
    "sha": "a46389897301dcde",
@@ -331,7 +331,7 @@
    "start": "2026-12-28T00:00:00Z",
    "home": "MTL",
    "away": "DAL",
-   "predictedAt": "2026-12-27T16:24:50+00:00",
+   "predictedAt": "2026-12-27T17:10:24+00:00",
    "version": "shadow-v1.19",
    "tip": null,
    "sha": "73ac76aee862e01a",
@@ -444,7 +444,7 @@
    "start": "2026-12-28T00:00:00Z",
    "home": "NJD",
    "away": "BOS",
-   "predictedAt": "2026-12-27T16:24:50+00:00",
+   "predictedAt": "2026-12-27T17:10:24+00:00",
    "version": "shadow-v1.19",
    "tip": null,
    "sha": "67fadb78e98df859",
@@ -560,10 +560,10 @@
    "start": "2026-12-28T00:00:00Z",
    "home": "NYI",
    "away": "OTT",
-   "predictedAt": "2026-12-27T16:24:50+00:00",
+   "predictedAt": "2026-12-27T17:10:24+00:00",
    "version": "shadow-v1.19",
    "tip": null,
-   "sha": "fe82217001aaaf24",
+   "sha": "43f7ccdf6e22975e",
    "homeShort": "NY Islanders",
    "awayShort": "Ottawa",
    "pHome": 0.3068,
@@ -607,7 +607,7 @@
     },
     "OTT": {
      "jmeno": "Linus Ullmark",
-     "stav": "projected",
+     "stav": "confirmed",
      "cech": null
     }
    },
@@ -652,15 +652,10 @@
     "NYI": [
      "Sorokin",
      0.3128
-    ],
-    "OTT": [
-     "Ersson",
-     0.6763
     ]
    },
    "gkNepotvrzen": [
-    "NYI",
-    "OTT"
+    "NYI"
    ],
    "verdikt": "Bez sázky na vítěze. Výhoda proti sázkovkám nestačí.",
    "rozborZamceny": false,
@@ -672,7 +667,7 @@
    "start": "2026-12-28T01:00:00Z",
    "home": "ANA",
    "away": "COL",
-   "predictedAt": "2026-12-27T16:24:50+00:00",
+   "predictedAt": "2026-12-27T17:10:24+00:00",
    "version": "shadow-v1.19",
    "tip": null,
    "sha": "4de116462f713b9c",
