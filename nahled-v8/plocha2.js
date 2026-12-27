@@ -1,4 +1,4 @@
-// BANGER plocha2 v8-21.0 (Výsledky: graf menší, Vyzkoušej celé na první obrazovce; graf roste nejvýš na 120 px) / v8-19.4 (volné místo dostane graf na první obrazovce) / v8-19.3 (bez odebírání výplně při posunu a bez přepočtu při schování lišty prohlížeče) / v8-15.3 (appka: doplnění i do jednoho obalu, uvnitř okrajů) / v8-15.2 (patička celá nebo pod okrajem, doplnění i před patičku) / v8-15.1 (kritik: sloučit s Co dál, žádný osamělý řádek, nenafukovat kartu) / v8-15.0 (Lukáš 24. 12. 0:33: „žádné obří mezery, místo vyplnit něčím užitečným“) – volné místo na první obrazovce
+// BANGER plocha2 v8-23.0 (dlaždice metodiky s nadpisem jeden celek) / v8-21.0 (Výsledky: graf menší, Vyzkoušej celé na první obrazovce; graf roste nejvýš na 120 px) / v8-19.4 (volné místo dostane graf na první obrazovce) / v8-19.3 (bez odebírání výplně při posunu a bez přepočtu při schování lišty prohlížeče) / v8-15.3 (appka: doplnění i do jednoho obalu, uvnitř okrajů) / v8-15.2 (patička celá nebo pod okrajem, doplnění i před patičku) / v8-15.1 (kritik: sloučit s Co dál, žádný osamělý řádek, nenafukovat kartu) / v8-15.0 (Lukáš 24. 12. 0:33: „žádné obří mezery, místo vyplnit něčím užitečným“) – volné místo na první obrazovce
 // nejdřív vyplní řádky „Další na BANGERu“ (šablona #p2-dopln, jen celé řádky, nic na aktuální stránku ani dvakrát), teprve zbytek jde do mezer.
 // v8-11.1 (dřív v8-8.1) / app-v1.67 – jednoplochová první obrazovka (Lukáš 15. 12. 18:17 a 16. 12. 14:51).
 // Na mobilu první obrazovka končí celým prvkem (řádkem nebo celou krabicí), nikdy useknutým, a bez díry.
@@ -9,7 +9,7 @@
   window.BANGER_P2 = true;
   var upr = [], bezi = false;
   var P2_TOL = 24;   // v8-19.4 (Lukáš 27. 12. 12:07): řádek, který přesahuje okraj nejvýš o 24 px, zůstane – stažení mezer ho dostane celý nad okraj (žádná díra)
-  var P2_DOPLNENO = false, KAP = 14, MIN_M = 6, ATOM = '.zive:has(.spark-w), .zive8:has(.spark8), .nab, .gar-k, .gar8, .blok-s:has(.spark-w), .hk8:has(.spark8), .vt8';   // nejvýš +14 px na jednu mezeru; při zmenšování nechat aspoň 6 px
+  var P2_DOPLNENO = false, KAP = 14, MIN_M = 6, ATOM = '.met-cw, .zive:has(.spark-w), .zive8:has(.spark8), .nab, .gar-k, .gar8, .blok-s:has(.spark-w), .hk8:has(.spark8), .vt8';   // nejvýš +14 px na jednu mezeru; při zmenšování nechat aspoň 6 px
   function zpet() { for (var i = upr.length - 1; i >= 0; i--) upr[i][0].style.setProperty(upr[i][1], upr[i][2], upr[i][3]); upr = []; }
   function nastav(el, prop, px) { if (prop === 'margin-top' && !puvM.has(el)) puvM.set(el, parseFloat(getComputedStyle(el).marginTop) || 0); upr.push([el, prop, el.style.getPropertyValue(prop), el.style.getPropertyPriority(prop)]); el.style.setProperty(prop, px + 'px', 'important'); }
   function R(e) { return e.getBoundingClientRect(); }
@@ -177,6 +177,7 @@
       for (var krok = 0; krok < 6; krok++) {
         var D = dno(), d = D - 8, e = rez(k, d, D), j = null; L('krok', krok, 'dno', d, 'rez', e && e.tagName + '.' + e.className);
         if (!e) e = [].filter.call(k.querySelectorAll(ATOM), function (a) { var b = R(a); return vidi(a) && a !== hero && !a.contains(hero) && b.top < d - 0.5 && b.bottom > d + 0.5; })[0] || null;   // blok, který patří k sobě, je useknutý, i když žádný jeho řádek ne (číslo vidět, graf pod okrajem)
+        if (e && e.matches && e.matches('details.met-kap[open]')) { L('otevřená kapitola – dál se nic neposouvá'); break; }   // v8-23.0: otevřená kapitola metodiky se řeže po odstavcích, nikdy celá pod okraj
         if (!e) j = osamely(k, d, hero);   // nadpis sekce dole sám, obsah až pod okrajem
         if (!e && !j) {   // v8-9.8 (kritik 30. kolo): nic useknuté, ale dole zbylo volno – rozdělit ho do mezer mezi bloky (každá nejvýš 40)
           var kon0 = 0; [].forEach.call(k.querySelectorAll('*'), function (x) { var b = R(x); if (b.height > 0 && b.bottom <= D + 0.5 && b.bottom > kon0 && vidi(x)) kon0 = b.bottom; });

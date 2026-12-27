@@ -998,3 +998,21 @@ main > .karta.blok:has(.kurz),main > .karta.blok:has(h3),.karta.plan-h,.karta.pl
   section.sek[class*=" z-"] > .karta:not(.zive):not(.nab):not(.gar-k):not(.hk):not(.hero):not(.tabule){background:transparent!important;box-shadow:none!important}
   .karta.plan-h,.karta.pl-vip{border-radius:16px!important;padding:16px 18px!important;border:0!important}
 }
+
+/* ===== v8-23.0 (Lukáš 27. 12. 14:41: Jak to funguje „monotónní, ne premium, ne drahá, volné místo“) – karta algoritmu CORE nahoře */
+.core-h{position:relative;overflow:hidden}
+.core-h .core-k{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#b69cff}
+.core-h .core-n{margin-top:4px;font-size:32px;line-height:1.05;font-weight:800;letter-spacing:-.035em;color:var(--t)}
+.core-h .core-p{margin-top:8px;font-size:14.5px;line-height:1.45;color:var(--s)}
+.core-h .core-s{display:grid;grid-template-columns:repeat(3,1fr);margin-top:16px;padding-top:14px;border-top:1px solid var(--ln)}
+.core-h .core-s > div + div{padding-left:12px;border-left:1px solid var(--ln)}
+.core-h .core-s b{display:block;font-size:19px;font-weight:700;letter-spacing:-.02em;color:var(--t);white-space:nowrap}
+.core-h .core-s small{display:block;margin-top:3px;font-size:12.5px;line-height:1.3;color:var(--m)}
+@media (max-width:719px){
+  .core-h{border-radius:16px!important;padding:18px!important;background:var(--k)!important;box-shadow:inset 0 0 0 1px rgba(182,156,255,.28),0 12px 30px -18px rgba(0,0,0,.95)!important}
+  /* otevřená kapitola = vyvýšená karta, zavřené kapitoly ploché řádky */
+  /* kapitoly ploché (první obrazovka končí celým odstavcem, ne useknutou krabicí) */
+  .jak-met > .karta{background:transparent!important;box-shadow:none!important}
+  .jak-met .met-d{background:rgba(255,255,255,.035);box-shadow:inset 0 0 0 1px rgba(255,255,255,.07)}
+  .jak-met .met-d b{color:#cdbcff}
+}
