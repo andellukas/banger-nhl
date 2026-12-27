@@ -1,13 +1,13 @@
 {
  "model": "CORE 4.3 SE v2.5",
- "vytvoreno": "2026-12-27T22:03:23Z",
+ "vytvoreno": "2026-12-27T22:16:21Z",
  "tipDne": 2026020613,
  "tipyZamcene": false,
  "tipDneDruh": "model",
  "tipDneTym": "EDM",
  "tipDneOd": 1.48,
  "tipDneKurz": 1.556,
- "aktualizace": "2026-12-27T22:00:30Z",
+ "aktualizace": "2026-12-27T22:15:36Z",
  "zapasy": [
   {
    "gameId": 2026020612,
@@ -408,13 +408,13 @@
    "start": "2026-12-28T00:00:00Z",
    "home": "NJD",
    "away": "BOS",
-   "predictedAt": "2026-12-27T22:00:30+00:00",
+   "predictedAt": "2026-12-27T22:15:36+00:00",
    "version": "shadow-v1.19",
    "tip": null,
-   "sha": "8681b25e96be4f20",
+   "sha": "d99f8f8ff751ff6a",
    "homeShort": "New Jersey",
    "awayShort": "Boston",
-   "pHome": 0.6593,
+   "pHome": 0.6515,
    "marketPHome": 0.6369,
    "decHome": 1.505,
    "decAway": 2.64,
@@ -438,8 +438,8 @@
    "kdy": "v noci na pondělí 1:00",
    "fav": "NJD",
    "favShort": "New Jersey",
-   "favP": 0.6593,
-   "vyplatiOd": 1.52,
+   "favP": 0.6515,
+   "vyplatiOd": 1.54,
    "edge": null,
    "cesi": [
     {
@@ -453,8 +453,8 @@
    ],
    "brankari": {
     "NJD": {
-     "jmeno": "Connor Hellebuyck",
-     "stav": "posledni zapas",
+     "jmeno": "Jake Allen",
+     "stav": "confirmed",
      "cech": null
     },
     "BOS": {
@@ -501,18 +501,13 @@
     }
    },
    "gkAlt": {
-    "NJD": [
-     "Allen",
-     0.6515
-    ],
     "BOS": [
      "Swayman",
-     0.3446
+     0.3525
     ]
    },
    "gkNepotvrzen": [
-    "BOS",
-    "NJD"
+    "BOS"
    ],
    "verdikt": null,
    "rozborZamceny": true,
@@ -1368,16 +1363,16 @@
    "start": "2026-12-29T02:30:00Z",
    "home": "VAN",
    "away": "LAK",
-   "predictedAt": "2026-12-27T22:00:30+00:00",
+   "predictedAt": "2026-12-27T22:15:36+00:00",
    "version": "shadow-v1.19",
    "tip": null,
    "sha": "5138542fb230503a",
    "homeShort": "Vancouver",
    "awayShort": "Los Angeles",
    "pHome": 0.3067,
-   "marketPHome": 0.331,
-   "decHome": 2.9,
-   "decAway": 1.435,
+   "marketPHome": 0.325,
+   "decHome": 2.95,
+   "decAway": 1.42,
    "homeScore": null,
    "awayScore": null,
    "homeWin": null,
