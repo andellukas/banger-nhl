@@ -1,4 +1,4 @@
-/* predplatne-v1.1 (Lukáš 27. 12. 20:25): kdo má předplatné nebo zkušební 3 večery, vidí na webu to, za co platí:
+/* predplatne-v1.2 (Lukáš 27. 12. 20:25): kdo má předplatné nebo zkušební 3 večery, vidí na webu to, za co platí:
    - u všech zápasů v seznamech tip (ne zámek),
    - na úvodu místo ukázky debatu robotů k dnešnímu zápasu a odkazy na debaty ostatních zápasů.
    Data z placených sad dne (api/packs.php + api/unlock.php), vkládá se jen přes textContent. */
@@ -29,34 +29,57 @@
       var b = a.querySelector(g.tip === 'home' ? '.h b.num' : '.a b.num'); if (b) { b.classList.remove('hi'); b.classList.add('tp'); }
     });
   }
-  function debataNaUvodu(hry, poradi) {
+  // predplatne-v1.2 (Lukáš 27. 12. 20:42: „roboti ať rozebírají tipy na všechny aktuální zápasy a ať se v tom dá orientovat“):
+  // na úvodu jedna karta Debata robotů s přepínačem zápasů nahoře (vodorovný pás, jako zápasy v Apple Sports / FotMob).
+  // Nahoře vždy jasný závěr (tip a od jakého kurzu, nebo bez sázky), pod ním debata, odkaz na detail zápasu.
+  function zkr(gid, g) {
+    var a = document.querySelector('a.rz[data-gid="' + gid + '"]'), tz = a ? a.querySelectorAll('.tz[data-tym]') : [];
+    return tz.length === 2 ? [tz[0].dataset.tym, tz[1].dataset.tym, a.getAttribute('href')] : [String(g.zapas || '').split(' – ')[0], String(g.zapas || '').split(' – ')[1] || '', null];
+  }
+  function cas(g) { try { return new Date(g.start).toLocaleTimeString('cs-CZ', { hour: 'numeric', minute: '2-digit' }); } catch (e) { return ''; } }
+  function debataNaUvodu(hry) {
     var sek = document.getElementById('debata-ukazka'); if (!sek) return;
     var k = sek.querySelector('.deb-k'); if (!k) return;
-    // dnešní zápas s debatou: přednostně Tip dne, jinak první, který se ještě nehraje
+    var ted = new Date().toISOString();
+    var zapasy = Object.keys(hry).map(function (id) { return hry[id]; })
+      .filter(function (g) { return g.debata && g.debata.length && g.start > ted; })
+      .sort(function (a, b) { return a.start < b.start ? -1 : a.start > b.start ? 1 : 0; });
+    if (!zapasy.length) return;
     var tipA = document.querySelector('.hk a[href*="zapas"]'), tipSlug = tipA ? (tipA.getAttribute('href').split(S).pop() || '').split('#')[0] : '';
-    var rz = [].slice.call(document.querySelectorAll('a.rz[data-gid]'));
-    var vid = {}, sDebatou = rz.filter(function (a) { var g = hry[a.dataset.gid]; if (!g || !g.debata || !g.debata.length || /Konec|Hraje/.test(a.textContent) || vid[a.dataset.gid]) return false; vid[a.dataset.gid] = 1; return true; });
-    if (!sDebatou.length) return;
-    var hlavni = sDebatou.filter(function (a) { return tipSlug && a.getAttribute('href').indexOf(tipSlug) >= 0; })[0] || sDebatou[0];
-    var g = hry[hlavni.dataset.gid], tz = hlavni.querySelectorAll('.tz[data-tym]');
+    var vyb = null; try { vyb = sessionStorage.getItem('banger_deb'); } catch (e) { }
+    var start = zapasy.filter(function (g) { return String(g.gameId) === vyb; })[0]
+      || zapasy.filter(function (g) { var z = zkr(g.gameId, g); return tipSlug && z[2] && z[2].indexOf(tipSlug) >= 0; })[0] || zapasy[0];
     var h2 = sek.querySelector('.sek-h h2'), meta = sek.querySelector('.sek-h span');
-    if (h2) h2.textContent = 'Debata robotů'; if (meta) meta.textContent = 'máš v předplatném';
-    while (k.firstChild) k.removeChild(k.firstChild);
-    k.appendChild(el('p', 'db-zap', (tz[0] ? tz[0].dataset.tym : '') + ' – ' + (tz[1] ? tz[1].dataset.tym : '') + ' · napsáno před zápasem'));
-    var v = g.debata.filter(function (x) { return x.kdo === 'verdikt'; })[0];
-    g.debata.filter(function (x) { return x.kdo !== 'verdikt'; }).forEach(function (x) { k.appendChild(radek(x.kdo, x.text)); });
-    if (v) k.appendChild(radek('verdikt', v.text));
-    var dalsi = sDebatou.filter(function (a) { return a !== hlavni; });
-    if (dalsi.length) {
-      var n = el('section', 'sek deb-dalsi'); var hh = el('div', 'sek-h'); hh.appendChild(el('h2', '', 'Debaty k dalším zápasům')); hh.appendChild(el('span', '', dalsi.length + ' zápasů')); n.appendChild(hh);
-      var nav = el('nav', 'karta');
-      dalsi.forEach(function (a) {
-        var t2 = a.querySelectorAll('.tz[data-tym]'), o = el('a', 'odk'); o.href = a.href.split('#')[0] + '#debata';
-        o.appendChild(el('span', '', (t2[0] ? t2[0].dataset.tym : '') + ' – ' + (t2[1] ? t2[1].dataset.tym : ''))); o.appendChild(el('span', 'chev')); nav.appendChild(o);
-      });
-      n.appendChild(nav); sek.parentNode.insertBefore(n, sek.nextSibling);
+    if (h2) h2.textContent = 'Debata robotů'; if (meta) meta.textContent = zapasy.length + ' ' + (zapasy.length < 5 ? 'zápasy' : 'zápasů') + ' · v předplatném';
+    var pas = el('div', 'deb-pas'); pas.setAttribute('role', 'tablist'); pas.setAttribute('aria-label', 'Vyber zápas');
+    zapasy.forEach(function (g) {
+      var z = zkr(g.gameId, g), b = el('button', 'deb-ch'); b.type = 'button'; b.setAttribute('role', 'tab'); b.dataset.gid = g.gameId;
+      b.appendChild(el('b', '', z[0] + ' – ' + z[1]));
+      var tipT = g.tip === 'home' ? z[1] : g.tip === 'away' ? z[0] : null;
+      b.appendChild(el('small', tipT ? 'ma-tip' : '', tipT ? 'tip ' + tipT : cas(g)));
+      b.addEventListener('click', function () { ukaz(g); });
+      pas.appendChild(b);
+    });
+    sek.insertBefore(pas, k);
+    function ukaz(g) {
+      try { sessionStorage.setItem('banger_deb', String(g.gameId)); } catch (e) { }
+      pas.querySelectorAll('.deb-ch').forEach(function (b) { var on = b.dataset.gid === String(g.gameId); b.classList.toggle('on', on); b.setAttribute('aria-selected', on ? 'true' : 'false'); if (on && b.scrollIntoView && pas.scrollWidth > pas.clientWidth) pas.scrollTo({ left: b.offsetLeft - 16, behavior: 'smooth' }); });
+      var z = zkr(g.gameId, g), tipT = g.tip === 'home' ? z[1] : g.tip === 'away' ? z[0] : null;
+      while (k.firstChild) k.removeChild(k.firstChild);
+      var zav = el('div', 'deb-zav' + (tipT ? ' ok' : ''));
+      var zt = el('div', 'deb-zt');
+      zt.appendChild(el('b', '', tipT ? 'Tip: ' + tipT : 'Bez sázky'));
+      zt.appendChild(el('small', '', tipT ? (g.vyplatiOd ? 'Vyplatí se od kurzu ' + String(Number(g.vyplatiOd).toFixed(2)).replace('.', ',') : 'Kurz je vyšší, než by měl být') : 'Kurz odpovídá šancím, výhodu tu nevidíme'));
+      zav.appendChild(zt);
+      if (z[2]) { var d = el('a', 'deb-det', 'Zápas'); d.href = z[2]; d.appendChild(el('span', 'chev')); zav.appendChild(d); }
+      k.appendChild(zav);
+      k.appendChild(el('p', 'db-zap', z[0] + ' – ' + z[1] + ' · ' + cas(g) + ' · napsáno z dat před zápasem'));
+      var v = g.debata.filter(function (x) { return x.kdo === 'verdikt'; })[0];
+      g.debata.filter(function (x) { return x.kdo !== 'verdikt'; }).forEach(function (x) { k.appendChild(radek(x.kdo, x.text)); });
+      if (v) k.appendChild(radek('verdikt', v.text));
+      if (window.bangerDebata) try { window.bangerDebata(k); } catch (e) { }
     }
-    if (window.bangerDebata) try { window.bangerDebata(k); } catch (e) { }
+    ukaz(start);
     try { dispatchEvent(new Event('banger:panel')); } catch (e) { }
   }
   document.addEventListener('DOMContentLoaded', function () {
