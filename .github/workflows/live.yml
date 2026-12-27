@@ -55,6 +55,12 @@ jobs:
             echo "no live-data branch yet – starting from main"
           fi
 
+      - name: Hodnocení brankářů z vlastního xG (gsax-v1, 27. 12. 2026 – místo MoneyPucku)
+        run: |
+          if git fetch -q --depth 1 origin shadow-data; then
+            git show FETCH_HEAD:data/shadow/brankari_gsax.json > brankari_gsax.json 2>/dev/null && echo "brankari_gsax.json OK" || { rm -f brankari_gsax.json; echo "brankari_gsax.json zatím není"; }
+          fi
+
       - name: Tests
         run: python -m unittest -q core43se.test_engine scripts.test_publish_gate scripts.test_lineup_name_matching scripts.test_rotowire_confirmed factorlab.test_factorlab
 

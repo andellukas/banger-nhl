@@ -34,7 +34,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-VERSION = "core43se-v1.0"
+VERSION = "core43se-v1.1"   # v1.1 (27. 12. 2026): brankáři z vlastního xG (gsax-v1) místo MoneyPucku
 BASE_VERSION = "core31-rekonstrukce-v1"
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data" / "core43se"
@@ -236,19 +236,26 @@ def load_standings():
 
 
 def load_goalies(season):
-    text = get_text(f"https://moneypuck.com/moneypuck/playerData/seasonSummary/{season}/regular/goalies.csv")
+    """gsax-v1 (27. 12. 2026, Lukáš): hodnocení brankářů z VLASTNÍHO xG (stínový model v2.5 → data/shadow/brankari_gsax.json,
+    workflow ho stáhne do brankari_gsax.json). Dřív MoneyPuck goalies.csv – jeho data jsou jen pro nekomerční použití.
+    Jména (pro párování s RotoWire/DailyFaceoff) z nhl_rosters.json. Bez souboru = bez brankářské korekce, nic jiného se nemění."""
+    try:
+        data = json.loads((ROOT / "brankari_gsax.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+    jmena, tymy = {}, {}
+    try:
+        ro = json.loads((ROOT / "nhl_rosters.json").read_text(encoding="utf-8"))
+        for t in (ro.get("teams") or {}).values():
+            for jm, pid in (t.get("playerIds") or {}).items():
+                jmena[str(pid)] = jm; tymy[str(pid)] = t.get("abbrev")
+    except (OSError, ValueError, AttributeError):
+        pass
     out = {}
-    for r in csv.DictReader(io.StringIO(text)):
-        if r.get("situation") != "all":
+    for pid, r in (data.get("brankari") or {}).items():
+        if r.get("shots", 0) < GOALIE_MIN_SHOTS or pid not in jmena:
             continue
-        try:
-            shots, xg, g = float(r["ongoal"]), float(r["xGoals"]), float(r["goals"])
-        except (KeyError, ValueError):
-            continue
-        if shots < GOALIE_MIN_SHOTS:
-            continue
-        out[str(r["playerId"])] = {"name": r.get("name"), "team": r.get("team"), "shots": shots,
-                                   "gsax": round(xg - g, 2), "gsaxPerShot": (xg - g) / shots}
+        out[pid] = {"name": jmena[pid], "team": tymy.get(pid), "shots": r["shots"], "gsax": r["gsax"], "gsaxPerShot": r["gsaxPerShot"]}
     return out
 
 
@@ -428,7 +435,7 @@ def predict(now, fetch=None):
     days = hockey_days(now)
     standings = fetch.get("standings") or cached("standings", 600, load_standings)
     season = season_start_year(now.astimezone(ET))
-    goalies = fetch.get("goalies") if "goalies" in fetch else cached(f"moneypuck_{season}", 1800, lambda: load_goalies(season))
+    goalies = fetch.get("goalies") if "goalies" in fetch else cached(f"gsax_{season}", 1800, lambda: load_goalies(season))
     starters, starters_at = fetch.get("starters") or load_starters(now)
     df = fetch.get("df") if "df" in fetch else load_dailyfaceoff(days)
     games = []

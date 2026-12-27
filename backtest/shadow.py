@@ -25,7 +25,7 @@ from core43se import engine as E
 from .history import ET, load_seasons, season_code
 from .odds import parse_espn_day
 
-VERSION = "shadow-v1.16"   # v1.16: kurzy na počet gólů z The Odds API (free 500 kreditů/měs., secret ODDS_API_KEY, nejvýš 1× za 3 h, Lukáš 21. 12.); v1.15: tiché sledování tipu proti unavenému týmu (unava); v1.14: zápis i při změně goalieAlt; v1.13: goalieAlt – šance s druhým brankářem u nepotvrzených (Petr 11. 12.); v1.12: mapa střel ukládá, kdo skutečně chytal (shotmap-v1.2); v1.11: play-off s nejistotou síly (playoff-v1.1); v1.10: + data/shadow/playoff.json (šance na play-off, playoff-v1); v1.9: + mapa střel a xG odehraných zápasů (data/shadow/strely, shotmap-v1); v1.8: tipy na střelce se zapíšou i k zápasům, které už tip mají; v1.7: tipy na střelce scorers-v1.1; v1.6: + tipy na střelce (scorers-v1) a po zápase skuteční střelci; v1.5: + data/shadow/standings.json (tabulka z odehraných zápasů, nic jiného se nemění)
+VERSION = "shadow-v1.18"   # v1.18: + data/shadow/brankari_gsax.json – hodnocení brankářů z vlastního xG (náhrada MoneyPucku v živém CORE, Lukáš 27. 12.); v1.17: checkout -f; v1.16: kurzy na počet gólů z The Odds API (free 500 kreditů/měs., secret ODDS_API_KEY, nejvýš 1× za 3 h, Lukáš 21. 12.); v1.15: tiché sledování tipu proti unavenému týmu (unava); v1.14: zápis i při změně goalieAlt; v1.13: goalieAlt – šance s druhým brankářem u nepotvrzených (Petr 11. 12.); v1.12: mapa střel ukládá, kdo skutečně chytal (shotmap-v1.2); v1.11: play-off s nejistotou síly (playoff-v1.1); v1.10: + data/shadow/playoff.json (šance na play-off, playoff-v1); v1.9: + mapa střel a xG odehraných zápasů (data/shadow/strely, shotmap-v1); v1.8: tipy na střelce se zapíšou i k zápasům, které už tip mají; v1.7: tipy na střelce scorers-v1.1; v1.6: + tipy na střelce (scorers-v1) a po zápase skuteční střelci; v1.5: + data/shadow/standings.json (tabulka z odehraných zápasů, nic jiného se nemění)
 STATE = Path(__file__).resolve().parent / "cache" / "shadow_state.pkl"
 OUT = Path(__file__).resolve().parent.parent / "data" / "shadow"
 MODELS = ("core43se_v2_kandidat", "core43se_v2_5_sestavy")
@@ -460,6 +460,22 @@ def write_standings(games, now):
         print(f"tabulka: {type(err).__name__}: {err}")
 
 
+def write_goalies(models, now):
+    """gsax-v1 (27. 12. 2026): hodnocení brankářů z VLASTNÍHO xG (stejné jako ověřený model v2.5) pro živý CORE místo MoneyPucku
+    (jeho data jsou jen pro nekomerční použití). Útlumem vážené součty bez stažení – CORE si stahuje sám."""
+    m = next((x for x in models if hasattr(x, "gk") and getattr(x.gk, "g", None)), None)
+    if m is None:
+        return 0
+    out = {}
+    for gid, (xga, ga, n) in m.gk.g.items():
+        if n >= 1:
+            out[str(gid)] = {"shots": round(n, 1), "gsax": round(xga - ga, 2), "gsaxPerShot": round((xga - ga) / n, 5)}
+    (OUT / "brankari_gsax.json").write_text(json.dumps({"verze": "gsax-v1", "zdroj": "vlastní xG (CORE 4.3 SE v2.5)",
+                                                         "savedAt": now.isoformat(timespec="seconds"), "brankari": out},
+                                                        ensure_ascii=False), encoding="utf-8")
+    return len(out)
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--goalies")
@@ -502,6 +518,10 @@ def main(argv=None):
         print(f"mapy střel: {write_maps(games, now)} nových")
     except Exception as err:          # noqa: BLE001 – mapa nesmí zastavit tipy
         print(f"mapy střel: {type(err).__name__}: {err}")
+    try:
+        print(f"brankáři GSAx: {write_goalies(models, now)}")
+    except Exception as err:          # noqa: BLE001 – nesmí zastavit tipy
+        print(f"brankáři GSAx: {type(err).__name__}: {err}")
     written = predict_upcoming(now, models, xg_games, last_roster, last_starter,
                                load_json(args.goalies), load_json(args.lineups), load_json(args.rosters), scorer)
     print(f"shadow: {written} nových tipů, {added} vyhodnocených zápasů")
