@@ -1016,3 +1016,36 @@ main > .karta.blok:has(.kurz),main > .karta.blok:has(h3),.karta.plan-h,.karta.pl
   .jak-met .met-d{background:rgba(255,255,255,.035);box-shadow:inset 0 0 0 1px rgba(255,255,255,.07)}
   .jak-met .met-d b{color:#cdbcff}
 }
+
+/* v8-24.0: stránka uvnitř aplikace (vrstva detailu) – bez hlavičky, záložek a patičky webu */
+.v-app .hl,.v-app .pata,.v-app .drob{display:none!important}
+.v-app main.sl{padding-top:12px}
+/* v8-24.0: účet na webu (ucet.html) */
+.uc-f,.uc-k{display:flex;flex-direction:column;gap:12px}
+.uc-tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:3px;border-radius:12px;background:rgba(255,255,255,.05)}
+.uc-tab{min-height:44px;border:0;border-radius:10px;background:transparent;color:var(--s);font:600 15px/1 inherit;cursor:pointer}
+.uc-tab.on{background:var(--k2);color:var(--t);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.uc-i{min-height:48px;padding:0 14px;border-radius:12px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.03);color:var(--t);font:16px/1.2 inherit}
+.uc-i:focus{outline:none;border-color:#7cc4ff}
+.uc-s{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.4;color:var(--s)}
+.uc-s input,.uc-sw input{width:20px;height:20px;flex:none;margin-top:1px;accent-color:#f2c75e}
+.uc-s a{color:#7cc4ff}
+.uc-err{min-height:0;color:#ff7b7b;font-size:14px}
+.uc-err:empty{display:none}
+.uc-r{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--ln);font-size:15px}
+.uc-r span{color:var(--s)}.uc-r b{color:var(--t);font-weight:600;text-align:right;word-break:break-all}.uc-r b.ok{color:var(--ok,#3ddc84)}
+.uc-vitej{color:var(--ok,#3ddc84);font-weight:600}
+.uc-vipk{display:flex;flex-wrap:wrap;gap:8px}.uc-vipk:not(:has(a:not([hidden]))){display:none}
+.uc-plan{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--ln)}
+.uc-pt b{display:block;color:var(--t);font-size:15px}.uc-pt small{display:block;margin-top:2px;color:var(--s);font-size:13px}
+.btn-z.mal{min-height:44px;padding:0 18px;width:auto}
+.uc-sw{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;padding:6px 0;border-bottom:1px solid var(--ln)}
+.uc-sw b{display:block;color:var(--t);font-size:15px}.uc-sw small{display:block;color:var(--s);font-size:13px}
+.uc-b{width:100%;border:0;background:none;text-align:left;font:inherit;cursor:pointer}
+.uc-sheet{position:fixed;inset:0;z-index:50;display:flex;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.6)}
+.uc-sheet[hidden]{display:none}
+.uc-sheet-in{width:100%;max-width:520px;display:flex;flex-direction:column;gap:12px;padding:20px 18px calc(20px + env(safe-area-inset-bottom));border-radius:20px 20px 0 0;background:var(--k);box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+.uc-cena{font-size:28px;font-weight:800;color:var(--t)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.uc-f[hidden],.uc-r[hidden],#ucIn[hidden],.uc-vipk a[hidden],.uc-b[hidden]{display:none!important}
+.uc-plan button:disabled{opacity:.45;cursor:default;box-shadow:none}

@@ -1,10 +1,23 @@
-// BANGER plocha2 v8-23.0 (dlaždice metodiky s nadpisem jeden celek) / v8-21.0 (Výsledky: graf menší, Vyzkoušej celé na první obrazovce; graf roste nejvýš na 120 px) / v8-19.4 (volné místo dostane graf na první obrazovce) / v8-19.3 (bez odebírání výplně při posunu a bez přepočtu při schování lišty prohlížeče) / v8-15.3 (appka: doplnění i do jednoho obalu, uvnitř okrajů) / v8-15.2 (patička celá nebo pod okrajem, doplnění i před patičku) / v8-15.1 (kritik: sloučit s Co dál, žádný osamělý řádek, nenafukovat kartu) / v8-15.0 (Lukáš 24. 12. 0:33: „žádné obří mezery, místo vyplnit něčím užitečným“) – volné místo na první obrazovce
+// BANGER plocha2 v8-24.0 (stránka uvnitř aplikace bez hlavičky webu) / v8-23.0 (dlaždice metodiky s nadpisem jeden celek) / v8-21.0 (Výsledky: graf menší, Vyzkoušej celé na první obrazovce; graf roste nejvýš na 120 px) / v8-19.4 (volné místo dostane graf na první obrazovce) / v8-19.3 (bez odebírání výplně při posunu a bez přepočtu při schování lišty prohlížeče) / v8-15.3 (appka: doplnění i do jednoho obalu, uvnitř okrajů) / v8-15.2 (patička celá nebo pod okrajem, doplnění i před patičku) / v8-15.1 (kritik: sloučit s Co dál, žádný osamělý řádek, nenafukovat kartu) / v8-15.0 (Lukáš 24. 12. 0:33: „žádné obří mezery, místo vyplnit něčím užitečným“) – volné místo na první obrazovce
 // nejdřív vyplní řádky „Další na BANGERu“ (šablona #p2-dopln, jen celé řádky, nic na aktuální stránku ani dvakrát), teprve zbytek jde do mezer.
 // v8-11.1 (dřív v8-8.1) / app-v1.67 – jednoplochová první obrazovka (Lukáš 15. 12. 18:17 a 16. 12. 14:51).
 // Na mobilu první obrazovka končí celým prvkem (řádkem nebo celou krabicí), nikdy useknutým, a bez díry.
 // Volné místo se nedává do jedné natažené karty (kritik 13. kolo: „díry“), ale rozdělí se po pár px
 // do všech mezer nad okrajem. Když je to výhodnější, mezery se naopak o pár px zmenší a další řádek se vejde celý.
 // Nahrazuje staré dorovnávací skripty (prejeti.js fit, pojistka.js, úvod, zápas, Výsledky, appka) – ty se při BANGER_P2 nespustí.
+// v8-24.0 (Lukáš 27. 12. 19:13: „buď jsem v aplikaci, nebo na stránkách“): stránka otevřená uvnitř aplikace (detail zápasu ve vrstvě)
+// je bez hlavičky a patičky webu; odkaz na účet nebo nákup přepne aplikaci na její Účet, nic neskáče na web.
+(function () {
+  var vApp = false; try { vApp = window.top !== window && window.top.BANGER_APP === true; } catch (e) { }
+  if (!vApp) return;
+  document.documentElement.classList.add('v-app');
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href]'); if (!a) return;
+    var h = a.getAttribute('href') || '';
+    if (/ucet\.html|nahled\/app|\/app\/|#ucet/.test(h)) { e.preventDefault(); try { window.top.postMessage({ banger: 'ucet', href: a.href }, location.origin); } catch (x) { } }
+    else if (a.target === '_blank') a.removeAttribute('target');
+  }, true);
+})();
 (function () {
   window.BANGER_P2 = true;
   var upr = [], bezi = false;

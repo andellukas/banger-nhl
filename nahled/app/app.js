@@ -48,7 +48,9 @@ const VERZE = 'app-v2.26';   // app-v2.26: tlačítko Vstoupit do klubu VIP
 // app-v0.76:   // app-v0.76: nákup jen na webu – v nainstalované aplikaci (a v budoucí verzi pro obchody, ?obchod) se jen přihlašuje (Lukáš 12. 12. 8:45)
 const V_APLIKACI = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true || new URLSearchParams(location.search).has('obchod');
 const PRO_OBCHOD = new URLSearchParams(location.search).has('obchod');   // verze pro Google Play / App Store: bez odkazu na placení
-const wurl = (u) => (u || '').replace(/^(\.\.\/)+zapas\//, '../zapas/index.html');   // app-v2.34 (Lukáš 27. 12. 18:45): zápas vždy na novém webu (/zapas/), ne na staré stránce v /nahled/zapas/
+window.BANGER_APP = true;   // app-v2.35: stránky webu otevřené ve vrstvě aplikace se podle toho schovají hlavičku (plocha2.js)
+const KOREN = location.origin + String.fromCharCode(47);   // app-v2.35: kořen webu skládaný za běhu – lomítka v textu přepisuje převod odkazů při stavbě (app-v2.34 tím vedla na 404)
+const wurl = (u) => (u || '').replace(/^(\.\.\/)+zapas\//, KOREN + 'zapas' + String.fromCharCode(47));   // app-v2.34/2.35: zápas na novém webu, ne na staré stránce
 const WEB_NAKUP = location.origin + location.pathname.replace(/app\/?(index\.html)?$/, '') + 'app/#ucet';   // app-v0.70: vzhled v7 (web/DESIGN.md 1.1) + rytmus mezer první obrazovky (MEZ_MAX 24, zbytek do výšky boxu)
 const PRAHA = 'Europe/Prague';
 const $ = (s) => document.querySelector(s);
@@ -440,7 +442,7 @@ function hero(z, jeTip, goly, dd) {   // app-v0.12: stejný Tip dne jako web (we
       if (moc()) [...khs.childNodes].forEach((n) => { if (n.nodeType === 3) n.textContent = n.textContent.replace(/ · .*$/, ''); }); };   // čas je i v řádku zápasu
     khs.appendChild(b); kresli(); setInterval(kresli, 60000); requestAnimationFrame(kresli); addEventListener('resize', kresli);
   }
-  const pr = el('a', 'proc8', 'Proč'); pr.href = outs ? '../jak-to-funguje.html#outsider' : wurl(z.url); kh.appendChild(pr); s.appendChild(kh);
+  const pr = el('a', 'proc8', 'Proč'); pr.href = outs ? KOREN + 'jak-to-funguje.html#outsider' : wurl(z.url); kh.appendChild(pr); s.appendChild(kh);
   s.appendChild(el('h2', 'hl', druh === 'sance' ? `Favorit večera: ${kratce(z, t)}` : jeTip ? `Vsaď na ${AKUZ[kratce(z, t)] || kratce(z, t)}` : kratce(z, t)));
   if (!jeTip) s.appendChild(el('p', 'why', 'Sázkovky to odhadly dobře, výhoda tu zatím není. Jakmile se objeví, dáme tip.'));
   else s.appendChild(el('p', 'why druh8', druh === 'kurz' ? 'Velká šance, ale malý zisk' : druh === 'sance' ? 'Bez výhody · sázkovky to odhadly dobře' : (z.marketPHome != null ? `Sázkovky ${AKUZ[kratce(z, t)] ? 'jí' : 'mu'} dávají ${Math.round((t === z.home ? z.marketPHome : 1 - z.marketPHome) * 100)}\u00a0%, my ${Math.round(p * 100)}\u00a0%` : 'Silný tip · sázkovky ho podceňují')));   // app-v1.39 (kritik): jako web   // app-v1.22: poctivě, odkud tip je (stejně jako web v8-6.2)
@@ -951,7 +953,7 @@ const WEB_V8 = /\bnahled\/app\b/.test(location.pathname) ? location.pathname.rep
 function statOdkazy() {
   const h = el('div', 'sec-h'); h.appendChild(el('h2', null, 'Statistiky NHL'));
   const k = el('div', 'skup');
-  [['Tabulka NHL', 'pořadí a body', '../tabulka.html'], ['Forma týmů', 'kdo je teď nejsilnější', '../tabulka.html#forma'], ['Šance na play-off', 'ze simulací zbytku sezóny', '../tabulka.html#playoff']].forEach(([t, s, u]) => {
+  [['Tabulka NHL', 'pořadí a body', KOREN + 'tabulka.html'], ['Forma týmů', 'kdo je teď nejsilnější', KOREN + 'tabulka.html#forma'], ['Šance na play-off', 'ze simulací zbytku sezóny', KOREN + 'tabulka.html#playoff']].forEach(([t, s, u]) => {
     const a = el('a', 'r st8'); a.href = `${WEB_V8}/${u}`;
     const tt = el('span', 't'); tt.appendChild(el('span', 'h', t)); tt.appendChild(el('span', 's', s)); a.appendChild(tt);
     const v = el('span', 'v'); v.appendChild(el('i', 'chev8')); a.appendChild(v); k.appendChild(a); });
@@ -1004,6 +1006,46 @@ function pojistkaObrazovky(koren, dno) {
   }
 }
 window.addEventListener('resize', () => { clearTimeout(dorovnejVysledky.t); dorovnejVysledky.t = setTimeout(dorovnejVysledky, 150); });
+
+
+// ---------- app-v2.35 (Lukáš 27. 12. 19:13: „buď jsem v aplikaci, nebo na stránkách“) ----------
+// Každý odkaz na stránku webu (detail zápasu, Proč, tabulka, Jak to funguje…) se otevře ve vrstvě uvnitř aplikace,
+// bez hlavičky webu, s tlačítkem Zpět. Účet a nákup ze stránky přepnou na Účet aplikace.
+function vAplikaciOdkaz(a) {
+  if (!a || !a.href || a.target === '_blank' || a.hasAttribute('download')) return false;
+  let u; try { u = new URL(a.href, location.href); } catch (e) { return false; }
+  if (u.origin !== location.origin) return false;
+  if (u.pathname.indexOf('app' + String.fromCharCode(47)) >= 0 && u.pathname.indexOf('nahled') >= 0) return false;   // samotná aplikace
+  if (u.pathname.indexOf(String.fromCharCode(47) + 'api' + String.fromCharCode(47)) === 0) return false;
+  return true;
+}
+function otevriWeb(url) {
+  let v = $('#webv');
+  if (!v) {
+    v = el('div', 'webv'); v.id = 'webv'; v.setAttribute('role', 'dialog'); v.setAttribute('aria-modal', 'true');
+    const h = el('div', 'webv-h'); const b = el('button', 'webv-z', 'Zpět'); b.type = 'button'; b.addEventListener('click', () => history.back());
+    const t = el('span', 'webv-t', 'BANGER'); h.appendChild(b); h.appendChild(t);
+    const f = document.createElement('iframe'); f.className = 'webv-f'; f.title = 'Detail';
+    f.addEventListener('load', () => { try { t.textContent = (f.contentDocument.title || 'BANGER').split(' – ')[0].split(' | ')[0]; } catch (e) { } });
+    v.appendChild(h); v.appendChild(f); document.body.appendChild(v);
+  }
+  v.querySelector('iframe').src = url; v.hidden = false; document.documentElement.classList.add('webv-on');
+  if (!history.state || !history.state.webv) history.pushState({ webv: 1 }, '');
+}
+function zavriWeb() { const v = $('#webv'); if (!v || v.hidden) return; v.hidden = true; document.documentElement.classList.remove('webv-on'); v.querySelector('iframe').src = 'about:blank'; }
+window.addEventListener('popstate', () => zavriWeb());
+document.addEventListener('click', (e) => {
+  const a = e.target.closest && e.target.closest('a[href]');
+  if (!a || e.defaultPrevented || e.ctrlKey || e.metaKey) return;
+  if (!vAplikaciOdkaz(a)) return;
+  e.preventDefault(); otevriWeb(a.href);
+});
+window.addEventListener('message', (e) => {
+  if (e.origin !== location.origin || !e.data || e.data.banger !== 'ucet') return;
+  try { const u = new URL(e.data.href); const k = u.searchParams.get('koupit'); if (k && /^[a-z_]{2,30}$/.test(k)) sessionStorage.setItem('koupit', k); const z = u.searchParams.get('zapas'); if (z && /^[a-z0-9-]{5,80}$/.test(z)) st.cil = z; } catch (x) { }
+  if (history.state && history.state.webv) history.back(); else zavriWeb();
+  setTimeout(() => { prepni('ucet'); zkusKoupit(); }, 60);
+});
 
 // ---------- přepínání obrazovek ----------
 
