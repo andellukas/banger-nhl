@@ -1,4 +1,4 @@
-"""overeni-v1.0 (27. 12. 2026, Petr: „zpětně ověřit, že vždy pracujeme s aktuálními daty a soupiskami“).
+"""overeni-v1.1 (27. 12. 2026, Petr: „zpětně ověřit, že vždy pracujeme s aktuálními daty a soupiskami“).
 
 U každého odehraného zápasu vezme náš poslední výpočet PŘED začátkem (data/shadow/RRRR-MM-DD.jsonl z větve shadow-data)
 a porovná:
@@ -45,6 +45,12 @@ def main():
                 posl[r["gameId"]] = r
         zapasy += list(posl.values())
     radky, sedi, nesedi, potvrz, cerstvost, chybi = [], 0, 0, 0, [], 0
+    # overeni-v1.1: pravidlo „druhý den po sobě → náhradník“ – kdy tým hrál naposledy (z našich záznamů)
+    hral = {}
+    for r in zapasy:
+        for t in (r["home"], r["away"]):
+            hral.setdefault(t, set()).add(r["gameDate"])
+    b2b_stat = {"odhad": 0, "b2b": 0, "b2b_puvodni_ok": 0, "b2b_nahradnik_ok": 0, "ne_b2b_ok": 0, "ne_b2b": 0}
     for r in zapasy:
         box = nhl(f"https://api-web.nhle.com/v1/gamecenter/{r['gameId']}/boxscore")
         if not box or box.get("gameState") not in ("OFF", "FINAL"):
@@ -55,6 +61,14 @@ def main():
         cerstvost.append((start - pred).total_seconds() / 60)
         for tym, (gid, stav) in (r.get("goalies") or {}).items():
             ok = skut.get(tym) == gid
+            if stav not in ("confirmed", "projected"):
+                vcera = (dt.date.fromisoformat(r["gameDate"]) - dt.timedelta(days=1)).isoformat()
+                alt = ((r.get("goalieAlt") or {}).get(tym) or {}).get("id")
+                b2b_stat["odhad"] += 1
+                if vcera in hral.get(tym, set()):
+                    b2b_stat["b2b"] += 1; b2b_stat["b2b_puvodni_ok"] += ok; b2b_stat["b2b_nahradnik_ok"] += int(alt is not None and skut.get(tym) == alt)
+                else:
+                    b2b_stat["ne_b2b"] += 1; b2b_stat["ne_b2b_ok"] += ok
             sedi += ok; nesedi += (not ok); potvrz += (stav == "confirmed")
             if not ok:
                 radky.append({"den": r["gameDate"], "zapas": f"{r['away']}-{r['home']}", "tym": tym, "nase": gid, "stav": stav,
@@ -65,12 +79,13 @@ def main():
     vys = {"verze": "overeni-v1.0", "od": od, "do": do, "zapasu": len(zapasy) - chybi, "bez_boxscore": chybi,
            "brankari_sedi": sedi, "brankari_nesedi": nesedi, "potvrzenych": potvrz,
            "posledni_vypocet_min_pred_zacatkem_median": round(med, 1) if med is not None else None,
-           "vypocet_starsi_nez_60_min": len(pozde), "neshody": radky}
+           "vypocet_starsi_nez_60_min": len(pozde), "b2b": b2b_stat, "neshody": radky}
     json.dump(vys, open("overeni_dat.json", "w"), ensure_ascii=False, indent=1)
     t = [f"## Ověření dat {od} – {do}",
          f"- zápasů: {vys['zapasu']}",
          f"- brankáři sedí: {sedi} z {sedi + nesedi} ({100 * sedi / max(1, sedi + nesedi):.1f} %), potvrzených před zápasem: {potvrz}",
          f"- poslední výpočet před začátkem: medián {vys['posledni_vypocet_min_pred_zacatkem_median']} min, starší než 60 min: {len(pozde)}",
+         f"- nepotvrzení brankáři: {b2b_stat}",
          "", "### Neshody brankářů"] + [f"- {x['den']} {x['zapas']} {x['tym']}: my {x['nase']} ({x['stav']}, {x['minut_pred']} min před), chytal {x['skutecne']}" for x in radky]
     print("\n".join(t))
     if os.environ.get("GITHUB_STEP_SUMMARY"):
