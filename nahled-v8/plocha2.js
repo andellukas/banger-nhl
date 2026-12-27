@@ -1,4 +1,4 @@
-// BANGER plocha2 v8-19.3 (bez odebírání výplně při posunu a bez přepočtu při schování lišty prohlížeče) / v8-15.3 (appka: doplnění i do jednoho obalu, uvnitř okrajů) / v8-15.2 (patička celá nebo pod okrajem, doplnění i před patičku) / v8-15.1 (kritik: sloučit s Co dál, žádný osamělý řádek, nenafukovat kartu) / v8-15.0 (Lukáš 24. 12. 0:33: „žádné obří mezery, místo vyplnit něčím užitečným“) – volné místo na první obrazovce
+// BANGER plocha2 v8-19.4 (volné místo dostane graf na první obrazovce) / v8-19.3 (bez odebírání výplně při posunu a bez přepočtu při schování lišty prohlížeče) / v8-15.3 (appka: doplnění i do jednoho obalu, uvnitř okrajů) / v8-15.2 (patička celá nebo pod okrajem, doplnění i před patičku) / v8-15.1 (kritik: sloučit s Co dál, žádný osamělý řádek, nenafukovat kartu) / v8-15.0 (Lukáš 24. 12. 0:33: „žádné obří mezery, místo vyplnit něčím užitečným“) – volné místo na první obrazovce
 // nejdřív vyplní řádky „Další na BANGERu“ (šablona #p2-dopln, jen celé řádky, nic na aktuální stránku ani dvakrát), teprve zbytek jde do mezer.
 // v8-11.1 (dřív v8-8.1) / app-v1.67 – jednoplochová první obrazovka (Lukáš 15. 12. 18:17 a 16. 12. 14:51).
 // Na mobilu první obrazovka končí celým prvkem (řádkem nebo celou krabicí), nikdy useknutým, a bez díry.
@@ -8,6 +8,7 @@
 (function () {
   window.BANGER_P2 = true;
   var upr = [], bezi = false;
+  var P2_TOL = 24;   // v8-19.4 (Lukáš 27. 12. 12:07): řádek, který přesahuje okraj nejvýš o 24 px, zůstane – stažení mezer ho dostane celý nad okraj (žádná díra)
   var P2_DOPLNENO = false, KAP = 14, MIN_M = 6, ATOM = '.zive:has(.spark-w), .zive8:has(.spark8), .nab, .gar-k, .gar8, .blok-s:has(.spark-w), .hk8:has(.spark8), .vt8';   // nejvýš +14 px na jednu mezeru; při zmenšování nechat aspoň 6 px
   function zpet() { for (var i = upr.length - 1; i >= 0; i--) upr[i][0].style.setProperty(upr[i][1], upr[i][2], upr[i][3]); upr = []; }
   function nastav(el, prop, px) { if (prop === 'margin-top' && !puvM.has(el)) puvM.set(el, parseFloat(getComputedStyle(el).marginTop) || 0); upr.push([el, prop, el.style.getPropertyValue(prop), el.style.getPropertyPriority(prop)]); el.style.setProperty(prop, px + 'px', 'important'); }
@@ -133,16 +134,16 @@
     if (navP && [].every.call(navP.children, function (x) { return x.matches('a.odk'); })) {
       sec.remove(); var hrefy = {}; [].forEach.call(navP.children, function (x) { hrefy[normH(x.href)] = 1; });
       rows = []; all.forEach(function (x) { if (!hrefy[normH(x.href)]) { x.classList.add('p2-pridany'); navP.appendChild(x); rows.push(x); } });
-      while (rows.length && R(rows[rows.length - 1]).bottom > d - 8) rows.pop().remove();
+      while (rows.length && R(rows[rows.length - 1]).bottom > d - 8 + P2_TOL) rows.pop().remove();   // v8-19.4: o pár px přes okraj nevadí – mezery nad se stáhnou
       if (!rows.length) return false; L('dopln do Co dál', rows.length); return true;
     }
-    while (rows.length && R(sec).bottom > d - 8) rows.pop().remove();
+    while (rows.length && R(sec).bottom > d - 8 + P2_TOL) rows.pop().remove();   // v8-19.4
     if (rows.length === 1) { rows.pop().remove(); }   // v8-15.1 (kritik): jeden řádek pod nadpisem vypadá jako vycpávka
     if (!rows.length && APKA) { L('dopln: v appce jen celá sekce s nadpisem'); sec.remove(); return false; }   // v8-15.3 (kritik): bez nadpisu řádky vypadají jako pokračování jiné sekce
     if (!rows.length) {   // nadpis + 2 řádky se nevejdou – řádky bez nadpisu; pod reklamou s odstupem, ať nevypadají jako partneři
       var h = sec.querySelector('.sek-h'); if (h) h.remove(); sec.classList.add('p2-bez-h'); if (pred2 && /reklama/.test(pred2.textContent)) sec.classList.add('p2-odstup');
       var nv = sec.querySelector('nav'); all.forEach(function (x) { nv.appendChild(x); }); rows = all.slice();
-      while (rows.length && R(sec).bottom > d - 8) rows.pop().remove();
+      while (rows.length && R(sec).bottom > d - 8 + P2_TOL) rows.pop().remove();   // v8-19.4
     }
     if (APKA && rows.length === 1) rows.pop().remove();   // v8-15.3 (kritik): v appce nikdy jeden osamělý řádek
     if (!rows.length) { L('dopln: nic se nevešlo', R(sec).top, R(sec).bottom); sec.remove(); return false; }
@@ -199,10 +200,15 @@
         function delejPush() {
           var kap = mz.map(kapac), sumK = kap.reduce(function (a, b) { return a + b; }, 0);
           var zbyva2 = push;
+          // v8-19.4 (Lukáš 27. 12. 12:07: „žádná volná místa, vyplnit něčím podstatným“): je-li na první obrazovce graf, volné místo
+          // dostane on – vyšší graf čte se líp a nevznikne žádná prázdná mezera (ani po posunutí stránky)
+          var gr = [].filter.call(k.querySelectorAll('.spark, .spark8 svg'), function (x) { return vidi(x) && R(x).bottom < d && R(x).top > strop0(k); })[0];
+          if (gr && zbyva2 > 2) { var gh = R(gr).height, ga = Math.min(zbyva2, Math.max(0, 220 - gh)); if (ga > 0.5) { nastav(gr, 'height', gh + ga); zbyva2 -= ga; } }
           for (var r = 0; r < 3 && zbyva2 > 0.5; r++) { var vol2 = mz.filter(function (x, q) { return kap[q] > 0.5; }); if (!vol2.length) break; var po = zbyva2 / vol2.length;
             mz.forEach(function (x, q) { if (kap[q] <= 0.5) return; var a = Math.min(po, kap[q]); pridej(x, a); kap[q] -= a; zbyva2 -= a; }); }
           if (zbyva2 > 6) zbyva2 -= heroFill(k, hero, zbyva2);   // v8-11.1: zbytek díry do hlavní karty
-          if (false && zbyva2 > 0.5 && hero) { var hd = [].filter.call(hero.children, function (x, q) { var pr = x.previousElementSibling; return q > 0 && vidi(x) && R(x).top > strop0(k) && !(pr && pr.matches('h1, h2, h3, .tip-k, .hl, .kdy')); });   // titulek a podtitulek drží u sebe   // mezi bloky to nestačilo – pár px i dovnitř hlavní karty (nejvýš 12 na mezeru)
+          // v8-19.4 (Lukáš 27. 12. 12:07): zbytek po pár px do mezer uvnitř hlavní karty – žádná díra pod ní
+          if (zbyva2 > 0.5 && hero) { var hd = [].filter.call(hero.children, function (x, q) { var pr = x.previousElementSibling; return q > 0 && vidi(x) && R(x).top > strop0(k) && !(pr && pr.matches('h1, h2, h3, .tip-k, .hl, .kdy')); });   // titulek a podtitulek drží u sebe   // mezi bloky to nestačilo – pár px i dovnitř hlavní karty (nejvýš 12 na mezeru)
             if (hd.length) { var ph = Math.min(12, zbyva2 / hd.length); hd.forEach(function (x) { nastav(x, 'margin-top', (parseFloat(getComputedStyle(x).marginTop) || 0) + ph); }); zbyva2 -= ph * hd.length; } }
           var zb = d + 14 - R(j.el).top, ze = j.el;   // o kus pod lištu – ani háček nad písmenem nesmí vykouknout while (ze.parentElement && ze.parentElement !== k && ze.parentElement.firstElementChild === ze) ze = ze.parentElement; while (ze.parentElement && ze.parentElement !== k && ze.parentElement.firstElementChild === ze) ze = ze.parentElement;   // okraj prvního dítěte se slévá s rodičem – posunout celý blok
           for (var z2 = 0; z2 < 4 && zb > 0.5 && ze && ze !== k; z2++) {   // zbytek (slévání okrajů): když se blok nepohne, posunout jeho rodiče odsazením
