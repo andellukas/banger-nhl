@@ -1,13 +1,13 @@
 {
  "model": "CORE 4.3 SE v2.5",
- "vytvoreno": "2026-12-27T22:31:38Z",
+ "vytvoreno": "2026-12-27T22:46:43Z",
  "tipDne": 2026020613,
  "tipyZamcene": false,
  "tipDneDruh": "model",
  "tipDneTym": "EDM",
  "tipDneOd": 1.48,
  "tipDneKurz": 1.556,
- "aktualizace": "2026-12-27T22:30:55Z",
+ "aktualizace": "2026-12-27T22:46:08Z",
  "zapasy": [
   {
    "gameId": 2026020612,
@@ -519,10 +519,10 @@
    "start": "2026-12-28T00:00:00Z",
    "home": "NYI",
    "away": "OTT",
-   "predictedAt": "2026-12-27T22:30:55+00:00",
+   "predictedAt": "2026-12-27T22:46:08+00:00",
    "version": "shadow-v1.19",
    "tip": null,
-   "sha": "53da4ca4e647d469",
+   "sha": "2f0628964194b24a",
    "homeShort": "NY Islanders",
    "awayShort": "Ottawa",
    "pHome": 0.3518,
@@ -561,7 +561,7 @@
    "brankari": {
     "NYI": {
      "jmeno": "Semyon Varlamov",
-     "stav": "posledni zapas",
+     "stav": "confirmed",
      "cech": null
     },
     "OTT": {
@@ -607,15 +607,8 @@
      }
     }
    },
-   "gkAlt": {
-    "NYI": [
-     "Sorokin",
-     0.3582
-    ]
-   },
-   "gkNepotvrzen": [
-    "NYI"
-   ],
+   "gkAlt": {},
+   "gkNepotvrzen": [],
    "verdikt": null,
    "rozborZamceny": true,
    "tipDrive": null

@@ -213,7 +213,7 @@ Jednoduše: Každý den se díváme, kde jsme se spletli. Model ale neměníme n
 
 # Dnešní stav
 
-Stav dat: 27. 12. 2026 23:31 (český čas). Model CORE 4.3 SE v2.5. Časy zápasů jsou v českém čase.
+Stav dat: 27. 12. 2026 23:46 (český čas). Model CORE 4.3 SE v2.5. Časy zápasů jsou v českém čase.
 Šance = odhad modelu, že tým vyhraje (včetně prodloužení a nájezdů). Tip = model vidí výhodu proti kurzu sázkovek; „vyplatí se od kurzu X“ = sázka má smysl jen při kurzu aspoň X. Bez tipu = model nevidí výhodnou sázku.
 
 == Zápasy dnes (27. 12. 2026, hokejový večer) ==
@@ -222,7 +222,7 @@ Stav dat: 27. 12. 2026 23:31 (český čas). Model CORE 4.3 SE v2.5. Časy zápa
 - Edmonton Oilers (hosté) – Columbus Blue Jackets (domácí), začátek v noci 0:00. Šance: Columbus 32 %, Edmonton 68 %. Kurz sázkovek (DraftKings): Columbus 2,50, Edmonton 1,56. TIP: Vsaď na tým Edmonton, vyplatí se od kurzu 1,48. (Tip dne) Brankáři: Columbus Cam Talbot (potvrzený), Edmonton Devon Levi (potvrzený). Tip uložen 27. 12. 23:30, kontrolní kód bb883e121601ba69, detail https://banger-tipy.cz/nahled/zapas/2026-12-27-edmonton-columbus.html
 - Dallas Stars (hosté) – Montréal Canadiens (domácí), začátek v noci 1:00. Šance: Montréal 46 %, Dallas 54 %. Kurz sázkovek (DraftKings): Montréal 1,98, Dallas 1,85. Bez tipu (favorit Dallas 54 %). Brankáři: Montréal Jakub Dobes (podle posledního zápasu), Dallas Jake Oettinger (potvrzený). Češi: Dobeš (Montréal, brankář). Tip uložen 27. 12. 23:30, kontrolní kód 70256c85663272eb, detail https://banger-tipy.cz/nahled/zapas/2026-12-27-dallas-montreal.html
 - Boston Bruins (hosté) – New Jersey Devils (domácí), začátek v noci 1:00. Šance: New Jersey 65 %, Boston 35 %. Kurz sázkovek (DraftKings): New Jersey 1,50, Boston 2,64. Bez tipu (favorit New Jersey 65 %). Brankáři: New Jersey Jake Allen (potvrzený), Boston Michael DiPietro (podle posledního zápasu). Češi: Zacha (Boston), Pastrňák (Boston). Tip uložen 27. 12. 23:30, kontrolní kód 310f6faa05c4aa43, detail https://banger-tipy.cz/nahled/zapas/2026-12-27-boston-new-jersey.html
-- Ottawa Senators (hosté) – New York Islanders (domácí), začátek v noci 1:00. Šance: NY Islanders 35 %, Ottawa 65 %. Kurz sázkovek (DraftKings): NY Islanders 2,64, Ottawa 1,50. Bez tipu (favorit Ottawa 65 %). Brankáři: NY Islanders Semyon Varlamov (podle posledního zápasu), Ottawa Linus Ullmark (potvrzený). Češi: Palát (NY Islanders). Tip uložen 27. 12. 23:30, kontrolní kód 53da4ca4e647d469, detail https://banger-tipy.cz/nahled/zapas/2026-12-27-ottawa-ny-islanders.html
+- Ottawa Senators (hosté) – New York Islanders (domácí), začátek v noci 1:00. Šance: NY Islanders 35 %, Ottawa 65 %. Kurz sázkovek (DraftKings): NY Islanders 2,64, Ottawa 1,50. Bez tipu (favorit Ottawa 65 %). Brankáři: NY Islanders Semyon Varlamov (potvrzený), Ottawa Linus Ullmark (potvrzený). Češi: Palát (NY Islanders). Tip uložen 27. 12. 23:46, kontrolní kód 2f0628964194b24a, detail https://banger-tipy.cz/nahled/zapas/2026-12-27-ottawa-ny-islanders.html
 - Colorado Avalanche (hosté) – Anaheim Ducks (domácí), začátek v noci 2:00. Šance: Anaheim 34 %, Colorado 66 %. Kurz sázkovek (DraftKings): Anaheim 2,45, Colorado 1,57. Bez tipu (favorit Colorado 66 %). Brankáři: Anaheim Ville Husso (nepotvrzený), Colorado Ilya Nabokov (podle posledního zápasu). Tip uložen 27. 12. 23:30, kontrolní kód 712cace3e483b0a0, detail https://banger-tipy.cz/nahled/zapas/2026-12-27-colorado-anaheim.html
 
 == Zápasy zítra (28. 12. 2026, hokejový večer) ==
