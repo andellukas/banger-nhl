@@ -1,4 +1,4 @@
-// BANGER plocha2 v8-24.0 (stránka uvnitř aplikace bez hlavičky webu) / v8-23.0 (dlaždice metodiky s nadpisem jeden celek) / v8-21.0 (Výsledky: graf menší, Vyzkoušej celé na první obrazovce; graf roste nejvýš na 120 px) / v8-19.4 (volné místo dostane graf na první obrazovce) / v8-19.3 (bez odebírání výplně při posunu a bez přepočtu při schování lišty prohlížeče) / v8-15.3 (appka: doplnění i do jednoho obalu, uvnitř okrajů) / v8-15.2 (patička celá nebo pod okrajem, doplnění i před patičku) / v8-15.1 (kritik: sloučit s Co dál, žádný osamělý řádek, nenafukovat kartu) / v8-15.0 (Lukáš 24. 12. 0:33: „žádné obří mezery, místo vyplnit něčím užitečným“) – volné místo na první obrazovce
+// BANGER plocha2 v8-25.0 (předplatitel bez prodejních bloků) / v8-24.0 (stránka uvnitř aplikace bez hlavičky webu) / v8-23.0 (dlaždice metodiky s nadpisem jeden celek) / v8-21.0 (Výsledky: graf menší, Vyzkoušej celé na první obrazovce; graf roste nejvýš na 120 px) / v8-19.4 (volné místo dostane graf na první obrazovce) / v8-19.3 (bez odebírání výplně při posunu a bez přepočtu při schování lišty prohlížeče) / v8-15.3 (appka: doplnění i do jednoho obalu, uvnitř okrajů) / v8-15.2 (patička celá nebo pod okrajem, doplnění i před patičku) / v8-15.1 (kritik: sloučit s Co dál, žádný osamělý řádek, nenafukovat kartu) / v8-15.0 (Lukáš 24. 12. 0:33: „žádné obří mezery, místo vyplnit něčím užitečným“) – volné místo na první obrazovce
 // nejdřív vyplní řádky „Další na BANGERu“ (šablona #p2-dopln, jen celé řádky, nic na aktuální stránku ani dvakrát), teprve zbytek jde do mezer.
 // v8-11.1 (dřív v8-8.1) / app-v1.67 – jednoplochová první obrazovka (Lukáš 15. 12. 18:17 a 16. 12. 14:51).
 // Na mobilu první obrazovka končí celým prvkem (řádkem nebo celou krabicí), nikdy useknutým, a bez díry.
@@ -19,6 +19,46 @@
     if (/ucet\.html|nahled\/app|\/app\/|#ucet/.test(h)) { e.preventDefault(); try { window.top.postMessage({ banger: 'ucet', href: a.href }, location.origin); } catch (x) { } }
     else if (a.target === '_blank') a.removeAttribute('target');
   }, true);
+})();
+// v8-25.0 (Lukáš 27. 12. 20:04): kdo má předplatné nebo zkušební 3 večery, nevidí na webu „Vyzkoušet zdarma“ ani nabídky na 149 Kč.
+// Stav účtu z api/me.php (na 10 min v sessionStorage, ať se stránka neprokresluje); prodejní bloky se schovají, první obrazovka se přepočítá.
+(function () {
+  if (location.pathname.indexOf('nahled') >= 0 && location.pathname.indexOf('app') >= 0) return;   // aplikace má vlastní účet
+  var K = 'banger_ja', S = String.fromCharCode(47), H = document.documentElement;
+  function nastav(p, z) { H.classList.toggle('ja-prem', !!p); H.classList.toggle('ja-zkus', !!p && !z); }   // ja-zkus = zkušební 3 večery (ještě nezaplatil)
+  try { var c = JSON.parse(sessionStorage.getItem(K) || 'null'); if (c && Date.now() - c.t < 6e5) nastav(c.p, c.z); } catch (e) { }
+  function prodejni(a) { var h = a.getAttribute('href') || ''; return /ucet\.html/.test(h) && !/koupit=vip/.test(h) || /cenik\.html/.test(h) && a.closest('.akce,.nab,.gar-k'); }
+  function uklid() {
+    if (!H.classList.contains('ja-prem')) return;
+    document.querySelectorAll('main a[href]').forEach(function (a) {
+      if (!prodejni(a)) return;
+      if (a.closest('.tip-k') && a.closest('section.karta.blok')) return;   // zámek u doporučení odemyká debata.js
+      var akce = a.closest('.akce'), hero = a.closest('.hk, .karta.tip');
+      if (H.classList.contains('ja-zkus') && /^(ucet\.html|\.\.\/ucet\.html)/.test(a.getAttribute('href') || '') && a.classList.contains('btn-z') && !a.closest('section.karta.blok')) {
+        // Lukáš 20:06: zkoušející ještě nezaplatil – předplatné nabídnout můžeme, „zdarma“ už ne
+        var sz = a.closest('section.sek'), nh = sz && sz.querySelector('.sek-h');
+        if (sz && nh && /zdarma/i.test(nh.textContent)) { sz.style.display = 'none'; return; }
+        a.textContent = 'Předplatit za 149 Kč měsíčně'; a.setAttribute('href', location.origin + S + 'ucet.html?koupit=premium_month_zakl');
+        var bl = a.closest('.akce, .nab, .gar-k') || a.parentNode;
+        bl.querySelectorAll('.cena, .gar, .cen-o').forEach(function (x) { (x.closest('.cena, .gar') || x).style.display = 'none'; });
+        return;
+      }
+      if (hero && akce) { akce.style.display = 'none'; return; }
+      var sek = a.closest('section.sek, section.karta');
+      if (sek && !sek.classList.contains('hk') && !sek.querySelector('.tip-k .zamek')) sek.style.display = 'none';
+      else if (akce) akce.style.display = 'none';
+    });
+    document.querySelectorAll('.hl .btn-s').forEach(function (b) { if (/app/.test(b.getAttribute('href') || '')) { b.textContent = 'Účet'; b.setAttribute('href', location.origin + S + 'ucet.html'); } });
+  }
+  document.addEventListener('DOMContentLoaded', function () {
+    uklid();
+    fetch(location.origin + S + 'api' + S + 'me.php', { credentials: 'same-origin', cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (j) {
+      var p = !!(j && (j.premium || j.vip)), z = !!(j && (j.zaplaceno || j.vip)), bylo = H.classList.contains('ja-prem');
+      try { sessionStorage.setItem(K, JSON.stringify({ p: p, z: z, t: Date.now() })); } catch (e) { }
+      nastav(p, z); if (p && !bylo) { uklid(); try { dispatchEvent(new Event('banger:panel')); } catch (e) { } }
+      else if (!p && bylo) location.reload();
+    }).catch(function () { });
+  });
 })();
 (function () {
   window.BANGER_P2 = true;

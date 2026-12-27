@@ -1049,3 +1049,7 @@ main > .karta.blok:has(.kurz),main > .karta.blok:has(h3),.karta.plan-h,.karta.pl
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .uc-f[hidden],.uc-r[hidden],#ucIn[hidden],.uc-vipk a[hidden],.uc-b[hidden]{display:none!important}
 .uc-plan button:disabled{opacity:.45;cursor:default;box-shadow:none}
+
+/* debata-v1.7: odemčený Kdo dá gól (předplatitel) – jména bez rozmazání */
+.gt-ok .gt-j,.gt-ok .gt-p{filter:none;color:var(--t);user-select:auto}
+.gt-ok b{color:var(--t)}

@@ -1,4 +1,4 @@
-// BANGER účet na webu – ucet-v1.0 (v8-24.0, Lukáš 27. 12. 19:13: „buď jsem v aplikaci, nebo na stránkách“).
+// BANGER účet na webu – ucet-v1.1 (v8-24.0, Lukáš 27. 12. 19:13: „buď jsem v aplikaci, nebo na stránkách“).
 // Registrace, přihlášení, předplatné a nákup přímo na webu, bez skoku do aplikace. Stejné API jako aplikace.
 // Adresy se skládají za běhu (lomítka v textu přepisuje převod odkazů při stavbě náhledu).
 (function () {
@@ -76,6 +76,7 @@
   function nacti() {
     return Promise.all([api('me.php'), api('products.php')]).then(function (v) {
       st.ja = v[0] && v[0].email ? v[0] : null;
+      try { sessionStorage.setItem('banger_ja', JSON.stringify({ p: !!(st.ja && (st.ja.premium || st.ja.vip)), z: !!(st.ja && (st.ja.zaplaceno || st.ja.vip)), t: Date.now() })); } catch (e) { }   // ostatní stránky hned bez prodejních bloků
       if (v[1] && v[1].products) { st.produkty = v[1].products; st.platby = !!v[1].payments_enabled; }
       kresli();
       if (st.ja && koupit) { var p = st.produkty.find(function (x) { return x.product === koupit; }); koupit = null; if (p && p.price_czk > 0 && st.platby) otevriNakup(p); }
