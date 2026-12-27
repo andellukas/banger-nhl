@@ -10,16 +10,13 @@ jobs:
           python3 - <<'PY'
           import json, urllib.request
           def j(u): return json.load(urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0"}), timeout=20))
-          sb = j("https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/scoreboard?dates=20261226")
-          ev = sb["events"][0]["id"]; print("event", ev, sb["events"][0]["name"])
-          s = j(f"https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/summary?event={ev}")
-          print("klíče", list(s.keys()))
-          pl = s.get("plays") or []
-          print("plays", len(pl))
-          typy = {}
-          for p in pl: typy[(p.get("type") or {}).get("text")] = typy.get((p.get("type") or {}).get("text"), 0) + 1
-          print(typy)
-          sh = [p for p in pl if "shot" in ((p.get("type") or {}).get("text") or "").lower() or (p.get("type") or {}).get("text") in ("Goal",)]
-          for p in sh[:3]: print(json.dumps(p)[:800])
-          print("se souřadnicí:", sum(1 for p in pl if p.get("coordinate")), "z", len(pl))
+          s = j("https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/summary?event=401892994")
+          pl = s["plays"]
+          print("ESPN header", json.dumps(s["header"]["competitions"][0]["competitors"][0]["team"])[:200])
+          for p in [x for x in pl if (x.get("type") or {}).get("text") in ("Shot", "Goal", "Missed")][:12]:
+              print("E", p["period"]["number"], p["clock"]["displayValue"], (p.get("team") or {}).get("id"), p.get("coordinate"), p["text"][:60], [k for k in p.keys() if k not in ("participants","text")])
+          n = j("https://api-web.nhle.com/v1/gamecenter/2026020601/play-by-play")
+          print("NHL home", n["homeTeam"]["abbrev"], n["homeTeam"]["id"])
+          for p in [x for x in n["plays"] if x.get("typeDescKey") in ("shot-on-goal", "goal", "missed-shot")][:12]:
+              d = p["details"]; print("N", p["periodDescriptor"]["number"], p["timeInPeriod"], d.get("eventOwnerTeamId"), d.get("xCoord"), d.get("yCoord"), d.get("shotType"), p.get("situationCode"), p.get("homeTeamDefendingSide"))
           PY
