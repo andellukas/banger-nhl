@@ -1,13 +1,13 @@
 {
  "model": "CORE 4.3 SE v2.5",
- "vytvoreno": "2026-12-27T20:58:55Z",
+ "vytvoreno": "2026-12-27T21:02:57Z",
  "tipDne": 2026020613,
  "tipyZamcene": false,
  "tipDneDruh": "model",
  "tipDneTym": "EDM",
  "tipDneOd": 1.48,
  "tipDneKurz": 1.556,
- "aktualizace": "2026-12-27T20:44:12Z",
+ "aktualizace": "2026-12-27T20:59:21Z",
  "zapasy": [
   {
    "gameId": 2026020612,
@@ -110,10 +110,10 @@
    "start": "2026-12-27T22:00:00Z",
    "home": "STL",
    "away": "NYR",
-   "predictedAt": "2026-12-27T20:44:12+00:00",
+   "predictedAt": "2026-12-27T20:59:21+00:00",
    "version": "shadow-v1.19",
    "tip": null,
-   "sha": "4a0e478da0b738c9",
+   "sha": "86d0087cf1ce9aa4",
    "homeShort": "St. Louis",
    "awayShort": "NY Rangers",
    "pHome": 0.5804,
@@ -147,7 +147,7 @@
    "brankari": {
     "STL": {
      "jmeno": "Joel Hofer",
-     "stav": "projected",
+     "stav": "confirmed",
      "cech": null
     },
     "NYR": {
@@ -193,15 +193,8 @@
      }
     }
    },
-   "gkAlt": {
-    "STL": [
-     "Binnington",
-     0.5613
-    ]
-   },
-   "gkNepotvrzen": [
-    "STL"
-   ],
+   "gkAlt": {},
+   "gkNepotvrzen": [],
    "verdikt": null,
    "rozborZamceny": true,
    "tipDrive": null

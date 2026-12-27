@@ -136,7 +136,7 @@ gameId,gameDate,start,home,away,predictedAt,version,tip,sha,homeShort,awayShort,
 2026020610,2026-12-26,2026-12-27T03:00:00Z,LAK,UTA,2026-12-27T01:24:21+00:00,shadow-v1.16,,b5f24f74e0b7b9c7,Los Angeles,Utah,0.473,0.4573,2.1,1.769,4,0,1,,,,,,,,,/zapas/2026-12-26-utah-los-angeles.html
 2026020611,2026-12-26,2026-12-27T03:00:00Z,SJS,VGK,2026-12-27T01:24:21+00:00,shadow-v1.16,home,c3bf1ffa3cf98519,San Jose,Vegas,0.4432,0.4004,2.4,1.602,4,3,1,1.4,6.5,1.79,-1.0,mene,,7,0,/zapas/2026-12-26-vegas-san-jose.html
 2026020612,2026-12-27,2026-12-27T20:00:00Z,CHI,PHI,2026-12-27T19:58:17+00:00,shadow-v1.19,,9d4d1c68242dfee0,Chicago,Philadelphia,0.4072,0.4486,2.14,1.741,,,,,,,,,,,,/zapas/2026-12-27-philadelphia-chicago.html
-2026020614,2026-12-27,2026-12-27T22:00:00Z,STL,NYR,2026-12-27T20:44:12+00:00,shadow-v1.19,,4a0e478da0b738c9,St. Louis,NY Rangers,0.5804,0.5514,1.741,2.14,,,,,,,,,,,,/zapas/2026-12-27-ny-rangers-st-louis.html
+2026020614,2026-12-27,2026-12-27T22:00:00Z,STL,NYR,2026-12-27T20:59:21+00:00,shadow-v1.19,,86d0087cf1ce9aa4,St. Louis,NY Rangers,0.5804,0.5514,1.741,2.14,,,,,,,,,,,,/zapas/2026-12-27-ny-rangers-st-louis.html
 2026020613,2026-12-27,2026-12-27T23:00:00Z,CBJ,EDM,2026-12-27T20:44:12+00:00,shadow-v1.19,away,2c8c2c645037a8dc,Columbus,Edmonton,0.3219,0.3836,2.5,1.556,,,,,,,,,,,,/zapas/2026-12-27-edmonton-columbus.html
 2026020615,2026-12-27,2026-12-28T00:00:00Z,MTL,DAL,2026-12-27T20:44:12+00:00,shadow-v1.19,,b0facac32cc02747,Montréal,Dallas,0.5191,0.4826,1.98,1.847,,,,,,,,,,,,/zapas/2026-12-27-dallas-montreal.html
 2026020616,2026-12-27,2026-12-28T00:00:00Z,NJD,BOS,2026-12-27T20:44:12+00:00,shadow-v1.19,,55cd37785d765e58,New Jersey,Boston,0.6593,0.6369,1.505,2.64,,,,,,,,,,,,/zapas/2026-12-27-boston-new-jersey.html
