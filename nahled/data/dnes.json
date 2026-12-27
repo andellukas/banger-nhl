@@ -1,13 +1,13 @@
 {
  "model": "CORE 4.3 SE v2.5",
- "vytvoreno": "2026-12-27T19:47:54Z",
+ "vytvoreno": "2026-12-27T19:59:11Z",
  "tipDne": 2026020613,
  "tipyZamcene": false,
  "tipDneDruh": "kurz",
  "tipDneTym": "EDM",
  "tipDneOd": 1.5,
  "tipDneKurz": 1.556,
- "aktualizace": "2026-12-27T19:43:02Z",
+ "aktualizace": "2026-12-27T19:58:17Z",
  "zapasy": [
   {
    "gameId": 2026020612,
@@ -15,16 +15,16 @@
    "start": "2026-12-27T20:00:00Z",
    "home": "CHI",
    "away": "PHI",
-   "predictedAt": "2026-12-27T19:43:02+00:00",
+   "predictedAt": "2026-12-27T19:58:17+00:00",
    "version": "shadow-v1.19",
    "tip": null,
    "sha": "9d4d1c68242dfee0",
    "homeShort": "Chicago",
    "awayShort": "Philadelphia",
    "pHome": 0.4072,
-   "marketPHome": 0.4365,
-   "decHome": 2.2,
-   "decAway": 1.704,
+   "marketPHome": 0.4486,
+   "decHome": 2.14,
+   "decAway": 1.741,
    "homeScore": null,
    "awayScore": null,
    "homeWin": null,
@@ -110,10 +110,10 @@
    "start": "2026-12-27T22:00:00Z",
    "home": "STL",
    "away": "NYR",
-   "predictedAt": "2026-12-27T19:27:49+00:00",
+   "predictedAt": "2026-12-27T19:58:17+00:00",
    "version": "shadow-v1.19",
    "tip": null,
-   "sha": "e4a428071f2e0b0e",
+   "sha": "4a0e478da0b738c9",
    "homeShort": "St. Louis",
    "awayShort": "NY Rangers",
    "pHome": 0.5804,
@@ -152,7 +152,7 @@
     },
     "NYR": {
      "jmeno": "Joonas Korpisalo",
-     "stav": "posledni zapas",
+     "stav": "confirmed",
      "cech": null
     }
    },
@@ -197,14 +197,9 @@
     "STL": [
      "Binnington",
      0.5613
-    ],
-    "NYR": [
-     "Shesterkin",
-     0.4372
     ]
    },
    "gkNepotvrzen": [
-    "NYR",
     "STL"
    ],
    "verdikt": null,
@@ -217,7 +212,7 @@
    "start": "2026-12-27T23:00:00Z",
    "home": "CBJ",
    "away": "EDM",
-   "predictedAt": "2026-12-27T19:27:49+00:00",
+   "predictedAt": "2026-12-27T19:58:17+00:00",
    "version": "shadow-v1.19",
    "tip": null,
    "sha": "57906961c01a4bba",
@@ -319,7 +314,7 @@
    "start": "2026-12-28T00:00:00Z",
    "home": "MTL",
    "away": "DAL",
-   "predictedAt": "2026-12-27T19:27:49+00:00",
+   "predictedAt": "2026-12-27T19:58:17+00:00",
    "version": "shadow-v1.19",
    "tip": null,
    "sha": "b0facac32cc02747",
@@ -427,7 +422,7 @@
    "start": "2026-12-28T00:00:00Z",
    "home": "NJD",
    "away": "BOS",
-   "predictedAt": "2026-12-27T19:27:49+00:00",
+   "predictedAt": "2026-12-27T19:58:17+00:00",
    "version": "shadow-v1.19",
    "tip": null,
    "sha": "55cd37785d765e58",
@@ -543,7 +538,7 @@
    "start": "2026-12-28T00:00:00Z",
    "home": "NYI",
    "away": "OTT",
-   "predictedAt": "2026-12-27T19:27:49+00:00",
+   "predictedAt": "2026-12-27T19:58:17+00:00",
    "version": "shadow-v1.19",
    "tip": null,
    "sha": "ef52b3aae68a3392",
@@ -650,7 +645,7 @@
    "start": "2026-12-28T01:00:00Z",
    "home": "ANA",
    "away": "COL",
-   "predictedAt": "2026-12-27T19:27:49+00:00",
+   "predictedAt": "2026-12-27T19:58:17+00:00",
    "version": "shadow-v1.19",
    "tip": null,
    "sha": "9217d329c1c0ddb6",
@@ -757,13 +752,13 @@
    "start": "2026-12-28T19:00:00Z",
    "home": "MIN",
    "away": "VGK",
-   "predictedAt": "2026-12-27T19:27:49+00:00",
+   "predictedAt": "2026-12-27T19:58:17+00:00",
    "version": "shadow-v1.19",
    "tip": null,
-   "sha": "cd589aca64cf1ab1",
+   "sha": "46917d27dfcd3362",
    "homeShort": "Minnesota",
    "awayShort": "Vegas",
-   "pHome": 0.6407,
+   "pHome": 0.6436,
    "marketPHome": 0.5635,
    "decHome": 1.704,
    "decAway": 2.2,
@@ -787,8 +782,8 @@
    "kdy": "zítra 20:00",
    "fav": "MIN",
    "favShort": "Minnesota",
-   "favP": 0.6407,
-   "vyplatiOd": 1.57,
+   "favP": 0.6436,
+   "vyplatiOd": 1.56,
    "edge": null,
    "cesi": [
     {
@@ -813,11 +808,11 @@
    "gkAlt": {
     "MIN": [
      "Gustavsson",
-     0.6375
+     0.6404
     ],
     "VGK": [
      "Hart",
-     0.3583
+     0.3555
     ]
    },
    "gkNepotvrzen": [
@@ -834,7 +829,7 @@
    "start": "2026-12-29T00:00:00Z",
    "home": "BUF",
    "away": "DET",
-   "predictedAt": "2026-12-27T19:27:49+00:00",
+   "predictedAt": "2026-12-27T19:58:17+00:00",
    "version": "shadow-v1.19",
    "tip": null,
    "sha": "b0655d9fa9330291",
@@ -906,7 +901,7 @@
    "start": "2026-12-29T00:00:00Z",
    "home": "CAR",
    "away": "TBL",
-   "predictedAt": "2026-12-27T19:27:49+00:00",
+   "predictedAt": "2026-12-27T19:58:17+00:00",
    "version": "shadow-v1.19",
    "tip": null,
    "sha": "d122e77fefc962b9",
@@ -978,7 +973,7 @@
    "start": "2026-12-29T00:00:00Z",
    "home": "FLA",
    "away": "NSH",
-   "predictedAt": "2026-12-27T19:27:49+00:00",
+   "predictedAt": "2026-12-27T19:58:17+00:00",
    "version": "shadow-v1.19",
    "tip": null,
    "sha": "6597a8ef588159c7",
@@ -1050,7 +1045,7 @@
    "start": "2026-12-29T00:00:00Z",
    "home": "WPG",
    "away": "SJS",
-   "predictedAt": "2026-12-27T19:27:49+00:00",
+   "predictedAt": "2026-12-27T19:58:17+00:00",
    "version": "shadow-v1.19",
    "tip": null,
    "sha": "c3ec4a0ac840cd0e",
@@ -1122,7 +1117,7 @@
    "start": "2026-12-29T00:00:00Z",
    "home": "WSH",
    "away": "EDM",
-   "predictedAt": "2026-12-27T19:27:49+00:00",
+   "predictedAt": "2026-12-27T19:58:17+00:00",
    "version": "shadow-v1.19",
    "tip": null,
    "sha": "b243465058d61cba",
@@ -1194,7 +1189,7 @@
    "start": "2026-12-29T02:30:00Z",
    "home": "VAN",
    "away": "LAK",
-   "predictedAt": "2026-12-27T19:27:49+00:00",
+   "predictedAt": "2026-12-27T19:58:17+00:00",
    "version": "shadow-v1.19",
    "tip": null,
    "sha": "65906c476f1096f2",
