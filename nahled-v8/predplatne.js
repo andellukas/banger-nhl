@@ -1,4 +1,4 @@
-/* predplatne-v1.0 (Lukáš 27. 12. 20:25): kdo má předplatné nebo zkušební 3 večery, vidí na webu to, za co platí:
+/* predplatne-v1.1 (Lukáš 27. 12. 20:25): kdo má předplatné nebo zkušební 3 večery, vidí na webu to, za co platí:
    - u všech zápasů v seznamech tip (ne zámek),
    - na úvodu místo ukázky debatu robotů k dnešnímu zápasu a odkazy na debaty ostatních zápasů.
    Data z placených sad dne (api/packs.php + api/unlock.php), vkládá se jen přes textContent. */
@@ -18,7 +18,11 @@
   }
   function tipyVSeznamu(hry) {
     document.querySelectorAll('a.rz[data-gid]').forEach(function (a) {
-      var g = hry[a.dataset.gid]; if (!g || (g.tip !== 'home' && g.tip !== 'away')) return;
+      var g = hry[a.dataset.gid]; if (!g) return;
+      if (g.tip !== 'home' && g.tip !== 'away') {   // doporučení je u každého zápasu: kde se nevyplatí vsadit, řekneme to (stejné místo jako tip, výška beze změny)
+        var st = a.querySelector('.st'); if (st && !st.querySelector('.tipz') && !/Konec|Hraje/.test(st.textContent)) st.appendChild(el('small', 'tipz bez', 'bez sázky'));
+        return;
+      }
       var zk = a.querySelector('.tipz.zk'); if (!zk) return;
       var tz = a.querySelectorAll('.tz[data-tym]'), tym = g.tip === 'home' ? tz[1] : tz[0]; if (!tym) return;
       var t = tym.dataset.tym; zk.className = 'tipz'; zk.textContent = 'tip ' + t;

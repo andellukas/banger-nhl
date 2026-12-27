@@ -1053,3 +1053,4 @@ main > .karta.blok:has(.kurz),main > .karta.blok:has(h3),.karta.plan-h,.karta.pl
 /* debata-v1.7: odemčený Kdo dá gól (předplatitel) – jména bez rozmazání */
 .gt-ok .gt-j,.gt-ok .gt-p{filter:none;color:var(--t);user-select:auto}
 .gt-ok b{color:var(--t)}
+.tipz.bez{color:var(--m)}   /* predplatne-v1.1: u zápasu bez výhody předplatitel vidí „bez sázky“ */
