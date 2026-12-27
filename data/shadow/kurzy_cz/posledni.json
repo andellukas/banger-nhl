@@ -1,8 +1,8 @@
 {
 "verze": "kurzy-cz-v1.2",
 "kdy": {
-"betano.cz": "2026-12-27T0326Z",
-"pinnacle": "2026-12-27T0326Z"
+"betano.cz": "2026-12-27T1223Z",
+"pinnacle": "2026-12-27T1223Z"
 },
 "zapasy": {
 "2026-12-26 FLA TBL": {
@@ -448,26 +448,26 @@
 "2026-12-27 CHI PHI": {
 "betano.cz": {
 "start": "2026-12-27T20:00:00.000Z",
-"kdy": "2026-12-27T0326Z",
+"kdy": "2026-12-27T1223Z",
 "vitez": {
-"home": 2.15,
+"home": 2.3,
 "away": 1.62
 },
 "rd": {
-"home": 2.95,
-"x": 3.8,
+"home": 3.1,
+"x": 4.0,
 "away": 2.05
 },
 "goly": {
 "hranice": 5.5,
 "over": 1.75,
-"under": 2.1
+"under": 2.07
 },
 "odkaz": "https://www.betano.cz/quoten/e-e/96014238"
 },
 "pinnacle": {
 "start": "2026-12-27T20:00:00.000Z",
-"kdy": "2026-12-27T0326Z",
+"kdy": "2026-12-27T1223Z",
 "vitez": {
 "home": 2.35,
 "away": 1.666
@@ -488,39 +488,39 @@
 "2026-12-27 STL NYR": {
 "betano.cz": {
 "start": "2026-12-27T22:00:00.000Z",
-"kdy": "2026-12-27T0326Z",
+"kdy": "2026-12-27T1223Z",
 "vitez": {
 "home": 1.75,
-"away": 1.95
+"away": 2.1
 },
 "rd": {
-"home": 2.25,
-"x": 3.8,
-"away": 2.62
+"home": 2.22,
+"x": 4.0,
+"away": 2.8
 },
 "goly": {
-"hranice": 5.5,
-"over": 1.78,
-"under": 2.05
+"hranice": 6.5,
+"over": 2.05,
+"under": 1.78
 },
 "odkaz": "https://www.betano.cz/quoten/e-e/96015403"
 },
 "pinnacle": {
 "start": "2026-12-27T22:00:00.000Z",
-"kdy": "2026-12-27T0326Z",
+"kdy": "2026-12-27T1223Z",
 "vitez": {
-"home": 1.775,
-"away": 2.17
+"home": 1.826,
+"away": 2.1
 },
 "rd": {
-"home": 2.2,
-"x": 4.19,
-"away": 2.74
+"home": 2.27,
+"x": 4.17,
+"away": 2.65
 },
 "goly": {
-"hranice": 6.0,
-"over": 1.84,
-"under": 2.04
+"hranice": 6.5,
+"over": 2.0,
+"under": 1.877
 },
 "odkaz": "https://www.pinnacle.com/en/e/e/e/1642486163"
 }
@@ -528,9 +528,9 @@
 "2026-12-27 CBJ EDM": {
 "betano.cz": {
 "start": "2026-12-27T23:00:00.000Z",
-"kdy": "2026-12-27T0326Z",
+"kdy": "2026-12-27T1223Z",
 "vitez": {
-"home": 2.27,
+"home": 2.25,
 "away": 1.57
 },
 "rd": {
@@ -539,67 +539,124 @@
 "away": 1.95
 },
 "goly": {
-"hranice": 5.5,
-"over": 1.75,
-"under": 2.07
+"hranice": 6.5,
+"over": 2.1,
+"under": 1.75
 },
 "odkaz": "https://www.betano.cz/quoten/e-e/96014278"
+},
+"pinnacle": {
+"start": "2026-12-27T23:00:00.000Z",
+"kdy": "2026-12-27T1223Z",
+"vitez": {
+"home": 2.52,
+"away": 1.591
+},
+"rd": {
+"home": 3.23,
+"x": 4.24,
+"away": 1.952
+},
+"goly": {
+"hranice": 6.0,
+"over": 1.961,
+"under": 1.909
+},
+"odkaz": "https://www.pinnacle.com/en/e/e/e/1642486164"
 }
 },
 "2026-12-28 MTL DAL": {
 "betano.cz": {
 "start": "2026-12-28T00:00:00.000Z",
-"kdy": "2026-12-27T0326Z",
+"kdy": "2026-12-27T1223Z",
 "vitez": {
-"home": 1.8,
+"home": 1.82,
 "away": 1.9
 },
 "rd": {
 "home": 2.32,
 "x": 3.75,
-"away": 2.57
+"away": 2.55
 },
 "goly": {
 "hranice": 5.5,
-"over": 2.1,
-"under": 1.75
+"over": 1.93,
+"under": 1.88
 },
 "odkaz": "https://www.betano.cz/quoten/e-e/96014498"
+},
+"pinnacle": {
+"start": "2026-12-28T00:00:00.000Z",
+"kdy": "2026-12-27T1223Z",
+"vitez": {
+"home": 2.04,
+"away": 1.869
+},
+"rd": {
+"home": 2.6,
+"x": 4.0,
+"away": 2.37
+},
+"goly": {
+"hranice": 5.5,
+"over": 2.07,
+"under": 1.813
+},
+"odkaz": "https://www.pinnacle.com/en/e/e/e/1642486165"
 }
 },
 "2026-12-28 NJD BOS": {
 "betano.cz": {
 "start": "2026-12-28T00:00:00.000Z",
-"kdy": "2026-12-27T0326Z",
+"kdy": "2026-12-27T1223Z",
 "vitez": {
-"home": 1.42,
-"away": 2.65
+"home": 1.44,
+"away": 2.6
 },
 "rd": {
-"home": 1.72,
+"home": 1.75,
 "x": 4.15,
-"away": 3.75
+"away": 3.65
 },
 "goly": {
 "hranice": 6.5,
 "over": 1.75,
-"under": 2.1
+"under": 2.07
 },
 "odkaz": "https://www.betano.cz/quoten/e-e/96014670"
+},
+"pinnacle": {
+"start": "2026-12-28T00:00:00.000Z",
+"kdy": "2026-12-27T1223Z",
+"vitez": {
+"home": 1.515,
+"away": 2.73
+},
+"rd": {
+"home": 1.826,
+"x": 4.5,
+"away": 3.48
+},
+"goly": {
+"hranice": 6.5,
+"over": 1.806,
+"under": 2.08
+},
+"odkaz": "https://www.pinnacle.com/en/e/e/e/1642480883"
 }
 },
 "2026-12-28 NYI OTT": {
 "betano.cz": {
 "start": "2026-12-28T00:00:00.000Z",
-"kdy": "2026-12-27T0326Z",
+"kdy": "2026-12-27T1223Z",
 "vitez": {
-"home": 2.4,
-"away": 1.5
+"home": 2.5,
+"away": 1.47
 },
 "rd": {
-"home": 3.35,
-"x": 4.0,
-"away": 1.85
+"home": 3.45,
+"x": 4.05,
+"away": 1.8
 },
 "goly": {
 "hranice": 5.5,
@@ -607,12 +664,31 @@
 "under": 2.05
 },
 "odkaz": "https://www.betano.cz/quoten/e-e/96014673"
+},
+"pinnacle": {
+"start": "2026-12-28T00:00:00.000Z",
+"kdy": "2026-12-27T1223Z",
+"vitez": {
+"home": 2.63,
+"away": 1.549
+},
+"rd": {
+"home": 3.38,
+"x": 4.27,
+"away": 1.892
+},
+"goly": {
+"hranice": 6.0,
+"over": 2.02,
+"under": 1.862
+},
+"odkaz": "https://www.pinnacle.com/en/e/e/e/1642480884"
 }
 },
 "2026-12-28 ANA COL": {
 "betano.cz": {
 "start": "2026-12-28T01:00:00.000Z",
-"kdy": "2026-12-27T0326Z",
+"kdy": "2026-12-27T1223Z",
 "vitez": {
 "home": 2.37,
 "away": 1.52
@@ -625,21 +701,21 @@
 "goly": {
 "hranice": 6.5,
 "over": 1.72,
-"under": 2.15
+"under": 2.12
 },
 "odkaz": "https://www.betano.cz/quoten/e-e/96016242"
 },
 "pinnacle": {
 "start": "2026-12-28T01:00:00.000Z",
-"kdy": "2026-12-27T0326Z",
+"kdy": "2026-12-27T1223Z",
 "vitez": {
-"home": 2.51,
-"away": 1.595
+"home": 2.55,
+"away": 1.578
 },
 "rd": {
-"home": 3.18,
-"x": 4.39,
-"away": 1.943
+"home": 3.26,
+"x": 4.4,
+"away": 1.909
 },
 "goly": {
 "hranice": 6.5,
