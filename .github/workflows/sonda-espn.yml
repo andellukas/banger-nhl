@@ -1,0 +1,25 @@
+name: BANGER sonda ESPN střely
+# 27. 12. 2026: má ESPN u střel souřadnice? (náhrada zálohy MoneyPuck – jen nekomerční)
+on: workflow_dispatch
+permissions: { contents: read }
+jobs:
+  sonda:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          python3 - <<'PY'
+          import json, urllib.request
+          def j(u): return json.load(urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0"}), timeout=20))
+          sb = j("https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/scoreboard?dates=20261226")
+          ev = sb["events"][0]["id"]; print("event", ev, sb["events"][0]["name"])
+          s = j(f"https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/summary?event={ev}")
+          print("klíče", list(s.keys()))
+          pl = s.get("plays") or []
+          print("plays", len(pl))
+          typy = {}
+          for p in pl: typy[(p.get("type") or {}).get("text")] = typy.get((p.get("type") or {}).get("text"), 0) + 1
+          print(typy)
+          sh = [p for p in pl if "shot" in ((p.get("type") or {}).get("text") or "").lower() or (p.get("type") or {}).get("text") in ("Goal",)]
+          for p in sh[:3]: print(json.dumps(p)[:800])
+          print("se souřadnicí:", sum(1 for p in pl if p.get("coordinate")), "z", len(pl))
+          PY
