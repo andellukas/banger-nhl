@@ -903,3 +903,9 @@ section.sek[class*=" z-"] .kr-n{color:var(--zc);background:color-mix(in srgb,var
 .db-a{color:#0b0c0e!important}
 .dbb-pr{background:#7cd4f2!important}.dbb-ku{background:#f2c75e!important}.dbb-br{background:#ff8a7a!important}
 .dbb-go{background:#32d17a!important}.dbb-se{background:#b69cff!important}.dbb-ko{background:#ffb35c!important}
+
+/* v8-19.1 (Lukáš 27. 12. 8:33: „ostatní stránky jako by ses na to vykašlal“): Brankáři – každý druhý zápas jemně podbarvený
+   přes celou šířku, ať se dlouhý seznam dá číst po zápasech (box-shadow + clip-path, rozměry beze změny) */
+.z-tipy .karta > a.bz:nth-child(even){background:rgba(124,212,242,.06);box-shadow:0 0 0 100vmax rgba(124,212,242,.06);clip-path:inset(0 -100vmax)}
+@media (min-width:720px){.z-tipy .karta > a.bz:nth-child(even){box-shadow:none;clip-path:none}}
+.z-tipy .bz-h b{color:var(--ice)}

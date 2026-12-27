@@ -963,3 +963,10 @@ section.sec.z-vysl,section.sec.z-prodej{position:relative;isolation:isolate}
 section.sec.z-vysl::before,section.sec.z-prodej::before{content:"";position:absolute;z-index:-1;top:-14px;bottom:-14px;left:50%;width:100vw;transform:translateX(-50%);
   background:linear-gradient(180deg,var(--zb),color-mix(in srgb,var(--zb) 45%,transparent));border-top:1px solid var(--zln)}
 section.sec.vc-sec.z-vysl::before{display:none}
+/* app-v2.29 (Lukáš 27. 12. 8:33: ostatní obrazovky jako by se na ně zapomnělo): Výsledky – hlavní karty se zeleným světlem, Účet – karta se zlatým */
+#v-vysledky .hk8{background:radial-gradient(120% 90% at 50% -30%,rgba(50,209,122,.12),transparent 60%),linear-gradient(180deg,#1a1e24,#14171c)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.07),inset 0 0 0 1px rgba(50,209,122,.15),0 20px 44px -20px rgba(0,0,0,.95)!important}
+#v-ucet .tile.form{background:radial-gradient(120% 90% at 50% -30%,rgba(242,199,94,.11),transparent 60%),linear-gradient(180deg,#1a1e24,#14171c)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.07),inset 0 0 0 1px rgba(242,199,94,.16),0 20px 44px -20px rgba(0,0,0,.95)!important}
+.sek-h h2{position:relative}
+.sek-h h2::before{content:"";position:absolute;left:-10px;top:50%;margin-top:-8px;height:16px;width:3px;border-radius:3px;background:#868b92}
