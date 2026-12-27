@@ -1,13 +1,13 @@
 {
  "model": "CORE 4.3 SE v2.5",
- "vytvoreno": "2026-12-27T19:33:05Z",
+ "vytvoreno": "2026-12-27T19:43:42Z",
  "tipDne": 2026020613,
  "tipyZamcene": false,
  "tipDneDruh": "kurz",
  "tipDneTym": "EDM",
  "tipDneOd": 1.5,
  "tipDneKurz": 1.556,
- "aktualizace": "2026-12-27T19:27:49Z",
+ "aktualizace": "2026-12-27T19:43:02Z",
  "zapasy": [
   {
    "gameId": 2026020612,
@@ -15,10 +15,10 @@
    "start": "2026-12-27T20:00:00Z",
    "home": "CHI",
    "away": "PHI",
-   "predictedAt": "2026-12-27T19:27:49+00:00",
+   "predictedAt": "2026-12-27T19:43:02+00:00",
    "version": "shadow-v1.19",
    "tip": null,
-   "sha": "1611160c23da60f0",
+   "sha": "9d4d1c68242dfee0",
    "homeShort": "Chicago",
    "awayShort": "Philadelphia",
    "pHome": 0.4072,
@@ -52,7 +52,7 @@
    "brankari": {
     "CHI": {
      "jmeno": "Spencer Knight",
-     "stav": "projected",
+     "stav": "confirmed",
      "cech": null
     },
     "PHI": {
@@ -98,15 +98,8 @@
      }
     }
    },
-   "gkAlt": {
-    "CHI": [
-     "Commesso",
-     0.4072
-    ]
-   },
-   "gkNepotvrzen": [
-    "CHI"
-   ],
+   "gkAlt": {},
+   "gkNepotvrzen": [],
    "verdikt": null,
    "rozborZamceny": true,
    "tipDrive": null
