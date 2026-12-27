@@ -1,4 +1,4 @@
-/* debata-zive-v1.3 (roboti čekají v řadě tlumeně, žádná prázdná díra); v1.2 (Lukáš 24. 12. 2026 15:42: „v okénku se musí něco dít, ne statické“): roboti píšou jeden po druhém jako v chatu.
+/* debata-zive-v1.4 (Lukáš 27. 12. 11:34: roboti o kousek pomaleji, ať se dá dočíst – po každé zprávě pauza na čtení podle délky); v1.3 (roboti čekají v řadě tlumeně, žádná prázdná díra); v1.2 (Lukáš 24. 12. 2026 15:42: „v okénku se musí něco dít, ne statické“): roboti píšou jeden po druhém jako v chatu.
    Text všech hlasů je v HTML od začátku (vyhledávače i bez JavaScriptu); skript ho schová a postupně „napíše“.
    v1.2 (kritik): karta si drží svoji konečnou výšku (nic pod ní neskáče), řádek s cenou je vidět od začátku dole,
    „píše“ s třemi tečkami je skutečný text v řádku. Bez animací (prefers-reduced-motion) je hned vidět všechno. */
@@ -18,8 +18,8 @@
       for (var j = 0; j < 3; j++) tt.appendChild(document.createElement('i'));
       ps.appendChild(tt);
       r.classList.remove('db-ceka'); r.classList.add('db-pise'); if (t) t.appendChild(ps);
-      setTimeout(function () { if (ps.parentNode) ps.parentNode.removeChild(ps); r.classList.remove('db-pise'); r.classList.add('db-ok'); setTimeout(dalsi, 450); },
-                 Math.min(2200, 700 + n * 14));
+      setTimeout(function () { if (ps.parentNode) ps.parentNode.removeChild(ps); r.classList.remove('db-pise'); r.classList.add('db-ok'); setTimeout(dalsi, Math.min(3500, 1200 + n * 25)); },
+                 Math.min(3000, 900 + n * 18));
     }
     dalsi();
   }
