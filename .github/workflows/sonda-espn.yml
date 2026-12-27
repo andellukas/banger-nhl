@@ -6,6 +6,7 @@ jobs:
   sonda:
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v4
       - run: |
           python3 - <<'PY'
           import json, urllib.request, sys
