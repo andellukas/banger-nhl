@@ -1,13 +1,13 @@
 {
  "model": "CORE 4.3 SE v2.5",
- "vytvoreno": "2026-12-27T18:00:30Z",
+ "vytvoreno": "2026-12-27T18:14:14Z",
  "tipDne": 2026020613,
  "tipyZamcene": false,
  "tipDneDruh": "kurz",
  "tipDneTym": "EDM",
  "tipDneOd": 1.5,
  "tipDneKurz": 1.556,
- "aktualizace": "2026-12-27T17:56:01Z",
+ "aktualizace": "2026-12-27T18:11:22Z",
  "zapasy": [
   {
    "gameId": 2026020612,
@@ -15,10 +15,10 @@
    "start": "2026-12-27T20:00:00Z",
    "home": "CHI",
    "away": "PHI",
-   "predictedAt": "2026-12-27T17:56:01+00:00",
+   "predictedAt": "2026-12-27T18:11:22+00:00",
    "version": "shadow-v1.19",
    "tip": null,
-   "sha": "a2378133b62dd793",
+   "sha": "04d1b9d6fdbc8191",
    "homeShort": "Chicago",
    "awayShort": "Philadelphia",
    "pHome": 0.4072,
@@ -57,7 +57,7 @@
     },
     "PHI": {
      "jmeno": "Joseph Woll",
-     "stav": "projected",
+     "stav": "posledni zapas",
      "cech": null
     }
    },
@@ -331,13 +331,13 @@
    "start": "2026-12-28T00:00:00Z",
    "home": "MTL",
    "away": "DAL",
-   "predictedAt": "2026-12-27T17:56:01+00:00",
+   "predictedAt": "2026-12-27T18:11:22+00:00",
    "version": "shadow-v1.19",
    "tip": null,
-   "sha": "6d5adb88ce04e84b",
+   "sha": "c154016f7b5d417c",
    "homeShort": "Montréal",
    "awayShort": "Dallas",
-   "pHome": 0.4893,
+   "pHome": 0.5191,
    "marketPHome": 0.4826,
    "decHome": 1.98,
    "decAway": 1.847,
@@ -359,10 +359,10 @@
    "hasGoals": true,
    "cas": "v noci 1:00",
    "kdy": "v noci na pondělí 1:00",
-   "fav": "DAL",
-   "favShort": "Dallas",
-   "favP": 0.5107,
-   "vyplatiOd": 1.96,
+   "fav": "MTL",
+   "favShort": "Montréal",
+   "favP": 0.5191,
+   "vyplatiOd": 1.93,
    "edge": null,
    "cesi": [
     {
@@ -423,7 +423,7 @@
    "gkAlt": {
     "MTL": [
      "Fowler",
-     0.4919
+     0.5217
     ]
    },
    "gkNepotvrzen": [
