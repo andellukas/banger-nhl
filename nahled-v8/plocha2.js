@@ -33,6 +33,16 @@
     document.querySelectorAll('main a[href]').forEach(function (a) {
       if (!prodejni(a)) return;
       if (a.closest('.tip-k') && a.closest('section.karta.blok')) return;   // zámek u doporučení odemyká debata.js
+      if (a.classList.contains('db-z')) {   // Lukáš 20:09: kdo má předplatné nebo zkušební dny, má z ukázky rovnou otevřít debatu
+        if (a.closest('[data-gid]')) return;   // u zápasu ji celou doplní debata.js
+        var tipA = document.querySelector('.hk a[href*="zapas"], .karta.tip a[href*="zapas"]');
+        if (!tipA) { a.style.display = 'none'; return; }
+        a.setAttribute('href', tipA.getAttribute('href').split('#')[0] + '#debata');
+        var zm = a.querySelector('.zamek'); if (zm) zm.remove();
+        var zt = a.querySelector('.db-zt'); if (zt) zt.textContent = 'Debata k dnešnímu Tipu dne';
+        var go = a.querySelector('.db-go'); if (go) go.textContent = 'Otevřít';
+        return;
+      }
       var akce = a.closest('.akce'), hero = a.closest('.hk, .karta.tip');
       if (H.classList.contains('ja-zkus') && /^(ucet\.html|\.\.\/ucet\.html)/.test(a.getAttribute('href') || '') && a.classList.contains('btn-z') && !a.closest('section.karta.blok')) {
         // Lukáš 20:06: zkoušející ještě nezaplatil – předplatné nabídnout můžeme, „zdarma“ už ne
