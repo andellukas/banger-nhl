@@ -11,7 +11,7 @@
 <link rel="apple-touch-icon" href="../app/ikona-192.png">
 <link rel="preload" href="../fonty/archivo-v3-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../styl.css?v=app-v0.70">
-<link rel="stylesheet" href="../app/app.css?v=app-v2.27">
+<link rel="stylesheet" href="../app/app.css?v=app-v2.28">
 </head>
 <body class="sirsi">
 <!-- BANGER aplikace app-v0.70 – vzhled a texty stejné jako web (web-gen-v1.5), kritika v2 v docs/UX_KRITIKA.md -->
@@ -32,19 +32,19 @@
  <div id="dny"></div>
  <p class="legenda">Číslo = šance na výhru · zeleně = tip</p>
  <div id="vcera"></div>
- <section class="sec muj-tym"><div class="sec-h"><h2>Tvůj tým</h2></div>
+ <section class="sec muj-tym z-tipy"><div class="sec-h"><h2>Tvůj tým</h2></div>
   <div class="mt-in"><label class="muj-tym-l" for="mujTym">Zápasy oblíbeného týmu uvidíš vždy nahoře.</label>
   <select id="mujTym"><option value="">Žádný</option></select></div>
  </section>
  </div><aside class="bok">
- <section class="sec" id="duvera" hidden>
+ <section class="sec z-vysl" id="duvera" hidden>
   <div class="sec-h"><h2>Vyplatí se to?</h2></div>
   <div class="text"><p>Zatím to nevíme jistě, tipujeme teprve od 6. 12. 2026. Vyšlo <b class="num" id="bVyslo">–</b> tipů. Kdo by vsadil 100 Kč na každý, má teď <b class="num" id="bKc">–</b>. Jestli se to vyplatí, ukáže až víc tipů.</p>
   <p>Na starých zápasech z let 2019–2026 (8 828 zápasů) náš výpočet trefil vítěze zhruba v 6 zápasech z 10.</p>
   <p>Každý tip ukládáme před zápasem a nejde ho změnit. <a class="lnk" href="../vysledky.html">Všechny výsledky včetně proher</a></p></div>
  </section>
- <section class="sec" id="poctive"><div class="sec-h"><h2>Jak ukládáme tipy</h2></div><div class="text"><p>Každý tip uložíme předem a nejde změnit. Ukazujeme všechny, i ty, co nevyšly.</p><p><a class="lnk" href="../vysledky.html">Jak dopadly naše tipy</a></p></div></section>
- <section class="sec" id="nabidka-s"><div class="sec-h"><h2>Celý BANGER za 149 Kč</h2></div>
+ <section class="sec z-vysl" id="poctive"><div class="sec-h"><h2>Jak ukládáme tipy</h2></div><div class="text"><p>Každý tip uložíme předem a nejde změnit. Ukazujeme všechny, i ty, co nevyšly.</p><p><a class="lnk" href="../vysledky.html">Jak dopadly naše tipy</a></p></div></section>
+ <section class="sec z-prodej" id="nabidka-s"><div class="sec-h"><h2>Celý BANGER za 149 Kč</h2></div>
  <div class="offer" id="nabidka">
   <p>Tip u každého zápasu, debata robotů a&nbsp;hlídání brankářů. Kdo dá gól navíc.</p>
   <button class="btn-gold" type="button" id="hlavniTlacitko">Vyzkoušet zdarma</button><p class="pozn" id="hlavniPozn">3 večery zdarma, bez karty.</p><p class="pozn gar">Bez karty a bez závazku. Zrušíš kdykoli, jedním klepnutím v účtu.</p>
@@ -83,7 +83,7 @@
    <div class="row"><span>Premium</span><b id="uPremium">ne</b></div>
   </div>
   <div class="zprava" id="uvitani" hidden><p id="uvitaniText"></p><button class="btn-gold maly2" type="button" id="uvitaniBtn">Ukázat střelce</button></div>
-  <section class="sec"><div class="sec-h"><h2>Ceník</h2></div>
+  <section class="sec z-prodej"><div class="sec-h"><h2>Ceník</h2></div>
    <div class="cenik" id="produkty"></div>
    <p class="pozn" id="plat-info"></p>
    <div class="gar-box"><b>Bez závazku, bez háčků</b><span>Předplatné zrušíš kdykoli jedním klepnutím, bez poplatku a bez otázek.</span></div>
@@ -132,8 +132,8 @@
 </nav>
 <!-- app-v2.20 (Lukáš 24. 12. 0:33): volné místo na první obrazovce vyplní plocha2.js odkazy na web (adresy ../../ = kořen banger-tipy.cz) -->
 <template id="p2-dopln"><section class="sek p2-dopln"><div class="sek-h"><h2>Další na BANGERu</h2></div><nav class="karta"><a class="odk" href="../../kdo-chyta-dnes.html">Kdo chytá dnes<span class="chev"></span></a><a class="odk" href="../../cesi-v-nhl.html">Češi v NHL<span class="chev"></span></a><a class="odk" href="../../tabulka.html">Tabulka NHL a šance na play-off<span class="chev"></span></a><a class="odk" href="../../jak-to-funguje.html">Jak počítáme šance<span class="chev"></span></a><a class="odk" href="../../vip.html">BANGER VIP<span class="chev"></span></a></nav></section></template>
-<script src="../app/plocha2.js?v=app-v2.27"></script>
-<script src="../app/app.js?v=app-v2.27" defer></script>
+<script src="../app/plocha2.js?v=app-v2.28"></script>
+<script src="../app/app.js?v=app-v2.28" defer></script>
 <script src="../app/zive.js?v=zive-v1.1" defer></script>
 </body>
 </html>

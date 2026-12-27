@@ -865,11 +865,6 @@ svg.e.zk{filter:saturate(.62) brightness(1.06)!important}
 /* zlaté tlačítko: sytější, lesk nahoře, zlatý stín, stisk */
 .btn-z{background:linear-gradient(180deg,#f6d27a,#ebbd4c);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -1px 0 rgba(0,0,0,.12),0 8px 22px -10px rgba(242,199,94,.7)}
 .btn-z:active{filter:brightness(.93)}
-/* nadpisy sekcí: barevná značka vlevo (v okraji, nic neposune) – při scrollu je jasné, kde začíná nová část */
-section.sek:not(.den) > .sek-h h2{position:relative}
-section.sek:not(.den) > .sek-h h2::before{content:"";position:absolute;left:-10px;top:50%;margin-top:-7px;height:14px;width:3px;border-radius:3px;background:var(--ice)}
-section.deb > .sek-h h2::before{background:#b69cff}
-section.p2-dopln > .sek-h h2::before{background:var(--zl)}
 /* řádky zápasů: jemná odezva na dotyk / najetí */
 .rz:hover,.odk:hover{background:rgba(255,255,255,.03)}
 /* výsledky: výhra zeleně svítí, prohra tlumeně červená */
@@ -878,3 +873,33 @@ section.p2-dopln > .sek-h h2::before{background:var(--zl)}
 /* odkazy v patičce a „Proč“ v barvě značky */
 .pata{border-top-color:rgba(255,255,255,.05)}
 section.gar-s > .sek-h h2::before{background:var(--zl)}
+
+/* ===== v8-19.0 zóny (Lukáš 27. 12. 7:42, Petr: chaos při scrollu, monotónní): každá část stránky má svou barvu =====
+   zápasy = ledová · výsledky = zelená · nabídka = zlatá · debata = fialová · ostatní = šedá. Jen barvy a pozadí, rozložení beze změny. */
+html{overflow-x:clip}
+.z-tipy{--zc:#7cd4f2;--zb:transparent;--zln:transparent}
+.z-vysl{--zc:#32d17a;--zb:rgba(50,209,122,.075);--zln:rgba(50,209,122,.22)}
+.z-prodej{--zc:#f2c75e;--zb:rgba(242,199,94,.075);--zln:rgba(242,199,94,.24)}
+.z-deb{--zc:#b69cff;--zb:rgba(182,156,255,.085);--zln:rgba(182,156,255,.26)}
+.z-info{--zc:#868b92;--zb:transparent;--zln:transparent}
+section.sek[class*=" z-"]{position:relative;isolation:isolate}
+section.sek[class*=" z-"] > .sek-h h2{position:relative}
+section.sek[class*=" z-"] > .sek-h h2::before{content:"";position:absolute;left:-10px;top:50%;margin-top:-8px;height:16px;width:3px;border-radius:3px;background:var(--zc)}
+section.sek[class*=" z-"] > .sek-h > span{color:color-mix(in srgb,var(--zc) 55%,var(--m))}
+/* mobil: barevné pásy přes celou šířku – při scrollu je hned vidět, kde začíná jiná část */
+@media (max-width:719px){
+  section.sek.z-vysl::before,section.sek.z-prodej::before,section.sek.z-deb::before{content:"";position:absolute;z-index:-1;top:-14px;bottom:-14px;left:50%;width:100vw;transform:translateX(-50%);
+    background:linear-gradient(180deg,var(--zb),color-mix(in srgb,var(--zb) 45%,transparent));border-top:1px solid var(--zln)}
+  section.sek.den.z-vysl::before{display:none}
+}
+/* počítač: karty dané části s nádechem její barvy */
+@media (min-width:720px){
+  section.sek.z-vysl > .karta,section.sek.z-prodej > .karta,section.sek.z-deb > .karta,section.sek.z-vysl > nav.karta,section.sek.z-prodej > nav.karta{
+    background:linear-gradient(180deg,var(--zb),transparent 70%),var(--k);box-shadow:inset 0 1px 0 var(--zln),inset 0 0 0 1px rgba(255,255,255,.035),0 12px 32px -16px rgba(0,0,0,.9)}
+}
+/* kroky „Co dostaneš“ a podobně: čísla v barvě části */
+section.sek[class*=" z-"] .kr-n{color:var(--zc);background:color-mix(in srgb,var(--zc) 14%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--zc) 30%,transparent)}
+/* debata: každý robot vlastní barvu */
+.db-a{color:#0b0c0e!important}
+.dbb-pr{background:#7cd4f2!important}.dbb-ku{background:#f2c75e!important}.dbb-br{background:#ff8a7a!important}
+.dbb-go{background:#32d17a!important}.dbb-se{background:#b69cff!important}.dbb-ko{background:#ffb35c!important}

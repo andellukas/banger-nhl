@@ -295,7 +295,7 @@ function kresli() {
     // app-v0.59 (Petr 11. 12.): řádek hodnotí favorita, tip je zvlášť jako štítek; nahoře „Favoriti x z y“ a „Tipy x z y“
     const favZ = (z) => (z.pHome >= 0.5 ? z.home : z.away), vitZ = (z) => (z.homeWin ? z.home : z.away), kr = (z, t) => t;
     const tp = vz.filter((z) => tipKdo(z)), to = tp.filter((z) => vitZ(z) === tipKdo(z)).length, fo = vz.filter((z) => vitZ(z) === favZ(z)).length, gg = d.vcera.goly;
-    const ob = el('section', 'sec vc-sec'); const oh = el('div', 'sec-h'); oh.appendChild(el('h2', '', den.charAt(0).toUpperCase() + den.slice(1))); ob.appendChild(oh);   // app-v1.29 (kritik bod 4): nadpis nad panelem
+    const ob = el('section', 'sec vc-sec z-vysl'); const oh = el('div', 'sec-h'); oh.appendChild(el('h2', '', den.charAt(0).toUpperCase() + den.slice(1))); ob.appendChild(oh);   // app-v1.29 (kritik bod 4): nadpis nad panelem
     const s2 = el('span', 'souc-2');
     const sf = el('span', 'souc');   // app-v1.48 (kritik): zelená jen u tipu sf.appendChild(el('small', '', 'Favoriti')); sf.append(`${fo} ${zze(vz.length)} ${vz.length}`); s2.appendChild(sf);
     if (tp.length) { const stp = el('span', 'souc' + (to && to * 2 >= tp.length ? ' ok' : '')); stp.appendChild(el('small', '', 'Tipy')); stp.append(`${to} ${zze(tp.length)} ${tp.length}`); s2.appendChild(stp); }
@@ -898,7 +898,7 @@ async function nactiVysledky() {
   };
   const kcS = (n) => `${n > 0 ? '+' : n < 0 ? '\u2212' : ''}${Math.abs(n)}\u00a0Kč`;
   const dnyV = poDnech(tipy, radekV, (rr) => kcS(Math.round(rr.reduce((a, z) => a + (z.profit || 0), 0) * 100)));   // app-v1.12: po dnech jako web
-  const gsec = el('section', 'sec gar-s'); const gsh = el('div', 'sec-h'); gsh.appendChild(el('h2', '', 'Vyzkoušej to 3 večery zdarma')); gsec.appendChild(gsh); const gk = el('div', 'gar8'); gsec.appendChild(gk);   // app-v1.92 (kritik 45. kolo, bod 4): nadpis nad blokem jako ostatní sekce gk.appendChild(el('p', '', 'Všechny tipy, střelci i góly na tři večery. Bez karty a bez jakéhokoli závazku.'));   // app-v0.94 (Lukáš 11:05)   // app-v0.85
+  const gsec = el('section', 'sec gar-s z-prodej'); const gsh = el('div', 'sec-h'); gsh.appendChild(el('h2', '', 'Vyzkoušej to 3 večery zdarma')); gsec.appendChild(gsh); const gk = el('div', 'gar8'); gsec.appendChild(gk);   // app-v1.92 (kritik 45. kolo, bod 4): nadpis nad blokem jako ostatní sekce gk.appendChild(el('p', '', 'Všechny tipy, střelci i góly na tři večery. Bez karty a bez jakéhokoli závazku.'));   // app-v0.94 (Lukáš 11:05)   // app-v0.85
   const MES = ['Leden', 'Únor', 'Březen', 'Duben', 'Květen', 'Červen', 'Červenec', 'Srpen', 'Září', 'Říjen', 'Listopad', 'Prosinec'];   // app-v0.87: měsíc v minusu = důvod ke koupi
   const tm = tipy.length ? tipy[0].gameDate.slice(0, 7) : null;
   if (tm) { const zm = Math.round(tipy.filter((z) => z.gameDate.slice(0, 7) === tm).reduce((a, z) => a + (z.profit || 0), 0) * 100);

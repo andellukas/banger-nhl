@@ -946,3 +946,20 @@ svg.e.zk{filter:saturate(.62) brightness(1.06)!important}
 .tabbar{background:rgba(9,10,13,.98)!important;backdrop-filter:saturate(1.4) blur(18px);-webkit-backdrop-filter:saturate(1.4) blur(18px);box-shadow:0 -1px 0 rgba(255,255,255,.06)}
 .tabbar a.on svg{filter:drop-shadow(0 0 8px rgba(124,212,242,.5))}
 .tile{box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 12px 32px -16px rgba(0,0,0,.9)}
+
+/* ===== app-v2.28 zóny (Lukáš 27. 12. 7:42, Petr: chaos při scrollu, monotónní) – stejně jako web v8-19.0:
+   zápasy = ledová · výsledky = zelená · nabídka = zlatá. Jen barvy, rozložení beze změny. ===== */
+html{overflow-x:clip}
+main{--zc:#7cd4f2}
+#v-vysledky{--zc:#32d17a}
+#v-ucet{--zc:#f2c75e}
+.z-tipy{--zc:#7cd4f2;--zb:transparent;--zln:transparent}
+.z-vysl{--zc:#32d17a;--zb:rgba(50,209,122,.075);--zln:rgba(50,209,122,.22)}
+.z-prodej{--zc:#f2c75e;--zb:rgba(242,199,94,.075);--zln:rgba(242,199,94,.24)}
+.sec-h h2{position:relative}
+.sec-h h2::before{content:"";position:absolute;left:-10px;top:50%;margin-top:-8px;height:16px;width:3px;border-radius:3px;background:var(--zc,#7cd4f2)}
+.sec-h .meta,.sec-h > span{color:color-mix(in srgb,var(--zc,#7cd4f2) 55%,#7d8591)}
+section.sec.z-vysl,section.sec.z-prodej{position:relative;isolation:isolate}
+section.sec.z-vysl::before,section.sec.z-prodej::before{content:"";position:absolute;z-index:-1;top:-14px;bottom:-14px;left:50%;width:100vw;transform:translateX(-50%);
+  background:linear-gradient(180deg,var(--zb),color-mix(in srgb,var(--zb) 45%,transparent));border-top:1px solid var(--zln)}
+section.sec.vc-sec.z-vysl::before{display:none}
