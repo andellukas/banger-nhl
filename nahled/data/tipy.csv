@@ -138,7 +138,7 @@ gameId,gameDate,start,home,away,predictedAt,version,tip,sha,homeShort,awayShort,
 2026020612,2026-12-27,2026-12-27T20:00:00Z,CHI,PHI,2026-12-27T19:58:17+00:00,shadow-v1.19,,9d4d1c68242dfee0,Chicago,Philadelphia,0.4072,0.4486,2.14,1.741,,,,,,,,,,,,/zapas/2026-12-27-philadelphia-chicago.html
 2026020614,2026-12-27,2026-12-27T22:00:00Z,STL,NYR,2026-12-27T21:45:13+00:00,shadow-v1.19,,86d0087cf1ce9aa4,St. Louis,NY Rangers,0.5804,0.5514,1.741,2.14,,,,,,,,,,,,/zapas/2026-12-27-ny-rangers-st-louis.html
 2026020613,2026-12-27,2026-12-27T23:00:00Z,CBJ,EDM,2026-12-27T22:30:55+00:00,shadow-v1.19,away,bb883e121601ba69,Columbus,Edmonton,0.3219,0.3836,2.5,1.556,,,,,,,,,,,,/zapas/2026-12-27-edmonton-columbus.html
-2026020615,2026-12-27,2026-12-28T00:00:00Z,MTL,DAL,2026-12-27T23:16:46+00:00,shadow-v1.19,,70256c85663272eb,Montréal,Dallas,0.4606,0.4826,1.98,1.847,,,,,,,,,,,,/zapas/2026-12-27-dallas-montreal.html
+2026020615,2026-12-27,2026-12-28T00:00:00Z,MTL,DAL,2026-12-27T23:47:09+00:00,shadow-v1.19,,04f1fe661bf218af,Montréal,Dallas,0.4632,0.4675,2.05,1.8,,,,,,,,,,,,/zapas/2026-12-27-dallas-montreal.html
 2026020616,2026-12-27,2026-12-28T00:00:00Z,NJD,BOS,2026-12-27T23:16:46+00:00,shadow-v1.19,,c4957cf7cb909bdc,New Jersey,Boston,0.6515,0.6369,1.505,2.64,,,,,,,,,,,,/zapas/2026-12-27-boston-new-jersey.html
 2026020617,2026-12-27,2026-12-28T00:00:00Z,NYI,OTT,2026-12-27T23:16:46+00:00,shadow-v1.19,,2f0628964194b24a,NY Islanders,Ottawa,0.3518,0.3631,2.64,1.505,,,,,,,,,,,,/zapas/2026-12-27-ottawa-ny-islanders.html
 2026020618,2026-12-27,2026-12-28T01:00:00Z,ANA,COL,2026-12-27T23:16:46+00:00,shadow-v1.19,,712cace3e483b0a0,Anaheim,Colorado,0.3439,0.3908,2.45,1.571,,,,,,,,,,,,/zapas/2026-12-27-colorado-anaheim.html
