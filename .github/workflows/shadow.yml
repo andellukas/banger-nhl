@@ -104,9 +104,9 @@ jobs:
           git config user.name "Lukáš Anděl"
           git config user.email "info@vyskovepraceandel.cz"
           if git fetch -q origin shadow-data; then
-            git checkout -q -B shadow-data FETCH_HEAD
+            git checkout -q -f -B shadow-data FETCH_HEAD   # shadow-v1.17 (27. 12.): -f – záloha (zaloha-v1.2) mění data/core43se/rozpis_nhl.json a checkout pak padal
           else
-            git checkout -q --orphan shadow-data && git rm -rqf .
+            git checkout -q -f --orphan shadow-data && git rm -rqf .
           fi
           mkdir -p data && rm -rf data/shadow && cp -r /tmp/shadow_out data/shadow
           git add -A data/shadow

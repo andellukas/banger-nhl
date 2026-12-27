@@ -61,7 +61,7 @@ jobs:
           git config user.name "Lukáš Anděl"
           git config user.email "info@vyskovepraceandel.cz"
           if git fetch -q --depth 1 origin backtest-results; then
-            git checkout -q -B backtest-results FETCH_HEAD
+            git checkout -q -f -B backtest-results FETCH_HEAD
           else
             git checkout -q --orphan backtest-results && git rm -rqf .
           fi

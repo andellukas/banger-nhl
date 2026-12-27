@@ -40,7 +40,7 @@ jobs:
           git config user.email "info@vyskovepraceandel.cz"
           for i in 1 2 3 4; do
             git fetch -q origin shadow-data
-            git checkout -q -B shadow-data FETCH_HEAD
+            git checkout -q -f -B shadow-data FETCH_HEAD
             mkdir -p data/players && cp /tmp/players/players.json data/players/players.json
             git add data/players/players.json
             git commit -q -m "hráči $(date -u +%Y-%m-%dT%H:%MZ)" || { echo "beze změny"; exit 0; }
