@@ -14,6 +14,8 @@
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a[href]'); if (!a) return;
     var h = a.getAttribute('href') || '';
+    var cesta = ''; try { cesta = new URL(a.href).pathname; } catch (x) { }
+    if (cesta === String.fromCharCode(47) || /index\.html$/.test(cesta)) { e.preventDefault(); try { window.top.postMessage({ banger: 'zpet' }, location.origin); } catch (x) { } return; }   // „Zápasy“ = zpět do aplikace
     if (/ucet\.html|nahled\/app|\/app\/|#ucet/.test(h)) { e.preventDefault(); try { window.top.postMessage({ banger: 'ucet', href: a.href }, location.origin); } catch (x) { } }
     else if (a.target === '_blank') a.removeAttribute('target');
   }, true);

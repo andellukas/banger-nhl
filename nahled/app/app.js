@@ -1041,6 +1041,7 @@ document.addEventListener('click', (e) => {
   e.preventDefault(); otevriWeb(a.href);
 });
 window.addEventListener('message', (e) => {
+  if (e.origin === location.origin && e.data && e.data.banger === 'zpet') { if (history.state && history.state.webv) history.back(); else zavriWeb(); return; }
   if (e.origin !== location.origin || !e.data || e.data.banger !== 'ucet') return;
   try { const u = new URL(e.data.href); const k = u.searchParams.get('koupit'); if (k && /^[a-z_]{2,30}$/.test(k)) sessionStorage.setItem('koupit', k); const z = u.searchParams.get('zapas'); if (z && /^[a-z0-9-]{5,80}$/.test(z)) st.cil = z; } catch (x) { }
   if (history.state && history.state.webv) history.back(); else zavriWeb();
