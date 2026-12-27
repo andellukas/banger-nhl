@@ -25,7 +25,7 @@ from core43se import engine as E
 from .history import ET, load_seasons, season_code
 from .odds import parse_espn_day
 
-VERSION = "shadow-v1.18"   # v1.18: + data/shadow/brankari_gsax.json – hodnocení brankářů z vlastního xG (náhrada MoneyPucku v živém CORE, Lukáš 27. 12.); v1.17: checkout -f; v1.16: kurzy na počet gólů z The Odds API (free 500 kreditů/měs., secret ODDS_API_KEY, nejvýš 1× za 3 h, Lukáš 21. 12.); v1.15: tiché sledování tipu proti unavenému týmu (unava); v1.14: zápis i při změně goalieAlt; v1.13: goalieAlt – šance s druhým brankářem u nepotvrzených (Petr 11. 12.); v1.12: mapa střel ukládá, kdo skutečně chytal (shotmap-v1.2); v1.11: play-off s nejistotou síly (playoff-v1.1); v1.10: + data/shadow/playoff.json (šance na play-off, playoff-v1); v1.9: + mapa střel a xG odehraných zápasů (data/shadow/strely, shotmap-v1); v1.8: tipy na střelce se zapíšou i k zápasům, které už tip mají; v1.7: tipy na střelce scorers-v1.1; v1.6: + tipy na střelce (scorers-v1) a po zápase skuteční střelci; v1.5: + data/shadow/standings.json (tabulka z odehraných zápasů, nic jiného se nemění)
+VERSION = "shadow-v1.19"   # v1.19: záloha kurzů z OddsPapi (Pinnacle/Betano), když ESPN kurz nedá (kurzy-zaloha-v1); v1.18: + data/shadow/brankari_gsax.json – hodnocení brankářů z vlastního xG (náhrada MoneyPucku v živém CORE, Lukáš 27. 12.); v1.17: checkout -f; v1.16: kurzy na počet gólů z The Odds API (free 500 kreditů/měs., secret ODDS_API_KEY, nejvýš 1× za 3 h, Lukáš 21. 12.); v1.15: tiché sledování tipu proti unavenému týmu (unava); v1.14: zápis i při změně goalieAlt; v1.13: goalieAlt – šance s druhým brankářem u nepotvrzených (Petr 11. 12.); v1.12: mapa střel ukládá, kdo skutečně chytal (shotmap-v1.2); v1.11: play-off s nejistotou síly (playoff-v1.1); v1.10: + data/shadow/playoff.json (šance na play-off, playoff-v1); v1.9: + mapa střel a xG odehraných zápasů (data/shadow/strely, shotmap-v1); v1.8: tipy na střelce se zapíšou i k zápasům, které už tip mají; v1.7: tipy na střelce scorers-v1.1; v1.6: + tipy na střelce (scorers-v1) a po zápase skuteční střelci; v1.5: + data/shadow/standings.json (tabulka z odehraných zápasů, nic jiného se nemění)
 STATE = Path(__file__).resolve().parent / "cache" / "shadow_state.pkl"
 OUT = Path(__file__).resolve().parent.parent / "data" / "shadow"
 MODELS = ("core43se_v2_kandidat", "core43se_v2_5_sestavy")
@@ -184,7 +184,7 @@ def totals_for(start, home, away, totals):
     return None
 
 
-def market_for(day, home, away, cache):
+def market_for(day, home, away, cache, start=None):
     if day not in cache:
         try:
             data = E.get_json(f"https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/scoreboard?dates={day.replace('-', '')}")
@@ -192,7 +192,31 @@ def market_for(day, home, away, cache):
         except Exception as err:      # noqa: BLE001
             print(f"ESPN {day}: {type(err).__name__}")
             cache[day] = {}
-    return cache[day].get((day, home, away))
+    mk = cache[day].get((day, home, away))
+    return mk or market_zaloha(home, away, start)   # kurzy-zaloha-v1 (27. 12.): když ESPN kurz nedá
+
+
+def market_zaloha(home, away, start):
+    """kurzy-zaloha-v1 (27. 12. 2026, Lukáš: seznam závislostí – kurzy byly jen z ESPN): záloha z OddsPapi (už je sbíráme
+    kvůli Betanu, data/shadow/kurzy_cz/posledni.json, aktualizace ~3× denně). Pinnacle (férová cena), jinak Betano.
+    Kurz na vítěze včetně prodloužení a nájezdů – stejný trh jako u ESPN."""
+    if not start:
+        return None
+    try:
+        d = json.loads((OUT / "kurzy_cz" / "posledni.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+    z = (d.get("zapasy") or {}).get(f"{str(start)[:10]} {home} {away}") or {}
+    for s in ("pinnacle", "betano.cz"):
+        v = (z.get(s) or {}).get("vitez") or {}
+        try:
+            dh, da = float(v["home"]), float(v["away"])
+        except (KeyError, TypeError, ValueError):
+            continue
+        if dh > 1 and da > 1:
+            ih, ia = 1 / dh, 1 / da
+            return {"pHome": ih / (ih + ia), "decHome": dh, "decAway": da, "vig": ih + ia - 1, "source": "oddspapi:" + s}
+    return None
 
 
 def sha(rec):
@@ -282,7 +306,7 @@ def predict_upcoming(now, models, xg_games, last_roster, last_starter, goalies, 
                 probs[m.name] = None if p is None else round(p, 4)
             gm = next((m for m in models if m.name == "goals_v1"), None)
             gl = getattr(gm, "last", None) if gm else None
-            mk = market_for(day, g["home"], g["away"], odds_cache)
+            mk = market_for(day, g["home"], g["away"], odds_cache, g.get("start"))
             if mk is not None and not mk.get("total"):
                 tt = totals_for(g["start"], g["home"], g["away"], totals)
                 if tt:
