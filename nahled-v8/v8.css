@@ -847,7 +847,7 @@ html,body{background:var(--bg)}
 /* jemné světlo nahoře stránky – stránka už není jedna černá plocha */
 body{background:radial-gradient(1200px 520px at 50% -180px,rgba(124,212,242,.075),transparent 70%) no-repeat,var(--bg)}
 /* hlavička: tenká linka při scrollu */
-.hl{background:rgba(7,8,11,.78);box-shadow:0 1px 0 rgba(255,255,255,.05)}
+.hl{background:var(--bg);box-shadow:0 1px 0 rgba(255,255,255,.05)}   /* v8-19.3: zase plné pozadí – průhledná lišta ukazovala text pod sebou */
 .zal a[aria-current]::after{background:var(--ice);box-shadow:0 0 12px rgba(124,212,242,.55)}
 .btn-s{box-shadow:inset 0 0 0 1px rgba(255,255,255,.09),inset 0 1px 0 rgba(255,255,255,.06)}
 /* karty: hloubka – světlá horní hrana, jemný rámeček, měkký stín */
@@ -928,3 +928,17 @@ main > .karta.blok:has(.kurz) .tip-k > span:first-child,main > .karta.blok:has(h
 @media (min-width:720px){
   main > .karta.blok:has(.kurz),main > .karta.blok:has(h3),.karta.plan-h,.karta.pl-vip{background:linear-gradient(180deg,var(--zb),transparent 70%),var(--k);box-shadow:inset 0 1px 0 var(--zln),inset 0 0 0 1px rgba(255,255,255,.035),0 12px 32px -16px rgba(0,0,0,.9)}
 }
+
+/* v8-19.3 (Lukáš 27. 12. 11:53: „volné místo dole jak prase, při posunu to poskočí“): barevný pás části začíná u jejího nadpisu
+   a k dolu se ztrácí – mezera, kterou dorovnání první obrazovky přidá NAD nadpis, zůstane čistě černá (dřív v ní byl prázdný barevný obdélník) */
+@media (max-width:719px){
+  section.sek.z-vysl::before,section.sek.z-prodej::before,section.sek.z-deb::before{display:none}
+  section.sek.z-vysl > .sek-h,section.sek.z-prodej > .sek-h,section.sek.z-deb > .sek-h{position:relative}
+  section.sek.z-vysl > .sek-h::after,section.sek.z-prodej > .sek-h::after,section.sek.z-deb > .sek-h::after{content:"";position:absolute;z-index:-1;top:-14px;left:50%;width:100vw;height:420px;transform:translateX(-50%);pointer-events:none;
+    background:linear-gradient(180deg,var(--zb),transparent);border-top:1px solid var(--zln)}
+}
+
+/* v8-19.3: graf průběžného zisku – koncový bod se jemně rozsvítí, mřížka tišší */
+.spark-k.ok{box-shadow:0 0 0 4px rgba(50,209,122,.18),0 0 14px rgba(50,209,122,.55)}
+.spark-k.ko{box-shadow:0 0 0 4px rgba(255,107,114,.18)}
+.zive.hk .hk-v{letter-spacing:-.02em;text-shadow:0 0 28px rgba(50,209,122,.28)}

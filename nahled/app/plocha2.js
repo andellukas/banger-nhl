@@ -1,4 +1,4 @@
-// BANGER plocha2 v8-15.3 (appka: doplnění i do jednoho obalu, uvnitř okrajů) / v8-15.2 (patička celá nebo pod okrajem, doplnění i před patičku) / v8-15.1 (kritik: sloučit s Co dál, žádný osamělý řádek, nenafukovat kartu) / v8-15.0 (Lukáš 24. 12. 0:33: „žádné obří mezery, místo vyplnit něčím užitečným“) – volné místo na první obrazovce
+// BANGER plocha2 v8-19.3 (bez odebírání výplně při posunu a bez přepočtu při schování lišty prohlížeče) / v8-15.3 (appka: doplnění i do jednoho obalu, uvnitř okrajů) / v8-15.2 (patička celá nebo pod okrajem, doplnění i před patičku) / v8-15.1 (kritik: sloučit s Co dál, žádný osamělý řádek, nenafukovat kartu) / v8-15.0 (Lukáš 24. 12. 0:33: „žádné obří mezery, místo vyplnit něčím užitečným“) – volné místo na první obrazovce
 // nejdřív vyplní řádky „Další na BANGERu“ (šablona #p2-dopln, jen celé řádky, nic na aktuální stránku ani dvakrát), teprve zbytek jde do mezer.
 // v8-11.1 (dřív v8-8.1) / app-v1.67 – jednoplochová první obrazovka (Lukáš 15. 12. 18:17 a 16. 12. 14:51).
 // Na mobilu první obrazovka končí celým prvkem (řádkem nebo celou krabicí), nikdy useknutým, a bez díry.
@@ -233,12 +233,12 @@
     } finally { bezi = false; }
   }
   // výplň první obrazovky je jen pro první obrazovku: po posunutí stránky zmizí (bez cuknutí – obsah na obrazovce zůstane na místě), ať v seznamu nezůstane díra
-  addEventListener('scroll', function () { if (!upr.length || scrollY < 60) return;
-    var kotva = null, kt = 0; [].some.call(document.querySelectorAll('main *, .app-view *'), function (x) { var b = R(x); if (b.top >= 0 && b.height > 0 && b.height < 200) { kotva = x; kt = b.top; return true; } return false; });
-    zpet(); if (kotva) { var po = R(kotva).top - kt; if (Math.abs(po) > 0.5) scrollBy(0, po); } }, { passive: true });
+  // v8-19.3 (Lukáš 27. 12. 11:53: „po posunu to poskočí“): výplň se po posunutí už NEODEBÍRÁ – odebrání hýbalo obsahem pod prstem.
   var cas; function pozdeji() { clearTimeout(cas); cas = setTimeout(fit, 60); }
   window.BANGER_P2_FIT = fit;
-  addEventListener('load', pozdeji); addEventListener('resize', fit); addEventListener('banger:panel', pozdeji); addEventListener('hashchange', pozdeji);
+  // v8-19.3: na mobilu se při posunu schovává lišta prohlížeče a mění se jen výška okna – to už první obrazovku znovu nepočítá (poskakovalo)
+  var sirka0 = innerWidth; function priZmene() { if (innerWidth === sirka0 && scrollY > 10) return; sirka0 = innerWidth; fit(); }
+  addEventListener('load', pozdeji); addEventListener('resize', priZmene); addEventListener('banger:panel', pozdeji); addEventListener('hashchange', pozdeji);
   if (document.fonts) document.fonts.ready.then(pozdeji);
   document.addEventListener('DOMContentLoaded', function () {
     pozdeji();
