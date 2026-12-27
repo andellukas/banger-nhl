@@ -942,3 +942,27 @@ main > .karta.blok:has(.kurz) .tip-k > span:first-child,main > .karta.blok:has(h
 .spark-k.ok{box-shadow:0 0 0 4px rgba(50,209,122,.18),0 0 14px rgba(50,209,122,.55)}
 .spark-k.ko{box-shadow:0 0 0 4px rgba(255,107,114,.18)}
 .zive.hk .hk-v{letter-spacing:-.02em;text-shadow:0 0 28px rgba(50,209,122,.28)}
+
+/* v8-20.0 (Lukáš 27. 12. 12:19): Jak to funguje = metodika CORE 4.3 SE nahoře, kapitoly s čísly 01–09 a ověřenými čísly jako dlaždice */
+.met-kap summary{gap:12px}
+.met-kap .met-n{flex:none;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:9px;font-size:13px;font-weight:700;
+  color:#b69cff;background:rgba(182,156,255,.12);box-shadow:inset 0 0 0 1px rgba(182,156,255,.28)}
+.met-kap .met-t{flex:1;min-width:0}
+.met-kap[open] summary{color:var(--t)}
+.met-kap[open] .met-n{color:#0b0c0e;background:#b69cff;box-shadow:0 0 18px -4px rgba(182,156,255,.7)}
+.met-kap .met-j{color:var(--t);font-size:15px;line-height:1.5}
+.met-cis{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:10px;margin:4px 0 14px}
+.met-d{padding:12px;border-radius:12px;background:rgba(182,156,255,.07);box-shadow:inset 0 0 0 1px rgba(182,156,255,.16)}
+.met-d b{display:block;font-size:20px;font-weight:700;letter-spacing:-.01em;color:var(--t)}
+.met-d small{display:block;margin-top:4px;font-size:12.5px;line-height:1.35;color:var(--s)}
+.jak-met .met-kap .met-cis,.jak-met .met-kap > p,.jak-met .met-kap > .met-l{margin-left:0;margin-right:0}
+.jak-h3{margin:10px 0 0;font-size:18px;font-weight:700}
+@media (min-width:720px){.met-cis{margin-left:20px;margin-right:20px}}
+@media (max-width:719px){
+  .met-cis{grid-template-columns:1fr;gap:8px}
+  .met-d{display:flex;align-items:center;gap:14px;padding:10px 14px}
+  .met-d b{flex:none;min-width:92px;font-size:19px;white-space:nowrap}
+  .met-d small{margin-top:0}
+}
+.jak-met .met-kap > .met-l{padding-left:18px}
+@media (max-width:719px){.met-cis{display:flex;flex-direction:column}}   /* v8-20.0: každá dlaždice zvlášť – dorovnání první obrazovky je nebere jako jeden blok */

@@ -54,7 +54,7 @@
     // nadpis sekce nesmí zůstat dole sám
     var p = u.previousElementSibling, o = u;
     while (!p && o.parentElement && o.parentElement !== k && R(o.parentElement).top >= R(u).top - 2) { o = o.parentElement; p = o.previousElementSibling; }   // první řádek seznamu → nadpis nad seznamem
-    if (p && p.matches('.sek-h, .sec-h, h2, h3') && R(p).top > (hero ? R(hero).bottom : 0)) return { top: R(p).top, bottom: R(u).bottom, el: p, cast: u };
+    if (p && p.matches('.sek-h, .sec-h, h2, h3, .met-h') && R(p).top > (hero ? R(hero).bottom : 0)) return { top: R(p).top, bottom: R(u).bottom, el: p, cast: u };
     return { top: R(u).top, bottom: R(u).bottom, el: u, cast: u };
   }
   function osamely(k, d, hero) {
@@ -119,6 +119,7 @@
     if (!a && APKA) { for (var g = 0; g < 4; g++) { var vc = [].filter.call(cil.children, function (x) { return vidi(x) && x.tagName !== 'TEMPLATE' && x.tagName !== 'SCRIPT'; }); if (vc.length === 1 && /^(DIV|SECTION)$/.test(vc[0].tagName) && vc[0].children.length) cil = vc[0]; else break; } }   // v8-15.3: v appce dovnitř obalu (.wrap), ať má doplnění stejné okraje
     if (a) { var pa = a.previousElementSibling; if (pa && pa.matches('.sek-h, .sec-h, h2, h3')) a = pa; top = Math.min(top, R(a).top); }   // celý blok (sekce) jde pod okraj – doplnit před něj
     if (a && hero && (a === hero || a.contains(hero))) return false;
+    if (a && a.querySelector && (a.matches('.jak-met') || a.querySelector('.met-kap[open]'))) return false;   // v8-20.0: metodika na Jak to funguje je hlavní obsah – nikdy ji nevytlačit odkazy
     if (APKA && a && pred && !(pred.matches && pred.matches(ATOM)) && d - R(a).top > 120) { L('dopln: seznam se dá useknout po řádcích – obsah nevytlačovat'); return false; }   // v8-15.3: odkazy jen místo díry, nikdy místo skutečného obsahu
     var konec = 0; [].forEach.call(k.querySelectorAll('*'), function (x) { var b = R(x); if (b.height > 0 && b.bottom <= top + 0.5 && b.bottom > konec && vidi(x)) konec = b.bottom; });
     L('dopln?', 'top', top, 'konec', konec, 'volno', d - 8 - konec); if (d - 8 - konec < 54) return false;   // aspoň jeden celý řádek
@@ -239,7 +240,15 @@
     } finally { bezi = false; }
   }
   // výplň první obrazovky je jen pro první obrazovku: po posunutí stránky zmizí (bez cuknutí – obsah na obrazovce zůstane na místě), ať v seznamu nezůstane díra
-  // v8-19.3 (Lukáš 27. 12. 11:53: „po posunu to poskočí“): výplň se po posunutí už NEODEBÍRÁ – odebrání hýbalo obsahem pod prstem.
+  // v8-19.3 (Lukáš 27. 12. 11:53: „po posunu to poskočí“): výplň nad viditelným obsahem se po posunutí NEODEBÍRÁ – hýbalo by to obsahem pod prstem.
+  // v8-20.0 (Lukáš 27. 12. 12:07: „po posunutí díra“): hned při prvním posunu se ale odebere odsazení, které jen tlačilo další blok pod okraj –
+  // ten blok je v tu chvíli ještě celý pod obrazovkou, takže se nic viditelného nepohne a mezera zmizí dřív, než k ní člověk dojede.
+  addEventListener('scroll', function () {
+    if (!upr.length) return; var vh = innerHeight;
+    for (var i = upr.length - 1; i >= 0; i--) { var u = upr[i], el = u[0];
+      if (!/^(margin-top|padding-top)$/.test(u[1])) continue;
+      if (R(el).top + scrollY >= vh - 1) { el.style.transition = (el.style.transition ? el.style.transition + ',' : '') + u[1] + ' .28s ease'; el.style.setProperty(u[1], u[2], u[3]); upr.splice(i, 1); } }   // blok byl při načtení pod okrajem: mezera se plynule zavře
+  }, { passive: true });
   var cas; function pozdeji() { clearTimeout(cas); cas = setTimeout(fit, 60); }
   window.BANGER_P2_FIT = fit;
   // v8-19.3: na mobilu se při posunu schovává lišta prohlížeče a mění se jen výška okna – to už první obrazovku znovu nepočítá (poskakovalo)
