@@ -1,4 +1,4 @@
-// BANGER plocha2 v8-19.4 (volné místo dostane graf na první obrazovce) / v8-19.3 (bez odebírání výplně při posunu a bez přepočtu při schování lišty prohlížeče) / v8-15.3 (appka: doplnění i do jednoho obalu, uvnitř okrajů) / v8-15.2 (patička celá nebo pod okrajem, doplnění i před patičku) / v8-15.1 (kritik: sloučit s Co dál, žádný osamělý řádek, nenafukovat kartu) / v8-15.0 (Lukáš 24. 12. 0:33: „žádné obří mezery, místo vyplnit něčím užitečným“) – volné místo na první obrazovce
+// BANGER plocha2 v8-21.0 (Výsledky: graf menší, Vyzkoušej celé na první obrazovce; graf roste nejvýš na 120 px) / v8-19.4 (volné místo dostane graf na první obrazovce) / v8-19.3 (bez odebírání výplně při posunu a bez přepočtu při schování lišty prohlížeče) / v8-15.3 (appka: doplnění i do jednoho obalu, uvnitř okrajů) / v8-15.2 (patička celá nebo pod okrajem, doplnění i před patičku) / v8-15.1 (kritik: sloučit s Co dál, žádný osamělý řádek, nenafukovat kartu) / v8-15.0 (Lukáš 24. 12. 0:33: „žádné obří mezery, místo vyplnit něčím užitečným“) – volné místo na první obrazovce
 // nejdřív vyplní řádky „Další na BANGERu“ (šablona #p2-dopln, jen celé řádky, nic na aktuální stránku ani dvakrát), teprve zbytek jde do mezer.
 // v8-11.1 (dřív v8-8.1) / app-v1.67 – jednoplochová první obrazovka (Lukáš 15. 12. 18:17 a 16. 12. 14:51).
 // Na mobilu první obrazovka končí celým prvkem (řádkem nebo celou krabicí), nikdy useknutým, a bez díry.
@@ -168,7 +168,12 @@
       if (innerWidth >= 720 || scrollY > 40) return;
       var k = koren(); if (!k) return;
       var hero = [].filter.call(k.querySelectorAll('.hk, .hero, .tabule, .hk8'), vidi)[0] || null;
-      doplnSmaz(); { var D0 = dno(); P2_DOPLNENO = dopln(k, D0 - 8, D0, hero); }   // v8-15.0
+      doplnSmaz(); [].forEach.call(document.querySelectorAll('.p2-maly'), function (x) { x.classList.remove('p2-maly'); });
+      // v8-21.0 (Lukáš 27. 12. 13:09): Výsledky – graf se zmenší, aby se pod něj na první obrazovku vešlo celé „Vyzkoušej to 3 večery zdarma“
+      { var gs = document.querySelector('section.gar-s'), gg = gs && gs.previousElementSibling && gs.previousElementSibling.querySelector('.zive .spark');
+        if (gs && gg && vidi(gs) && vidi(gg)) { var Dg = dno(), nad = R(gs).bottom - (Dg - 8), ghg = R(gg).height;
+          if (nad > 0.5 && ghg - nad >= 40) { nastav(gg, 'height', ghg - nad); L('graf menší o', nad); if (ghg - nad < 64 && gg.parentNode) gg.parentNode.classList.add('p2-maly'); } } }
+      { var D0 = dno(); P2_DOPLNENO = dopln(k, D0 - 8, D0, hero); }   // v8-15.0
       for (var krok = 0; krok < 6; krok++) {
         var D = dno(), d = D - 8, e = rez(k, d, D), j = null; L('krok', krok, 'dno', d, 'rez', e && e.tagName + '.' + e.className);
         if (!e) e = [].filter.call(k.querySelectorAll(ATOM), function (a) { var b = R(a); return vidi(a) && a !== hero && !a.contains(hero) && b.top < d - 0.5 && b.bottom > d + 0.5; })[0] || null;   // blok, který patří k sobě, je useknutý, i když žádný jeho řádek ne (číslo vidět, graf pod okrajem)
@@ -204,7 +209,7 @@
           // v8-19.4 (Lukáš 27. 12. 12:07: „žádná volná místa, vyplnit něčím podstatným“): je-li na první obrazovce graf, volné místo
           // dostane on – vyšší graf čte se líp a nevznikne žádná prázdná mezera (ani po posunutí stránky)
           var gr = [].filter.call(k.querySelectorAll('.spark, .spark8 svg'), function (x) { return vidi(x) && R(x).bottom < d && R(x).top > strop0(k); })[0];
-          if (gr && zbyva2 > 2) { var gh = R(gr).height, ga = Math.min(zbyva2, Math.max(0, 220 - gh)); if (ga > 0.5) { nastav(gr, 'height', gh + ga); zbyva2 -= ga; } }
+          if (gr && zbyva2 > 2) { var gh = R(gr).height, ga = Math.min(zbyva2, Math.max(0, 120 - gh)); if (ga > 0.5) { nastav(gr, 'height', gh + ga); zbyva2 -= ga; } }
           for (var r = 0; r < 3 && zbyva2 > 0.5; r++) { var vol2 = mz.filter(function (x, q) { return kap[q] > 0.5; }); if (!vol2.length) break; var po = zbyva2 / vol2.length;
             mz.forEach(function (x, q) { if (kap[q] <= 0.5) return; var a = Math.min(po, kap[q]); pridej(x, a); kap[q] -= a; zbyva2 -= a; }); }
           if (zbyva2 > 6) zbyva2 -= heroFill(k, hero, zbyva2);   // v8-11.1: zbytek díry do hlavní karty

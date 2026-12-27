@@ -966,3 +966,11 @@ main > .karta.blok:has(.kurz) .tip-k > span:first-child,main > .karta.blok:has(h
 }
 .jak-met .met-kap > .met-l{padding-left:18px}
 @media (max-width:719px){.met-cis{display:flex;flex-direction:column}}   /* v8-20.0: každá dlaždice zvlášť – dorovnání první obrazovky je nebere jako jeden blok */
+
+/* v8-21.0 (Lukáš 27. 12. 13:09: „graf zmenšit, ať se na první obrazovku vejde graf i Vyzkoušej to 3 večery zdarma“) */
+.sek.z-vysl:has(+ .gar-s) .zive{padding-top:16px;padding-bottom:16px}
+.sek.z-vysl:has(+ .gar-s) .zive .spark{height:96px}
+.sek.z-vysl:has(+ .gar-s) .zive .spark-p{display:none}   /* data od–do jsou v nadpisu sekce */
+.sek.gar-s{margin-top:24px}
+.sek.gar-s .gar-k{padding-bottom:14px}
+.spark-w.p2-maly .osa:nth-of-type(2){display:none}   /* nízký graf: jen horní a dolní popisek osy */
