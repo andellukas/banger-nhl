@@ -48,6 +48,7 @@ const VERZE = 'app-v2.26';   // app-v2.26: tlačítko Vstoupit do klubu VIP
 // app-v0.76:   // app-v0.76: nákup jen na webu – v nainstalované aplikaci (a v budoucí verzi pro obchody, ?obchod) se jen přihlašuje (Lukáš 12. 12. 8:45)
 const V_APLIKACI = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true || new URLSearchParams(location.search).has('obchod');
 const PRO_OBCHOD = new URLSearchParams(location.search).has('obchod');   // verze pro Google Play / App Store: bez odkazu na placení
+const wurl = (u) => (u || '').replace(/^(\.\.\/)+zapas\//, '../zapas/index.html');   // app-v2.34 (Lukáš 27. 12. 18:45): zápas vždy na novém webu (/zapas/), ne na staré stránce v /nahled/zapas/
 const WEB_NAKUP = location.origin + location.pathname.replace(/app\/?(index\.html)?$/, '') + 'app/#ucet';   // app-v0.70: vzhled v7 (web/DESIGN.md 1.1) + rytmus mezer první obrazovky (MEZ_MAX 24, zbytek do výšky boxu)
 const PRAHA = 'Europe/Prague';
 const $ = (s) => document.querySelector(s);
@@ -280,7 +281,7 @@ function kresli() {
   }
   const vt = d.vcera && d.vcera.tipDne;   // app-v1.23 (Petr 13. 12., Lukáš 18:10): jak dopadl včerejší Tip dne, stejně jako web v8-6.3
   if (vt) {
-    const a = el('a', 'vt8'); a.href = vt.url;
+    const a = el('a', 'vt8'); a.href = wurl(vt.url);
     a.appendChild(erbF(vt.tym, false));
     const tx = el('span', 'vt8-t'); tx.appendChild(el('small', '', 'Včerejší Tip dne')); tx.appendChild(el('b', '', vt.kratce || vt.jmeno)); a.appendChild(tx);
     const v = el('span', 'vt8-v ' + (vt.vyslo ? 'ok' : 'ko')); v.appendChild(el('b', '', vt.vyslo ? 'Vyšel' : 'Nevyšel'));
@@ -439,7 +440,7 @@ function hero(z, jeTip, goly, dd) {   // app-v0.12: stejný Tip dne jako web (we
       if (moc()) [...khs.childNodes].forEach((n) => { if (n.nodeType === 3) n.textContent = n.textContent.replace(/ · .*$/, ''); }); };   // čas je i v řádku zápasu
     khs.appendChild(b); kresli(); setInterval(kresli, 60000); requestAnimationFrame(kresli); addEventListener('resize', kresli);
   }
-  const pr = el('a', 'proc8', 'Proč'); pr.href = outs ? '../jak-to-funguje.html#outsider' : z.url; kh.appendChild(pr); s.appendChild(kh);
+  const pr = el('a', 'proc8', 'Proč'); pr.href = outs ? '../jak-to-funguje.html#outsider' : wurl(z.url); kh.appendChild(pr); s.appendChild(kh);
   s.appendChild(el('h2', 'hl', druh === 'sance' ? `Favorit večera: ${kratce(z, t)}` : jeTip ? `Vsaď na ${AKUZ[kratce(z, t)] || kratce(z, t)}` : kratce(z, t)));
   if (!jeTip) s.appendChild(el('p', 'why', 'Sázkovky to odhadly dobře, výhoda tu zatím není. Jakmile se objeví, dáme tip.'));
   else s.appendChild(el('p', 'why druh8', druh === 'kurz' ? 'Velká šance, ale malý zisk' : druh === 'sance' ? 'Bez výhody · sázkovky to odhadly dobře' : (z.marketPHome != null ? `Sázkovky ${AKUZ[kratce(z, t)] ? 'jí' : 'mu'} dávají ${Math.round((t === z.home ? z.marketPHome : 1 - z.marketPHome) * 100)}\u00a0%, my ${Math.round(p * 100)}\u00a0%` : 'Silný tip · sázkovky ho podceňují')));   // app-v1.39 (kritik): jako web   // app-v1.22: poctivě, odkud tip je (stejně jako web v8-6.2)
@@ -503,7 +504,7 @@ function karta(z, goly) {
   if (t && !hot) k.appendChild(el('span', 'tip', `Tip ${t}${((t === z.home ? z.pHome : 1 - z.pHome) < 0.5) ? ' (outsider)' : ''}${hraje(z) ? '' : ` · od ${kurz(z.vyplatiOd)}`}`));   // app-v0.71: stejně krátce jako na webu
   if (muj && !t) k.appendChild(el('span', 'muj-stitek', 'Tvůj tým'));
   if (t && hot) { const ok = (z.homeWin ? z.home : z.away) === t; k.appendChild(el('span', ok ? 'ok' : 'ko', ok ? 'Tip vyšel' : 'Tip nevyšel')); }
-  const a = el('a', 'duel-a'); a.href = z.url; a.setAttribute('aria-label', `${z.awayName} – ${z.homeName}, detail zápasu`); a.appendChild(duel(z, false)); k.appendChild(a);
+  const a = el('a', 'duel-a'); a.href = wurl(z.url); a.setAttribute('aria-label', `${z.awayName} – ${z.homeName}, detail zápasu`); a.appendChild(duel(z, false)); k.appendChild(a);
   const x = el('span', 'x'); x.appendChild(cesi(z)); if (x.childNodes.length) k.appendChild(x);
   const g = golyRadek(z, goly, z.slug === st.zvyrazni || z.slug === st.golyCil); if (g) k.appendChild(g);
   let hb0 = null; if (z.slug === st.zvyrazni || z.slug === st.hlidatCil) { hb0 = hlidejTlacitko(z); if (hb0) k.appendChild(hb0); }   // app-v0.23   // app-v0.21: u zápasu, ze kterého člověk přišel odemknout góly, zámek vždy
@@ -511,7 +512,7 @@ function karta(z, goly) {
     // app-v0.81: řádek jako na webu v8 – hosté (erb, zkratka, šance) | čas nebo skóre (+ tip) | (šance, zkratka, erb) domácí
     const pa = 1 - z.pHome, ph = z.pHome;
     const cl = (tm, p, q) => (t === tm ? 'tp' : p >= q ? 'hi' : '');
-    const r = el('a', 'rz8'); r.href = z.url; r.dataset.gid = z.gameId;   // app-v1.33: živé skóre (zive.js)
+    const r = el('a', 'rz8'); r.href = wurl(z.url); r.dataset.gid = z.gameId;   // app-v1.33: živé skóre (zive.js)
     const A = el('span', 'a'); A.appendChild(erbF(z.away, false, true)); { const zs = el('span', '', z.away); if (ERB_ZK_ON) zs.style.color = ERB_ZK[z.away] || ''; A.appendChild(zs); }
     const H = el('span', 'h');
     if (!hot) { const ba = el('b', 'num ' + cl(z.away, pa, ph), String(Math.round(pa * 100))); ba.appendChild(el('small', '', '%')); A.appendChild(ba);
@@ -891,7 +892,7 @@ async function nactiVysledky() {
   void fav;
   const radekV = (z) => {
     const t = z.tip === 'home' ? z.home : z.away, ok = vysel(z), kz = z.tip === 'home' ? z.decHome : z.decAway;
-    const a = el('a', 'r s-tipem'); a.href = z.url; a.appendChild(znakEl(t));
+    const a = el('a', 'r s-tipem'); a.href = wurl(z.url); a.appendChild(znakEl(t));
     const tt = el('span', 't'); const hh = el('span', 'h', `${z.away} – ${z.home} `); hh.appendChild(el('b', 'num', `${z.awayScore}:${z.homeScore}`)); tt.appendChild(hh);   // app-v1.91 (kritik 44. kolo, bod 29): řádek jako web – skóre u zápasu, pod tím tip a kurz
     const ss = el('span', 's');
     const gd = (z.gameDate || '').split('-');   // app-v0.82: datum hokejového večera jako na webu
@@ -926,7 +927,7 @@ async function nactiVysledky() {
   const gs = el('section', 'hk8 zive8');   gs.appendChild(el('p', 'hk8-v num', `${gok} ${zze(gtip.length)} ${gtip.length}`)); gs.appendChild(el('p', 'hk8-p', `tipů vyšlo, to je ${gtip.length ? Math.round(gok / gtip.length * 100) : 0}\u00a0%`));
   const radekG = (z) => {
     const vic = String(z.golyTip).startsWith('vic'), ok = z.golyVysel === 1;
-    const a = el('a', 'r'); a.href = z.url;
+    const a = el('a', 'r'); a.href = wurl(z.url);
     const tt = el('span', 't'); tt.appendChild(el('span', 'h', `${z.away} – ${z.home}`));
     const ln = z.golyHranice || 5.5;   // app-v2.23 (pořadník 0b): tip proti čáře sázkovky
     tt.appendChild(el('span', 's', `tip: ${vic ? Math.round(ln + 0.5) + ' a víc' : Math.round(ln - 0.5) + ' a méně'} gólů${z.golyKurz ? ' · kurz ' + z.golyKurz.toFixed(2).replace('.', ',') : ''}`)); a.appendChild(tt);
@@ -950,7 +951,7 @@ const WEB_V8 = /\bnahled\/app\b/.test(location.pathname) ? location.pathname.rep
 function statOdkazy() {
   const h = el('div', 'sec-h'); h.appendChild(el('h2', null, 'Statistiky NHL'));
   const k = el('div', 'skup');
-  [['Tabulka NHL', 'pořadí a body', 'tabulka.html'], ['Forma týmů', 'kdo je teď nejsilnější', 'tabulka.html#forma'], ['Šance na play-off', 'ze simulací zbytku sezóny', 'tabulka.html#playoff']].forEach(([t, s, u]) => {
+  [['Tabulka NHL', 'pořadí a body', '../tabulka.html'], ['Forma týmů', 'kdo je teď nejsilnější', '../tabulka.html#forma'], ['Šance na play-off', 'ze simulací zbytku sezóny', '../tabulka.html#playoff']].forEach(([t, s, u]) => {
     const a = el('a', 'r st8'); a.href = `${WEB_V8}/${u}`;
     const tt = el('span', 't'); tt.appendChild(el('span', 'h', t)); tt.appendChild(el('span', 's', s)); a.appendChild(tt);
     const v = el('span', 'v'); v.appendChild(el('i', 'chev8')); a.appendChild(v); k.appendChild(a); });
