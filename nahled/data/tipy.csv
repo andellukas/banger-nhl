@@ -147,7 +147,7 @@ gameId,gameDate,start,home,away,predictedAt,version,tip,sha,homeShort,awayShort,
 2026020623,2026-12-28,2026-12-29T00:00:00Z,CAR,TBL,2026-12-28T21:00:28+00:00,shadow-v1.19,,2a87773dca716506,Carolina,Tampa Bay,0.7419,0.675,1.42,2.95,,,,,,,,,,,,/zapas/2026-12-28-tampa-bay-carolina.html
 2026020621,2026-12-28,2026-12-29T00:00:00Z,FLA,NSH,2026-12-28T21:00:28+00:00,shadow-v1.19,,f290863d00e64b4f,Florida,Nashville,0.5925,0.6092,1.571,2.45,,,,,,,,,,,,/zapas/2026-12-28-nashville-florida.html
 2026020624,2026-12-28,2026-12-29T00:00:00Z,WPG,SJS,2026-12-28T21:00:28+00:00,shadow-v1.19,away,c823f65d263cc80e,Winnipeg,San Jose,0.5163,0.5635,1.704,2.2,,,,,,,,,,,,/zapas/2026-12-28-san-jose-winnipeg.html
-2026020622,2026-12-28,2026-12-29T00:00:00Z,WSH,EDM,2026-12-28T21:00:28+00:00,shadow-v1.19,,836c36af384bb7ed,Washington,Edmonton,0.6509,0.6038,1.588,2.42,,,,,,,,,,,,/zapas/2026-12-28-edmonton-washington.html
+2026020622,2026-12-28,2026-12-29T00:00:00Z,WSH,EDM,2026-12-28T21:15:46+00:00,shadow-v1.19,,8421e95a9a70e69a,Washington,Edmonton,0.6509,0.6038,1.588,2.42,,,,,,,,,,,,/zapas/2026-12-28-edmonton-washington.html
 2026020625,2026-12-28,2026-12-29T02:30:00Z,VAN,LAK,2026-12-28T21:00:28+00:00,shadow-v1.19,,05a6de8b5dd5f65a,Vancouver,Los Angeles,0.3099,0.325,2.95,1.42,,,,,,,,,,,,/zapas/2026-12-28-los-angeles-vancouver.html
 2026020626,2026-12-29,2026-12-30T00:00:00Z,MTL,CBJ,2026-12-28T21:00:28+00:00,shadow-v1.19,,38c2ad957836c341,Montréal,Columbus,0.6165,0.583,1.645,2.3,,,,,,,,,,,,/zapas/2026-12-29-columbus-montreal.html
 2026020629,2026-12-29,2026-12-30T00:00:00Z,NYR,DET,2026-12-28T21:00:28+00:00,shadow-v1.19,,80a7c717dd309e15,NY Rangers,Detroit,0.5244,0.583,1.645,2.3,,,,,,,,,,,,/zapas/2026-12-29-detroit-ny-rangers.html
