@@ -1,13 +1,13 @@
 {
  "model": "CORE 4.3 SE v2.5",
- "vytvoreno": "2026-12-28T15:26:06Z",
+ "vytvoreno": "2026-12-28T15:41:30Z",
  "tipDne": 2026020623,
  "tipyZamcene": false,
  "tipDneDruh": "model",
  "tipDneTym": "CAR",
  "tipDneOd": 1.35,
  "tipDneKurz": 1.459,
- "aktualizace": "2026-12-28T15:25:06Z",
+ "aktualizace": "2026-12-28T15:40:34Z",
  "zapasy": [
   {
    "gameId": 2026020619,
@@ -443,10 +443,10 @@
    "start": "2026-12-29T00:00:00Z",
    "home": "WPG",
    "away": "SJS",
-   "predictedAt": "2026-12-28T15:25:06+00:00",
+   "predictedAt": "2026-12-28T15:40:34+00:00",
    "version": "shadow-v1.19",
    "tip": null,
-   "sha": "63eb3f459aae011e",
+   "sha": "365d7a52d5206920",
    "homeShort": "Winnipeg",
    "awayShort": "San Jose",
    "pHome": 0.5164,
@@ -480,7 +480,7 @@
    "brankari": {
     "WPG": {
      "jmeno": "Stuart Skinner",
-     "stav": "projected",
+     "stav": "confirmed",
      "cech": null
     },
     "SJS": {
@@ -527,18 +527,13 @@
     }
    },
    "gkAlt": {
-    "WPG": [
-     "Daws",
-     0.5111
-    ],
     "SJS": [
      "Comrie",
      0.4845
     ]
    },
    "gkNepotvrzen": [
-    "SJS",
-    "WPG"
+    "SJS"
    ],
    "verdikt": null,
    "rozborZamceny": true,
