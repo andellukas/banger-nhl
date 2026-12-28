@@ -1,13 +1,13 @@
 {
  "model": "CORE 4.3 SE v2.5",
- "vytvoreno": "2026-12-28T18:28:58Z",
+ "vytvoreno": "2026-12-28T18:44:17Z",
  "tipDne": 2026020619,
  "tipyZamcene": false,
  "tipDneDruh": "model",
  "tipDneTym": "MIN",
- "tipDneOd": 1.57,
+ "tipDneOd": 1.56,
  "tipDneKurz": 1.676,
- "aktualizace": "2026-12-28T18:28:16Z",
+ "aktualizace": "2026-12-28T18:43:29Z",
  "zapasy": [
   {
    "gameId": 2026020619,
@@ -15,13 +15,13 @@
    "start": "2026-12-28T19:00:00Z",
    "home": "MIN",
    "away": "VGK",
-   "predictedAt": "2026-12-28T17:12:09+00:00",
+   "predictedAt": "2026-12-28T18:43:29+00:00",
    "version": "shadow-v1.19",
    "tip": "home",
-   "sha": "0ca09a000c5255ad",
+   "sha": "cd5a4747321ee340",
    "homeShort": "Minnesota",
    "awayShort": "Vegas",
-   "pHome": 0.6404,
+   "pHome": 0.6413,
    "marketPHome": 0.5721,
    "decHome": 1.676,
    "decAway": 2.24,
@@ -45,9 +45,9 @@
    "kdy": "dnes 20:00",
    "fav": "MIN",
    "favShort": "Minnesota",
-   "favP": 0.6404,
-   "vyplatiOd": 1.57,
-   "edge": 0.0731,
+   "favP": 0.6413,
+   "vyplatiOd": 1.56,
+   "edge": 0.0746,
    "cesi": [
     {
      "tym": "VGK",
@@ -61,8 +61,8 @@
      "cech": null
     },
     "VGK": {
-     "jmeno": "Adin Hill",
-     "stav": "posledni zapas",
+     "jmeno": "Carter Hart",
+     "stav": "confirmed",
      "cech": null
     }
    },
@@ -103,16 +103,9 @@
      }
     }
    },
-   "gkAlt": {
-    "VGK": [
-     "Hart",
-     0.3587
-    ]
-   },
-   "gkNepotvrzen": [
-    "VGK"
-   ],
-   "verdikt": "Vsadit na Minnesotu, ale jen při kurzu 1,57 a vyšším.",
+   "gkAlt": {},
+   "gkNepotvrzen": [],
+   "verdikt": "Vsadit na Minnesotu, ale jen při kurzu 1,56 a vyšším.",
    "rozborZamceny": false,
    "tipDrive": null
   },
