@@ -1,7 +1,7 @@
 {
  "season": 20262027,
  "version": "shadow-v1.19",
- "updatedAt": "2026-12-28T20:14:41Z",
+ "updatedAt": "2026-12-28T22:01:43Z",
  "source": "výsledky NHL (api-web.nhle.com), spočítáno BANGERem",
  "teams": [
   {
@@ -34,17 +34,17 @@
   },
   {
    "team": "MIN",
-   "gp": 40,
-   "w": 24,
+   "gp": 41,
+   "w": 25,
    "l": 9,
    "otl": 7,
-   "pts": 55,
+   "pts": 57,
    "rw": 21,
-   "row": 24,
-   "gf": 137,
-   "ga": 108,
-   "form": "VVPPVVVPPP",
-   "ptsPct": 0.688
+   "row": 25,
+   "gf": 141,
+   "ga": 111,
+   "form": "VPPVVVPPPV",
+   "ptsPct": 0.695
   },
   {
    "team": "NJD",
@@ -76,17 +76,17 @@
   },
   {
    "team": "VGK",
-   "gp": 39,
+   "gp": 40,
    "w": 20,
    "l": 9,
-   "otl": 10,
-   "pts": 50,
+   "otl": 11,
+   "pts": 51,
    "rw": 17,
    "row": 18,
-   "gf": 130,
-   "ga": 112,
-   "form": "VVVPPPPVPP",
-   "ptsPct": 0.641
+   "gf": 133,
+   "ga": 116,
+   "form": "VVPPPPVPPP",
+   "ptsPct": 0.637
   },
   {
    "team": "COL",
