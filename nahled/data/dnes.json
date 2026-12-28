@@ -1,13 +1,13 @@
 {
  "model": "CORE 4.3 SE v2.5",
- "vytvoreno": "2026-12-28T17:43:22Z",
- "tipDne": 2026020623,
+ "vytvoreno": "2026-12-28T17:58:58Z",
+ "tipDne": 2026020619,
  "tipyZamcene": false,
  "tipDneDruh": "model",
- "tipDneTym": "CAR",
- "tipDneOd": 1.35,
- "tipDneKurz": 1.459,
- "aktualizace": "2026-12-28T17:42:37Z",
+ "tipDneTym": "MIN",
+ "tipDneOd": 1.57,
+ "tipDneKurz": 1.676,
+ "aktualizace": "2026-12-28T17:57:46Z",
  "zapasy": [
   {
    "gameId": 2026020619,
@@ -17,7 +17,7 @@
    "away": "VGK",
    "predictedAt": "2026-12-28T17:12:09+00:00",
    "version": "shadow-v1.19",
-   "tip": null,
+   "tip": "home",
    "sha": "0ca09a000c5255ad",
    "homeShort": "Minnesota",
    "awayShort": "Vegas",
@@ -47,7 +47,7 @@
    "favShort": "Minnesota",
    "favP": 0.6404,
    "vyplatiOd": 1.57,
-   "edge": null,
+   "edge": 0.0731,
    "cesi": [
     {
      "tym": "VGK",
@@ -66,7 +66,7 @@
      "cech": null
     }
    },
-   "tipZamceny": true,
+   "tipZamceny": false,
    "kurzyCZ": {
     "betano.cz": {
      "kdy": "2026-12-28T1309Z",
@@ -112,8 +112,8 @@
    "gkNepotvrzen": [
     "VGK"
    ],
-   "verdikt": null,
-   "rozborZamceny": true,
+   "verdikt": "Vsadit na Minnesotu, ale jen při kurzu 1,57 a vyšším.",
+   "rozborZamceny": false,
    "tipDrive": null
   },
   {
@@ -122,10 +122,10 @@
    "start": "2026-12-29T00:00:00Z",
    "home": "BUF",
    "away": "DET",
-   "predictedAt": "2026-12-28T17:42:37+00:00",
+   "predictedAt": "2026-12-28T17:57:46+00:00",
    "version": "shadow-v1.19",
    "tip": null,
-   "sha": "cdc4e8c0d42c10af",
+   "sha": "d8f701ab0096683d",
    "homeShort": "Buffalo",
    "awayShort": "Detroit",
    "pHome": 0.5827,
@@ -169,7 +169,7 @@
     },
     "DET": {
      "jmeno": "Michal Postava",
-     "stav": "projected",
+     "stav": "confirmed",
      "cech": null
     }
    },
@@ -210,15 +210,8 @@
      }
     }
    },
-   "gkAlt": {
-    "DET": [
-     "Gibson",
-     0.4084
-    ]
-   },
-   "gkNepotvrzen": [
-    "DET"
-   ],
+   "gkAlt": {},
+   "gkNepotvrzen": [],
    "verdikt": null,
    "rozborZamceny": true,
    "tipDrive": null
@@ -229,16 +222,16 @@
    "start": "2026-12-29T00:00:00Z",
    "home": "CAR",
    "away": "TBL",
-   "predictedAt": "2026-12-28T17:12:09+00:00",
+   "predictedAt": "2026-12-28T17:57:46+00:00",
    "version": "shadow-v1.19",
-   "tip": "home",
+   "tip": null,
    "sha": "83e10ceb410ab174",
    "homeShort": "Carolina",
    "awayShort": "Tampa Bay",
    "pHome": 0.7419,
-   "marketPHome": 0.6575,
-   "decHome": 1.459,
-   "decAway": 2.8,
+   "marketPHome": 0.675,
+   "decHome": 1.42,
+   "decAway": 2.95,
    "homeScore": null,
    "awayScore": null,
    "homeWin": null,
@@ -261,7 +254,7 @@
    "favShort": "Carolina",
    "favP": 0.7419,
    "vyplatiOd": 1.35,
-   "edge": 0.0822,
+   "edge": null,
    "cesi": [],
    "brankari": {
     "CAR": {
@@ -275,7 +268,7 @@
      "cech": null
     }
    },
-   "tipZamceny": false,
+   "tipZamceny": true,
    "kurzyCZ": {
     "betano.cz": {
      "kdy": "2026-12-28T1309Z",
@@ -326,8 +319,8 @@
     "CAR",
     "TBL"
    ],
-   "verdikt": "Vsadit na Carolinu, ale jen při kurzu 1,35 a vyšším. Nejlíp až po potvrzení brankáře.",
-   "rozborZamceny": false,
+   "verdikt": null,
+   "rozborZamceny": true,
    "tipDrive": null
   },
   {
@@ -635,13 +628,13 @@
    "start": "2026-12-29T02:30:00Z",
    "home": "VAN",
    "away": "LAK",
-   "predictedAt": "2026-12-28T17:12:09+00:00",
+   "predictedAt": "2026-12-28T17:57:46+00:00",
    "version": "shadow-v1.19",
    "tip": null,
-   "sha": "c27e098807cc9510",
+   "sha": "f915382d79789063",
    "homeShort": "Vancouver",
    "awayShort": "Los Angeles",
-   "pHome": 0.3067,
+   "pHome": 0.3091,
    "marketPHome": 0.325,
    "decHome": 2.95,
    "decAway": 1.42,
@@ -665,7 +658,7 @@
    "kdy": "v noci na úterý 3:30",
    "fav": "LAK",
    "favShort": "Los Angeles",
-   "favP": 0.6933,
+   "favP": 0.6909,
    "vyplatiOd": 1.45,
    "edge": null,
    "cesi": [
@@ -676,8 +669,8 @@
    ],
    "brankari": {
     "VAN": {
-     "jmeno": "Leevi Meriläinen",
-     "stav": "projected",
+     "jmeno": "Kevin Lankinen",
+     "stav": "confirmed",
      "cech": null
     },
     "LAK": {
@@ -724,18 +717,13 @@
     }
    },
    "gkAlt": {
-    "VAN": [
-     "Demko",
-     0.324
-    ],
     "LAK": [
      "Kuemper",
-     0.6912
+     0.6888
     ]
    },
    "gkNepotvrzen": [
-    "LAK",
-    "VAN"
+    "LAK"
    ],
    "verdikt": null,
    "rozborZamceny": true,
@@ -1333,16 +1321,16 @@
    "start": "2026-12-30T02:00:00Z",
    "home": "UTA",
    "away": "NJD",
-   "predictedAt": "2026-12-28T17:12:09+00:00",
+   "predictedAt": "2026-12-28T17:57:46+00:00",
    "version": "shadow-v1.19",
    "tip": null,
    "sha": "dc2b98364a405819",
    "homeShort": "Utah",
    "awayShort": "New Jersey",
    "pHome": 0.4939,
-   "marketPHome": 0.4957,
-   "decHome": 1.926,
-   "decAway": 1.893,
+   "marketPHome": 0.4892,
+   "decHome": 1.952,
+   "decAway": 1.87,
    "homeScore": null,
    "awayScore": null,
    "homeWin": null,
