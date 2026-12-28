@@ -1,13 +1,13 @@
 {
  "model": "CORE 4.3 SE v2.5",
- "vytvoreno": "2026-12-28T18:54:52Z",
- "tipDne": 2026020619,
+ "vytvoreno": "2026-12-28T18:59:25Z",
+ "tipDne": 2026020624,
  "tipyZamcene": false,
  "tipDneDruh": "model",
- "tipDneTym": "MIN",
- "tipDneOd": 1.56,
- "tipDneKurz": 1.676,
- "aktualizace": "2026-12-28T18:43:29Z",
+ "tipDneTym": "SJS",
+ "tipDneOd": 2.07,
+ "tipDneKurz": 2.2,
+ "aktualizace": "2026-12-28T18:58:37Z",
  "zapasy": [
   {
    "gameId": 2026020619,
@@ -15,16 +15,16 @@
    "start": "2026-12-28T19:00:00Z",
    "home": "MIN",
    "away": "VGK",
-   "predictedAt": "2026-12-28T18:43:29+00:00",
+   "predictedAt": "2026-12-28T18:58:37+00:00",
    "version": "shadow-v1.19",
-   "tip": "home",
+   "tip": null,
    "sha": "cd5a4747321ee340",
    "homeShort": "Minnesota",
    "awayShort": "Vegas",
    "pHome": 0.6413,
-   "marketPHome": 0.5721,
-   "decHome": 1.676,
-   "decAway": 2.24,
+   "marketPHome": 0.583,
+   "decHome": 1.645,
+   "decAway": 2.3,
    "homeScore": null,
    "awayScore": null,
    "homeWin": null,
@@ -47,7 +47,7 @@
    "favShort": "Minnesota",
    "favP": 0.6413,
    "vyplatiOd": 1.56,
-   "edge": 0.0746,
+   "edge": null,
    "cesi": [
     {
      "tym": "VGK",
@@ -66,7 +66,7 @@
      "cech": null
     }
    },
-   "tipZamceny": false,
+   "tipZamceny": true,
    "kurzyCZ": {
     "betano.cz": {
      "kdy": "2026-12-28T1309Z",
@@ -105,8 +105,8 @@
    },
    "gkAlt": {},
    "gkNepotvrzen": [],
-   "verdikt": "Vsadit na Minnesotu, ale jen při kurzu 1,56 a vyšším.",
-   "rozborZamceny": false,
+   "verdikt": null,
+   "rozborZamceny": true,
    "tipDrive": null
   },
   {
@@ -426,7 +426,7 @@
    "away": "SJS",
    "predictedAt": "2026-12-28T18:28:16+00:00",
    "version": "shadow-v1.19",
-   "tip": null,
+   "tip": "away",
    "sha": "7bf9ba7fb8af5df0",
    "homeShort": "Winnipeg",
    "awayShort": "San Jose",
@@ -455,8 +455,8 @@
    "fav": "WPG",
    "favShort": "Winnipeg",
    "favP": 0.5163,
-   "vyplatiOd": 1.94,
-   "edge": null,
+   "vyplatiOd": 2.07,
+   "edge": 0.0641,
    "cesi": [],
    "brankari": {
     "WPG": {
@@ -470,7 +470,7 @@
      "cech": null
     }
    },
-   "tipZamceny": true,
+   "tipZamceny": false,
    "kurzyCZ": {
     "betano.cz": {
      "kdy": "2026-12-28T1309Z",
@@ -509,8 +509,8 @@
    },
    "gkAlt": {},
    "gkNepotvrzen": [],
-   "verdikt": null,
-   "rozborZamceny": true,
+   "verdikt": "Vsadit na San Jose, ale jen při kurzu 2,07 a vyšším.",
+   "rozborZamceny": false,
    "tipDrive": null
   },
   {
