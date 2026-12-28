@@ -1067,3 +1067,5 @@ main > .karta.blok:has(.kurz),main > .karta.blok:has(h3),.karta.plan-h,.karta.pl
 .deb-zt small{display:block;margin-top:2px;font-size:13px;color:var(--s)}
 .deb-det{flex:none;display:inline-flex;align-items:center;gap:4px;min-height:44px;color:#7cc4ff;font-size:14px;font-weight:600;text-decoration:none}
 @media (min-width:720px){.deb-pas{margin-left:0;margin-right:0;padding-left:0;padding-right:0}}
+.uc-zpet{font-size:14px;color:var(--t);font-weight:600}.uc-zpet[hidden]{display:none!important}
+:root{--m:#8f97a3}   /* v8-27.0 (posudek bod 1): drobné šedé texty světlejší – lepší čitelnost na tmavém */

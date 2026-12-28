@@ -1,4 +1,4 @@
-// BANGER účet na webu – ucet-v1.1 (v8-24.0, Lukáš 27. 12. 19:13: „buď jsem v aplikaci, nebo na stránkách“).
+// BANGER účet na webu – ucet-v1.2 (v8-24.0, Lukáš 27. 12. 19:13: „buď jsem v aplikaci, nebo na stránkách“).
 // Registrace, přihlášení, předplatné a nákup přímo na webu, bez skoku do aplikace. Stejné API jako aplikace.
 // Adresy se skládají za běhu (lomítka v textu přepisuje převod odkazů při stavbě náhledu).
 (function () {
@@ -55,7 +55,7 @@
       k.addEventListener('click', function () { otevriNakup(p); });
       r.appendChild(t); r.appendChild(k); box.appendChild(r);
     });
-    $('#ucPlatInfo').textContent = st.platby ? 'Platba kartou, Apple Pay, Google Pay nebo převodem přes GoPay.' : 'Placení zapneme brzy. Do té doby máš 3 večery zdarma.';
+    $('#ucPlatInfo').textContent = st.platby ? 'Platba kartou, Apple Pay, Google Pay nebo převodem přes GoPay.' : 'Placení zapneme brzy. Do té doby máš 3 dny zdarma.';
     if (ja.vip) api('vip-pozvanka.php', {}).then(function (r) {
       if (r && r.url) { $('#ucVipK').hidden = false; $('#ucVipK').href = r.url; }
       if (r && r.klub_url) { $('#ucVipKlub').hidden = false; $('#ucVipKlub').href = r.klub_url; }
@@ -87,6 +87,10 @@
     if (!$('#ucForm')) return;
     document.querySelectorAll('.uc-tab').forEach(function (b) { b.addEventListener('click', function () { rezim(b.dataset.r); }); });
     if (q.get('prihlasit') !== null) rezim('login'); else rezim('register');
+    if (cilZapas) fetch(KOREN + 'zapas' + S + cilZapas + '.html', { credentials: 'same-origin' }).then(function (r) { return r.ok ? r.text() : ''; }).then(function (h) {   // posudek bod 6: kam se po registraci vrátíš
+      var m = /<title>([^<]+)<\/title>/.exec(h || ''); if (!m) return;
+      var n = m[1].split(' – tip')[0].replace(/&ndash;/g, '–'); $('#ucZpet').textContent = 'Po registraci tě vrátíme k zápasu ' + n + '.'; $('#ucZpet').hidden = false;
+    }).catch(function () { });
     $('#ucForm').addEventListener('submit', function (e) {
       e.preventDefault(); $('#ucErr').textContent = '';
       var nova = st.rezim === 'register', btn = $('#ucBtn'); btn.disabled = true;
@@ -95,7 +99,7 @@
       api(nova ? 'register.php' : 'login.php', telo).then(function (r) {
         btn.disabled = false;
         if (!r.ok) { $('#ucErr').textContent = chyba(r); return; }
-        $('#ucHeslo').value = ''; if (nova) koupit = null;   // nový účet má 3 večery zdarma – nákup nenabízet hned
+        $('#ucHeslo').value = ''; if (nova) koupit = null;   // nový účet má 3 dny zdarma – nákup nenabízet hned
         var po = nova && $('#ucTip').checked ? api('email-prefs.php', { tip_dne: true }) : Promise.resolve();
         po.then(function () {
           if (cilZapas && !koupit) { location.href = KOREN + 'zapas' + S + cilZapas + '.html'; return; }

@@ -11,7 +11,7 @@
 <link rel="apple-touch-icon" href="../app/ikona-192.png">
 <link rel="preload" href="../fonty/archivo-v3-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../styl.css?v=app-v0.70">
-<link rel="stylesheet" href="../app/app.css?v=app-v2.36">
+<link rel="stylesheet" href="../app/app.css?v=app-v2.37">
 </head>
 <body class="sirsi">
 <!-- BANGER aplikace app-v0.70 – vzhled a texty stejné jako web (web-gen-v1.5), kritika v2 v docs/UX_KRITIKA.md -->
@@ -26,7 +26,7 @@
 <main id="v-zapasy"><div class="wrap"><div class="dva-sl"><div class="hl-sl">
  <h1 class="lead-h" id="nadpis">Tipy na NHL</h1>
  <p class="lead-p" id="podnadpis">Tip dáváme jen tam, kde se sázka vyplatí.</p>
- <div id="hero"><div class="nacitam hero-sk" aria-hidden="true"></div></div>
+ <div id="hero"><div class="nacitam hero-sk"><p class="hero-sk-t">Načítám dnešní zápasy a tip dne…</p></div></div>
  <p class="stav" id="stav" role="status">Načítám zápasy…</p>
  <div class="dny-prepinac" id="prepinac" role="tablist" aria-label="Den"></div>
  <div id="dny"></div>
@@ -40,14 +40,14 @@
  <section class="sec z-vysl" id="duvera" hidden>
   <div class="sec-h"><h2>Vyplatí se to?</h2></div>
   <div class="text"><p>Zatím to nevíme jistě, tipujeme teprve od 6. 12. 2026. Vyšlo <b class="num" id="bVyslo">–</b> tipů. Kdo by vsadil 100 Kč na každý, má teď <b class="num" id="bKc">–</b>. Jestli se to vyplatí, ukáže až víc tipů.</p>
-  <p>Na starých zápasech z let 2019–2026 (8 828 zápasů) náš výpočet trefil vítěze zhruba v 6 zápasech z 10.</p>
+  <p>Na starých zápasech z let 2019–2026 (8 831 zápasů) náš výpočet trefil vítěze zhruba v 6 zápasech z 10.</p>
   <p>Každý tip ukládáme před zápasem a nejde ho změnit. <a class="lnk" href="../vysledky.html">Všechny výsledky včetně proher</a></p></div>
  </section>
  <section class="sec z-vysl" id="poctive"><div class="sec-h"><h2>Jak ukládáme tipy</h2></div><div class="text"><p>Každý tip uložíme předem a nejde změnit. Ukazujeme všechny, i ty, co nevyšly.</p><p><a class="lnk" href="../vysledky.html">Jak dopadly naše tipy</a></p></div></section>
  <section class="sec z-prodej" id="nabidka-s"><div class="sec-h"><h2>Celý BANGER za 149 Kč</h2></div>
  <div class="offer" id="nabidka">
   <p>Tip u každého zápasu, debata robotů a&nbsp;hlídání brankářů. Kdo dá gól navíc.</p>
-  <button class="btn-gold" type="button" id="hlavniTlacitko">Vyzkoušet zdarma</button><p class="pozn" id="hlavniPozn">3 večery zdarma, bez karty.</p><p class="pozn gar">Bez karty a bez závazku. Zrušíš kdykoli, jedním klepnutím v účtu.</p>
+  <button class="btn-gold" type="button" id="hlavniTlacitko">Vyzkoušet zdarma</button><p class="pozn" id="hlavniPozn">3 dny zdarma, bez karty.</p><p class="pozn gar">Bez karty a bez závazku. Zrušíš kdykoli, jedním klepnutím v účtu.</p>
  </div></section>
  </aside></div>
 </div></main>
@@ -92,10 +92,10 @@
   <div class="akce"><button class="btn-line" id="zrusit" type="button" hidden>Zrušit předplatné</button><button class="btn-line" id="odhlasit" type="button">Odhlásit</button></div>
  </div>
  <form class="tile form" id="loginForm">
-  <h2 class="uc-h">Celý BANGER na&nbsp;3&nbsp;večery zdarma</h2><p class="uc-p">Bez karty a bez závazku.</p>
+  <h2 class="uc-h">Celý BANGER na&nbsp;3&nbsp;dny zdarma</h2><p class="uc-p">Bez karty a bez závazku.</p>
   <div class="gar-box"><b>Zrušíš kdykoli jedním klepnutím.</b></div>
   <div class="tabs2"><button type="button" data-rezim="register" class="on">Nový účet</button><button type="button" data-rezim="login">Přihlásit</button></div>
-  <p class="zprava" id="loginUvod">Po registraci uvidíš střelce a góly na <b id="uvitaciKredity">3</b> večery zdarma. Bez karty.</p>
+  <p class="zprava" id="loginUvod">Po registraci uvidíš střelce a góly na <b id="uvitaciKredity">3</b> dny zdarma. Bez karty.</p>
   <label for="email" class="sr">E-mail</label><input id="email" type="email" autocomplete="email" required placeholder="E-mail">
   <label for="heslo" class="sr">Heslo</label><input id="heslo" type="password" autocomplete="new-password" minlength="8" required placeholder="Heslo, aspoň 8 znaků">
   <p class="hint" id="hesloHint" hidden>Aspoň 8 znaků.</p>
@@ -132,8 +132,8 @@
 </nav>
 <!-- app-v2.20 (Lukáš 24. 12. 0:33): volné místo na první obrazovce vyplní plocha2.js odkazy na web (adresy ../../ = kořen banger-tipy.cz) -->
 <template id="p2-dopln"><section class="sek p2-dopln"><div class="sek-h"><h2>Další na BANGERu</h2></div><nav class="karta"><a class="odk" href="../../kdo-chyta-dnes.html">Kdo chytá dnes<span class="chev"></span></a><a class="odk" href="../../cesi-v-nhl.html">Češi v NHL<span class="chev"></span></a><a class="odk" href="../../tabulka.html">Tabulka NHL a šance na play-off<span class="chev"></span></a><a class="odk" href="../../jak-to-funguje.html">Jak počítáme šance<span class="chev"></span></a><a class="odk" href="../../vip.html">BANGER VIP<span class="chev"></span></a></nav></section></template>
-<script src="../app/plocha2.js?v=app-v2.36"></script>
-<script src="../app/app.js?v=app-v2.36" defer></script>
+<script src="../app/plocha2.js?v=app-v2.37"></script>
+<script src="../app/app.js?v=app-v2.37" defer></script>
 <script src="../app/zive.js?v=zive-v1.1" defer></script>
 </body>
 </html>

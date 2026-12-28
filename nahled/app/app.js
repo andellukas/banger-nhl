@@ -112,7 +112,7 @@ async function nactiZapasy() {
     st.data = await r.json();
     setTimeout(() => { fetch('../data/tipy.json', { cache: 'no-cache' }).catch(() => {}); }, 4000);   // app-v0.63: Výsledky ať jdou otevřít i bez signálu (uloží se do mezipaměti)
     if (st.data.tipyZamcene) {   // app-v0.62 (návrh placeného Tipu dne): texty registrace podle balíčků
-      $('#loginUvod').innerHTML = 'Po registraci uvidíš Tip dne, všechny tipy a střelce na <b id="uvitaciKredity">' + (st.uvitaci || 3) + '</b> večery zdarma. Bez karty.';
+      $('#loginUvod').innerHTML = 'Po registraci uvidíš Tip dne, všechny tipy a střelce na <b id="uvitaciKredity">' + (st.uvitaci || 3) + '</b> dny zdarma. Bez karty.';
       $('#regTipBox').lastChild.textContent = ' Posílej mi e-mailem, jak dopadl Tip dne (zdarma, kdykoli odhlásím)';
     }
     $('#stav').textContent = '';
@@ -906,7 +906,7 @@ async function nactiVysledky() {
   };
   const kcS = (n) => `${n > 0 ? '+' : n < 0 ? '\u2212' : ''}${Math.abs(n)}\u00a0Kč`;
   const dnyV = poDnech(tipy, radekV, (rr) => kcS(Math.round(rr.reduce((a, z) => a + (z.profit || 0), 0) * 100)));   // app-v1.12: po dnech jako web
-  const gsec = el('section', 'sec gar-s z-prodej'); const gsh = el('div', 'sec-h'); gsh.appendChild(el('h2', '', 'Vyzkoušej to 3 večery zdarma')); gsec.appendChild(gsh); const gk = el('div', 'gar8'); gsec.appendChild(gk);   // app-v1.92 (kritik 45. kolo, bod 4): nadpis nad blokem jako ostatní sekce gk.appendChild(el('p', '', 'Všechny tipy, střelci i góly na tři večery. Bez karty a bez jakéhokoli závazku.'));   // app-v0.94 (Lukáš 11:05)   // app-v0.85
+  const gsec = el('section', 'sec gar-s z-prodej'); const gsh = el('div', 'sec-h'); gsh.appendChild(el('h2', '', 'Vyzkoušej to 3 dny zdarma')); gsec.appendChild(gsh); const gk = el('div', 'gar8'); gsec.appendChild(gk);   // app-v1.92 (kritik 45. kolo, bod 4): nadpis nad blokem jako ostatní sekce gk.appendChild(el('p', '', 'Všechny tipy, střelci i góly na tři dny. Bez karty a bez jakéhokoli závazku.'));   // app-v0.94 (Lukáš 11:05)   // app-v0.85
   const MES = ['Leden', 'Únor', 'Březen', 'Duben', 'Květen', 'Červen', 'Červenec', 'Srpen', 'Září', 'Říjen', 'Listopad', 'Prosinec'];   // app-v0.87: měsíc v minusu = důvod ke koupi
   const tm = tipy.length ? tipy[0].gameDate.slice(0, 7) : null;
   if (tm) { const zm = Math.round(tipy.filter((z) => z.gameDate.slice(0, 7) === tm).reduce((a, z) => a + (z.profit || 0), 0) * 100);

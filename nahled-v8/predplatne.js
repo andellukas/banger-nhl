@@ -1,4 +1,4 @@
-/* predplatne-v1.2 (Lukáš 27. 12. 20:25): kdo má předplatné nebo zkušební 3 večery, vidí na webu to, za co platí:
+/* predplatne-v1.3 (Lukáš 27. 12. 20:25): kdo má předplatné nebo zkušební 3 večery, vidí na webu to, za co platí:
    - u všech zápasů v seznamech tip (ne zámek),
    - na úvodu místo ukázky debatu robotů k dnešnímu zápasu a odkazy na debaty ostatních zápasů.
    Data z placených sad dne (api/packs.php + api/unlock.php), vkládá se jen přes textContent. */
@@ -73,7 +73,7 @@
       zav.appendChild(zt);
       if (z[2]) { var d = el('a', 'deb-det', 'Zápas'); d.href = z[2]; d.appendChild(el('span', 'chev')); zav.appendChild(d); }
       k.appendChild(zav);
-      k.appendChild(el('p', 'db-zap', z[0] + ' – ' + z[1] + ' · ' + cas(g) + ' · napsáno z dat před zápasem'));
+      k.appendChild(el('p', 'db-zap', (g.zapas || (z[0] + ' – ' + z[1])) + ' · ' + cas(g) + ' · napsáno z dat před zápasem'));   // celé názvy jen tady, v pásu zkratky (Lukáš 12:27)
       var v = g.debata.filter(function (x) { return x.kdo === 'verdikt'; })[0];
       g.debata.filter(function (x) { return x.kdo !== 'verdikt'; }).forEach(function (x) { k.appendChild(radek(x.kdo, x.text)); });
       if (v) k.appendChild(radek('verdikt', v.text));

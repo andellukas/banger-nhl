@@ -986,3 +986,6 @@ section.sec.vc-sec.z-vysl::before{display:none}
 .webv-t{flex:1;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-weight:600;font-size:15px;color:var(--t,#f2f3f5);padding-right:52px;text-align:center}
 .webv-f{flex:1;width:100%;border:0;background:var(--bg,#0a0b0d)}
 html.webv-on,html.webv-on body{overflow:hidden}
+/* app-v2.37 (posudek bod 11): při načítání místo prázdné karty text, co se děje */
+.hero-sk{display:flex;align-items:center;justify-content:center}
+.hero-sk-t{color:var(--s,#a1a6ad);font-size:15px;text-align:center;padding:0 20px}
