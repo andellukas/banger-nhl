@@ -1,13 +1,13 @@
 {
  "model": "CORE 4.3 SE v2.5",
- "vytvoreno": "2026-12-28T09:09:15Z",
+ "vytvoreno": "2026-12-28T10:11:16Z",
  "tipDne": 2026020623,
  "tipyZamcene": false,
  "tipDneDruh": "model",
  "tipDneTym": "CAR",
  "tipDneOd": 1.35,
  "tipDneKurz": 1.459,
- "aktualizace": "2026-12-28T09:08:33Z",
+ "aktualizace": "2026-12-28T10:08:47Z",
  "zapasy": [
   {
    "gameId": 2026020619,
