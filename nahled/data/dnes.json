@@ -1,13 +1,13 @@
 {
  "model": "CORE 4.3 SE v2.5",
- "vytvoreno": "2026-12-28T01:49:41Z",
- "tipDne": 2026020613,
+ "vytvoreno": "2026-12-28T02:06:35Z",
+ "tipDne": 2026020623,
  "tipyZamcene": false,
  "tipDneDruh": "model",
- "tipDneTym": "EDM",
- "tipDneOd": 1.48,
- "tipDneKurz": 1.556,
- "aktualizace": "2026-12-28T01:33:50Z",
+ "tipDneTym": "CAR",
+ "tipDneOd": 1.35,
+ "tipDneKurz": 1.521,
+ "aktualizace": "2026-12-28T02:04:11Z",
  "zapasy": [
   {
    "gameId": 2026020612,
@@ -120,9 +120,9 @@
    "marketPHome": 0.5514,
    "decHome": 1.741,
    "decAway": 2.14,
-   "homeScore": null,
-   "awayScore": null,
-   "homeWin": null,
+   "homeScore": 2,
+   "awayScore": 4,
+   "homeWin": 0,
    "profit": null,
    "golyHranice": null,
    "golyKurz": null,
@@ -136,7 +136,7 @@
    "awayName": "New York Rangers",
    "slug": "2026-12-27-ny-rangers-st-louis",
    "hasGoals": true,
-   "cas": "Hraje se",
+   "cas": "23:00",
    "kdy": "v neděli 23:00",
    "fav": "STL",
    "favShort": "St. Louis",
@@ -195,7 +195,7 @@
    },
    "gkAlt": {},
    "gkNepotvrzen": [],
-   "verdikt": "Bez sázky na vítěze. Výhoda proti sázkovkám nestačí.",
+   "verdikt": null,
    "rozborZamceny": false,
    "tipDrive": null
   },
@@ -215,10 +215,10 @@
    "marketPHome": 0.3836,
    "decHome": 2.5,
    "decAway": 1.556,
-   "homeScore": null,
-   "awayScore": null,
-   "homeWin": null,
-   "profit": null,
+   "homeScore": 3,
+   "awayScore": 4,
+   "homeWin": 0,
+   "profit": 0.556,
    "golyHranice": null,
    "golyKurz": null,
    "golyZisk": null,
@@ -231,7 +231,7 @@
    "awayName": "Edmonton Oilers",
    "slug": "2026-12-27-edmonton-columbus",
    "hasGoals": true,
-   "cas": "Hraje se",
+   "cas": "v noci 0:00",
    "kdy": "v noci na pondělí 0:00",
    "fav": "EDM",
    "favShort": "Edmonton",
@@ -290,7 +290,7 @@
    },
    "gkAlt": {},
    "gkNepotvrzen": [],
-   "verdikt": "Vsadit na Edmonton, ale jen při kurzu 1,48 a vyšším.",
+   "verdikt": null,
    "rozborZamceny": false,
    "tipDrive": null
   },
@@ -694,10 +694,10 @@
    "start": "2026-12-28T19:00:00Z",
    "home": "MIN",
    "away": "VGK",
-   "predictedAt": "2026-12-28T01:33:50+00:00",
+   "predictedAt": "2026-12-28T02:04:11+00:00",
    "version": "shadow-v1.19",
    "tip": null,
-   "sha": "5b686588cbf09836",
+   "sha": "6d71c3ba98af7372",
    "homeShort": "Minnesota",
    "awayShort": "Vegas",
    "pHome": 0.6436,
@@ -806,10 +806,10 @@
    "start": "2026-12-29T00:00:00Z",
    "home": "BUF",
    "away": "DET",
-   "predictedAt": "2026-12-28T01:33:50+00:00",
+   "predictedAt": "2026-12-28T02:04:11+00:00",
    "version": "shadow-v1.19",
    "tip": null,
-   "sha": "61f12d1ff2b4a86b",
+   "sha": "402ee10a6a245526",
    "homeShort": "Buffalo",
    "awayShort": "Detroit",
    "pHome": 0.5768,
@@ -913,10 +913,10 @@
    "start": "2026-12-29T00:00:00Z",
    "home": "CAR",
    "away": "TBL",
-   "predictedAt": "2026-12-28T01:33:50+00:00",
+   "predictedAt": "2026-12-28T02:04:11+00:00",
    "version": "shadow-v1.19",
-   "tip": null,
-   "sha": "ced5affd0c0759b7",
+   "tip": "home",
+   "sha": "9843fa21befef1ae",
    "homeShort": "Carolina",
    "awayShort": "Tampa Bay",
    "pHome": 0.7419,
@@ -945,7 +945,7 @@
    "favShort": "Carolina",
    "favP": 0.7419,
    "vyplatiOd": 1.35,
-   "edge": null,
+   "edge": 0.1283,
    "cesi": [],
    "brankari": {
     "CAR": {
@@ -959,7 +959,7 @@
      "cech": null
     }
    },
-   "tipZamceny": true,
+   "tipZamceny": false,
    "kurzyCZ": {
     "betano.cz": {
      "kdy": "2026-12-27T2029Z",
@@ -1010,8 +1010,8 @@
     "CAR",
     "TBL"
    ],
-   "verdikt": null,
-   "rozborZamceny": true,
+   "verdikt": "Vsadit na Carolinu, ale jen při kurzu 1,35 a vyšším. Nejlíp až po potvrzení brankáře.",
+   "rozborZamceny": false,
    "tipDrive": null
   },
   {
@@ -1020,10 +1020,10 @@
    "start": "2026-12-29T00:00:00Z",
    "home": "FLA",
    "away": "NSH",
-   "predictedAt": "2026-12-28T01:33:50+00:00",
+   "predictedAt": "2026-12-28T02:04:11+00:00",
    "version": "shadow-v1.19",
    "tip": null,
-   "sha": "503826cd867b1827",
+   "sha": "0e8363125012bacb",
    "homeShort": "Florida",
    "awayShort": "Nashville",
    "pHome": 0.594,
@@ -1127,10 +1127,10 @@
    "start": "2026-12-29T00:00:00Z",
    "home": "WPG",
    "away": "SJS",
-   "predictedAt": "2026-12-28T01:33:50+00:00",
+   "predictedAt": "2026-12-28T02:04:11+00:00",
    "version": "shadow-v1.19",
    "tip": null,
-   "sha": "86c257738afae938",
+   "sha": "3d87d9a740166d66",
    "homeShort": "Winnipeg",
    "awayShort": "San Jose",
    "pHome": 0.5164,
@@ -1234,13 +1234,13 @@
    "start": "2026-12-29T00:00:00Z",
    "home": "WSH",
    "away": "EDM",
-   "predictedAt": "2026-12-28T01:33:50+00:00",
+   "predictedAt": "2026-12-28T02:04:11+00:00",
    "version": "shadow-v1.19",
    "tip": null,
-   "sha": "0445405b39093294",
+   "sha": "dd1b6c6db5a97a87",
    "homeShort": "Washington",
    "awayShort": "Edmonton",
-   "pHome": 0.566,
+   "pHome": 0.6326,
    "marketPHome": 0.583,
    "decHome": 1.645,
    "decAway": 2.3,
@@ -1264,8 +1264,8 @@
    "kdy": "v noci na úterý 1:00",
    "fav": "WSH",
    "favShort": "Washington",
-   "favP": 0.566,
-   "vyplatiOd": 1.77,
+   "favP": 0.6326,
+   "vyplatiOd": 1.59,
    "edge": null,
    "cesi": [],
    "brankari": {
@@ -1303,11 +1303,11 @@
    "gkAlt": {
     "WSH": [
      "Lindgren",
-     0.5523
+     0.6196
     ],
     "EDM": [
      "Jarry",
-     0.4272
+     0.3615
     ]
    },
    "gkNepotvrzen": [
@@ -1324,10 +1324,10 @@
    "start": "2026-12-29T02:30:00Z",
    "home": "VAN",
    "away": "LAK",
-   "predictedAt": "2026-12-28T01:33:50+00:00",
+   "predictedAt": "2026-12-28T02:04:11+00:00",
    "version": "shadow-v1.19",
    "tip": null,
-   "sha": "be9540015060d719",
+   "sha": "e91131cb864fb77b",
    "homeShort": "Vancouver",
    "awayShort": "Los Angeles",
    "pHome": 0.3067,
@@ -2538,40 +2538,40 @@
   }
  },
  "ukazkaDebaty": {
-  "slug": "2026-12-26-vegas-san-jose",
-  "datum": "2026-12-26",
-  "away": "Vegas",
-  "home": "San Jose",
+  "slug": "2026-12-27-edmonton-columbus",
+  "datum": "2026-12-27",
+  "away": "Edmonton",
+  "home": "Columbus",
   "skore": "4:3",
-  "tipTym": "San Jose",
+  "tipTym": "Edmonton",
   "vyslo": true,
-  "kurz": 2.4,
+  "kurz": 1.556,
   "hlasy": [
    {
     "kdo": "model",
-    "text": "Šance na výhru: Vegas 56 %, San Jose 44 %. V bráně počítáme: Hart (Vegas, nepotvrzený) a Nedeljkovic (San Jose)."
+    "text": "Šance na výhru: Edmonton 68 %, Columbus 32 %. V bráně počítáme: Levi (Edmonton) a Talbot (Columbus)."
    },
    {
     "kdo": "trh",
-    "text": "U sázkovek má San Jose 40 %, kurz 2,40. U nás 44 %, proto se ten kurz vyplatí."
+    "text": "U sázkovek má Edmonton 62 %, kurz 1,56. U nás 68 %, proto se ten kurz vyplatí."
    },
    {
     "kdo": "skeptik",
-    "text": "San Jose je outsider a prohraje častěji, než vyhraje. Tip stojí jen na kurzu. Brankáři ještě nejsou potvrzení, tip se může změnit."
+    "text": "Výhoda je jen 5 %. Na jednom zápase rozhoduje hlavně štěstí."
    },
    {
     "kdo": "goly",
-    "text": "Čekáme 5,8 gólu. Sázkovka má hranici 6,5, spíš padne méně, kurz 1,79."
+    "text": "Čekáme 6,0 gólu. Sázkovka má hranici 5,5, na góly tu výhodu nevidíme."
    },
    {
     "kdo": "verdikt",
-    "text": "Vsadit na San Jose, ale jen při kurzu 2,26 a vyšším."
+    "text": "Vsadit na Edmonton, ale jen při kurzu 1,48 a vyšším."
    }
   ]
  },
  "bilance": {
-  "tipu": 31,
-  "vyslo": 17,
-  "kc_na_100": 304
+  "tipu": 32,
+  "vyslo": 18,
+  "kc_na_100": 360
  }
 }
