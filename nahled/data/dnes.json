@@ -1,13 +1,13 @@
 {
  "model": "CORE 4.3 SE v2.5",
- "vytvoreno": "2026-12-28T16:27:39Z",
+ "vytvoreno": "2026-12-28T16:42:27Z",
  "tipDne": 2026020623,
  "tipyZamcene": false,
  "tipDneDruh": "model",
  "tipDneTym": "CAR",
  "tipDneOd": 1.35,
  "tipDneKurz": 1.459,
- "aktualizace": "2026-12-28T16:26:23Z",
+ "aktualizace": "2026-12-28T16:41:41Z",
  "zapasy": [
   {
    "gameId": 2026020619,
@@ -15,7 +15,7 @@
    "start": "2026-12-28T19:00:00Z",
    "home": "MIN",
    "away": "VGK",
-   "predictedAt": "2026-12-28T16:11:12+00:00",
+   "predictedAt": "2026-12-28T16:41:41+00:00",
    "version": "shadow-v1.19",
    "tip": null,
    "sha": "31bfb9547642304e",
@@ -122,7 +122,7 @@
    "start": "2026-12-29T00:00:00Z",
    "home": "BUF",
    "away": "DET",
-   "predictedAt": "2026-12-28T16:11:12+00:00",
+   "predictedAt": "2026-12-28T16:41:41+00:00",
    "version": "shadow-v1.19",
    "tip": null,
    "sha": "465ca9f5f99c8101",
@@ -229,7 +229,7 @@
    "start": "2026-12-29T00:00:00Z",
    "home": "CAR",
    "away": "TBL",
-   "predictedAt": "2026-12-28T16:11:12+00:00",
+   "predictedAt": "2026-12-28T16:41:41+00:00",
    "version": "shadow-v1.19",
    "tip": "home",
    "sha": "66d8ba421ce77016",
@@ -336,7 +336,7 @@
    "start": "2026-12-29T00:00:00Z",
    "home": "FLA",
    "away": "NSH",
-   "predictedAt": "2026-12-28T16:11:12+00:00",
+   "predictedAt": "2026-12-28T16:41:41+00:00",
    "version": "shadow-v1.19",
    "tip": null,
    "sha": "e9540ed061f32f27",
@@ -438,7 +438,7 @@
    "start": "2026-12-29T00:00:00Z",
    "home": "WPG",
    "away": "SJS",
-   "predictedAt": "2026-12-28T16:11:12+00:00",
+   "predictedAt": "2026-12-28T16:41:41+00:00",
    "version": "shadow-v1.19",
    "tip": null,
    "sha": "ce8f9ca5fc8f5ae4",
@@ -540,13 +540,13 @@
    "start": "2026-12-29T00:00:00Z",
    "home": "WSH",
    "away": "EDM",
-   "predictedAt": "2026-12-28T16:26:23+00:00",
+   "predictedAt": "2026-12-28T16:41:41+00:00",
    "version": "shadow-v1.19",
    "tip": null,
-   "sha": "e297d6a1d7bedfd0",
+   "sha": "a9ba69e69cc1ec61",
    "homeShort": "Washington",
    "awayShort": "Edmonton",
-   "pHome": 0.6326,
+   "pHome": 0.6385,
    "marketPHome": 0.6038,
    "decHome": 1.588,
    "decAway": 2.42,
@@ -570,8 +570,8 @@
    "kdy": "v noci na úterý 1:00",
    "fav": "WSH",
    "favShort": "Washington",
-   "favP": 0.6326,
-   "vyplatiOd": 1.59,
+   "favP": 0.6385,
+   "vyplatiOd": 1.57,
    "edge": null,
    "cesi": [],
    "brankari": {
@@ -581,8 +581,8 @@
      "cech": null
     },
     "EDM": {
-     "jmeno": "Devon Levi",
-     "stav": "posledni zapas",
+     "jmeno": "Tristan Jarry",
+     "stav": "confirmed",
      "cech": null
     }
    },
@@ -626,15 +626,10 @@
    "gkAlt": {
     "WSH": [
      "Lindgren",
-     0.6196
-    ],
-    "EDM": [
-     "Jarry",
-     0.3615
+     0.6256
     ]
    },
    "gkNepotvrzen": [
-    "EDM",
     "WSH"
    ],
    "verdikt": null,
@@ -647,7 +642,7 @@
    "start": "2026-12-29T02:30:00Z",
    "home": "VAN",
    "away": "LAK",
-   "predictedAt": "2026-12-28T16:11:12+00:00",
+   "predictedAt": "2026-12-28T16:41:41+00:00",
    "version": "shadow-v1.19",
    "tip": null,
    "sha": "700727010112584c",
