@@ -1,13 +1,13 @@
 {
  "model": "CORE 4.3 SE v2.5",
- "vytvoreno": "2026-12-28T17:27:59Z",
+ "vytvoreno": "2026-12-28T17:43:22Z",
  "tipDne": 2026020623,
  "tipyZamcene": false,
  "tipDneDruh": "model",
  "tipDneTym": "CAR",
  "tipDneOd": 1.35,
  "tipDneKurz": 1.459,
- "aktualizace": "2026-12-28T17:12:09Z",
+ "aktualizace": "2026-12-28T17:42:37Z",
  "zapasy": [
   {
    "gameId": 2026020619,
@@ -122,13 +122,13 @@
    "start": "2026-12-29T00:00:00Z",
    "home": "BUF",
    "away": "DET",
-   "predictedAt": "2026-12-28T17:12:09+00:00",
+   "predictedAt": "2026-12-28T17:42:37+00:00",
    "version": "shadow-v1.19",
    "tip": null,
-   "sha": "efffcd2a1eed5445",
+   "sha": "cdc4e8c0d42c10af",
    "homeShort": "Buffalo",
    "awayShort": "Detroit",
-   "pHome": 0.5768,
+   "pHome": 0.5827,
    "marketPHome": 0.5635,
    "decHome": 1.704,
    "decAway": 2.2,
@@ -152,10 +152,15 @@
    "kdy": "v noci na úterý 1:00",
    "fav": "BUF",
    "favShort": "Buffalo",
-   "favP": 0.5768,
-   "vyplatiOd": 1.74,
+   "favP": 0.5827,
+   "vyplatiOd": 1.72,
    "edge": null,
-   "cesi": [],
+   "cesi": [
+    {
+     "tym": "BUF",
+     "jmeno": "Kulich"
+    }
+   ],
    "brankari": {
     "BUF": {
      "jmeno": "Colten Ellis",
@@ -208,7 +213,7 @@
    "gkAlt": {
     "DET": [
      "Gibson",
-     0.4142
+     0.4084
     ]
    },
    "gkNepotvrzen": [
@@ -742,16 +747,16 @@
    "start": "2026-12-30T00:00:00Z",
    "home": "MTL",
    "away": "CBJ",
-   "predictedAt": "2026-12-28T17:12:09+00:00",
+   "predictedAt": "2026-12-28T17:42:37+00:00",
    "version": "shadow-v1.19",
    "tip": null,
    "sha": "96e5efd0e1d55e03",
    "homeShort": "Montréal",
    "awayShort": "Columbus",
    "pHome": 0.6165,
-   "marketPHome": 0.5721,
-   "decHome": 1.676,
-   "decAway": 2.24,
+   "marketPHome": 0.583,
+   "decHome": 1.645,
+   "decAway": 2.3,
    "homeScore": null,
    "awayScore": null,
    "homeWin": null,
