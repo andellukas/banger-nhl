@@ -1,13 +1,13 @@
 {
  "model": "CORE 4.3 SE v2.5",
- "vytvoreno": "2026-12-28T22:04:54Z",
+ "vytvoreno": "2026-12-28T22:17:39Z",
  "tipDne": 2026020624,
  "tipyZamcene": false,
  "tipDneDruh": "model",
  "tipDneTym": "SJS",
  "tipDneOd": 2.07,
  "tipDneKurz": 2.2,
- "aktualizace": "2026-12-28T22:01:43Z",
+ "aktualizace": "2026-12-28T22:16:55Z",
  "zapasy": [
   {
    "gameId": 2026020619,
@@ -317,13 +317,13 @@
    "start": "2026-12-29T00:00:00Z",
    "home": "FLA",
    "away": "NSH",
-   "predictedAt": "2026-12-28T22:01:43+00:00",
+   "predictedAt": "2026-12-28T22:16:55+00:00",
    "version": "shadow-v1.19",
    "tip": null,
-   "sha": "745a2e8aafef0f16",
+   "sha": "037d251601e578bc",
    "homeShort": "Florida",
    "awayShort": "Nashville",
-   "pHome": 0.5925,
+   "pHome": 0.5928,
    "marketPHome": 0.6092,
    "decHome": 1.571,
    "decAway": 2.45,
@@ -347,7 +347,7 @@
    "kdy": "v noci na úterý 1:00",
    "fav": "FLA",
    "favShort": "Florida",
-   "favP": 0.5925,
+   "favP": 0.5928,
    "vyplatiOd": 1.69,
    "edge": null,
    "cesi": [],
@@ -358,8 +358,8 @@
      "cech": null
     },
     "NSH": {
-     "jmeno": "Juuse Saros",
-     "stav": "projected",
+     "jmeno": "Justus Annunen",
+     "stav": "confirmed",
      "cech": null
     }
    },
@@ -400,15 +400,8 @@
      }
     }
    },
-   "gkAlt": {
-    "NSH": [
-     "Annunen",
-     0.4072
-    ]
-   },
-   "gkNepotvrzen": [
-    "NSH"
-   ],
+   "gkAlt": {},
+   "gkNepotvrzen": [],
    "verdikt": null,
    "rozborZamceny": true,
    "tipDrive": null
@@ -1632,16 +1625,16 @@
    "start": "2026-12-30T03:00:00Z",
    "home": "ANA",
    "away": "TOR",
-   "predictedAt": "2026-12-28T22:01:43+00:00",
+   "predictedAt": "2026-12-28T22:16:55+00:00",
    "version": "shadow-v1.19",
    "tip": null,
    "sha": "ecc4acad2c5b2bbd",
    "homeShort": "Anaheim",
    "awayShort": "Toronto",
    "pHome": 0.5443,
-   "marketPHome": 0.5325,
-   "decHome": 1.8,
-   "decAway": 2.05,
+   "marketPHome": 0.5261,
+   "decHome": 1.82,
+   "decAway": 2.02,
    "homeScore": null,
    "awayScore": null,
    "homeWin": null,
