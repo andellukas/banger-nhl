@@ -1,13 +1,13 @@
 {
  "model": "CORE 4.3 SE v2.5",
- "vytvoreno": "2026-12-28T00:33:42Z",
+ "vytvoreno": "2026-12-28T00:48:48Z",
  "tipDne": 2026020613,
  "tipyZamcene": false,
  "tipDneDruh": "model",
  "tipDneTym": "EDM",
  "tipDneOd": 1.48,
  "tipDneKurz": 1.556,
- "aktualizace": "2026-12-28T00:33:01Z",
+ "aktualizace": "2026-12-28T00:48:12Z",
  "zapasy": [
   {
    "gameId": 2026020612,
@@ -599,13 +599,13 @@
    "start": "2026-12-28T01:00:00Z",
    "home": "ANA",
    "away": "COL",
-   "predictedAt": "2026-12-28T00:33:01+00:00",
+   "predictedAt": "2026-12-28T00:48:12+00:00",
    "version": "shadow-v1.19",
    "tip": null,
-   "sha": "c47cf548a1e5a67d",
+   "sha": "8e5920dc2a9c4f2e",
    "homeShort": "Anaheim",
    "awayShort": "Colorado",
-   "pHome": 0.3439,
+   "pHome": 0.3346,
    "marketPHome": 0.3908,
    "decHome": 2.45,
    "decAway": 1.571,
@@ -629,19 +629,19 @@
    "kdy": "v noci na pondělí 2:00",
    "fav": "COL",
    "favShort": "Colorado",
-   "favP": 0.6561,
-   "vyplatiOd": 1.53,
+   "favP": 0.6654,
+   "vyplatiOd": 1.51,
    "edge": null,
    "cesi": [],
    "brankari": {
     "ANA": {
      "jmeno": "Ville Husso",
-     "stav": "projected",
+     "stav": "confirmed",
      "cech": null
     },
     "COL": {
-     "jmeno": "Ilya Nabokov",
-     "stav": "posledni zapas",
+     "jmeno": "Scott Wedgewood",
+     "stav": "confirmed",
      "cech": null
     }
    },
@@ -682,20 +682,8 @@
      }
     }
    },
-   "gkAlt": {
-    "ANA": [
-     "Dostal",
-     0.3457
-    ],
-    "COL": [
-     "Blackwood",
-     0.6653
-    ]
-   },
-   "gkNepotvrzen": [
-    "ANA",
-    "COL"
-   ],
+   "gkAlt": {},
+   "gkNepotvrzen": [],
    "verdikt": null,
    "rozborZamceny": true,
    "tipDrive": null
@@ -706,7 +694,7 @@
    "start": "2026-12-28T19:00:00Z",
    "home": "MIN",
    "away": "VGK",
-   "predictedAt": "2026-12-28T00:33:01+00:00",
+   "predictedAt": "2026-12-28T00:48:12+00:00",
    "version": "shadow-v1.19",
    "tip": null,
    "sha": "5b686588cbf09836",
@@ -818,7 +806,7 @@
    "start": "2026-12-29T00:00:00Z",
    "home": "BUF",
    "away": "DET",
-   "predictedAt": "2026-12-28T00:33:01+00:00",
+   "predictedAt": "2026-12-28T00:48:12+00:00",
    "version": "shadow-v1.19",
    "tip": null,
    "sha": "e1caa1cd55d463f4",
@@ -925,7 +913,7 @@
    "start": "2026-12-29T00:00:00Z",
    "home": "CAR",
    "away": "TBL",
-   "predictedAt": "2026-12-28T00:33:01+00:00",
+   "predictedAt": "2026-12-28T00:48:12+00:00",
    "version": "shadow-v1.19",
    "tip": null,
    "sha": "eef192a937876177",
@@ -1032,7 +1020,7 @@
    "start": "2026-12-29T00:00:00Z",
    "home": "FLA",
    "away": "NSH",
-   "predictedAt": "2026-12-28T00:33:01+00:00",
+   "predictedAt": "2026-12-28T00:48:12+00:00",
    "version": "shadow-v1.19",
    "tip": null,
    "sha": "9d9d71c69451dba7",
@@ -1139,7 +1127,7 @@
    "start": "2026-12-29T00:00:00Z",
    "home": "WPG",
    "away": "SJS",
-   "predictedAt": "2026-12-28T00:33:01+00:00",
+   "predictedAt": "2026-12-28T00:48:12+00:00",
    "version": "shadow-v1.19",
    "tip": null,
    "sha": "ffd2c1a5aefed227",
@@ -1246,7 +1234,7 @@
    "start": "2026-12-29T00:00:00Z",
    "home": "WSH",
    "away": "EDM",
-   "predictedAt": "2026-12-28T00:33:01+00:00",
+   "predictedAt": "2026-12-28T00:48:12+00:00",
    "version": "shadow-v1.19",
    "tip": null,
    "sha": "695da5f1c8eae680",
@@ -1336,7 +1324,7 @@
    "start": "2026-12-29T02:30:00Z",
    "home": "VAN",
    "away": "LAK",
-   "predictedAt": "2026-12-28T00:33:01+00:00",
+   "predictedAt": "2026-12-28T00:48:12+00:00",
    "version": "shadow-v1.19",
    "tip": null,
    "sha": "75bd969c1dc8ccf4",
