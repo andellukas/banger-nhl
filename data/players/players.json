@@ -1,6 +1,6 @@
 {
  "version": "players-v1.0",
- "updatedAt": "2026-12-28T06:22:23Z",
+ "updatedAt": "2026-12-28T22:24:57Z",
  "zdroj": "NHL (api-web.nhle.com), veřejná data",
  "hraci": {
   "8477956": {
@@ -186,12 +186,21 @@
    "tym": "VGK",
    "pozice": "C",
    "brankar": false,
-   "zapasy": 39,
+   "zapasy": 40,
    "goly": 14,
-   "asistence": 15,
-   "body": 29,
+   "asistence": 16,
+   "body": 30,
    "plus_minus": 4,
    "poslednich5": [
+    {
+     "datum": "2026-12-28",
+     "souper": "MIN",
+     "doma": false,
+     "goly": 0,
+     "asistence": 1,
+     "body": 1,
+     "cas": "16:30"
+    },
     {
      "datum": "2026-12-26",
      "souper": "SJS",
@@ -227,15 +236,6 @@
      "asistence": 0,
      "body": 1,
      "cas": "15:45"
-    },
-    {
-     "datum": "2026-12-16",
-     "souper": "SJS",
-     "doma": true,
-     "goly": 0,
-     "asistence": 0,
-     "body": 0,
-     "cas": "17:50"
     }
    ]
   },
