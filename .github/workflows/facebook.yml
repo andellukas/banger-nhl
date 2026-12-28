@@ -1,0 +1,32 @@
+name: BANGER Facebook příspěvek
+# facebook-v1.0 (Lukáš 28. 12. 2026): jeden příspěvek denně na stránku Banger tipy (kolem 17:00 v ČR). Klíč stránky jen v Secrets.
+on:
+  schedule:
+    - cron: "41 15 * * *"
+  workflow_dispatch:
+    inputs:
+      zkouska:
+        description: "Jen vypsat, neodesílat"
+        type: boolean
+        default: true
+permissions:
+  contents: write
+concurrency: { group: facebook, cancel-in-progress: false }
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Příspěvek
+        env:
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+        run: python scripts/facebook_prispevek.py ${{ (github.event_name == 'workflow_dispatch' && inputs.zkouska) && '--zkouska' || '' }}
+      - name: Uložit datum posledního příspěvku
+        run: |
+          if [ -n "$(git status --porcelain data/facebook_posledni.txt)" ]; then
+            git config user.name "Lukáš Anděl"; git config user.email "info@vyskovepraceandel.cz"
+            git add data/facebook_posledni.txt && git commit -qm "facebook: příspěvek $(date +%F)" && git pull -q --rebase && git push -q
+          fi
