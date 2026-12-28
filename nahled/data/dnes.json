@@ -1,13 +1,13 @@
 {
  "model": "CORE 4.3 SE v2.5",
- "vytvoreno": "2026-12-28T18:15:53Z",
+ "vytvoreno": "2026-12-28T18:28:58Z",
  "tipDne": 2026020619,
  "tipyZamcene": false,
  "tipDneDruh": "model",
  "tipDneTym": "MIN",
  "tipDneOd": 1.57,
  "tipDneKurz": 1.676,
- "aktualizace": "2026-12-28T18:13:05Z",
+ "aktualizace": "2026-12-28T18:28:16Z",
  "zapasy": [
   {
    "gameId": 2026020619,
@@ -431,13 +431,13 @@
    "start": "2026-12-29T00:00:00Z",
    "home": "WPG",
    "away": "SJS",
-   "predictedAt": "2026-12-28T17:12:09+00:00",
+   "predictedAt": "2026-12-28T18:28:16+00:00",
    "version": "shadow-v1.19",
    "tip": null,
-   "sha": "57b97e2440307065",
+   "sha": "7bf9ba7fb8af5df0",
    "homeShort": "Winnipeg",
    "awayShort": "San Jose",
-   "pHome": 0.5164,
+   "pHome": 0.5163,
    "marketPHome": 0.5635,
    "decHome": 1.704,
    "decAway": 2.2,
@@ -461,7 +461,7 @@
    "kdy": "v noci na úterý 1:00",
    "fav": "WPG",
    "favShort": "Winnipeg",
-   "favP": 0.5164,
+   "favP": 0.5163,
    "vyplatiOd": 1.94,
    "edge": null,
    "cesi": [],
@@ -1095,13 +1095,13 @@
    "start": "2026-12-30T01:00:00Z",
    "home": "CGY",
    "away": "SJS",
-   "predictedAt": "2026-12-28T17:12:09+00:00",
+   "predictedAt": "2026-12-28T18:28:16+00:00",
    "version": "shadow-v1.19",
    "tip": null,
-   "sha": "e721eb7731f06955",
+   "sha": "69cdc588bef812b5",
    "homeShort": "Calgary",
    "awayShort": "San Jose",
-   "pHome": 0.4863,
+   "pHome": 0.4847,
    "marketPHome": 0.5217,
    "decHome": 1.833,
    "decAway": 2.0,
@@ -1125,7 +1125,7 @@
    "kdy": "v noci na středu 2:00",
    "fav": "SJS",
    "favShort": "San Jose",
-   "favP": 0.5137,
+   "favP": 0.5153,
    "vyplatiOd": 1.95,
    "edge": null,
    "cesi": [
@@ -1151,11 +1151,11 @@
    "gkAlt": {
     "CGY": [
      "Cooley",
-     0.4899
+     0.4883
     ],
     "SJS": [
      "Comrie",
-     0.5146
+     0.5162
     ]
    },
    "gkNepotvrzen": [
