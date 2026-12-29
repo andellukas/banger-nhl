@@ -1,6 +1,6 @@
 {
  "model": "CORE 4.3 SE v2.5",
- "vytvoreno": "2026-12-29T22:51:38Z",
+ "vytvoreno": "2026-12-29T23:04:50Z",
  "tipDne": 2026020633,
  "tipyZamcene": false,
  "tipuDnes": 0,
@@ -1163,7 +1163,7 @@
    "slug": "2026-12-30-washington-ny-islanders",
    "hasGoals": true,
    "cas": "22:00",
-   "kdy": "zítra 22:00",
+   "kdy": "dnes 22:00",
    "fav": "WSH",
    "favShort": "Washington",
    "favP": 0.6336,

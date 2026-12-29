@@ -1578,3 +1578,7 @@ html.v9 body main section .sek-h > span:not(.tg-ja),html.v9 body main section[cl
 .v9 main .karta.vys > div + div{display:flex!important;justify-content:space-between;align-items:center;padding-top:14px!important;padding-bottom:14px!important}
 .v9 main .karta.vys > div + div small{font-size:15px!important;color:var(--s,#c9d1d9)!important;margin:0!important}
 .v9 main .karta.vys > div + div b.num{font-size:17px!important;margin:0!important}
+/* v10-0.25 (kritik 4. kolo): jeden vnitřní okraj karet 16 px; štítky týmů pevná šířka, jména pod sebou */
+.v9 main .karta.blok-s,.v9 main .karta.plan{padding-left:16px!important;padding-right:16px!important}
+.v9 main .v10-odz{min-width:46px;justify-content:center;text-align:center;box-sizing:border-box}
+.v9 #brSoucet{white-space:nowrap}

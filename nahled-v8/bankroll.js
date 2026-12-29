@@ -46,7 +46,7 @@
     if (!x.zam) r.href = location.origin + S + 'zapas' + S + x.z.slug + '.html';
     var l = el('span', 'br-l'), doma = x.tip === 'home';
     if (x.zam) { if (!st.prem) r.appendChild(el('span', 'br-zm', '')); l.appendChild(el('b', '', x.z.awayShort + ' – ' + x.z.homeShort)); l.appendChild(el('small', '', cas(x.z) + (st.prem ? ' · tip doplníme před zápasem' : ' · tip v předplatném'))); }
-    else { l.appendChild(el('b', '', x.tym)); l.appendChild(el('small', '', 'proti ' + (doma ? x.z.awayShort : x.z.homeShort) + ' · ' + cas(x.z) + (x.kurz ? '\u00a0· ' + kurzT(x.kurz) : ''))); }
+    else { l.appendChild(el('b', '', x.tym)); l.appendChild(el('small', '', 'vs ' + (doma ? x.z.awayShort : x.z.homeShort) + ' · ' + cas(x.z) + (x.kurz ? '\u00a0· ' + kurzT(x.kurz) : ''))); }
     r.appendChild(l);
     if (x.zam) {
       if (st.prem) r.appendChild(el('span', 'br-c br-brzy', 'tip brzy'));
@@ -78,7 +78,7 @@
     var n = t.filter(function (x) { return !x.zam; }).length;   // bankroll-v2.2: součet jen za tipy s částkou
     $('#brSoucet').hidden = n < 2 || !t.some(function (x) { return !x.zam; });
     $('#brSoucet').textContent = '';
-    $('#brSoucet').appendChild(el('span', '', n > 1 ? 'Celkem za ' + (n > 4 ? 'všech ' : 'všechny ') + n + '\u00a0' + (n < 5 ? 'tipy' : 'tipů') : 'Celkem dnes'));
+    $('#brSoucet').appendChild(el('span', '', n > 1 ? 'Celkem ' + n + '\u00a0' + (n < 5 ? 'tipy' : 'tipů') : 'Celkem dnes'));   // bankroll-v2.4 (kritik 4. kolo): na jeden řádek
     $('#brSoucet').appendChild(el('b', 'num', j ? kc(soucet) + ' · ' + Math.round(soucet / st.bank * 100) + '\u00a0%' : '\u2014\u00a0Kč'));
     $('#brZamek').hidden = !zamcenych || st.prem;
     // přesunout tipy, které se do první obrazovky nevejdou, pod kartu (Další dnešní tipy)
@@ -87,7 +87,7 @@
     while (rr.length > 5) box2.insertBefore(rr.pop(), box2.firstChild);   // v9: v kartě nejvýš 5 tipů, další pod ní
     var dal = box2.children.length;
     $('#brDalsi').hidden = !dal; $('#brDalsiN').textContent = dal ? dal + '\u00a0' + (dal === 1 ? 'tip' : dal < 5 ? 'tipy' : 'tipů') : '';
-    var sl = $('#brSoucet span'); if (dal && sl && !/níž/.test(sl.textContent)) sl.textContent += ' (i ty níž)';   // bankroll-v2.3 (kritik 3. kolo)
+    var sl = $('#brSoucet span');    // bankroll-v2.3 (kritik 3. kolo)
     var b = (st.data && st.data.bilance) || {};
     if (b.tipu) {   // kritik: pevně 100 Kč na tip – nenásobit rozpočtem (žádný dojem slibu výdělku)
       $('#brHist').hidden = false;

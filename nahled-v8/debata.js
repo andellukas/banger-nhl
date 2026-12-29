@@ -121,7 +121,7 @@
         var g = (u.pack.content || []).filter(function (x) { return String(x.gameId) === k.dataset.gid; })[0];
         odemkniDoporuceni(g); odemkniGoly(g);   // debata-v1.6 (Lukáš 27. 12.: stránky po registraci): předplatitel vidí místo zámku rovnou doporučení
         if (g && g.debata && g.debata.length) { cela(g.debata); if (window.bangerDebata) window.bangerDebata(k); }
-        else { k.querySelectorAll('.db-z').forEach(function (z2) { z2.style.setProperty('display', 'none', 'important'); }); var vp2 = k.querySelector('.db-v .db-t p'); if (vp2) vp2.textContent = 'Celou debatu přidáme, až budou jistí brankáři.'; }   // debata-v2.4: bez zámku, když debata ještě není   // debata-v1.5: celá debata se taky „napíše“ živě
+        else { k.querySelectorAll('.db-z').forEach(function (z2) { z2.style.setProperty('display', 'none', 'important'); }); }   // debata-v2.4: bez zámku, když debata ještě není   // debata-v1.5: celá debata se taky „napíše“ živě
         // debata-v1.8 (29. 12.): VIP zrušeno – AI průvodce Kouč se zatím nenabízí
       });
     });
