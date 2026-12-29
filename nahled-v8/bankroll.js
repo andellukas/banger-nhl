@@ -26,8 +26,9 @@
   function tipy() {
     var d = st.data; if (!d) return [];
     var ted = new Date().toISOString(), out = [];
+    var den = ((d.zapasy || []).filter(function (z) { return z.homeScore == null && z.start > ted; })[0] || {}).gameDate;   // bankroll-v2.3 (kritik): jen dnešní večer, zítřek ne
     (d.zapasy || []).forEach(function (z) {
-      if (z.homeScore != null || !(z.start > ted)) return;
+      if (z.homeScore != null || !(z.start > ted) || (den && z.gameDate !== den)) return;
       var g = st.hry[String(z.gameId)], tip = z.tip || (g && g.tip) || null;
       var zam = !tip && z.tipZamceny;
       if (!tip && !zam) return;

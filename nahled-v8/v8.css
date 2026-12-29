@@ -1555,3 +1555,11 @@ html.v9 body section.sek.z-prodej > .karta:not(.cn-prem):not(.plan):not(.uc-plan
 .v9 main .karta.tip.hk-cz .tip-k a .chev{border-color:#8fb6ff!important}
 .v9 main .karta.tip.hk-br .tip-k a,.v9 main .karta.tip.hk-br .tip-k a *{color:#7cd4f2!important}
 .v9 main .karta.tip.hk-br .tip-k a .chev{border-color:#7cd4f2!important}
+/* v10-0.19 (kritik 3. kolo) */
+html.v9.v9 body main section.karta.blok.v10-td.v10-td{background:linear-gradient(#0f261a,#0f261a)!important;box-shadow:inset 0 0 0 1px rgba(50,209,122,.28)!important}   /* Tip dne zelený i na stránce zápasu */
+.v9 .core-s small{font-size:13px!important}
+html.ja-prem .db-z{display:none!important}   /* zkoušející / předplatitel: bez zámku „Další hlasy debaty“ */
+html.ja-prem #debata-ukazka{display:none!important}   /* ukázka debaty je prodejní – po přihlášení pryč */
+/* v10-0.18: popisek vpravo u nadpisu je údaj, ne nabídka – vždy šedý; číslo i slovo v doplňku jednou barvou */
+.v9 main .sek-h > span:not(.tg-ja){color:var(--m,#9aa3ad)!important}
+.v9 main [data-t]{color:inherit!important}
