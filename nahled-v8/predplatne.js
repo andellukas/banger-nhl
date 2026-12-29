@@ -11,10 +11,12 @@
     var o = telo === undefined ? { credentials: 'same-origin', cache: 'no-store' } : { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(telo) };
     return fetch(API + c, o).then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { j.ok = r.ok; return j; }); }).catch(function () { return { ok: false }; });
   }
-  function radek(kdo, text) {
+  var ZN = { rozhodlo: 'rozhodlo', pro: 'pro', proti: 'proti', nerozhoduje: 'zváženo' };   // debata-v2.1: co robot zvážil
+  function body(t, b) { if (!b || !b.length) return; var ul = el('ul', 'db-body'); b.forEach(function (x) { var li = el('li', 'db-b ' + x.s); if (ZN[x.s]) li.appendChild(el('i', '', ZN[x.s])); li.appendChild(el('span', '', x.t)); ul.appendChild(li); }); t.appendChild(ul); }
+  function radek(kdo, text, bb) {
     var h = HLASY[kdo] || ['·', kdo, ''];
-    var r = el('div', 'db-r' + (kdo === 'verdikt' ? ' db-v' : '')); var a = el('span', 'db-a', h[0]); a.setAttribute('aria-hidden', 'true'); r.appendChild(a);
-    var t = el('div', 'db-t'); var n = el('b', '', h[1]); n.appendChild(el('span', 'db-bot', 'bot')); n.appendChild(el('small', '', ' · ' + h[2])); t.appendChild(n); t.appendChild(el('p', '', text)); r.appendChild(t); return r;
+    var r = el('div', 'db-r' + (kdo === 'verdikt' ? ' db-v' : '')); var a = el('span', 'db-a db-a-' + kdo, h[0]); a.setAttribute('aria-hidden', 'true'); r.appendChild(a);
+    var t = el('div', 'db-t'); var n = el('b', '', h[1]); n.appendChild(el('span', 'db-bot', 'bot')); n.appendChild(el('small', '', ' · ' + h[2])); t.appendChild(n); t.appendChild(el('p', '', text)); body(t, bb); r.appendChild(t); return r;
   }
   function tipyVSeznamu(hry) {
     document.querySelectorAll('a.rz[data-gid]').forEach(function (a) {
@@ -75,8 +77,8 @@
       k.appendChild(zav);
       k.appendChild(el('p', 'db-zap', (g.zapas || (z[0] + ' – ' + z[1])) + ' · ' + cas(g) + ' · napsáno z dat před zápasem'));   // celé názvy jen tady, v pásu zkratky (Lukáš 12:27)
       var v = g.debata.filter(function (x) { return x.kdo === 'verdikt'; })[0];
-      g.debata.filter(function (x) { return x.kdo !== 'verdikt'; }).forEach(function (x) { k.appendChild(radek(x.kdo, x.text)); });
-      if (v) k.appendChild(radek('verdikt', v.text));
+      g.debata.filter(function (x) { return x.kdo !== 'verdikt'; }).forEach(function (x) { k.appendChild(radek(x.kdo, x.text, x.body)); });
+      if (v) k.appendChild(radek('verdikt', v.text, v.body));
       if (window.bangerDebata) try { window.bangerDebata(k); } catch (e) { }
     }
     ukaz(start);

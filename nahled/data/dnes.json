@@ -1,6 +1,6 @@
 {
  "model": "CORE 4.3 SE v2.5",
- "vytvoreno": "2026-12-29T16:16:49Z",
+ "vytvoreno": "2026-12-29T16:25:18Z",
  "tipDne": 2026020635,
  "tipyZamcene": false,
  "tipDneDruh": "model",
@@ -2281,15 +2281,44 @@
   "hlasy": [
    {
     "kdo": "model",
-    "text": "Šance na výhru: Tampa Bay 26 %, Carolina 74 %. V bráně počítáme: Vasilevskiy (Tampa Bay) a Kochetkov (Carolina)."
+    "text": "Šance na výhru: Tampa Bay 26 %, Carolina 74 %. V bráně počítáme: Vasilevskiy (Tampa Bay) a Kochetkov (Carolina).",
+    "body": [
+     {
+      "t": "Forma: Carolina 3 z 5, Tampa Bay 2 z 5 posledních zápasů",
+      "s": "nerozhoduje"
+     },
+     {
+      "t": "Domácí led: Carolina hraje doma",
+      "s": "pro"
+     },
+     {
+      "t": "Brankář Carolina: Kochetkov – potvrzený",
+      "s": "nerozhoduje"
+     },
+     {
+      "t": "Brankář Tampa Bay: Vasilevskiy – potvrzený",
+      "s": "nerozhoduje"
+     }
+    ]
    },
    {
     "kdo": "trh",
-    "text": "U sázkovek má Carolina 68 %, kurz 1,42. U nás 74 %, proto se ten kurz vyplatí."
+    "text": "U sázkovek má Carolina 68 %, kurz 1,42. U nás 74 %, proto se ten kurz vyplatí.",
+    "body": [
+     {
+      "t": "Naše šance o 7 bodů vyšší než u sázkovek (74 % proti 68 %)",
+      "s": "rozhodlo"
+     },
+     {
+      "t": "Kurz 1,42 platí, dokud neklesne pod 1,35",
+      "s": "pro"
+     }
+    ]
    },
    {
     "kdo": "skeptik",
-    "text": "Výhoda je jen 5 %. Na jednom zápase rozhoduje hlavně štěstí."
+    "text": "Výhoda je jen 5 %. Na jednom zápase rozhoduje hlavně štěstí.",
+    "body": []
    },
    {
     "kdo": "goly",
@@ -2297,7 +2326,13 @@
    },
    {
     "kdo": "verdikt",
-    "text": "Vsadit na Carolinu, ale jen při kurzu 1,35 a vyšším."
+    "text": "Vsadit na Carolinu, ale jen při kurzu 1,35 a vyšším.",
+    "body": [
+     {
+      "t": "Zvážili jsme 7 věcí: 2 pro, 1 proti. Rozhodlo: naše šance o 7 bodů vyšší než u sázkovek (74 % proti 68 %).",
+      "s": "souhrn"
+     }
+    ]
    }
   ]
  },

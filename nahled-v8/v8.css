@@ -1371,3 +1371,79 @@ main > .karta.blok:has(.kurz),main > .karta.blok:has(h3),.karta.plan-h,.karta.pl
 .v9 #ucOdhlasit{color:#ff6166;justify-content:center}.v9 #ucOdhlasit .chev{display:none}
 /* v9-0.8 (kritik v9, 7. kolo) */
 @media (min-width:720px){.v9 main > .tit + .plan,.v9 main > .tit ~ .plan{margin-top:24px!important}}
+/* v9-1.0 (Lukáš 29. 12. 17:12: „monotónní, působí to na mě špatně“): zpět barevné zóny podle významu sekce (schválené v8-22)
+   Tipy = ledová, výsledky = zelená, nabídka = zlatá, debata robotů = fialová, info = šedá. Barva jen jako proužek u nadpisu,
+   popisek vpravo, jemné podbarvení karty a čísla kroků – nikdy barvy týmů. */
+.v9 .z-tipy{--zc:#7cd4f2;--zb:rgba(124,212,242,.05);--zln:rgba(124,212,242,.18)}
+.v9 .z-vysl{--zc:#32d17a;--zb:rgba(50,209,122,.06);--zln:rgba(50,209,122,.2)}
+.v9 .z-prodej,.v9 .gar-s{--zc:#f2c75e;--zb:rgba(242,199,94,.06);--zln:rgba(242,199,94,.22)}
+.v9 .z-deb{--zc:#b69cff;--zb:rgba(182,156,255,.07);--zln:rgba(182,156,255,.24)}
+.v9 .z-info{--zc:#868b92;--zb:transparent;--zln:transparent}
+.v9 section.sek[class*=" z-"] > .sek-h h2,.v9 section.gar-s > .sek-h h2{position:relative}
+.v9 section.sek[class*=" z-"] > .sek-h h2::before,.v9 section.gar-s > .sek-h h2::before{display:block!important;content:"";position:absolute;left:-10px;top:50%;margin-top:-8px;height:16px;width:3px;border-radius:3px;background:var(--zc)}
+.v9 section.sek[class*=" z-"] > .sek-h > span,.v9 section.gar-s > .sek-h > span{color:color-mix(in srgb,var(--zc) 70%,var(--m))!important}
+.v9 section.sek[class*=" z-"] > .karta{background:linear-gradient(var(--zb),var(--zb)),var(--k)!important}
+.v9 section.sek.z-prodej > .karta,.v9 section.gar-s > .karta{box-shadow:inset 0 0 0 1px var(--zln)!important}
+.v9 section.sek[class*=" z-"] .kr-n{color:var(--zc)!important;background:color-mix(in srgb,var(--zc) 14%,transparent)!important}
+.v9 .z-deb .db-a{background:color-mix(in srgb,#b69cff 18%,transparent)!important;color:#cdbcff!important}
+.v9 .z-deb .db-v .db-a{background:#32d17a!important;color:#062612!important}
+.v9 .tip-k > span:first-child{color:var(--s)}
+.v9 .z-prodej .tip-k,.v9 .plan-h .tip-k{color:#f2c75e!important}
+/* debata-v2.1 (Lukáš 29. 12. 17:10): co roboti zvážili – štítky podle výsledku */
+.db-body{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
+.db-b{display:flex;align-items:baseline;gap:8px;font-size:13px;line-height:1.4;color:var(--s)}
+.db-b i{flex:none;min-width:64px;font-style:normal;font-size:12px;font-weight:700;letter-spacing:.01em;text-transform:none;padding:2px 8px;border-radius:999px;text-align:center}
+.db-b.rozhodlo i{background:rgba(50,209,122,.16);color:#32d17a}
+.db-b.pro i{background:rgba(124,212,242,.14);color:#7cd4f2}
+.db-b.proti i{background:rgba(255,97,102,.14);color:#ff8a8e}
+.db-b.nerozhoduje i{background:rgba(255,255,255,.06);color:var(--m)}
+.db-b.souhrn{color:var(--t);font-weight:600}
+
+/* ================= v10-0.1 (Lukáš 29. 12. 17:10–17:16): barevný, hustý, jednoplochový =================
+   Barva podle významu jako celý prvek (ikona u nadpisu, čísla), Tip dne barevný blok, pruh šance u zápasu,
+   hustota FotMob/Apple Sports (řádek ~50 px, tým 14, procenta 16, popisky 12–13, sekce 24 px). */
+.v9 .sek{margin-top:24px}
+.v9 .sek-h{margin-bottom:10px}
+.v9 .sek-h h2{font-size:18px}
+/* ikony sekcí: barevný čtvereček místo proužku */
+.v9 section.sek[class*=" z-"] > .sek-h h2,.v9 section.gar-s > .sek-h h2{display:flex;align-items:center;gap:10px}
+.v9 section.sek[class*=" z-"] > .sek-h h2::before,.v9 section.gar-s > .sek-h h2::before{position:static!important;margin:0!important;flex:none;width:26px!important;height:26px!important;border-radius:8px!important;background:color-mix(in srgb,var(--zc) 18%,transparent) var(--zi) no-repeat center/15px!important}
+.v9 .z-tipy{--zi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237cd4f2' stroke-width='2.2' stroke-linecap='round'%3E%3Crect x='4' y='5' width='16' height='15' rx='3'/%3E%3Cpath d='M4 10h16M9 3v4M15 3v4'/%3E%3C/svg%3E")}
+.v9 .z-vysl{--zi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2332d17a' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 17l5-5 4 3 7-8'/%3E%3Cpath d='M15 7h5v5'/%3E%3C/svg%3E")}
+.v9 .z-prodej,.v9 .gar-s{--zi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23f2c75e'%3E%3Cpath d='M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6-4.5-4.2 6.1-.7z'/%3E%3C/svg%3E")}
+.v9 .z-deb{--zi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23b69cff' stroke-width='2.2' stroke-linejoin='round'%3E%3Cpath d='M4 5h16v11H9l-5 4z'/%3E%3C/svg%3E")}
+.v9 .z-info{--zi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a3a8ae' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='8.5'/%3E%3Cpath d='M12 11v6M12 7.5v.5'/%3E%3C/svg%3E")}
+.v9 section.sek[class*=" z-"] > .karta{background:var(--k)!important}
+/* Tip dne = barevný blok */
+.v9 main .karta.tip.hero{background:linear-gradient(#0f261a,#0f261a)!important;box-shadow:inset 0 0 0 1px rgba(50,209,122,.28)!important}
+.v9 main .karta.tip.hero .tip-k > span{color:#7fe3ac}
+/* hustota seznamu zápasů */
+.v9 .karta > a.rz,.v9 .karta > a.rz:nth-child(even){min-height:52px!important;position:relative;padding-bottom:4px!important}
+.v9 .rz .a,.v9 .rz .h{font-size:14px}
+.v9 .rz .a b,.v9 .rz .h b{font-size:16px}
+.v9 .rz .st{font-size:12px}
+.v9 .rz .tz > span{font-size:14px}
+/* pruh šance */
+.v10-pr{position:absolute;left:16px;right:16px;bottom:7px;height:3px;display:flex;gap:3px;pointer-events:none}
+.v10-pr i{display:block;height:100%;border-radius:2px;background:rgba(255,255,255,.1)}
+.v10-pr i.fav{background:rgba(124,212,242,.55)}
+.v10-pr i.tip{background:#32d17a}
+/* Další zápasy (jednoplochá karta) */
+.v10-dalsi{width:100%;border:0;border-top:1px solid var(--ln);background:none;color:#7cd4f2;font:inherit;font-size:14px;font-weight:600;min-height:48px;padding:0 16px;display:flex;align-items:center;justify-content:space-between;cursor:pointer}
+/* roboti v debatě = postavy s vlastní barvou */
+.v9 .db-a.db-a-model{background:rgba(124,212,242,.18)!important;color:#9fe0f5!important}
+.v9 .db-a.db-a-trh{background:rgba(242,199,94,.18)!important;color:#f2c75e!important}
+.v9 .db-a.db-a-skeptik{background:rgba(255,138,122,.16)!important;color:#ff9a8c!important}
+.v9 .db-a.db-a-goly{background:rgba(182,156,255,.2)!important;color:#cdbcff!important}
+.v9 .db-a.db-a-verdikt{background:#32d17a!important;color:#062612!important}
+.v9 .db-a.db-a-pruvodce{background:rgba(255,255,255,.1)!important;color:var(--t)!important}
+/* v10: hustší hlavní karty (méně vzduchu, jedno velké číslo) */
+.v9 main .karta.tip.hero{padding:16px!important}
+.v9 main .karta.tip.hero .tab{margin-top:12px!important}
+.v9 main .karta.tip.hero .kurz{margin-top:10px!important;padding-top:10px!important;padding-bottom:0!important}
+.v9 main .karta.tip.hero .akce{margin-top:12px!important}
+.v9 main .karta.tip.hero .btn-z{height:48px}
+.v9 .karta.tip:not(.hero),.v9 .hk:not(.hero){padding:16px!important}
+/* v10: spodní okraj obrazovky na mobilu jemně dojede do pozadí – nic nevypadá useknuté, je jasné, že se pokračuje dál */
+@media (max-width:719px){.v9 body::after{content:"";position:fixed;left:0;right:0;bottom:0;height:28px;pointer-events:none;z-index:4;background:linear-gradient(rgba(10,11,13,0),rgba(10,11,13,.92))}}
+.v9 .rz8 + .rz8{border-top:0}
