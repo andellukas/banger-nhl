@@ -89,6 +89,8 @@
     var k = document.createElement('a'); k.id = 'v10Konec'; k.className = 'v10-konec'; k.href = location.origin + S + 'ucet.html?koupit=premium_month';
     k.innerHTML = '<b>Zkušební dny skončily</b><span>Tipy na všechny zápasy, debata robotů a střelci jsou zase zamčené. Pokračuj za 249 Kč měsíčně.</span><i>Pokračovat</i>';
     var t = m.querySelector('.tit'); if (t) t.insertAdjacentElement('afterend', k); else m.insertBefore(k, m.firstChild);
+    document.querySelectorAll('main a.btn-z').forEach(function (b) { if (/Vyzkoušet|3 dny zdarma|Odemknout/.test(b.textContent)) { b.textContent = 'Pokračovat za 249 Kč měsíčně'; b.setAttribute('href', location.origin + S + 'ucet.html?koupit=premium_month'); } });
+    document.querySelectorAll('main .cena').forEach(function (c) { if (/3 dny zdarma|odemkneš/.test(c.textContent)) c.textContent = 'Zrušíš kdykoli jedním klepnutím.'; });
   }
   // v8-28.2 (kritik 2. kolo): po registraci nebo přihlášení v Účtu se menu přepne hned, bez nového načtení
   addEventListener('banger:ja', function () { try { var c = JSON.parse(sessionStorage.getItem(K) || 'null'); if (c) { nastav(c.p, c.z); DO = c.d || ''; PL = !!c.pl; if (c.p) uklid(); } } catch (e) { } });
