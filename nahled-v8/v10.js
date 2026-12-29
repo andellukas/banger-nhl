@@ -78,6 +78,8 @@
     document.querySelectorAll('main section.sek > .sek-h h2').forEach(function (h) {
       var t = h.textContent, s = h.closest('section'), ik = '';
       if (s.classList.contains('den')) ik = '';
+      else if (/^Kde vsadit|^Nastavení|^Co dál/.test(t)) ik = '';
+      else if (/^Brankáři/.test(t)) ik = 'br';
       else if (/Debata/.test(t)) ik = 'deb';
       else if (/249|Vyzkoušej|Telegram|Co dostaneš|Celý BANGER/.test(t)) ik = 'prodej';
       else if (/Výsledk|tipy od|zpětně|nám to jde|Tipy dne|Živé tipy/i.test(t)) ik = 'vysl';

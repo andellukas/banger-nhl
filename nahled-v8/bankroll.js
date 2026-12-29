@@ -34,7 +34,8 @@
       var doma = tip === 'home', p = tip ? (doma ? z.pHome : 1 - z.pHome) : null, kurz = tip ? (doma ? z.decHome : z.decAway) : null;
       out.push({ z: z, tip: tip, zam: zam, p: p, kurz: kurz, tym: tip ? (doma ? z.homeShort : z.awayShort) : null });
     });
-    out.sort(function (a, b) { return a.z.start < b.z.start ? -1 : 1; });
+    var td = String(d.tipDne || '');   // bankroll-v2.2 (kritik): Tip dne vždy první
+    out.sort(function (a, b) { var A = String(a.z.gameId) === td, B = String(b.z.gameId) === td; if (A !== B) return A ? -1 : 1; return a.z.start < b.z.start ? -1 : 1; });
     return out;
   }
   function cas(z) { return (z.cas || '').replace(/^v noci /, ''); }
@@ -43,7 +44,7 @@
     var r = el(x.zam ? 'div' : 'a', 'br-r' + (x.zam ? ' zam' : ''));
     if (!x.zam) r.href = location.origin + S + 'zapas' + S + x.z.slug + '.html';
     var l = el('span', 'br-l'), doma = x.tip === 'home';
-    if (x.zam) { r.appendChild(el('span', 'br-zm', '')); l.appendChild(el('b', '', x.z.awayShort + ' – ' + x.z.homeShort)); l.appendChild(el('small', '', cas(x.z) + ' · tip v předplatném')); }
+    if (x.zam) { if (!st.prem) r.appendChild(el('span', 'br-zm', '')); l.appendChild(el('b', '', x.z.awayShort + ' – ' + x.z.homeShort)); l.appendChild(el('small', '', cas(x.z) + (st.prem ? ' · tip doplníme před zápasem' : ' · tip v předplatném'))); }
     else { l.appendChild(el('b', '', x.tym)); l.appendChild(el('small', '', 'proti ' + (doma ? x.z.awayShort : x.z.homeShort) + ' · ' + cas(x.z) + (x.kurz ? '\u00a0· ' + kurzT(x.kurz) : ''))); }
     r.appendChild(l);
     if (x.zam) {
@@ -73,7 +74,7 @@
     $('#brJedP').classList.toggle('pozor', !j);
     if (!t.length) box.appendChild(el('p', 'br-nic', st.data ? 'Dnes zatím žádný tip. Objeví se, jakmile výpočet najde výhodný kurz.' : 'Načítám dnešní tipy…'));
     t.forEach(function (x) { var v = radek(x, j); soucet += v[1]; if (x.zam) zamcenych++; box.appendChild(v[0]); });
-    var n = t.length;
+    var n = t.filter(function (x) { return !x.zam; }).length;   // bankroll-v2.2: součet jen za tipy s částkou
     $('#brSoucet').hidden = n < 2 || !t.some(function (x) { return !x.zam; });
     $('#brSoucet').textContent = '';
     $('#brSoucet').appendChild(el('span', '', n > 1 ? 'Celkem za ' + (n > 4 ? 'všech ' : 'všechny ') + n + '\u00a0' + (n < 5 ? 'tipy' : 'tipů') : 'Celkem dnes'));
