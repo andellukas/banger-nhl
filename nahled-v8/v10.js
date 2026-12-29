@@ -31,7 +31,7 @@
   var RADKY = ':scope > a.rz, :scope > .bz, :scope > .vr, :scope > .tl-r, :scope > .ra, :scope > a.odk, :scope > details, :scope > .gt-r';
   function jednaPlocha() {
     vrat();
-    if (innerWidth >= 720 || scrollY > 4 || H.dataset.v10Vse) return;
+    if (innerWidth >= 720 || H.dataset.v10Vse) return;
     var vh = innerHeight, karta = null;
     // první karta se seznamem (řádky), která přesahuje spodní okraj
     document.querySelectorAll('main .sek > .karta').forEach(function (k) {
@@ -79,9 +79,17 @@
       s.dataset.ik = ik;
     });
   }
-  function vse() { pruhy(); odznaky(); ucet(); ikony(); jednaPlocha(); }
-  document.addEventListener('DOMContentLoaded', function () { pruhy(); odznaky(); ikony(); });
+  // v10-0.6 (Lukáš 18:30): zápas s naším tipem vždy jako první v seznamu
+  function tipPrvni() {
+    document.querySelectorAll('main .sek > .karta').forEach(function (k) {
+      var t = [].filter.call(k.querySelectorAll(':scope > a.rz'), function (r) { return r.querySelector('.tp'); });
+      for (var i = t.length - 1; i >= 0; i--) { var prvni = k.querySelector(':scope > a.rz'); if (prvni !== t[i]) k.insertBefore(t[i], prvni); }
+    });
+  }
+  var hotovo = false;
+  function vse() { tipPrvni(); pruhy(); odznaky(); ucet(); ikony(); if (!hotovo) { hotovo = true; jednaPlocha(); } }
+  document.addEventListener('DOMContentLoaded', function () { tipPrvni(); pruhy(); odznaky(); ikony(); });
   addEventListener('load', function () { setTimeout(vse, 80); });
-  addEventListener('resize', function () { clearTimeout(vse.t); vse.t = setTimeout(jednaPlocha, 120); });
-  addEventListener('banger:panel', function () { setTimeout(vse, 80); });
+  // v10-0.6: žádné přepočítání při resize – na mobilu se při posunu mění výška okna a seznam by se sám otevřel
+  addEventListener('banger:panel', function () { setTimeout(function () { tipPrvni(); pruhy(); odznaky(); }, 80); });
 })();
