@@ -213,7 +213,7 @@ Jednoduše: Každý den se díváme, kde jsme se spletli. Model ale neměníme n
 
 # Dnešní stav
 
-Stav dat: 30. 12. 2026 00:04 (český čas). Model CORE 4.3 SE v2.5. Časy zápasů jsou v českém čase.
+Stav dat: 30. 12. 2026 00:08 (český čas). Model CORE 4.3 SE v2.5. Časy zápasů jsou v českém čase.
 Šance = odhad modelu, že tým vyhraje (včetně prodloužení a nájezdů). Tip = model vidí výhodu proti kurzu sázkovek; „vyplatí se od kurzu X“ = sázka má smysl jen při kurzu aspoň X. Bez tipu = model nevidí výhodnou sázku.
 
 == Zápasy dnes (29. 12. 2026, hokejový večer) ==
@@ -227,7 +227,7 @@ Stav dat: 30. 12. 2026 00:04 (český čas). Model CORE 4.3 SE v2.5. Časy zápa
 - St. Louis Blues (hosté) – Colorado Avalanche (domácí), začátek v noci 3:00. Šance: Colorado 68 %, St. Louis 32 %. Kurz sázkovek (DraftKings): Colorado 1,49, St. Louis 2,70. Bez tipu (favorit Colorado 68 %). Brankáři: Colorado Scott Wedgewood (potvrzený), St. Louis Joel Hofer (nepotvrzený). Tip uložen 29. 12. 23:34, kontrolní kód 68ca08e5236e2a2f, detail https://banger-tipy.cz/nahled/zapas/2026-12-29-st-louis-colorado.html
 - New Jersey Devils (hosté) – Utah Mammoth (domácí), začátek v noci 3:00. Šance: Utah 49 %, New Jersey 51 %. Kurz sázkovek (DraftKings): Utah 1,85, New Jersey 1,98. Bez tipu (favorit New Jersey 51 %). Brankáři: Utah Karel Vejmelka (potvrzený), New Jersey Connor Hellebuyck (potvrzený). Češi: Vejmelka (Utah, brankář). Tip uložen 29. 12. 23:34, kontrolní kód 1b4a2f04f603310d, detail https://banger-tipy.cz/nahled/zapas/2026-12-29-new-jersey-utah.html
 - Philadelphia Flyers (hosté) – Seattle Kraken (domácí), začátek v noci 3:40. Šance: Seattle 42 %, Philadelphia 58 %. Kurz sázkovek (DraftKings): Seattle 2,14, Philadelphia 1,74. Bez tipu (favorit Philadelphia 58 %). Brankáři: Seattle Philipp Grubauer (nepotvrzený), Philadelphia Dan Vladar (potvrzený). Tip uložen 29. 12. 23:34, kontrolní kód f9365202baafda10, detail https://banger-tipy.cz/nahled/zapas/2026-12-29-philadelphia-seattle.html
-- Toronto Maple Leafs (hosté) – Anaheim Ducks (domácí), začátek v noci 4:00. Šance: Anaheim 55 %, Toronto 45 %. Kurz sázkovek (DraftKings): Anaheim 1,89, Toronto 1,93. Bez tipu (favorit Anaheim 55 %). Brankáři: Anaheim Lukas Dostal (potvrzený), Toronto Anthony Stolarz (podle posledního zápasu). Češi: Dostál (Anaheim, brankář). Tip uložen 29. 12. 23:34, kontrolní kód 7150fff6e6a0dd80, detail https://banger-tipy.cz/nahled/zapas/2026-12-29-toronto-anaheim.html
+- Toronto Maple Leafs (hosté) – Anaheim Ducks (domácí), začátek v noci 4:00. Šance: Anaheim 55 %, Toronto 45 %. Kurz sázkovek (DraftKings): Anaheim 1,93, Toronto 1,89. TIP: Vsaď na tým Anaheim, vyplatí se od kurzu 1,84. (Tip dne) Brankáři: Anaheim Lukas Dostal (potvrzený), Toronto Anthony Stolarz (podle posledního zápasu). Češi: Dostál (Anaheim, brankář). Tip uložen 30. 12. 00:05, kontrolní kód 7150fff6e6a0dd80, detail https://banger-tipy.cz/nahled/zapas/2026-12-29-toronto-anaheim.html
 
 == Zápasy zítra (30. 12. 2026, hokejový večer) ==
 - Washington Capitals (hosté) – New York Islanders (domácí), začátek 22:00. Šance: NY Islanders 37 %, Washington 63 %. Kurz sázkovek (DraftKings): NY Islanders 2,14, Washington 1,74. Bez tipu (favorit Washington 63 %). Brankáři: NY Islanders Semyon Varlamov (podle posledního zápasu), Washington Logan Thompson (podle posledního zápasu). Češi: Palát (NY Islanders). Tip uložen 29. 12. 23:34, kontrolní kód cd0d462ee8384721, detail https://banger-tipy.cz/nahled/zapas/2026-12-30-washington-ny-islanders.html

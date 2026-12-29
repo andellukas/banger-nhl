@@ -1,14 +1,14 @@
 {
  "model": "CORE 4.3 SE v2.5",
- "vytvoreno": "2026-12-29T23:04:50Z",
- "tipDne": 2026020633,
+ "vytvoreno": "2026-12-29T23:08:49Z",
+ "tipDne": 2026020636,
  "tipyZamcene": false,
- "tipuDnes": 0,
- "tipDneDruh": "kurz",
- "tipDneTym": "COL",
- "tipDneOd": 1.48,
- "tipDneKurz": 1.488,
- "aktualizace": "2026-12-29T22:49:54Z",
+ "tipuDnes": 1,
+ "tipDneDruh": "model",
+ "tipDneTym": "ANA",
+ "tipDneOd": 1.84,
+ "tipDneKurz": 1.926,
+ "aktualizace": "2026-12-29T23:05:14Z",
  "zapasy": [
   {
    "gameId": 2026020626,
@@ -815,8 +815,8 @@
    "gkNepotvrzen": [
     "STL"
    ],
-   "verdikt": "Bez sázky na vítěze. Výhoda proti sázkovkám nestačí.",
-   "rozborZamceny": false,
+   "verdikt": null,
+   "rozborZamceny": true,
    "tipDrive": null
   },
   {
@@ -1028,16 +1028,16 @@
    "start": "2026-12-30T03:00:00Z",
    "home": "ANA",
    "away": "TOR",
-   "predictedAt": "2026-12-29T22:34:41+00:00",
+   "predictedAt": "2026-12-29T23:05:14+00:00",
    "version": "shadow-v1.19",
-   "tip": null,
+   "tip": "home",
    "sha": "7150fff6e6a0dd80",
    "homeShort": "Anaheim",
    "awayShort": "Toronto",
    "pHome": 0.5462,
-   "marketPHome": 0.5043,
-   "decHome": 1.893,
-   "decAway": 1.926,
+   "marketPHome": 0.4957,
+   "decHome": 1.926,
+   "decAway": 1.893,
    "homeScore": null,
    "awayScore": null,
    "homeWin": null,
@@ -1060,7 +1060,7 @@
    "favShort": "Anaheim",
    "favP": 0.5462,
    "vyplatiOd": 1.84,
-   "edge": null,
+   "edge": 0.0519,
    "cesi": [
     {
      "tym": "ANA",
@@ -1126,8 +1126,8 @@
    "gkNepotvrzen": [
     "TOR"
    ],
-   "verdikt": null,
-   "rozborZamceny": true,
+   "verdikt": "Vsadit na Anaheim, ale jen při kurzu 1,84 a vyšším.",
+   "rozborZamceny": false,
    "tipDrive": null
   },
   {
