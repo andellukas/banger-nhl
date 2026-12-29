@@ -92,8 +92,42 @@
       for (var i = t.length - 1; i >= 0; i--) { var prvni = k.querySelector(':scope > a.rz'); if (prvni !== t[i]) k.insertBefore(t[i], prvni); }
     });
   }
+  // v10-0.11 (kritik-uživatel: „ve zkoušce jsem neviděl nic navíc“): předplatitel a zkoušející vidí doporučení přímo v seznamu
+  var odm = false, pokus = 0;
+  function odemceno() {
+    if (odm) return;
+    if (!document.documentElement.classList.contains('ja-prem')) { if (pokus++ < 12) setTimeout(odemceno, 300); return; }
+    var radky = document.querySelectorAll('main a.rz[data-gid]'); if (!radky.length) return;
+    odm = true;
+    var ja = {}; try { ja = JSON.parse(sessionStorage.getItem('banger_ja') || '{}') || {}; } catch (e) { }
+    var j = function (u, t) { return fetch('/api/' + u, t ? { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(t) } : { credentials: 'same-origin' }).then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; }); };
+    j('packs.php').then(function (p) {
+      var b = ((p && p.packs) || []).filter(function (x) { return /^goly-/.test(x.slug); });
+      return Promise.all(b.map(function (x) { return j('unlock.php', { slug: x.slug }); }));
+    }).then(function (us) {
+      var g = {}; (us || []).forEach(function (u) { ((u && u.pack && u.pack.content) || []).forEach(function (x) { g[String(x.gameId)] = x; }); });
+      var n = 0, nt = 0;
+      radky.forEach(function (r) {
+        var x = g[r.dataset.gid], st = r.querySelector('.st'); if (!x || !st) return;
+        var z = st.querySelector('small.tipz'); if (z && !z.classList.contains('zk')) { n++; nt++; return; }
+        if (!z) { z = document.createElement('small'); st.appendChild(z); }
+        n++;
+        if (x.tip) { var t = r.querySelector((x.tip === 'home' ? '.h' : '.a') + ' .tz'); z.className = 'tipz'; z.removeAttribute('data-nb'); z.textContent = 'tip ' + ((t && t.dataset.tym) || ''); nt++; }
+        else { z.className = 'tipz'; z.setAttribute('data-nb', '1'); z.style.setProperty('color', '#9aa3ad', 'important'); z.style.setProperty('background', 'rgba(255,255,255,.08)', 'important'); z.textContent = 'bez sázky'; }
+        z.title = x.tip && x.vyplatiOd ? 'Vsadit od kurzu ' + String(x.vyplatiOd).replace('.', ',') : 'U tohoto zápasu nesázíme';
+      });
+      var vid = {}; n = 0; nt = 0;
+      radky.forEach(function (r) { var z = r.querySelector('.st small.tipz'); if (!z || z.classList.contains('zk') || vid[r.dataset.gid]) return; vid[r.dataset.gid] = 1; n++; if (!/bez sázky/.test(z.textContent)) nt++; });
+      if (!n || document.querySelector('.v10-odm')) return;
+      var k = document.querySelector('main a.rz[data-gid]').closest('.karta'); if (!k) return;
+      var e = document.createElement('p'); e.className = 'v10-odm';
+      e.innerHTML = '<b>' + (ja.z ? 'Odemčeno v předplatném' : 'Odemčeno ve zkoušce') + '</b><span>Doporučení u ' + n + ' zápasů: ' + nt + '× tip, ' + (n - nt) + '× bez sázky. Klepni na zápas pro kurz a důvody.</span>';
+      k.parentNode.insertBefore(e, k);
+    });
+  }
+  addEventListener('banger:ja', function () { setTimeout(odemceno, 50); });
   var hotovo = false;
-  function vse() { tipPrvni(); pruhy(); odznaky(); ucet(); ikony(); if (!hotovo) { hotovo = true; jednaPlocha(); } }
+  function vse() { odemceno(); tipPrvni(); pruhy(); odznaky(); ucet(); ikony(); if (!hotovo) { hotovo = true; jednaPlocha(); } }
   document.addEventListener('DOMContentLoaded', function () { tipPrvni(); pruhy(); odznaky(); ikony(); });
   addEventListener('load', function () { setTimeout(vse, 80); });
   // v10-0.6: žádné přepočítání při resize – na mobilu se při posunu mění výška okna a seznam by se sám otevřel

@@ -1509,3 +1509,8 @@ main > .karta.blok:has(.kurz),main > .karta.blok:has(h3),.karta.plan-h,.karta.pl
 /* v10-0.10: oprava – atribut hidden musí vyhrát nad display:flex karet (karta „Zkušební dny skončily“ se ukazovala i ve zkoušce) */
 #ucKonec[hidden],#ucVipR[hidden],.uc-konec[hidden],#v10Konec[hidden]{display:none!important}
 .v9 .uc-sheet .btn-z:disabled,.v9 #ucNPlatit:disabled{opacity:.45;cursor:not-allowed}
+/* v10-0.11: doporučení odemčená ve zkoušce / předplatném přímo v seznamu */
+.v9 .tipz[data-nb],.v9 .rz .st small.tipz.bez,.v9 .rz .st small.tipz[data-nb]{color:#9aa3ad!important}
+.v9 .v10-odm{margin:0 0 8px;padding:10px 12px;border-radius:12px;background:rgba(50,209,122,.10);border:1px solid rgba(50,209,122,.28);display:flex;flex-direction:column;gap:2px;font-size:13px;line-height:1.35}
+.v9 .v10-odm b{color:#32d17a;font-size:13px;font-weight:700}
+.v9 .v10-odm span{color:#c9d1d9}
