@@ -1604,3 +1604,17 @@ html.v9 body main section .sek-h > span:not(.tg-ja),html.v9 body main section[cl
 .v9 main .v10-out .karta.d1{border:0!important;box-shadow:none!important}
 .v9 main .jak-pr .karta .jak-h3{margin-top:0!important}
 .v9 main .v10-out > .dve{padding:0!important;margin:0!important}.v9 main .v10-out > .dve > .karta.d1{padding-top:0!important}
+/* v10-0.29 (kritik 6. kolo): Kdo dá gól – řádky přes celou šířku karty, text na stejné linii jako jinde (ne dvojí odsazení) */
+.v9 main .karta.gt > .gt-h,.v9 main .karta.gt > .gt-r{margin-left:-16px!important;margin-right:-16px!important;padding-left:16px!important;padding-right:16px!important}
+.v9 main .karta.gt > p:not([class]){border-top:0!important;padding-top:12px!important}
+/* Tip dne na stránce zápasu stejný vnitřní okraj jako na úvodu */
+.v9 main .karta.blok.v10-td{padding-left:16px!important;padding-right:16px!important}
+/* jedna šipka všude: šedá tenká */
+.v9 main .odk .chev,.v9 main a .chev{border-color:var(--m,#9aa3ad)!important}
+/* čísla se nelámou */
+.v9 main .num{white-space:nowrap}
+/* pravidla v Bankrollu očíslovaná v kroužku jako ostatní kroky */
+.v9 main .br-pv > b.num{display:inline-flex!important;align-items:center;justify-content:center;flex:0 0 28px;width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);color:#c9d1d9!important;font-size:13px!important}
+/* Ceník: cena a období na jednom řádku */
+.v9 main .plan .pl-c{display:flex!important;flex-direction:row!important;align-items:baseline!important;gap:6px!important;flex-wrap:nowrap}
+.v9 main .plan .pl-c small{margin:0!important}

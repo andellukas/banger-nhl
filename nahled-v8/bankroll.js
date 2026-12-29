@@ -86,14 +86,16 @@
     rr.forEach(function (r) { r.style.minHeight = ''; });
     while (rr.length > 5) box2.insertBefore(rr.pop(), box2.firstChild);   // v9: v kartě nejvýš 5 tipů, další pod ní
     var dal = box2.children.length;
-    $('#brDalsi').hidden = !dal; $('#brDalsiN').textContent = dal ? dal + '\u00a0' + (dal === 1 ? 'tip' : dal < 5 ? 'tipy' : 'tipů') : '';
+    $('#brDalsi').hidden = !dal;
+    var so = $('#brSoucet'), dk = $('#brDalsi');   // bankroll-v2.5 (kritik 6. kolo): součet až pod všemi tipy
+    if (dal && so && dk && so.parentNode !== dk) dk.appendChild(so); else if (!dal && so && k && so.parentNode !== k) k.appendChild(so); $('#brDalsiN').textContent = dal ? dal + '\u00a0' + (dal === 1 ? 'tip' : dal < 5 ? 'tipy' : 'tipů') : '';
     var sl = $('#brSoucet span');    // bankroll-v2.3 (kritik 3. kolo)
     var b = (st.data && st.data.bilance) || {};
     if (b.tipu) {   // kritik: pevně 100 Kč na tip – nenásobit rozpočtem (žádný dojem slibu výdělku)
       $('#brHist').hidden = false;
       $('#brHistV').textContent = kcZn(b.kc_na_100 || 0);
       $('#brHistV').className = 'num ' + ((b.kc_na_100 || 0) >= 0 ? 'ok' : 'ko');
-      $('#brHistP').textContent = 'Každý náš tip od 6. 12. po 100 Kč · vyšlo ' + b.vyslo + ' z ' + b.tipu + '. Minulost, ne slib.';
+      $('#brHistP').textContent = 'Každý náš tip od 6. 12. po 100 Kč · vyšlo ' + b.vyslo + '\u00a0z\u00a0' + b.tipu + '. Minulost, ne slib.';
     }
     dorovnej();
   }
