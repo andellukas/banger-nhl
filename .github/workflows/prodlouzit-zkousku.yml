@@ -1,0 +1,22 @@
+# BANGER – výjimka: prodloužit zkušební dny jednomu účtu (zkouska-v1.0, Lukáš 29. 12. 2026)
+# Ruční spuštění. Nastaví premium_until = teď + N dní (jen zkouška, žádná platba se nezapisuje).
+name: BANGER prodloužit zkoušku
+on:
+  workflow_dispatch:
+    inputs:
+      email: { description: 'e-mail účtu', required: true }
+      dni: { description: 'kolik dní od teď', default: '3' }
+permissions: { contents: read }
+jobs:
+  prodlouzit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Prodloužit
+        env: { DB_PASS: "${{ secrets.DB_PASS }}", EMAIL: "${{ inputs.email }}", DNI: "${{ inputs.dni }}" }
+        run: |
+          echo "$EMAIL" | grep -Eq '^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[a-z]{2,}$' || { echo "špatný e-mail"; exit 1; }
+          echo "$DNI" | grep -Eq '^[1-9][0-9]?$' || { echo "špatný počet dní"; exit 1; }
+          sudo apt-get install -y -qq mariadb-client >/dev/null
+          M="mysql -h sql24.web4u.cz -u bangerti -p$DB_PASS bangerti"
+          $M -e "UPDATE users SET premium_until = NOW() + INTERVAL $DNI DAY WHERE email = '$EMAIL'; SELECT ROW_COUNT() AS zmeneno;"
+          $M -e "SELECT id, premium_until FROM users WHERE email = '$EMAIL'"
