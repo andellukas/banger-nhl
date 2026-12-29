@@ -1546,3 +1546,12 @@ html.v9 body section.sek[class][data-ik=""] > .sek-h h2::before,html.v9 body sec
 .v9 .br-od .chev{border-color:var(--m,#9aa3ad)!important}
 /* Brankáři: každý brankář na vlastním řádku, celé jméno */
 .v9 main .karta > a.bz{grid-template-columns:minmax(0,1fr)!important;row-gap:6px!important}
+/* v10-0.18 (kritik 2. kolo): jeden typ karty – zlatý rámeček jen u karty Premium na ceníku, ne u dalších karet nabídky */
+html.v9 body section.sek.z-prodej > .karta:not(.cn-prem):not(.plan):not(.uc-plan),html.v9 body section.gar-s > .karta{box-shadow:none!important}
+/* doplněk u nadpisu jednou barvou (číslo i slovo) */
+.v9 .sek-h > span [data-t],.v9 .sek-h > span b{color:inherit!important}
+/* odkaz „Zápas ›“ v hlavní kartě v barvě karty */
+.v9 main .karta.tip.hk-cz .tip-k a,.v9 main .karta.tip.hk-cz .tip-k a *{color:#8fb6ff!important}
+.v9 main .karta.tip.hk-cz .tip-k a .chev{border-color:#8fb6ff!important}
+.v9 main .karta.tip.hk-br .tip-k a,.v9 main .karta.tip.hk-br .tip-k a *{color:#7cd4f2!important}
+.v9 main .karta.tip.hk-br .tip-k a .chev{border-color:#7cd4f2!important}

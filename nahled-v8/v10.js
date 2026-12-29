@@ -130,6 +130,8 @@
   addEventListener('banger:ja', function () { setTimeout(odemceno, 50); });
   // v10-0.15 (kritik vzhledu): na stránce zápasu je zvýrazněná záložka Tipy (aria-current="true" – přejetí prstem tu záložky nepřepíná)
   (function () { if (!/\/zapas\//.test(location.pathname)) return; var z = document.querySelector('.zal'); if (!z || z.querySelector('[aria-current]')) return; var a = z.querySelector('a'); if (a) a.setAttribute('aria-current', 'true'); })();
+  // v10-0.18: odkaz, který vede na tutéž stránku (např. „Jak to funguje“ na stránce Telegram), schovat
+  (function () { var tu = location.pathname.replace(/index\.html$/, ''); document.querySelectorAll('main a.odk[href]').forEach(function (a) { try { var u = new URL(a.getAttribute('href'), location.href); if (!u.hash && u.pathname.replace(/index\.html$/, '') === tu && !u.search) a.style.display = 'none'; } catch (e) { } }); })();
   var hotovo = false;
   function vse() { odemceno(); tipPrvni(); pruhy(); odznaky(); ucet(); ikony(); if (!hotovo) { hotovo = true; jednaPlocha(); } }
   document.addEventListener('DOMContentLoaded', function () { tipPrvni(); pruhy(); odznaky(); ikony(); });
