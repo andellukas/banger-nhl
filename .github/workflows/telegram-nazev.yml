@@ -1,0 +1,14 @@
+# telegram-nazev-v1.0 (Lukáš 29. 12. 2026): VIP zrušeno – kanál s tipy se jmenuje „BANGER tipy“
+name: BANGER Telegram přejmenovat kanál
+on: workflow_dispatch
+jobs:
+  nazev:
+    runs-on: ubuntu-latest
+    steps:
+      - name: setChatTitle
+        env:
+          T: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          C: ${{ secrets.TELEGRAM_VIP_CHAT_ID }}
+        run: |
+          curl -s "https://api.telegram.org/bot${T}/setChatTitle" --data-urlencode "chat_id=${C}" --data-urlencode "title=BANGER tipy" | sed 's/"ok":/ok=/'
+          curl -s "https://api.telegram.org/bot${T}/getChat" --data-urlencode "chat_id=${C}" | grep -o '"title":"[^"]*"'
