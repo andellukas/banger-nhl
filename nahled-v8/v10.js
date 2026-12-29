@@ -114,7 +114,8 @@
         var z = st.querySelector('small.tipz'); if (z && !z.classList.contains('zk')) { n++; nt++; return; }
         if (!z) { z = document.createElement('small'); st.appendChild(z); }
         n++;
-        if (x.tip) { var t = r.querySelector((x.tip === 'home' ? '.h' : '.a') + ' .tz'); z.className = 'tipz'; z.removeAttribute('data-nb'); z.textContent = 'tip ' + ((t && t.dataset.tym) || ''); nt++; }
+        if (x.tip) { var nb = r.querySelector((x.tip === 'home' ? '.h' : '.a') + ' b.num'); if (nb) nb.classList.add('tp'); var pr = r.querySelectorAll('.v10-pr i'); if (pr.length === 2) { pr[0].className = x.tip === 'away' ? 'pt' : (pr[0].className === 'pt' ? '' : pr[0].className); pr[1].className = x.tip === 'home' ? 'pt' : (pr[1].className === 'pt' ? '' : pr[1].className); }   // v10-0.27 (kritik 5. kolo): odemčený tip zvýrazněný jako Tip dne
+          var t = r.querySelector((x.tip === 'home' ? '.h' : '.a') + ' .tz'); z.className = 'tipz'; z.removeAttribute('data-nb'); z.textContent = 'tip ' + ((t && t.dataset.tym) || ''); nt++; }
         else { z.className = 'tipz'; z.setAttribute('data-nb', '1'); z.style.setProperty('color', '#9aa3ad', 'important'); z.style.setProperty('background', 'rgba(255,255,255,.08)', 'important'); z.textContent = 'bez sázky'; }
         z.title = x.tip && x.vyplatiOd ? 'Vsadit od kurzu ' + String(x.vyplatiOd).replace('.', ',') : 'U tohoto zápasu nesázíme';
       });
@@ -123,7 +124,7 @@
       if (!n || document.querySelector('.v10-odm')) return;
       var k = document.querySelector('main a.rz[data-gid]').closest('.karta'); if (!k) return;
       var e = document.createElement('p'); e.className = 'v10-odm';
-      e.innerHTML = '<b>' + (ja.z ? 'Odemčeno v předplatném' : 'Odemčeno ve zkoušce') + '</b><span>Doporučení u ' + n + ' zápasů: ' + nt + '× tip, ' + (n - nt) + '× bez sázky. Klepni na zápas pro kurz a důvody.</span>';
+      e.innerHTML = '<b>' + (ja.z ? 'V předplatném' : 'Odemčeno ve zkoušce') + '</b><span>' + nt + '× tip, ' + (n - nt) + '× bez sázky</span>';   // v10-0.27: jeden řádek
       k.parentNode.insertBefore(e, k);
     });
   }
@@ -137,6 +138,8 @@
     var cd = [].slice.call(document.querySelectorAll('main .sek .karta a[href]')).map(function (x) { return x.getAttribute('href'); });
     document.querySelectorAll('footer.pata nav a[href]').forEach(function (x) { if (cd.indexOf(x.getAttribute('href')) >= 0) x.style.display = 'none'; });
   })();
+  // v10-0.27: součet dne ve Výsledcích zeleně/červeně podle znaménka
+  document.querySelectorAll('main .sek-h > span').forEach(function (x) { var t = x.textContent.trim(); if (/^\+\d[\d\s\u00a0]*Kč$/.test(t)) x.classList.add('v10-plus'); else if (/^[−-]\d[\d\s\u00a0]*Kč$/.test(t)) x.classList.add('v10-minus'); });
   var hotovo = false;
   function vse() { odemceno(); tipPrvni(); pruhy(); odznaky(); ucet(); ikony(); if (!hotovo) { hotovo = true; jednaPlocha(); } }
   document.addEventListener('DOMContentLoaded', function () { tipPrvni(); pruhy(); odznaky(); ikony(); });

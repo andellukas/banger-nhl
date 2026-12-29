@@ -1584,3 +1584,13 @@ html.v9 body main section .sek-h > span:not(.tg-ja),html.v9 body main section[cl
 .v9 #brSoucet{white-space:nowrap}
 /* v10-0.26: neutrální ikona pro sekce bez barevného významu */
 .v9 section[data-ik="info"]{--zc:#9aa3ad;--zi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%239aa3ad' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='8'/%3E%3Cpath d='M12 11v5M12 8h.01'/%3E%3C/svg%3E")}
+/* v10-0.27 (kritik 5. kolo): otázka v řádku svisle na středu (řádek 56 px, otázka byla nahoře) */
+.v9 main details.ot:not([open]) > summary{min-height:56px!important}
+.v9 main details.ot[open] > summary{min-height:56px!important}
+/* součty dnů ve Výsledcích v barvě výsledku */
+.v9 main .sek-h > span.v10-plus{color:#32d17a!important}
+.v9 main .sek-h > span.v10-minus{color:#ff6b6b!important}
+/* odkaz Připojit Telegram ve výzvě zkoušejícímu */
+.v9 .v10-tg{margin-top:4px}
+.v9 .v10-tg.odk{padding-left:0!important;padding-right:0!important}
+.v9 .v10-odm{white-space:nowrap}

@@ -68,6 +68,7 @@
         var bl = a.closest('.akce, .nab, .gar-k') || a.parentNode;
         var prv = true, zt0 = hero && hero.querySelector('a[href*="zapas"]');
         bl.querySelectorAll('.cena, .gar, .cen-o').forEach(function (x) { var y = x.closest('.cena, .gar') || x; if (prv && DO && y.matches('.cena, .gar')) { y.textContent = zt0 ? 'Do ' + DO + ' máš odemčené všechno. Připoj Telegram a tipy ti budou chodit samy.' : 'Zkušební dny do ' + DO + '. Pak 249 Kč měsíčně, nic se samo nezaplatí.'; prv = false; } else y.style.display = 'none'; });
+        if (zt0 && DO && !bl.querySelector('.v10-tg')) { var tgl = document.createElement('a'); tgl.className = 'odk v10-tg'; tgl.href = location.origin + S + 'ucet.html#telegram'; tgl.textContent = 'Připojit Telegram'; var tch = document.createElement('span'); tch.className = 'chev'; tgl.appendChild(tch); bl.appendChild(tgl); }   // v10-0.27 (kritik 5. kolo): výzva k Telegramu musí mít odkaz
         return;
       }
       if (hero && akce) { akce.style.display = 'none'; return; }
