@@ -1594,3 +1594,13 @@ html.v9 body main section .sek-h > span:not(.tg-ja),html.v9 body main section[cl
 .v9 .v10-tg{margin-top:4px}
 .v9 .v10-tg.odk{padding-left:0!important;padding-right:0!important}
 .v9 .v10-odm{white-space:nowrap}
+/* v10-0.28: Jak to funguje – číslo nahoře, popisek pod ním přes celou šířku; outsider v kartě */
+.v9 main .kurz.zisk-t{flex-direction:column-reverse!important;align-items:flex-start!important;gap:4px!important}
+.v9 main .kurz.zisk-t > span{max-width:none!important}
+.v9 main .v10-out .dve{margin:0!important}
+.v9 main .v10-out .pozn{margin:12px 0 0!important;padding:0!important}
+.v9 main .core-s > div{padding-left:8px;padding-right:8px}
+.v9 main .v10-out .dve{border-top:0!important;padding-top:0!important}
+.v9 main .v10-out .karta.d1{border:0!important;box-shadow:none!important}
+.v9 main .jak-pr .karta .jak-h3{margin-top:0!important}
+.v9 main .v10-out > .dve{padding:0!important;margin:0!important}.v9 main .v10-out > .dve > .karta.d1{padding-top:0!important}

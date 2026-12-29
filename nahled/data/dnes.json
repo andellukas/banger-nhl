@@ -1,6 +1,6 @@
 {
  "model": "CORE 4.3 SE v2.5",
- "vytvoreno": "2026-12-29T23:31:18Z",
+ "vytvoreno": "2026-12-29T23:36:36Z",
  "tipDne": 2026020636,
  "tipyZamcene": false,
  "tipuDnes": 1,
@@ -8,7 +8,7 @@
  "tipDneTym": "ANA",
  "tipDneOd": 1.84,
  "tipDneKurz": 1.926,
- "aktualizace": "2026-12-29T23:05:14Z",
+ "aktualizace": "2026-12-29T23:35:49Z",
  "zapasy": [
   {
    "gameId": 2026020626,
@@ -16,7 +16,7 @@
    "start": "2026-12-30T00:00:00Z",
    "home": "MTL",
    "away": "CBJ",
-   "predictedAt": "2026-12-29T22:34:41+00:00",
+   "predictedAt": "2026-12-29T23:35:49+00:00",
    "version": "shadow-v1.19",
    "tip": null,
    "sha": "3a5975eaf84350a6",
@@ -117,7 +117,7 @@
    "start": "2026-12-30T00:00:00Z",
    "home": "NYR",
    "away": "DET",
-   "predictedAt": "2026-12-29T22:49:54+00:00",
+   "predictedAt": "2026-12-29T23:35:49+00:00",
    "version": "shadow-v1.19",
    "tip": null,
    "sha": "8556ab8409b6f8f9",
@@ -212,7 +212,7 @@
    "start": "2026-12-30T00:00:00Z",
    "home": "OTT",
    "away": "DAL",
-   "predictedAt": "2026-12-29T22:34:41+00:00",
+   "predictedAt": "2026-12-29T23:35:49+00:00",
    "version": "shadow-v1.19",
    "tip": null,
    "sha": "3e45af85aa200f34",
@@ -307,13 +307,13 @@
    "start": "2026-12-30T00:00:00Z",
    "home": "PIT",
    "away": "CAR",
-   "predictedAt": "2026-12-29T22:34:41+00:00",
+   "predictedAt": "2026-12-29T23:35:49+00:00",
    "version": "shadow-v1.19",
    "tip": null,
-   "sha": "60455a27bfb53a0a",
+   "sha": "1d32b557087569ac",
    "homeShort": "Pittsburgh",
    "awayShort": "Carolina",
-   "pHome": 0.3255,
+   "pHome": 0.3274,
    "marketPHome": 0.3364,
    "decHome": 2.85,
    "decAway": 1.444,
@@ -337,7 +337,7 @@
    "kdy": "v noci na středu 1:00",
    "fav": "CAR",
    "favShort": "Carolina",
-   "favP": 0.6745,
+   "favP": 0.6726,
    "vyplatiOd": 1.49,
    "edge": null,
    "cesi": [],
@@ -348,8 +348,8 @@
      "cech": null
     },
     "CAR": {
-     "jmeno": "Pyotr Kochetkov",
-     "stav": "posledni zapas",
+     "jmeno": "Brandon Bussi",
+     "stav": "confirmed",
      "cech": null
     }
    },
@@ -390,15 +390,8 @@
      }
     }
    },
-   "gkAlt": {
-    "CAR": [
-     "Bussi",
-     0.6726
-    ]
-   },
-   "gkNepotvrzen": [
-    "CAR"
-   ],
+   "gkAlt": {},
+   "gkNepotvrzen": [],
    "verdikt": null,
    "rozborZamceny": true,
    "tipDrive": null
@@ -409,10 +402,10 @@
    "start": "2026-12-30T00:00:00Z",
    "home": "TBL",
    "away": "NSH",
-   "predictedAt": "2026-12-29T22:34:41+00:00",
+   "predictedAt": "2026-12-29T23:35:49+00:00",
    "version": "shadow-v1.19",
    "tip": null,
-   "sha": "268ad19621adf1eb",
+   "sha": "9342d460ab4d6bd0",
    "homeShort": "Tampa Bay",
    "awayShort": "Nashville",
    "pHome": 0.5337,
@@ -451,7 +444,7 @@
     },
     "NSH": {
      "jmeno": "Juuse Saros",
-     "stav": "projected",
+     "stav": "confirmed",
      "cech": null
     }
    },
@@ -492,15 +485,8 @@
      }
     }
    },
-   "gkAlt": {
-    "NSH": [
-     "Annunen",
-     0.4665
-    ]
-   },
-   "gkNepotvrzen": [
-    "NSH"
-   ],
+   "gkAlt": {},
+   "gkNepotvrzen": [],
    "verdikt": null,
    "rozborZamceny": true,
    "tipDrive": null
@@ -511,7 +497,7 @@
    "start": "2026-12-30T01:00:00Z",
    "home": "CGY",
    "away": "SJS",
-   "predictedAt": "2026-12-29T22:49:54+00:00",
+   "predictedAt": "2026-12-29T23:35:49+00:00",
    "version": "shadow-v1.19",
    "tip": null,
    "sha": "fa8ed7d3fea9a4a5",
@@ -611,7 +597,7 @@
    "start": "2026-12-30T01:00:00Z",
    "home": "CHI",
    "away": "VGK",
-   "predictedAt": "2026-12-29T22:34:41+00:00",
+   "predictedAt": "2026-12-29T23:35:49+00:00",
    "version": "shadow-v1.19",
    "tip": null,
    "sha": "59286e663e16b6b8",
@@ -723,7 +709,7 @@
    "start": "2026-12-30T02:00:00Z",
    "home": "COL",
    "away": "STL",
-   "predictedAt": "2026-12-29T22:34:41+00:00",
+   "predictedAt": "2026-12-29T23:35:49+00:00",
    "version": "shadow-v1.19",
    "tip": null,
    "sha": "68ca08e5236e2a2f",
@@ -825,7 +811,7 @@
    "start": "2026-12-30T02:00:00Z",
    "home": "UTA",
    "away": "NJD",
-   "predictedAt": "2026-12-29T22:34:41+00:00",
+   "predictedAt": "2026-12-29T23:35:49+00:00",
    "version": "shadow-v1.19",
    "tip": null,
    "sha": "1b4a2f04f603310d",
@@ -926,7 +912,7 @@
    "start": "2026-12-30T02:40:00Z",
    "home": "SEA",
    "away": "PHI",
-   "predictedAt": "2026-12-29T22:34:41+00:00",
+   "predictedAt": "2026-12-29T23:35:49+00:00",
    "version": "shadow-v1.19",
    "tip": null,
    "sha": "f9365202baafda10",
@@ -1028,7 +1014,7 @@
    "start": "2026-12-30T03:00:00Z",
    "home": "ANA",
    "away": "TOR",
-   "predictedAt": "2026-12-29T23:05:14+00:00",
+   "predictedAt": "2026-12-29T23:35:49+00:00",
    "version": "shadow-v1.19",
    "tip": "home",
    "sha": "7150fff6e6a0dd80",
@@ -1136,7 +1122,7 @@
    "start": "2026-12-30T21:00:00Z",
    "home": "NYI",
    "away": "WSH",
-   "predictedAt": "2026-12-29T22:34:41+00:00",
+   "predictedAt": "2026-12-29T23:35:49+00:00",
    "version": "shadow-v1.19",
    "tip": null,
    "sha": "cd0d462ee8384721",
@@ -1248,7 +1234,7 @@
    "start": "2026-12-31T00:00:00Z",
    "home": "FLA",
    "away": "BUF",
-   "predictedAt": "2026-12-29T22:34:41+00:00",
+   "predictedAt": "2026-12-29T23:35:49+00:00",
    "version": "shadow-v1.19",
    "tip": null,
    "sha": "dd7684a74ebf3762",
@@ -1360,7 +1346,7 @@
    "start": "2026-12-31T00:30:00Z",
    "home": "BOS",
    "away": "EDM",
-   "predictedAt": "2026-12-29T22:34:41+00:00",
+   "predictedAt": "2026-12-29T23:35:49+00:00",
    "version": "shadow-v1.19",
    "tip": null,
    "sha": "439febf713f40ed8",
@@ -1476,7 +1462,7 @@
    "start": "2026-12-31T02:30:00Z",
    "home": "VAN",
    "away": "SEA",
-   "predictedAt": "2026-12-29T22:34:41+00:00",
+   "predictedAt": "2026-12-29T23:35:49+00:00",
    "version": "shadow-v1.19",
    "tip": null,
    "sha": "ae00a3c3f7aaadf0",
@@ -1571,7 +1557,7 @@
    "start": "2026-12-31T03:00:00Z",
    "home": "LAK",
    "away": "TOR",
-   "predictedAt": "2026-12-29T22:34:41+00:00",
+   "predictedAt": "2026-12-29T23:35:49+00:00",
    "version": "shadow-v1.19",
    "tip": null,
    "sha": "7e31ca3044015b7e",
