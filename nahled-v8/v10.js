@@ -57,6 +57,12 @@
   }
 
   function odznaky() {
+    // zkratky týmů kreslené jako SVG (seznamy Brankáři, Češi, výsledky, hlavní karty) → stejný barevný odznak
+    document.querySelectorAll('main svg.e').forEach(function (sv) {
+      var tx = sv.querySelector('text'); if (!tx || sv.dataset.v10) return; sv.dataset.v10 = 1;
+      var b = document.createElement('span'); b.className = 'v10-odz' + (sv.classList.contains('v') ? ' v10-odz-v' : ''); b.textContent = tx.textContent;
+      b.style.setProperty('--tc', tx.getAttribute('fill') || '#8a8f98'); sv.replaceWith(b);
+    });
     document.querySelectorAll('main .tz > span[style], main [data-tym] > span[style], main .tb-zk[style]').forEach(function (e) {
       if (e.dataset.v10) return; var c = e.style.color; if (!c) return; e.dataset.v10 = 1;
       e.classList.add('v10-odz'); e.style.setProperty('--tc', c);

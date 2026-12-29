@@ -81,6 +81,15 @@
     });
     document.querySelectorAll('.hl .btn-s').forEach(function (b) { if (/app/.test(b.getAttribute('href') || '')) { b.textContent = 'Účet'; b.setAttribute('href', location.origin + S + 'ucet.html'); } });
   }
+  // v10-0.8 (Lukáš 29. 12. 18:42: „nic se nezměnilo, proč bych platil“): po konci zkoušky na každé stránce jasný pruh – co tím přišel a pokračování za 249 Kč
+  function konec(ano) {
+    H.classList.toggle('ja-konec', ano);
+    if (!ano || document.getElementById('v10Konec') || /ucet\.html$/.test(location.pathname)) return;
+    var m = document.querySelector('main'); if (!m) return;
+    var k = document.createElement('a'); k.id = 'v10Konec'; k.className = 'v10-konec'; k.href = location.origin + S + 'ucet.html?koupit=premium_month';
+    k.innerHTML = '<b>Zkušební dny skončily</b><span>Tipy na všechny zápasy, debata robotů a střelci jsou zase zamčené. Pokračuj za 249 Kč měsíčně.</span><i>Pokračovat</i>';
+    var t = m.querySelector('.tit'); if (t) t.insertAdjacentElement('afterend', k); else m.insertBefore(k, m.firstChild);
+  }
   // v8-28.2 (kritik 2. kolo): po registraci nebo přihlášení v Účtu se menu přepne hned, bez nového načtení
   addEventListener('banger:ja', function () { try { var c = JSON.parse(sessionStorage.getItem(K) || 'null'); if (c) { nastav(c.p, c.z); DO = c.d || ''; PL = !!c.pl; if (c.p) uklid(); } } catch (e) { } });
   document.addEventListener('DOMContentLoaded', function () {
@@ -88,6 +97,7 @@
     fetch(location.origin + S + 'api' + S + 'me.php', { credentials: 'same-origin', cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (j) {
       var p = !!(j && (j.premium || j.vip)), z = !!(j && (j.zaplaceno || j.vip)), bylo = H.classList.contains('ja-prem');
       DO = dat(j && j.premium_until); PL = !!(j && j.platby);
+      konec(!!(j && j.email) && !p && !z);   // v10-0.8: zkušební dny skončily
       try { sessionStorage.setItem(K, JSON.stringify({ p: p, z: z, d: DO, pl: PL, t: Date.now() })); } catch (e) { }
       nastav(p, z); if (p && !bylo) { uklid(); try { dispatchEvent(new Event('banger:panel')); } catch (e) { } }
       else if (!p && bylo) location.reload();

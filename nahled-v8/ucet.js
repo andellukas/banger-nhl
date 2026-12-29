@@ -12,7 +12,7 @@
   var CHYBY = {
     bad_login: 'Špatný e-mail nebo heslo.', email_taken: 'Tento e-mail už má účet. Přihlas se.',
     weak_password: 'Heslo musí mít aspoň 8 znaků.', bad_email: 'Napiš svůj e-mail.', too_many_attempts: 'Moc pokusů. Zkus to za 15 minut.',
-    consent_required: 'Zaškrtni, že je ti 18 let a souhlasíš s podmínkami.', payments_disabled: 'Placení zatím není zapnuté.',
+    consent_required: 'Zaškrtni, že je ti 18 let a souhlasíš s podmínkami.', payments_disabled: 'Platby spouštíme během několika dní. Dáme ti vědět e-mailem.',
     gateway_error: 'Platební brána teď neodpovídá. Zkus to za chvíli.', already_premium: 'Předplatné už máš.',
     offer_changed: 'Místa za 249 Kč se právě vyprodala. Obnov stránku.', offline: 'Nejsi připojený k internetu.'
   };
@@ -43,10 +43,14 @@
     $('#ucPod').textContent = ja ? ('Tvůj BANGER na jednom místě.') : 'Celý BANGER na 3 dny zdarma, bez karty.';
     if (!ja) return;
     $('#ucEmail').textContent = ja.email;
+    var konec = !ja.premium && !ja.zaplaceno;   // v10-0.8 (Lukáš 18:42): zkušební dny skončily – jasně říct, co tím přichází, a nabídnout pokračování
+    $('#ucKonec').hidden = !konec;
+    var kb = document.querySelector('#ucKonec .btn-z'); if (kb && !kb.dataset.ok) { kb.dataset.ok = 1; kb.addEventListener('click', function (e) { var p = st.produkty.find(function (x) { return x.product === 'premium_month'; }); if (p) { e.preventDefault(); otevriNakup(p); } }); }
+    if (konec) $('#ucPod').textContent = 'Zkušební dny skončily.';
     $('#ucPrem').textContent = ja.premium ? (ja.zaplaceno ? 'aktivní do ' : 'zkušební dny do ') + datum(ja.premium_until) : 'ne';
-    $('#ucPremP').textContent = ja.premium && !ja.zaplaceno ? 'pak 249 Kč měsíčně, nic se samo nezaplatí' : '';
+    $('#ucPremP').textContent = ja.premium && !ja.zaplaceno ? 'pak 249 Kč měsíčně, nic se samo nezaplatí' : !ja.premium ? 'zkušební dny skončily' : '';
     $('#ucPrem').className = '';
-    $('#ucVipR').hidden = !ja.telegram || !!ja.vip_telegram;   // ucet-v1.3: Telegram je v předplatném (VIP zrušeno)
+    $('#ucVipR').hidden = !ja.premium || !ja.telegram || !!ja.vip_telegram;   // v10-0.8: Telegram jen s předplatným nebo ve zkoušce   // ucet-v1.3: Telegram je v předplatném (VIP zrušeno)
     $('#ucTipEmail').checked = !!ja.tip_dne_email;
     $('#ucZrusit').hidden = !(ja.premium && new Date(String(ja.premium_until).replace(' ', 'T')) - Date.now() > 4 * 864e5);   // zkušební 3 dny nejsou předplatné
     var box = $('#ucPlany'); box.textContent = '';
@@ -57,10 +61,10 @@
       var sm = document.createElement('small'); sm.textContent = (p.price_czk > 0 ? kc(p.price_czk) : 'cenu doplníme') + (p.monthly ? ' měsíčně' : '') + (p.zakladatel ? ' · navždy pro prvních 200' : ''); t.appendChild(sm);
       var k = document.createElement('button'); k.type = 'button'; k.className = p.plan === 'vip' ? 'btn-s' : 'btn-z mal'; k.textContent = 'Koupit';
       k.addEventListener('click', function () { otevriNakup(p); });
-      r.appendChild(t); r.appendChild(p.price_czk > 0 && st.platby ? k : el('small', 'uc-brzy', ja.premium && !ja.zaplaceno ? 'po zkušebních dnech' : 'spouštíme brzy')); box.appendChild(r);   // kritik: místo ztlumeného tlačítka text
+      r.appendChild(t); r.appendChild(p.price_czk > 0 ? k : el('small', 'uc-brzy', ''));   // v10-0.8 (Lukáš 18:44): tlačítka k placení jsou vždy, brána se zapne později box.appendChild(r);   // kritik: místo ztlumeného tlačítka text
     });
     $('#ucPlatInfo').textContent = st.platby ? 'Platba kartou, Apple Pay, Google Pay nebo převodem přes GoPay.' : '';
-    $('#ucPlatInfo').hidden = !st.platby; var zp = document.querySelector('#ucIn .z-prodej'); if (zp) zp.hidden = !st.platby || !box.children.length;
+    $('#ucPlatInfo').hidden = !st.platby; var zp = document.querySelector('#ucIn .z-prodej'); if (zp) zp.hidden = !box.children.length || (ja.premium && ja.zaplaceno);
     $('#ucVipR').onclick = function () {   // kritik: řádek Telegram jde rovnou připojit
       $('#ucVip').textContent = 'Chvíli…';
       api('vip-pozvanka.php', {}).then(function (r) { if (r && r.url) location.href = r.url; else $('#ucVip').textContent = 'Telegram teď neodpovídá, zkus to za minutu'; });
@@ -88,7 +92,7 @@
       try { sessionStorage.setItem('banger_ja', JSON.stringify({ p: !!(st.ja && (st.ja.premium || st.ja.vip)), z: !!(st.ja && (st.ja.zaplaceno || st.ja.vip)), d: st.ja && st.ja.premium_until ? datum(st.ja.premium_until) : '', pl: !!(st.ja && st.ja.platby), t: Date.now() })); dispatchEvent(new Event('banger:ja')); } catch (e) { }   // ostatní stránky hned bez prodejních bloků
       if (v[1] && v[1].products) { st.produkty = v[1].products; st.platby = !!v[1].payments_enabled; }
       kresli();
-      if (st.ja && koupit) { var p = st.produkty.find(function (x) { return x.product === koupit; }); koupit = null; if (p && p.price_czk > 0 && st.platby) otevriNakup(p); }
+      if (st.ja && koupit) { var p = st.produkty.find(function (x) { return x.product === koupit; }); koupit = null; if (p && p.price_czk > 0) otevriNakup(p); }
     });
   }
 
