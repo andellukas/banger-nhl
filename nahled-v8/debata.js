@@ -96,12 +96,17 @@
     if (!ja.ok || !(ja.premium || ja.vip)) return;
     api('packs.php?date=' + encodeURIComponent(k.dataset.den)).then(function (p) {
       var bal = ((p && p.packs) || []).filter(function (x) { return /^goly-/.test(x.slug); })[0];
-      if (!bal) {   // debata-v2.1 (kritik-uživatel): zkoušející nesmí vidět zámek – data na večer ještě nejsou
+      if (!bal) {   // debata-v2.2 (kritik-uživatel): zkoušející nesmí vidět zámek – data na večer ještě nejsou
         var c = document.querySelector('section.karta.blok .tip-k .zamek'); c = c && c.closest('section.karta.blok');
         if (c) { while (c.firstChild) c.removeChild(c.firstChild); var tk = el('p', 'tip-k'); tk.appendChild(el('span', '', 'Doporučení · máš v předplatném')); c.appendChild(tk);
-          c.appendChild(el('h2', '', 'Doporučení dorazí večer')); c.appendChild(el('p', 'txt', 'Jakmile budou jistí brankáři, uvidíš ho tady i v Telegramu.')); }
+          var h2 = el('h2', '', 'Předběžně: zatím nesázet'); c.appendChild(h2); var pt = el('p', 'txt', 'Výhodnou sázku zatím nevidíme. Konečné doporučení přidáme, až budou jistí brankáři – uvidíš ho tady i v Telegramu.'); c.appendChild(pt);
+          // debata-v2.2 (kritik-uživatel: ve zkoušce hned něco konkrétního): od jakého kurzu by se sázka vyplatila – z veřejných dat dne
+          fetch(location.origin + '/nahled/data/dnes.json', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) {
+            var z = ((d && d.zapasy) || []).filter(function (x) { return String(x.gameId) === k.dataset.gid; })[0]; if (!z) return; if (z.tipZamceny) { h2.textContent = 'Tip je připravený'; pt.textContent = 'Doplníme ho sem během několika minut, až se nahrají data dne.'; return; } if (!z.vyplatiOd || !z.favShort) return;
+            pt.textContent = 'Výhodnou sázku zatím nevidíme. Sázka na favorita (' + z.favShort + ') by se vyplatila až při kurzu ' + String(z.vyplatiOd).replace('.', ',') + ' a víc. Konečné doporučení přidáme, až budou jistí brankáři.';
+          }).catch(function () { }); }
         var z = k.querySelector('.db-z'); if (z) z.style.display = 'none';
-        var vp = k.querySelector('.db-v .db-t p'); if (vp) vp.textContent = 'Celou debatu přidáme večer, až dorazí doporučení.';
+        var vp = k.querySelector('.db-v .db-t p'); if (vp) vp.textContent = 'Celou debatu přidáme, až budou jistí brankáři.';
         return;
       }
       api('unlock.php', { slug: bal.slug }).then(function (u) {
