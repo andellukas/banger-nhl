@@ -1144,3 +1144,82 @@ main > .karta.blok:has(.kurz),main > .karta.blok:has(h3),.karta.plan-h,.karta.pl
 .uc-sw input{width:22px;height:22px}
 .uc-f{gap:8px}.uc-f .uc-lb{margin:2px 0 -2px}.uc-f .uc-i{min-height:48px;padding-top:10px;padding-bottom:10px}.uc-f .uc-s{min-height:44px;margin:0}.uc-f .btn-z{margin-top:8px}.uc-f .uc-tabs{margin-bottom:4px}
 .plan li{max-width:none;text-wrap:pretty}
+/* v8-29.0 / bankroll-v2.0 (Lukáš 29. 12. 13:36): Bankroll jako obrazovka aplikace – nahoře dnešní tipy s částkou */
+.br-k{gap:14px}
+.br-in{align-items:center;gap:10px;min-height:56px;padding:0 16px;border-radius:12px;background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
+.br-inl{flex:none;font-size:15px;font-weight:500;color:var(--s)}
+.br-in input{min-height:54px;text-align:right;font-size:24px;font-weight:700;letter-spacing:-.01em}
+.br-in .br-kc{font-size:15px;font-weight:500}
+.br-k .seg{min-height:0}
+.br-hl{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:4px}
+.br-hl span:first-child{font-size:17px;font-weight:700;color:var(--t)}
+.br-hl span:last-child{font-size:14px;color:var(--s)}
+.br-ts{margin-top:-6px}
+.br-ts .br-r{min-height:60px;border-bottom:1px solid var(--ln)}
+.br-ts .br-r:last-child{border-bottom:0}
+.br-r .br-l{min-width:0}
+.br-r .br-l b{font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.br-r .br-c{font-size:19px;font-weight:800;letter-spacing:-.01em}
+.br-sum{display:flex;justify-content:space-between;gap:12px;padding-top:12px;border-top:1px solid var(--ln);font-size:14px;color:var(--s)}
+.br-sum b{color:var(--t);font-weight:600}
+.br-sum[hidden],#brDalsi[hidden]{display:none!important}
+.br-zamek{margin-top:16px}
+.br-l small{color:var(--s)}
+.br-r{min-height:56px}
+@media (min-width:700px){.br-r .br-c{padding-left:12px}}
+/* v8-29.0 / ucet-v2.0 (kritik 3. kolo): Účet – písmo webu, plochá karta, vlastní ovládací prvky */
+.uc-tab,.uc-i,.uc-f button,.uc-k button,.uc-sheet button,.uc-sheet input,.uc-b{font-family:inherit}
+.uc-tab{font-size:15px;font-weight:600;line-height:1}
+.uc-i{width:100%;font-size:16px;line-height:1.2}
+.uc-f,.uc-k{background:var(--k)!important;background-image:none!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)!important;border-color:rgba(255,255,255,.08)!important}
+.uc-f::before,.uc-f::after,.uc-k::before,.uc-k::after{display:none!important}
+.uc-tabs{background:rgba(0,0,0,.28);padding:4px}
+.uc-tab.on{box-shadow:none}
+.uc-pw{position:relative;display:block}.uc-pw .uc-i{padding-right:52px}
+.uc-oko{position:absolute;top:50%;right:2px;width:44px;height:44px;margin-top:-22px;border:0;border-radius:10px;cursor:pointer;background:no-repeat center/22px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238f97a3' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z'/%3E%3Ccircle cx='12' cy='12' r='3'/%3E%3C/svg%3E")}
+.uc-oko.on{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23e6e8eb' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z'/%3E%3Ccircle cx='12' cy='12' r='3'/%3E%3Cpath d='M3 3l18 18'/%3E%3C/svg%3E")}
+.uc-s input,.uc-sheet .uc-s input{appearance:none;-webkit-appearance:none;flex:none;width:22px;height:22px;margin:0;border-radius:6px;background:transparent;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.32);cursor:pointer}
+.uc-s input:checked{background:#f2c75e no-repeat center/14px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%231a1405' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 8.5l3.2 3L13 4.5'/%3E%3C/svg%3E");box-shadow:none}
+.uc-s.chyba input{box-shadow:inset 0 0 0 1.5px #ff6b6b}
+.uc-s{cursor:pointer}
+.uc-f:has(.uc-err:not(:empty)) .gar{display:none}
+.uc-err{font-size:14px;line-height:1.4;color:#ff8080}
+.uc-sw input{appearance:none;-webkit-appearance:none;flex:none;position:relative;width:51px;height:31px;margin:0;border-radius:16px;background:rgba(255,255,255,.16);cursor:pointer;transition:background .15s}
+.uc-sw input::after{content:"";position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.35);transition:transform .15s}
+.uc-sw input:checked{background:#3ddc84}.uc-sw input:checked::after{transform:translateX(20px)}
+.uc-tg{width:100%;margin-top:4px}
+.uc-vitej{font-size:15px}
+.uc-18{margin-top:12px}.uc-18[hidden],#ucPlatInfo[hidden]{display:none!important}
+@media (min-width:720px){.uc-f,#ucIn,.uc-18{max-width:440px;margin-left:auto;margin-right:auto}.uc-f .btn-z,.uc-tg{display:flex;width:100%}#ucIn > .sek{max-width:440px}}
+/* v8-29.0 (kritik 3. kolo): Telegram – zprávy jako bubliny z Telegramu */
+.vipz .vipz-chat{gap:8px}
+.vipz .vipz-b{background:#1e2733;border:0;border-radius:14px 14px 14px 4px;padding:10px 12px;max-width:none}
+.vipz .vipz-b small{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:2px}
+.vipz .vipz-b small b{font-size:13px;font-weight:700;color:#7cc4ff}
+.vipz .vipz-b small i{font-style:normal;font-size:12px;color:var(--m)}
+@media (min-width:720px){.vipz h2{font-size:22px}}
+.pl-c b{white-space:nowrap}.pl-c{align-items:center}
+.br-hl .pozor{color:#f2c75e}
+.br-c.nic{color:var(--m)}
+.br-pv{align-items:baseline}.br-pv > b{height:auto;line-height:1.45;font-size:14.5px}
+@media (min-width:720px){#brDalsi .karta,.br-pravidla{padding:4px 20px}}
+#brHistV{font-size:30px;font-weight:800;letter-spacing:-.02em}
+/* v8-29.1 (kritik 4. kolo) */
+.tg-ja{display:none}.ja-prem .tg-ja{display:inline}.ja-prem .tg-ne{display:none}
+.ja-prem .tg-kroky .kr:first-child{display:none}
+.vipz .vipz-b small i{font-size:13px}
+.vipz ~ .sek .zisk-t b{font-size:24px}
+@media (max-width:719px) and (max-height:680px){.vipz .vipz-b+.vipz-b{display:none}}
+.pl-c{flex-direction:column;align-items:flex-start;gap:2px}
+@media (min-width:900px){.plan{max-width:560px}}
+#brBank::placeholder{color:var(--m);font-weight:600}
+.uc-i[aria-invalid=true]{border-color:#ff6b6b}
+.uc-s a{padding-block:12px;margin-block:-12px}
+#ucPrem small{display:block;margin-top:2px;font-size:13px;font-weight:400;color:var(--s)}#ucPrem small:empty{display:none}
+#ucIn .z-prodej[hidden]{display:none!important}
+@media (min-width:720px){.tit:has(~ .uc-f),.tit:has(~ #ucIn){max-width:440px;margin-left:auto;margin-right:auto}#ucIn .karta{padding-left:20px;padding-right:20px}#ucIn > .sek{margin-left:auto;margin-right:auto}}
+/* v8-29.1 (Lukáš + Petr 29. 12.): účet jako kulaté tlačítko s ikonou profilu vpravo nahoře */
+.hl-ucet{flex:none;display:inline-flex;width:44px;height:44px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(255,255,255,.16);background:no-repeat center/22px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23e6e8eb' stroke-width='1.8' stroke-linecap='round'%3E%3Ccircle cx='12' cy='8.5' r='3.8'/%3E%3Cpath d='M4.5 20c1.3-3.6 4.2-5.4 7.5-5.4s6.2 1.8 7.5 5.4'/%3E%3C/svg%3E");transition:transform .12s}
+.hl-ucet:active{transform:scale(.94)}
+.ja-prem .hl-ucet{background-color:var(--k2);box-shadow:inset 0 0 0 1px rgba(124,196,255,.45)}
+.hl-ucet[aria-current]{box-shadow:inset 0 0 0 1.5px #7cc4ff}

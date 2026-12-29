@@ -26,7 +26,7 @@
     ost.forEach(function (h) { k.appendChild(radek(h.kdo, h.text)); });
   }
   function pruvodce(vip) {
-    if (!vip) { var a = el('a', 'odk db-vip'); a.href = '../vip.html'; var sp = el('span', '', 'Ptej se Kouče na zápas'); sp.appendChild(el('small', '', 'BANGER VIP')); a.appendChild(sp); a.appendChild(el('span', 'chev')); k.appendChild(a); return; }
+    if (!vip) { var a = el('a', 'odk db-vip'); a.href = '../cenik.html'; var sp = el('span', '', 'Ptej se Kouče na zápas'); sp.appendChild(el('small', '', 'V předplatném')); a.appendChild(sp); a.appendChild(el('span', 'chev')); k.appendChild(a); return; }
     var f = el('form', 'db-q'); var l = el('label', 'db-ql', 'Zeptej se Kouče na tenhle zápas'); l.setAttribute('for', 'db-otazka');
     var i = el('input'); i.id = 'db-otazka'; i.type = 'text'; i.maxLength = 500; i.autocomplete = 'off'; i.placeholder = 'Na co se zeptáš?';
     var b = el('button', 'db-qb', 'Zeptat se'); b.type = 'submit';
