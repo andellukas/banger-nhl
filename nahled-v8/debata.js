@@ -95,7 +95,13 @@
   api('me.php').then(function (ja) {
     if (!ja.ok || !(ja.premium || ja.vip)) return;
     api('packs.php?date=' + encodeURIComponent(k.dataset.den)).then(function (p) {
-      var bal = ((p && p.packs) || []).filter(function (x) { return /^goly-/.test(x.slug); })[0]; if (!bal) return;
+      var bal = ((p && p.packs) || []).filter(function (x) { return /^goly-/.test(x.slug); })[0];
+      if (!bal) {   // debata-v2.1 (kritik-uživatel): zkoušející nesmí vidět zámek – data na večer ještě nejsou
+        var c = document.querySelector('section.karta.blok .tip-k .zamek'); c = c && c.closest('section.karta.blok');
+        if (c) { while (c.firstChild) c.removeChild(c.firstChild); var tk = el('p', 'tip-k'); tk.appendChild(el('span', '', 'Doporučení · máš v předplatném')); c.appendChild(tk);
+          c.appendChild(el('h2', '', 'Dorazí večer')); c.appendChild(el('p', 'txt', 'Doporučení přijde, až budou známí brankáři. Pošleme ti ho i do Telegramu.')); }
+        return;
+      }
       api('unlock.php', { slug: bal.slug }).then(function (u) {
         if (!u.ok || !u.pack) return;
         var g = (u.pack.content || []).filter(function (x) { return String(x.gameId) === k.dataset.gid; })[0];

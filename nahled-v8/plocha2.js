@@ -64,7 +64,7 @@
         }
         var bl = a.closest('.akce, .nab, .gar-k') || a.parentNode;
         var prv = true, zt0 = hero && hero.querySelector('a[href*="zapas"]');
-        bl.querySelectorAll('.cena, .gar, .cen-o').forEach(function (x) { var y = x.closest('.cena, .gar') || x; if (prv && DO && y.matches('.cena, .gar')) { y.textContent = zt0 ? 'Zkušební dny máš do ' + DO + '.' : 'Zkušební dny do ' + DO + '. Pak 149 Kč měsíčně, nic se samo nezaplatí.'; prv = false; } else y.style.display = 'none'; });
+        bl.querySelectorAll('.cena, .gar, .cen-o').forEach(function (x) { var y = x.closest('.cena, .gar') || x; if (prv && DO && y.matches('.cena, .gar')) { y.textContent = zt0 ? 'Do ' + DO + ' máš odemčené všechno. Připoj Telegram a tipy ti budou chodit samy.' : 'Zkušební dny do ' + DO + '. Pak 149 Kč měsíčně, nic se samo nezaplatí.'; prv = false; } else y.style.display = 'none'; });
         return;
       }
       if (hero && akce) { akce.style.display = 'none'; return; }
