@@ -1563,3 +1563,7 @@ html.ja-prem #debata-ukazka{display:none!important}   /* ukázka debaty je prode
 /* v10-0.18: popisek vpravo u nadpisu je údaj, ne nabídka – vždy šedý; číslo i slovo v doplňku jednou barvou */
 html.v9 body main section .sek-h > span:not(.tg-ja),html.v9 body main section[class] > .sek-h > span:not(.tg-ja){color:var(--m,#9aa3ad)!important}
 .v9 main [data-t]{color:inherit!important}
+/* v10-0.21 (kritik 3. kolo, strojové měření): odkazy aspoň 44 px, text aspoň 13 px */
+.v9 .cen-o{min-height:44px;box-sizing:border-box;line-height:20px}
+.v9 main small{font-size:max(13px,1em)}
+.v9 main label a[href*="obchodni-podminky"],.v9 main label a[href*="ochrana-osobnich"]{display:inline-block;padding:13px 0;margin:-13px 0}

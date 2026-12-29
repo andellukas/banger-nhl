@@ -66,7 +66,13 @@
   }
   // debata-v1.7 (Lukáš 27. 12. 20:04: předplatitel nesmí vidět „Vyzkoušet zdarma“): Kdo dá gól se odemkne skutečnými jmény ze sady dne
   function odemkniGoly(g) {
-    var k = document.querySelector('.karta.gt'); if (!k || !g || !g.strelci) return;
+    var k = document.querySelector('.karta.gt'); if (!k || !g) return;
+    if (!g.strelci || !Object.keys(g.strelci).length) {   // debata-v2.4: střelci ještě nejsou – místo zamčené ukázky poctivá věta
+      while (k.firstChild) k.removeChild(k.firstChild);
+      k.appendChild(el('p', 'gt-nad', 'Střelce doplníme'));
+      k.appendChild(el('p', 'txt', 'Jakmile budou známé sestavy, uvidíš tady tři hráče, kteří nejspíš dají gól.'));
+      return;
+    }
     var radky = k.querySelectorAll('.gt-r'), erby = {};
     for (var i = 0; i < radky.length; i++) { var e = radky[i].firstElementChild; if (e) erby[(e.textContent || '').trim()] = e; }
     var vsichni = [];
@@ -100,7 +106,7 @@
       if (!bal) {   // debata-v2.2 (kritik-uživatel): zkoušející nesmí vidět zámek – data na večer ještě nejsou
         var c = document.querySelector('section.karta.blok .tip-k .zamek'); c = c && c.closest('section.karta.blok');
         if (c) { while (c.firstChild) c.removeChild(c.firstChild); var tk = el('p', 'tip-k'); tk.appendChild(el('span', '', (H9() ? 'Doporučení · odemčeno ve zkoušce' : 'Doporučení · máš v předplatném'))); c.appendChild(tk);
-          var h2 = el('h2', '', 'Předběžně: zatím nesázet'); c.appendChild(h2); var pt = el('p', 'txt', 'Výhodnou sázku zatím nevidíme. Konečné doporučení přidáme, až budou jistí brankáři – uvidíš ho tady i v Telegramu.'); c.appendChild(pt);
+          odemkniGoly({}); var h2 = el('h2', '', 'Předběžně: zatím nesázet'); c.appendChild(h2); var pt = el('p', 'txt', 'Výhodnou sázku zatím nevidíme. Konečné doporučení přidáme, až budou jistí brankáři – uvidíš ho tady i v Telegramu.'); c.appendChild(pt);
           // debata-v2.2 (kritik-uživatel: ve zkoušce hned něco konkrétního): od jakého kurzu by se sázka vyplatila – z veřejných dat dne
           fetch(location.origin + '/nahled/data/dnes.json', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) {
             var z = ((d && d.zapasy) || []).filter(function (x) { return String(x.gameId) === k.dataset.gid; })[0]; if (!z) return; if (z.tipZamceny) { h2.textContent = 'Tip je připravený'; pt.textContent = 'Doplníme ho sem během několika minut, až se nahrají data dne.'; return; } if (!z.vyplatiOd || !z.favShort) return;
@@ -114,7 +120,8 @@
         if (!u.ok || !u.pack) return;
         var g = (u.pack.content || []).filter(function (x) { return String(x.gameId) === k.dataset.gid; })[0];
         odemkniDoporuceni(g); odemkniGoly(g);   // debata-v1.6 (Lukáš 27. 12.: stránky po registraci): předplatitel vidí místo zámku rovnou doporučení
-        if (g && g.debata && g.debata.length) { cela(g.debata); if (window.bangerDebata) window.bangerDebata(k); }   // debata-v1.5: celá debata se taky „napíše“ živě
+        if (g && g.debata && g.debata.length) { cela(g.debata); if (window.bangerDebata) window.bangerDebata(k); }
+        else { k.querySelectorAll('.db-z').forEach(function (z2) { z2.style.setProperty('display', 'none', 'important'); }); var vp2 = k.querySelector('.db-v .db-t p'); if (vp2) vp2.textContent = 'Celou debatu přidáme, až budou jistí brankáři.'; }   // debata-v2.4: bez zámku, když debata ještě není   // debata-v1.5: celá debata se taky „napíše“ živě
         // debata-v1.8 (29. 12.): VIP zrušeno – AI průvodce Kouč se zatím nenabízí
       });
     });

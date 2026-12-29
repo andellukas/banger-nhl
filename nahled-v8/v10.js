@@ -45,7 +45,7 @@
     var vidim = 0;
     while (vidim < radky.length && radky[vidim].getBoundingClientRect().bottom + TL <= dno) vidim++;
     vidim = Math.max(vidim, 4); if (vidim >= radky.length - 1) return;
-    radky.slice(vidim).forEach(function (r) { r.style.display = 'none'; schovane.push(r); });
+    radky.slice(vidim).forEach(function (r) { r.style.setProperty('display', 'none', 'important'); schovane.push(r); });
     tl = document.createElement('button'); tl.type = 'button'; tl.className = 'v10-dalsi odk';
     var n = radky.length - vidim;
     var co = karta.querySelector(':scope > a.rz') ? 'zápasů' : 'řádků';
