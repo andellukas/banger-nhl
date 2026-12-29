@@ -31,7 +31,7 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
 .m{position:relative}
 .m a.z::after{content:"";position:absolute;inset:0;border-radius:inherit}
 .m .x,.m .lock,.m .goly{position:relative;z-index:1}
-.m.cil{border-color:var(--gold);box-shadow:0 0 0 2px rgba(245,184,61,.25)}
+.m.cil{border-color:var(--gold);box-shadow:0 0 0 2px rgba(50,209,122,.25)}
 button.lock{width:100%;text-align:left;color:var(--text);font-size:14px}
 .hero button.lock{margin-top:14px}
 .goly{grid-column:1 / -1;display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:10px;padding:10px 12px;border-radius:12px;background:var(--card2);border:1px solid var(--line2);font-size:14px;color:var(--sub)}
@@ -137,7 +137,7 @@ button.lock .go{margin-left:auto;color:var(--gold);font-weight:600;white-space:n
 .ucet-info .row:first-child{border-top:0}
 .plan .btn-gold.maly{grid-column:2;grid-row:1 / span 3;align-self:center;min-height:44px;padding:0 18px;font-size:15px;display:inline-flex}
 /* app-v0.23: hlídání brankářů */
-.hlidat{display:flex;align-items:center;gap:8px;width:100%;min-height:44px;margin-top:10px;padding:0 14px;border:1px solid var(--line2,#2a3a52);border-radius:10px;background:none;color:var(--ice,#8fd9f0);font:inherit;font-size:15px;font-weight:600;text-align:left;cursor:pointer}
+.hlidat{display:flex;align-items:center;gap:8px;width:100%;min-height:44px;margin-top:10px;padding:0 14px;border:1px solid var(--line2,#2a3a52);border-radius:10px;background:none;color:var(--ice,#32d17a);font:inherit;font-size:15px;font-weight:600;text-align:left;cursor:pointer}
 .hlidat::before{content:"";width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 1.5a4 4 0 0 0-4 4v2.8L2.7 10.6c-.3.5 0 1.1.6 1.1h9.4c.6 0 .9-.6.6-1.1L12 8.3V5.5a4 4 0 0 0-4-4zM6.3 12.8a1.8 1.8 0 0 0 3.4 0z'../%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 1.5a4 4 0 0 0-4 4v2.8L2.7 10.6c-.3.5 0 1.1.6 1.1h9.4c.6 0 .9-.6.6-1.1L12 8.3V5.5a4 4 0 0 0-4-4zM6.3 12.8a1.8 1.8 0 0 0 3.4 0z'../%3E%3C/svg%3E") center/contain no-repeat}
 .hlidat.on{border-color:#63d59766;color:#63d597}
 .m>.lock,.m>.hlidat,.m>.goly{grid-column:1 / -1;min-width:0}   /* app-v0.23: zámek a hlídání přes celou šířku karty (dřív přetékalo do strany) */
@@ -196,7 +196,7 @@ button.lock .go{margin-left:auto;color:var(--gold);font-weight:600;white-space:n
 .plan .c{font-size:24px;font-weight:700;color:var(--text);letter-spacing:-.01em;line-height:1.15}
 .plan .c small{font-size:14px;font-weight:600;color:var(--sub);letter-spacing:0}
 .plan .ukotv{grid-column:1;font-size:13px;color:var(--green);font-weight:600}
-.plan.doporuc{background:radial-gradient(120% 140% at 100% 0%,#3a2d0f80 0%,transparent 60%),var(--panel);border-color:#d6b25399;box-shadow:inset 0 1px 1px #ffe7a050,0 0 20px #d6b25322,0 10px 28px #0007}
+.plan.doporuc{background:radial-gradient(120% 140% at 100% 0%,#3a2d0f80 0%,transparent 60%),var(--panel);border-color:#32d17a99;box-shadow:inset 0 1px 1px #ffe7a050,0 0 20px #32d17a22,0 10px 28px #0007}
 .plan .btn-line,.plan .btn-gold{grid-row:1 / span 4}
 /* app-v0.49: přepínač dnů jako skleněný segment (dřív bílý blok) */
 .dny-prepinac{border-radius:14px;background:#0a1826cc;border:1px solid #5f93aa55;box-shadow:inset 0 1px 0 #ffffff10,0 10px 24px -12px #000b}
@@ -276,7 +276,7 @@ main *{animation:none!important}
 .hero,.souhrn,.skup,.list,.faq,.answer,.udaje,.vcera.jen-mob,.vcera.tiket,.pruh-tip,.plan,.sbal,.offer,.tbl,.fakta>div,.stav-tymu,.hrac-h,.clv,.f-odkazy,.stat5>div{
   background:var(--surf)!important;border:1px solid var(--line)!important;box-shadow:none!important;border-radius:var(--rad)}
 .hero.s-tipem,.pruh-tip{border-color:#2f8f5c99!important}
-.offer,.plan.doporuc{border-color:#d6b25366!important}
+.offer,.plan.doporuc{border-color:#32d17a66!important}
 .list>.m{background:transparent!important}
 .list>.m.s-tipem{background:transparent!important;box-shadow:inset 3px 0 0 var(--tip)!important}
 .list>.m:hover{background:#ffffff06!important}
@@ -317,8 +317,8 @@ h1,h2,h3,.lead-h,.hero .hl,.sec-h h2,.offer h2,.fakta b,.souhrn .velke b,.r .v b
 .f-logo{background:none!important;-webkit-text-fill-color:var(--text);color:var(--text)}
 
 /* 5) tlačítka: pilulky, jedna hlavní akce */
-.btn-app{background:transparent!important;border:1px solid #d6b25399!important;color:var(--gold)!important;box-shadow:none!important;border-radius:999px!important;font-weight:600!important;min-height:40px}
-.btn-app:hover{background:#d6b2531a!important}
+.btn-app{background:transparent!important;border:1px solid #32d17a99!important;color:var(--gold)!important;box-shadow:none!important;border-radius:999px!important;font-weight:600!important;min-height:40px}
+.btn-app:hover{background:#32d17a1a!important}
 .hero>.lnk,.hero.s-tipem>.lnk{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line2)!important;background:transparent!important;color:var(--text)!important;font-weight:600;text-decoration:none}
 .hero.s-tipem>.lnk{border-color:#3fe08a66!important;color:var(--tip)!important}
 .dny-prepinac button[aria-selected=true]{background:var(--surf2)!important;box-shadow:inset 0 0 0 1px var(--line2)!important}
@@ -657,7 +657,7 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom))!important}
 /* app-v1.33: kdy vsadit */
 .kdy8 .vsad{color:var(--mute);font-weight:600}.kdy8 .vsad.hned{color:var(--green);font-weight:700}
 .kdy8 > span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
-.rz8 .st .zive{color:var(--text)}.rz8 .st small.zive{color:var(--ice,#7cc4ff);font-weight:600}
+.rz8 .st .zive{color:var(--text)}.rz8 .st small.zive{color:var(--ice,#32d17a);font-weight:600}
 .hk8-p .hk-r2{display:block}
 .hk8-p .hk-r1{display:block;text-wrap:balance}
 /* app-v1.38 (4a-25): řádky „Statistiky NHL“ pod Výsledky */
@@ -937,14 +937,14 @@ body #v-vysledky .vys-web>span{font-size:15px!important;font-weight:600!importan
 
 /* ===== app-v2.27 barvy (Lukáš 26. 12. 19:11) – jen barvy, stíny, světlo; žádný rozměr se nemění ===== */
 html,body{background:#07080b}
-body{background:radial-gradient(1000px 460px at 50% -160px,rgba(124,212,242,.075),transparent 70%) no-repeat,#07080b}
+body{background:radial-gradient(1000px 460px at 50% -160px,rgba(50,209,122,.075),transparent 70%) no-repeat,#07080b}
 #hero section.hero.s-tipem,#hero section.hero{background:radial-gradient(120% 90% at 50% -30%,rgba(50,209,122,.13),transparent 60%),linear-gradient(180deg,#1a1e24,#14171c)!important;
   box-shadow:inset 0 1px 0 rgba(255,255,255,.08),inset 0 0 0 1px rgba(50,209,122,.16),0 24px 48px -20px rgba(0,0,0,.95),0 0 60px -30px rgba(50,209,122,.35)!important}
-.btn-gold{background:linear-gradient(180deg,#f6d27a,#ebbd4c)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -1px 0 rgba(0,0,0,.12),0 8px 22px -10px rgba(242,199,94,.7)!important}
+.btn-gold{background:linear-gradient(180deg,#32d17a,#2bbf6d)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -1px 0 rgba(0,0,0,.12),0 8px 22px -10px rgba(50,209,122,.7)!important}
 svg.e.zk{filter:saturate(.62) brightness(1.06)!important}
 .dny-prepinac{box-shadow:inset 0 0 0 1px rgba(255,255,255,.05)}
 .tabbar{background:rgba(9,10,13,.98)!important;backdrop-filter:saturate(1.4) blur(18px);-webkit-backdrop-filter:saturate(1.4) blur(18px);box-shadow:0 -1px 0 rgba(255,255,255,.06)}
-.tabbar a.on svg{filter:drop-shadow(0 0 8px rgba(124,212,242,.5))}
+.tabbar a.on svg{filter:drop-shadow(0 0 8px rgba(50,209,122,.5))}
 .tile{box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 12px 32px -16px rgba(0,0,0,.9)}
 
 /* ===== app-v2.28 zóny (Lukáš 27. 12. 7:42, Petr: chaos při scrollu, monotónní) – stejně jako web v8-19.0:
@@ -952,10 +952,10 @@ svg.e.zk{filter:saturate(.62) brightness(1.06)!important}
 html{overflow-x:clip}
 main{--zc:#7cd4f2}
 #v-vysledky{--zc:#32d17a}
-#v-ucet{--zc:#f2c75e}
+#v-ucet{--zc:#32d17a}
 .z-tipy{--zc:#7cd4f2;--zb:transparent;--zln:transparent}
 .z-vysl{--zc:#32d17a;--zb:rgba(50,209,122,.075);--zln:rgba(50,209,122,.22)}
-.z-prodej{--zc:#f2c75e;--zb:rgba(242,199,94,.075);--zln:rgba(242,199,94,.24)}
+.z-prodej{--zc:#32d17a;--zb:rgba(50,209,122,.075);--zln:rgba(50,209,122,.24)}
 .sec-h h2{position:relative}
 .sec-h h2::before{content:"";position:absolute;left:-10px;top:50%;margin-top:-8px;height:16px;width:3px;border-radius:3px;background:var(--zc,#7cd4f2)}
 .sec-h .meta,.sec-h > span{color:color-mix(in srgb,var(--zc,#7cd4f2) 55%,#7d8591)}
@@ -966,15 +966,15 @@ section.sec.vc-sec.z-vysl::before{display:none}
 /* app-v2.29 (Lukáš 27. 12. 8:33: ostatní obrazovky jako by se na ně zapomnělo): Výsledky – hlavní karty se zeleným světlem, Účet – karta se zlatým */
 #v-vysledky .hk8{background:radial-gradient(120% 90% at 50% -30%,rgba(50,209,122,.12),transparent 60%),linear-gradient(180deg,#1a1e24,#14171c)!important;
   box-shadow:inset 0 1px 0 rgba(255,255,255,.07),inset 0 0 0 1px rgba(50,209,122,.15),0 20px 44px -20px rgba(0,0,0,.95)!important}
-#v-ucet .tile.form{background:radial-gradient(120% 90% at 50% -30%,rgba(242,199,94,.11),transparent 60%),linear-gradient(180deg,#1a1e24,#14171c)!important;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.07),inset 0 0 0 1px rgba(242,199,94,.16),0 20px 44px -20px rgba(0,0,0,.95)!important}
+#v-ucet .tile.form{background:radial-gradient(120% 90% at 50% -30%,rgba(50,209,122,.11),transparent 60%),linear-gradient(180deg,#1a1e24,#14171c)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.07),inset 0 0 0 1px rgba(50,209,122,.16),0 20px 44px -20px rgba(0,0,0,.95)!important}
 .sek-h h2{position:relative}
 .sek-h h2::before{content:"";position:absolute;left:-10px;top:50%;margin-top:-8px;height:16px;width:3px;border-radius:3px;background:#868b92}
 /* app-v2.30 (Lukáš 27. 12.: obrazovky po přihlášení): členství VIP jako zlatá karta, tlačítka do Telegramu přes celou šířku */
 #prihlasen #vipBlok{display:flex;flex-direction:column;gap:10px;padding:16px!important;margin:0 0 12px!important;border-radius:16px!important;border:0!important;
-  background:radial-gradient(120% 90% at 50% -30%,rgba(242,199,94,.13),transparent 60%),linear-gradient(180deg,#1a1e24,#14171c)!important;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.07),inset 0 0 0 1px rgba(242,199,94,.18),0 16px 36px -18px rgba(0,0,0,.9)}
-#prihlasen #vipBlok > b{color:#f2c75e;font-size:15px}
+  background:radial-gradient(120% 90% at 50% -30%,rgba(50,209,122,.13),transparent 60%),linear-gradient(180deg,#1a1e24,#14171c)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.07),inset 0 0 0 1px rgba(50,209,122,.18),0 16px 36px -18px rgba(0,0,0,.9)}
+#prihlasen #vipBlok > b{color:#32d17a;font-size:15px}
 #vipBlok > button{width:100%;min-height:44px}
 
 /* app-v2.35: stránka webu ve vrstvě aplikace (detail zápasu, Proč, tabulka) */
@@ -989,3 +989,37 @@ html.webv-on,html.webv-on body{overflow:hidden}
 /* app-v2.37 (posudek bod 11): při načítání místo prázdné karty text, co se děje */
 .hero-sk{display:flex;align-items:center;justify-content:center}
 .hero-sk-t{color:var(--s,#a1a6ad);font-size:15px;text-align:center;padding:0 20px}
+
+/* ===== app-v3.0 (v9, Lukáš 29. 12.: „aplikace se udělá stejná jako stránky“) – stejný systém jako web v9 =====
+   jedna hlavní barva (zelená), bílá/šedé, červená jen prohra; bez barev týmů, září a přechodů; seznamy = jedna karta s linkami. */
+:root{--bg:#0a0b0d;--raise:#15181c;--card:#15181c;--card2:#1e2227;--line:rgba(255,255,255,.06);--line2:rgba(255,255,255,.1);--ice:#32d17a;--gold:#32d17a;--green:#32d17a;--text:#f5f6f7;--sub:#a3a8ae;--mute:#7d838a}
+html,body{background:#0a0b0d!important;background-image:none!important}
+*{text-shadow:none!important}
+#hero section.hero,#hero section.hero.s-tipem,#v-vysledky .hk8,#v-ucet .tile.form,#v-ucet .tile,.tile,.plan,.plan.doporuc,.gar-box{background:#15181c!important;background-image:none!important;box-shadow:none!important;border:0!important;border-radius:16px!important}
+.plan.doporuc{box-shadow:inset 0 0 0 1.5px rgba(50,209,122,.55)!important}
+.btn-gold,a.btn-gold,button.btn-gold{background:#32d17a!important;background-image:none!important;box-shadow:none!important;color:#062612!important;border:0!important;border-radius:14px!important;font-weight:700}
+.btn-gold:active{transform:scale(.98)}
+.btn-line{background:#1e2227!important;border:0!important;box-shadow:none!important;border-radius:14px!important;color:#f5f6f7!important}
+main span[style*="color:#"],main b[style*="color:#"],main i[style*="color:#"],#dny span[style*="color:#"]{color:#f5f6f7!important}
+svg.znak text,svg.e text,svg.zk text{fill:#f5f6f7!important}
+.znak,.e.zk{filter:none!important}
+.sec-h h2::before,.sec-h::before,h2::before{display:none!important}
+.sec-h span,.sec-h small{color:#7d838a!important}
+.dny-prepinac button[aria-selected=true],.tabs2 button.on{background:#1e2227!important;box-shadow:none!important;color:#f5f6f7!important}
+.dny-prepinac,.tabs2{background:rgba(0,0,0,.3)!important;border:0!important}
+#dny .list{background:#15181c!important;border-radius:16px;overflow:hidden}
+#dny .list>.m,#dny .list>.m.m8{background:transparent!important;border:0!important;box-shadow:none!important;padding-left:16px!important;padding-right:16px!important}
+#dny .list>.m.m8+.m.m8,#dny .list>.m+.m{background:none!important;border-top:1px solid rgba(255,255,255,.06)!important}
+#dny .list>.m.tip,#dny .list>.m:has(.tp){background:rgba(50,209,122,.07)!important}
+#dny .list>.m::before,#dny .list>.m::after{display:none!important}
+.tabbar{background:#0a0b0d!important;border-top:1px solid rgba(255,255,255,.06)!important}
+.tabbar a.on{color:#32d17a!important}
+.menu a.on{border-bottom-color:#32d17a!important}
+html body #dny#dny .sec .list.list{background:#15181c!important;border-radius:16px!important;overflow:hidden}
+html body #dny#dny .sec .list.list > .m{background:transparent!important;border:0!important;box-shadow:none!important;margin:0!important;border-radius:0!important}
+html body #dny#dny .sec .list.list > .m + .m{border-top:1px solid rgba(255,255,255,.06)!important;background-image:none!important}
+html body #dny#dny .sec .list.list > .m .rz8{padding-left:16px!important;padding-right:16px!important}
+html body #dny#dny .sec .list.list > .m:has(.tp){background:rgba(50,209,122,.07)!important}
+html body .rz8::after,html body .rz8::before,html body .m8::before,html body .m8::after{display:none!important}
+.rz8 span[style*="color"],.duel span[style*="color"],#hero span[style*="color"],main [style*="color: rgb"],main [style*="color:rgb"]{color:#f5f6f7!important}
+.ef svg text,.ef.zk svg text{fill:#f5f6f7!important}

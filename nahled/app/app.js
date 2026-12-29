@@ -4,7 +4,7 @@
 // Data: /data/dnes.json (generátor), účet a kredity: /api/*.php (server-v0.3).
 // Všechna data se vkládají přes textContent, nikdy jako HTML.
 'use strict';
-const VERZE = 'app-v2.38';   // app-v2.26: tlačítko Vstoupit do klubu VIP
+const VERZE = 'app-v3.0';   // app-v2.26: tlačítko Vstoupit do klubu VIP
 //   // app-v2.25: zamčené tipy kromě Tipu dne, hlídání brankářů jen v předplatném
 //   // app-v2.24: nabídka Celý BANGER za 149 Kč místo jen Kdo dá gól (Lukáš 25. 12. 20:30)
 // app-v2.23: góly proti čáře sázkovky
@@ -146,6 +146,7 @@ function kdyAkt(iso) {
 // 1) první obrazovka končí přesně nad spodní lištou, žádný useknutý řádek
 const AKUZ = { Carolina: 'Carolinu', Florida: 'Floridu', Minnesota: 'Minnesotu', Ottawa: 'Ottawu', Philadelphia: 'Philadelphii', 'Tampa Bay': 'Tampu Bay' };   // app-v1.00 kritik 7: 4. pád
 function dorovnejObrazovku() {
+  if (document.documentElement.classList.contains('v9')) return;   // app-v3.0: přirozené mezery jako web v9
   if (window.BANGER_P2) { if (window.BANGER_P2_FIT) window.BANGER_P2_FIT(); return; }   // app-v1.67: dorovnává plocha2.js (stejně jako web)
   // app-v0.93 (Lukáš 12. 12. 10:59, fotka „špatná práce s místem“): volné místo se nedává do děr ani do nafouknutého boxu.
   // 1) mezery stažené na 16 px, 2) pod Tipem dne se ukáže tolik celých věcí, kolik se vejde (přepínač dnů, nadpis dne, řádky zápasů),
@@ -964,6 +965,7 @@ function statOdkazy() {
 // app-v0.95 (kritik): první obrazovka Výsledků končí celou kartou – když další karta useknutá lištou, první karta se protáhne
 // (půlka dovnitř, půlka pod ni) tak, aby nadpis i useknutá karta odjely pod lištu; nejvýš o 140 px, jinak se nechá být
 function dorovnejVysledky() {
+  if (document.documentElement.classList.contains('v9')) return;   // app-v3.0: přirozené mezery jako web v9
   if (window.BANGER_P2) { if (window.BANGER_P2_FIT) window.BANGER_P2_FIT(); return; }   // app-v1.67
   const box = [...document.querySelectorAll('#vys-obsah .vys-panel')].find((p) => !p.hidden) || document.querySelector('#vys-obsah');   // app-v1.01: aktivní panel
   if (!box) return;

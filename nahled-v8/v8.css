@@ -1369,3 +1369,5 @@ main > .karta.blok:has(.kurz),main > .karta.blok:has(h3),.karta.plan-h,.karta.pl
 .v9 main .karta > .rz + .rz::before,.v9 main .karta > .vr + .vr::before,.v9 main .karta > .tl-r + .tl-r::before,.v9 main .karta > .bz + .bz::before,.v9 main .karta > .ra + .ra::before,.v9 main .karta > .ot + .ot::before,.v9 main .karta > .ot::before,.v9 main .karta > .odk + .odk::before{display:none!important}
 .v9 .vr-t .tz.dup,.v9 i.dup{display:none!important}
 .v9 #ucOdhlasit{color:#ff6166;justify-content:center}.v9 #ucOdhlasit .chev{display:none}
+/* v9-0.8 (kritik v9, 7. kolo) */
+@media (min-width:720px){.v9 main > .tit + .plan,.v9 main > .tit ~ .plan{margin-top:24px!important}}
