@@ -4,7 +4,7 @@
 // Data: /data/dnes.json (generátor), účet a kredity: /api/*.php (server-v0.3).
 // Všechna data se vkládají přes textContent, nikdy jako HTML.
 'use strict';
-const VERZE = 'app-v2.26';   // app-v2.26: tlačítko Vstoupit do klubu VIP
+const VERZE = 'app-v2.38';   // app-v2.26: tlačítko Vstoupit do klubu VIP
 //   // app-v2.25: zamčené tipy kromě Tipu dne, hlídání brankářů jen v předplatném
 //   // app-v2.24: nabídka Celý BANGER za 149 Kč místo jen Kdo dá gól (Lukáš 25. 12. 20:30)
 // app-v2.23: góly proti čáře sázkovky
@@ -656,18 +656,20 @@ function zkusKoupit() {
   try { sessionStorage.removeItem('koupit'); } catch (e) { }
   if (st.produkty.some((p) => p.product === k)) zaplat(k);
 }
-function vipBlok() {
+function vipBlok() {   // app-v2.38 (Lukáš + Petr 29. 12.): VIP zrušeno – Telegram je v předplatném 149 Kč i ve zkušebních 3 dnech
   const stary = $('#vipBlok'); if (stary) stary.remove();
-  if (!st.ja || !st.ja.vip) return;
+  document.querySelectorAll('.jen-pred').forEach((a) => { a.hidden = !(st.ja && (st.ja.premium || st.ja.telegram)); });   // Bankroll v menu jen s předplatným
+  if (!st.ja || !st.ja.telegram) return;
   const d = el('div', 'gar-box'); d.id = 'vipBlok';
-  d.appendChild(el('b', '', 'BANGER VIP do ' + new Date(st.ja.vip_until.replace(' ', 'T')).toLocaleDateString('cs-CZ')));
-  const b = el('button', 'btn-line', st.ja.vip_telegram ? 'Otevřít VIP kanál' : 'Vstoupit do VIP kanálu'); b.type = 'button';
-  b.addEventListener('click', async () => { const r = await api('vip-pozvanka.php', {}); if (r.ok && r.url) location.href = r.url; else b.textContent = 'Zkus to prosím za chvíli'; });
+  d.appendChild(el('b', '', 'Telegram v předplatném'));
+  d.appendChild(el('p', 'pozn', 'Tipy ti přijdou samy po potvrzení brankářů. V klubu je probereš s ostatními a s naším analytikem.'));
+  const b = el('button', 'btn-line', 'Kanál s tipy'); b.type = 'button';
+  b.addEventListener('click', async () => { const r = await api('vip-pozvanka.php', {}); if (r.ok && r.url) location.href = r.url; else b.textContent = 'Zkus to za chvíli'; });
   d.appendChild(b);
-  // app-v2.26: druhý Telegram – klub (skupina 100 členů, Klub proti robotům); tlačítko jen když server klub nabízí
-  const k = el('button', 'btn-line', 'Vstoupit do klubu VIP'); k.type = 'button'; k.hidden = true;
+  const k = el('button', 'btn-line', 'Klub sázkařů'); k.type = 'button'; k.hidden = true;
   api('vip-pozvanka.php', {}).then((r) => { if (r && r.ok && r.klub_url) { k.hidden = false; k.onclick = () => { location.href = r.klub_url; }; } });
-  d.appendChild(k); $('#prihlasen').prepend(d);
+  d.appendChild(k);
+  $('#prihlasen').prepend(d);
 }
 
 function nastavNabidku() {
@@ -675,7 +677,7 @@ function nastavNabidku() {
   $('#nabidka-s').hidden = !!(st.ja && st.ja.premium);   // app-v1.29: i s nadpisem
   if (!st.ja) {
     btn.textContent = 'Vyzkoušet zdarma';
-    pozn.textContent = `${vecery(st.uvitaci)} zdarma, bez karty.`;   // app-v1.15: v aplikaci bez ceny (platí se jen na webu – Lukáš 12. 12.)
+    pozn.textContent = '3 dny zdarma, bez karty.';   // app-v2.38: zkušební doba jsou 3 dny (server-v0.32)   // app-v1.15: v aplikaci bez ceny (platí se jen na webu – Lukáš 12. 12.)
   } else {
     btn.textContent = 'Odemknout Premium';
     pozn.textContent = 'Střelci a góly každý den.';   // app-v1.15: bez ceny
@@ -726,7 +728,7 @@ function zaplat(produkt) {
   $('#nakupPozn').textContent = p.monthly ? (p.zakladatel ? 'Cena pro první předplatitele – zůstane ti navždy. ' : '') + 'Obnovuje se každý měsíc. Zrušíš kdykoli v Účtu jedním klepnutím, další platba se pak už nestrhne.'
     : p.plan === 'sezona' ? `Jednorázová platba, nic se neobnovuje. Vychází zhruba na ${Math.round(p.price_czk / 8).toLocaleString('cs-CZ')} Kč měsíčně.`
     : 'Jednorázová platba, nic se neobnovuje.';
-  $('#hnedText').textContent = p.plan === 'vip' ? 'Chci VIP hned po zaplacení. Když do 14 dnů odstoupím, vrátíte mi poměrnou část.' : prem ? 'Chci Premium hned po zaplacení. Když do 14 dnů odstoupím, vrátíte mi poměrnou část.'
+  $('#hnedText').textContent = prem ? 'Chci Premium hned po zaplacení. Když do 14 dnů odstoupím, vrátíte mi poměrnou část.'
     : 'Chci tipy hned po zaplacení a beru na vědomí, že tím ztrácím právo odstoupit do 14 dnů.';
   $('#hnedSouhlas').checked = false; $('#nakupPlatit').disabled = true;
   $('#nakupPlatit').textContent = `Zaplatit ${p.price_czk.toLocaleString('cs-CZ')} Kč`;

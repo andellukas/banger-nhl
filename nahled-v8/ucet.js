@@ -1,4 +1,4 @@
-// BANGER účet na webu – ucet-v1.2 (v8-24.0, Lukáš 27. 12. 19:13: „buď jsem v aplikaci, nebo na stránkách“).
+// BANGER účet na webu – ucet-v1.3 (v8-24.0, Lukáš 27. 12. 19:13: „buď jsem v aplikaci, nebo na stránkách“).
 // Registrace, přihlášení, předplatné a nákup přímo na webu, bez skoku do aplikace. Stejné API jako aplikace.
 // Adresy se skládají za běhu (lomítka v textu přepisuje převod odkazů při stavbě náhledu).
 (function () {
@@ -41,11 +41,11 @@
     $('#ucEmail').textContent = ja.email;
     $('#ucPrem').textContent = ja.premium ? 'aktivní do ' + datum(ja.premium_until) : 'ne';
     $('#ucPrem').className = ja.premium ? 'ok' : '';
-    $('#ucVipR').hidden = !ja.vip; if (ja.vip) $('#ucVip').textContent = 'do ' + datum(ja.vip_until);
+    $('#ucVipR').hidden = !ja.telegram;   // ucet-v1.3: Telegram je v předplatném (VIP zrušeno)
     $('#ucTipEmail').checked = !!ja.tip_dne_email;
     $('#ucZrusit').hidden = !(ja.premium && new Date(String(ja.premium_until).replace(' ', 'T')) - Date.now() > 4 * 864e5);   // zkušební 3 dny nejsou předplatné
     var box = $('#ucPlany'); box.textContent = '';
-    st.produkty.filter(function (p) { return p.premium_days > 0 || p.plan === 'vip' || p.monthly; }).forEach(function (p) {
+    st.produkty.filter(function (p) { return (p.premium_days > 0 || p.monthly) && p.plan !== 'vip'; }).forEach(function (p) {
       var r = document.createElement('div'); r.className = 'uc-plan' + (p.plan === 'vip' ? ' vip' : '');
       var t = document.createElement('span'); t.className = 'uc-pt';
       var b = document.createElement('b'); b.textContent = p.title; t.appendChild(b);
@@ -56,7 +56,7 @@
       r.appendChild(t); r.appendChild(k); box.appendChild(r);
     });
     $('#ucPlatInfo').textContent = st.platby ? 'Platba kartou, Apple Pay, Google Pay nebo převodem přes GoPay.' : 'Placení zapneme brzy. Do té doby máš 3 dny zdarma.';
-    if (ja.vip) api('vip-pozvanka.php', {}).then(function (r) {
+    if (ja.telegram) api('vip-pozvanka.php', {}).then(function (r) {
       if (r && r.url) { $('#ucVipK').hidden = false; $('#ucVipK').href = r.url; }
       if (r && r.klub_url) { $('#ucVipKlub').hidden = false; $('#ucVipKlub').href = r.klub_url; }
     });

@@ -1069,3 +1069,35 @@ main > .karta.blok:has(.kurz),main > .karta.blok:has(h3),.karta.plan-h,.karta.pl
 @media (min-width:720px){.deb-pas{margin-left:0;margin-right:0;padding-left:0;padding-right:0}}
 .uc-zpet{font-size:14px;color:var(--t);font-weight:600}.uc-zpet[hidden]{display:none!important}
 :root{--m:#8f97a3}   /* v8-27.0 (posudek bod 1): drobné šedé texty světlejší – lepší čitelnost na tmavém */
+/* ===== v8-28.0 Bankroll (bankroll-v1.0) – kalkulačka nahoře, dnešní tipy s částkou, pravidla ===== */
+.br-k{display:flex;flex-direction:column;gap:12px}
+.br-in{display:flex;align-items:baseline;gap:8px;padding:6px 14px;border-radius:14px;background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
+.br-in:focus-within{box-shadow:inset 0 0 0 1.5px #7cc4ff}
+.br-in input{flex:1;min-width:0;min-height:52px;border:0;background:none;color:var(--t);font-family:inherit;font-size:32px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-.02em;outline:none;padding:0}
+.br-kc{font-size:17px;font-weight:600;color:var(--s)}
+.br-chips{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.br-chip{min-height:44px;border:0;border-radius:10px;background:rgba(255,255,255,.05);color:var(--s);font-family:inherit;font-size:14px;font-weight:600;font-variant-numeric:tabular-nums;cursor:pointer}
+.br-chip:active{background:rgba(255,255,255,.1)}
+.br-k .seg,.sek .br-rz{grid-template-columns:repeat(3,1fr);margin:0}
+.br-k .br-rz{grid-template-columns:1fr 1fr}
+.seg button.on{background:var(--k2);color:var(--t);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.br-vys{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding-top:12px;border-top:1px solid var(--ln)}
+.br-vys span{font-size:15px;color:var(--s)}
+.br-vys b{font-size:30px;font-weight:800;letter-spacing:-.02em;color:var(--ok,#3ddc84)}
+.br-p{margin-top:-6px;font-size:13px;color:var(--m);text-align:right}
+.br-r{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px;padding:8px 0;border-bottom:1px solid var(--ln);color:inherit;text-decoration:none}
+.br-r:last-child{border-bottom:0}
+.br-l b{display:block;font-size:15px;font-weight:700;color:var(--t)}
+.br-l small{display:block;margin-top:2px;font-size:13px;color:var(--m)}
+.br-c{flex:none;font-size:17px;font-weight:700;color:var(--t)}
+.br-r.zam .br-l b{color:var(--s)}
+.br-nic{padding:14px 0;color:var(--s);font-size:14px}
+.br-zamek{display:flex;flex-direction:column;gap:10px;margin-top:12px;padding:14px 16px;border-radius:14px;background:var(--k);box-shadow:inset 0 0 0 1px rgba(242,199,94,.32)}
+.br-zamek[hidden],#brHist[hidden],#brSoucet[hidden]{display:none!important}
+.br-zamek p{font-size:14px;color:var(--s)}
+.br-pv{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--ln)}
+.br-pv:last-child{border-bottom:0}
+.br-pv > b{flex:none;display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:8px;background:rgba(124,196,255,.12);color:#7cc4ff;font-size:13px;font-weight:700}
+.br-pv p{font-size:14.5px;line-height:1.45;color:var(--s)}.br-pv p b{color:var(--t)}
+#brHistV{font-size:26px;font-weight:800}#brHistV.ok{color:var(--ok,#3ddc84)}#brHistV.ko{color:#ff7b7b}
+.br-dnes{padding:10px 12px;border-radius:10px;background:rgba(61,220,132,.08);color:var(--t);font-size:14px}.br-dnes[hidden]{display:none!important}

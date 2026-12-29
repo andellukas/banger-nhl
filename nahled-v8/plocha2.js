@@ -1,4 +1,4 @@
-// BANGER plocha2 v8-25.0 (předplatitel bez prodejních bloků) / v8-24.0 (stránka uvnitř aplikace bez hlavičky webu) / v8-23.0 (dlaždice metodiky s nadpisem jeden celek) / v8-21.0 (Výsledky: graf menší, Vyzkoušej celé na první obrazovce; graf roste nejvýš na 120 px) / v8-19.4 (volné místo dostane graf na první obrazovce) / v8-19.3 (bez odebírání výplně při posunu a bez přepočtu při schování lišty prohlížeče) / v8-15.3 (appka: doplnění i do jednoho obalu, uvnitř okrajů) / v8-15.2 (patička celá nebo pod okrajem, doplnění i před patičku) / v8-15.1 (kritik: sloučit s Co dál, žádný osamělý řádek, nenafukovat kartu) / v8-15.0 (Lukáš 24. 12. 0:33: „žádné obří mezery, místo vyplnit něčím užitečným“) – volné místo na první obrazovce
+// BANGER plocha2 v8-28.0 (data-p2-bez-dopln, Bankroll v menu) / v8-25.0 (předplatitel bez prodejních bloků) / v8-24.0 (stránka uvnitř aplikace bez hlavičky webu) / v8-23.0 (dlaždice metodiky s nadpisem jeden celek) / v8-21.0 (Výsledky: graf menší, Vyzkoušej celé na první obrazovce; graf roste nejvýš na 120 px) / v8-19.4 (volné místo dostane graf na první obrazovce) / v8-19.3 (bez odebírání výplně při posunu a bez přepočtu při schování lišty prohlížeče) / v8-15.3 (appka: doplnění i do jednoho obalu, uvnitř okrajů) / v8-15.2 (patička celá nebo pod okrajem, doplnění i před patičku) / v8-15.1 (kritik: sloučit s Co dál, žádný osamělý řádek, nenafukovat kartu) / v8-15.0 (Lukáš 24. 12. 0:33: „žádné obří mezery, místo vyplnit něčím užitečným“) – volné místo na první obrazovce
 // nejdřív vyplní řádky „Další na BANGERu“ (šablona #p2-dopln, jen celé řádky, nic na aktuální stránku ani dvakrát), teprve zbytek jde do mezer.
 // v8-11.1 (dřív v8-8.1) / app-v1.67 – jednoplochová první obrazovka (Lukáš 15. 12. 18:17 a 16. 12. 14:51).
 // Na mobilu první obrazovka končí celým prvkem (řádkem nebo celou krabicí), nikdy useknutým, a bez díry.
@@ -57,6 +57,12 @@
       var sek = a.closest('section.sek, section.karta');
       if (sek && !sek.classList.contains('hk') && !sek.querySelector('.tip-k .zamek')) sek.style.display = 'none';
       else if (akce) akce.style.display = 'none';
+    });
+    // v8-28.0 (Lukáš 29. 12.): kdo zkouší nebo platí, má v menu Bankroll místo „Jak to funguje“ (to je v patičce)
+    document.querySelectorAll('.hl nav.zal a').forEach(function (a) {
+      if (!/jak-to-funguje\.html/.test(a.getAttribute('href') || '')) return;
+      a.setAttribute('href', (a.getAttribute('href') || '').replace('jak-to-funguje.html', 'bankroll.html')); a.textContent = 'Bankroll';
+      if (/bankroll\.html$/.test(location.pathname)) a.setAttribute('aria-current', 'page'); else if (/jak-to-funguje/.test(location.pathname)) a.removeAttribute('aria-current');
     });
     document.querySelectorAll('.hl .btn-s').forEach(function (b) { if (/app/.test(b.getAttribute('href') || '')) { b.textContent = 'Účet'; b.setAttribute('href', location.origin + S + 'ucet.html'); } });
   }
@@ -119,7 +125,7 @@
     // nadpis sekce nesmí zůstat dole sám
     var p = u.previousElementSibling, o = u;
     while (!p && o.parentElement && o.parentElement !== k && R(o.parentElement).top >= R(u).top - 2) { o = o.parentElement; p = o.previousElementSibling; }   // první řádek seznamu → nadpis nad seznamem
-    if (p && p.matches('.sek-h, .sec-h, h2, h3, .met-h') && R(p).top > (hero ? R(hero).bottom : 0)) return { top: R(p).top, bottom: R(u).bottom, el: p, cast: u };
+    if (p && p.matches('.sek-h, .sec-h, h2, h3, .met-h, .plan > .tip-k') && R(p).top > (hero ? R(hero).bottom : 0)) return { top: R(p).top, bottom: R(u).bottom, el: p, cast: u };
     return { top: R(u).top, bottom: R(u).bottom, el: u, cast: u };
   }
   function osamely(k, d, hero) {
@@ -170,6 +176,7 @@
   function dopln(k, d, D, hero) {
     var APKA = !!document.querySelector('nav.tabbar');   // v8-15.3: jen v appce (web beze změny)
     var tpl = document.getElementById('p2-dopln'); if (!tpl || !tpl.content || !tpl.content.firstElementChild) return false;
+    if (document.querySelector('[data-p2-bez-dopln]')) return false;   // v8-28.0: Bankroll – pod kalkulačku žádné cizí řádky
     var e = rez(k, d, D), j = null, top;
     if (!e) e = [].filter.call(k.querySelectorAll(ATOM), function (a) { var b = R(a); return vidi(a) && a !== hero && !a.contains(hero) && b.top < d - 0.5 && b.bottom > d + 0.5; })[0] || null;
     if (!e) j = osamely(k, d, hero);
@@ -232,7 +239,7 @@
       zpet(); puvM = new Map();
       if (innerWidth >= 720 || scrollY > 40) return;
       var k = koren(); if (!k) return;
-      var hero = [].filter.call(k.querySelectorAll('.hk, .hero, .tabule, .hk8'), vidi)[0] || null;
+      var hero = [].filter.call(k.querySelectorAll('.hk, .hero, .tabule, .hk8, .plan-h'), vidi)[0] || null;
       doplnSmaz(); [].forEach.call(document.querySelectorAll('.p2-maly'), function (x) { x.classList.remove('p2-maly'); });
       // v8-21.0 (Lukáš 27. 12. 13:09): Výsledky – graf se zmenší, aby se pod něj na první obrazovku vešlo celé „Vyzkoušej to 3 večery zdarma“
       { var gs = document.querySelector('section.gar-s'), gg = gs && gs.previousElementSibling && gs.previousElementSibling.querySelector('.zive .spark');

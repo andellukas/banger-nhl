@@ -1,6 +1,6 @@
 /* debata-v1.0 (Lukáš 21. 12. 2026): Debata k zápasu a AI průvodce na stránce zápasu.
    Bez přihlášení (a na náhledu bez serveru) zůstane jen Verdikt a zamčený řádek – stránka se nijak nemění.
-   Premium: celá debata z placené sady dne (api/unlock.php). VIP: navíc otázky AI průvodci (api/ai.php).
+   Předplatné 149 Kč a zkušební 3 dny: celá debata z placené sady dne (api/unlock.php). debata-v1.8: VIP a AI průvodce zrušeny.
    Všechno se vkládá přes textContent (žádné HTML z dat). */
 (function () {
   var k = document.querySelector('.deb-k'); if (!k) return;
@@ -92,7 +92,7 @@
         var g = (u.pack.content || []).filter(function (x) { return String(x.gameId) === k.dataset.gid; })[0];
         odemkniDoporuceni(g); odemkniGoly(g);   // debata-v1.6 (Lukáš 27. 12.: stránky po registraci): předplatitel vidí místo zámku rovnou doporučení
         if (g && g.debata && g.debata.length) { cela(g.debata); if (window.bangerDebata) window.bangerDebata(k); }   // debata-v1.5: celá debata se taky „napíše“ živě
-        pruvodce(!!ja.vip);
+        // debata-v1.8 (29. 12.): VIP zrušeno – AI průvodce Kouč se zatím nenabízí
       });
     });
   });
