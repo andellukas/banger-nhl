@@ -374,7 +374,7 @@
     if (!kus) {   // nadpis sekce celý, ale bez obsahu pod sebou – sekce sjede pod okraj
       [].forEach.call(document.querySelectorAll('main .sek'), function (sk) {
         var h = sk.querySelector('.sek-h'); if (!h || kus) return; var hb = h.getBoundingClientRect();
-        if (hb.top > vh - 44 && hb.bottom <= vh + 1) { var m0 = parseFloat(getComputedStyle(sk).marginTop) || 0; sk.style.marginTop = (m0 + vh - sk.getBoundingClientRect().top + 2) + 'px'; upr.push(sk); kus = 1; }
+        if (false) { var m0 = parseFloat(getComputedStyle(sk).marginTop) || 0; sk.style.marginTop = (m0 + vh - sk.getBoundingClientRect().top + 2) + 'px'; upr.push(sk); kus = 1; }
       });
       return;
     }
@@ -382,7 +382,10 @@
     var mt = parseFloat(getComputedStyle(sek).marginTop) || 0, pres = kus.b.bottom - vh + 2;
     var jeH = kus.e.classList.contains('sek-h');
     if (!jeH && pres <= 28 && mt - pres >= 12) { sek.style.marginTop = (mt - pres) + 'px'; upr.push(sek); return; }
-    if (jeH && vh - sek.getBoundingClientRect().top <= 44) { sek.style.marginTop = (mt + vh - sek.getBoundingClientRect().top + 2) + 'px'; upr.push(sek); }
+    if (false && jeH) { sek.style.marginTop = (mt + vh - sek.getBoundingClientRect().top + 2) + 'px'; upr.push(sek); }
   }
   addEventListener('load', function () { setTimeout(dorovnej, 60); }); addEventListener('resize', dorovnej); addEventListener('banger:panel', function () { setTimeout(dorovnej, 60); });
 })();
+
+// v9-0.7: na stránce Účtu je kolečko účtu aktivní
+(function () { if (/ucet\.html$/.test(location.pathname)) document.addEventListener('DOMContentLoaded', function () { var a = document.querySelector('.hl-ucet'); if (a) a.setAttribute('aria-current', 'page'); }); })();

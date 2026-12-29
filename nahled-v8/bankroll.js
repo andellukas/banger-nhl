@@ -90,7 +90,7 @@
       $('#brHist').hidden = false;
       $('#brHistV').textContent = kcZn(b.kc_na_100 || 0);
       $('#brHistV').className = 'num ' + ((b.kc_na_100 || 0) >= 0 ? 'ok' : 'ko');
-      $('#brHistP').textContent = 'Kdo dal od 6. 12. na každý náš tip (nejen Tip dne) 100 Kč. Vyšlo ' + b.vyslo + ' z ' + b.tipu + '. Minulost, ne slib.';
+      $('#brHistP').textContent = 'Každý náš tip od 6. 12. po 100 Kč · vyšlo ' + b.vyslo + ' z ' + b.tipu + '. Minulost, ne slib.';
     }
     dorovnej();
   }
