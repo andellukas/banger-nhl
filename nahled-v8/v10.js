@@ -15,8 +15,8 @@
       var p = document.createElement('span'); p.className = 'v10-pr'; p.setAttribute('aria-hidden', 'true');
       var l = document.createElement('i'), d = document.createElement('i');
       l.style.width = pa + '%'; d.style.width = ph + '%';
-      l.className = a.classList.contains('tp') ? 'tip' : pa > ph ? 'fav' : '';
-      d.className = h.classList.contains('tp') ? 'tip' : ph > pa ? 'fav' : '';
+      l.className = a.classList.contains('tp') ? 'pt' : pa > ph ? 'pf' : '';
+      d.className = h.classList.contains('tp') ? 'pt' : ph > pa ? 'pf' : '';
       p.appendChild(l); p.appendChild(d); r.appendChild(p);
     });
   }
@@ -40,24 +40,35 @@
     });
     if (!karta) return;
     var radky = [].slice.call(karta.querySelectorAll(RADKY)).filter(function (r) { return r.offsetParent; });
-    if (radky.length < 2 || karta.getBoundingClientRect().top + TL0 > vh - 12) return;   // karta začíná až u okraje – nechat
+    if (radky.length < 6 || !karta.querySelector(':scope > a.rz')) return;   // v10-0.2 (kritik-uživatel): sbalují se jen dlouhé seznamy zápasů
     var dno = vh - 12, TL = 48;   // 12 px pod kartou do okraje, řádek „Další“ 48 px
     var vidim = 0;
     while (vidim < radky.length && radky[vidim].getBoundingClientRect().bottom + TL <= dno) vidim++;
-    if (vidim >= radky.length) return;
+    vidim = Math.max(vidim, 4); if (vidim >= radky.length - 1) return;
     radky.slice(vidim).forEach(function (r) { r.style.display = 'none'; schovane.push(r); });
     tl = document.createElement('button'); tl.type = 'button'; tl.className = 'v10-dalsi odk';
     var n = radky.length - vidim;
     var co = karta.querySelector(':scope > a.rz') ? 'zápasů' : 'řádků';
-    tl.appendChild(document.createTextNode(vidim ? 'Zobrazit další (' + n + ')' : 'Zobrazit všech ' + n + ' ' + co)); var ch = document.createElement('span'); ch.className = 'chev'; tl.appendChild(ch);
+    tl.appendChild(document.createTextNode('Dalších ' + n + ' ' + (n < 5 ? 'zápasy' : 'zápasů'))); var ch = document.createElement('span'); ch.className = 'chev'; tl.appendChild(ch);
     tl.addEventListener('click', function () { H.dataset.v10Vse = '1'; vrat(); });
     karta.insertBefore(tl, radky[vidim]);
     var zbytek = dno - karta.getBoundingClientRect().bottom;
-    if (zbytek > 0) { var vis = radky.slice(0, vidim).concat([tl]), pr = Math.min(14, zbytek / vis.length); vis.forEach(function (e) { e.style.minHeight = (e.getBoundingClientRect().height + pr) + 'px'; rost.push(e); }); }
+    if (false && zbytek > 0) { var vis = radky.slice(0, vidim).concat([tl]), pr = Math.min(14, zbytek / vis.length); vis.forEach(function (e) { e.style.minHeight = (e.getBoundingClientRect().height + pr) + 'px'; rost.push(e); }); }
   }
 
-  function vse() { pruhy(); jednaPlocha(); }
-  document.addEventListener('DOMContentLoaded', pruhy);
+  function odznaky() {
+    document.querySelectorAll('main .tz > span[style], main [data-tym] > span[style], main .tb-zk[style]').forEach(function (e) {
+      if (e.dataset.v10) return; var c = e.style.color; if (!c) return; e.dataset.v10 = 1;
+      e.classList.add('v10-odz'); e.style.setProperty('--tc', c);
+    });
+  }
+  function ucet() {   // přihlášený: v kolečku první písmeno e-mailu
+    var a = document.querySelector('.hl-ucet'); if (!a || !H.classList.contains('ja-prem')) return;
+    try { var j = JSON.parse(sessionStorage.getItem('banger_ja') || 'null'); } catch (e) { }
+    a.classList.add('v10-in');
+  }
+  function vse() { pruhy(); odznaky(); ucet(); jednaPlocha(); }
+  document.addEventListener('DOMContentLoaded', function () { pruhy(); odznaky(); });
   addEventListener('load', function () { setTimeout(vse, 80); });
   addEventListener('resize', function () { clearTimeout(vse.t); vse.t = setTimeout(jednaPlocha, 120); });
   addEventListener('banger:panel', function () { setTimeout(vse, 80); });
