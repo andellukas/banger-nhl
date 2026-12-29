@@ -90,7 +90,7 @@
       $('#brHist').hidden = false;
       $('#brHistV').textContent = kcZn(b.kc_na_100 || 0);
       $('#brHistV').className = 'num ' + ((b.kc_na_100 || 0) >= 0 ? 'ok' : 'ko');
-      $('#brHistP').textContent = 'Kdo dal od 6. 12. na každý náš tip 100 Kč. Vyšlo ' + b.vyslo + ' z ' + b.tipu + '. Minulost, ne slib.';
+      $('#brHistP').textContent = 'Kdo dal od 6. 12. na každý náš tip (nejen Tip dne) 100 Kč. Vyšlo ' + b.vyslo + ' z ' + b.tipu + '. Minulost, ne slib.';
     }
     dorovnej();
   }
@@ -109,7 +109,7 @@
     api('me.php').then(function (ja) {
       if (!ja.ok || !(ja.premium || ja.vip)) return;
       st.prem = true;
-      if (ja.premium_until && $('#brPod')) $('#brPod').textContent = 'Kolik vsadit na každý dnešní tip · v ceně do ' + new Date(String(ja.premium_until).replace(' ', 'T')).toLocaleDateString('cs-CZ');
+      if (ja.premium_until && $('#brPod')) $('#brPod').textContent = 'Kolik vsadit na každý dnešní tip · v předplatném';
       api('packs.php').then(function (p) {
         var baly = ((p && p.packs) || []).filter(function (x) { return /^goly-/.test(x.slug); });
         return Promise.all(baly.map(function (b) { return api('unlock.php', { slug: b.slug }); }));

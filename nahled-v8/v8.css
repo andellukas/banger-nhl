@@ -992,10 +992,10 @@ main > .karta.blok:has(.kurz),main > .karta.blok:has(h3),.karta.plan-h,.karta.pl
 }
 @media (max-width:719px){
   /* seznamy (dny, Co dál) zůstávají ploché – bez rámečku, jen čáry mezi řádky */
-  section.sek.den > .karta,section.sek > nav.karta{background:transparent!important;box-shadow:none!important}
+  html:not(.v9) section.sek.den > .karta,html:not(.v9) section.sek > nav.karta{background:transparent!important;box-shadow:none!important}
 }
 @media (max-width:719px){
-  section.sek[class*=" z-"] > .karta:not(.zive):not(.nab):not(.gar-k):not(.hk):not(.hero):not(.tabule){background:transparent!important;box-shadow:none!important}
+  html:not(.v9) section.sek[class*=" z-"] > .karta:not(.zive):not(.nab):not(.gar-k):not(.hk):not(.hero):not(.tabule){background:transparent!important;box-shadow:none!important}
   .karta.plan-h,.karta.pl-vip{border-radius:16px!important;padding:16px 18px!important;border:0!important}
 }
 
@@ -1012,7 +1012,7 @@ main > .karta.blok:has(.kurz),main > .karta.blok:has(h3),.karta.plan-h,.karta.pl
   .core-h{border-radius:16px!important;padding:18px!important;background:var(--k)!important;box-shadow:inset 0 0 0 1px rgba(50,209,122,.28),0 12px 30px -18px rgba(0,0,0,.95)!important}
   /* otevřená kapitola = vyvýšená karta, zavřené kapitoly ploché řádky */
   /* kapitoly ploché (první obrazovka končí celým odstavcem, ne useknutou krabicí) */
-  .jak-met > .karta{background:transparent!important;box-shadow:none!important}
+  html:not(.v9) .jak-met > .karta{background:transparent!important;box-shadow:none!important}
   .jak-met .met-d{background:rgba(255,255,255,.035);box-shadow:inset 0 0 0 1px rgba(255,255,255,.07)}
   .jak-met .met-d b{color:#32d17a}
 }
@@ -1301,3 +1301,37 @@ main > .karta.blok:has(.kurz),main > .karta.blok:has(h3),.karta.plan-h,.karta.pl
 .v9 .gt-v9 .gt-j{font-size:16px;font-weight:600;color:var(--t)}
 .v9 .gt-v9 .gt-p{font-size:18px;font-weight:800;color:var(--tip)}
 .v9 .gt-pozn{margin-top:8px;font-size:13px;color:var(--m)}
+/* v9-0.2 (kritik v9, 1. kolo) */
+.v9 body{background:var(--bg)!important;background-image:none!important}
+.v9 *{text-shadow:none!important}
+.v9 .spark-k{box-shadow:none!important}
+.v9 .e.zk,.v9 svg.e{filter:none!important}
+.v9 .odk.odk-tip::before,.v9 main .karta .odk.odk-tip::before{display:none!important}
+.v9 .rz:has(.tp)::after,.v9 .bz:has(.tp)::after{display:none!important}
+.v9 .dbb-br{background:#2a2d31!important;color:var(--t)!important}
+.v9 .nab,.v9 .gt,.v9 .karta.nab,.v9 .vipz,.v9 .br-zamek{box-shadow:none!important;border:0!important}
+.v9 .btn-z:focus,.v9 .btn-s:focus{outline:none}
+.v9 .btn-z:focus-visible,.v9 .btn-s:focus-visible{outline:2px solid rgba(50,209,122,.5);outline-offset:2px}
+.v9 .zpet a,.v9 .zpet > a,.v9 .vse-dny,.v9 button.btn-s{border:0!important;background:var(--k2)!important;border-radius:12px!important}
+.v9 .plan{max-width:none}
+/* seznamy: jeden vzor všude – skupinová karta, řádky s linkou (FotMob) */
+.v9 main .sek > .karta:has(> a.rz),.v9 main .sek > .karta:has(> .vr),.v9 main .sek > .karta:has(> .tl-r),.v9 main .sek > .karta:has(> .odk),.v9 main .sek > .karta:has(> .bz),.v9 main .sek > .karta:has(> details),.v9 main .sek > .karta:has(> .br-r),.v9 main .sek > .karta:has(> .uc-plan),.v9 main .sek > .karta:has(> .uc-sw),.v9 main .sek > .karta:has(> .kr),.v9 main .sek > .karta:has(> .gl-r),.v9 main .sek > .karta:has(> .pv),.v9 main .sek > .karta:has(> .br-pv){background:var(--k)!important;border-radius:var(--r)!important;overflow:hidden;padding:0!important;display:block}
+.v9 .karta:has(> a.rz){gap:0;display:block}
+.v9 .karta > a.rz,.v9 .karta > a.rz:nth-child(even){border-radius:0;background:transparent!important;margin:0!important;min-height:64px}
+.v9 .karta > a.rz + a.rz{border-top:1px solid var(--ln)!important}
+.v9 main .karta > a.rz:has(.tp){box-shadow:none!important;background:rgba(50,209,122,.07)!important}
+.v9 main .sek > .karta:has(> a.rz) > *:not(a.rz),.v9 main .sek > .karta:has(> .vr) > *:not(a.rz),.v9 main .sek > .karta:has(> .tl-r) > *:not(a.rz),.v9 main .sek > .karta:has(> .odk) > *:not(a.rz),.v9 main .sek > .karta:has(> .bz) > *:not(a.rz),.v9 main .sek > .karta:has(> details) > *:not(a.rz),.v9 main .sek > .karta:has(> .br-r) > *:not(a.rz),.v9 main .sek > .karta:has(> .uc-plan) > *:not(a.rz),.v9 main .sek > .karta:has(> .uc-sw) > *:not(a.rz),.v9 main .sek > .karta:has(> .kr) > *:not(a.rz),.v9 main .sek > .karta:has(> .gl-r) > *:not(a.rz),.v9 main .sek > .karta:has(> .pv) > *:not(a.rz),.v9 main .sek > .karta:has(> .br-pv) > *:not(a.rz){padding-left:16px!important;padding-right:16px!important}
+.v9 main .sek > .karta:has(> a.rz) > * + *,.v9 main .sek > .karta:has(> .vr) > * + *,.v9 main .sek > .karta:has(> .tl-r) > * + *,.v9 main .sek > .karta:has(> .odk) > * + *,.v9 main .sek > .karta:has(> .bz) > * + *,.v9 main .sek > .karta:has(> details) > * + *,.v9 main .sek > .karta:has(> .br-r) > * + *,.v9 main .sek > .karta:has(> .uc-plan) > * + *,.v9 main .sek > .karta:has(> .uc-sw) > * + *,.v9 main .sek > .karta:has(> .kr) > * + *,.v9 main .sek > .karta:has(> .gl-r) > * + *,.v9 main .sek > .karta:has(> .pv) > * + *,.v9 main .sek > .karta:has(> .br-pv) > * + *{border-top:1px solid var(--ln)}
+/* Telegram: kroky se číslují samy (zkoušejícímu zmizí krok 1) */
+.v9 .tg-kroky ol{counter-reset:k}.v9 .tg-kroky .kr{counter-increment:k}
+.v9 .tg-kroky .kr-n{font-size:0!important}.v9 .tg-kroky .kr-n::after{content:counter(k);font-size:15px}
+
+.v9 main [class*="nab"],.v9 main .karta.gt{box-shadow:none!important;border-color:transparent!important}
+
+.v9 main .sek.z-prodej > .karta.nab.nab,.v9 main .sek > .karta.gar-k.gar-k,.v9 main .sek > .karta.gt.gt,.v9 .core-h.core-h,.v9 main .karta.nab.nab{box-shadow:none!important;border:0!important}
+.v9.ja-prem .hl-ucet,.ja-prem .v9 .hl-ucet{box-shadow:inset 0 0 0 1px rgba(255,255,255,.16)}
+
+.v9 main .sek > .karta:has(> .ra),.v9 main .sek > .karta:has(> .db-r),.v9 main .sek > .karta:has(> .db-z),.v9 main .sek > .karta:has(> .ts-r),.v9 main .sek > .karta:has(> .tr),.v9 main .sek > .karta:has(> .hr){background:var(--k)!important;border-radius:var(--r)!important;overflow:hidden;padding:0!important;display:block}
+.v9 main .sek > .karta:has(> .ra) > *,.v9 main .sek > .karta:has(> .db-r) > *,.v9 main .sek > .karta:has(> .db-z) > *,.v9 main .sek > .karta:has(> .ts-r) > *,.v9 main .sek > .karta:has(> .tr) > *,.v9 main .sek > .karta:has(> .hr) > *{padding-left:16px!important;padding-right:16px!important}
+.v9 main .sek > .karta:has(> .ra) > * + *,.v9 main .sek > .karta:has(> .db-r) > * + *,.v9 main .sek > .karta:has(> .db-z) > * + *,.v9 main .sek > .karta:has(> .ts-r) > * + *,.v9 main .sek > .karta:has(> .tr) > * + *,.v9 main .sek > .karta:has(> .hr) > * + *{border-top:1px solid var(--ln)}
+.v9 .karta.blok-s{padding:20px!important;background:var(--k)!important;border-radius:var(--r)!important}

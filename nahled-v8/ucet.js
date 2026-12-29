@@ -60,7 +60,7 @@
       r.appendChild(t); r.appendChild(p.price_czk > 0 && st.platby ? k : el('small', 'uc-brzy', ja.premium && !ja.zaplaceno ? 'po zkušebních dnech' : 'spouštíme brzy')); box.appendChild(r);   // kritik: místo ztlumeného tlačítka text
     });
     $('#ucPlatInfo').textContent = st.platby ? 'Platba kartou, Apple Pay, Google Pay nebo převodem přes GoPay.' : '';
-    $('#ucPlatInfo').hidden = !st.platby; var zp = document.querySelector('#ucIn .z-prodej'); if (zp) zp.hidden = !st.platby;
+    $('#ucPlatInfo').hidden = !st.platby; var zp = document.querySelector('#ucIn .z-prodej'); if (zp) zp.hidden = !st.platby || !box.children.length;
     $('#ucVipR').onclick = function () {   // kritik: řádek Telegram jde rovnou připojit
       $('#ucVip').textContent = 'Chvíli…';
       api('vip-pozvanka.php', {}).then(function (r) { if (r && r.url) location.href = r.url; else $('#ucVip').textContent = 'Telegram teď neodpovídá, zkus to za minutu'; });
