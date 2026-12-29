@@ -1,14 +1,14 @@
 {
  "model": "CORE 4.3 SE v2.5",
- "vytvoreno": "2026-12-29T18:24:54Z",
- "tipDne": 2026020635,
+ "vytvoreno": "2026-12-29T18:36:38Z",
+ "tipDne": 2026020633,
  "tipyZamcene": false,
- "tipuDnes": 1,
- "tipDneDruh": "model",
- "tipDneTym": "PHI",
- "tipDneOd": 1.58,
- "tipDneKurz": 1.741,
- "aktualizace": "2026-12-29T18:15:11Z",
+ "tipuDnes": 0,
+ "tipDneDruh": "kurz",
+ "tipDneTym": "COL",
+ "tipDneOd": 1.48,
+ "tipDneKurz": 1.488,
+ "aktualizace": "2026-12-29T18:30:37Z",
  "zapasy": [
   {
    "gameId": 2026020626,
@@ -16,16 +16,16 @@
    "start": "2026-12-30T00:00:00Z",
    "home": "MTL",
    "away": "CBJ",
-   "predictedAt": "2026-12-29T18:15:11+00:00",
+   "predictedAt": "2026-12-29T18:30:37+00:00",
    "version": "shadow-v1.19",
    "tip": null,
-   "sha": "1e17f29ccbff5856",
+   "sha": "5cff3a40c53017d7",
    "homeShort": "Montréal",
    "awayShort": "Columbus",
    "pHome": 0.5739,
-   "marketPHome": 0.5721,
-   "decHome": 1.676,
-   "decAway": 2.24,
+   "marketPHome": 0.5514,
+   "decHome": 1.741,
+   "decAway": 2.14,
    "homeScore": null,
    "awayScore": null,
    "homeWin": null,
@@ -64,7 +64,7 @@
     },
     "CBJ": {
      "jmeno": "Jet Greaves",
-     "stav": "projected",
+     "stav": "confirmed",
      "cech": null
     }
    },
@@ -105,15 +105,8 @@
      }
     }
    },
-   "gkAlt": {
-    "CBJ": [
-     "Talbot",
-     0.4163
-    ]
-   },
-   "gkNepotvrzen": [
-    "CBJ"
-   ],
+   "gkAlt": {},
+   "gkNepotvrzen": [],
    "verdikt": null,
    "rozborZamceny": true,
    "tipDrive": null
@@ -836,8 +829,8 @@
    "gkNepotvrzen": [
     "STL"
    ],
-   "verdikt": null,
-   "rozborZamceny": true,
+   "verdikt": "Bez sázky na vítěze. Výhoda proti sázkovkám nestačí.",
+   "rozborZamceny": false,
    "tipDrive": null
   },
   {
@@ -954,13 +947,13 @@
    "start": "2026-12-30T02:40:00Z",
    "home": "SEA",
    "away": "PHI",
-   "predictedAt": "2026-12-29T18:15:11+00:00",
+   "predictedAt": "2026-12-29T18:30:37+00:00",
    "version": "shadow-v1.19",
-   "tip": "away",
-   "sha": "e37f87bb992a254f",
+   "tip": null,
+   "sha": "befdb041db316917",
    "homeShort": "Seattle",
    "awayShort": "Philadelphia",
-   "pHome": 0.3642,
+   "pHome": 0.4116,
    "marketPHome": 0.4486,
    "decHome": 2.14,
    "decAway": 1.741,
@@ -984,9 +977,9 @@
    "kdy": "v noci na středu 3:40",
    "fav": "PHI",
    "favShort": "Philadelphia",
-   "favP": 0.6358,
-   "vyplatiOd": 1.58,
-   "edge": 0.1068,
+   "favP": 0.5884,
+   "vyplatiOd": 1.7,
+   "edge": null,
    "cesi": [],
    "brankari": {
     "SEA": {
@@ -1040,19 +1033,19 @@
    "gkAlt": {
     "SEA": [
      "Daccord",
-     0.3651
+     0.4125
     ],
     "PHI": [
      "Vladar",
-     0.632
+     0.5845
     ]
    },
    "gkNepotvrzen": [
     "PHI",
     "SEA"
    ],
-   "verdikt": "Vsadit na Philadelphii, ale jen při kurzu 1,58 a vyšším. Nejlíp až po potvrzení brankáře.",
-   "rozborZamceny": false,
+   "verdikt": null,
+   "rozborZamceny": true,
    "tipDrive": null
   },
   {
@@ -1403,13 +1396,13 @@
    "start": "2026-12-31T02:30:00Z",
    "home": "VAN",
    "away": "SEA",
-   "predictedAt": "2026-12-29T18:15:11+00:00",
+   "predictedAt": "2026-12-29T18:30:37+00:00",
    "version": "shadow-v1.19",
    "tip": null,
-   "sha": "a1a01b5150d7006d",
+   "sha": "84cfd62f2bcaf5ac",
    "homeShort": "Vancouver",
    "awayShort": "Seattle",
-   "pHome": 0.4712,
+   "pHome": 0.4218,
    "marketPHome": 0.4957,
    "decHome": 1.926,
    "decAway": 1.893,
@@ -1433,8 +1426,8 @@
    "kdy": "v noci na čtvrtek 3:30",
    "fav": "SEA",
    "favShort": "Seattle",
-   "favP": 0.5288,
-   "vyplatiOd": 1.9,
+   "favP": 0.5782,
+   "vyplatiOd": 1.73,
    "edge": null,
    "cesi": [
     {
@@ -1454,16 +1447,16 @@
      "cech": null
     }
    },
-   "tipZamceny": false,
+   "tipZamceny": true,
    "kurzyCZ": null,
    "gkAlt": {
     "VAN": [
      "Demko",
-     0.4883
+     0.4387
     ],
     "SEA": [
      "Daccord",
-     0.5298
+     0.5791
     ]
    },
    "gkNepotvrzen": [
