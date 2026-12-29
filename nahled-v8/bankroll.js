@@ -74,7 +74,7 @@
     if (!t.length) box.appendChild(el('p', 'br-nic', st.data ? 'Dnes zatím žádný tip. Objeví se, jakmile výpočet najde výhodný kurz.' : 'Načítám dnešní tipy…'));
     t.forEach(function (x) { var v = radek(x, j); soucet += v[1]; if (x.zam) zamcenych++; box.appendChild(v[0]); });
     var n = t.length;
-    $('#brSoucet').hidden = !n || !t.some(function (x) { return !x.zam; });
+    $('#brSoucet').hidden = n < 2 || !t.some(function (x) { return !x.zam; });
     $('#brSoucet').textContent = '';
     $('#brSoucet').appendChild(el('span', '', n > 1 ? 'Celkem za ' + (n > 4 ? 'všech ' : 'všechny ') + n + '\u00a0' + (n < 5 ? 'tipy' : 'tipů') : 'Celkem dnes'));
     $('#brSoucet').appendChild(el('b', 'num', j ? kc(soucet) + ' · ' + Math.round(soucet / st.bank * 100) + '\u00a0%' : '\u2014\u00a0Kč'));
@@ -109,7 +109,7 @@
     api('me.php').then(function (ja) {
       if (!ja.ok || !(ja.premium || ja.vip)) return;
       st.prem = true;
-      if (ja.premium_until && $('#brPod')) $('#brPod').textContent = 'Kolik vsadit na každý dnešní tip · v předplatném';
+      if (ja.premium_until && $('#brPod')) $('#brPod').textContent = 'Kolik vsadit na dnešní tipy.';
       api('packs.php').then(function (p) {
         var baly = ((p && p.packs) || []).filter(function (x) { return /^goly-/.test(x.slug); });
         return Promise.all(baly.map(function (b) { return api('unlock.php', { slug: b.slug }); }));

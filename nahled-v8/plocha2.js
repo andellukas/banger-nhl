@@ -358,3 +358,31 @@
     try { new MutationObserver(function (ms) { if (bezi) return; if (ms.every(function (m) { var t = m.target; return (t.closest && t.closest('#p2-dopln-zive')) || [].some.call(m.addedNodes, function (n) { return n.classList && n.classList.contains('p2-pridany'); }) || [].some.call(m.addedNodes, function (n) { return n.id === 'p2-dopln-zive'; }) || [].some.call(m.removedNodes, function (n) { return n.id === 'p2-dopln-zive' || (n.matches && n.matches('a.odk')); }); })) return; pozdeji(); }).observe(obs, { childList: true, subtree: true, characterData: true }); } catch (e) {}
   });
 })();
+// v9-0.6 (kritik v9, 5. kolo + Lukáš „první obrazovka končí celým řádkem“): bez roztahování mezer – jen malý posun jedné sekce.
+// Když řádek na spodním okraji přečuhuje nejvýš o 28 px, sekce s ním se o tolik přitáhne nahoru (mezera nad ní nejméně 12 px);
+// když na okraji začíná nový nadpis sekce (nejvýš 40 px nad okrajem), sekce sjede celá pod okraj.
+(function () {
+  var H = document.documentElement, upr = [];
+  function zpet() { upr.forEach(function (x) { x.style.marginTop = ''; }); upr = []; }
+  function dorovnej() {
+    zpet(); if (!H.classList.contains('v9') || innerWidth >= 720 || scrollY > 4) return;
+    var vh = innerHeight, kus = null;
+    [].forEach.call(document.querySelectorAll('main .sek-h, main .karta > *, main .karta.tip, main .karta.hk'), function (e) {
+      if (!e.offsetParent) return; var b = e.getBoundingClientRect();
+      if (b.height > 0 && b.height < 200 && b.top < vh - 1 && b.bottom > vh + 1 && (!kus || b.height < kus.b.height)) kus = { e: e, b: b };
+    });
+    if (!kus) {   // nadpis sekce celý, ale bez obsahu pod sebou – sekce sjede pod okraj
+      [].forEach.call(document.querySelectorAll('main .sek'), function (sk) {
+        var h = sk.querySelector('.sek-h'); if (!h || kus) return; var hb = h.getBoundingClientRect();
+        if (hb.top > vh - 44 && hb.bottom <= vh + 1) { var m0 = parseFloat(getComputedStyle(sk).marginTop) || 0; sk.style.marginTop = (m0 + vh - sk.getBoundingClientRect().top + 2) + 'px'; upr.push(sk); kus = 1; }
+      });
+      return;
+    }
+    var sek = kus.e.closest('.sek') || kus.e.closest('.karta'); if (!sek) return;
+    var mt = parseFloat(getComputedStyle(sek).marginTop) || 0, pres = kus.b.bottom - vh + 2;
+    var jeH = kus.e.classList.contains('sek-h');
+    if (!jeH && pres <= 28 && mt - pres >= 12) { sek.style.marginTop = (mt - pres) + 'px'; upr.push(sek); return; }
+    if (jeH && vh - sek.getBoundingClientRect().top <= 44) { sek.style.marginTop = (mt + vh - sek.getBoundingClientRect().top + 2) + 'px'; upr.push(sek); }
+  }
+  addEventListener('load', function () { setTimeout(dorovnej, 60); }); addEventListener('resize', dorovnej); addEventListener('banger:panel', function () { setTimeout(dorovnej, 60); });
+})();
