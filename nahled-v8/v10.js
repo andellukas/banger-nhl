@@ -73,7 +73,7 @@
       var t = h.textContent, s = h.closest('section'), ik = '';
       if (s.classList.contains('den')) ik = '';
       else if (/Debata/.test(t)) ik = 'deb';
-      else if (/149|Vyzkoušej|Telegram|Co dostaneš|Celý BANGER/.test(t)) ik = 'prodej';
+      else if (/249|Vyzkoušej|Telegram|Co dostaneš|Celý BANGER/.test(t)) ik = 'prodej';
       else if (/Výsledk|tipy od|zpětně|nám to jde|Tipy dne|Živé tipy/i.test(t)) ik = 'vysl';
       else if (/^(Dnes|Zítra|Včera|Další)|noci/.test(t)) ik = 'tipy';
       s.dataset.ik = ik;

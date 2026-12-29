@@ -1,6 +1,6 @@
 /* bankroll-v2.0 (Lukáš 29. 12. 13:36: „amatéřina“): nahoře rovnou dnešní tipy s částkou, jediná volba Opatrně/Středně/Odvážněji.
    bankroll-v1.1 (Lukáš 29. 12. 2026 7:50): Bankroll – kolik vsadit na jeden tip, propojené s dnešními zápasy.
-   Za 149 Kč (i zkušební 3 dny): částka u všech dnešních tipů. Bez předplatného: výpočet + Tip dne, ostatní tipy zamčené.
+   Za 249 Kč (i zkušební 3 dny): částka u všech dnešních tipů. Bez předplatného: výpočet + Tip dne, ostatní tipy zamčené.
    Rozpočet a profil se ukládají jen v tomto prohlížeči (localStorage). Neslibujeme výdělek. */
 (function () {
   var S = String.fromCharCode(47), API = location.origin + S + 'api' + S, K = 'banger_bankroll';

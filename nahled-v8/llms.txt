@@ -12,7 +12,7 @@
 - **Model ověřený na 8 828 zápasech NHL (2019–2026)** zpětným testem walk-forward (každý zápas předpovězen jen
   z dřívějších dat): CORE 4.3 SE v2.5 trefil vítěze v 59,9 % zápasů, log-loss 0,661.
 - **Model vidí sestavu:** pozná, kdo za tým skutečně nastoupí, a když chybí opora, tip upraví.
-- **Tipy do Telegramu a Bankroll** (předplatné 149 Kč) – tipy po potvrzení brankářů, klub sázkařů, kalkulačka částky na tip.
+- **Tipy do Telegramu a Bankroll** (předplatné 249 Kč) – tipy po potvrzení brankářů, klub sázkařů, kalkulačka částky na tip.
 - **Tipy na počet gólů** (víc/méně než 5,5) s veřejně vyhodnocenými výsledky u odehraných zápasů.
 - **Čeští hráči v NHL:** kdo dnes nastoupí, kdo chytá, čísla za sezónu a posledních 5 zápasů (data NHL).
 - **Upozornění e-mailem**, jakmile jsou u zápasu potvrzení oba brankáři.
@@ -36,9 +36,9 @@
 - [Tabulka NHL, forma týmů a šance na play-off](https://banger-tipy.cz/tabulka.html) – Aktuální tabulka NHL, forma týmů a šance každého týmu na postup do play-off.
 - [Metodika CORE 4.3 SE – jak počítáme tipy na NHL](https://banger-tipy.cz/metodika.html) – Podrobná metodika výpočtu BANGER: kvalita střel (xG), brankáři (GSAx), sestavy, únava a Elo, ověřeno na 8 831 zápasech NHL 2019–2026.
 - [Program NHL dnes v noci – zápasy v českém čase](https://banger-tipy.cz/program-nhl.html) – Program zápasů NHL na dnešní noc a zítřek v českém čase, u každého zápasu šance na výhru a tip, když se sázka vyplatí.
-- [Ceník – tipy na NHL zdarma a za 149 Kč](https://banger-tipy.cz/cenik.html) – Tip dne zdarma. Za 149 Kč měsíčně tipy u všech zápasů, debata robotů, tipy do Telegramu, klub a Bankroll.
+- [Ceník – tipy na NHL zdarma a za 249 Kč](https://banger-tipy.cz/cenik.html) – Tip dne zdarma. Za 249 Kč měsíčně tipy u všech zápasů, debata robotů, tipy do Telegramu, klub a Bankroll.
 - [Proč BANGER – tipy na NHL, které nic neschovávají](https://banger-tipy.cz/proc-banger.html) – Každý tip zapsaný předem, výsledky veřejně i s prohrami. Proč jsme postavili BANGER a čím se liší od tipařů.
-- [Tipy na NHL do Telegramu a klub sázkařů](https://banger-tipy.cz/telegram.html) – Tipy na NHL samy do Telegramu po potvrzení brankářů a klub sázkařů s analytikem. V předplatném 149 Kč.
+- [Tipy na NHL do Telegramu a klub sázkařů](https://banger-tipy.cz/telegram.html) – Tipy na NHL samy do Telegramu po potvrzení brankářů a klub sázkařů s analytikem. V předplatném 249 Kč.
 - [Bankroll – kolik vsadit na tip NHL](https://banger-tipy.cz/bankroll.html) – Kalkulačka bankrollu: zadej rozpočet a uvidíš, kolik dát na každý dnešní tip NHL. Pět pravidel, jak sázet s rozumem. 18+
 - Stránka každého zápasu: https://banger-tipy.cz/zapas/RRRR-MM-DD-hoste-domaci.html (tip, šance, brankáři, po zápase vyhodnocení)
 

@@ -14,7 +14,7 @@
     weak_password: 'Heslo musí mít aspoň 8 znaků.', bad_email: 'Napiš svůj e-mail.', too_many_attempts: 'Moc pokusů. Zkus to za 15 minut.',
     consent_required: 'Zaškrtni, že je ti 18 let a souhlasíš s podmínkami.', payments_disabled: 'Placení zatím není zapnuté.',
     gateway_error: 'Platební brána teď neodpovídá. Zkus to za chvíli.', already_premium: 'Předplatné už máš.',
-    offer_changed: 'Místa za 149 Kč se právě vyprodala. Obnov stránku.', offline: 'Nejsi připojený k internetu.'
+    offer_changed: 'Místa za 249 Kč se právě vyprodala. Obnov stránku.', offline: 'Nejsi připojený k internetu.'
   };
   function chyba(r) { return CHYBY[r && r.error] || 'Něco se nepovedlo. Zkus to prosím znovu.'; }
   function api(c, telo) {
@@ -44,7 +44,7 @@
     if (!ja) return;
     $('#ucEmail').textContent = ja.email;
     $('#ucPrem').textContent = ja.premium ? (ja.zaplaceno ? 'aktivní do ' : 'zkušební dny do ') + datum(ja.premium_until) : 'ne';
-    $('#ucPremP').textContent = ja.premium && !ja.zaplaceno ? 'pak 149 Kč měsíčně, nic se samo nezaplatí' : '';
+    $('#ucPremP').textContent = ja.premium && !ja.zaplaceno ? 'pak 249 Kč měsíčně, nic se samo nezaplatí' : '';
     $('#ucPrem').className = '';
     $('#ucVipR').hidden = !ja.telegram || !!ja.vip_telegram;   // ucet-v1.3: Telegram je v předplatném (VIP zrušeno)
     $('#ucTipEmail').checked = !!ja.tip_dne_email;

@@ -20,7 +20,7 @@
     else if (a.target === '_blank') a.removeAttribute('target');
   }, true);
 })();
-// v8-25.0 (Lukáš 27. 12. 20:04): kdo má předplatné nebo zkušební 3 večery, nevidí na webu „Vyzkoušet zdarma“ ani nabídky na 149 Kč.
+// v8-25.0 (Lukáš 27. 12. 20:04): kdo má předplatné nebo zkušební 3 večery, nevidí na webu „Vyzkoušet zdarma“ ani nabídky na 249 Kč.
 // Stav účtu z api/me.php (na 10 min v sessionStorage, ať se stránka neprokresluje); prodejní bloky se schovají, první obrazovka se přepočítá.
 (function () {
   if (location.pathname.indexOf('nahled') >= 0 && location.pathname.indexOf('app') >= 0) return;   // aplikace má vlastní účet
@@ -55,7 +55,7 @@
         // Lukáš 20:06: zkoušející ještě nezaplatil – předplatné nabídnout můžeme, „zdarma“ už ne
         var sz = a.closest('section.sek'), nh = sz && sz.querySelector('.sek-h');
         if (sz && nh && /zdarma/i.test(nh.textContent)) { sz.style.display = 'none'; return; }
-        if (PL) { a.textContent = 'Předplatit za 149 Kč měsíčně'; a.setAttribute('href', location.origin + S + 'ucet.html?koupit=premium_month_zakl'); }
+        if (PL) { a.textContent = 'Předplatit za 249 Kč měsíčně'; a.setAttribute('href', location.origin + S + 'ucet.html?koupit=premium_month'); }
         else {   // v8-29.0 (kritik 3. kolo): placení ještě nejede – žádná slepá ulička, zkoušející dostane to, co už má
           var zt = hero && hero.querySelector('a[href*="zapas"]');
           if (!hero) { if (sz) sz.style.display = 'none'; else if (akce) akce.style.display = 'none'; return; }   // kritik 4. kolo: prodejní blok zkoušejícímu nic nedá
@@ -64,7 +64,7 @@
         }
         var bl = a.closest('.akce, .nab, .gar-k') || a.parentNode;
         var prv = true, zt0 = hero && hero.querySelector('a[href*="zapas"]');
-        bl.querySelectorAll('.cena, .gar, .cen-o').forEach(function (x) { var y = x.closest('.cena, .gar') || x; if (prv && DO && y.matches('.cena, .gar')) { y.textContent = zt0 ? 'Do ' + DO + ' máš odemčené všechno. Připoj Telegram a tipy ti budou chodit samy.' : 'Zkušební dny do ' + DO + '. Pak 149 Kč měsíčně, nic se samo nezaplatí.'; prv = false; } else y.style.display = 'none'; });
+        bl.querySelectorAll('.cena, .gar, .cen-o').forEach(function (x) { var y = x.closest('.cena, .gar') || x; if (prv && DO && y.matches('.cena, .gar')) { y.textContent = zt0 ? 'Do ' + DO + ' máš odemčené všechno. Připoj Telegram a tipy ti budou chodit samy.' : 'Zkušební dny do ' + DO + '. Pak 249 Kč měsíčně, nic se samo nezaplatí.'; prv = false; } else y.style.display = 'none'; });
         return;
       }
       if (hero && akce) { akce.style.display = 'none'; return; }
