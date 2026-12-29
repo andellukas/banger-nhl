@@ -1356,3 +1356,12 @@ main > .karta.blok:has(.kurz),main > .karta.blok:has(h3),.karta.plan-h,.karta.pl
 .v9 .odk-i.tg-ja{display:none!important}.ja-prem.v9 .odk-i.tg-ja{display:flex!important}.ja-prem.v9 .odk-i.tg-ne{display:none!important}
 .v9.v9 .tg-ja{display:none}.ja-prem.v9 span.tg-ja{display:inline}.ja-prem.v9 span.tg-ne{display:none}
 @media (min-width:900px){.v9 .sl:has(> main .plan-h) main,.v9 main:has(> .plan-h){display:grid;grid-template-columns:1fr 1fr;column-gap:16px;align-items:start}.v9 main:has(> .plan-h) > *:not(.plan){grid-column:1/-1}.v9 main:has(> .plan-h) > .plan + .plan{margin-top:0}}
+/* v9-0.5 (kritik v9, 4. kolo) */
+.v9.v9.v9 .db-z .db-zt{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.v9.v9.v9 .db-z .db-go{margin-left:auto}
+.v9 .db-a.ok{color:#32d17a!important}
+.v9.v9.v9 main .karta.nab.nab.nab > .nab-p,.v9.v9.v9 main .karta.nab.nab.nab > .akce,.v9.v9.v9 main .karta.nab.nab.nab > p{padding-left:0!important;padding-right:0!important}
+.v9.v9.v9 main .karta.nab.nab.nab > .odk-i + .odk-i{margin-top:0!important}
+.v9 .karta.blok .akce,.v9 .karta.blok > .btn-z{margin-top:16px!important}
+.v9 .zisk-t{border-bottom:0!important;padding-bottom:0!important;margin-bottom:0!important}
+@media (min-width:900px){.v9 main:has(> .plan-h) > .plan{margin-top:0!important}}
+.v9 .plan-h .akce a{width:100%;justify-content:center}
