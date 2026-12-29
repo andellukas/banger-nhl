@@ -1,4 +1,4 @@
-# BANGER – nasazení serverové části (deploy-v0.1)
+# BANGER – nasazení serverové části (deploy-v0.8 (dřív v0.1; v0.8: --transfer-all – FTP přeskakovalo stejně velké změněné soubory))
 # deploy-v0.3: přesunuto do banger-nhl (všechna hesla na jednom místě). Spouští se jen ručně. Hosting WEB4U HIT, banger-tipy.cz.
 # config.php se složí z GitHub Secrets přímo na serveru – klíče nikdy nejsou v repu ani v logu.
 name: BANGER hosting server
@@ -86,9 +86,9 @@ jobs:
           sudo apt-get install -y -qq lftp >/dev/null
           lftp -e "set ftp:ssl-force true; set ssl:verify-certificate yes; \
             \
-            mirror -R server/lib /data/lib; \
-            mkdir -p /data/tools; put server/tools/hlidac.php -o /data/tools/hlidac.php; \
-            mirror -R --exclude-glob data/ --exclude-glob .htaccess server/public /html; \
+            mirror -R --transfer-all server/lib /data/lib; \
+            mkdir -pf /data/tools; put server/tools/hlidac.php -o /data/tools/hlidac.php; \
+            mirror -R --transfer-all --exclude-glob data/ --exclude-glob .htaccess server/public /html; \
             put config.php -o /data/config.php; bye" -u "$FTP_USER","$FTP_PASS" "$FTP_HOST"
           rm -f config.php
       - name: Databáze – založit a doplnit tabulky (schema.sql nic nemaže)
