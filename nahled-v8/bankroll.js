@@ -54,7 +54,7 @@
     var c = Math.round(j * nasobek(x.p, x.kurz) / 10) * 10; r.appendChild(el('b', 'br-c num' + (j ? '' : ' nic'), j ? kc(c) : '\u2014\u00a0Kč')); return [r, c];
   }
   // v8-29.0: řádky tipů dorovnají první obrazovku (každý nejvýš +16 px), aby karta končila u spodního okraje bez díry
-  function dorovnej() {
+  function dorovnej() { if (document.documentElement.classList.contains('v9')) return;
     var k = $('.br-k'), rr = document.querySelectorAll('#brTipy .br-r'); if (!k) return;
     rr.forEach(function (r) { r.style.minHeight = ''; });
     if (!rr.length || innerWidth > 700) return;
@@ -82,10 +82,7 @@
     // přesunout tipy, které se do první obrazovky nevejdou, pod kartu (Další dnešní tipy)
     var k = $('.br-k'), rr = [].slice.call(box.querySelectorAll('.br-r'));
     rr.forEach(function (r) { r.style.minHeight = ''; });
-    if (innerWidth <= 700) {
-      var dno = innerHeight - 16;
-      while (rr.length > 1 && k.getBoundingClientRect().bottom + scrollY > dno) box2.insertBefore(rr.pop(), box2.firstChild);
-    } else while (rr.length > 4) box2.insertBefore(rr.pop(), box2.firstChild);
+    while (rr.length > 5) box2.insertBefore(rr.pop(), box2.firstChild);   // v9: v kartě nejvýš 5 tipů, další pod ní
     var dal = box2.children.length;
     $('#brDalsi').hidden = !dal; $('#brDalsiN').textContent = dal ? String(dal) : '';
     var b = (st.data && st.data.bilance) || {};

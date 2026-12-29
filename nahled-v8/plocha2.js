@@ -251,7 +251,7 @@
     b = R(ft); if (b.top < D - 0.5 && b.bottom > D + 0.5) nastav(ft, 'margin-top', (parseFloat(getComputedStyle(ft).marginTop) || 0) + (D - b.top) + 14);
   }
   var DBG = /p2dbg/.test(location.search); function L() { if (DBG) console.log([].join.call(arguments, ' ')); }
-  function fit() {
+  function fit() { if (document.documentElement.classList.contains('v9')) return;   /* v9-0.1: přirozené mezery, nic se neroztahuje */ 
     if (document.querySelector('[data-p2-vyp]')) return;   // v8-28.1 (kritik 29. 12.): Účet (formulář) bez dorovnávání první obrazovky
     if (bezi) return; bezi = true;
     try {

@@ -1,7 +1,7 @@
 /* BANGER vzhled v8 (v8-0.1, 12. 12. 2026) – od nuly, podle SYSTEM.md (Apple Sports + FotMob). Žádné !important, žádné vrstvy oprav. */
 @font-face{font-family:Inter;src:url(fonty/inter-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:Inter;src:url(fonty/inter-latin-ext-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
-:root{--bg:#0a0b0d;--k:#16181b;--k2:#1e2125;--ln:rgba(255,255,255,.07);--t:#f5f6f7;--s:#a1a6ad;--m:#868b92;--tip:#32d17a;--zl:#e9c46a;--ice:#8fd8ef;--red:#ff6166;
+:root{--bg:#0a0b0d;--k:#16181b;--k2:#1e2125;--ln:rgba(255,255,255,.07);--t:#f5f6f7;--s:#a1a6ad;--m:#868b92;--tip:#32d17a;--zl:#32d17a;--ice:#8fd8ef;--red:#ff6166;
   --r:20px;--okraj:16px;--sl:640px}
 *{box-sizing:border-box;margin:0;padding:0}
 html{background:var(--bg);-webkit-text-size-adjust:100%}
@@ -842,13 +842,13 @@ img.petr-f.velka{width:96px;height:96px}
 @media (max-width:719px) and (max-height:640px){.vipz .vipz-b+.vipz-b,.vipz .vipz-chat+.hk-p{display:none}}   /* v8-17.2: VIP karta celá i na nízkém telefonu (zámek 560 px) – druhá ukázková zpráva a věta pod ní jen na vyšších */
 
 /* ===== v8-18.0 barvy (Lukáš 26. 12. 19:11 „napošuj to živě“) – jen barvy, stíny, světlo. Žádný rozměr, odsazení ani poloha se nemění. ===== */
-:root{--bg:#07080b;--k:#13161b;--k2:#1c2027;--ln:rgba(255,255,255,.065);--s:#a7adb7;--m:#7d8591;--zl:#f2c75e;--ice:#7cd4f2;--red:#ff6b72}
+:root{--bg:#07080b;--k:#13161b;--k2:#1c2027;--ln:rgba(255,255,255,.065);--s:#a7adb7;--m:#7d8591;--zl:#32d17a;--ice:#32d17a;--red:#ff6b72}
 html,body{background:var(--bg)}
 /* jemné světlo nahoře stránky – stránka už není jedna černá plocha */
-body{background:radial-gradient(1200px 520px at 50% -180px,rgba(124,212,242,.075),transparent 70%) no-repeat,var(--bg)}
+body{background:radial-gradient(1200px 520px at 50% -180px,rgba(50,209,122,.075),transparent 70%) no-repeat,var(--bg)}
 /* hlavička: tenká linka při scrollu */
 .hl{background:var(--bg);box-shadow:0 1px 0 rgba(255,255,255,.05)}   /* v8-19.3: zase plné pozadí – průhledná lišta ukazovala text pod sebou */
-.zal a[aria-current]::after{background:var(--ice);box-shadow:0 0 12px rgba(124,212,242,.55)}
+.zal a[aria-current]::after{background:var(--ice);box-shadow:0 0 12px rgba(50,209,122,.55)}
 .btn-s{box-shadow:inset 0 0 0 1px rgba(255,255,255,.09),inset 0 1px 0 rgba(255,255,255,.06)}
 /* karty: hloubka – světlá horní hrana, jemný rámeček, měkký stín */
 .karta{box-shadow:inset 0 1px 0 rgba(255,255,255,.05),inset 0 0 0 1px rgba(255,255,255,.035),0 12px 32px -16px rgba(0,0,0,.9)}
@@ -857,13 +857,13 @@ body{background:radial-gradient(1200px 520px at 50% -180px,rgba(124,212,242,.075
 .karta.tip,.karta.hk{background:radial-gradient(120% 90% at 50% -30%,rgba(50,209,122,.13),transparent 60%),linear-gradient(180deg,#1a1e24,#14171c);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.08),inset 0 0 0 1px rgba(50,209,122,.16),0 24px 48px -20px rgba(0,0,0,.95),0 0 60px -30px rgba(50,209,122,.35)}
 /* nabídky (koupit, VIP): teplé zlaté světlo – na první pohled jiná věc než tipy */
-@media (min-width:720px){ .karta.nab{background:radial-gradient(120% 100% at 100% 0,rgba(242,199,94,.08),transparent 55%),var(--k)} }
+@media (min-width:720px){ .karta.nab{background:radial-gradient(120% 100% at 100% 0,rgba(50,209,122,.08),transparent 55%),var(--k)} }
 /* velká čísla šancí: tip svítí, druhé číslo tichá šedá */
 .tab-c b.tp,.num.tp{text-shadow:0 0 24px rgba(50,209,122,.35)}
 /* týmové zkratky: stejné barvy, ale stejně syté – nekřičí, nepletou se se zlatým tlačítkem */
 svg.e.zk{filter:saturate(.62) brightness(1.06)!important}
 /* zlaté tlačítko: sytější, lesk nahoře, zlatý stín, stisk */
-.btn-z{background:linear-gradient(180deg,#f6d27a,#ebbd4c);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -1px 0 rgba(0,0,0,.12),0 8px 22px -10px rgba(242,199,94,.7)}
+.btn-z{background:linear-gradient(180deg,#3fdc86,#2bbf6d);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -1px 0 rgba(0,0,0,.12),0 8px 22px -10px rgba(50,209,122,.7)}
 .btn-z:active{filter:brightness(.93)}
 /* řádky zápasů: jemná odezva na dotyk / najetí */
 .rz:hover,.odk:hover{background:rgba(255,255,255,.03)}
@@ -877,10 +877,10 @@ section.gar-s > .sek-h h2::before{background:var(--zl)}
 /* ===== v8-19.0 zóny (Lukáš 27. 12. 7:42, Petr: chaos při scrollu, monotónní): každá část stránky má svou barvu =====
    zápasy = ledová · výsledky = zelená · nabídka = zlatá · debata = fialová · ostatní = šedá. Jen barvy a pozadí, rozložení beze změny. */
 html{overflow-x:clip}
-.z-tipy{--zc:#7cd4f2;--zb:transparent;--zln:transparent}
+.z-tipy{--zc:#32d17a;--zb:transparent;--zln:transparent}
 .z-vysl{--zc:#32d17a;--zb:rgba(50,209,122,.075);--zln:rgba(50,209,122,.22)}
-.z-prodej{--zc:#f2c75e;--zb:rgba(242,199,94,.075);--zln:rgba(242,199,94,.24)}
-.z-deb{--zc:#b69cff;--zb:rgba(182,156,255,.085);--zln:rgba(182,156,255,.26)}
+.z-prodej{--zc:#32d17a;--zb:rgba(50,209,122,.075);--zln:rgba(50,209,122,.24)}
+.z-deb{--zc:#32d17a;--zb:rgba(50,209,122,.085);--zln:rgba(50,209,122,.26)}
 .z-info{--zc:#868b92;--zb:transparent;--zln:transparent}
 section.sek[class*=" z-"]{position:relative;isolation:isolate}
 section.sek[class*=" z-"] > .sek-h h2{position:relative}
@@ -901,21 +901,21 @@ section.sek[class*=" z-"] > .sek-h > span{color:color-mix(in srgb,var(--zc) 55%,
 section.sek[class*=" z-"] .kr-n{color:var(--zc);background:color-mix(in srgb,var(--zc) 14%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--zc) 30%,transparent)}
 /* debata: každý robot vlastní barvu */
 .db-a{color:#0b0c0e!important}
-.dbb-pr{background:#7cd4f2!important}.dbb-ku{background:#f2c75e!important}.dbb-br{background:#ff8a7a!important}
-.dbb-go{background:#32d17a!important}.dbb-se{background:#b69cff!important}.dbb-ko{background:#ffb35c!important}
+.dbb-pr{background:#32d17a!important}.dbb-ku{background:#32d17a!important}.dbb-br{background:#ff8a7a!important}
+.dbb-go{background:#32d17a!important}.dbb-se{background:#32d17a!important}.dbb-ko{background:#ffb35c!important}
 
 /* v8-19.1 (Lukáš 27. 12. 8:33: „ostatní stránky jako by ses na to vykašlal“): Brankáři – každý druhý zápas jemně podbarvený
    přes celou šířku, ať se dlouhý seznam dá číst po zápasech (box-shadow + clip-path, rozměry beze změny) */
-.z-tipy .karta > a.bz:nth-child(even){background:rgba(124,212,242,.06);box-shadow:0 0 0 100vmax rgba(124,212,242,.06);clip-path:inset(0 -100vmax)}
+.z-tipy .karta > a.bz:nth-child(even){background:rgba(50,209,122,.06);box-shadow:0 0 0 100vmax rgba(50,209,122,.06);clip-path:inset(0 -100vmax)}
 @media (min-width:720px){.z-tipy .karta > a.bz:nth-child(even){box-shadow:none;clip-path:none}}
 .z-tipy .bz-h b{color:var(--ice)}
 
 /* v8-19.2 (Lukáš 27. 12. 10:18: „mnoho stránek, na které jsi ani nešáhl“): barvy i tam, kde části nemají nadpis
    – stránka zápasu: blok tipu zeleně, tip na góly ledově; Ceník: Premium zlatě, VIP fialově; dlouhé seznamy po řádcích jemně střídané */
 main > .karta.blok:has(.kurz){--zc:#32d17a;--zb:rgba(50,209,122,.075);--zln:rgba(50,209,122,.22)}
-main > .karta.blok:has(h3){--zc:#7cd4f2;--zb:rgba(124,212,242,.06);--zln:rgba(124,212,242,.2)}
-.karta.plan-h{--zc:#f2c75e;--zb:rgba(242,199,94,.08);--zln:rgba(242,199,94,.26)}
-.karta.pl-vip{--zc:#b69cff;--zb:rgba(182,156,255,.085);--zln:rgba(182,156,255,.26)}
+main > .karta.blok:has(h3){--zc:#32d17a;--zb:rgba(50,209,122,.06);--zln:rgba(50,209,122,.2)}
+.karta.plan-h{--zc:#32d17a;--zb:rgba(50,209,122,.08);--zln:rgba(50,209,122,.26)}
+.karta.pl-vip{--zc:#32d17a;--zb:rgba(50,209,122,.085);--zln:rgba(50,209,122,.26)}
 main > .karta.blok:has(.kurz) .tip-k > span:first-child,main > .karta.blok:has(h3) .tip-k > span:first-child,
 .karta.plan-h .tip-k > span:first-child,.karta.pl-vip .tip-k > span:first-child{color:var(--zc)}
 @media (max-width:719px){
@@ -946,13 +946,13 @@ main > .karta.blok:has(.kurz) .tip-k > span:first-child,main > .karta.blok:has(h
 /* v8-20.0 (Lukáš 27. 12. 12:19): Jak to funguje = metodika CORE 4.3 SE nahoře, kapitoly s čísly 01–09 a ověřenými čísly jako dlaždice */
 .met-kap summary{gap:12px}
 .met-kap .met-n{flex:none;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:9px;font-size:13px;font-weight:700;
-  color:#b69cff;background:rgba(182,156,255,.12);box-shadow:inset 0 0 0 1px rgba(182,156,255,.28)}
+  color:#32d17a;background:rgba(50,209,122,.12);box-shadow:inset 0 0 0 1px rgba(50,209,122,.28)}
 .met-kap .met-t{flex:1;min-width:0}
 .met-kap[open] summary{color:var(--t)}
-.met-kap[open] .met-n{color:#0b0c0e;background:#b69cff;box-shadow:0 0 18px -4px rgba(182,156,255,.7)}
+.met-kap[open] .met-n{color:#0b0c0e;background:#32d17a;box-shadow:0 0 18px -4px rgba(50,209,122,.7)}
 .met-kap .met-j{color:var(--t);font-size:15px;line-height:1.5}
 .met-cis{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:10px;margin:4px 0 14px}
-.met-d{padding:12px;border-radius:12px;background:rgba(182,156,255,.07);box-shadow:inset 0 0 0 1px rgba(182,156,255,.16)}
+.met-d{padding:12px;border-radius:12px;background:rgba(50,209,122,.07);box-shadow:inset 0 0 0 1px rgba(50,209,122,.16)}
 .met-d b{display:block;font-size:20px;font-weight:700;letter-spacing:-.01em;color:var(--t)}
 .met-d small{display:block;margin-top:4px;font-size:12.5px;line-height:1.35;color:var(--s)}
 .jak-met .met-kap .met-cis,.jak-met .met-kap > p,.jak-met .met-kap > .met-l{margin-left:0;margin-right:0}
@@ -986,9 +986,9 @@ main > .karta.blok:has(.kurz),main > .karta.blok:has(h3),.karta.plan-h,.karta.pl
   /* grafy (Naše tipy zpětně, Živé tipy) = vyvýšené karty, stejné */
   .sek .karta.zive{background:var(--k)!important;border-radius:16px!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.07),0 10px 28px -18px rgba(0,0,0,.9)!important;padding:16px 18px!important;border:0!important}
   /* nabídka = jediná karta se zlatým lemem */
-  .sek.z-prodej > .karta.gar-k,.sek.z-prodej > .karta.nab{background:var(--k)!important;border-radius:16px!important;border:0!important;box-shadow:inset 0 0 0 1px rgba(242,199,94,.32)!important;padding:14px 18px!important}
-  .karta.plan-h{box-shadow:inset 0 0 0 1px rgba(242,199,94,.32)!important}
-  .karta.pl-vip{box-shadow:inset 0 0 0 1px rgba(182,156,255,.32)!important}
+  .sek.z-prodej > .karta.gar-k,.sek.z-prodej > .karta.nab{background:var(--k)!important;border-radius:16px!important;border:0!important;box-shadow:inset 0 0 0 1px rgba(50,209,122,.32)!important;padding:14px 18px!important}
+  .karta.plan-h{box-shadow:inset 0 0 0 1px rgba(50,209,122,.32)!important}
+  .karta.pl-vip{box-shadow:inset 0 0 0 1px rgba(50,209,122,.32)!important}
 }
 @media (max-width:719px){
   /* seznamy (dny, Co dál) zůstávají ploché – bez rámečku, jen čáry mezi řádky */
@@ -1001,7 +1001,7 @@ main > .karta.blok:has(.kurz),main > .karta.blok:has(h3),.karta.plan-h,.karta.pl
 
 /* ===== v8-23.0 (Lukáš 27. 12. 14:41: Jak to funguje „monotónní, ne premium, ne drahá, volné místo“) – karta algoritmu CORE nahoře */
 .core-h{position:relative;overflow:hidden}
-.core-h .core-k{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#b69cff}
+.core-h .core-k{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#32d17a}
 .core-h .core-n{margin-top:4px;font-size:32px;line-height:1.05;font-weight:800;letter-spacing:-.035em;color:var(--t)}
 .core-h .core-p{margin-top:8px;font-size:14.5px;line-height:1.45;color:var(--s)}
 .core-h .core-s{display:grid;grid-template-columns:repeat(3,1fr);margin-top:16px;padding-top:14px;border-top:1px solid var(--ln)}
@@ -1009,12 +1009,12 @@ main > .karta.blok:has(.kurz),main > .karta.blok:has(h3),.karta.plan-h,.karta.pl
 .core-h .core-s b{display:block;font-size:19px;font-weight:700;letter-spacing:-.02em;color:var(--t);white-space:nowrap}
 .core-h .core-s small{display:block;margin-top:3px;font-size:12.5px;line-height:1.3;color:var(--m)}
 @media (max-width:719px){
-  .core-h{border-radius:16px!important;padding:18px!important;background:var(--k)!important;box-shadow:inset 0 0 0 1px rgba(182,156,255,.28),0 12px 30px -18px rgba(0,0,0,.95)!important}
+  .core-h{border-radius:16px!important;padding:18px!important;background:var(--k)!important;box-shadow:inset 0 0 0 1px rgba(50,209,122,.28),0 12px 30px -18px rgba(0,0,0,.95)!important}
   /* otevřená kapitola = vyvýšená karta, zavřené kapitoly ploché řádky */
   /* kapitoly ploché (první obrazovka končí celým odstavcem, ne useknutou krabicí) */
   .jak-met > .karta{background:transparent!important;box-shadow:none!important}
   .jak-met .met-d{background:rgba(255,255,255,.035);box-shadow:inset 0 0 0 1px rgba(255,255,255,.07)}
-  .jak-met .met-d b{color:#cdbcff}
+  .jak-met .met-d b{color:#32d17a}
 }
 
 /* v8-24.0: stránka uvnitř aplikace (vrstva detailu) – bez hlavičky, záložek a patičky webu */
@@ -1026,15 +1026,15 @@ main > .karta.blok:has(.kurz),main > .karta.blok:has(h3),.karta.plan-h,.karta.pl
 .uc-tab{min-height:44px;border:0;border-radius:10px;background:transparent;color:var(--s);font:600 15px/1 inherit;cursor:pointer}
 .uc-tab.on{background:var(--k2);color:var(--t);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
 .uc-i{min-height:48px;padding:0 14px;border-radius:12px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.03);color:var(--t);font:16px/1.2 inherit}
-.uc-i:focus{outline:none;border-color:#7cc4ff}
+.uc-i:focus{outline:none;border-color:#32d17a}
 .uc-s{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.4;color:var(--s)}
-.uc-s input,.uc-sw input{width:20px;height:20px;flex:none;margin-top:1px;accent-color:#f2c75e}
-.uc-s a{color:#7cc4ff}
+.uc-s input,.uc-sw input{width:20px;height:20px;flex:none;margin-top:1px;accent-color:#32d17a}
+.uc-s a{color:#32d17a}
 .uc-err{min-height:0;color:#ff7b7b;font-size:14px}
 .uc-err:empty{display:none}
 .uc-r{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--ln);font-size:15px}
-.uc-r span{color:var(--s)}.uc-r b{color:var(--t);font-weight:600;text-align:right;word-break:break-all}.uc-r b.ok{color:var(--ok,#3ddc84)}
-.uc-vitej{color:var(--ok,#3ddc84);font-weight:600}
+.uc-r span{color:var(--s)}.uc-r b{color:var(--t);font-weight:600;text-align:right;word-break:break-all}.uc-r b.ok{color:var(--ok,#32d17a)}
+.uc-vitej{color:var(--ok,#32d17a);font-weight:600}
 .uc-vipk{display:flex;flex-wrap:wrap;gap:8px}.uc-vipk:not(:has(a:not([hidden]))){display:none}
 .uc-plan{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--ln)}
 .uc-pt b{display:block;color:var(--t);font-size:15px}.uc-pt small{display:block;margin-top:2px;color:var(--s);font-size:13px}
@@ -1059,20 +1059,20 @@ main > .karta.blok:has(.kurz),main > .karta.blok:has(h3),.karta.plan-h,.karta.pl
 .deb-pas::-webkit-scrollbar{display:none}
 .deb-ch{flex:none;scroll-snap-align:start;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;min-height:48px;padding:6px 14px;border:0;border-radius:12px;background:var(--k);box-shadow:inset 0 0 0 1px rgba(255,255,255,.07);color:var(--t);font:inherit;cursor:pointer}
 .deb-ch b{font-size:14px;font-weight:700;white-space:nowrap}
-.deb-ch small{font-size:12.5px;color:var(--m);white-space:nowrap}.deb-ch small.ma-tip{color:var(--ok,#3ddc84)}
-.deb-ch.on{background:var(--k2);box-shadow:inset 0 0 0 1.5px #b69cff}
+.deb-ch small{font-size:12.5px;color:var(--m);white-space:nowrap}.deb-ch small.ma-tip{color:var(--ok,#32d17a)}
+.deb-ch.on{background:var(--k2);box-shadow:inset 0 0 0 1.5px #32d17a}
 .deb-zav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;margin-bottom:10px;border-radius:12px;background:rgba(255,255,255,.035);box-shadow:inset 0 0 0 1px rgba(255,255,255,.07)}
 .deb-zav.ok{box-shadow:inset 0 0 0 1px rgba(61,220,132,.35)}
-.deb-zt b{display:block;font-size:17px;font-weight:700;color:var(--t)}.deb-zav.ok .deb-zt b{color:var(--ok,#3ddc84)}
+.deb-zt b{display:block;font-size:17px;font-weight:700;color:var(--t)}.deb-zav.ok .deb-zt b{color:var(--ok,#32d17a)}
 .deb-zt small{display:block;margin-top:2px;font-size:13px;color:var(--s)}
-.deb-det{flex:none;display:inline-flex;align-items:center;gap:4px;min-height:44px;color:#7cc4ff;font-size:14px;font-weight:600;text-decoration:none}
+.deb-det{flex:none;display:inline-flex;align-items:center;gap:4px;min-height:44px;color:#32d17a;font-size:14px;font-weight:600;text-decoration:none}
 @media (min-width:720px){.deb-pas{margin-left:0;margin-right:0;padding-left:0;padding-right:0}}
 .uc-zpet{font-size:14px;color:var(--t);font-weight:600}.uc-zpet[hidden]{display:none!important}
 :root{--m:#8f97a3}   /* v8-27.0 (posudek bod 1): drobné šedé texty světlejší – lepší čitelnost na tmavém */
 /* ===== v8-28.0 Bankroll (bankroll-v1.0) – kalkulačka nahoře, dnešní tipy s částkou, pravidla ===== */
 .br-k{display:flex;flex-direction:column;gap:12px}
 .br-in{display:flex;align-items:baseline;gap:8px;padding:6px 14px;border-radius:14px;background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
-.br-in:focus-within{box-shadow:inset 0 0 0 1.5px #7cc4ff}
+.br-in:focus-within{box-shadow:inset 0 0 0 1.5px #32d17a}
 .br-in input{flex:1;min-width:0;min-height:52px;border:0;background:none;color:var(--t);font-family:inherit;font-size:32px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-.02em;outline:none;padding:0}
 .br-kc{font-size:17px;font-weight:600;color:var(--s)}
 .br-chips{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
@@ -1083,7 +1083,7 @@ main > .karta.blok:has(.kurz),main > .karta.blok:has(h3),.karta.plan-h,.karta.pl
 .seg button.on{background:var(--k2);color:var(--t);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
 .br-vys{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding-top:12px;border-top:1px solid var(--ln)}
 .br-vys span{font-size:15px;color:var(--s)}
-.br-vys b{font-size:30px;font-weight:800;letter-spacing:-.02em;color:var(--ok,#3ddc84)}
+.br-vys b{font-size:30px;font-weight:800;letter-spacing:-.02em;color:var(--ok,#32d17a)}
 .br-p{margin-top:-6px;font-size:13px;color:var(--m);text-align:right}
 .br-r{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px;padding:8px 0;border-bottom:1px solid var(--ln);color:inherit;text-decoration:none}
 .br-r:last-child{border-bottom:0}
@@ -1092,14 +1092,14 @@ main > .karta.blok:has(.kurz),main > .karta.blok:has(h3),.karta.plan-h,.karta.pl
 .br-c{flex:none;font-size:17px;font-weight:700;color:var(--t)}
 .br-r.zam .br-l b{color:var(--s)}
 .br-nic{padding:14px 0;color:var(--s);font-size:14px}
-.br-zamek{display:flex;flex-direction:column;gap:10px;margin-top:12px;padding:14px 16px;border-radius:14px;background:var(--k);box-shadow:inset 0 0 0 1px rgba(242,199,94,.32)}
+.br-zamek{display:flex;flex-direction:column;gap:10px;margin-top:12px;padding:14px 16px;border-radius:14px;background:var(--k);box-shadow:inset 0 0 0 1px rgba(50,209,122,.32)}
 .br-zamek[hidden],#brHist[hidden],#brSoucet[hidden]{display:none!important}
 .br-zamek p{font-size:14px;color:var(--s)}
 .br-pv{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--ln)}
 .br-pv:last-child{border-bottom:0}
-.br-pv > b{flex:none;display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:8px;background:rgba(124,196,255,.12);color:#7cc4ff;font-size:13px;font-weight:700}
+.br-pv > b{flex:none;display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:8px;background:rgba(50,209,122,.12);color:#32d17a;font-size:13px;font-weight:700}
 .br-pv p{font-size:14.5px;line-height:1.45;color:var(--s)}.br-pv p b{color:var(--t)}
-#brHistV{font-size:26px;font-weight:800}#brHistV.ok{color:var(--ok,#3ddc84)}#brHistV.ko{color:#ff7b7b}
+#brHistV{font-size:26px;font-weight:800}#brHistV.ok{color:var(--ok,#32d17a)}#brHistV.ko{color:#ff7b7b}
 .br-dnes{padding:10px 12px;border-radius:10px;background:rgba(61,220,132,.08);color:var(--t);font-size:14px}.br-dnes[hidden]{display:none!important}
 /* ===== v8-28.1 (nezávislý kritik 29. 12.): Bankroll, Telegram, Účet, Ceník ===== */
 /* Bankroll: kalkulačka není tip – bez zelené záře; jeden styl ovladačů; výsledek bílý */
@@ -1114,7 +1114,7 @@ main > .karta.blok:has(.kurz),main > .karta.blok:has(h3),.karta.plan-h,.karta.pl
 .br-dnes{background:none;padding:10px 0 0;color:var(--s);font-size:14px;border-top:1px solid var(--ln);margin-top:4px;border-radius:0}
 .br-zm{flex:none;width:14px;height:16px;margin-right:-2px;background:no-repeat center/14px 16px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 16'%3E%3Crect x='1.5' y='7' width='11' height='8' rx='2' fill='none' stroke='%238f97a3' stroke-width='1.5'/%3E%3Cpath d='M4 7V5a3 3 0 0 1 6 0v2' fill='none' stroke='%238f97a3' stroke-width='1.5'/%3E%3C/svg%3E")}
 .br-r.zam{justify-content:flex-start}.br-r.zam .br-l{flex:1}
-.br-od{flex:none;display:inline-flex;align-items:center;gap:4px;min-height:44px;color:#f2c75e;font-size:15px;font-weight:600;text-decoration:none}
+.br-od{flex:none;display:inline-flex;align-items:center;gap:4px;min-height:44px;color:#32d17a;font-size:15px;font-weight:600;text-decoration:none}
 .br-brzy{font-size:14px;font-weight:500;color:var(--m)}
 .br-pv > b{background:none;color:var(--m);font-size:14px;font-weight:600;width:18px;justify-content:flex-start}
 .br-l small{text-wrap:pretty}
@@ -1131,7 +1131,7 @@ main > .karta.blok:has(.kurz),main > .karta.blok:has(h3),.karta.plan-h,.karta.pl
 .uc-f .gar{text-align:left}
 .uc-dnes{width:100%;justify-content:center}
 .uc-rb{width:100%;border:0;border-bottom:1px solid var(--ln);background:none;font:inherit;text-align:left;cursor:pointer;min-height:48px;align-items:center}
-.uc-rb b{display:inline-flex;align-items:center;gap:4px;color:#7cc4ff}
+.uc-rb b{display:inline-flex;align-items:center;gap:4px;color:#32d17a}
 .uc-brzy{flex:none;font-size:14px;color:var(--m)}
 .uc-sw{min-height:56px}
 /* Ceník: odstup karty od podnadpisu, bez vdov v seznamu */
@@ -1179,14 +1179,14 @@ main > .karta.blok:has(.kurz),main > .karta.blok:has(h3),.karta.plan-h,.karta.pl
 .uc-oko{position:absolute;top:50%;right:2px;width:44px;height:44px;margin-top:-22px;border:0;border-radius:10px;cursor:pointer;background:no-repeat center/22px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238f97a3' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z'/%3E%3Ccircle cx='12' cy='12' r='3'/%3E%3C/svg%3E")}
 .uc-oko.on{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23e6e8eb' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z'/%3E%3Ccircle cx='12' cy='12' r='3'/%3E%3Cpath d='M3 3l18 18'/%3E%3C/svg%3E")}
 .uc-s input,.uc-sheet .uc-s input{appearance:none;-webkit-appearance:none;flex:none;width:22px;height:22px;margin:0;border-radius:6px;background:transparent;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.32);cursor:pointer}
-.uc-s input:checked{background:#f2c75e no-repeat center/14px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%231a1405' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 8.5l3.2 3L13 4.5'/%3E%3C/svg%3E");box-shadow:none}
+.uc-s input:checked{background:#32d17a no-repeat center/14px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%231a1405' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 8.5l3.2 3L13 4.5'/%3E%3C/svg%3E");box-shadow:none}
 .uc-s.chyba input{box-shadow:inset 0 0 0 1.5px #ff6b6b}
 .uc-s{cursor:pointer}
 .uc-f:has(.uc-err:not(:empty)) .gar{display:none}
 .uc-err{font-size:14px;line-height:1.4;color:#ff8080}
 .uc-sw input{appearance:none;-webkit-appearance:none;flex:none;position:relative;width:51px;height:31px;margin:0;border-radius:16px;background:rgba(255,255,255,.16);cursor:pointer;transition:background .15s}
 .uc-sw input::after{content:"";position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.35);transition:transform .15s}
-.uc-sw input:checked{background:#3ddc84}.uc-sw input:checked::after{transform:translateX(20px)}
+.uc-sw input:checked{background:#32d17a}.uc-sw input:checked::after{transform:translateX(20px)}
 .uc-tg{width:100%;margin-top:4px}
 .uc-vitej{font-size:15px}
 .uc-18{margin-top:12px}.uc-18[hidden],#ucPlatInfo[hidden]{display:none!important}
@@ -1195,11 +1195,11 @@ main > .karta.blok:has(.kurz),main > .karta.blok:has(h3),.karta.plan-h,.karta.pl
 .vipz .vipz-chat{gap:8px}
 .vipz .vipz-b{background:#1e2733;border:0;border-radius:14px 14px 14px 4px;padding:10px 12px;max-width:none}
 .vipz .vipz-b small{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:2px}
-.vipz .vipz-b small b{font-size:13px;font-weight:700;color:#7cc4ff}
+.vipz .vipz-b small b{font-size:13px;font-weight:700;color:#32d17a}
 .vipz .vipz-b small i{font-style:normal;font-size:12px;color:var(--m)}
 @media (min-width:720px){.vipz h2{font-size:22px}}
 .pl-c b{white-space:nowrap}.pl-c{align-items:center}
-.br-hl .pozor{color:#f2c75e}
+.br-hl .pozor{color:#32d17a}
 .br-c.nic{color:var(--m)}
 .br-pv{align-items:baseline}.br-pv > b{height:auto;line-height:1.45;font-size:14.5px}
 @media (min-width:720px){#brDalsi .karta,.br-pravidla{padding:4px 20px}}
@@ -1221,5 +1221,83 @@ main > .karta.blok:has(.kurz),main > .karta.blok:has(h3),.karta.plan-h,.karta.pl
 /* v8-29.1 (Lukáš + Petr 29. 12.): účet jako kulaté tlačítko s ikonou profilu vpravo nahoře */
 .hl-ucet{flex:none;display:inline-flex;width:44px;height:44px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(255,255,255,.16);background:no-repeat center/22px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23e6e8eb' stroke-width='1.8' stroke-linecap='round'%3E%3Ccircle cx='12' cy='8.5' r='3.8'/%3E%3Cpath d='M4.5 20c1.3-3.6 4.2-5.4 7.5-5.4s6.2 1.8 7.5 5.4'/%3E%3C/svg%3E");transition:transform .12s}
 .hl-ucet:active{transform:scale(.94)}
-.ja-prem .hl-ucet{background-color:var(--k2);box-shadow:inset 0 0 0 1px rgba(124,196,255,.45)}
-.hl-ucet[aria-current]{box-shadow:inset 0 0 0 1.5px #7cc4ff}
+.ja-prem .hl-ucet{background-color:var(--k2);box-shadow:inset 0 0 0 1px rgba(50,209,122,.45)}
+.hl-ucet[aria-current]{box-shadow:inset 0 0 0 1.5px #32d17a}
+
+/* ================= v9-0.1 (Lukáš 29. 12. 14:06: „udělej to tak, aby to bylo profesionálně“) =================
+   Jeden systém pro všechny stránky: jedna hlavní barva (zelená BANGER), jinak bílá a šedé; červená jen prohra.
+   4 velikosti písma (28 / 20 / 16 / 13), mezery po 8 px, jeden typ karty, jedno hlavní a jedno vedlejší tlačítko.
+   Žádné záře, přechody ani barevné proužky; mezery se nikde neroztahují (html.v9 vypíná dorovnávání první obrazovky). */
+:root{--zl:#32d17a;--bg:#0a0b0d;--k:#15181c;--k2:#1e2227;--ln:rgba(255,255,255,.06);--t:#f5f6f7;--s:#a3a8ae;--m:#7d838a;--r:16px}
+.v9 body{font-size:15px;line-height:1.45}
+/* nadpisy */
+.v9 .tit{padding-top:20px}
+.v9 .tit h1{font-size:28px;font-weight:800;letter-spacing:-.025em;line-height:1.15}
+.v9 .tit p{margin-top:4px;font-size:15px;color:var(--s)}
+.v9 .sek{margin-top:32px}
+.v9 .sek-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:12px;padding:0}
+.v9 .sek-h h2{font-size:20px;font-weight:700;letter-spacing:-.02em;color:var(--t)}
+.v9 .sek-h h2::before{display:none!important}
+.v9 .sek-h > span{font-size:13px;font-weight:500;color:var(--m)!important}
+.v9 .sek-h > span a,.v9 .sek-h > a{color:var(--tip)!important}
+.v9 .sek.den .sek-h h2{font-size:16px;font-weight:600;color:var(--s)}
+/* karty: jeden typ */
+.v9 .karta.tip,.v9 .hk,.v9 .tabule,.v9 .nab,.v9 .br-k,.v9 .vipz,.v9 .uc-f,.v9 .uc-k,.v9 .plan{background:var(--k)!important;background-image:none!important;border:0!important;box-shadow:none!important;border-radius:var(--r)}
+.v9 .karta::before,.v9 .karta::after,.v9 .hk::before,.v9 .hk::after{display:none!important}
+.v9 .karta.tip{padding:20px}
+.v9 .plan-h{box-shadow:inset 0 0 0 1.5px rgba(50,209,122,.55)!important}
+/* barvy týmů pryč – zkratky bílé, výrazný je jen tip */
+.v9 .tz > span[style],.v9 [data-tym] > span[style],.v9 .zk[style]{color:var(--t)!important}
+.v9 .tz > span{font-weight:700;letter-spacing:.01em}
+/* seznam zápasů: každý zápas vlastní karta (Petr 14:03: „jasně oddělené“) */
+.v9 .karta:has(> a.rz){background:none!important;border-radius:0;overflow:visible;display:flex;flex-direction:column;gap:8px}
+.v9 .karta > a.rz{margin:0!important;min-height:64px;padding:0 16px;border:0!important;border-radius:14px;background:var(--k)}
+.v9 .karta > a.rz::after{display:none}
+.v9 .karta > a.rz:active{background:var(--k2)}
+.v9 .rz .a b,.v9 .rz .h b{font-size:18px}
+.v9 .rz .st{font-size:13px;color:var(--m)}
+.v9 .karta > a.rz.tip,.v9 .karta > a.rz[class*="tip"]{box-shadow:inset 0 0 0 1.5px rgba(50,209,122,.5)}
+/* tlačítka: jedno hlavní (zelené plné), jedno vedlejší */
+.v9 .btn-z{height:52px;border-radius:14px;background:var(--tip)!important;background-image:none!important;box-shadow:none!important;color:#062612;font-size:16px;font-weight:700;letter-spacing:-.01em;transition:transform .12s ease,filter .12s}
+.v9 .btn-z:active{transform:scale(.98);filter:brightness(.95)}
+.v9 .btn-s{height:48px;border:0!important;border-radius:14px;background:var(--k2)!important;box-shadow:none!important;color:var(--t);font-size:15px;font-weight:600;transition:transform .12s}
+.v9 .btn-s:active{transform:scale(.98)}
+.v9 .hl .hl-ucet{border-radius:50%}
+/* řádky odkazů a seznamů */
+.v9 .odk{min-height:56px;font-size:15px}
+.v9 .karta > .odk + .odk,.v9 .karta > a + a.odk{border-top:1px solid var(--ln)}
+.v9 .seg{background:rgba(0,0,0,.3)!important;padding:4px;border-radius:12px}
+.v9 .seg button[aria-selected=true],.v9 .seg button.on{background:var(--k2);color:var(--t)}
+/* popisky karet */
+.v9 .tip-k{font-size:13px;font-weight:600;color:var(--s)}
+.v9 .tip-k a{color:var(--tip)}
+.v9 .pozn{font-size:13px;color:var(--m)}
+
+.v9 main span[style*="color:#"],.v9 main b[style*="color:#"],.v9 main a[style*="color:#"]{color:var(--t)!important}
+.v9 .karta > a.rz{padding:0 16px!important}
+.v9 .karta > *:nth-child(even){box-shadow:none!important;clip-path:none!important}
+.v9 .karta > .tl-r:nth-child(even),.v9 .karta > .vr:nth-child(even){background:transparent!important}
+.v9 .karta > a.rz:nth-child(even){background:var(--k)!important}
+.v9 .karta > a.rz+a.rz::before{display:none}
+.v9 svg.e text,.v9 svg.zk text{fill:var(--t)}
+.v9 .tb-zk{color:var(--t)!important}
+:root{--ice:#f5f6f7}
+.v9 main .karta > a.rz:has(.tp){box-shadow:inset 0 0 0 1.5px rgba(50,209,122,.55)!important;padding-left:16px!important}
+.v9 main .karta > a.rz:has(.tp)::after{display:none!important}
+.v9 .karta.blok{padding:20px!important;background:var(--k)!important;border-radius:var(--r)!important}
+.v9 .karta.blok .kurz{margin-left:0;margin-right:0}
+.v9 .sek-h h2 span{font:inherit;color:inherit;letter-spacing:inherit}
+.v9 .plan{padding:20px!important;border-radius:var(--r)!important;overflow:hidden}
+.v9 .plan + .plan{margin-top:12px}
+.v9 .core-k{text-transform:none!important;letter-spacing:0!important;font-size:13px!important;font-weight:600!important;color:var(--tip)!important}
+.v9 .met-n{background:var(--k2)!important;color:var(--s)!important;box-shadow:none!important}
+/* v9: Kdo dá gól pro předplatitele (Petr 29. 12.) */
+.v9 .gt-v9{box-shadow:none!important}
+.v9 .gt-top{display:flex;align-items:baseline;gap:10px;padding-bottom:16px;margin-bottom:8px;border-bottom:1px solid var(--ln)}
+.v9 .gt-xg{font-size:40px;font-weight:800;letter-spacing:-.03em;line-height:1;color:var(--t)}
+.v9 .gt-xgp{font-size:15px;color:var(--s)}
+.v9 .gt-nad{margin:8px 0 2px;font-size:13px;font-weight:600;color:var(--s)}
+.v9 .gt-v9 .gt-r{min-height:52px}
+.v9 .gt-v9 .gt-j{font-size:16px;font-weight:600;color:var(--t)}
+.v9 .gt-v9 .gt-p{font-size:18px;font-weight:800;color:var(--tip)}
+.v9 .gt-pozn{margin-top:8px;font-size:13px;color:var(--m)}

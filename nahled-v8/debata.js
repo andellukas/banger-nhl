@@ -71,7 +71,14 @@
     vsichni.sort(function (a, b) { return b[2] - a[2]; });
     vsichni = vsichni.slice(0, 3); if (!vsichni.length) return;
     while (k.firstChild) k.removeChild(k.firstChild);
-    var h = el('div', 'gt-h'); h.appendChild(el('span', 'gt-z', 'Máš v předplatném')); k.appendChild(h);
+    // v9 (Petr 29. 12. 14:05): nahoře očekávané góly velkým číslem, pod tím tři nejpravděpodobnější střelci
+    if (g.ocekavane_goly) {
+      var top = el('div', 'gt-top');
+      top.appendChild(el('b', 'num gt-xg', String(Math.round(g.ocekavane_goly * 10) / 10).replace('.', ',')));
+      top.appendChild(el('span', 'gt-xgp', 'gólů čekáme v zápase'));
+      k.appendChild(top);
+    }
+    k.appendChild(el('p', 'gt-nad', 'Nejspíš dají gól'));
     vsichni.forEach(function (x) {
       var r = el('div', 'gt-r gt-ok');
       if (erby[x[0]]) r.appendChild(erby[x[0]].cloneNode(true)); else r.appendChild(el('span', 'gt-t', x[0]));
@@ -79,8 +86,8 @@
       r.appendChild(el('b', 'num gt-p', Math.round(x[2] * 100) + ' %'));
       k.appendChild(r);
     });
-    if (g.ocekavane_goly) k.appendChild(el('p', '', 'Čekáme zhruba ' + String(Math.round(g.ocekavane_goly * 10) / 10).replace('.', ',') + ' gólu v zápase. Šance, že hráč dá aspoň jeden gól.'));
-    k.classList.remove('nab');
+    k.appendChild(el('p', 'gt-pozn', 'Šance, že hráč dá aspoň jeden gól.'));
+    k.classList.remove('nab'); k.classList.add('gt-v9');
     try { dispatchEvent(new Event('banger:panel')); } catch (e) { }
   }
   api('me.php').then(function (ja) {

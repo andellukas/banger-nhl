@@ -70,7 +70,7 @@
     return rez ? vh - rez.getBoundingClientRect().top : 0;
   }
   var posunute = [];
-  function fit() {
+  function fit() { if (document.documentElement.classList.contains('v9')) return;   /* v9-0.1: přirozené mezery, nic se neroztahuje */ 
     if (window.BANGER_P2) return;   // v8-8.1: dorovnává plocha2.js
     if (document.querySelector('main [role=tabpanel]')) return;   /* v8-7.5 (Lukáš 22:47): Výsledky dorovnává jejich vlastní skript (v8-7.2+) – dvě dorovnání se rvala a po přepnutí na Góly dělala díru pod kartou */
     var k = [].filter.call(document.querySelectorAll('main .hk'), function (e) { return e.offsetParent; })[0]; if (!k) return;   // v8-3.5: viditelná karta (i záložka Góly)   // v8-3.2: úvodní stránku dorovnává její vlastní skript (karta .tip.roztazena) – dvě dorovnání se rvala a karta se rozbila (Lukáš 11:46)
