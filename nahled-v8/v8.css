@@ -1506,3 +1506,6 @@ main > .karta.blok:has(.kurz),main > .karta.blok:has(h3),.karta.plan-h,.karta.pl
 /* v10-0.8: zamčený tip v řádku zápasu – zlatý štítek, ať je vidět, že tu tip je */
 .v9 .rz .tipz.zk{display:inline-flex;align-items:center;gap:3px;margin-top:2px;padding:1px 7px;border-radius:999px;background:rgba(242,199,94,.16);color:#f2c75e;font-weight:700}
 .ja-prem .v9 .rz .tipz.zk,.v9.ja-prem .rz .tipz.zk{background:rgba(255,255,255,.06);color:var(--m)}
+/* v10-0.10: oprava – atribut hidden musí vyhrát nad display:flex karet (karta „Zkušební dny skončily“ se ukazovala i ve zkoušce) */
+#ucKonec[hidden],#ucVipR[hidden],.uc-konec[hidden],#v10Konec[hidden]{display:none!important}
+.v9 .uc-sheet .btn-z:disabled,.v9 #ucNPlatit:disabled{opacity:.45;cursor:not-allowed}

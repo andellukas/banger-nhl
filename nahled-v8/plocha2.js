@@ -91,6 +91,15 @@
     var t = m.querySelector('.tit'); if (t) t.insertAdjacentElement('afterend', k); else m.insertBefore(k, m.firstChild);
     document.querySelectorAll('main a.btn-z').forEach(function (b) { if (/Vyzkoušet|3 dny zdarma|Odemknout/.test(b.textContent)) { b.textContent = 'Pokračovat za 249 Kč měsíčně'; b.setAttribute('href', location.origin + S + 'ucet.html?koupit=premium_month'); } });
     document.querySelectorAll('main .cena').forEach(function (c) { if (/3 dny zdarma|odemkneš/.test(c.textContent)) c.textContent = 'Zrušíš kdykoli jedním klepnutím.'; });
+    // texty pro nového návštěvníka po konci zkoušky přepsat (kritik-uživatel)
+    document.querySelectorAll('main a, main p, main small, main span').forEach(function (e) {
+      if (e.children.length > 1) return;
+      var t = e.firstChild && e.firstChild.nodeType === 3 ? e.firstChild : null; if (!t) return;
+      var v = t.nodeValue;
+      v = v.replace(/· 3 dny zdarma/g, '· 249 Kč měsíčně').replace(/Bez karty\. Po 3 dnech se nic samo nezaplatí\./, 'Zrušíš kdykoli jedním klepnutím.').replace(/^pak 249 Kč/, '249 Kč').replace(/Založit účet zdarma/, 'Pokračovat za 249 Kč měsíčně');
+      if (v !== t.nodeValue) t.nodeValue = v;
+    });
+    document.querySelectorAll('.tg-kroky .kr:first-child').forEach(function (k) { k.style.display = 'none'; });
   }
   // v8-28.2 (kritik 2. kolo): po registraci nebo přihlášení v Účtu se menu přepne hned, bez nového načtení
   addEventListener('banger:ja', function () { try { var c = JSON.parse(sessionStorage.getItem(K) || 'null'); if (c) { nastav(c.p, c.z); DO = c.d || ''; PL = !!c.pl; if (c.p) uklid(); } } catch (e) { } });
