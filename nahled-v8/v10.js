@@ -88,7 +88,7 @@
   // v10-0.6 (Lukáš 18:30): zápas s naším tipem vždy jako první v seznamu
   function tipPrvni() {
     document.querySelectorAll('main .sek > .karta').forEach(function (k) {
-      var t = [].filter.call(k.querySelectorAll(':scope > a.rz'), function (r) { return r.querySelector('.tp'); });
+      var t = [].filter.call(k.querySelectorAll(':scope > a.rz'), function (r) { return r.querySelector('.tp'); }).concat([].filter.call(k.querySelectorAll(':scope > a.rz'), function (r) { return !r.querySelector('.tp') && r.querySelector('.tipz.zk'); }));   // Tip dne první, za ním zamčené tipy
       for (var i = t.length - 1; i >= 0; i--) { var prvni = k.querySelector(':scope > a.rz'); if (prvni !== t[i]) k.insertBefore(t[i], prvni); }
     });
   }
