@@ -40,7 +40,7 @@
     oko();
     var ja = st.ja;
     $('#ucForm').hidden = !!ja; $('#ucIn').hidden = !ja; 
-    $('#ucPod').textContent = ja ? (ja.premium && !ja.zaplaceno ? 'Zkušební dny do ' + datum(ja.premium_until) + '.' : ja.premium ? 'Předplatné aktivní.' : 'Tvůj účet BANGER.') : 'Celý BANGER na 3 dny zdarma, bez karty.';
+    $('#ucPod').textContent = ja ? ('Tvůj BANGER na jednom místě.') : 'Celý BANGER na 3 dny zdarma, bez karty.';
     if (!ja) return;
     $('#ucEmail').textContent = ja.email;
     $('#ucPrem').textContent = ja.premium ? (ja.zaplaceno ? 'aktivní do ' : 'zkušební dny do ') + datum(ja.premium_until) : 'ne';
