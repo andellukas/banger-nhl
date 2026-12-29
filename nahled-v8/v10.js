@@ -126,6 +126,8 @@
     });
   }
   addEventListener('banger:ja', function () { setTimeout(odemceno, 50); });
+  // v10-0.15 (kritik vzhledu): na stránce zápasu je zvýrazněná záložka Tipy (aria-current="true" – přejetí prstem tu záložky nepřepíná)
+  (function () { if (!/\/zapas\//.test(location.pathname)) return; var z = document.querySelector('.zal'); if (!z || z.querySelector('[aria-current]')) return; var a = z.querySelector('a'); if (a) a.setAttribute('aria-current', 'true'); })();
   var hotovo = false;
   function vse() { odemceno(); tipPrvni(); pruhy(); odznaky(); ucet(); ikony(); if (!hotovo) { hotovo = true; jednaPlocha(); } }
   document.addEventListener('DOMContentLoaded', function () { tipPrvni(); pruhy(); odznaky(); ikony(); });

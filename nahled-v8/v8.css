@@ -1514,3 +1514,20 @@ main > .karta.blok:has(.kurz),main > .karta.blok:has(h3),.karta.plan-h,.karta.pl
 .v9 .v10-odm{margin:0 0 8px;padding:10px 12px;border-radius:12px;background:rgba(50,209,122,.10);border:1px solid rgba(50,209,122,.28);display:flex;flex-direction:column;gap:2px;font-size:13px;line-height:1.35}
 .v9 .v10-odm b{color:#32d17a;font-size:13px;font-weight:700}
 .v9 .v10-odm span{color:#c9d1d9}
+/* v10-0.15 (kritik vzhledu): Brankáři – dva pevné sloupce, nic nepřeteče přes kartu, dlouhá jména s výpustkou */
+.v9 main .karta > a.bz{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}
+.v9 main .karta > a.bz > .bg{min-width:0;overflow:hidden}
+.v9 main .karta > a.bz > .bg .bj{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1 1 auto}
+.v9 main .karta > a.bz > .bg .v10-odz{flex:0 0 auto}
+.v9 main .karta > a.bz > .bg > span:empty{display:none}
+/* hlavička sekce: popisek vpravo na stejné účaří jako nadpis, nadpis se kvůli němu neláme */
+.v9 main .sek-h{align-items:center!important}
+.v9 main .sek-h > span{flex:0 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.v9 main .sek-h h2{flex:0 0 auto}
+/* v10-0.15: brankáři na stránce zápasu – malý štítek, jméno na 1 řádku */
+.v9 .ra > .v10-odz{flex:0 0 auto!important}
+.v9 .ra > span:not(.e):not(.v10-odz){white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.v9 .ra > em{flex:0 0 auto}
+/* zpět jako text s šipkou (vzor iOS), ne dlaždice – stejná výška, nic se neposune */
+.v9 .zpet a,.v9 .zpet > a{background:transparent!important;padding-left:0!important;padding-right:8px!important;color:#32d17a!important}
+.v9 .zpet a .chev{border-color:#32d17a!important}
