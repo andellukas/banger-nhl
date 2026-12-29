@@ -1,6 +1,6 @@
 {
  "model": "CORE 4.3 SE v2.5",
- "vytvoreno": "2026-12-29T02:23:35Z",
+ "vytvoreno": "2026-12-29T02:30:52Z",
  "tipDne": 2026020624,
  "tipyZamcene": false,
  "tipDneDruh": "model",
@@ -621,7 +621,7 @@
    "awayName": "Los Angeles Kings",
    "slug": "2026-12-28-los-angeles-vancouver",
    "hasGoals": true,
-   "cas": "v noci 3:30",
+   "cas": "Hraje se",
    "kdy": "v noci na úterý 3:30",
    "fav": "LAK",
    "favShort": "Los Angeles",
@@ -692,8 +692,8 @@
    "gkNepotvrzen": [
     "LAK"
    ],
-   "verdikt": null,
-   "rozborZamceny": true,
+   "verdikt": "Bez sázky na vítěze. Výhoda proti sázkovkám nestačí.",
+   "rozborZamceny": false,
    "tipDrive": null
   },
   {
