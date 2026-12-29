@@ -132,6 +132,11 @@
   (function () { if (!/\/zapas\//.test(location.pathname)) return; var z = document.querySelector('.zal'); if (!z || z.querySelector('[aria-current]')) return; var a = z.querySelector('a'); if (a) a.setAttribute('aria-current', 'true'); })();
   // v10-0.18: odkaz, který vede na tutéž stránku (např. „Jak to funguje“ na stránce Telegram), schovat
   (function () { var tu = location.pathname.replace(/index\.html$/, ''); document.querySelectorAll('main a.odk[href]').forEach(function (a) { try { var u = new URL(a.getAttribute('href'), location.href); if (u.origin === location.origin && !u.hash && u.pathname.replace(/index\.html$/, '') === tu && !u.search) a.style.display = 'none'; } catch (e) { } }); })();
+  // v10-0.20 (kritik): odkaz, který už je v „Co dál“, se v patičce neopakuje
+  (function () {
+    var cd = [].slice.call(document.querySelectorAll('main .sek .karta a[href]')).map(function (x) { return x.getAttribute('href'); });
+    document.querySelectorAll('footer.pata nav a[href]').forEach(function (x) { if (cd.indexOf(x.getAttribute('href')) >= 0) x.style.display = 'none'; });
+  })();
   var hotovo = false;
   function vse() { odemceno(); tipPrvni(); pruhy(); odznaky(); ucet(); ikony(); if (!hotovo) { hotovo = true; jednaPlocha(); } }
   document.addEventListener('DOMContentLoaded', function () { tipPrvni(); pruhy(); odznaky(); ikony(); });
