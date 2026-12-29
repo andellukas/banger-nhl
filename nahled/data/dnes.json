@@ -1,13 +1,13 @@
 {
  "model": "CORE 4.3 SE v2.5",
- "vytvoreno": "2026-12-29T17:35:24Z",
+ "vytvoreno": "2026-12-29T17:45:30Z",
  "tipDne": 2026020635,
  "tipyZamcene": false,
  "tipDneDruh": "model",
  "tipDneTym": "PHI",
  "tipDneOd": 1.58,
  "tipDneKurz": 1.741,
- "aktualizace": "2026-12-29T17:29:29Z",
+ "aktualizace": "2026-12-29T17:44:43Z",
  "zapasy": [
   {
    "gameId": 2026020626,
@@ -631,13 +631,13 @@
    "start": "2026-12-30T01:00:00Z",
    "home": "CHI",
    "away": "VGK",
-   "predictedAt": "2026-12-29T16:13:21+00:00",
+   "predictedAt": "2026-12-29T17:44:43+00:00",
    "version": "shadow-v1.19",
    "tip": null,
-   "sha": "fe1118655f023407",
+   "sha": "28142489743a06ee",
    "homeShort": "Chicago",
    "awayShort": "Vegas",
-   "pHome": 0.4089,
+   "pHome": 0.3921,
    "marketPHome": 0.3836,
    "decHome": 2.5,
    "decAway": 1.556,
@@ -661,8 +661,8 @@
    "kdy": "v noci na středu 2:00",
    "fav": "VGK",
    "favShort": "Vegas",
-   "favP": 0.5911,
-   "vyplatiOd": 1.7,
+   "favP": 0.6079,
+   "vyplatiOd": 1.65,
    "edge": null,
    "cesi": [
     {
@@ -722,11 +722,11 @@
    "gkAlt": {
     "CHI": [
      "Commesso",
-     0.4086
+     0.3919
     ],
     "VGK": [
      "Hart",
-     0.5896
+     0.6064
     ]
    },
    "gkNepotvrzen": [
