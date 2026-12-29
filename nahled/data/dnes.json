@@ -1,13 +1,13 @@
 {
  "model": "CORE 4.3 SE v2.5",
- "vytvoreno": "2026-12-29T17:19:26Z",
+ "vytvoreno": "2026-12-29T17:30:27Z",
  "tipDne": 2026020635,
  "tipyZamcene": false,
  "tipDneDruh": "model",
  "tipDneTym": "PHI",
  "tipDneOd": 1.58,
  "tipDneKurz": 1.741,
- "aktualizace": "2026-12-29T17:14:13Z",
+ "aktualizace": "2026-12-29T17:29:29Z",
  "zapasy": [
   {
    "gameId": 2026020626,
@@ -225,10 +225,10 @@
    "start": "2026-12-30T00:00:00Z",
    "home": "OTT",
    "away": "DAL",
-   "predictedAt": "2026-12-29T16:28:29+00:00",
+   "predictedAt": "2026-12-29T17:29:29+00:00",
    "version": "shadow-v1.19",
    "tip": null,
-   "sha": "8b7a397c119eb8d4",
+   "sha": "b4f531a0051f4f4e",
    "homeShort": "Ottawa",
    "awayShort": "Dallas",
    "pHome": 0.6007,
@@ -267,7 +267,7 @@
     },
     "DAL": {
      "jmeno": "Jake Oettinger",
-     "stav": "projected",
+     "stav": "confirmed",
      "cech": null
     }
    },
@@ -308,15 +308,8 @@
      }
     }
    },
-   "gkAlt": {
-    "DAL": [
-     "DeSmith",
-     0.3958
-    ]
-   },
-   "gkNepotvrzen": [
-    "DAL"
-   ],
+   "gkAlt": {},
+   "gkNepotvrzen": [],
    "verdikt": null,
    "rozborZamceny": true,
    "tipDrive": null
