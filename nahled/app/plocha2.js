@@ -26,7 +26,9 @@
   if (location.pathname.indexOf('nahled') >= 0 && location.pathname.indexOf('app') >= 0) return;   // aplikace má vlastní účet
   var K = 'banger_ja', S = String.fromCharCode(47), H = document.documentElement;
   function nastav(p, z) { H.classList.toggle('ja-prem', !!p); H.classList.toggle('ja-zkus', !!p && !z); }   // ja-zkus = zkušební 3 večery (ještě nezaplatil)
-  try { var c = JSON.parse(sessionStorage.getItem(K) || 'null'); if (c && Date.now() - c.t < 6e5) nastav(c.p, c.z); } catch (e) { }
+  var DO = '';   // v8-28.2 (kritik 2. kolo): do kdy běží zkušební dny – zkoušející to vidí u nabídky předplatného
+  function dat(x) { var m = /^(\d{4})-(\d\d)-(\d\d)/.exec(x || ''); return m ? (+m[3]) + '.\u00a0' + (+m[2]) + '.\u00a0' + m[1] : ''; }
+  try { var c = JSON.parse(sessionStorage.getItem(K) || 'null'); if (c && Date.now() - c.t < 6e5) { nastav(c.p, c.z); DO = c.d || ''; } } catch (e) { }
   function prodejni(a) { var h = a.getAttribute('href') || ''; return /ucet\.html/.test(h) && !/koupit=vip/.test(h) || /cenik\.html/.test(h) && a.closest('.akce,.nab,.gar-k'); }
   function uklid() {
     if (!H.classList.contains('ja-prem')) return;
@@ -35,7 +37,7 @@
       if (a.closest('.tip-k') && a.closest('section.karta.blok')) return;   // zámek u doporučení odemyká debata.js
       if (a.closest('.vipz')) {   // v8-28.1 (kritik): na stránce Telegram má předplatitel i zkoušející rovnou Připojit
         a.textContent = 'Připojit Telegram'; a.className = 'btn-s'; a.setAttribute('href', location.origin + S + 'ucet.html');
-        var cp = a.parentNode.querySelector('.cena'); if (cp) cp.textContent = 'V Účtu klepni na Telegram, robot tě pustí dovnitř.';
+        var cp = a.parentNode.querySelector('.cena'); if (cp) cp.textContent = 'Otevře se Účet, odtud tě pustí robot.';
         return;
       }
       if (a.classList.contains('db-z')) {   // Lukáš 20:09: kdo má předplatné nebo zkušební dny, má z ukázky rovnou otevřít debatu
@@ -55,7 +57,8 @@
         if (sz && nh && /zdarma/i.test(nh.textContent)) { sz.style.display = 'none'; return; }
         a.textContent = 'Předplatit za 149 Kč měsíčně'; a.setAttribute('href', location.origin + S + 'ucet.html?koupit=premium_month_zakl');
         var bl = a.closest('.akce, .nab, .gar-k') || a.parentNode;
-        bl.querySelectorAll('.cena, .gar, .cen-o').forEach(function (x) { (x.closest('.cena, .gar') || x).style.display = 'none'; });
+        var prv = true;
+        bl.querySelectorAll('.cena, .gar, .cen-o').forEach(function (x) { var y = x.closest('.cena, .gar') || x; if (prv && DO && y.matches('.cena, .gar')) { y.textContent = 'Zkušební dny máš do ' + DO + '.'; prv = false; } else y.style.display = 'none'; });
         return;
       }
       if (hero && akce) { akce.style.display = 'none'; return; }
@@ -71,11 +74,14 @@
     });
     document.querySelectorAll('.hl .btn-s').forEach(function (b) { if (/app/.test(b.getAttribute('href') || '')) { b.textContent = 'Účet'; b.setAttribute('href', location.origin + S + 'ucet.html'); } });
   }
+  // v8-28.2 (kritik 2. kolo): po registraci nebo přihlášení v Účtu se menu přepne hned, bez nového načtení
+  addEventListener('banger:ja', function () { try { var c = JSON.parse(sessionStorage.getItem(K) || 'null'); if (c) { nastav(c.p, c.z); DO = c.d || ''; if (c.p) uklid(); } } catch (e) { } });
   document.addEventListener('DOMContentLoaded', function () {
     uklid();
     fetch(location.origin + S + 'api' + S + 'me.php', { credentials: 'same-origin', cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (j) {
       var p = !!(j && (j.premium || j.vip)), z = !!(j && (j.zaplaceno || j.vip)), bylo = H.classList.contains('ja-prem');
-      try { sessionStorage.setItem(K, JSON.stringify({ p: p, z: z, t: Date.now() })); } catch (e) { }
+      DO = dat(j && j.premium_until);
+      try { sessionStorage.setItem(K, JSON.stringify({ p: p, z: z, d: DO, t: Date.now() })); } catch (e) { }
       nastav(p, z); if (p && !bylo) { uklid(); try { dispatchEvent(new Event('banger:panel')); } catch (e) { } }
       else if (!p && bylo) location.reload();
     }).catch(function () { });

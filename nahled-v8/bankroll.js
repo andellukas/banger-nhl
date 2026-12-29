@@ -56,7 +56,7 @@
       if (!x.zam) r.href = location.origin + S + 'zapas' + S + x.z.slug + '.html';
       var l = el('span', 'br-l');
       l.appendChild(el('b', '', x.zam ? x.z.awayShort + ' – ' + x.z.homeShort : 'Tip: ' + x.tym));
-      l.appendChild(el('small', '', x.zam ? cas(x.z) + ' · tip v předplatném' : x.z.awayShort + ' – ' + x.z.homeShort + ' · ' + cas(x.z) + (x.kurz ? ' · kurz\u00a0' + String(x.kurz.toFixed(2)).replace('.', ',') : '')));
+      l.appendChild(el('small', '', x.zam ? cas(x.z) + ' · tip v předplatném' : x.z.awayShort + ' – ' + x.z.homeShort + ' · ' + cas(x.z) + (x.kurz ? '\u00a0· kurz\u00a0' + String(x.kurz.toFixed(2)).replace('.', ',') : '')));
       r.appendChild(l);
       if (x.zam) {   // kritik: zámek vlevo, vpravo akce
         r.insertBefore(el('span', 'br-zm', ''), l);

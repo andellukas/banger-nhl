@@ -32,7 +32,7 @@
     $('#ucBtn').textContent = r === 'login' ? 'Přihlásit' : 'Založit účet zdarma';
     $('#ucSouhlasBox').hidden = r === 'login'; $('#ucTipBox').hidden = r === 'login';
     $('#ucHeslo').autocomplete = r === 'login' ? 'current-password' : 'new-password';
-    $('#ucHeslo').placeholder = r === 'login' ? 'Heslo' : 'Heslo, aspoň 8 znaků';
+    $('#ucHeslo').placeholder = r === 'login' ? '' : 'aspoň 8 znaků';
   }
 
   function kresli() {
@@ -56,7 +56,7 @@
       k.addEventListener('click', function () { otevriNakup(p); });
       r.appendChild(t); r.appendChild(p.price_czk > 0 && st.platby ? k : el('small', 'uc-brzy', 'Placení brzy')); box.appendChild(r);   // kritik: místo ztlumeného tlačítka text
     });
-    $('#ucPlatInfo').textContent = st.platby ? 'Platba kartou, Apple Pay, Google Pay nebo převodem přes GoPay.' : 'Placení zapneme brzy. Do té doby máš 3 dny zdarma.';
+    $('#ucPlatInfo').textContent = st.platby ? 'Platba kartou, Apple Pay, Google Pay nebo převodem přes GoPay.' : 'Zkušební dny ti běží bez karty.';
     $('#ucVipR').onclick = function () {   // kritik: řádek Telegram jde rovnou připojit
       $('#ucVip').firstChild.textContent = 'Chvíli…';
       api('vip-pozvanka.php', {}).then(function (r) { if (r && r.url) location.href = r.url; else $('#ucVip').firstChild.textContent = 'Zkus to za chvíli'; });
@@ -81,7 +81,7 @@
   function nacti() {
     return Promise.all([api('me.php'), api('products.php')]).then(function (v) {
       st.ja = v[0] && v[0].email ? v[0] : null;
-      try { sessionStorage.setItem('banger_ja', JSON.stringify({ p: !!(st.ja && (st.ja.premium || st.ja.vip)), z: !!(st.ja && (st.ja.zaplaceno || st.ja.vip)), t: Date.now() })); } catch (e) { }   // ostatní stránky hned bez prodejních bloků
+      try { sessionStorage.setItem('banger_ja', JSON.stringify({ p: !!(st.ja && (st.ja.premium || st.ja.vip)), z: !!(st.ja && (st.ja.zaplaceno || st.ja.vip)), d: st.ja && st.ja.premium_until ? datum(st.ja.premium_until) : '', t: Date.now() })); dispatchEvent(new Event('banger:ja')); } catch (e) { }   // ostatní stránky hned bez prodejních bloků
       if (v[1] && v[1].products) { st.produkty = v[1].products; st.platby = !!v[1].payments_enabled; }
       kresli();
       if (st.ja && koupit) { var p = st.produkty.find(function (x) { return x.product === koupit; }); koupit = null; if (p && p.price_czk > 0 && st.platby) otevriNakup(p); }

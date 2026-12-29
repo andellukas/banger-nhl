@@ -1138,3 +1138,9 @@ main > .karta.blok:has(.kurz),main > .karta.blok:has(h3),.karta.plan-h,.karta.pl
 .tit + .plan-h{margin-top:24px}
 .pl-l li span{text-wrap:pretty}
 .vipz .akce .btn-s{width:100%;justify-content:center;min-height:48px}
+/* v8-28.2 (kritik 2. kolo) */
+.br-k .seg{background:rgba(0,0,0,.28);padding:4px;border-radius:12px}
+.uc-vitej{color:var(--t);font-size:15px;font-weight:600}
+.uc-sw input{width:22px;height:22px}
+.uc-f{gap:8px}.uc-f .uc-lb{margin:2px 0 -2px}.uc-f .uc-i{min-height:48px;padding-top:10px;padding-bottom:10px}.uc-f .uc-s{min-height:44px;margin:0}.uc-f .btn-z{margin-top:8px}.uc-f .uc-tabs{margin-bottom:4px}
+.plan li{max-width:none;text-wrap:pretty}
