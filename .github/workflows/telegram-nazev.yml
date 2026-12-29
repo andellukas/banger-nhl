@@ -8,7 +8,7 @@ jobs:
       - name: setChatTitle
         env:
           T: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          C: ${{ secrets.TELEGRAM_VIP_CHAT_ID }}
+          C: ${{ secrets.TELEGRAM_VIP_CHAT_ID || '-1005993055231' }}
         run: |
           curl -s "https://api.telegram.org/bot${T}/setChatTitle" --data-urlencode "chat_id=${C}" --data-urlencode "title=BANGER tipy" | sed 's/"ok":/ok=/'
           curl -s "https://api.telegram.org/bot${T}/getChat" --data-urlencode "chat_id=${C}" | grep -o '"title":"[^"]*"'
