@@ -1572,3 +1572,5 @@ html.v9 body main section .sek-h > span:not(.tg-ja),html.v9 body main section[cl
 /* Kdo za tím stojí: všechny karty stejný vnitřní okraj, mezi kartami 8 px */
 .v9 main .sek.v10-osoba{margin-top:8px!important}
 .v9 main .sek.v10-osoba + .sek .karta,.v9 main .sek.v10-osoba ~ .sek > .karta.blok-s{padding-left:16px!important;padding-right:16px!important}
+/* v10-0.23: čas na hlavní kartě Čechů ve stejném stylu jako u Brankářů (barva karty) */
+.v9 main .karta.tip.hk-cz .tab-c b{color:#8fb6ff}
