@@ -1561,5 +1561,5 @@ html.v9.v9 body main section.karta.blok.v10-td.v10-td{background:linear-gradient
 html.ja-prem .db-z{display:none!important}   /* zkoušející / předplatitel: bez zámku „Další hlasy debaty“ */
 html.ja-prem #debata-ukazka{display:none!important}   /* ukázka debaty je prodejní – po přihlášení pryč */
 /* v10-0.18: popisek vpravo u nadpisu je údaj, ne nabídka – vždy šedý; číslo i slovo v doplňku jednou barvou */
-.v9 main .sek-h > span:not(.tg-ja){color:var(--m,#9aa3ad)!important}
+html.v9 body main section .sek-h > span:not(.tg-ja),html.v9 body main section[class] > .sek-h > span:not(.tg-ja){color:var(--m,#9aa3ad)!important}
 .v9 main [data-t]{color:inherit!important}

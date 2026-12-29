@@ -40,7 +40,7 @@
     });
     if (!karta) return;
     var radky = [].slice.call(karta.querySelectorAll(RADKY)).filter(function (r) { return r.offsetParent; });
-    if (radky.length < 6 || !karta.querySelector(':scope > a.rz')) return;   // v10-0.2 (kritik-uživatel): sbalují se jen dlouhé seznamy zápasů
+    if (radky.length < 6 || !karta.querySelector(':scope > a.rz, :scope > a.bz')) return;   // v10-0.2 (kritik-uživatel): sbalují se jen dlouhé seznamy zápasů
     var dno = vh - 12, TL = 48;   // 12 px pod kartou do okraje, řádek „Další“ 48 px
     var vidim = 0;
     while (vidim < radky.length && radky[vidim].getBoundingClientRect().bottom + TL <= dno) vidim++;
