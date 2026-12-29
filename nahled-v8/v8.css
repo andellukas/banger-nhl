@@ -1531,3 +1531,5 @@ main > .karta.blok:has(.kurz),main > .karta.blok:has(h3),.karta.plan-h,.karta.pl
 /* zpět jako text s šipkou (vzor iOS), ne dlaždice – stejná výška, nic se neposune */
 .v9 .zpet a,.v9 .zpet > a{background:transparent!important;padding-left:0!important;padding-right:8px!important;color:#32d17a!important}
 .v9 .zpet a .chev{border-color:#32d17a!important}
+/* v10-0.16: Odhlásit mimo kartu nastavení – samostatný textový odkaz dole */
+.uc-odh{display:block;width:100%;min-height:44px;margin-top:8px;background:none;border:0;color:#ff6b6b;font:inherit;font-size:15px;font-weight:600;text-align:center;cursor:pointer}
