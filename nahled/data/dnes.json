@@ -1,6 +1,6 @@
 {
  "model": "CORE 4.3 SE v2.5",
- "vytvoreno": "2026-12-29T22:47:27Z",
+ "vytvoreno": "2026-12-29T22:51:38Z",
  "tipDne": 2026020633,
  "tipyZamcene": false,
  "tipuDnes": 0,
@@ -8,7 +8,7 @@
  "tipDneTym": "COL",
  "tipDneOd": 1.48,
  "tipDneKurz": 1.488,
- "aktualizace": "2026-12-29T22:34:41Z",
+ "aktualizace": "2026-12-29T22:49:54Z",
  "zapasy": [
   {
    "gameId": 2026020626,
@@ -117,13 +117,13 @@
    "start": "2026-12-30T00:00:00Z",
    "home": "NYR",
    "away": "DET",
-   "predictedAt": "2026-12-29T22:34:41+00:00",
+   "predictedAt": "2026-12-29T22:49:54+00:00",
    "version": "shadow-v1.19",
    "tip": null,
-   "sha": "de0e22793f80795c",
+   "sha": "8556ab8409b6f8f9",
    "homeShort": "NY Rangers",
    "awayShort": "Detroit",
-   "pHome": 0.622,
+   "pHome": 0.6339,
    "marketPHome": 0.583,
    "decHome": 1.645,
    "decAway": 2.3,
@@ -147,8 +147,8 @@
    "kdy": "v noci na středu 1:00",
    "fav": "NYR",
    "favShort": "NY Rangers",
-   "favP": 0.622,
-   "vyplatiOd": 1.61,
+   "favP": 0.6339,
+   "vyplatiOd": 1.58,
    "edge": null,
    "cesi": [],
    "brankari": {
@@ -158,8 +158,8 @@
      "cech": null
     },
     "DET": {
-     "jmeno": "Michal Postava",
-     "stav": "posledni zapas",
+     "jmeno": "Daniil Tarasov",
+     "stav": "confirmed",
      "cech": null
     }
    },
@@ -200,15 +200,8 @@
      }
     }
    },
-   "gkAlt": {
-    "DET": [
-     "Gibson",
-     0.3678
-    ]
-   },
-   "gkNepotvrzen": [
-    "DET"
-   ],
+   "gkAlt": {},
+   "gkNepotvrzen": [],
    "verdikt": null,
    "rozborZamceny": true,
    "tipDrive": null
@@ -518,16 +511,16 @@
    "start": "2026-12-30T01:00:00Z",
    "home": "CGY",
    "away": "SJS",
-   "predictedAt": "2026-12-29T22:34:41+00:00",
+   "predictedAt": "2026-12-29T22:49:54+00:00",
    "version": "shadow-v1.19",
    "tip": null,
-   "sha": "452784171362b6f7",
+   "sha": "fa8ed7d3fea9a4a5",
    "homeShort": "Calgary",
    "awayShort": "San Jose",
-   "pHome": 0.5631,
-   "marketPHome": 0.5325,
-   "decHome": 1.8,
-   "decAway": 2.05,
+   "pHome": 0.5636,
+   "marketPHome": 0.5427,
+   "decHome": 1.769,
+   "decAway": 2.1,
    "homeScore": null,
    "awayScore": null,
    "homeWin": null,
@@ -548,7 +541,7 @@
    "kdy": "v noci na středu 2:00",
    "fav": "CGY",
    "favShort": "Calgary",
-   "favP": 0.5631,
+   "favP": 0.5636,
    "vyplatiOd": 1.78,
    "edge": null,
    "cesi": [
@@ -564,8 +557,8 @@
      "cech": null
     },
     "SJS": {
-     "jmeno": "Alex Nedeljkovic",
-     "stav": "posledni zapas",
+     "jmeno": "Eric Comrie",
+     "stav": "confirmed",
      "cech": null
     }
    },
@@ -606,15 +599,8 @@
      }
     }
    },
-   "gkAlt": {
-    "SJS": [
-     "Comrie",
-     0.4364
-    ]
-   },
-   "gkNepotvrzen": [
-    "SJS"
-   ],
+   "gkAlt": {},
+   "gkNepotvrzen": [],
    "verdikt": null,
    "rozborZamceny": true,
    "tipDrive": null
