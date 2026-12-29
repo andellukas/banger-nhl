@@ -1,7 +1,7 @@
 {
  "season": 20262027,
  "version": "shadow-v1.19",
- "updatedAt": "2026-12-29T04:09:20Z",
+ "updatedAt": "2026-12-29T06:09:51Z",
  "source": "výsledky NHL (api-web.nhle.com), spočítáno BANGERem",
  "teams": [
   {
@@ -341,6 +341,20 @@
    "ptsPct": 0.514
   },
   {
+   "team": "LAK",
+   "gp": 37,
+   "w": 17,
+   "l": 17,
+   "otl": 3,
+   "pts": 37,
+   "rw": 12,
+   "row": 15,
+   "gf": 115,
+   "ga": 118,
+   "form": "VPPPVPPVVV",
+   "ptsPct": 0.5
+  },
+  {
    "team": "PHI",
    "gp": 40,
    "w": 15,
@@ -353,20 +367,6 @@
    "ga": 125,
    "form": "PPPVVVVVPP",
    "ptsPct": 0.463
-  },
-  {
-   "team": "LAK",
-   "gp": 36,
-   "w": 16,
-   "l": 17,
-   "otl": 3,
-   "pts": 35,
-   "rw": 11,
-   "row": 14,
-   "gf": 112,
-   "ga": 116,
-   "form": "VVPPPVPPVV",
-   "ptsPct": 0.486
   },
   {
    "team": "DET",
@@ -440,17 +440,17 @@
   },
   {
    "team": "VAN",
-   "gp": 40,
+   "gp": 41,
    "w": 8,
-   "l": 30,
+   "l": 31,
    "otl": 2,
    "pts": 18,
    "rw": 5,
    "row": 7,
-   "gf": 102,
-   "ga": 167,
-   "form": "PPPPVPPPVP",
-   "ptsPct": 0.225
+   "gf": 104,
+   "ga": 170,
+   "form": "PPPVPPPVPP",
+   "ptsPct": 0.22
   }
  ]
 }
