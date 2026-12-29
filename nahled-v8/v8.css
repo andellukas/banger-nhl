@@ -1567,3 +1567,8 @@ html.v9 body main section .sek-h > span:not(.tg-ja),html.v9 body main section[cl
 .v9 .cen-o{min-height:44px;box-sizing:border-box;line-height:20px}
 .v9 main small{font-size:max(13px,1em)}
 .v9 main label a[href*="obchodni-podminky"],.v9 main label a[href*="ochrana-osobnich"]{display:inline-block;padding:13px 0;margin:-13px 0}
+/* v10-0.22 (kritik 3. kolo): v ukázce zprávy je tým jen tučně, ne jako odkaz */
+.v9 .vipz-chat strong{color:inherit!important;font-weight:700}
+/* Kdo za tím stojí: všechny karty stejný vnitřní okraj, mezi kartami 8 px */
+.v9 main .sek.v10-osoba{margin-top:8px!important}
+.v9 main .sek.v10-osoba + .sek .karta,.v9 main .sek.v10-osoba ~ .sek > .karta.blok-s{padding-left:16px!important;padding-right:16px!important}

@@ -86,7 +86,8 @@
     rr.forEach(function (r) { r.style.minHeight = ''; });
     while (rr.length > 5) box2.insertBefore(rr.pop(), box2.firstChild);   // v9: v kartě nejvýš 5 tipů, další pod ní
     var dal = box2.children.length;
-    $('#brDalsi').hidden = !dal; $('#brDalsiN').textContent = dal ? String(dal) : '';
+    $('#brDalsi').hidden = !dal; $('#brDalsiN').textContent = dal ? dal + '\u00a0' + (dal === 1 ? 'tip' : dal < 5 ? 'tipy' : 'tipů') : '';
+    var sl = $('#brSoucet span'); if (dal && sl && !/níž/.test(sl.textContent)) sl.textContent += ' (i ty níž)';   // bankroll-v2.3 (kritik 3. kolo)
     var b = (st.data && st.data.bilance) || {};
     if (b.tipu) {   // kritik: pevně 100 Kč na tip – nenásobit rozpočtem (žádný dojem slibu výdělku)
       $('#brHist').hidden = false;
