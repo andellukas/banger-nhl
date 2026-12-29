@@ -46,9 +46,9 @@
     var konec = !ja.premium && !ja.zaplaceno;   // v10-0.8 (Lukáš 18:42): zkušební dny skončily – jasně říct, co tím přichází, a nabídnout pokračování
     $('#ucKonec').hidden = !konec;
     var kb = document.querySelector('#ucKonec .btn-z'); if (kb && !kb.dataset.ok) { kb.dataset.ok = 1; kb.addEventListener('click', function (e) { var p = st.produkty.find(function (x) { return x.product === 'premium_month'; }); if (p) { e.preventDefault(); otevriNakup(p); } }); }
-    if (konec) $('#ucPod').textContent = 'Zkušební dny skončily.';
-    $('#ucPrem').textContent = ja.premium ? (ja.zaplaceno ? 'aktivní do ' : 'zkušební dny do ') + datum(ja.premium_until) : 'ne';
-    $('#ucPremP').textContent = ja.premium && !ja.zaplaceno ? 'pak 249 Kč měsíčně, nic se samo nezaplatí' : !ja.premium ? 'zkušební dny skončily' : '';
+    if (konec) $('#ucPod').textContent = 'Teď vidíš jen Tip dne.';
+    $('#ucPrem').textContent = ja.premium ? (ja.zaplaceno ? 'aktivní do ' : 'zkušební dny do ') + datum(ja.premium_until) : 'zdarma (jen Tip dne)';
+    $('#ucPremP').textContent = ja.premium && !ja.zaplaceno ? 'pak 249 Kč měsíčně, nic se samo nezaplatí' : !ja.premium ? '' : '';
     $('#ucPrem').className = '';
     $('#ucVipR').hidden = !ja.premium || !ja.telegram || !!ja.vip_telegram;   // v10-0.8: Telegram jen s předplatným nebo ve zkoušce   // ucet-v1.3: Telegram je v předplatném (VIP zrušeno)
     $('#ucTipEmail').checked = !!ja.tip_dne_email;

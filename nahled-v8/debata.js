@@ -9,6 +9,7 @@
     skeptik: ['Br', 'Brzdař', 'hledá, co se může pokazit'], goly: ['Gó', 'Gólomat', 'počítá góly'], verdikt: ['Šé', 'Šéftipér', 'má poslední slovo'],
     pruvodce: ['Ko', 'Kouč', 'odpovídá jen tobě'] };
   function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }
+  function H9() { return document.documentElement.classList.contains('ja-zkus'); }
   function api(cesta, telo) {
     var o = telo === undefined ? { credentials: 'same-origin' } : { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(telo) };
     return fetch('/api/' + cesta, o).then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { j.ok = r.ok; return j; }); })
@@ -54,7 +55,7 @@
     if (!c || !g) return;
     var tymy = document.querySelectorAll('.tabule .tb-t span'), jm = g.tip === 'home' ? tymy[1] : g.tip === 'away' ? tymy[0] : null;
     while (c.firstChild) c.removeChild(c.firstChild);
-    var tk = el('p', 'tip-k'); tk.appendChild(el('span', '', 'Doporučení · máš v předplatném')); c.appendChild(tk);
+    var tk = el('p', 'tip-k'); tk.appendChild(el('span', '', (H9() ? 'Doporučení · odemčeno ve zkoušce' : 'Doporučení · máš v předplatném'))); c.appendChild(tk);
     if (jm) {
       c.appendChild(el('h2', '', 'Tip: ' + jm.textContent));
       c.appendChild(el('p', 'txt', g.vyplatiOd ? 'Vyplatí se od kurzu ' + String(g.vyplatiOd.toFixed(2)).replace('.', ',') + '. Při nižším kurzu nesázej.' : 'Kurz je vyšší, než by měl být.'));
@@ -98,7 +99,7 @@
       var bal = ((p && p.packs) || []).filter(function (x) { return /^goly-/.test(x.slug); })[0];
       if (!bal) {   // debata-v2.2 (kritik-uživatel): zkoušející nesmí vidět zámek – data na večer ještě nejsou
         var c = document.querySelector('section.karta.blok .tip-k .zamek'); c = c && c.closest('section.karta.blok');
-        if (c) { while (c.firstChild) c.removeChild(c.firstChild); var tk = el('p', 'tip-k'); tk.appendChild(el('span', '', 'Doporučení · máš v předplatném')); c.appendChild(tk);
+        if (c) { while (c.firstChild) c.removeChild(c.firstChild); var tk = el('p', 'tip-k'); tk.appendChild(el('span', '', (H9() ? 'Doporučení · odemčeno ve zkoušce' : 'Doporučení · máš v předplatném'))); c.appendChild(tk);
           var h2 = el('h2', '', 'Předběžně: zatím nesázet'); c.appendChild(h2); var pt = el('p', 'txt', 'Výhodnou sázku zatím nevidíme. Konečné doporučení přidáme, až budou jistí brankáři – uvidíš ho tady i v Telegramu.'); c.appendChild(pt);
           // debata-v2.2 (kritik-uživatel: ve zkoušce hned něco konkrétního): od jakého kurzu by se sázka vyplatila – z veřejných dat dne
           fetch(location.origin + '/nahled/data/dnes.json', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) {

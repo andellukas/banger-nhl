@@ -32,6 +32,7 @@
   function prodejni(a) { var h = a.getAttribute('href') || ''; return /ucet\.html/.test(h) && !/koupit=vip/.test(h) || /cenik\.html/.test(h) && a.closest('.akce,.nab,.gar-k'); }
   function uklid() {
     if (!H.classList.contains('ja-prem')) return;
+    document.querySelectorAll('main .db-v .db-t p').forEach(function (p) { if (/Odemkni na 3 dny zdarma\./.test(p.textContent)) p.textContent = p.textContent.replace(/Odemkni na 3 dny zdarma\./, H.classList.contains('ja-zkus') ? 'Ve zkoušce to máš odemčené.' : 'Máš to v předplatném.'); });
     document.querySelectorAll('main a[href]').forEach(function (a) {
       if (!prodejni(a)) return;
       if (a.closest('.tip-k') && a.closest('section.karta.blok')) return;   // zámek u doporučení odemyká debata.js
@@ -101,9 +102,11 @@
       if (e.children.length > 1) return;
       var t = e.firstChild && e.firstChild.nodeType === 3 ? e.firstChild : null; if (!t) return;
       var v = t.nodeValue;
-      v = v.replace(/· 3 dny zdarma/g, '· 249 Kč měsíčně').replace(/Bez karty\. Po 3 dnech se nic samo nezaplatí\./, 'Zrušíš kdykoli jedním klepnutím.').replace(/^pak 249 Kč/, '249 Kč').replace(/Založit účet zdarma/, 'Pokračovat za 249 Kč měsíčně');
+      v = v.replace(/Odemkni na 3 dny zdarma\./, 'Odemkni za 249 Kč měsíčně.').replace(/Bez karty a\s+bez\s+závazku\./, 'Bez závazku.');
+      v = v.replace(/· 3 dny zdarma/g, '· 249 Kč měsíčně').replace(/Bez karty\. Po 3 dnech se nic samo nezaplatí\./, 'Zrušíš kdykoli jedním klepnutím.').replace(/^pak 249 Kč/, '249 Kč');
       if (v !== t.nodeValue) t.nodeValue = v;
     });
+    document.querySelectorAll('main a').forEach(function (a) { if (/^\s*Založit\s+účet\s+zdarma\s*$/.test(a.textContent)) { a.textContent = 'Zůstat zdarma'; a.setAttribute('href', location.origin + S); } });
     document.querySelectorAll('.tg-kroky .kr:first-child').forEach(function (k) { k.style.display = 'none'; });
   }
   // v8-28.2 (kritik 2. kolo): po registraci nebo přihlášení v Účtu se menu přepne hned, bez nového načtení
