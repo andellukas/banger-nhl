@@ -67,8 +67,20 @@
     try { var j = JSON.parse(sessionStorage.getItem('banger_ja') || 'null'); } catch (e) { }
     a.classList.add('v10-in');
   }
-  function vse() { pruhy(); odznaky(); ucet(); jednaPlocha(); }
-  document.addEventListener('DOMContentLoaded', function () { pruhy(); odznaky(); });
+  // ikona u nadpisu jen tam, kde sedí k obsahu (kritik-uživatel 2. kolo)
+  function ikony() {
+    document.querySelectorAll('main section.sek > .sek-h h2').forEach(function (h) {
+      var t = h.textContent, s = h.closest('section'), ik = '';
+      if (s.classList.contains('den')) ik = '';
+      else if (/Debata/.test(t)) ik = 'deb';
+      else if (/149|Vyzkoušej|Telegram|Co dostaneš|Celý BANGER/.test(t)) ik = 'prodej';
+      else if (/Výsledk|tipy od|zpětně|nám to jde|Tipy dne|Živé tipy/i.test(t)) ik = 'vysl';
+      else if (/^(Dnes|Zítra|Včera|Další)|noci/.test(t)) ik = 'tipy';
+      s.dataset.ik = ik;
+    });
+  }
+  function vse() { pruhy(); odznaky(); ucet(); ikony(); jednaPlocha(); }
+  document.addEventListener('DOMContentLoaded', function () { pruhy(); odznaky(); ikony(); });
   addEventListener('load', function () { setTimeout(vse, 80); });
   addEventListener('resize', function () { clearTimeout(vse.t); vse.t = setTimeout(jednaPlocha, 120); });
   addEventListener('banger:panel', function () { setTimeout(vse, 80); });

@@ -99,7 +99,9 @@
       if (!bal) {   // debata-v2.1 (kritik-uživatel): zkoušející nesmí vidět zámek – data na večer ještě nejsou
         var c = document.querySelector('section.karta.blok .tip-k .zamek'); c = c && c.closest('section.karta.blok');
         if (c) { while (c.firstChild) c.removeChild(c.firstChild); var tk = el('p', 'tip-k'); tk.appendChild(el('span', '', 'Doporučení · máš v předplatném')); c.appendChild(tk);
-          c.appendChild(el('h2', '', 'Dorazí večer')); c.appendChild(el('p', 'txt', 'Doporučení přijde, až budou známí brankáři. Pošleme ti ho i do Telegramu.')); }
+          c.appendChild(el('h2', '', 'Doporučení dorazí večer')); c.appendChild(el('p', 'txt', 'Jakmile budou jistí brankáři, uvidíš ho tady i v Telegramu.')); }
+        var z = k.querySelector('.db-z'); if (z) z.style.display = 'none';
+        var vp = k.querySelector('.db-v .db-t p'); if (vp) vp.textContent = 'Celou debatu přidáme večer, až dorazí doporučení.';
         return;
       }
       api('unlock.php', { slug: bal.slug }).then(function (u) {
