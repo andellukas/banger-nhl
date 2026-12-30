@@ -40,7 +40,7 @@
     oko();
     var ja = st.ja;
     $('#ucForm').hidden = !!ja; $('#ucIn').hidden = !ja; 
-    $('#ucPod').textContent = ja ? ('Tvůj BANGER na jednom místě.') : 'Celý BANGER na 3 dny zdarma, bez karty.';
+    $('#ucPod').textContent = ja ? ('Tvůj účet a předplatné.') : 'Celý BANGER na 3 dny zdarma, bez karty.';
     if (!ja) return;
     $('#ucEmail').textContent = ja.email;
     var konec = !ja.premium && !ja.zaplaceno;   // v10-0.8 (Lukáš 18:42): zkušební dny skončily – jasně říct, co tím přichází, a nabídnout pokračování

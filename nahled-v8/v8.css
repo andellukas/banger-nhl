@@ -1809,3 +1809,4 @@ html.v9 body main .vr-t > small,html.v9 body main .vr-t > small *{font-size:13px
 .v9 main .karta.tip.hk-cz::before{display:none!important;content:none!important}
 .v9 main .karta.tip.hk-cz > .tip-k > span:first-child{display:inline-flex;align-items:center;gap:8px}
 .v9 main .karta.tip.hk-cz > .tip-k > span:first-child::before{content:"";flex:none;width:21px;height:14px;border-radius:2px;box-shadow:0 0 0 1px rgba(255,255,255,.18);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 900 600'%3E%3Cpath fill='%23fff' d='M0 0h900v300H0z'/%3E%3Cpath fill='%23d7141a' d='M0 300h900v300H0z'/%3E%3Cpath fill='%2311457e' d='M0 0l450 300L0 600z'/%3E%3C/svg%3E") center/cover no-repeat}
+.v9 main .uc-k > [hidden]{display:none!important}

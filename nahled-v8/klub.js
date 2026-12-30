@@ -12,7 +12,7 @@
   }
   function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }
   function stav() {
-    try { var c = JSON.parse(sessionStorage.getItem(K) || 'null'); if (c && Date.now() - c.t < 3e5 && !/vitej=1/.test(location.search)) return Promise.resolve(c); } catch (e) { }
+    try { var c = JSON.parse(sessionStorage.getItem(K) || 'null'); if (c && Date.now() - c.t < 6e4 && !/vitej=1/.test(location.search)) return Promise.resolve(c); } catch (e) { }
     return api('me.php').then(function (me) {
       var s = { t: Date.now(), prem: !!(me && me.email && (me.premium || me.vip)), tg: !!(me && me.telegram), conn: !!(me && me.vip_telegram), url: '', klub: '' };
       if (!s.prem || !s.tg || !s.conn) return s;
@@ -38,7 +38,7 @@
     if (!/telegram\.html$/.test(location.pathname) || !s.prem) return;
     var main = document.querySelector('main'); if (!main || main.querySelector('.v10-klub')) return;
     var h1 = main.querySelector('.tit h1'), pp = main.querySelector('.tit p');
-    if (h1) h1.textContent = 'Klub a Telegram'; if (pp) pp.textContent = s.conn ? 'Tipy do mobilu a debata s ostatními.' : 'Máš v předplatném. Stačí se připojit.';
+    if (pp) pp.textContent = s.conn ? 'Tipy do mobilu a debata s ostatními.' : 'Máš v předplatném. Stačí se připojit.';
     var k = el('section', 'karta tip hk v10-klub');
     var kk = el('p', 'tip-k'); kk.appendChild(el('span', '', s.conn ? 'Připojeno' : 'V předplatném i ve zkoušce')); k.appendChild(kk);
     k.appendChild(el('h2', '', s.conn ? 'Kanál s tipy a klub' : 'Připoj si Telegram'));
@@ -52,10 +52,7 @@
     } else ak.appendChild(el('p', 'cena', 'Telegram právě zapínáme. Dáme ti vědět.'));
     k.appendChild(ak);
     var tit = main.querySelector('.tit'); (tit || main.firstElementChild).insertAdjacentElement('afterend', k);
-    var soutez = el('section', 'sek z-prodej v10-soutez'); soutez.dataset.ik = 'prodej';
-    var sh = el('div', 'sek-h'); sh.appendChild(el('h2', '', 'Soutěž měsíce')); sh.appendChild(el('span', '', 'o měsíc zdarma')); soutez.appendChild(sh);
-    var sk = el('div', 'karta blok-s'); sk.appendChild(el('p', 'txt', SOUTEZ)); soutez.appendChild(sk);
-    k.insertAdjacentElement('afterend', soutez);
+    var soutez = main.querySelector('.v10-soutez'); if (soutez) k.insertAdjacentElement('afterend', soutez);   // klub-v1.1: soutěž je na stránce pro všechny, přesune se hned pod kartu
     // prodejní části pro toho, kdo už má, pryč
     main.querySelectorAll('.vipz, .tg-kroky').forEach(function (x) { x.style.setProperty('display', 'none', 'important'); });
     main.querySelectorAll('section.sek').forEach(function (x) { var h = x.querySelector('.sek-h h2'); if (h && /Proč nám věřit/.test(h.textContent)) x.style.setProperty('display', 'none', 'important'); });
