@@ -23,7 +23,7 @@
     var puv = btn.textContent; btn.textContent = 'Chvíli…';
     api('vip-pozvanka.php', {}).then(function (r) { var cil = r && (r.propojit_url || r.url); if (cil) { try { sessionStorage.removeItem(K); sessionStorage.setItem('banger_tg_cekam', '1'); } catch (e) { } location.href = cil; } else btn.textContent = 'Telegram teď neodpovídá, zkus to za minutu'; setTimeout(function () { if (btn.textContent !== puv && !(r && (r.url || r.propojit_url))) btn.textContent = puv; }, 4000); });
   }
-  var SOUTEZ = 'V klubu napíšeš jen tým, který podle tebe vyhraje, třeba Boston. Robot tip zapíše a ráno vyhodnotí. Kdo za měsíc tipne aspoň 10× a trefí víc než naši roboti, má měsíc předplatného zdarma.';   // klub-novacek-v1.0: bez lomítek
+  var SOUTEZ = 'V klubu napíšeš jen tým, který podle tebe vyhraje, třeba Boston. Robot tip zapíše a ráno vyhodnotí. Kdo za měsíc tipne aspoň 10× a trefí víc než BANGER, má měsíc předplatného zdarma.';   // klub-novacek-v1.0: bez lomítek
 
   function menu(s) {   // zkoušející a předplatitel: Klub místo Brankářů (brankáři jsou u každého zápasu)
     if (!s.prem) return;
@@ -42,7 +42,7 @@
     var k = el('section', 'karta tip hk v10-klub');
     var kk = el('p', 'tip-k'); kk.appendChild(el('span', '', s.conn ? 'Připojeno' : 'V předplatném i ve zkoušce')); k.appendChild(kk);
     k.appendChild(el('h2', '', s.conn ? 'Kanál s tipy a klub' : 'Propoj Telegram s účtem'));
-    k.appendChild(el('p', 'hk-p', s.conn ? 'Tip přijde do mobilu, jakmile jsou jistí brankáři. V klubu ho probereš s ostatními a s Petrem.' : 'Robot tě pustí do kanálu s tipy i do klubu. Jsi už uvnitř? Klepni taky, robot jen propojí účet.'));
+    k.appendChild(el('p', 'hk-p', s.conn ? 'Tip přijde do mobilu, jakmile jsou jistí brankáři. V klubu ho probereš s ostatními a s Petrem.' : 'Klepni, otevře se Telegram, tam zmáčkni Start. Hotovo – robot tě pustí do kanálu s tipy i do klubu.'));
     var ak = el('div', 'akce v10-klub-akce');
     if (s.conn) {
       var a1 = el('a', 'btn-z', 'Otevřít kanál s tipy'); a1.href = s.url || '#'; if (!s.url) a1.addEventListener('click', function (e) { e.preventDefault(); pripojit(a1); }); ak.appendChild(a1);
@@ -52,7 +52,12 @@
     } else ak.appendChild(el('p', 'cena', 'Telegram právě zapínáme. Dáme ti vědět.'));
     k.appendChild(ak);
     var tit = main.querySelector('.tit'); (tit || main.firstElementChild).insertAdjacentElement('afterend', k);
-    var soutez = main.querySelector('.v10-soutez'); if (soutez) k.insertAdjacentElement('afterend', soutez);   // klub-v1.1: soutěž je na stránce pro všechny, přesune se hned pod kartu
+    var soutez = main.querySelector('.v10-soutez'); if (soutez) k.insertAdjacentElement('afterend', soutez);
+    var k1 = soutez && soutez.querySelector('.kr small');   // klub-novacek-v1.1: krok 1 podle stavu, připojený má tlačítko Otevřít klub
+    if (k1) {
+      k1.textContent = s.conn ? 'Jsi připojený. Klub je skupina v Telegramu.' : (s.tg ? 'Klepni nahoře na „Propojit Telegram“. Robot tě pustí dovnitř.' : 'Telegram právě zapínáme. Dáme ti vědět.');
+      if (s.conn && s.klub && !soutez.querySelector('.kr-akce')) { var ok = el('a', 'btn-s kr-akce', 'Otevřít klub'); ok.href = s.klub; k1.insertAdjacentElement('afterend', ok); }
+    }   // klub-v1.1: soutěž je na stránce pro všechny, přesune se hned pod kartu
     // prodejní části pro toho, kdo už má, pryč
     main.querySelectorAll('.vipz, .tg-kroky').forEach(function (x) { x.style.setProperty('display', 'none', 'important'); });
     main.querySelectorAll('section.sek').forEach(function (x) { var h = x.querySelector('.sek-h h2'); if (h && /Proč nám věřit/.test(h.textContent)) x.style.setProperty('display', 'none', 'important'); });
@@ -68,7 +73,7 @@
     a.setAttribute('href', KOR + 'telegram.html');
     while (a.firstChild) a.removeChild(a.firstChild);
     var t = el('span', 'v10-tgk-t'); t.appendChild(el('b', '', s.conn ? 'Klub a soutěž měsíce' : 'Propojit Telegram a klub'));
-    t.appendChild(el('small', '', s.conn ? 'Tipuj s ostatními proti robotům o měsíc zdarma' : 'Tipy do mobilu, debata s Petrem, soutěž o měsíc zdarma')); a.appendChild(t);
+    t.appendChild(el('small', '', s.conn ? 'Tipuj s ostatními o měsíc zdarma' : 'Tipy do mobilu, debata s Petrem, soutěž o měsíc zdarma')); a.appendChild(t);
     a.appendChild(el('span', 'chev'));
     if (/vitej=1/.test(location.search) && !nv.querySelector('.v10-vitej')) {
       var v = el('p', 'v10-vitej'); v.appendChild(el('b', '', 'Vítej! 3 dny máš všechno.')); v.appendChild(document.createTextNode(' Začni Telegramem a klubem, ať ti tipy chodí samy.'));
