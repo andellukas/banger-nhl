@@ -83,7 +83,7 @@ u modelu i s verzí (např. CORE 4.3 SE v2.5).
 # Celá metodika
 
 
-## Kvalita šancí: vlastní xG model
+## Kvalita šancí (xG)
 Zdroj: https://banger-tipy.cz/nahled/metodika/kvalita-strel-xg.html
 
 Každou střelu v NHL od roku 2019 ohodnotíme pravděpodobností, že z ní padne gól. Tak poznáme tým, který si vytváří šance, i když zrovna nedává góly.
@@ -95,7 +95,7 @@ Každou střelu v NHL od roku 2019 ohodnotíme pravděpodobností, že z ní pad
 Proč: Góly jsou v hokeji hodně náhodné. Tým může tři zápasy prohrát a přitom soupeře přestřílet. Kvalita šancí ukazuje skutečnou sílu týmu dřív, než se projeví ve výsledcích.
 Jednoduše: Nepočítáme jen góly, ale i to, jak dobré šance si tým vytváří. Tým, který má hodně šancí, začne dřív nebo později vyhrávat, i když mu to zrovna nepadá.
 
-## Brankáři: kolik gólů chytí navíc
+## Brankáři a chycené góly
 Zdroj: https://banger-tipy.cz/nahled/metodika/brankari-gsax.html
 
 U každého brankáře počítáme, kolik gólů chytil navíc oproti tomu, kolik by podle kvality střel chytil průměrný brankář. A sledujeme, kdo dnes opravdu chytá.
@@ -108,7 +108,7 @@ U každého brankáře počítáme, kolik gólů chytil navíc oproti tomu, koli
 Proč: Brankář je v hokeji nejdůležitější hráč na ledě. Když místo jedničky chytá náhradník, šance týmu se změní víc než při jakékoli jiné změně sestavy.
 Jednoduše: Brankář umí zápas vyhrát sám. Sledujeme, jak dobře který brankář chytá a kdo dnes opravdu stojí v bráně. Když chytá náhradník, šance týmu přepočítáme.
 
-## Síla sestavy: kdo opravdu nastoupí
+## Kdo opravdu nastoupí
 Zdroj: https://banger-tipy.cz/nahled/metodika/sila-sestavy.html
 
 Model zná dnešní sestavu a hodnotu každého hráče z jeho vlastních šancí. Když chybí opora, šance týmu se hned přepočítá.
@@ -132,7 +132,7 @@ Druhý zápas za dva dny, cestování a domácí prostředí mění šance. Elo 
 Proč: Unavený tým na cizím ledě prohrává častěji, než by odpovídalo jeho síle. Elo pomáhá na začátku sezóny, kdy je dat málo.
 Jednoduše: Tým, který hrál včera a cestoval, bývá unavený. Doma se hraje líp. A dlouhodobá forma týmu taky něco říká. Tohle všechno do šance započítáme.
 
-## Učíme se jen z minulých zápasů
+## Učíme se jen z minulosti
 Zdroj: https://banger-tipy.cz/nahled/metodika/uceni-bez-podvadeni.html
 
 Model se nikdy neučí z budoucnosti. Každý zápas v testu předpovídáme jen z toho, co bylo známo před ním. Proto čísla z testů odpovídají skutečnosti.
@@ -167,7 +167,7 @@ Pro sázky na víc nebo méně gólů máme samostatný model. Počítá, kolik 
 Proč: Sázka na góly je v Česku velmi oblíbená a sázkovky ji oceňují méně přesně než vítěze.
 Jednoduše: Zvlášť počítáme, kolik gólů v zápase padne. Z toho poznáš, jestli vsadit na víc, nebo na méně gólů.
 
-## Poctivé měření: tipy uložené předem
+## Tipy uložené předem
 Zdroj: https://banger-tipy.cz/nahled/metodika/poctive-mereni.html
 
 Každý tip se uloží před zápasem i s časem a kurzem a dostane kontrolní kód. Nejde ho dodatečně změnit ani smazat. Ukazujeme všechny tipy, i ty, které nevyšly.
@@ -180,7 +180,7 @@ Každý tip se uloží před zápasem i s časem a kurzem a dostane kontrolní k
 Proč: Většina tipařů ukazuje jen výhry. Bez úplné historie se nedá poznat, jestli tipy opravdu vydělávají.
 Jednoduše: Každý tip uložíme ještě před zápasem a už ho nejde změnit. Ukazujeme všechny, i ty, které nevyšly. Nic neschováváme.
 
-## Co jsme zkusili a nefungovalo
+## Co nefungovalo
 Zdroj: https://banger-tipy.cz/nahled/metodika/co-jsme-zkusili.html
 
 Každý nápad testujeme na historii. Když nezlepší přesnost, do modelu nejde. Tady je seznam, i s tím, co nevyšlo.
@@ -196,7 +196,7 @@ Každý nápad testujeme na historii. Když nezlepší přesnost, do modelu nejd
 Proč: Ukazujeme i slepé uličky, protože každý může zkontrolovat, že nic nepřikrášlujeme.
 Jednoduše: Ne každý nápad funguje. Co nezlepšilo tipy, jsme vyhodili. Tady je seznam, ať vidíš, že to bereme vážně.
 
-## Jak se model učí z vlastních chyb
+## Učení z vlastních chyb
 Zdroj: https://banger-tipy.cz/nahled/metodika/uceni-z-chyb.html
 
 Každé ráno porovnáme včerejší tipy s výsledky a zapíšeme, kde se model spletl. Model se ale sám nepřepisuje – změnu musí potvrdit test a lidé.
@@ -213,7 +213,7 @@ Jednoduše: Každý den se díváme, kde jsme se spletli. Model ale neměníme n
 
 # Dnešní stav
 
-Stav dat: 30. 12. 2026 03:10 (český čas). Model CORE 4.3 SE v2.5. Časy zápasů jsou v českém čase.
+Stav dat: 30. 12. 2026 03:14 (český čas). Model CORE 4.3 SE v2.5. Časy zápasů jsou v českém čase.
 Šance = odhad modelu, že tým vyhraje (včetně prodloužení a nájezdů). Tip = model vidí výhodu proti kurzu sázkovek; „vyplatí se od kurzu X“ = sázka má smysl jen při kurzu aspoň X. Bez tipu = model nevidí výhodnou sázku.
 
 == Zápasy dnes (29. 12. 2026, hokejový večer) ==
@@ -226,15 +226,15 @@ Stav dat: 30. 12. 2026 03:10 (český čas). Model CORE 4.3 SE v2.5. Časy zápa
 - Vegas Golden Knights (hosté) – Chicago Blackhawks (domácí), začátek Hraje se. Zápas už se hraje, výsledek ještě nemáme. Šance: Chicago 39 %, Vegas 61 %. Kurz sázkovek (DraftKings): Chicago 2,40, Vegas 1,60. Bez tipu (favorit Vegas 61 %). Brankáři: Chicago Spencer Knight (potvrzený), Vegas Adin Hill (potvrzený). Češi: Hertl (Vegas). Tip uložen 30. 12. 01:36, kontrolní kód caddabd235a3691b, detail https://banger-tipy.cz/nahled/zapas/2026-12-29-vegas-chicago.html
 - St. Louis Blues (hosté) – Colorado Avalanche (domácí), začátek Hraje se. Zápas už se hraje, výsledek ještě nemáme. Šance: Colorado 68 %, St. Louis 32 %. Kurz sázkovek (DraftKings): Colorado 1,46, St. Louis 2,80. Bez tipu (favorit Colorado 68 %). Brankáři: Colorado Scott Wedgewood (potvrzený), St. Louis Joel Hofer (nepotvrzený). Tip uložen 30. 12. 02:53, kontrolní kód 94473e022e2d291c, detail https://banger-tipy.cz/nahled/zapas/2026-12-29-st-louis-colorado.html
 - New Jersey Devils (hosté) – Utah Mammoth (domácí), začátek Hraje se. Zápas už se hraje, výsledek ještě nemáme. Šance: Utah 49 %, New Jersey 51 %. Kurz sázkovek (DraftKings): Utah 1,85, New Jersey 1,98. Bez tipu (favorit New Jersey 51 %). Brankáři: Utah Karel Vejmelka (potvrzený), New Jersey Connor Hellebuyck (potvrzený). Češi: Vejmelka (Utah, brankář). Tip uložen 30. 12. 02:53, kontrolní kód d3a6a096e331f345, detail https://banger-tipy.cz/nahled/zapas/2026-12-29-new-jersey-utah.html
-- Philadelphia Flyers (hosté) – Seattle Kraken (domácí), začátek v noci 3:40. Šance: Seattle 42 %, Philadelphia 58 %. Kurz sázkovek (DraftKings): Seattle 2,14, Philadelphia 1,74. Bez tipu (favorit Philadelphia 58 %). Brankáři: Seattle Philipp Grubauer (nepotvrzený), Philadelphia Dan Vladar (potvrzený). Tip uložen 30. 12. 02:53, kontrolní kód 3a5817acb52080b4, detail https://banger-tipy.cz/nahled/zapas/2026-12-29-philadelphia-seattle.html
-- Toronto Maple Leafs (hosté) – Anaheim Ducks (domácí), začátek v noci 4:00. Šance: Anaheim 55 %, Toronto 45 %. Kurz sázkovek (DraftKings): Anaheim 1,93, Toronto 1,89. TIP: Vsaď na tým Anaheim, vyplatí se od kurzu 1,84. (Tip dne) Brankáři: Anaheim Lukas Dostal (potvrzený), Toronto Anthony Stolarz (potvrzený). Češi: Dostál (Anaheim, brankář). Tip uložen 30. 12. 02:53, kontrolní kód 7e6ab7710fea71cb, detail https://banger-tipy.cz/nahled/zapas/2026-12-29-toronto-anaheim.html
+- Philadelphia Flyers (hosté) – Seattle Kraken (domácí), začátek v noci 3:40. Šance: Seattle 42 %, Philadelphia 58 %. Kurz sázkovek (DraftKings): Seattle 2,14, Philadelphia 1,74. Bez tipu (favorit Philadelphia 58 %). Brankáři: Seattle Philipp Grubauer (nepotvrzený), Philadelphia Dan Vladar (potvrzený). Tip uložen 30. 12. 03:08, kontrolní kód 9987f30971348e69, detail https://banger-tipy.cz/nahled/zapas/2026-12-29-philadelphia-seattle.html
+- Toronto Maple Leafs (hosté) – Anaheim Ducks (domácí), začátek v noci 4:00. Šance: Anaheim 55 %, Toronto 45 %. Kurz sázkovek (DraftKings): Anaheim 1,93, Toronto 1,89. TIP: Vsaď na tým Anaheim, vyplatí se od kurzu 1,84. (Tip dne) Brankáři: Anaheim Lukas Dostal (potvrzený), Toronto Anthony Stolarz (potvrzený). Češi: Dostál (Anaheim, brankář). Tip uložen 30. 12. 03:08, kontrolní kód dc1ec0ed48b4b2ad, detail https://banger-tipy.cz/nahled/zapas/2026-12-29-toronto-anaheim.html
 
 == Zápasy zítra (30. 12. 2026, hokejový večer) ==
-- Washington Capitals (hosté) – New York Islanders (domácí), začátek 22:00. Šance: NY Islanders 37 %, Washington 63 %. Kurz sázkovek (DraftKings): NY Islanders 2,20, Washington 1,70. Bez tipu (favorit Washington 63 %). Brankáři: NY Islanders Semyon Varlamov (podle posledního zápasu), Washington Logan Thompson (podle posledního zápasu). Češi: Palát (NY Islanders). Tip uložen 30. 12. 02:53, kontrolní kód 335a3abdd628a8b3, detail https://banger-tipy.cz/nahled/zapas/2026-12-30-washington-ny-islanders.html
-- Buffalo Sabres (hosté) – Florida Panthers (domácí), začátek v noci 1:00. Šance: Florida 61 %, Buffalo 39 %. Kurz sázkovek (DraftKings): Florida 1,59, Buffalo 2,42. Bez tipu (favorit Florida 61 %). Brankáři: Florida Akira Schmid (podle posledního zápasu), Buffalo Colten Ellis (podle posledního zápasu). Češi: Kulich (Buffalo). Tip uložen 30. 12. 02:53, kontrolní kód a959ce02dcd296bf, detail https://banger-tipy.cz/nahled/zapas/2026-12-30-buffalo-florida.html
-- Edmonton Oilers (hosté) – Boston Bruins (domácí), začátek v noci 1:30. Šance: Boston 45 %, Edmonton 55 %. Kurz sázkovek (DraftKings): Boston 2,14, Edmonton 1,74. Bez tipu (favorit Edmonton 55 %). Brankáři: Boston Michael DiPietro (podle posledního zápasu), Edmonton Tristan Jarry (podle posledního zápasu). Češi: Zacha (Boston), Pastrňák (Boston). Tip uložen 30. 12. 02:53, kontrolní kód 439febf713f40ed8, detail https://banger-tipy.cz/nahled/zapas/2026-12-30-edmonton-boston.html
-- Seattle Kraken (hosté) – Vancouver Canucks (domácí), začátek v noci 3:30. Šance: Vancouver 42 %, Seattle 58 %. Kurz sázkovek (DraftKings): Vancouver 1,93, Seattle 1,89. Bez tipu (favorit Seattle 58 %). Brankáři: Vancouver Kevin Lankinen (podle posledního zápasu), Seattle Philipp Grubauer (podle posledního zápasu). Češi: Hronek (Vancouver). Tip uložen 30. 12. 02:53, kontrolní kód ae00a3c3f7aaadf0, detail https://banger-tipy.cz/nahled/zapas/2026-12-30-seattle-vancouver.html
-- Toronto Maple Leafs (hosté) – Los Angeles Kings (domácí), začátek v noci 4:00. Šance: Los Angeles 58 %, Toronto 42 %. Kurz sázkovek (DraftKings): Los Angeles 1,56, Toronto 2,50. Bez tipu (favorit Los Angeles 58 %). Brankáři: Los Angeles Anton Forsberg (podle posledního zápasu), Toronto Anthony Stolarz (podle posledního zápasu). Tip uložen 30. 12. 02:53, kontrolní kód 7e31ca3044015b7e, detail https://banger-tipy.cz/nahled/zapas/2026-12-30-toronto-los-angeles.html
+- Washington Capitals (hosté) – New York Islanders (domácí), začátek 22:00. Šance: NY Islanders 37 %, Washington 63 %. Kurz sázkovek (DraftKings): NY Islanders 2,20, Washington 1,70. Bez tipu (favorit Washington 63 %). Brankáři: NY Islanders Semyon Varlamov (podle posledního zápasu), Washington Logan Thompson (podle posledního zápasu). Češi: Palát (NY Islanders). Tip uložen 30. 12. 03:08, kontrolní kód b933287bb8d7c62f, detail https://banger-tipy.cz/nahled/zapas/2026-12-30-washington-ny-islanders.html
+- Buffalo Sabres (hosté) – Florida Panthers (domácí), začátek v noci 1:00. Šance: Florida 61 %, Buffalo 39 %. Kurz sázkovek (DraftKings): Florida 1,59, Buffalo 2,42. Bez tipu (favorit Florida 61 %). Brankáři: Florida Akira Schmid (podle posledního zápasu), Buffalo Colten Ellis (podle posledního zápasu). Češi: Kulich (Buffalo). Tip uložen 30. 12. 03:08, kontrolní kód b2f65526f9f8373f, detail https://banger-tipy.cz/nahled/zapas/2026-12-30-buffalo-florida.html
+- Edmonton Oilers (hosté) – Boston Bruins (domácí), začátek v noci 1:30. Šance: Boston 45 %, Edmonton 55 %. Kurz sázkovek (DraftKings): Boston 2,14, Edmonton 1,74. Bez tipu (favorit Edmonton 55 %). Brankáři: Boston Michael DiPietro (podle posledního zápasu), Edmonton Tristan Jarry (podle posledního zápasu). Češi: Zacha (Boston), Pastrňák (Boston). Tip uložen 30. 12. 03:08, kontrolní kód 31958c3b6b77483c, detail https://banger-tipy.cz/nahled/zapas/2026-12-30-edmonton-boston.html
+- Seattle Kraken (hosté) – Vancouver Canucks (domácí), začátek v noci 3:30. Šance: Vancouver 42 %, Seattle 58 %. Kurz sázkovek (DraftKings): Vancouver 1,93, Seattle 1,89. Bez tipu (favorit Seattle 58 %). Brankáři: Vancouver Kevin Lankinen (podle posledního zápasu), Seattle Philipp Grubauer (podle posledního zápasu). Češi: Hronek (Vancouver). Tip uložen 30. 12. 03:08, kontrolní kód f26f0359968da610, detail https://banger-tipy.cz/nahled/zapas/2026-12-30-seattle-vancouver.html
+- Toronto Maple Leafs (hosté) – Los Angeles Kings (domácí), začátek v noci 4:00. Šance: Los Angeles 58 %, Toronto 42 %. Kurz sázkovek (DraftKings): Los Angeles 1,56, Toronto 2,50. Bez tipu (favorit Los Angeles 58 %). Brankáři: Los Angeles Anton Forsberg (podle posledního zápasu), Toronto Anthony Stolarz (podle posledního zápasu). Tip uložen 30. 12. 03:08, kontrolní kód 624e2f1eb4eb5fab, detail https://banger-tipy.cz/nahled/zapas/2026-12-30-toronto-los-angeles.html
 
 == Historie živých tipů (uložených předem, od 6. 12. 2026): počet tipů 35, vyšlo 21, kdo sázel 100 Kč na každý: +586 Kč. Vzorek je zatím malý. ==
 - 28. 12.: Tampa Bay – Carolina 2:6, tip Carolina VYŠEL.
