@@ -1,450 +1,10 @@
 {
 "verze": "kurzy-cz-v1.2",
 "kdy": {
-"betano.cz": "2026-12-30T0711Z",
-"pinnacle": "2026-12-30T0711Z"
+"betano.cz": "2026-12-30T1513Z",
+"pinnacle": "2026-12-30T1513Z"
 },
 "zapasy": {
-"2026-12-26 FLA TBL": {
-"betano.cz": {
-"start": "2026-12-26T23:00:00.000Z",
-"kdy": "2026-12-26T1918Z",
-"vitez": {
-"home": 1.93,
-"away": 1.88
-},
-"rd": {
-"home": 2.52,
-"x": 4.0,
-"away": 2.42
-},
-"goly": {
-"hranice": 6.5,
-"over": 2.07,
-"under": 1.75
-},
-"odkaz": "https://www.betano.cz/quoten/e-e/96016247"
-},
-"pinnacle": {
-"start": "2026-12-26T23:00:00.000Z",
-"kdy": "2026-12-26T1918Z",
-"vitez": {
-"home": 1.952,
-"away": 1.952
-},
-"rd": {
-"home": 2.47,
-"x": 4.15,
-"away": 2.47
-},
-"goly": {
-"hranice": 6.0,
-"over": 1.934,
-"under": 1.952
-},
-"odkaz": "https://www.pinnacle.com/en/e/e/e/1642466367"
-}
-},
-"2026-12-27 BOS NYI": {
-"betano.cz": {
-"start": "2026-12-27T00:00:00.000Z",
-"kdy": "2026-12-26T1918Z",
-"vitez": {
-"home": 1.75,
-"away": 2.07
-},
-"rd": {
-"home": 2.25,
-"x": 4.0,
-"away": 2.75
-},
-"goly": {
-"hranice": 6.5,
-"over": 2.02,
-"under": 1.8
-},
-"odkaz": "https://www.betano.cz/quoten/e-e/96016259"
-},
-"pinnacle": {
-"start": "2026-12-27T00:00:00.000Z",
-"kdy": "2026-12-26T1918Z",
-"vitez": {
-"home": 1.806,
-"away": 2.13
-},
-"rd": {
-"home": 2.25,
-"x": 4.2,
-"away": 2.71
-},
-"goly": {
-"hranice": 6.5,
-"over": 2.03,
-"under": 1.862
-},
-"odkaz": "https://www.pinnacle.com/en/e/e/e/1642460941"
-}
-},
-"2026-12-27 BUF NJD": {
-"betano.cz": {
-"start": "2026-12-27T00:00:00.000Z",
-"kdy": "2026-12-26T1918Z",
-"vitez": {
-"home": 2.27,
-"away": 1.65
-},
-"rd": {
-"home": 2.95,
-"x": 4.2,
-"away": 2.07
-},
-"goly": {
-"hranice": 6.5,
-"over": 1.88,
-"under": 1.93
-},
-"odkaz": "https://www.betano.cz/quoten/e-e/96014073"
-},
-"pinnacle": {
-"start": "2026-12-27T00:00:00.000Z",
-"kdy": "2026-12-26T1918Z",
-"vitez": {
-"home": 2.31,
-"away": 1.689
-},
-"rd": {
-"home": 2.95,
-"x": 4.27,
-"away": 2.09
-},
-"goly": {
-"hranice": 6.5,
-"over": 1.909,
-"under": 1.98
-},
-"odkaz": "https://www.pinnacle.com/en/e/e/e/1642460939"
-}
-},
-"2026-12-27 MTL TOR": {
-"betano.cz": {
-"start": "2026-12-27T00:00:00.000Z",
-"kdy": "2026-12-26T1918Z",
-"vitez": {
-"home": 1.62,
-"away": 2.3
-},
-"rd": {
-"home": 2.02,
-"x": 4.15,
-"away": 3.05
-},
-"goly": {
-"hranice": 6.5,
-"over": 2.1,
-"under": 1.75
-},
-"odkaz": "https://www.betano.cz/quoten/e-e/96014444"
-},
-"pinnacle": {
-"start": "2026-12-27T00:00:00.000Z",
-"kdy": "2026-12-26T1918Z",
-"vitez": {
-"home": 1.684,
-"away": 2.32
-},
-"rd": {
-"home": 2.09,
-"x": 4.26,
-"away": 2.96
-},
-"goly": {
-"hranice": 6.0,
-"over": 1.9,
-"under": 1.99
-},
-"odkaz": "https://www.pinnacle.com/en/e/e/e/1642466371"
-}
-},
-"2026-12-27 CAR PIT": {
-"betano.cz": {
-"start": "2026-12-27T00:00:00.000Z",
-"kdy": "2026-12-26T1918Z",
-"vitez": {
-"home": 1.28,
-"away": 3.75
-},
-"rd": {
-"home": 1.47,
-"x": 4.9,
-"away": 5.7
-},
-"goly": {
-"hranice": 6.5,
-"over": 1.98,
-"under": 1.83
-},
-"odkaz": "https://www.betano.cz/quoten/e-e/96014162"
-},
-"pinnacle": {
-"start": "2026-12-27T00:00:00.000Z",
-"kdy": "2026-12-26T1918Z",
-"vitez": {
-"home": 1.277,
-"away": 4.06
-},
-"rd": {
-"home": 1.487,
-"x": 5.36,
-"away": 5.23
-},
-"goly": {
-"hranice": 6.5,
-"over": 2.02,
-"under": 1.869
-},
-"odkaz": "https://www.pinnacle.com/en/e/e/e/1642466372"
-}
-},
-"2026-12-27 NSH DET": {
-"betano.cz": {
-"start": "2026-12-27T00:00:00.000Z",
-"kdy": "2026-12-26T1918Z",
-"vitez": {
-"home": 1.7,
-"away": 2.18
-},
-"rd": {
-"home": 2.15,
-"x": 4.0,
-"away": 2.92
-},
-"goly": {
-"hranice": 5.5,
-"over": 1.75,
-"under": 2.1
-},
-"odkaz": "https://www.betano.cz/quoten/e-e/96014529"
-},
-"pinnacle": {
-"start": "2026-12-27T00:00:00.000Z",
-"kdy": "2026-12-26T1918Z",
-"vitez": {
-"home": 1.775,
-"away": 2.17
-},
-"rd": {
-"home": 2.22,
-"x": 4.21,
-"away": 2.76
-},
-"goly": {
-"hranice": 6.0,
-"over": 1.892,
-"under": 2.0
-},
-"odkaz": "https://www.pinnacle.com/en/e/e/e/1642460940"
-}
-},
-"2026-12-27 MIN WPG": {
-"betano.cz": {
-"start": "2026-12-27T00:00:00.000Z",
-"kdy": "2026-12-26T1918Z",
-"vitez": {
-"home": 1.47,
-"away": 2.7
-},
-"rd": {
-"home": 1.78,
-"x": 4.25,
-"away": 3.8
-},
-"goly": {
-"hranice": 6.5,
-"over": 2.05,
-"under": 1.78
-},
-"odkaz": "https://www.betano.cz/quoten/e-e/96014441"
-},
-"pinnacle": {
-"start": "2026-12-27T00:00:00.000Z",
-"kdy": "2026-12-26T1918Z",
-"vitez": {
-"home": 1.483,
-"away": 2.84
-},
-"rd": {
-"home": 1.8,
-"x": 4.55,
-"away": 3.64
-},
-"goly": {
-"hranice": 6.0,
-"over": 1.877,
-"under": 2.02
-},
-"odkaz": "https://www.pinnacle.com/en/e/e/e/1642465680"
-}
-},
-"2026-12-27 WSH CBJ": {
-"betano.cz": {
-"start": "2026-12-27T01:00:00.000Z",
-"kdy": "2026-12-26T1918Z",
-"vitez": {
-"home": 1.5,
-"away": 2.6
-},
-"rd": {
-"home": 1.85,
-"x": 4.15,
-"away": 3.6
-},
-"goly": {
-"hranice": 6.5,
-"over": 2.07,
-"under": 1.75
-},
-"odkaz": "https://www.betano.cz/quoten/e-e/96016379"
-},
-"pinnacle": {
-"start": "2026-12-27T01:00:00.000Z",
-"kdy": "2026-12-26T1918Z",
-"vitez": {
-"home": 1.52,
-"away": 2.71
-},
-"rd": {
-"home": 1.854,
-"x": 4.45,
-"away": 3.5
-},
-"goly": {
-"hranice": 6.0,
-"over": 1.877,
-"under": 2.01
-},
-"odkaz": "https://www.pinnacle.com/en/e/e/e/1642465684"
-}
-},
-"2026-12-27 CGY VAN": {
-"betano.cz": {
-"start": "2026-12-27T03:00:00.000Z",
-"kdy": "2026-12-26T1918Z",
-"vitez": {
-"home": 1.55,
-"away": 2.47
-},
-"rd": {
-"home": 1.91,
-"x": 4.15,
-"away": 3.4
-},
-"goly": {
-"hranice": 6.5,
-"over": 1.91,
-"under": 1.9
-},
-"odkaz": "https://www.betano.cz/quoten/e-e/96016322"
-},
-"pinnacle": {
-"start": "2026-12-27T03:00:00.000Z",
-"kdy": "2026-12-26T1918Z",
-"vitez": {
-"home": 1.595,
-"away": 2.51
-},
-"rd": {
-"home": 1.952,
-"x": 4.37,
-"away": 3.22
-},
-"goly": {
-"hranice": 6.5,
-"over": 1.952,
-"under": 1.934
-},
-"odkaz": "https://www.pinnacle.com/en/e/e/e/1642466392"
-}
-},
-"2026-12-27 LAK UTA": {
-"betano.cz": {
-"start": "2026-12-27T03:00:00.000Z",
-"kdy": "2026-12-26T1918Z",
-"vitez": {
-"home": 2.05,
-"away": 1.78
-},
-"rd": {
-"home": 2.62,
-"x": 4.15,
-"away": 2.3
-},
-"goly": {
-"hranice": 6.5,
-"over": 2.05,
-"under": 1.78
-},
-"odkaz": "https://www.betano.cz/quoten/e-e/96014502"
-},
-"pinnacle": {
-"start": "2026-12-27T03:00:00.000Z",
-"kdy": "2026-12-26T1918Z",
-"vitez": {
-"home": 2.15,
-"away": 1.787
-},
-"rd": {
-"home": 2.73,
-"x": 4.2,
-"away": 2.24
-},
-"goly": {
-"hranice": 6.0,
-"over": 1.877,
-"under": 2.02
-},
-"odkaz": "https://www.pinnacle.com/en/e/e/e/1642472407"
-}
-},
-"2026-12-27 SJS VGK": {
-"betano.cz": {
-"start": "2026-12-27T03:00:00.000Z",
-"kdy": "2026-12-26T1918Z",
-"vitez": {
-"home": 2.35,
-"away": 1.6
-},
-"rd": {
-"home": 3.25,
-"x": 4.15,
-"away": 1.95
-},
-"goly": {
-"hranice": 6.5,
-"over": 1.95,
-"under": 1.87
-},
-"odkaz": "https://www.betano.cz/quoten/e-e/96016233"
-},
-"pinnacle": {
-"start": "2026-12-27T03:00:00.000Z",
-"kdy": "2026-12-26T1918Z",
-"vitez": {
-"home": 2.44,
-"away": 1.625
-},
-"rd": {
-"home": 3.13,
-"x": 4.35,
-"away": 2.0
-},
-"goly": {
-"hranice": 6.5,
-"over": 1.99,
-"under": 1.9
-},
-"odkaz": "https://www.pinnacle.com/en/e/e/e/1642465693"
-}
-},
 "2026-12-27 CHI PHI": {
 "betano.cz": {
 "start": "2026-12-27T20:00:00.000Z",
@@ -1448,14 +1008,14 @@
 "2026-12-30 NYI WSH": {
 "betano.cz": {
 "start": "2026-12-30T21:00:00.000Z",
-"kdy": "2026-12-30T0711Z",
+"kdy": "2026-12-30T1513Z",
 "vitez": {
-"home": 2.12,
-"away": 1.65
+"home": 2.22,
+"away": 1.67
 },
 "rd": {
-"home": 2.87,
-"x": 3.8,
+"home": 3.0,
+"x": 4.0,
 "away": 2.1
 },
 "goly": {
@@ -1467,14 +1027,14 @@
 },
 "pinnacle": {
 "start": "2026-12-30T21:00:00.000Z",
-"kdy": "2026-12-30T0711Z",
+"kdy": "2026-12-30T1513Z",
 "vitez": {
-"home": 2.27,
-"away": 1.714
+"home": 2.29,
+"away": 1.699
 },
 "rd": {
-"home": 2.89,
-"x": 4.16,
+"home": 2.94,
+"x": 4.21,
 "away": 2.12
 },
 "goly": {
@@ -1488,34 +1048,34 @@
 "2026-12-31 FLA BUF": {
 "betano.cz": {
 "start": "2026-12-31T00:00:00.000Z",
-"kdy": "2026-12-30T0711Z",
+"kdy": "2026-12-30T1513Z",
 "vitez": {
-"home": 1.52,
+"home": 1.6,
 "away": 2.37
 },
 "rd": {
-"home": 1.85,
-"x": 4.1,
-"away": 3.25
+"home": 1.95,
+"x": 4.2,
+"away": 3.2
 },
 "goly": {
 "hranice": 6.5,
-"over": 1.95,
-"under": 1.87
+"over": 1.93,
+"under": 1.88
 },
 "odkaz": "https://www.betano.cz/quoten/e-e/96016253"
 },
 "pinnacle": {
 "start": "2026-12-31T00:00:00.000Z",
-"kdy": "2026-12-30T0711Z",
+"kdy": "2026-12-30T1513Z",
 "vitez": {
-"home": 1.606,
-"away": 2.48
+"home": 1.617,
+"away": 2.46
 },
 "rd": {
-"home": 1.961,
-"x": 4.35,
-"away": 3.15
+"home": 1.98,
+"x": 4.44,
+"away": 3.13
 },
 "goly": {
 "hranice": 6.5,
@@ -1528,15 +1088,15 @@
 "2026-12-31 BOS EDM": {
 "betano.cz": {
 "start": "2026-12-31T00:30:00.000Z",
-"kdy": "2026-12-30T0711Z",
+"kdy": "2026-12-30T1513Z",
 "vitez": {
-"home": 2.05,
-"away": 1.7
+"home": 2.12,
+"away": 1.72
 },
 "rd": {
-"home": 2.72,
-"x": 3.85,
-"away": 2.15
+"home": 2.82,
+"x": 4.0,
+"away": 2.2
 },
 "goly": {
 "hranice": 6.5,
@@ -1547,20 +1107,20 @@
 },
 "pinnacle": {
 "start": "2026-12-31T00:30:00.000Z",
-"kdy": "2026-12-30T0711Z",
+"kdy": "2026-12-30T1513Z",
 "vitez": {
-"home": 2.16,
-"away": 1.781
+"home": 2.21,
+"away": 1.746
 },
 "rd": {
-"home": 2.71,
-"x": 4.2,
-"away": 2.22
+"home": 2.81,
+"x": 4.26,
+"away": 2.17
 },
 "goly": {
-"hranice": 6.0,
-"over": 1.847,
-"under": 2.05
+"hranice": 6.5,
+"over": 2.03,
+"under": 1.862
 },
 "odkaz": "https://www.pinnacle.com/en/e/e/e/1642560692"
 }
@@ -1568,28 +1128,47 @@
 "2026-12-31 VAN SEA": {
 "betano.cz": {
 "start": "2026-12-31T02:30:00.000Z",
-"kdy": "2026-12-30T0711Z",
+"kdy": "2026-12-30T1513Z",
 "vitez": {
-"home": 1.93,
-"away": 1.78
+"home": 1.87,
+"away": 1.85
 },
 "rd": {
-"home": 2.55,
-"x": 3.85,
-"away": 2.3
+"home": 2.4,
+"x": 4.0,
+"away": 2.37
 },
 "goly": {
 "hranice": 6.5,
-"over": 1.93,
-"under": 1.87
+"over": 1.9,
+"under": 1.91
 },
 "odkaz": "https://www.betano.cz/quoten/e-e/96016383"
+},
+"pinnacle": {
+"start": "2026-12-31T02:30:00.000Z",
+"kdy": "2026-12-30T1513Z",
+"vitez": {
+"home": 1.98,
+"away": 1.925
+},
+"rd": {
+"home": 2.5,
+"x": 4.24,
+"away": 2.42
+},
+"goly": {
+"hranice": 6.5,
+"over": 1.952,
+"under": 1.934
+},
+"odkaz": "https://www.pinnacle.com/en/e/e/e/1642560704"
 }
 },
 "2026-12-31 LAK TOR": {
 "betano.cz": {
 "start": "2026-12-31T03:00:00.000Z",
-"kdy": "2026-12-30T0711Z",
+"kdy": "2026-12-30T1513Z",
 "vitez": {
 "home": 1.52,
 "away": 2.37
@@ -1601,10 +1180,29 @@
 },
 "goly": {
 "hranice": 6.5,
-"over": 2.0,
-"under": 1.75
+"over": 2.02,
+"under": 1.8
 },
 "odkaz": "https://www.betano.cz/quoten/e-e/96014478"
+},
+"pinnacle": {
+"start": "2026-12-31T03:00:00.000Z",
+"kdy": "2026-12-30T1513Z",
+"vitez": {
+"home": 1.584,
+"away": 2.53
+},
+"rd": {
+"home": 1.943,
+"x": 4.38,
+"away": 3.25
+},
+"goly": {
+"hranice": 6.5,
+"over": 2.02,
+"under": 1.869
+},
+"odkaz": "https://www.pinnacle.com/en/e/e/e/1642563228"
 }
 }
 }
