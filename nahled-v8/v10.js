@@ -129,7 +129,7 @@
       k.parentNode.insertBefore(e, k);
     });
   }
-  addEventListener('banger:ja', function () { setTimeout(odemceno, 50); });
+  addEventListener('banger:ja', function () { setTimeout(function () { odemceno(); ucet(); }, 50); });   // v10-0.55: kolečko účtu zezelená hned po přihlášení
   // v10-0.15 (kritik vzhledu): na stránce zápasu je zvýrazněná záložka Tipy (aria-current="true" – přejetí prstem tu záložky nepřepíná)
   (function () { if (!/\/zapas\//.test(location.pathname)) return; var z = document.querySelector('.zal'); if (!z || z.querySelector('[aria-current]')) return; var a = z.querySelector('a'); if (a) a.setAttribute('aria-current', 'true'); })();
   // v10-0.18: odkaz, který vede na tutéž stránku (např. „Jak to funguje“ na stránce Telegram), schovat

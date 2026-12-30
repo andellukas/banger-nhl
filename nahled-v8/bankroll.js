@@ -95,7 +95,7 @@
       $('#brHist').hidden = false;
       $('#brHistV').textContent = kcZn(b.kc_na_100 || 0);
       $('#brHistV').className = 'num ' + ((b.kc_na_100 || 0) >= 0 ? 'ok' : 'ko');
-      $('#brHistP').textContent = 'Každý náš tip od 6. 12. po 100 Kč · vyšlo ' + b.vyslo + '\u00a0z\u00a0' + b.tipu + '. Minulost, ne slib.';
+      $('#brHistP').textContent = 'Každý náš tip od 6. 12. po 100\u00a0Kč\u00a0· vyšlo ' + b.vyslo + '\u00a0z\u00a0' + b.tipu + '. Minulost, ne slib.';
     }
     dorovnej();
   }

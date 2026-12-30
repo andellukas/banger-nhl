@@ -1686,7 +1686,7 @@ html.v9 body main .met-kap p.met-h{font-size:13px!important;font-weight:700!impo
 .v9 main a.rz .st{min-height:0}
 .v9 main nav.karta.v10-tgk{margin-top:16px!important}
 .v9 main .karta.nab > .akce,.v9 main .karta.gar-k > .akce{margin-top:0!important}
-.v9 main .karta.nab > p:last-of-type{margin-bottom:16px!important}
+.v9 main .karta.nab > p:last-of-type,.v9 main .karta.gar-k > p:last-of-type,.v9 main .karta.gar-k > .gar-m{margin-bottom:0!important}
 .v9 main .br-pv p,.v9 main .tit p,.v9 main .karta p.txt,.v9 main .karta .leg,.v9 main p.core-p,.v9 main p.nab-p{text-wrap:pretty!important}
 /* v10-0.40 (kritik 12. kolo) */
 .v9 main a.rz .st{justify-content:center!important}
@@ -1775,3 +1775,6 @@ html.v9 body main section[class] .karta[class] .kr-n.num{box-shadow:none!importa
 /* tip na outsidera: netipovaná strana (i favorit) tlumeně */
 .v9 main a.rz:has(b.num.tp) b.num:not(.tp){color:var(--m,#9aa3ad)!important;font-weight:600!important}
 .v9 main a.rz:has(.v10-pr i.pt) .v10-pr i.pf{background:rgba(255,255,255,.18)!important}
+/* v10-0.55 (kritik 22. kolo) – Češi: jméno výrazně, detail menší */
+html.v9 body main .vr-t > span:first-child{font-size:16px!important;font-weight:600!important;color:#f5f6f7!important}
+html.v9 body main .vr-t > small,html.v9 body main .vr-t > small *{font-size:13px!important}
