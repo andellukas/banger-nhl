@@ -20,7 +20,7 @@
   "shortcuts": [
     {"name": "Tipy dnes", "url": "../app/index.html#zapasy", "icons": [{"src": "../app/ikona-192.png", "sizes": "192x192"}]},
     {"name": "Výsledky tipů", "url": "../app/index.html#vysledky", "icons": [{"src": "../app/ikona-192.png", "sizes": "192x192"}]},
-    {"name": "Kdo dá gól", "url": "../kdo-da-gol.html", "icons": [{"src": "../app/ikona-192.png", "sizes": "192x192"}]}
+    {"name": "Střelci dne", "url": "../strelci-dne.html", "icons": [{"src": "../app/ikona-192.png", "sizes": "192x192"}]}
   ],
   "screenshots": [
     {"src": "../app/screen-tipy.webp", "sizes": "780x1688", "type": "image/webp", "form_factor": "narrow", "label": "Tip dne a šance u všech dnešních zápasů"},

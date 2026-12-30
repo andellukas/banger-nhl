@@ -2217,3 +2217,17 @@ html.ja-prem.v9 body main a.odk.rb-ja small{font-size:13px!important;font-weight
 .zpet-s + .tit{padding-top:0}
 html.v9 body main .sek > .karta.cz-odk{margin-top:8px}
 /* /menu-bez-cechu-v1.0 */
+/* jak-sazet-v1.2 (kritik 30. 12.): osa grafu, popisek startu, Zdvojovat 20 px, kvíz bez červené, Hotovo vlevo */
+html.v9 body main #brHist .jz-graf{position:relative;height:96px}
+html.v9 body main .jz-start{position:absolute;left:0;font-size:13px;line-height:14px;color:var(--m);pointer-events:none}
+html.v9 body main .jz-osy{display:flex;justify-content:space-between;margin:8px 0 0;font-size:13px;color:var(--m)}
+html.v9 body main .jz-osy[hidden]{display:none!important}
+html.v9 body main #brHist #brHistV.mal{font-size:20px!important;font-weight:700}
+html.v9 body main .jz-vys span:empty{display:none}
+html.v9 body main .jz-kv button.zv{border-color:rgba(255,255,255,.4);color:var(--s)}
+html.v9 body main .jz-kv button.ko{border-color:rgba(255,255,255,.4);color:var(--s)}
+html.v9 body main .jz-ko{color:var(--s)}html.v9 body main .jz-ko.ok{color:var(--t)}
+html.v9 body main .jz-hotovo{align-items:flex-start;text-align:left}
+html.v9 body main .jz-hotovo .btn-z{align-self:stretch}
+@media (min-width:720px){html.v9 body main .jz-hotovo .btn-z{align-self:flex-start}}
+/* /jak-sazet-v1.2 */
