@@ -1,4 +1,6 @@
-/* rozbor-v1.2 (kritik 2. kolo): bez pruhů pod řádky (zelené % jen TOP 3), vybraný hráč bíle, lepší hodnota tučně bíle, Šance a obrana 3 řádky s pořadím pod číslem,
+/* rozbor-v1.3 (kritik 3. kolo): Góly – věta o šanci hned pod číslem; Brankáři pořadí + lidsky „chytá víc, než by měl“; Šance a obrana jen tabulka,
+   „méně je lépe“ a vysvětlivky pod „Co to znamená“; Střelci dne pro nepřihlášeného veřejné shrnutí bez jmen (#sdSouhrn je ve stránce).
+   rozbor-v1.2 (kritik 2. kolo): bez pruhů pod řádky (zelené % jen TOP 3), vybraný hráč bíle, lepší hodnota tučně bíle, Šance a obrana 3 řádky s pořadím pod číslem,
    klíčové číslo vpravo u zavřené karty, Střelci dne nahoře shrnutí večera (neopakuje 1. řádek).
    rozbor-v1.1 (kritik 30. 12.): jedno zaokrouhlení, šedé pruhy (zelené jen TOP 3), „v noci 1:30“, vysvětlivky místo odborných slov.
    rozbor-v1.0 (Lukáš 30. 12. 2026 19:56): Rozbor zápasu ve větách (stránka zápasu, #rozbor) a Střelci dne (strelci-dne.html, #sdBox).
@@ -43,12 +45,13 @@
       var g1 = el('div', 'rb-g1'); g1.appendChild(el('small', '', 'Čekáme v zápase')); var gb = el('b', 'num', k.c.xg); gb.appendChild(el('span', 'rb-gj', ' gólu')); g1.appendChild(gb); c.appendChild(g1);
       [[z.away, k.c.a], [z.home, k.c.h]].forEach(function (x) { var d = el('div', 'rb-g2'); d.appendChild(el('small', '', x[0])); d.appendChild(el('b', 'num', x[1])); c.appendChild(d); });
       t.appendChild(c);
+      if (k.p && k.p[0]) t.appendChild(el('p', 'rb-gp', k.p[0]));
     }
     if (k.k === 'brankari' && k.r) {
       var l = el('div', 'rb-br');
       k.r.forEach(function (r) {
-        var d = el('div', 'rb-brr'); var a = el('span', 'rb-brj'); a.appendChild(el('b', '', r.j)); a.appendChild(el('small', '', r.t + ' · ' + r.s)); d.appendChild(a);
-        var v = el('span', 'rb-brv'); v.appendChild(el('b', 'num' + (r.v && r.v.charAt(0) === '+' ? ' lep' : ''), r.v || '–')); v.appendChild(el('small', '', r.rk ? r.rk + '.\u00a0' + (/^(1\d\d|4|7)/.test(String(k.N)) ? 'ze ' : 'z ') + k.N : 'málo dat')); d.appendChild(v);
+        var d = el('div', 'rb-brr'); var a = el('span', 'rb-brj'); a.appendChild(el('b', '', r.j)); a.appendChild(el('small', '', r.t + ' · ' + r.s + (r.l ? ' · ' + r.l : ''))); d.appendChild(a);
+        var v = el('span', 'rb-brv'); v.appendChild(el('b', 'num', r.rk ? r.rk + '.' : '–')); v.appendChild(el('small', '', r.rk ? 'místo ' + ((/^(1\d\d|4|7)/.test(String(k.N)) ? 'ze ' : 'z ') + k.N) : 'málo dat')); d.appendChild(v);
         l.appendChild(d);
       });
       t.appendChild(l);
@@ -58,13 +61,16 @@
       k.s.forEach(function (r) {
         var d = el('div', 'rb-sr');
         var va = el('span', 'rb-sv' + (r.la ? ' lep' : '')); va.appendChild(el('b', 'num', r.a)); va.appendChild(el('small', 'num', r.ra + '.\u00a0v\u00a0NHL')); d.appendChild(va);
-        d.appendChild(el('span', 'rb-sn', r.n));
+        var sn = el('span', 'rb-sn', r.n); if (r.n === 'Šance soupeře') sn.appendChild(el('small', '', 'méně je lépe')); d.appendChild(sn);
         var vh = el('span', 'rb-sv' + (r.lh ? ' lep' : '')); vh.appendChild(el('b', 'num', r.h)); vh.appendChild(el('small', 'num', r.rh + '.\u00a0v\u00a0NHL')); d.appendChild(vh);
         s.appendChild(d);
       });
       t.appendChild(s);
     }
-    (k.p || []).forEach(function (x, i) { if ((k.k === 'brankari' || k.k === 'sance' || (k.k === 'strelci' && z.hraci && z.hraci.length)) && i === k.p.length - 1) { t.appendChild(el('p', 'rb-leg', x)); return; } t.appendChild(el('p', 'rb-p', x)); });
+    if (k.k === 'sance') {   // na laika jen tabulka – vysvětlivky a poznámky až pod „Co to znamená“
+      var inf = el('details', 'rb-info'); inf.appendChild(el('summary', '', 'Co to znamená'));
+      (k.p || []).forEach(function (x) { inf.appendChild(el('p', 'rb-leg', x)); }); t.appendChild(inf);
+    } else (k.p || []).forEach(function (x, i) { if (k.k === 'goly' && i === 0 && k.c) return; if ((k.k === 'brankari' || (k.k === 'strelci' && z.hraci && z.hraci.length)) && i === k.p.length - 1) { t.appendChild(el('p', 'rb-leg', x)); return; } t.appendChild(el('p', 'rb-p', x)); });
     if (k.k === 'strelci' && z.hraci && z.hraci.length) {
       var sez = el('div', 'sd-list rb-hr');
       z.hraci.forEach(function (h, i) { var r = hracR(h, i, null, sez); sez.appendChild(r[0]); sez.appendChild(r[1]); });
@@ -127,7 +133,7 @@
     var vic = el('button', 'sd-vic'); vic.type = 'button'; box.appendChild(vic);
     var kolik = 20;
     vic.addEventListener('click', function () { kolik = 1e3; kresli(); });
-    box.appendChild(el('p', 'rb-leg', 'Šance, že hráč dá aspoň jeden gól (kolik gólů dá, neodhadujeme). „Od“ = nejnižší kurz, při kterém se sázka vyplatí. Klepni na hráče.'));
+    box.appendChild(el('p', 'rb-leg', 'Šance, že hráč dá aspoň jeden gól (kolik gólů dá, neodhadujeme). Zeleně 3 nejpravděpodobnější střelci. „Od“ = nejnižší kurz, při kterém se sázka vyplatí. Klepni na hráče.'));
     function kresli() {
       vycisti(sez);
       var r = vsichni.filter(function (x) { return vyber == null || x.z.gameId === vyber; });

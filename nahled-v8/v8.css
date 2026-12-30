@@ -2239,6 +2239,18 @@ html.v9 body main .rb-sr .rb-sn{font-size:13px!important;color:var(--s);text-ali
 html.v9 body main .sd-top{gap:16px;justify-content:flex-start!important}
 html.v9 body main .sd-tc{color:var(--t)!important;font-size:28px!important;min-width:32px;text-align:center}
 html.v9 body main .sd-tl b{font-size:16px!important;line-height:22px}
+/* rozbor-v1.3 (kritik 3. kolo): Góly věta pod číslem, Brankáři pořadí, Šance „méně je lépe“ a „Co to znamená“, shrnutí Střelců dne */
+html.v9 body main .rb-g{border-bottom:0!important;margin-bottom:0!important;padding-bottom:8px!important}
+html.v9 body main p.rb-gp{font-size:16px!important;line-height:24px;color:var(--t);margin:0 0 16px;padding-bottom:16px;border-bottom:1px solid var(--ln)}
+html.v9 body main .rb-brv b{font-size:20px!important}
+html.v9 body main .rb-sn small{display:block;font-size:13px!important;line-height:16px;color:var(--m)}
+html.v9 body main details.rb-info{margin:0 0 8px}
+html.v9 body main details.rb-info > summary{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-size:13px!important;font-weight:600;color:var(--s);cursor:pointer;list-style:none}
+html.v9 body main details.rb-info > summary::-webkit-details-marker{display:none}
+html.v9 body main details.rb-info > summary::before{content:"i";display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;border:1px solid var(--m);font-size:11px;font-weight:700;color:var(--s)}
+html.v9 body main details.rb-info p.rb-leg{margin:0 0 8px}
+html.v9 body main #sdSouhrn{padding:16px 0}
+html.v9 body main .rb-zam #sdSouhrn .sd-tl span{color:var(--s)}
 /* ===== konec rozbor-v1.0 ===== */
 
 /* menu-bez-cechu-v1.0 (Lukáš a Petr 30. 12. 19:46): Češi mimo menu – na stránce Češi v NHL „‹ Tipy“ jako na stránce zápasu, nadpis hned pod ním */
