@@ -91,12 +91,32 @@
     var so = $('#brSoucet'), dk = $('#brDalsi');   // bankroll-v2.5 (kritik 6. kolo): součet až pod všemi tipy
     if (dal && so && dk && so.parentNode !== dk) dk.appendChild(so); else if (!dal && so && k && so.parentNode !== k) k.appendChild(so); $('#brDalsiN').textContent = dal ? dal + '\u00a0' + (dal === 1 ? 'tip' : dal < 5 ? 'tipy' : 'tipů') : '';
     var sl = $('#brSoucet span');    // bankroll-v2.3 (kritik 3. kolo)
-    var b = (st.data && st.data.bilance) || {};
-    if (b.tipu) {   // kritik: pevně 100 Kč na tip – nenásobit rozpočtem (žádný dojem slibu výdělku)
+    // bankroll-v3.2 (Petr 30. 12. 16:10, Lukáš 16:11: interaktivnější, „kolik bychom vydělali s doporučenou částkou“):
+    // skutečné tipy od 6. 12. přepočítané na TVOU částku na tip – výsledek, vývoj rozpočtu, nejhorší propad, měsíce. Minulost, ne slib.
+    var ht = st.hist || [], b = (st.data && st.data.bilance) || {};
+    if (ht.length || b.tipu) {
       $('#brHist').hidden = false;
-      $('#brHistV').textContent = kcZn(b.kc_na_100 || 0);
-      $('#brHistV').className = 'num ' + ((b.kc_na_100 || 0) >= 0 ? 'ok' : 'ko');
-      $('#brHistP').textContent = 'Vyšlo ' + b.vyslo + '\u00a0z\u00a0' + b.tipu + '. Minulost, ne slib.';
+      var jj = j || 100, cum = 0, max = 0, dd = 0, mes = {}, body = [0], ok = 0;
+      ht.forEach(function (x) { var v = x.profit * jj; cum += v; if (cum > max) max = cum; if (cum - max < dd) dd = cum - max; body.push(cum); if (x.profit > 0) ok++;
+        var m = x.gameDate.slice(0, 7); mes[m] = (mes[m] || 0) + v; });
+      if (!ht.length) { cum = (b.kc_na_100 || 0) * jj / 100; ok = b.vyslo; }
+      var n = ht.length || b.tipu;
+      $('#brHistK').textContent = j ? 'Kdybys sázel ' + kc(j) + ' na každý náš tip' : 'Kdybys sázel 100 Kč na každý náš tip';
+      $('#brHistV').textContent = kcZn(cum); $('#brHistV').className = 'hk-v num ' + (cum >= 0 ? 'ok' : 'ko');
+      $('#brHistR').textContent = st.bank >= MIN ? kc(st.bank) + ' → ' + kc(st.bank + cum) : '—';
+      $('#brHistD').textContent = ht.length ? (dd < 0 ? kcZn(dd) : '0 Kč') : '—';
+      var bm = $('#brMes'); bm.textContent = '';
+      var MN = ['leden', 'únor', 'březen', 'duben', 'květen', 'červen', 'červenec', 'srpen', 'září', 'říjen', 'listopad', 'prosinec'];
+      if (Object.keys(mes).length > 1) Object.keys(mes).sort().reverse().forEach(function (m) {   // jeden měsíc = totéž co celkem, neopakovat var r = el('div', 'br-h-r'); var nm = MN[+m.slice(5, 7) - 1]; r.appendChild(el('span', '', nm.charAt(0).toUpperCase() + nm.slice(1) + ' ' + m.slice(0, 4)));
+        r.appendChild(el('b', 'num ' + (mes[m] >= 0 ? 'ok' : 'ko'), kcZn(mes[m]))); bm.appendChild(r); });
+      $('#brHistP').textContent = 'Vyšlo ' + ok + '\u00a0z\u00a0' + n + ' tipů. Změň rozpočet nebo styl nahoře a čísla se přepočítají. Minulost, ne slib.';
+      var g = $('#brGraf'); g.textContent = '';
+      if (body.length > 2) {   // vývoj rozpočtu: jedna čára, nula přerušovaně
+        var W = 300, Hh = 64, mn = Math.min.apply(null, body), mx = Math.max.apply(null, body), rg = (mx - mn) || 1;
+        var xy = body.map(function (v, i) { return (i / (body.length - 1) * W).toFixed(1) + ',' + (Hh - 4 - (v - mn) / rg * (Hh - 8)).toFixed(1); }).join(' ');
+        var y0 = (Hh - 4 - (0 - mn) / rg * (Hh - 8)).toFixed(1), barva = cum >= 0 ? '#32d17a' : '#ff6b72';
+        g.innerHTML = '<svg viewBox="0 0 ' + W + ' ' + Hh + '" preserveAspectRatio="none"><line x1="0" x2="' + W + '" y1="' + y0 + '" y2="' + y0 + '" stroke="rgba(255,255,255,.18)" stroke-dasharray="3 4" vector-effect="non-scaling-stroke"/><polyline points="' + xy + '" fill="none" stroke="' + barva + '" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg>';
+      }
     }
     dorovnej();
   }
@@ -111,6 +131,8 @@
     document.querySelectorAll('.br-pr button').forEach(function (b) { b.addEventListener('click', function () { st.profil = b.dataset.p; uloz(); kresli(); }); });
     var dataUrl = $('#brBank').dataset.json;
     fetch(dataUrl, { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) { st.data = d; kresli(); }).catch(function () { kresli(); });
+    fetch(dataUrl.replace('dnes.json', 'tipy.json'), { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) {   // bankroll-v3.2: skutečné tipy od 6. 12.
+      st.hist = ((d && d.tipy) || []).filter(function (x) { return x.tip && x.profit != null && x.gameDate >= '2026-12-06'; }).sort(function (a, c) { return a.start < c.start ? -1 : 1; }); kresli(); }).catch(function () { });
     kresli(); addEventListener('resize', function () { clearTimeout(st.rt); st.rt = setTimeout(kresli, 150); });
     api('me.php').then(function (ja) {
       if (!ja.ok || !(ja.premium || ja.vip)) return;

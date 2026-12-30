@@ -1818,3 +1818,10 @@ html.v9 body main .vr-t > small,html.v9 body main .vr-t > small *{font-size:13px
 .v9 main #ucTgS a{color:#32d17a;text-decoration:none}
 .v9 main #p-goly .vr-t small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 html.ja-konec .tg-kroky{display:none!important}
+/* v10-0.70 bankroll-v3.2: „S tvou částkou“ – výsledek přepočítaný na sázku z kalkulačky, vývoj rozpočtu, propad, měsíce */
+.v9 main #brHist .br-h-k{margin:0 0 4px;font-size:13px;color:var(--m,#9aa3ad)}
+.v9 main #brHist .br-graf{height:64px;margin:12px 0 4px}.v9 main #brHist .br-graf svg{width:100%;height:100%;display:block}
+.v9 main #brHist .br-h-r{display:flex;justify-content:space-between;align-items:center;min-height:44px;border-top:1px solid var(--ln,rgba(255,255,255,.08));font-size:16px}
+.v9 main #brHist .br-h-r span{color:var(--m,#9aa3ad);font-size:13px}.v9 main #brHist .br-h-r b{font-weight:700}
+.v9 main #brHist .br-h-r b.ok{color:#32d17a}.v9 main #brHist .br-h-r b.ko{color:#ff6b72}
+.v9 main #brHist #brHistP{margin:12px 0 0;font-size:13px;color:var(--m,#9aa3ad);text-wrap:pretty}
