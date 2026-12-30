@@ -23,7 +23,7 @@
     return fetch(KOREN + 'api' + S + c, o).then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { j.ok = j.ok === undefined ? r.ok : j.ok && r.ok; j.status = r.status; return j; }); })
       .catch(function () { return { ok: false, error: 'offline' }; });
   }
-  function datum(s) { try { return new Date(String(s).replace(' ', 'T')).toLocaleDateString('cs-CZ', { day: 'numeric', month: 'numeric', year: 'numeric' }); } catch (e) { return s; } }
+  function datum(s) { try { return new Date(String(s).replace(' ', 'T')).toLocaleDateString('cs-CZ', { day: 'numeric', month: 'numeric', year: 'numeric' }).replace(/ /g, '\u00a0'); } catch (e) { return s; } }
   function kc(n) { return Number(n).toLocaleString('cs-CZ') + '\u00a0Kč'; }
 
   function rezim(r) {
@@ -47,7 +47,7 @@
     $('#ucKonec').hidden = !konec;
     var kb = document.querySelector('#ucKonec .btn-z'); if (kb && !kb.dataset.ok) { kb.dataset.ok = 1; kb.addEventListener('click', function (e) { var p = st.produkty.find(function (x) { return x.product === 'premium_month'; }); if (p) { e.preventDefault(); otevriNakup(p); } }); }
     if (konec) $('#ucPod').textContent = 'Teď vidíš jen Tip dne.';
-    $('#ucPrem').textContent = ja.premium ? (ja.zaplaceno ? 'aktivní do ' : 'zkušební dny do ') + datum(ja.premium_until) : 'zdarma (jen Tip dne)';
+    $('#ucPrem').textContent = ja.premium ? (ja.zaplaceno ? 'aktivní do ' : 'zkouška do ') + datum(ja.premium_until) : 'zdarma (jen Tip dne)';
     $('#ucPremP').textContent = ja.premium && !ja.zaplaceno ? 'pak 249 Kč měsíčně, nic se samo nezaplatí' : !ja.premium ? '' : '';
     $('#ucPrem').className = '';
     $('#ucVipR').hidden = !ja.premium || !ja.telegram || !!ja.vip_telegram;   // v10-0.8: Telegram jen s předplatným nebo ve zkoušce   // ucet-v1.3: Telegram je v předplatném (VIP zrušeno)

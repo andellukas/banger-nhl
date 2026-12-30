@@ -49,7 +49,7 @@
     else { l.appendChild(el('b', '', x.tym)); l.appendChild(el('small', '', 'vs ' + (doma ? x.z.awayShort : x.z.homeShort) + ' · ' + cas(x.z) + (x.kurz ? '\u00a0· ' + kurzT(x.kurz) : ''))); }
     r.appendChild(l);
     if (x.zam) {
-      if (st.prem) r.appendChild(el('span', 'br-c br-brzy', 'tip brzy'));
+      if (st.prem) r.appendChild(el('span', 'br-c br-brzy', '–'));
       else { var od = el('a', 'br-od', ''); od.setAttribute('aria-label', 'Odemknout tip'); od.href = location.origin + S + 'ucet.html'; od.appendChild(el('span', 'chev')); r.appendChild(od); }
       return [r, 0];
     }

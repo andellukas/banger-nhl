@@ -1723,3 +1723,8 @@ html.v9 body main .met-kap p.met-h{font-size:13px!important;font-weight:700!impo
 .v9 main .br-in .br-inl,.v9 main .br-in .br-kc,.v9 main .uc-tab,.v9 main .uc-odh,.v9 main p.br-nic{font-size:16px!important}
 .v9 main .br-hl span{font-size:20px!important}
 .v9 main label.uc-lb,.v9 main .uc-s > span,.v9 main .uc-s > span a{font-size:13px!important}
+/* v10-0.46 (kritik 15. kolo: Ceník, Telegram, úvod po přihlášení 10/10) */
+.v9 main .uc-k,.v9 main .uc-k *{word-break:normal!important;overflow-wrap:normal!important}
+.v9 footer .pata .chev,.v9 footer.pata .chev{border-color:var(--m,#9aa3ad)!important;border-width:0 1.5px 1.5px 0}
+.v9 main .met-kap p.met-h{margin-top:16px!important}
+.v9 main .met-kap > p,.v9 main .met-kap > ul,.v9 main .met-kap > .met-cw{margin-top:0!important;margin-bottom:8px!important}
