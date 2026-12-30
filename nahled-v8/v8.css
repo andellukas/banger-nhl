@@ -2324,29 +2324,8 @@ html.v9 body main .jtf-vy .sek-h > span.jtf-sez{margin-left:auto;font-size:13px;
 .v9 main .karta.tip.vipz .tip-k > span:first-child,.v9 main .v10-klub .tip-k > span:first-child{color:var(--s)!important}
 main:has(.v10-soutez) .kr small{color:#a0a0a8}
 .v10-soutez .kr-akce{display:inline-flex;align-items:center;justify-content:center;min-height:44px;margin-top:8px;padding:0 16px}
-/* jak-sazet-v1.4 (kritik 3. kolo): jednoplochová první obrazovka – končí celou kartou rozpočtu, krok 2 celý pod okrajem;
-   pevné stupně mezery po 40 px podle výšky okna (karta rozpočtu končí na 584 px do šířky 399, na 560 px od 400). Kontrola e2e/jak_sazet.py.
+/* jak-sazet-v1.4 (kritik 3. kolo): jednoplochová první obrazovka – v1.5 ji řeší obsahem (řádky v kartě rozpočtu), stupně mezer zrušené.
    Lišta kroků: sloupce podle šířky popisků, čára a výplň od středu 1. do středu 5. kolečka (JS), stejně na všech šířkách. */
-@media (max-width:399px) and (min-height:600px){html.v9 body main #krok-1{padding-bottom:56px}}
-@media (max-width:399px) and (min-height:640px){html.v9 body main #krok-1{padding-bottom:96px}}
-@media (max-width:399px) and (min-height:680px){html.v9 body main #krok-1{padding-bottom:136px}}
-@media (max-width:399px) and (min-height:720px){html.v9 body main #krok-1{padding-bottom:176px}}
-@media (max-width:399px) and (min-height:760px){html.v9 body main #krok-1{padding-bottom:216px}}
-@media (max-width:399px) and (min-height:800px){html.v9 body main #krok-1{padding-bottom:256px}}
-@media (max-width:399px) and (min-height:840px){html.v9 body main #krok-1{padding-bottom:296px}}
-@media (max-width:399px) and (min-height:880px){html.v9 body main #krok-1{padding-bottom:336px}}
-@media (max-width:399px) and (min-height:920px){html.v9 body main #krok-1{padding-bottom:376px}}
-@media (max-width:399px) and (min-height:960px){html.v9 body main #krok-1{padding-bottom:416px}}
-@media (min-width:400px) and (max-width:719px) and (min-height:600px){html.v9 body main #krok-1{padding-bottom:80px}}
-@media (min-width:400px) and (max-width:719px) and (min-height:640px){html.v9 body main #krok-1{padding-bottom:120px}}
-@media (min-width:400px) and (max-width:719px) and (min-height:680px){html.v9 body main #krok-1{padding-bottom:160px}}
-@media (min-width:400px) and (max-width:719px) and (min-height:720px){html.v9 body main #krok-1{padding-bottom:200px}}
-@media (min-width:400px) and (max-width:719px) and (min-height:760px){html.v9 body main #krok-1{padding-bottom:240px}}
-@media (min-width:400px) and (max-width:719px) and (min-height:800px){html.v9 body main #krok-1{padding-bottom:280px}}
-@media (min-width:400px) and (max-width:719px) and (min-height:840px){html.v9 body main #krok-1{padding-bottom:320px}}
-@media (min-width:400px) and (max-width:719px) and (min-height:880px){html.v9 body main #krok-1{padding-bottom:360px}}
-@media (min-width:400px) and (max-width:719px) and (min-height:920px){html.v9 body main #krok-1{padding-bottom:400px}}
-@media (min-width:400px) and (max-width:719px) and (min-height:960px){html.v9 body main #krok-1{padding-bottom:440px}}
 html.v9 body main .jz-osa{display:flex;justify-content:space-between;gap:8px}
 html.v9 body main .jz-osa a{flex:none}
 html.v9 body main .jz-ol{white-space:nowrap}
@@ -2377,3 +2356,61 @@ html.v9 body main .jtf-k:not(.jtf-kp) .jtf-kn{background:rgba(255,255,255,.06)!i
 html.v9 body main .jtf-kp .jtf-kn{border:1px solid #32d17a!important}
 html.v9 body main .jtf-k::before{background:rgba(255,255,255,.1)!important}
 /* /jtf-v1.5 */
+/* jak-sazet-v1.5: první obrazovka končí kartou rozpočtu bez prázdna – karta má až 3 užitečné řádky, kolik se jich ukáže, určují pevné
+   stupně podle výšky okna (karta končí na 584 px do šířky 407, na 560 px od 408; n řádků od výšky karta+56n+4, od 408 px řádek 60 px); pod krokem 1 mezera tak, aby krok 2 začínal vždy celý pod okrajem. Mezery se neroztahují. Kontrola e2e/jak_sazet.py (prázdno pod kartou ≤ 32 px). */
+html.v9 body main .jz-rr{margin:0 -16px -16px}
+html.v9 body main .jz-ri{display:none;align-items:center;justify-content:space-between;gap:16px;min-height:56px;padding:0 16px;border-top:1px solid var(--ln)}
+html.v9 body main .jz-ri span{font-size:13px;color:var(--m)}
+html.v9 body main .jz-ri b{font-size:16px;font-weight:600;color:var(--t);text-align:right}
+@media (max-width:407px) and (min-height:644px){html.v9 body main .jz-ri[data-r="1"]{display:flex}}
+@media (max-width:407px) and (min-height:700px){html.v9 body main .jz-ri[data-r="1"],html.v9 body main .jz-ri[data-r="2"]{display:flex}}
+@media (max-width:407px) and (min-height:756px){html.v9 body main .jz-ri[data-r="1"],html.v9 body main .jz-ri[data-r="2"],html.v9 body main .jz-ri[data-r="3"]{display:flex}}
+@media (max-width:407px) and (min-height:560px){html.v9 body main #krok-1{padding-bottom:40px}}
+@media (max-width:407px) and (min-height:620px){html.v9 body main #krok-1{padding-bottom:56px}}
+@media (max-width:407px) and (min-height:640px){html.v9 body main #krok-1{padding-bottom:60px}}
+@media (max-width:407px) and (min-height:644px){html.v9 body main #krok-1{padding-bottom:40px}}
+@media (max-width:407px) and (min-height:680px){html.v9 body main #krok-1{padding-bottom:60px}}
+@media (max-width:407px) and (min-height:700px){html.v9 body main #krok-1{padding-bottom:40px}}
+@media (max-width:407px) and (min-height:720px){html.v9 body main #krok-1{padding-bottom:44px}}
+@media (max-width:407px) and (min-height:740px){html.v9 body main #krok-1{padding-bottom:60px}}
+@media (max-width:407px) and (min-height:756px){html.v9 body main #krok-1{padding-bottom:40px}}
+@media (max-width:407px) and (min-height:780px){html.v9 body main #krok-1{padding-bottom:48px}}
+@media (max-width:407px) and (min-height:800px){html.v9 body main #krok-1{padding-bottom:68px}}
+@media (max-width:407px) and (min-height:820px){html.v9 body main #krok-1{padding-bottom:88px}}
+@media (max-width:407px) and (min-height:840px){html.v9 body main #krok-1{padding-bottom:108px}}
+@media (max-width:407px) and (min-height:860px){html.v9 body main #krok-1{padding-bottom:128px}}
+@media (max-width:407px) and (min-height:880px){html.v9 body main #krok-1{padding-bottom:148px}}
+@media (max-width:407px) and (min-height:900px){html.v9 body main #krok-1{padding-bottom:168px}}
+@media (max-width:407px) and (min-height:920px){html.v9 body main #krok-1{padding-bottom:188px}}
+@media (max-width:407px) and (min-height:940px){html.v9 body main #krok-1{padding-bottom:208px}}
+@media (max-width:407px) and (min-height:960px){html.v9 body main #krok-1{padding-bottom:228px}}
+@media (max-width:407px) and (min-height:980px){html.v9 body main #krok-1{padding-bottom:248px}}
+@media (max-width:407px) and (min-height:1000px){html.v9 body main #krok-1{padding-bottom:249px}}
+@media (min-width:408px) and (max-width:719px) and (min-height:624px){html.v9 body main .jz-ri[data-r="1"]{display:flex}}
+@media (min-width:408px) and (max-width:719px) and (min-height:684px){html.v9 body main .jz-ri[data-r="1"],html.v9 body main .jz-ri[data-r="2"]{display:flex}}
+@media (min-width:408px) and (max-width:719px) and (min-height:744px){html.v9 body main .jz-ri[data-r="1"],html.v9 body main .jz-ri[data-r="2"],html.v9 body main .jz-ri[data-r="3"]{display:flex}}
+@media (min-width:408px) and (max-width:719px){html.v9 body main .jz-ri{min-height:60px}}
+@media (min-width:408px) and (max-width:719px) and (min-height:560px){html.v9 body main #krok-1{padding-bottom:40px}}
+@media (min-width:408px) and (max-width:719px) and (min-height:600px){html.v9 body main #krok-1{padding-bottom:60px}}
+@media (min-width:408px) and (max-width:719px) and (min-height:620px){html.v9 body main #krok-1{padding-bottom:64px}}
+@media (min-width:408px) and (max-width:719px) and (min-height:624px){html.v9 body main #krok-1{padding-bottom:40px}}
+@media (min-width:408px) and (max-width:719px) and (min-height:660px){html.v9 body main #krok-1{padding-bottom:60px}}
+@media (min-width:408px) and (max-width:719px) and (min-height:680px){html.v9 body main #krok-1{padding-bottom:64px}}
+@media (min-width:408px) and (max-width:719px) and (min-height:684px){html.v9 body main #krok-1{padding-bottom:40px}}
+@media (min-width:408px) and (max-width:719px) and (min-height:720px){html.v9 body main #krok-1{padding-bottom:60px}}
+@media (min-width:408px) and (max-width:719px) and (min-height:740px){html.v9 body main #krok-1{padding-bottom:64px}}
+@media (min-width:408px) and (max-width:719px) and (min-height:744px){html.v9 body main #krok-1{padding-bottom:40px}}
+@media (min-width:408px) and (max-width:719px) and (min-height:780px){html.v9 body main #krok-1{padding-bottom:60px}}
+@media (min-width:408px) and (max-width:719px) and (min-height:800px){html.v9 body main #krok-1{padding-bottom:80px}}
+@media (min-width:408px) and (max-width:719px) and (min-height:820px){html.v9 body main #krok-1{padding-bottom:100px}}
+@media (min-width:408px) and (max-width:719px) and (min-height:840px){html.v9 body main #krok-1{padding-bottom:120px}}
+@media (min-width:408px) and (max-width:719px) and (min-height:860px){html.v9 body main #krok-1{padding-bottom:140px}}
+@media (min-width:408px) and (max-width:719px) and (min-height:880px){html.v9 body main #krok-1{padding-bottom:160px}}
+@media (min-width:408px) and (max-width:719px) and (min-height:900px){html.v9 body main #krok-1{padding-bottom:180px}}
+@media (min-width:408px) and (max-width:719px) and (min-height:920px){html.v9 body main #krok-1{padding-bottom:200px}}
+@media (min-width:408px) and (max-width:719px) and (min-height:940px){html.v9 body main #krok-1{padding-bottom:220px}}
+@media (min-width:408px) and (max-width:719px) and (min-height:960px){html.v9 body main #krok-1{padding-bottom:240px}}
+@media (min-width:408px) and (max-width:719px) and (min-height:980px){html.v9 body main #krok-1{padding-bottom:260px}}
+@media (min-width:408px) and (max-width:719px) and (min-height:1000px){html.v9 body main #krok-1{padding-bottom:261px}}
+@media (min-width:720px){html.v9 body main .jz-ri{display:flex}html.v9 body main #krok-1{padding-bottom:40px}}
+/* /jak-sazet-v1.5 */

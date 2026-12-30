@@ -1,4 +1,5 @@
-/* bankroll-v4.4 / jak-sazet-v1.4 (kritik 3. kolo): první obrazovka končí kartou rozpočtu (pevné stupně podle výšky), popisky kroků srozumitelně,
+/* bankroll-v4.5 / jak-sazet-v1.5: karta rozpočtu má řádky Na jeden tip / Limit vkladu / Ukládání – podle výšky okna 1–3 (pevné stupně), první obrazovka bez prázdna.
+   bankroll-v4.4 / jak-sazet-v1.4 (kritik 3. kolo): první obrazovka končí kartou rozpočtu (pevné stupně podle výšky), popisky kroků srozumitelně,
    Zdvojovat – hlavní číslo zelená stejná částka, zdvojování menší pod ním; kvíz přívětivě; „na každý tip“.
    bankroll-v4.3 / jak-sazet-v1.3 (kritik 2. kolo): kvíz „Chyba –/Správně –“ a × u špatné volby, Zdvojovat „Při zdvojování bys přišel o celý rozpočet“,
    jedno číslování (lišta kroků nahoře se drží pod hlavičkou), popisek startu nad čárou vlevo bez křížení, krok 4 jedna věta.
@@ -148,6 +149,7 @@
     document.querySelectorAll('.jz-chips button').forEach(function (b) { var on = +b.dataset.b === st.bank; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
     document.querySelectorAll('.jz-prof button').forEach(function (b) { var on = b.dataset.p === st.profil; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
     $('#brJed').textContent = j ? kc(j) : '–';
+    $('#brR1').textContent = j ? kc(j) + ' · ' + pct + '\u00a0%' : '–'; $('#brR2').textContent = st.bank ? kc(st.bank) : '–';   // jak-sazet-v1.5: shrnutí v kartě rozpočtu
     $('#brJed').classList.toggle('nic', !j);
     $('#brJedP').textContent = j ? pct + '\u00a0% z rozpočtu ' + kc(st.bank) : (st.bank ? 'Rozpočet aspoň 500 Kč – jinak by to bylo pod 10 Kč, to sázkovka nevezme.' : 'Zadej rozpočet v kroku 1.');
     var box = $('#brTipy'); box.textContent = '';
