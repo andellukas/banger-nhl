@@ -1,4 +1,5 @@
-/* rozbor-v1.0 (Lukáš 30. 12. 2026 19:56): Rozbor zápasu ve větách (stránka zápasu, #rozbor) a Střelci dne (strelci-dne.html, #sdBox).
+/* rozbor-v1.1 (kritik 30. 12.): jedno zaokrouhlení, šedé pruhy (zelené jen TOP 3), „v noci 1:30“, vysvětlivky místo odborných slov.
+   rozbor-v1.0 (Lukáš 30. 12. 2026 19:56): Rozbor zápasu ve větách (stránka zápasu, #rozbor) a Střelci dne (strelci-dne.html, #sdBox).
    Jen pro předplatitele a zkoušející. Věty a čísla nejsou ve stránce – přijdou ze serveru jako placená sada „rozbor-RRRR-MM-DD“
    (api/unlock.php, předplatné zdarma). Bez předplatného zůstane rozmazaná ukázka se zámkem a jedním tlačítkem.
    Všechno se vkládá přes textContent (žádné HTML z dat). Neslibujeme výdělek – jen šance a od jakého kurzu se sázka vyplatí. */
@@ -15,7 +16,7 @@
 
   /* hráč: řádek (pořadí, jméno, tým · vyplatí se od, šance) – klepnutí rozbalí jeho větu; otevřený je vždy jen jeden */
   function hracR(h, i, zap, seznam) {
-    var b = el('button', 'sd-r'); b.type = 'button'; b.setAttribute('aria-expanded', 'false');
+    var b = el('button', 'sd-r' + (i < 3 ? ' top' : '')); b.type = 'button'; b.setAttribute('aria-expanded', 'false');
     b.appendChild(el('span', 'sd-n num', String(i + 1)));
     var j = el('span', 'sd-j'); j.appendChild(el('b', '', h.j));
     j.appendChild(el('small', '', h.t + (zap ? ' · ' + zap : '')));
@@ -46,10 +47,10 @@
       var l = el('div', 'rb-br');
       k.r.forEach(function (r) {
         var d = el('div', 'rb-brr'); var a = el('span', 'rb-brj'); a.appendChild(el('b', '', r.j)); a.appendChild(el('small', '', r.t + ' · ' + r.s)); d.appendChild(a);
-        var v = el('span', 'rb-brv'); v.appendChild(el('b', 'num' + (r.v && r.v.charAt(0) === '+' ? ' lep' : ''), r.v || '–')); v.appendChild(el('small', '', r.rk ? r.rk + '. z ' + k.N : 'málo dat')); d.appendChild(v);
+        var v = el('span', 'rb-brv'); v.appendChild(el('b', 'num' + (r.v && r.v.charAt(0) === '+' ? ' lep' : ''), r.v || '–')); v.appendChild(el('small', '', r.rk ? r.rk + '.\u00a0' + (/^(1\d\d|4|7)/.test(String(k.N)) ? 'ze ' : 'z ') + k.N : 'málo dat')); d.appendChild(v);
         l.appendChild(d);
       });
-      t.appendChild(l); t.appendChild(el('p', 'rb-leg', 'Číslo = góly ubráněné navíc na 100 střel (vlastní xG).'));
+      t.appendChild(l);
     }
     if (k.k === 'sance' && k.s) {
       var s = el('div', 'rb-s'); var hl = el('div', 'rb-sh'); hl.appendChild(el('b', '', z.away)); hl.appendChild(el('span', '', 'pořadí v NHL')); hl.appendChild(el('b', '', z.home)); s.appendChild(hl);
@@ -62,7 +63,7 @@
       });
       t.appendChild(s);
     }
-    (k.p || []).forEach(function (x, i) { if ((k.k === 'brankari' || (k.k === 'strelci' && z.hraci && z.hraci.length)) && i === k.p.length - 1) { t.appendChild(el('p', 'rb-leg', x)); return; } t.appendChild(el('p', 'rb-p', x)); });
+    (k.p || []).forEach(function (x, i) { if ((k.k === 'brankari' || k.k === 'sance' || (k.k === 'strelci' && z.hraci && z.hraci.length)) && i === k.p.length - 1) { t.appendChild(el('p', 'rb-leg', x)); return; } t.appendChild(el('p', 'rb-p', x)); });
     if (k.k === 'strelci' && z.hraci && z.hraci.length) {
       var sez = el('div', 'sd-list rb-hr');
       z.hraci.forEach(function (h, i) { var r = hracR(h, i, null, sez); sez.appendChild(r[0]); sez.appendChild(r[1]); });
@@ -96,7 +97,7 @@
 
   /* ---------- Střelci dne ---------- */
   function hokejovyDen() { var d = new Date(Date.now() - 8 * 3600e3); return d.toLocaleDateString('sv-SE', { timeZone: 'Europe/Prague' }); }
-  function cas(iso) { try { return new Date(iso).toLocaleTimeString('cs-CZ', { hour: 'numeric', minute: '2-digit', timeZone: 'Europe/Prague' }); } catch (e) { return ''; } }
+  function cas(iso) { try { var t = new Date(iso).toLocaleTimeString('cs-CZ', { hour: 'numeric', minute: '2-digit', timeZone: 'Europe/Prague' }); return (parseInt(t, 10) < 6 ? 'v noci ' : 've ') + t; } catch (e) { return ''; } }
   function strelciDne(box, d) {
     var zz = (d.zapasy || []).filter(function (z) { return z.hraci && z.hraci.length; });
     var vsichni = [];

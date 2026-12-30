@@ -2207,9 +2207,19 @@ html.v9 body main .sd-k > .rb-leg{margin:12px 0 8px}
 html.v9 body main .sd-k.rb-zam .sd-list{max-height:330px;overflow:hidden}
 /* úvod: odkaz na Střelce dne jen pro předplatitele a zkoušející (anonym nic nevidí – rozložení se nemění) */
 html.v9 body main a.odk.rb-ja{display:none!important}
-html.ja-prem.v9 body main a.odk.rb-ja{display:flex!important;gap:8px;justify-content:flex-start;margin-top:8px;padding:0 16px!important;min-height:56px}
-html.ja-prem.v9 body main a.odk.rb-ja small{font-size:13px!important;font-weight:400;color:var(--m);margin-right:auto}
+html.ja-prem.v9 body main a.odk.rb-ja{display:flex!important}
+html.v9 body main a.odk.rd2{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px!important;height:auto;padding-top:4px!important;padding-bottom:4px!important;box-sizing:border-box}
+html.v9 body main .sek > nav.karta.cz-odk{border-top-width:0!important}   /* rozloženi úvodu pro nepřihlášeného beze změny */
+html.v9 body main .rd2-t{display:flex;flex-direction:column;min-width:0}
+html.v9 body main .rd2-t b{font-size:16px!important;line-height:22px;font-weight:600;color:var(--t);white-space:nowrap}
+html.v9 body main .rd2-t small{font-size:13px!important;line-height:18px;font-weight:400;color:var(--m);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media (min-width:720px){html.v9 body main .karta.rb-k,html.v9 body main .karta.sd-k{padding:4px 24px 8px!important}html.v9 body main .sd-f{margin:0 -24px;padding-left:24px;padding-right:24px}}
+/* rozbor-v1.1 (kritik): jeden typ karty (rohy i zamčená), zelené tlačítko, šedé pruhy – zelená jen TOP 3 */
+html.v9 body main section.rb > .karta.rb-k,html.v9 body main .karta.sd-k{border-radius:var(--r)!important;background:var(--k)!important}
+html.v9 body main .rb-cta .btn-z{display:flex;width:100%;margin:12px 0 8px}
+html.v9 body main .sd-bar{background:rgba(255,255,255,.16)}
+html.v9 body main .sd-r.top .sd-bar{background:var(--zl)}
+html.v9 body main .rb-sr .rb-sn{line-height:16px}
 /* ===== konec rozbor-v1.0 ===== */
 
 /* menu-bez-cechu-v1.0 (Lukáš a Petr 30. 12. 19:46): Češi mimo menu – na stránce Češi v NHL „‹ Tipy“ jako na stránce zápasu, nadpis hned pod ním */
