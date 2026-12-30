@@ -49,8 +49,7 @@
     else { l.appendChild(el('b', '', x.tym)); l.appendChild(el('small', '', 'vs ' + (doma ? x.z.awayShort : x.z.homeShort) + ' · ' + cas(x.z) + (x.kurz ? '\u00a0· ' + kurzT(x.kurz) : ''))); }
     r.appendChild(l);
     if (x.zam) {
-      if (st.prem) r.appendChild(el('span', 'br-c br-brzy', '–'));
-      else { var od = el('a', 'br-od', ''); od.setAttribute('aria-label', 'Odemknout tip'); od.href = location.origin + S + 'ucet.html'; od.appendChild(el('span', 'chev')); r.appendChild(od); }
+      if (!st.prem) { var od = el('a', 'br-od', ''); od.setAttribute('aria-label', 'Odemknout tip'); od.href = location.origin + S + 'ucet.html'; od.appendChild(el('span', 'chev')); r.appendChild(od); }   // bankroll-v2.7: předplatitel bez zdvojeného popisku
       return [r, 0];
     }
     var c = Math.round(j * nasobek(x.p, x.kurz) / 10) * 10; r.appendChild(el('b', 'br-c num' + (j ? '' : ' nic'), j ? kc(c) : '\u2014\u00a0Kč')); return [r, c];

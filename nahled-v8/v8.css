@@ -1736,3 +1736,16 @@ html.v9 body main .met-kap p.met-h{font-size:13px!important;font-weight:700!impo
 .v9 main .met-kap summary .met-t{font-size:16px!important;font-weight:600!important}
 .v9 main .karta.gt{min-height:0!important}
 .v9 main .karta.gt > p.txt:last-child{margin-bottom:0!important;padding-bottom:0!important}
+/* v10-0.50 (kritik 17. kolo) */
+html.v9:not(.ja-prem) body main a.tg-ja{display:none!important}
+html.ja-prem.v9 body main a.tg-ne{display:none!important}
+.v9 main .vr-v b.num.ko{color:#ff6b6b!important}
+.v9 main .vr-v b.num.ok{color:#32d17a!important}
+.v9 main .karta.gt p.txt{font-size:13px!important;color:var(--m,#9aa3ad)!important}
+.v9 main .br-r b,.v9 main .br-r .br-t b{color:#f5f6f7!important}
+.v9 main .seg{padding-left:4px!important;padding-right:4px!important}
+.v9 main .seg button{padding-left:4px!important;padding-right:4px!important;flex:1 1 0}
+html.v9.v9.v9:not(.ja-prem) body main .karta.nab.nab.nab > a.tg-ja.tg-ja{display:none!important}
+html.v9.v9.v9.ja-prem body main .karta.nab.nab.nab > a.tg-ne.tg-ne{display:none!important}
+.v9 main .vr-v.ko b.num{color:#ff6b6b!important}
+.v9 main .vr-v.ok b.num{color:#32d17a!important}

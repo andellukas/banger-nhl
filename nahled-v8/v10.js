@@ -148,6 +148,8 @@
   (function () { var l = document.querySelector('main section .leg'); var k = document.querySelector('main .sek > .karta > a.rz'); if (!l || !k || !/Číslo = šance/.test(l.textContent)) return; var kk = k.closest('.karta'); if (l.previousElementSibling !== kk) kk.insertAdjacentElement('afterend', l); })();
   // v10-0.49: poznámka „Podle sestav NHL…“ (Češi) hned pod seznamem hráčů
   (function () { var l = [].filter.call(document.querySelectorAll('main .leg'), function (x) { return /^Podle sestav NHL/.test(x.textContent.trim()); })[0]; if (!l) return; var ks = [].filter.call(document.querySelectorAll('main .sek'), function (s) { return s.querySelector(':scope > .karta .tz, :scope > .karta .v10-odz') && !s.querySelector('.nab'); }); var k = ks.length && ks[ks.length - 1].querySelector(':scope > .karta'); if (k && l.previousElementSibling !== k) k.insertAdjacentElement('afterend', l); })();
+  // v10-0.50: na stránce zápasu vede „Proč ›“ na důvody tohoto tipu (debata), ne na obecnou stránku
+  (function () { if (!/\/zapas\//.test(location.pathname) || !document.getElementById('debata')) return; var a = document.querySelector('.v10-td .tip-k a.proc-m'); if (a) a.setAttribute('href', '#debata'); })();
   var hotovo = false;
   function vse() { odemceno(); tipPrvni(); pruhy(); odznaky(); ucet(); ikony(); if (!hotovo) { hotovo = true; jednaPlocha(); } }
   document.addEventListener('DOMContentLoaded', function () { tipPrvni(); pruhy(); odznaky(); ikony(); });
