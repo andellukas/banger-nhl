@@ -72,7 +72,7 @@
       api('vip-pozvanka.php', {}).then(function (r) { if (r && r.url) location.href = r.url; else $('#ucVip').textContent = 'Telegram teď neodpovídá, zkus to za minutu'; });
     };
     // ucet-v2.6 (Lukáš 30. 12. 11:50: Účet není rozcestník): Telegram jen jako stav propojení; kanál a klub jsou na stránce Klub (telegram.html)
-    var tgr = $('#ucTgR'); if (tgr) { tgr.hidden = !(ja.premium && ja.telegram && ja.vip_telegram); $('#ucTgS').textContent = 'připojený'; }
+    var tgr = $('#ucTgR'); if (tgr) { tgr.hidden = !(ja.premium && ja.telegram && ja.vip_telegram); var ts = $('#ucTgS'); ts.textContent = ''; var ta = document.createElement('a'); ta.href = KOREN + 'telegram.html'; ta.textContent = 'připojený · Klub ›'; ts.appendChild(ta); }
   }
 
   function otevriNakup(p) {

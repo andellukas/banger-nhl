@@ -91,7 +91,7 @@
     if (!ano || document.getElementById('v10Konec') || /ucet\.html$/.test(location.pathname)) return;
     var m = document.querySelector('main'); if (!m) return;
     var k = document.createElement('a'); k.id = 'v10Konec'; k.className = 'v10-konec'; k.href = location.origin + S + 'ucet.html?koupit=premium_month';
-    k.innerHTML = '<b>Zkušební dny skončily</b><span>Tipy na všechny zápasy, debata robotů a střelci jsou zase zamčené. Pokračuj za 249 Kč měsíčně.</span><i>Pokračovat</i>';
+    k.innerHTML = '<b>Zkušební dny skončily</b><span>Tipy na všechny zápasy, debata robotů a střelci jsou zase zamčené. Pokračuj za 249 Kč měsíčně.</span>';   // v10-0.68 (kritik celku): bez druhého tlačítka – hlavní výzva je v kartě
     var t = m.querySelector('.tit'); if (t) t.insertAdjacentElement('afterend', k); else m.insertBefore(k, m.firstChild);
     // v10-0.11 (kritik-uživatel): ztráta konkrétně – kolik dnešních tipů je teď zamčených
     try { fetch(location.origin + S + 'nahled/data/dnes.json', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) {

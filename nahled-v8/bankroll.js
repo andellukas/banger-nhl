@@ -30,6 +30,7 @@
     (d.zapasy || []).forEach(function (z) {
       if (z.homeScore != null || !(z.start > ted) || (den && z.gameDate !== den)) return;
       var g = st.hry[String(z.gameId)], tip = z.tip || (g && g.tip) || null;
+      if (!tip && String(z.gameId) === String(d.tipDne || '') && d.tipDneTym) tip = d.tipDneTym === z.homeShort || d.tipDneTym === z.home ? 'home' : 'away';   // bankroll-v3.1: Tip dne je veřejný – nikdy „tip doplníme“
       var zam = !tip && z.tipZamceny;
       if (!tip && !zam) return;
       var doma = tip === 'home', p = tip ? (doma ? z.pHome : 1 - z.pHome) : null, kurz = tip ? (doma ? z.decHome : z.decAway) : null;

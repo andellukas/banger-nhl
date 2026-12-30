@@ -1810,3 +1810,10 @@ html.v9 body main .vr-t > small,html.v9 body main .vr-t > small *{font-size:13px
 .v9 main .karta.tip.hk-cz > .tip-k > span:first-child{display:inline-flex;align-items:center;gap:8px}
 .v9 main .karta.tip.hk-cz > .tip-k > span:first-child::before{content:"";flex:none;width:21px;height:14px;border-radius:2px;box-shadow:0 0 0 1px rgba(255,255,255,.18);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 900 600'%3E%3Cpath fill='%23fff' d='M0 0h900v300H0z'/%3E%3Cpath fill='%23d7141a' d='M0 300h900v300H0z'/%3E%3Cpath fill='%2311457e' d='M0 0l450 300L0 600z'/%3E%3C/svg%3E") center/cover no-repeat}
 .v9 main .uc-k > [hidden]{display:none!important}
+/* v10-0.68 (kritik celku 3. kolo): po konci zkoušky pruh bez žluté a bez druhého tlačítka; Telegram v Účtu jako vedlejší tlačítko; řádky gólů bez lámání */
+.v9 main .v10-konec{background:#15181c!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)!important}
+.v9 main .v10-konec b{color:#f5f6f7!important}.v9 main .v10-konec i{display:none!important}
+.v9 main .karta.uc-konec{background:#15181c!important;box-shadow:none!important}.v9 .uc-konec .tip-k > span{color:var(--m,#9aa3ad)!important}
+.v9 main #ucVipR.btn-z{background:rgba(255,255,255,.08)!important;color:#f5f6f7!important}
+.v9 main #ucTgS a{color:#32d17a;text-decoration:none}
+.v9 main #p-goly .vr-t small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
