@@ -1841,3 +1841,52 @@ html.ja-konec .tg-kroky{display:none!important}
 .v9 main .br-kviz-o{padding:16px 0 4px;border-top:1px solid var(--ln,rgba(255,255,255,.08))}
 .v9 main .br-kviz-o .br-kv-q{margin:0 0 12px;font-size:16px;line-height:1.4}
 .v9 main .br-pv p a{color:#32d17a}
+/* staty-v1.0 / v10-0.73 (Lukáš a Petr 30. 12. 2026): Pokročilé statistiky – tabulka týmů (vzor Natural Stat Trick / FotMob) a srovnání na zápase */
+.st-k{position:relative;padding:0!important;overflow:hidden;border-radius:var(--r,16px)}
+.st-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.st-wrap::-webkit-scrollbar{display:none}
+.st-tab{border-collapse:separate;border-spacing:0;width:max-content;min-width:100%;font-size:13px}
+.st-tab th,.st-tab td{height:44px;padding:0 12px;text-align:right;white-space:nowrap;border-bottom:1px solid var(--ln);font-weight:500}
+.st-tab tbody tr:last-child>*{border-bottom:0}
+.st-tab td{font-size:16px;color:var(--t);font-variant-numeric:tabular-nums}
+.st-tab td.on{font-weight:700;background:rgba(255,255,255,.03)}
+.st-tab td.top{color:var(--zl)}
+.st-tab td.dno{color:var(--m)}
+.st-tab .st-t{position:sticky;left:0;z-index:1;background:var(--k);text-align:left;padding-left:16px;padding-right:10px;box-shadow:1px 0 0 var(--ln)}
+.st-tab tbody .st-t{display:flex;align-items:center;gap:10px}
+.st-tab thead th{height:44px;font-size:13px;color:var(--m);font-weight:600}
+.st-tab thead .st-t{font-size:13px;color:var(--m)}
+.st-h button{all:unset;cursor:pointer;display:inline-flex;align-items:center;min-height:44px;color:inherit;font:inherit}
+.st-h.on button{color:var(--t)}
+.st-h.on button::after{content:"";margin-left:6px;border:4px solid transparent;border-top-color:currentColor;transform:translateY(2px)}
+.st-h.on[aria-sort=ascending] button::after{border-top-color:transparent;border-bottom-color:currentColor;transform:translateY(-2px)}
+.st-n{display:inline-block;min-width:18px;color:var(--m);font-size:13px;font-weight:600}
+.st-tab .v10-odz,.st-tab svg.e{flex:none}
+.st-zam .st-wrap{filter:blur(6px);opacity:.55;pointer-events:none;user-select:none;max-height:300px;overflow:hidden}
+.st-k .st-cta{position:absolute;inset:auto 0 0 0;padding:20px 16px 16px;background:var(--k);border-top:1px solid var(--ln)}
+.st-k .st-cta p{color:var(--s);font-size:13px;margin-bottom:12px}
+.st-k .st-cta p b{color:var(--t)}
+.st-k .st-cta .btn-z{width:100%}
+.st-zam.st-k{min-height:300px}
+.st-vys{padding:4px 16px!important}
+.st-vy{padding:12px 0;border-bottom:1px solid var(--ln)}
+.st-vy:last-child{border-bottom:0}
+.st-vy b{display:block;font-size:16px;font-weight:600}
+.st-vy span{display:block;margin-top:2px;font-size:13px;color:var(--s)}
+/* stránka zápasu */
+.st-zk{padding:8px 16px!important}
+.st-z-h{display:flex;align-items:center;justify-content:space-between;min-height:44px;border-bottom:1px solid var(--ln);font-size:13px;color:var(--m)}
+.st-z-r{display:grid;grid-template-columns:62px 30px 1fr 30px 62px;align-items:center;min-height:44px;border-bottom:1px solid var(--ln)}
+.st-z-r:last-of-type{border-bottom:0}
+.st-z-m{font-size:13px;color:var(--s);text-align:center;padding:0 4px;line-height:1.25}
+.st-z-v{font-size:16px;font-weight:600;color:var(--t);white-space:nowrap}
+.st-z-v:last-child{text-align:right}
+.st-z-v.lep{color:var(--zl)}
+.st-z-p{font-size:13px;color:var(--m);font-weight:500;padding-left:6px}
+.st-z-r .st-z-p:nth-child(4){padding:0 6px 0 0}
+.st-z-r .st-z-p:nth-child(4){text-align:right}
+.st-zk .odk{border-top:1px solid var(--ln)}
+.st-z.st-zam .st-zk{filter:blur(5px);opacity:.55;pointer-events:none;user-select:none}
+.st-z .st-cta{margin-top:12px}
+.st-z .st-cta p{font-size:13px;color:var(--s);margin-bottom:4px}
+.st-z:not(.st-zam) .st-cta{display:none}
