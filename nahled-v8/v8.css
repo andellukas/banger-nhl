@@ -1945,3 +1945,106 @@ html.v9 body main .jtf-hero,html.v9 body main ol.jtf-ks,html.v9 body main .jtf-p
 html.v9 body main .jtf-hero{margin-top:24px!important}
 html.v9 body main ol.jtf-ks,html.v9 body main .jtf-pk{box-shadow:none!important}
 /* /jtf-v1.0 */
+/* jak-sazet-v1.0 (Lukáš 30. 12. 2026 19:23): stránka „Jak sázet“ (bankroll.html) – lekce pro nováčka v 5 krocích, vzor Duolingo/Apple Sports.
+   Osa kroků nahoře, očíslované kroky spojené linkou, v každém kroku jedna karta „zkus si to“. Jen v9: zelená #32d17a, bílá/šedé, červená jen prohra,
+   písmo 28/20/16/13, mezery po 8 px, žádné přechody a záře. Vše pod prefixem .jz-, staré .br- styly se na stránce už nepoužívají. */
+html.v9 body main .jz-osa{position:relative;display:grid;grid-template-columns:repeat(5,1fr);margin:8px 0 32px;padding:0}
+html.v9 body main .jz-osl{position:absolute;left:10%;right:10%;top:15px;height:2px;background:rgba(255,255,255,.08);border-radius:2px;overflow:hidden}
+html.v9 body main .jz-osl i{position:absolute;inset:0;background:#32d17a;transform:scaleX(0);transform-origin:left center;transition:transform .3s ease}
+html.v9 body main .jz-osa a{position:relative;display:flex;flex-direction:column;align-items:center;gap:8px;min-height:56px;color:var(--m);text-decoration:none;-webkit-tap-highlight-color:transparent}
+html.v9 body main .jz-oc{display:flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%;background:var(--bg);border:2px solid rgba(255,255,255,.14);color:var(--s);font-size:13px;font-weight:700;box-sizing:border-box;transition:background .2s,border-color .2s,color .2s}
+html.v9 body main .jz-ol{font-size:13px;font-weight:600;line-height:1.2;color:var(--m)}
+html.v9 body main .jz-osa a.ted .jz-oc{border-color:#32d17a;color:#32d17a}
+html.v9 body main .jz-osa a.ted .jz-ol{color:var(--t)}
+html.v9 body main .jz-osa a.hot .jz-oc,html.v9 body main .jz-krok.hot > .jz-c{background:#32d17a;border-color:#32d17a;color:transparent;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5l3 3 6-7' fill='none' stroke='%230a0b0d' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:center;background-size:16px}
+html.v9 body main .jz-osa a.hot .jz-ol{color:var(--s)}
+html.v9 body main ol.jz-kroky{list-style:none;margin:0;padding:0}
+html.v9 body main .jz-krok{position:relative;padding:0 0 40px 48px;margin:0;scroll-margin-top:120px}
+html.v9 body main .jz-krok::before{content:"";position:absolute;left:15px;top:40px;bottom:8px;width:2px;border-radius:2px;background:rgba(255,255,255,.08)}
+html.v9 body main .jz-krok:last-child{padding-bottom:32px}
+html.v9 body main .jz-krok.hot::before{background:rgba(50,209,122,.4)}
+html.v9 body main .jz-c{position:absolute;left:0;top:0;display:flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%;background:var(--bg);border:2px solid rgba(255,255,255,.14);color:var(--t);font-size:13px;font-weight:700;box-sizing:border-box;transition:background .2s,border-color .2s}
+html.v9 body main .jz-kk{margin:0;font-size:13px;font-weight:600;line-height:16px;color:var(--m)}
+html.v9 body main .jz-krok > h2{margin:8px 0 8px;font-size:20px;font-weight:700;line-height:1.25;letter-spacing:-.01em;color:var(--t)}
+html.v9 body main .jz-t{margin:0 0 16px;font-size:16px;line-height:1.5;color:var(--s);max-width:none}
+html.v9 body main .jz-karta{display:flex;flex-direction:column;gap:16px;padding:16px;border-radius:16px;background:var(--k);margin:0}
+html.v9 body main .jz-in{display:flex;align-items:center;gap:8px;min-height:56px;padding:0 16px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);box-sizing:border-box;cursor:text}
+html.v9 body main .jz-in:focus-within{border-color:#32d17a}
+html.v9 body main .jz-in span,html.v9 body main .jz-in b{flex:none;font-size:16px;font-weight:500;color:var(--s)}
+html.v9 body main .jz-in input{flex:1;min-width:0;height:54px;border:0;background:none;padding:0;outline:none;color:var(--t);font-family:inherit;font-size:28px;font-weight:700;text-align:right;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+html.v9 body main .jz-in input::placeholder{color:var(--m)}
+html.v9 body main .jz-chips{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+html.v9 body main .jz-chips button,html.v9 body main .jz-seg button{min-height:44px;padding:0 4px;border:0;border-radius:10px;background:none;color:var(--s);font-family:inherit;font-size:16px;font-weight:600;font-variant-numeric:tabular-nums;cursor:pointer;-webkit-tap-highlight-color:transparent}
+html.v9 body main .jz-chips button{box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
+html.v9 body main .jz-chips button.on{background:var(--k2);color:var(--t);box-shadow:inset 0 0 0 1px rgba(255,255,255,.22)}
+html.v9 body main .jz-seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:4px;border-radius:12px;background:var(--bg)}
+html.v9 body main .jz-sim{grid-template-columns:1fr 1fr}
+html.v9 body main .jz-seg button.on{background:var(--k2);color:var(--t)}
+html.v9 body main .jz-prof button{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:56px;line-height:1.2}
+html.v9 body main .jz-prof button small{margin-top:2px;font-size:13px;font-weight:500;color:var(--m)}
+html.v9 body main .jz-prof button.on small{color:#32d17a}
+html.v9 body main .jz-vel{display:flex;flex-direction:column;gap:4px}
+html.v9 body main .jz-vel small{font-size:13px;font-weight:500;color:var(--m)}
+html.v9 body main .jz-vel b{font-size:28px!important;font-weight:800;line-height:1.15;letter-spacing:-.02em;color:var(--t)}
+html.v9 body main .jz-vel b.ok{color:#32d17a}html.v9 body main .jz-vel b.ko{color:#ff6b72}html.v9 body main .jz-vel b.nic{color:var(--m)}
+html.v9 body main .jz-vel span{font-size:13px;color:var(--s);text-wrap:pretty}
+html.v9 body main .jz-dnes{margin:0 -16px;padding:16px 16px 0;border-top:1px solid var(--ln)}
+html.v9 body main .jz-dh{margin:0 0 8px;font-size:13px;font-weight:600;color:var(--m)}
+html.v9 body main .jz-r,html.v9 body main .jz-mr{position:relative;display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:56px;padding:8px 0;border-top:1px solid var(--ln);color:inherit;text-decoration:none;box-sizing:border-box}
+html.v9 body main #brTipy .jz-r:first-child,html.v9 body main .jz-mes .jz-mr:first-child{border-top:0}
+html.v9 body main .jz-rl{display:flex;flex-direction:column;gap:2px;min-width:0}
+html.v9 body main .jz-rl b{font-size:16px;font-weight:600;color:var(--t);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html.v9 body main .jz-rl small{font-size:13px;color:var(--m)}
+html.v9 body main .jz-rc{flex:none;font-size:16px!important;font-weight:700;color:var(--t)}
+html.v9 body main .jz-rc.nic{color:var(--m)}
+html.v9 body main .jz-r.zam .jz-rl b{color:var(--s)}
+html.v9 body main .jz-od{flex:none;width:44px;height:44px;margin-right:-12px;background:no-repeat center/14px 16px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 16'%3E%3Crect x='1.5' y='7' width='11' height='8' rx='2' fill='none' stroke='%238f97a3' stroke-width='1.5'/%3E%3Cpath d='M4 7V5a3 3 0 0 1 6 0v2' fill='none' stroke='%238f97a3' stroke-width='1.5'/%3E%3C/svg%3E")}
+html.v9 body main .jz-od::after{content:"";position:absolute;inset:0}
+html.v9 body main .jz-nic{margin:0;padding:8px 0 16px;font-size:16px;color:var(--s)}
+html.v9 body main .jz-sum{display:flex;justify-content:space-between;gap:16px;margin:0 -16px;padding:16px 16px 0;border-top:1px solid var(--ln);font-size:13px;color:var(--m)}
+html.v9 body main .jz-sum b{font-size:16px;font-weight:700;color:var(--t)}
+html.v9 body main .jz-sum[hidden],html.v9 body main .jz-zam[hidden],html.v9 body main .jz-ko[hidden]{display:none!important}
+html.v9 body main .jz-zam{display:flex;flex-direction:column;gap:16px;margin:0 -16px -16px;padding:16px;border-top:1px solid var(--ln)}
+html.v9 body main .jz-zam p{margin:0;font-size:13px;line-height:1.45;color:var(--s)}
+html.v9 body main .jz-zam .btn-z,html.v9 body main .jz-hotovo .btn-z{display:flex;width:100%;margin:0!important}
+html.v9 body main .jz-graf{height:64px;margin:0}
+html.v9 body main .jz-graf svg{display:block;width:100%;height:100%}
+html.v9 body main .jz-2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:0 -16px;padding:16px 16px 0;border-top:1px solid var(--ln)}
+html.v9 body main .jz-2 small{display:block;margin-bottom:4px;font-size:13px;color:var(--m)}
+html.v9 body main .jz-2 b{font-size:16px;font-weight:600;color:var(--s)}
+html.v9 body main .jz-pozn{margin:0;font-size:13px;line-height:1.45;color:var(--m);text-wrap:pretty}
+html.v9 body main .jz-kq{margin:0;font-size:16px;font-weight:600;line-height:1.4;color:var(--t)}
+html.v9 body main .jz-kq small{display:block;margin-bottom:4px;font-size:13px;font-weight:600;color:#32d17a}
+html.v9 body main .jz-kv{display:flex;flex-direction:column;gap:8px}
+html.v9 body main .jz-kv button{min-height:48px;padding:12px 16px;border-radius:12px;border:1px solid rgba(255,255,255,.12);background:none;color:var(--t);font-family:inherit;font-size:16px;line-height:1.3;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+html.v9 body main .jz-kv button.ok{border-color:#32d17a;color:#32d17a;background:rgba(50,209,122,.08)}
+html.v9 body main .jz-kv button.ko{border-color:#ff6b72;color:#ff6b72}
+html.v9 body main .jz-ko{margin:0;font-size:13px;line-height:1.45;color:var(--s)}
+html.v9 body main .jz-pravidlo{margin:16px 0 0;padding:0 0 0 16px;border-left:2px solid rgba(255,255,255,.12);font-size:13px;line-height:1.5;color:var(--s)}
+html.v9 body main .jz-pravidlo b{color:var(--t);font-weight:600}
+html.v9 body main .jz-pravidlo a,html.v9 body main .jz-hotovo a:not(.btn-z){color:#32d17a}
+html.v9 body main .jz-mes{gap:0;padding-top:8px;padding-bottom:16px}
+html.v9 body main .jz-mes .jz-mr:nth-child(2) .jz-rc{color:#32d17a}
+html.v9 body main .jz-mes .jz-pozn{padding-top:8px}
+html.v9 body main .jz-hotovo{display:flex;flex-direction:column;align-items:center;gap:8px;margin:0 0 8px;padding:24px 16px;border-radius:16px;background:var(--k);text-align:center}
+html.v9 body main .jz-ok{width:48px;height:48px;margin-bottom:8px;border-radius:50%;background:#32d17a no-repeat center/24px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5l3 3 6-7' fill='none' stroke='%230a0b0d' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+html.v9 body main .jz-hotovo h2{margin:0;font-size:20px;font-weight:700;color:var(--t)}
+html.v9 body main .jz-hotovo p{margin:0 0 8px;font-size:16px;line-height:1.5;color:var(--s)}
+html.v9 body main .jz-hotovo small{margin-top:8px;font-size:13px;color:var(--m)}
+@media (min-width:720px){html.v9 body main .jz-krok{padding-left:56px}html.v9 body main .jz-hotovo .btn-z,html.v9 body main .jz-zam .btn-z{width:auto;align-self:center;padding:0 32px}html.v9 body main .jz-zam .btn-z{align-self:flex-start}}
+@media (prefers-reduced-motion:reduce){html.v9 body main .jz-osl i,html.v9 body main .jz-oc,html.v9 body main .jz-c{transition:none}}
+/* jak-sazet-v1.0 mobil: karty přes celou šířku, číslo kroku v kroužku vlevo od nadpisu; linka cesty jen na počítači */
+html.v9 body main .jz-krok{padding-left:0}
+html.v9 body main .jz-krok::before{display:none}
+html.v9 body main .jz-c{top:4px}
+html.v9 body main .jz-kk,html.v9 body main .jz-krok > h2{padding-left:48px}
+@media (min-width:720px){html.v9 body main .jz-krok{padding-left:56px}html.v9 body main .jz-kk,html.v9 body main .jz-krok > h2{padding-left:0}html.v9 body main .jz-krok::before{display:block}html.v9 body main .jz-c{top:0}}
+html.v9 body main #brHist #brHistV{font-size:28px!important;font-weight:800}
+html.v9 body main .jz-osa{margin-top:16px}
+html.v9 body main .jz-krok > h2{margin:0 0 8px;min-height:32px;display:flex;align-items:center}
+html.v9 body main .jz-c{top:0}
+html.v9 body main .jz-pravidlo{border-left:0;padding:0 16px}
+@media (min-width:720px){html.v9 body main .jz-krok > h2{padding-left:0}html.v9 body main .jz-pravidlo{padding:0}}
+html.v9 body main .jz-t b{color:var(--t);font-weight:600}
+html.v9 body main .jz-hotovo small{line-height:1.5;text-wrap:pretty}
+/* /jak-sazet-v1.0 */

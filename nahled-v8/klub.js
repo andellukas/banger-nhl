@@ -1,5 +1,5 @@
 // klub-v1.0 (Lukáš 30. 12. 11:50: „klub, který je lákadlo, nikde nevidím… potřebuje to být propojené a dávat smysl jako celek“)
-// Jedno pravidlo: Tipy = dnešek, Klub = lidi (stránka telegram.html), Bankroll = nástroj, Účet = já a moje předplatné.
+// Jedno pravidlo: Tipy = dnešek, Klub = lidi (stránka telegram.html), Jak sázet (bankroll.html) = nástroj, Účet = já a moje předplatné.
 // Podle stavu (bez účtu / zkouška nebo předplatné bez Telegramu / připojený Telegram) upraví:
 //  - stránku telegram.html (prodej → „Připoj Telegram“ → „Otevřít kanál / Otevřít klub“ + soutěž),
 //  - menu (zkoušející a předplatitel má „Klub“ místo „Brankáři“),
