@@ -113,6 +113,17 @@ jobs:
           print(len(hry), "zápasů")
           PY
 
+      # zive-v1.2 (30. 12. 2026, kritik 21. kolo – příčina: zive.json šel jen na GitHub Pages, na banger-tipy.cz 404): živé skóre i na WEB4U
+      - name: Živé skóre na banger-tipy.cz
+        continue-on-error: true
+        timeout-minutes: 2
+        env: { FTP_HOST: "${{ secrets.FTP_HOST }}", FTP_USER: "${{ secrets.FTP_USER }}", FTP_PASS: "${{ secrets.FTP_PASS }}" }
+        run: |
+          [ -s _site/nahled-v8/zive.json ] || exit 0
+          [ -n "$FTP_HOST" ] || exit 0
+          command -v lftp >/dev/null || sudo apt-get install -y -qq lftp >/dev/null
+          timeout 60 lftp -e "set ftp:ssl-force true; set ssl:verify-certificate yes; set ftp:ssl-protect-data false; set ftp:passive-mode true; set net:max-retries 2; set net:timeout 20; put _site/nahled-v8/zive.json -o /html/zive.json; put _site/nahled-v8/zive.json -o /html/nahled/app/zive.json; bye" -u "$FTP_USER","$FTP_PASS" "$FTP_HOST" && echo "zive.json nahrán"
+
       # cisla_testu-v1.0 (pořadník 4a-5): čísla „Náš výpočet od října 2019“ z posledního zpětného testu; když se nepovede, zůstane soubor z repa
       - name: Čísla ze zpětného testu
         continue-on-error: true
