@@ -2048,3 +2048,26 @@ html.v9 body main .jz-pravidlo{border-left:0;padding:0 16px}
 html.v9 body main .jz-t b{color:var(--t);font-weight:600}
 html.v9 body main .jz-hotovo small{line-height:1.5;text-wrap:pretty}
 /* /jak-sazet-v1.0 */
+/* jtf-v1.1 (kritik 30. 12.): H1 jen pro čtečky, outsider se štítkem ztráta/zisk, mezititulky v otevřené kartě, popisky příkladu na 1 řádek */
+.jtf-sr{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;white-space:nowrap!important;border:0!important}
+html.v9 body main .jtf-hero{margin-top:16px!important}
+html.v9 body main .jtf-out small.jtf-o10{display:block;margin-top:16px;font-size:13px!important;color:var(--m)}
+html.v9 body main .jtf-out .d1 p.num{margin-top:4px!important;font-size:20px!important;font-weight:700!important;display:flex;align-items:baseline;gap:8px}
+html.v9 body main .jtf-out .d1 p.num small{font-size:13px!important;font-weight:400;color:var(--s)}
+html.v9 body main .jtf-out .d1 p.num.ko{color:var(--t)!important}
+html.v9 body main .jtf-met .met-kap p.met-h{font-size:16px!important;font-weight:600!important;color:var(--t)!important;margin:16px 0 8px!important;padding:0!important}
+html.v9 body main .jtf-met .met-kap[open]{padding-bottom:16px}
+html.v9 body main .jtf-met .met-kap[open] > :last-child{margin-bottom:0!important}
+html.v9 body main .jtf-r span small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html.v9 body main ol.jtf-ks{padding-top:8px!important;padding-bottom:8px!important}
+html.v9 body main .jtf-hero{padding:16px 20px!important}
+html.v9 body main .jtf-hs{margin-top:12px;padding-top:12px}
+html.v9 body main .jtf-hs small{white-space:nowrap!important;overflow:hidden;text-overflow:ellipsis}
+html.v9 body main .jtf-k{padding:8px 0}
+html.v9 body main .jtf-k::before{top:44px;bottom:-4px}
+/* první obrazovka končí celým celkem: 360×664 celé 4 kroky; od výšky 690 px (390×700, 412×760) řádky kroků vzdušnější,
+   takže pod kroky je jen volné místo (390×700) nebo celý nadpis další sekce bez začátku karty (412×760) */
+@media (min-height:690px){html.v9 body main .jtf-k{padding:12px 0}html.v9 body main .jtf-k::before{top:48px;bottom:-8px}}
+html.v9 body main .jtf-kt{padding-top:0}
+html.v9 body main .jtf-kt small{margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* /jtf-v1.1 */
