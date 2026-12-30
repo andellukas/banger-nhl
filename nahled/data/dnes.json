@@ -1,6 +1,6 @@
 {
  "model": "CORE 4.3 SE v2.5",
- "vytvoreno": "2026-12-30T01:57:34Z",
+ "vytvoreno": "2026-12-30T02:10:29Z",
  "tipDne": 2026020636,
  "tipyZamcene": false,
  "tipuDnes": 1,
@@ -723,7 +723,7 @@
    "awayName": "St. Louis Blues",
    "slug": "2026-12-29-st-louis-colorado",
    "hasGoals": true,
-   "cas": "v noci 3:00",
+   "cas": "Hraje se",
    "kdy": "v noci na středu 3:00",
    "fav": "COL",
    "favShort": "Colorado",
@@ -789,8 +789,8 @@
    "gkNepotvrzen": [
     "STL"
    ],
-   "verdikt": null,
-   "rozborZamceny": true,
+   "verdikt": "Bez sázky na vítěze. Výhoda proti sázkovkám nestačí.",
+   "rozborZamceny": false,
    "tipDrive": null
   },
   {
@@ -825,7 +825,7 @@
    "awayName": "New Jersey Devils",
    "slug": "2026-12-29-new-jersey-utah",
    "hasGoals": true,
-   "cas": "v noci 3:00",
+   "cas": "Hraje se",
    "kdy": "v noci na středu 3:00",
    "fav": "NJD",
    "favShort": "New Jersey",
@@ -890,8 +890,8 @@
    },
    "gkAlt": {},
    "gkNepotvrzen": [],
-   "verdikt": null,
-   "rozborZamceny": true,
+   "verdikt": "Bez sázky na vítěze. Výhoda proti sázkovkám nestačí.",
+   "rozborZamceny": false,
    "tipDrive": null
   },
   {

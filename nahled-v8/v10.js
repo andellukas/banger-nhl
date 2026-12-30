@@ -142,8 +142,8 @@
   document.querySelectorAll('main .sek-h > span').forEach(function (x) { var t = x.textContent.trim(); if (/^\+\d[\d\s\u00a0]*Kč$/.test(t)) x.classList.add('v10-plus'); else if (/^[−-]\d[\d\s\u00a0]*Kč$/.test(t)) x.classList.add('v10-minus'); });
   // v10-0.30: patička vynechá odkaz na stránku, na které právě jsi
   (function () { var ted = location.pathname.replace(/index\.html$/, ''); document.querySelectorAll('footer.pata nav a[href]').forEach(function (x) { try { var u = new URL(x.getAttribute('href'), location.href); if (u.pathname.replace(/index\.html$/, '') === ted && !u.hash) x.style.display = 'none'; } catch (e) { } }); })();
-  // v10-0.39 (kritik 11. kolo): Tip dne na zápase má jeden podtitul jako na úvodu – „Silný tip“ přejde do nadtitulku
-  (function () { var d = document.querySelector('.v10-td p.druh'), k = document.querySelector('.v10-td .tip-k span'); if (d && k && !/Silný|Střední|Slabší/.test(k.textContent)) { k.textContent += ' · ' + d.textContent.trim().toLowerCase(); d.style.display = 'none'; } })();
+  // v10-0.40 (kritik 12. kolo): Tip dne na zápase má jeden podtitul – „Silný tip“ jako začátek věty pod nadpisem (nadtitulek se nesmí zkracovat)
+  (function () { var d = document.querySelector('.v10-td p.druh'), t = document.querySelector('.v10-td p.txt'); if (d && t && t.textContent.indexOf(d.textContent.trim()) !== 0) { t.textContent = d.textContent.trim() + '. ' + t.textContent; d.style.display = 'none'; } })();
   var hotovo = false;
   function vse() { odemceno(); tipPrvni(); pruhy(); odznaky(); ucet(); ikony(); if (!hotovo) { hotovo = true; jednaPlocha(); } }
   document.addEventListener('DOMContentLoaded', function () { tipPrvni(); pruhy(); odznaky(); ikony(); });

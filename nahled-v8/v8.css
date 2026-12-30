@@ -1688,3 +1688,10 @@ html.v9 body main .met-kap p.met-h{font-size:13px!important;font-weight:700!impo
 .v9 main .karta.nab > .akce,.v9 main .karta.gar-k > .akce{margin-top:0!important}
 .v9 main .karta.nab > p:last-of-type{margin-bottom:16px!important}
 .v9 main .br-pv p,.v9 main .tit p,.v9 main .karta p.txt,.v9 main .karta .leg,.v9 main p.core-p,.v9 main p.nab-p{text-wrap:wrap!important}
+/* v10-0.40 (kritik 12. kolo) */
+.v9 main a.rz .st{justify-content:center!important}
+.v9 main .ra > .v10-odz,.v9 main .ra .v10-odz{font-size:13px!important}
+.v9 main .v10-osoba .karta.tip h2{font-size:24px!important}
+.v9 main .karta.nab > p:first-child,.v9 main .karta.nab > p.nab-p{font-size:16px!important}
+.v9 main .sek-h > a{color:var(--m,#9aa3ad)!important}
+.v9 main .sek-h > a .chev{border-color:var(--m,#9aa3ad)!important}
