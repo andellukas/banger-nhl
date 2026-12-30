@@ -1104,3 +1104,16 @@ html.v9 body #v-zapasy #dny[hidden] + section.vc-sec{margin-top:12px!important}
 html.v9 body #v-zapasy section.muj-tym > .sec-h{border:0!important;padding-bottom:0!important}
 html.v9 body #v-zapasy section.muj-tym .mt-in{padding:16px!important}html.v9 body #v-zapasy section.muj-tym .mt-in > *:first-child{margin-top:0!important}
 html.v9 body #v-vysledky #vys-obsah section.gar-s .gar8 > p.v10-gtxt{display:block!important;margin:0!important}
+/* app-v2.47 (kritik aplikace 8. kolo): lišta se 4 položkami v jednom řádku, tlačítka Účtu na plnou šířku, Telegram bez přechodu, hlášky se zalamují */
+html.v9 body .tabbar{display:flex!important;flex-wrap:nowrap!important}
+html.v9 body .tabbar > a:not([hidden]){flex:1 1 0!important;min-width:0!important;white-space:nowrap!important;font-size:13px!important}
+html.v9 body .tabbar > a[hidden]{display:none!important}
+html.v9 body #v-ucet .akce{display:flex!important;flex-direction:column!important;gap:8px!important}
+html.v9 body #v-ucet .akce > button{width:100%!important;min-height:48px!important}
+html.v9 body #v-ucet #vipBlok,html.v9 body #v-ucet .gar-box{background:#15181c!important;background-image:none!important}
+html.v9 body #v-ucet #vipBlok > *:first-child + *{margin-top:8px!important}
+html.v9 body #hero .lock span,html.v9 body #hero .stav,html.v9 body #hero p{white-space:normal!important;overflow-wrap:anywhere}
+html.v9 body #v-ucet section.sec.z-prodej{background:none!important;box-shadow:none!important;padding:0!important;margin-top:32px!important}
+html.v9 body #v-ucet section.sec.z-prodej::before{display:none!important}
+html.v9 body #v-ucet section.sec.z-prodej .gar-box{border-radius:16px!important;padding:16px!important;margin-top:12px!important;color:var(--m,#9aa3ad)!important;font-size:13px!important;line-height:1.45!important}
+html.v9 body #v-ucet section.sec.z-prodej .gar-box b{display:block!important;color:var(--t,#f5f6f7)!important;font-size:16px!important;margin-bottom:4px!important}

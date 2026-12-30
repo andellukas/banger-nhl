@@ -635,15 +635,17 @@ async function nactiMe() {
   $('#hdrUcet').textContent = st.ja ? 'Účet' : 'Přihlásit';   // app-v0.36: delší text se na 360 px nevešel vedle loga
   if (st.ja) {
     $('#uEmail').textContent = st.ja.email; $('#uKredit').textContent = vecery(st.ja.credits);
-    $('#uPremium').textContent = st.ja.premium && st.ja.premium_until ? 'ano, do ' + new Date(st.ja.premium_until.replace(' ', 'T')).toLocaleDateString('cs-CZ') : 'ne';
-    $('#zrusit').hidden = !st.ja.premium;
+    st.zkouska = !!(st.ja.premium && st.ja.zaplaceno === false);   // app-v2.47 (Lukáš 30. 12. 10:12 + kritik 8. kolo): zkoušející není předplatitel – vidí konec zkoušky a cestu k předplatnému
+    const doKdy = st.ja.premium_until ? new Date(st.ja.premium_until.replace(' ', 'T')).toLocaleDateString('cs-CZ') : '';
+    $('#uPremium').textContent = st.zkouska ? ('zkouška do\u00a0' + doKdy).trim() : (st.ja.premium && doKdy ? 'ano, do ' + doKdy : 'ne');
+    $('#zrusit').hidden = !st.ja.premium || st.zkouska;
     // app-v2.30 (Lukáš 27. 12.: obrazovky po registraci): předplatitel nevidí řádek „Střelci a góly zbývají na 0 večerů“ (má je v Premium)
     // ani ceník s tlačítkem Koupit na to, co už má
     $('#uKredit').closest('.row').hidden = !!st.ja.premium;
     $('#tipEmail').checked = !!st.ja.tip_dne_email;
     $('#aiCenaText').textContent = st.ja.ai_free_left > 0 ? `Máš ${st.ja.ai_free_left === 1 ? 'první dotaz' : st.ja.ai_free_left + ' dotazy'} zdarma, pak jeden dotaz = 1 kredit.` : 'Jeden dotaz = 1 kredit.';
   }
-  { const c = $('#produkty').closest('section'); if (c) c.hidden = !!(st.ja && st.ja.premium); }   // app-v2.30
+  { const c = $('#produkty').closest('section'); if (c) c.hidden = !!(st.ja && st.ja.premium && !st.zkouska); }   // app-v2.30
   nastavNabidku(); vipBlok(); zkusKoupit();
 }
 
@@ -675,10 +677,13 @@ function vipBlok() {   // app-v2.38 (Lukáš + Petr 29. 12.): VIP zrušeno – T
 
 function nastavNabidku() {
   const btn = $('#hlavniTlacitko'), pozn = $('#hlavniPozn');
-  $('#nabidka-s').hidden = !!(st.ja && st.ja.premium);   // app-v1.29: i s nadpisem
+  $('#nabidka-s').hidden = !!(st.ja && st.ja.premium && !st.zkouska);   // app-v1.29: i s nadpisem; app-v2.47: zkoušející nabídku vidí
   if (!st.ja) {
     btn.textContent = 'Vyzkoušet zdarma';
     pozn.textContent = '3 dny zdarma, bez karty.';   // app-v2.38: zkušební doba jsou 3 dny (server-v0.32)   // app-v1.15: v aplikaci bez ceny (platí se jen na webu – Lukáš 12. 12.)
+  } else if (st.zkouska) {
+    btn.textContent = 'Pokračovat i po zkoušce';
+    pozn.textContent = st.ja.premium_until ? 'Zkoušku máš do ' + new Date(st.ja.premium_until.replace(' ', 'T')).toLocaleDateString('cs-CZ') + '. Pak se všechno zase zamkne.' : 'Po zkoušce se všechno zase zamkne.';
   } else {
     btn.textContent = 'Odemknout Premium';
     pozn.textContent = 'Střelci a góly každý den.';   // app-v1.15: bez ceny
