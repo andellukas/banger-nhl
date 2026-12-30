@@ -1,6 +1,6 @@
 {
  "model": "CORE 4.3 SE v2.5",
- "vytvoreno": "2026-12-30T18:04:03Z",
+ "vytvoreno": "2026-12-30T18:17:18Z",
  "tipDne": 2026020637,
  "tipyZamcene": false,
  "tipuDnes": 1,
@@ -8,7 +8,7 @@
  "tipDneTym": "WSH",
  "tipDneOd": 1.6,
  "tipDneKurz": 1.704,
- "aktualizace": "2026-12-30T18:01:25Z",
+ "aktualizace": "2026-12-30T18:16:33Z",
  "zapasy": [
   {
    "gameId": 2026020637,
@@ -327,10 +327,10 @@
    "start": "2026-12-31T02:30:00Z",
    "home": "VAN",
    "away": "SEA",
-   "predictedAt": "2026-12-30T18:01:25+00:00",
+   "predictedAt": "2026-12-30T18:16:33+00:00",
    "version": "shadow-v1.19",
    "tip": null,
-   "sha": "967d5657caca634a",
+   "sha": "a82544963f4a02a4",
    "homeShort": "Vancouver",
    "awayShort": "Seattle",
    "pHome": 0.4824,
@@ -369,7 +369,7 @@
    "brankari": {
     "VAN": {
      "jmeno": "Leevi Meriläinen",
-     "stav": "projected",
+     "stav": "confirmed",
      "cech": null
     },
     "SEA": {
@@ -416,18 +416,13 @@
     }
    },
    "gkAlt": {
-    "VAN": [
-     "Demko",
-     0.5024
-    ],
     "SEA": [
      "Daccord",
      0.5181
     ]
    },
    "gkNepotvrzen": [
-    "SEA",
-    "VAN"
+    "SEA"
    ],
    "verdikt": null,
    "rozborZamceny": true,
@@ -917,16 +912,16 @@
    "start": "2026-12-31T23:00:00Z",
    "home": "UTA",
    "away": "COL",
-   "predictedAt": "2026-12-30T18:01:25+00:00",
+   "predictedAt": "2026-12-30T18:16:33+00:00",
    "version": "shadow-v1.19",
    "tip": null,
    "sha": "36e1b5c99a985f86",
    "homeShort": "Utah",
    "awayShort": "Colorado",
    "pHome": 0.417,
-   "marketPHome": 0.4573,
-   "decHome": 2.1,
-   "decAway": 1.769,
+   "marketPHome": 0.4486,
+   "decHome": 2.14,
+   "decAway": 1.741,
    "homeScore": null,
    "awayScore": null,
    "homeWin": null,
