@@ -1751,7 +1751,7 @@ html.v9.v9.v9.ja-prem body main .karta.nab.nab.nab > a.tg-ne.tg-ne{display:none!
 .v9 main .vr-v.ok b.num{color:#32d17a!important}
 /* v10-0.51 (kritik 18. kolo: Kdo za tím stojí, zápas a Účet po přihlášení 10/10) – jedna tloušťka čar 1 px, jeden styl kroužků, spodní okraj karet s nabídkou */
 .v9 main .kroky > li,.v9 main ol.kroky > li.kr,.v9 main .br-pv{border-bottom:0!important}
-.v9 main .kroky > li + li,.v9 main .br-pv + .br-pv{border-top:1px solid rgba(255,255,255,.06)!important}
+.v9 main .br-pv + .br-pv{border-top:1px solid rgba(255,255,255,.06)!important}
 .v9 main a.vt{border-bottom:0!important}
 html.v9 body main section[class] .karta[class] .kr-n.num{box-shadow:none!important}
 .v9 main .karta.nab .akce > :last-child,.v9 main .karta.nab .akce p:last-child,.v9 main .karta.plan > :last-child,.v9 main .karta.plan a:last-child{margin-bottom:0!important}
@@ -1764,3 +1764,9 @@ html.v9 body main section[class] .karta[class] .kr-n.num{box-shadow:none!importa
 .v9 main .br-k .br-r,.v9 main .uc-k > .uc-r{margin-left:-16px!important;margin-right:-16px!important;padding-left:16px!important;padding-right:16px!important}
 .v9 main .karta.plan:has(> a.odk:last-child){padding-bottom:4px!important}
 .v9 main .karta.gt > .gt-h{padding-top:12px!important;padding-bottom:12px!important;min-height:0!important}
+/* v10-0.53 (kritik 20. kolo: 7 stránek 10/10) */
+.v9 main .kroky > li.kr{border-top:0!important}
+.v9 main details.ot > summary{height:auto!important;min-height:56px!important;padding-top:12px!important;padding-bottom:12px!important;box-sizing:border-box}
+.v9 main a.db-z .db-zt{font-weight:600!important}
+.v9 main a.db-z::after{width:7px!important;height:7px!important;border-right-width:2px!important;border-top-width:2px!important;border-radius:1px}
+.v9 main #ucPremP{white-space:nowrap}

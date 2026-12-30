@@ -50,7 +50,7 @@
     var ucPP = $('#ucPremP');   // ucet-v2.3 (příčina chyby: textContent u #ucPrem smazal vnořený #ucPremP a zbytek funkce spadl – v Účtu chybělo Připojit Telegram)
     $('#ucPrem').textContent = ja.premium ? (ja.zaplaceno ? 'aktivní do ' : 'zkouška do ') + datum(ja.premium_until) : 'zdarma (jen Tip dne)';
     if (ucPP) $('#ucPrem').appendChild(ucPP);
-    if (ucPP) ucPP.textContent = ja.premium && !ja.zaplaceno ? 'pak 249 Kč měsíčně, nic se samo nezaplatí' : !ja.premium ? '' : '';
+    if (ucPP) ucPP.textContent = ja.premium && !ja.zaplaceno ? 'pak 249 Kč měsíčně' : !ja.premium ? '' : '';
     $('#ucPrem').className = '';
     $('#ucVipR').hidden = !ja.premium || !ja.telegram || !!ja.vip_telegram;   // v10-0.8: Telegram jen s předplatným nebo ve zkoušce   // ucet-v1.3: Telegram je v předplatném (VIP zrušeno)
     $('#ucTipEmail').checked = !!ja.tip_dne_email;
