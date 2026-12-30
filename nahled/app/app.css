@@ -1066,7 +1066,7 @@ html.v9 body #v-vysledky .vys-web.v10-vw{background:#15181c!important;border-rad
 html.v9 body #dny[hidden]{display:none!important}
 html.v9 body #loginForm .uc-p{margin-bottom:16px!important;text-wrap:pretty}
 /* app-v2.42 (kritik aplikace 3. kolo): plný podklad lepícího přepínače, písmo na stupnici, jednotné čáry, nadpis Účtu */
-html.v9 body #prepinac.dny-prepinac{background:#070809!important;box-shadow:0 0 0 8px #0a0b0d!important;top:70px!important}
+html.v9 body #prepinac.dny-prepinac{background:#070809!important;box-shadow:-16px 0 0 #0a0b0d,16px 0 0 #0a0b0d,0 -8px 0 #0a0b0d,-16px -8px 0 #0a0b0d,16px -8px 0 #0a0b0d!important;top:70px!important}
 html.v9 body #v-zapasy .legenda{white-space:normal!important;overflow:visible!important;text-overflow:clip!important}
 html.v9 body .tik li .sk{font-size:16px!important}
 html.v9 body .vcera .souc{font-size:13px!important;color:var(--m,#9aa3ad)!important}html.v9 body .vcera .souc b,html.v9 body .vcera .souc{font-weight:600!important}
@@ -1091,3 +1091,9 @@ html.v9 body #v-zapasy #vcera a.vt8{margin-top:24px!important}
 html.v9 body #v-zapasy #vcera > section.vc-sec{margin-top:32px!important}
 html.v9 body #v-ucet{padding-top:24px!important}
 html.v9 body #loginForm .uc-h{font-size:20px!important;line-height:1.25!important}
+/* app-v2.45 (kritik aplikace 6. kolo) */
+html.v9 body #v-ucet h1.lead-h.lead-h{font-size:28px!important;line-height:1.15!important}
+html.v9 body #v-ucet{padding-top:16px!important}
+html.v9 body #v-vysledky .gar8 > p[hidden]{display:none!important}
+html.v9 body #hero .proc8{min-height:44px;min-width:44px;display:inline-flex;align-items:center;justify-content:flex-end}
+#prepZnacka{height:0}
