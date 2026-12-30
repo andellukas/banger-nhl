@@ -1640,3 +1640,10 @@ html.v9 body main section .sek-h > span:not(.tg-ja),html.v9 body main section[cl
 .v9 main .core-s > div{min-width:0}
 .v9 main .core-s b.num{font-size:20px!important}
 .v9 main .core-s small{line-height:1.3}
+/* v10-0.32 (kritik 8. kolo) */
+.v9 main .karta.tabule{padding-left:16px!important;padding-right:16px!important}
+.v9 main .tabule b.cas,.v9 main b.cas{font-size:28px!important}
+.v9 main .v10-osoba .karta.tip h2{font-size:20px!important}
+.v9 main .kurz.zisk-t b.num,.v9 main .zisk-t b.num{font-size:28px!important}
+.v9 main .sek > .karta > a.rz:last-of-type{padding-bottom:12px!important}
+.v9 main .kurz b.num span,.v9 main b.num > span[data-t]{font-size:inherit!important}
