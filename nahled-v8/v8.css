@@ -2258,6 +2258,8 @@ html.v9 body main p.rb-gp{margin:0 0 8px!important;padding:0!important;border:0!
 html.v9 body main .rb-g{margin-bottom:0!important;padding-bottom:8px!important;border-bottom:0!important}
 html.v9 body main .rb-sr .rb-sn{line-height:16px;padding:4px 8px}
 html.v9 body main p.sd-leg{margin:12px 0 4px!important}
+/* rozbor-v1.5 (kritik 5. kolo): krátké popisky řádků Šance a obrana na jeden řádek */
+html.v9 body main .rb-sr .rb-sn{white-space:nowrap}
 /* ===== konec rozbor-v1.0 ===== */
 
 /* menu-bez-cechu-v1.0 (Lukáš a Petr 30. 12. 19:46): Češi mimo menu – na stránce Češi v NHL „‹ Tipy“ jako na stránce zápasu, nadpis hned pod ním */

@@ -62,7 +62,7 @@
       k.s.forEach(function (r) {
         var d = el('div', 'rb-sr');
         var va = el('span', 'rb-sv' + (r.la ? ' lep' : '')); va.appendChild(el('b', 'num', r.a)); va.appendChild(el('small', 'num', r.ra + '.\u00a0v\u00a0NHL')); d.appendChild(va);
-        var sn = el('span', 'rb-sn', r.n); if (/^Soupeř/.test(r.n)) sn.appendChild(el('small', '', 'méně je lépe')); d.appendChild(sn);
+        var sn = el('span', 'rb-sn', r.n); if (/soupeře$/.test(r.n)) sn.appendChild(el('small', '', 'méně je lépe')); d.appendChild(sn);
         var vh = el('span', 'rb-sv' + (r.lh ? ' lep' : '')); vh.appendChild(el('b', 'num', r.h)); vh.appendChild(el('small', 'num', r.rh + '.\u00a0v\u00a0NHL')); d.appendChild(vh);
         s.appendChild(d);
       });
@@ -130,7 +130,7 @@
     fl.appendChild(chip('Všechny', null));
     zz.forEach(function (z) { fl.appendChild(chip(z.away + ' – ' + z.home, z.gameId)); });
     box.appendChild(fl);
-    box.appendChild(el('p', 'rb-leg sd-leg', 'Šance, že hráč dá aspoň jeden gól (kolik gólů dá, neodhadujeme). Zeleně 3 nejpravděpodobnější střelci. „Od“ = nejnižší kurz, při kterém se sázka vyplatí. Klepni na hráče.'));
+    box.appendChild(el('p', 'rb-leg sd-leg', 'Šance na aspoň jeden gól, zeleně top 3. „Od“ = kurz, od kterého se sázka vyplatí.'));
     var sez = el('div', 'sd-list'); box.appendChild(sez);
     var vic = el('button', 'sd-vic'); vic.type = 'button'; box.appendChild(vic);
     var kolik = 20;
