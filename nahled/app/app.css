@@ -1028,11 +1028,28 @@ html body .rz8::after,html body .rz8::before,html body .m8::before,html body .m8
 .v10-odz-v{min-width:56px;height:34px;font-size:15px!important;border-radius:10px}
 html.v9 #hero section.hero.s-tipem.s-tipem{background:#0f261a!important;box-shadow:inset 0 0 0 1px rgba(50,209,122,.28)!important}
 html.v9 .hero.s-tipem .kdy8 > span{color:#32d17a!important}
-html.v9 section.sec[data-ik]:not([data-ik=""]) > .sec-h h2{display:flex!important;align-items:center;gap:12px}
-html.v9 body section.sec[data-ik]:not([data-ik=""]) > .sec-h h2::before{content:"";display:block!important;position:static!important;margin:0!important;flex:none;width:26px;height:26px;border-radius:8px;background-color:color-mix(in srgb,var(--zc) 18%,transparent)!important;background-image:var(--zi)!important;background-repeat:no-repeat!important;background-position:center!important;background-size:15px!important}
-html.v9 section[data-ik="tipy"]{--zc:#7cd4f2;--zi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237cd4f2' stroke-width='2.2' stroke-linecap='round'%3E%3Crect x='4' y='5' width='16' height='15' rx='3'/%3E%3Cpath d='M4 10h16M9 3v4M15 3v4'../%3E%3C/svg%3E")}
-html.v9 section[data-ik="vysl"]{--zc:#32d17a;--zi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2332d17a' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 17l5-5 4 3 7-8'/%3E%3Cpath d='M15 7h5v5'../%3E%3C/svg%3E")}
-html.v9 section[data-ik="prodej"]{--zc:#f2c75e;--zi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23f2c75e'%3E%3Cpath d='M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6-4.5-4.2 6.1-.7z'../%3E%3C/svg%3E")}
-html.v9 section[data-ik="info"]{--zc:#9aa3ad;--zi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%239aa3ad' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='8'/%3E%3Cpath d='M12 11v5M12 8h.01'../%3E%3C/svg%3E")}
+html.v9 section.sec[data-ik]:not([data-ik=""]) > .sec-h h2,html.v9 .sec-h[data-ik]:not([data-ik=""]) h2{display:flex!important;align-items:center;gap:12px}
+html.v9 body section.sec[data-ik]:not([data-ik=""]) > .sec-h h2::before,html.v9 body .sec-h[data-ik]:not([data-ik=""]) h2::before,html.v9 body section.gar-s[data-ik] > .sec-h h2::before{content:"";display:block!important;position:static!important;margin:0!important;flex:none;width:26px;height:26px;border-radius:8px;background-color:color-mix(in srgb,var(--zc) 18%,transparent)!important;background-image:var(--zi)!important;background-repeat:no-repeat!important;background-position:center!important;background-size:15px!important}
+html.v9 section[data-ik="tipy"],html.v9 .sec-h[data-ik="tipy"]{--zc:#7cd4f2;--zi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237cd4f2' stroke-width='2.2' stroke-linecap='round'%3E%3Crect x='4' y='5' width='16' height='15' rx='3'%2F%3E%3Cpath d='M4 10h16M9 3v4M15 3v4'%2F%3E%3C/svg%3E")}
+html.v9 section[data-ik="vysl"],html.v9 .sec-h[data-ik="vysl"]{--zc:#32d17a;--zi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2332d17a' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 17l5-5 4 3 7-8'%2F%3E%3Cpath d='M15 7h5v5'%2F%3E%3C/svg%3E")}
+html.v9 section[data-ik="prodej"],html.v9 .sec-h[data-ik="prodej"]{--zc:#f2c75e;--zi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23f2c75e'%3E%3Cpath d='M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6-4.5-4.2 6.1-.7z'%2F%3E%3C/svg%3E")}
+html.v9 section[data-ik="info"],html.v9 .sec-h[data-ik="info"]{--zc:#9aa3ad;--zi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%239aa3ad' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='8'%2F%3E%3Cpath d='M12 11v5M12 8h.01'%2F%3E%3C/svg%3E")}
 html.v9 article.m.s-tipem .rz8{background:rgba(50,209,122,.07)}
 .v10-odz:not(.v10-odz-v){min-width:46px}
+/* app-v2.40 (kritik aplikace 1. kolo): jeden typ karty, tlačítko v Tip dne, barevné fajfky */
+html.v9 body .sec > .text,html.v9 body .sec > .offer,html.v9 body .sec .mt-in,html.v9 body .vcera.tiket{background:#15181c!important;border-radius:16px!important;padding:16px!important;box-shadow:none!important;border:0!important}
+html.v9 body .sec > .text p:last-child,html.v9 body .sec > .offer p:last-child{margin-bottom:0}
+html.v9 body .sec > .offer .pozn.gar{margin-top:4px!important}
+html.v9 #hero button.lock.v10-cta{display:flex!important;align-items:center;justify-content:center;width:100%;min-height:48px;margin-top:16px;border:0!important;border-radius:12px!important;background:#32d17a!important;color:#06120b!important;font-size:16px!important;font-weight:700!important}
+html.v9 #hero .v10-cta-p{margin:12px 0 0;font-size:13px;line-height:1.45;color:var(--m,#9aa3ad)}
+html.v9 .tik li.ok .ik{color:#32d17a!important}html.v9 .tik li.ko .ik{color:#ff6b72!important}
+html.v9 body .bok > section.sec::before,html.v9 body #v-zapasy section.sec.z-vysl::before,html.v9 body #v-zapasy section.sec.z-prodej::before{display:none!important}
+html.v9 body #nabidka.offer{background:#15181c!important;border-radius:16px!important;padding:16px!important}
+html.v9 #hero button.lock.v10-cta{padding:0 16px!important;line-height:1.2!important}
+html.v9 #hero .v10-cta-p,html.v9 body .sec .text p{text-wrap:pretty}
+html.v9 body #v-vysledky #vys-obsah .hk8.zive8,html.v9 body #v-vysledky #vys-obsah .skup,html.v9 body #v-vysledky #vys-obsah section.gar-s .gar8{background:#15181c!important;border-radius:16px!important;padding:12px 16px!important;box-shadow:none!important;border:0!important}
+html.v9 body #v-vysledky .v10-gbtn{display:flex;align-items:center;justify-content:center;min-height:48px;margin-top:12px;border-radius:12px;background:#32d17a;color:#06120b!important;font-size:16px;font-weight:700;text-decoration:none}
+html.v9 body #v-vysledky .v10-starsi{display:block;width:100%;min-height:48px;margin:16px 0 0;border-radius:999px;border:1px solid rgba(255,255,255,.14);background:transparent;color:#f5f6f7;font:inherit;font-size:16px;font-weight:600}
+html.v9 body #v-vysledky .v10-skryto[hidden]{display:none!important}
+html.v9 body #v-vysledky #vys-obsah section.gar-s{background:none!important}html.v9 body #v-vysledky #vys-obsah section.gar-s::before{display:none!important}
+html.v9 #hero button.lock.v10-cta{margin-top:12px!important}html.v9 #hero .v10-cta-p{margin-top:8px!important}

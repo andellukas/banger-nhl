@@ -1,4 +1,4 @@
-// app-v2.39 (v10, Lukáš 29. 12.: „aplikace podle webu“) – stejné prvky jako web v10: barevné zkratky týmů, ikony sekcí podle významu, zelená karta Tip dne
+// app-v2.40 (kritik aplikace) / app-v2.39 (v10, Lukáš 29. 12.: „aplikace podle webu“) – stejné prvky jako web v10: barevné zkratky týmů, ikony sekcí podle významu, zelená karta Tip dne
 (function () {
   var IK = { 'z-vysl': 'vysl', 'z-prodej': 'prodej', 'z-tipy': 'tipy', 'z-deb': 'deb', 'z-br': 'br' };
   function ikony(root) {
@@ -24,7 +24,35 @@
       var pr = e.parentNode.querySelector('.ef.zk'); if (pr && !pr.querySelector('text')) pr.remove();
     });
   }
-  function vse() { ikony(document); odznaky(document); }
+  function hero() {   // app-v2.40: karta Tip dne jako na webu – zelené tlačítko a věta pod ním, bez řádku Čechů
+    var h = document.querySelector('#hero section.hero'); if (!h || h.dataset.v10) return;
+    var x = h.querySelector(':scope > p.x'); if (x) x.remove();
+    var l = h.querySelector(':scope > button.lock'); if (!l) return; var go = l.querySelector('.go');
+    if (!go || !/Vyzkoušet zdarma/.test(go.textContent)) return; h.dataset.v10 = 1;
+    l.classList.add('v10-cta'); l.textContent = 'Vyzkoušet 3 dny zdarma';
+    var p = document.createElement('p'); p.className = 'v10-cta-p'; p.textContent = 'Tenhle tip máš zdarma. Ostatní zápasy s rozborem odemkneš na 3\u00a0dny.'; h.appendChild(p);
+  }
+  function vysledky() {   // app-v2.40: Výsledky jako na webu – karty, ikony nadpisů, starší dny sbalené
+    document.querySelectorAll('#v-vysledky .vys-panel').forEach(function (pn) {
+      if (pn.dataset.v10 || !pn.querySelector('.skup')) return; pn.dataset.v10 = 1;
+      pn.querySelectorAll(':scope > .sec-h').forEach(function (h) { var t = (h.querySelector('h2') || {}).textContent || '';
+        if (h.classList.contains('den')) return; h.dataset.ik = /Statistiky/.test(t) ? 'info' : 'vysl'; });
+      var g = pn.querySelector(':scope > section.gar-s');
+      if (g && !g.querySelector('.v10-gbtn')) { g.dataset.ik = 'prodej'; var a = document.createElement('a'); a.className = 'v10-gbtn'; a.href = '#ucet'; a.dataset.view = 'ucet'; a.textContent = 'Vyzkoušet 3 dny zdarma';
+        a.addEventListener('click', function (e) { var t = document.querySelector('.tabbar a[data-view="ucet"]'); if (t) { e.preventDefault(); t.click(); } });
+        (g.querySelector('.gar8') || g).appendChild(a); }
+      var dny = [].filter.call(pn.children, function (e) { return e.matches('.sec-h.den'); });
+      if (dny.length > 3) {
+        var skryte = [];
+        dny.slice(3).forEach(function (h) { skryte.push(h); var s = h.nextElementSibling; if (s && s.classList.contains('skup')) skryte.push(s); });
+        skryte.forEach(function (e) { e.hidden = true; e.classList.add('v10-skryto'); });
+        var b = document.createElement('button'); b.type = 'button'; b.className = 'v10-starsi'; b.textContent = 'Zobrazit starší dny (' + (dny.length - 3) + ')';
+        b.addEventListener('click', function () { skryte.forEach(function (e) { e.hidden = false; }); b.remove(); });
+        var po = dny[2].nextElementSibling; (po && po.classList.contains('skup') ? po : dny[2]).after(b);
+      }
+    });
+  }
+  function vse() { ikony(document); odznaky(document); hero(); vysledky(); }
   var t = 0; new MutationObserver(function () { clearTimeout(t); t = setTimeout(vse, 30); }).observe(document.documentElement, { childList: true, subtree: true });
   document.addEventListener('DOMContentLoaded', vse); vse();
 })();
