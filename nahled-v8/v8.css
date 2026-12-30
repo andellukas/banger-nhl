@@ -1664,3 +1664,11 @@ html.v9 body main .kr-n::before{color:#c9d1d9!important}
 .v9 main .zisk-t + p.txt{margin-top:8px!important}
 html.v9 body main section[class] .karta[class] .kr-n.num{background:rgba(255,255,255,.06)!important;border-color:rgba(255,255,255,.1)!important;color:#c9d1d9!important}
 html.v9 body main .tg-kroky .kr-n,html.v9 body main section[class] .tg-kroky .kr-n.num{font-size:0!important}
+/* v10-0.35 (kritik 10. kolo) */
+.v9 main .karta.nab > .akce,.v9 main .karta.gar-k > .akce{padding-top:16px!important}
+.v9 main .v10-dalsihl{margin:0!important;padding:12px 16px!important;border-top:1px solid rgba(255,255,255,.06)}
+.v9 main .seg button{padding-left:8px!important;padding-right:8px!important}
+.v9 main label.uc-sw{padding-top:16px!important;padding-bottom:16px!important}
+.v9 main .uc-odh{margin-top:24px!important;margin-bottom:0!important}
+.v9 main .karta.gt > .gt-h{min-height:48px;box-sizing:border-box}
+.v9 main .karta.nab > p,.v9 main p.nab-p{max-width:none!important}
