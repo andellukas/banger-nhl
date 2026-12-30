@@ -82,6 +82,7 @@
     // v8-28.0 (Lukáš 29. 12.): kdo zkouší nebo platí, má v menu Bankroll místo „Jak to funguje“ (to je v patičce)
     document.querySelectorAll('.hl nav.zal a').forEach(function (a) {
       if (!/jak-to-funguje\.html/.test(a.getAttribute('href') || '')) return;
+      if (/(jak-to-funguje|metodika)\.html$/.test(location.pathname)) return;   // menu-bez-cechu-v1.1 (kritik): na Jak to funguje zůstane aktivní záložka „Jak to funguje“ i zkoušejícímu
       a.setAttribute('href', (a.getAttribute('href') || '').replace('jak-to-funguje.html', 'bankroll.html')); a.textContent = 'Jak sázet';   // jak-sazet-v1.0 (Lukáš 30. 12.): Bankroll přejmenován na Jak sázet
       if (/bankroll\.html$/.test(location.pathname)) a.setAttribute('aria-current', 'page'); else if (/jak-to-funguje/.test(location.pathname)) a.removeAttribute('aria-current');
     });

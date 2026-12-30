@@ -1125,3 +1125,8 @@ html.v9 #hero button.lock.v10-sek{display:flex!important;align-items:center;just
 html.v9 #hero button.lock.v10-sek .go{color:#32d17a!important}
 html.v9 body #v-ucet .tile,html.v9 body #v-ucet #vipBlok,html.v9 body #v-ucet .gar-box{padding:16px!important}
 html.v9 body #vys-goly a.r .v b.num.ok{color:#32d17a!important}html.v9 body #vys-goly a.r .v b.num.ko{color:#ff6b72!important}html.v9 body #vys-goly a.r .v small.vv{color:var(--m,#9aa3ad)!important}
+/* menu-bez-cechu-v1.0 (Lukáš a Petr 30. 12. 19:46): řádek Češi v NHL pod dnešními zápasy – stejná karta jako Včerejší Tip dne */
+html body #v-zapasy a.cz-app{display:flex;align-items:center;gap:8px;min-height:56px;margin-top:16px;padding:0 16px;background:#15181c;border-radius:16px;color:var(--text);font-size:16px;font-weight:600;text-decoration:none}
+html body #v-zapasy a.cz-app small{margin-left:auto;font-size:13px;font-weight:400;color:var(--mute,#9aa3ad)}
+html body #v-zapasy a.cz-app::after{content:"";width:7px;height:7px;flex:none;box-sizing:border-box;border-right:2px solid var(--mute,#9aa3ad);border-top:2px solid var(--mute,#9aa3ad);transform:rotate(45deg);margin-left:4px}
+/* /menu-bez-cechu-v1.0 */

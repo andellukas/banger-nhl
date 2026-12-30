@@ -2211,3 +2211,9 @@ html.ja-prem.v9 body main a.odk.rb-ja{display:flex!important;gap:8px;justify-con
 html.ja-prem.v9 body main a.odk.rb-ja small{font-size:13px!important;font-weight:400;color:var(--m);margin-right:auto}
 @media (min-width:720px){html.v9 body main .karta.rb-k,html.v9 body main .karta.sd-k{padding:4px 24px 8px!important}html.v9 body main .sd-f{margin:0 -24px;padding-left:24px;padding-right:24px}}
 /* ===== konec rozbor-v1.0 ===== */
+
+/* menu-bez-cechu-v1.0 (Lukáš a Petr 30. 12. 19:46): Češi mimo menu – na stránce Češi v NHL „‹ Tipy“ jako na stránce zápasu, nadpis hned pod ním */
+.zpet-s{margin-bottom:12px}
+.zpet-s + .tit{padding-top:0}
+html.v9 body main .sek > .karta.cz-odk{margin-top:8px}
+/* /menu-bez-cechu-v1.0 */
