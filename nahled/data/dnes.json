@@ -1,6 +1,6 @@
 {
  "model": "CORE 4.3 SE v2.5",
- "vytvoreno": "2026-12-30T15:52:26Z",
+ "vytvoreno": "2026-12-30T16:00:17Z",
  "tipDne": 2026020637,
  "tipyZamcene": false,
  "tipuDnes": 1,
@@ -8,7 +8,7 @@
  "tipDneTym": "WSH",
  "tipDneOd": 1.6,
  "tipDneKurz": 1.704,
- "aktualizace": "2026-12-30T15:13:50Z",
+ "aktualizace": "2026-12-30T15:59:26Z",
  "zapasy": [
   {
    "gameId": 2026020637,
@@ -116,13 +116,13 @@
    "start": "2026-12-31T00:00:00Z",
    "home": "FLA",
    "away": "BUF",
-   "predictedAt": "2026-12-30T15:13:50+00:00",
+   "predictedAt": "2026-12-30T15:59:26+00:00",
    "version": "shadow-v1.19",
    "tip": null,
-   "sha": "6ba475f1a33d37b6",
+   "sha": "f4cc8ec885ad1087",
    "homeShort": "Florida",
    "awayShort": "Buffalo",
-   "pHome": 0.6077,
+   "pHome": 0.6089,
    "marketPHome": 0.6038,
    "decHome": 1.588,
    "decAway": 2.42,
@@ -146,7 +146,7 @@
    "kdy": "v noci na čtvrtek 1:00",
    "fav": "FLA",
    "favShort": "Florida",
-   "favP": 0.6077,
+   "favP": 0.6089,
    "vyplatiOd": 1.65,
    "edge": null,
    "cesi": [
@@ -157,8 +157,8 @@
    ],
    "brankari": {
     "FLA": {
-     "jmeno": "Akira Schmid",
-     "stav": "posledni zapas",
+     "jmeno": "Jacob Markstrom",
+     "stav": "confirmed",
      "cech": null
     },
     "BUF": {
@@ -205,18 +205,13 @@
     }
    },
    "gkAlt": {
-    "FLA": [
-     "Markstrom",
-     0.6089
-    ],
     "BUF": [
      "Luukkonen",
-     0.3954
+     0.3942
     ]
    },
    "gkNepotvrzen": [
-    "BUF",
-    "FLA"
+    "BUF"
    ],
    "verdikt": null,
    "rozborZamceny": true,
