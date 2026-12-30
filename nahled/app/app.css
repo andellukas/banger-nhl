@@ -1065,3 +1065,15 @@ html.v9 body #v-vysledky .vys-web.v10-vw{background:#15181c!important;border-rad
 @media (hover:none){html.v9 body #v-vysledky a:hover,html.v9 body #v-vysledky a:hover *{color:inherit!important}}
 html.v9 body #dny[hidden]{display:none!important}
 html.v9 body #loginForm .uc-p{margin-bottom:16px!important;text-wrap:pretty}
+/* app-v2.42 (kritik aplikace 3. kolo): plný podklad lepícího přepínače, písmo na stupnici, jednotné čáry, nadpis Účtu */
+html.v9 body #prepinac.dny-prepinac{background:#070809!important;box-shadow:0 0 0 8px #0a0b0d!important;top:70px!important}
+html.v9 body #v-zapasy .legenda{white-space:normal!important;overflow:visible!important;text-overflow:clip!important}
+html.v9 body .tik li .sk{font-size:16px!important}
+html.v9 body .vcera .souc{font-size:13px!important;color:var(--m,#9aa3ad)!important}html.v9 body .vcera .souc b,html.v9 body .vcera .souc{font-weight:600!important}
+html.v9 body #v-vysledky .skup > a.r .v b{font-size:16px!important}
+html.v9 body #v-vysledky .seg8 button{font-size:16px!important}
+html.v9 body #hero .kurz8 span{font-size:13px!important}
+html.v9 body #v-vysledky .skup > .r + .r::before{left:0!important}
+html.v9 body #v-ucet h1.lead-h{display:block!important;margin:0 0 12px!important}
+html.v9 body #v-ucet .wrap{padding-top:0!important}html.v9 body #v-ucet{padding-top:16px!important}
+html.v9 body #loginForm .uc-h br{display:none}

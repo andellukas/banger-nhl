@@ -54,13 +54,14 @@
   }
   function den() {   // app-v2.41 (kritik aplikace 2. kolo): Včera bez zdvojeného seznamu, vysvětlivka jen kde platí, nabídka bez zdvojeného „bez karty“
     var sel = document.querySelector('#prepinac [aria-selected="true"]'), d = sel ? sel.dataset.den : '';
-    var vc = document.querySelector('#v-zapasy section.vc-sec'), dn = document.getElementById('dny');
+    var vc = document.querySelector('#v-zapasy section.vc-sec'), dn = document.getElementById('dny'), zitra = !!(sel && /Zítra/.test(sel.textContent));
+    if (vc && d !== 'vcera') vc.hidden = zitra;
     if (dn) dn.hidden = d === 'vcera' && !!vc;   // Včera: jen jeden seznam – ten s fajfkami a tipem
     if (vc && dn && d === 'vcera' && dn.nextElementSibling !== vc) dn.after(vc);
     var lg = document.querySelector('#v-zapasy .legenda');
     if (lg) { if (!lg.dataset.puv) lg.dataset.puv = lg.textContent; lg.hidden = d === 'vcera';
-      var zit = sel && /Zítra/.test(sel.textContent) && !document.querySelector('#dny .s-tipem');
-      var t = zit ? 'Číslo = šance na výhru · tipy zveřejníme v den zápasu' : lg.dataset.puv; if (lg.textContent !== t) lg.textContent = t; }
+      var tipy = !!document.querySelector('#dny .s-tipem');
+      var t = tipy ? lg.dataset.puv : (zitra ? 'Číslo = šance na výhru · tipy v den zápasu' : 'Číslo = šance na výhru'); if (lg.textContent !== t) lg.textContent = t; }
     var hp = document.getElementById('hlavniPozn'); if (hp) hp.hidden = /bez karty/i.test(hp.textContent) && !!document.querySelector('#nabidka .pozn.gar');
     var vw = document.querySelector('#v-vysledky .vys-web'); if (vw) vw.classList.add('v10-vw');
   }
