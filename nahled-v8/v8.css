@@ -1782,5 +1782,11 @@ html.v9 body main .vr-t > small,html.v9 body main .vr-t > small *{font-size:13px
 .v9 main .seg button{flex:1 1 auto!important;padding-left:12px!important;padding-right:12px!important}
 /* v10-0.57 (kritik 24. kolo) – Brankáři: šipka na svislém středu celého řádku; Účet: mezera nad Odhlásit v rytmu 8 px */
 .v9 main .karta > a.bz{position:relative;padding-right:28px!important}
-.v9 main .karta > a.bz > .bz-h > .chev{position:absolute!important;right:6px;top:50%;margin:0!important;transform:translateY(-50%) rotate(45deg)!important}
+.v9 main .karta > a.bz > .bz-h > .chev{position:absolute!important;right:16px;top:50%;margin:0!important;transform:translateY(-50%) rotate(45deg)!important}
 .v9.v9 main .uc-odh{margin-top:8px!important}
+/* v10-0.58 (kritik 25. kolo) – žádné osamocené slovo na konci odstavce; souvislé čáry a čisté rozmazání u zamčených střelců; „Zápas ›“ v nadpisu sekce zeleně jako „Proč ›“ */
+.v9 main :is(p,h2,h3,li,small,.hk-r > span,.kr-t,.kr-p,.sek-h > span,.tit p,.db-t p,p.leg){text-wrap:pretty!important}
+.v9.v9 main .karta.gt > .gt-r{border:0!important;border-top:1px solid var(--ln)!important}
+.v9.v9 main .karta.gt > .gt-r::after{display:none!important}
+.v9.v9 main .karta.gt:not(.gt-ok) .gt-j,.v9.v9 main .karta.gt:not(.gt-ok) .gt-p{filter:none!important;color:transparent!important;text-shadow:0 0 9px rgba(230,235,240,.55)!important}
+.v9.v9 main .sek-h > a.proc-m{color:var(--tip,#32d17a)!important}.v9.v9 main .sek-h > a.proc-m .chev{border-color:currentColor!important}
