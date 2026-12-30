@@ -1618,3 +1618,8 @@ html.v9 body main section .sek-h > span:not(.tg-ja),html.v9 body main section[cl
 /* Ceník: cena a období na jednom řádku */
 .v9 main .plan .pl-c{display:flex!important;flex-direction:row!important;align-items:baseline!important;gap:6px!important;flex-wrap:nowrap}
 .v9 main .plan .pl-c small{margin:0!important}
+/* v10-0.30 (kritik 7. kolo): jeden styl čísel v kroužku (šedý), velké hodnoty nejvýš 28 px, kurz ve Tipu dne 20 px */
+.v9 main .kroky .kr-n,.v9 main .co-k .kr-n{color:#c9d1d9!important;background:rgba(255,255,255,.06)!important;border-color:rgba(255,255,255,.1)!important}
+.v9 main #brHistV{font-size:28px!important}
+.v9 main .br-r .br-c,.v9 main .br-r b.num{font-size:16px!important}
+.v9 main .karta.tip.vipz .tip-k span{color:#f2c75e!important}
