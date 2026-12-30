@@ -2464,3 +2464,23 @@ html.v9 body main .jz-osa a{flex:initial;min-height:56px;min-width:44px}
 html.v9 body main #krok-1{padding-bottom:40px}
 html.v9 body main .jz-ko,html.v9 body main .jz-ko.ok{font-size:16px;line-height:1.5}
 /* /jak-sazet-v1.6 */
+/* jtf-v1.7 (kritik 7. kolo): kroky „Jak vzniká tip“ mají mezery stále 8 px; na vyšších displejích se po stupních ukazuje druhý šedý řádek
+   s konkrétním údajem (jtf-kd), takže první obrazovka dál končí celou kartou kroků; obsah otevřené části začíná na hraně nadpisu (za tečkou);
+   u Výhody jeden řádek kontextu */
+html.v9 body main .jtf-k{padding:8px 0!important}
+html.v9 body main .jtf-k::before{top:44px!important;bottom:-4px!important}
+@media (max-height:655px){html.v9 body main .jtf-k{padding:6px 0!important}html.v9 body main .jtf-k::before{top:42px!important;bottom:-2px!important}}
+html.v9 body main .jtf-kt small.jtf-kd{display:none;margin-top:2px;font-size:13px;line-height:1.35;color:var(--m);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html.v9 body main .jtf-kt small.jtf-kd{margin-top:4px!important}
+@media (min-height:678px){html.v9 body main .jtf-k:nth-child(-n+1) .jtf-kt small.jtf-kd{display:block}}
+@media (min-height:700px){html.v9 body main .jtf-k:nth-child(-n+2) .jtf-kt small.jtf-kd{display:block}}
+@media (min-height:721px){html.v9 body main .jtf-k:nth-child(-n+3) .jtf-kt small.jtf-kd{display:block}}
+@media (min-height:742px){html.v9 body main .jtf-k:nth-child(-n+4) .jtf-kt small.jtf-kd{display:block}}
+/* nad 765 px už není další údaj – teprve tam se mezery kroků zvětší (jen vysoké telefony) */
+@media (min-height:766px){html.v9 body main .jtf-k{padding:11px 0!important}html.v9 body main .jtf-k::before{top:47px!important;bottom:-7px!important}}
+@media (min-height:790px){html.v9 body main .jtf-k{padding:14px 0!important}html.v9 body main .jtf-k::before{top:50px!important;bottom:-10px!important}}
+html.v9 body main .jtf-met .met-kap[open] > :not(summary):not(button){margin-left:20px!important}
+html.v9 body main .jtf-met .met-kap[open] p.met-h{margin-left:20px!important}
+html.v9 body main .jtf-met .met-kap[open] .met-cw p.met-h{margin-left:0!important}
+html.v9 body main .jtf-vy p.jtf-vk{margin:8px 0 0;padding-top:8px;border-top:1px solid var(--ln);font-size:13px;line-height:1.4;color:var(--m)}
+/* /jtf-v1.7 */
