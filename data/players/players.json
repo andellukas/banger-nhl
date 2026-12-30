@@ -1,6 +1,6 @@
 {
  "version": "players-v1.0",
- "updatedAt": "2026-12-30T06:18:03Z",
+ "updatedAt": "2026-12-30T19:29:14Z",
  "zdroj": "NHL (api-web.nhle.com), veřejná data",
  "hraci": {
   "8477956": {
@@ -827,7 +827,7 @@
    "brankar": true,
    "zapasy": 17,
    "vyhry": 7,
-   "uspesnost": 0.876147,
+   "uspesnost": 0.875862,
    "prumer_golu": 3.215083,
    "nuly": 0,
    "poslednich5": [
@@ -835,7 +835,7 @@
      "datum": "2026-12-29",
      "souper": "CBJ",
      "doma": true,
-     "chytal": 0.851852,
+     "chytal": 0.846154,
      "golu": 4,
      "rozhodnuti": "L"
     },
