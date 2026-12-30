@@ -2262,3 +2262,16 @@ html.v9 body main .jtf-met .met-kap > button.jtf-sbal{margin-top:24px!important}
 .v10-soutez .soutez-ukazka .vipz-ty small b{color:var(--s)}
 .v10-soutez .vipz-b small i{font-style:normal;font-size:13px;color:var(--m)}
 .v10-soutez .vipz-ty{background:rgba(50,209,122,.12)}
+/* jak-sazet-v1.3 (kritik 2. kolo): jedno číslování – lišta kroků nahoře se drží pod hlavičkou (top z JS = výška hlavičky), kolečka u nadpisů pryč;
+   kvíz: špatná volba šedý rámeček s malým ×, vysvětlení bílé. */
+html.v9 body main .jz-osa{position:sticky;top:0;z-index:4;padding:8px 0;margin-top:8px;margin-bottom:24px;background:var(--bg);box-shadow:0 0 0 100vmax var(--bg);clip-path:inset(0 -100vmax)}
+html.v9 body main .jz-osl{top:23px}
+html.v9 body main .jz-krok{scroll-margin-top:200px}
+html.v9 body main .jz-krok > .jz-c{display:none}
+html.v9 body main .jz-krok,html.v9 body main .jz-kk,html.v9 body main .jz-krok > h2{padding-left:0}
+html.v9 body main .jz-krok::before{display:none}
+@media (min-width:720px){html.v9 body main .jz-krok{padding-left:0}html.v9 body main .jz-krok::before{display:none}}
+html.v9 body main .jz-kv button.zv{position:relative;padding-right:44px;border-color:rgba(255,255,255,.4);color:var(--s)}
+html.v9 body main .jz-kv button.zv::after{content:"×";position:absolute;right:16px;top:50%;transform:translateY(-50%);font-size:20px;line-height:1;color:var(--s)}
+html.v9 body main .jz-ko,html.v9 body main .jz-ko.ok{color:var(--t)}
+/* /jak-sazet-v1.3 */

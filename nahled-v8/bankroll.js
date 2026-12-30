@@ -1,4 +1,6 @@
-/* bankroll-v4.2 / jak-sazet-v1.2 (kritik 8/10): pod Výsledkem řádek „21 z 36 tipů – minulost, ne slib“, osa grafu (datum/dnes, start), Zdvojovat 20 px „Rozpočet by došel“,
+/* bankroll-v4.3 / jak-sazet-v1.3 (kritik 2. kolo): kvíz „Chyba –/Správně –“ a × u špatné volby, Zdvojovat „Při zdvojování bys přišel o celý rozpočet“,
+   jedno číslování (lišta kroků nahoře se drží pod hlavičkou), popisek startu nad čárou vlevo bez křížení, krok 4 jedna věta.
+   bankroll-v4.2 / jak-sazet-v1.2 (kritik 8/10): pod Výsledkem řádek „21 z 36 tipů – minulost, ne slib“, osa grafu (datum/dnes, start), Zdvojovat 20 px „Rozpočet by došel“,
    kvíz bez červené (zelená správně, šedá zvolená), krok 5 bez poznámky.
    bankroll-v4.1 / jak-sazet-v1.1: krok 3 bez propadu na první pohled (propad a série jen v rozkliknutí „Jak velké byly výkyvy“), Zdvojovat bez červené.
    bankroll-v4.0 / jak-sazet-v1.0 (Lukáš 30. 12. 2026 19:23): stránka „Jak sázet“ (adresa bankroll.html) – lekce pro nováčka v 5 krocích.
@@ -87,7 +89,7 @@
     var A = prubeh(false, j), B = prubeh(true, j), X = honit ? B : A, konec = Math.max(0, st.bank + X.cum);
     K.textContent = honit ? 'Kdybys začal na ' + kc(j) + ' a po každé prohře sázku zdvojnásobil' : 'Kdybys sázel ' + kc(j) + ' na každý náš tip';
     V.textContent = kcZn(X.cum);
-    $('#brVysK').textContent = honit ? (B.kraj ? 'Rozpočet by došel' : 'Výsledek se zdvojováním') : 'Výsledek';
+    $('#brVysK').textContent = honit ? (B.kraj ? 'Při zdvojování bys přišel o celý rozpočet' : 'Výsledek se zdvojováním') : 'Výsledek';
     VP.textContent = !honit ? A.ok + '\u00a0z\u00a0' + ht.length + ' tipů od ' + datum(ht[0].gameDate) + ' \u2013 minulost, ne slib.'
       : B.kraj ? 'Stačilo pár proher za sebou a zdvojované sázky ho vyčerpaly.' : B.cum > A.cum ? 'Tentokrát by to vyšlo, ale s mnohem větším rizikem. Jedna delší série proher a rozpočet je pryč.' : 'Dopadl bys hůř a riskoval celý rozpočet.';
     V.className = 'num ' + (honit ? 'neu mal' : X.cum > 0 ? 'ok' : X.cum < 0 ? 'ko' : '');
@@ -115,10 +117,11 @@
         + (honit ? cara(B.body, 'rgba(255,255,255,.55)', 2) : '') + cara(A.body, '#32d17a', 2) + '</svg>';
       // popisek „start X Kč“ u přerušované čáry: vybere roh (vpravo/vlevo, pod/nad čarou), kde se nekříží s žádnou čarou grafu
       var st0 = el('span', 'jz-start', 'start ' + kc(st.bank)), y0 = +Y(0), Gw = G.clientWidth || 300; G.appendChild(st0);
-      var lw = st0.offsetWidth + 8, lh = 16, cary = honit ? [A.body, B.body] : [A.body], volby = [['r', y0 + 4], ['r', y0 - 4 - lh], ['l', y0 + 4], ['l', y0 - 4 - lh]], vyb = volby[0];
+      var lw = st0.offsetWidth + 8, lh = 16, cary = honit ? [A.body, B.body] : [A.body], volby = [['l', y0 - 4 - lh], ['r', y0 - 4 - lh], ['l', y0 + 4], ['r', y0 + 4]], vyb = volby[0];
       for (var q = 0; q < volby.length; q++) {
         var v0 = volby[q], top = v0[1], x1 = v0[0] === 'l' ? 0 : Gw - lw, x2 = x1 + lw, ok2 = top >= 0 && top + lh <= Hh;
-        cary.forEach(function (body) { body.forEach(function (v, i) { var x = i / (body.length - 1) * Gw, y = +Y(v); if (x >= x1 - 4 && x <= x2 + 4 && y >= top - 3 && y <= top + lh + 3) ok2 = false; }); });
+        cary.forEach(function (body) { for (var i = 0; i < body.length - 1; i++) for (var t = 0; t <= 1; t += 0.125) {   // i body mezi vrcholy, ať se popisek nekříží s úsečkou
+          var x = (i + t) / (body.length - 1) * Gw, y = +Y(body[i] + (body[i + 1] - body[i]) * t); if (x >= x1 - 4 && x <= x2 + 4 && y >= top - 3 && y <= top + lh + 3) ok2 = false; } });
         if (ok2) { vyb = v0; break; }
       }
       st0.style.top = vyb[1] + 'px'; st0.style.left = vyb[0] === 'l' ? '0' : 'auto'; st0.style.right = vyb[0] === 'r' ? '0' : 'auto';
@@ -164,6 +167,7 @@
     var p = $('#jzOsP'); if (p) p.style.transform = 'scaleX(' + Math.min(1, Math.max(0, (Math.max(hot, akt) - 1) / 4)) + ')';
   }
   function hotovo(i) { st.hotovo[i] = 1; osa(); }
+  function lepOsu() { var o = document.querySelector('.jz-osa'), h = document.querySelector('.hl'); if (o) o.style.top = (h ? h.offsetHeight : 0) + 'px'; }
   document.addEventListener('DOMContentLoaded', function () {
     if (!$('#brBank')) return;
     var inp = $('#brBank');
@@ -181,16 +185,16 @@
       var o = $('#brKvO'), ok = b.dataset.ok === '1';
       b.parentNode.querySelectorAll('button').forEach(function (x) { x.classList.toggle('ok', x.dataset.ok === '1'); x.classList.toggle('zv', x === b && !ok); x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
       o.hidden = false; o.className = 'jz-ko' + (ok ? ' ok' : '');
-      o.textContent = ok ? 'Správně – stejná částka ustojí i sérii proher a výhoda se ukáže až na desítkách tipů.' : 'Tohle je honění ztráty – správně je vsadit stejnou částku jako vždycky (zeleně).';
+      o.textContent = ok ? 'Správně – stejná částka ustojí i sérii proher a výhoda se ukáže až na desítkách tipů.' : 'Chyba – tohle je honění ztráty. Správně je vsadit stejnou částku jako vždycky.';
       hotovo('4');
     }); });
     var dataUrl = inp.dataset.json;
     fetch(dataUrl, { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) { st.data = d; kresli(); }).catch(function () { st.data = {}; kresli(); });
     fetch(dataUrl.replace('dnes.json', 'tipy.json'), { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) {   // skutečné tipy od 6. 12.
       st.hist = ((d && d.tipy) || []).filter(function (x) { return x.tip && x.profit != null && x.gameDate >= '2026-12-06'; }).sort(function (a, c) { return a.start < c.start ? -1 : 1; }); kresli(); }).catch(function () { st.hist = []; kresli(); });
-    kresli(); osa();
+    kresli(); osa(); lepOsu();
     addEventListener('scroll', function () { if (st.ro) return; st.ro = requestAnimationFrame(function () { st.ro = 0; osa(); }); }, { passive: true });
-    addEventListener('resize', function () { clearTimeout(st.rt); st.rt = setTimeout(function () { kresli(); osa(); }, 150); });
+    addEventListener('resize', function () { clearTimeout(st.rt); st.rt = setTimeout(function () { kresli(); osa(); lepOsu(); }, 150); });
     api('me.php').then(function (ja) {
       if (!ja.ok || !(ja.premium || ja.vip)) return;
       st.prem = true;

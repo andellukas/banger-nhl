@@ -1,6 +1,6 @@
 {
  "model": "CORE 4.3 SE v2.5",
- "vytvoreno": "2026-12-30T20:03:19Z",
+ "vytvoreno": "2026-12-30T20:07:16Z",
  "tipDne": 2026020637,
  "tipyZamcene": false,
  "tipuDnes": 1,
@@ -8,7 +8,7 @@
  "tipDneTym": "WSH",
  "tipDneOd": 1.6,
  "tipDneKurz": 1.676,
- "aktualizace": "2026-12-30T19:48:30Z",
+ "aktualizace": "2026-12-30T20:03:42Z",
  "zapasy": [
   {
    "gameId": 2026020637,
