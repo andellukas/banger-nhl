@@ -1672,3 +1672,10 @@ html.v9 body main .tg-kroky .kr-n,html.v9 body main section[class] .tg-kroky .kr
 .v9 main .uc-odh{margin-top:24px!important;margin-bottom:0!important}
 .v9 main .karta.gt > .gt-h{min-height:48px;box-sizing:border-box}
 .v9 main .karta.nab > p,.v9 main p.nab-p{max-width:none!important}
+/* v10-0.36 (kritik 10. kolo): Ověřená čísla bez rámečku v rámečku – ploché řádky, číslo nahoře, popisek pod ním */
+.v9 main .met-cis{display:block!important;gap:0!important}
+.v9 main .met-cis > .met-d{display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:2px!important;background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;padding:10px 0!important;margin:0!important;border-top:1px solid rgba(255,255,255,.06)!important}
+.v9 main .met-cis > .met-d:first-child{border-top:0!important;padding-top:4px!important}
+.v9 main .met-cis > .met-d small{max-width:none!important}
+.v9 main .met-cw{background:none!important;border:0!important;padding:0!important}
+html.v9 body main .met-kap p.met-h{font-size:13px!important;font-weight:700!important;color:#c9d1d9!important;margin:16px 0 6px!important}
