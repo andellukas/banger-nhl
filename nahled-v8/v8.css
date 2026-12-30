@@ -1679,3 +1679,5 @@ html.v9 body main .tg-kroky .kr-n,html.v9 body main section[class] .tg-kroky .kr
 .v9 main .met-cis > .met-d small{max-width:none!important}
 .v9 main .met-cw{background:none!important;border:0!important;padding:0!important}
 html.v9 body main .met-kap p.met-h{font-size:13px!important;font-weight:700!important;color:#c9d1d9!important;margin:16px 0 6px!important}
+.v9 main nav.karta.v10-tgk{margin-top:8px!important;padding:0 16px!important}
+.v9 main nav.karta.v10-tgk{background:rgb(21,24,28)!important;border-radius:16px!important;display:block}
