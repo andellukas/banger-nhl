@@ -1,0 +1,18 @@
+# BANGER – diagnostika: je účet propojený s Telegramem? (tg-diag-v1.0, 30. 12. 2026)
+# Ruční spuštění. Vypíše jen ano/ne (žádné e-maily ani ID do veřejného logu).
+name: BANGER stav Telegramu účtu
+on:
+  workflow_dispatch:
+    inputs:
+      email: { description: 'e-mail účtu', required: true }
+permissions: { contents: read }
+jobs:
+  stav:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Stav
+        env: { DB_PASS: "${{ secrets.DB_PASS }}", EMAIL: "${{ inputs.email }}" }
+        run: |
+          echo "$EMAIL" | grep -Eq '^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[a-z]{2,}$' || { echo "špatný e-mail"; exit 1; }
+          sudo apt-get install -y -qq mariadb-client >/dev/null
+          mysql -h sql24.web4u.cz -u bangerti -p"$DB_PASS" bangerti -e "SELECT (telegram_id IS NOT NULL) AS propojeny, (vip_invite_url IS NOT NULL) AS ma_pozvanku_kanal, (klub_invite_url IS NOT NULL) AS ma_pozvanku_klub, (premium_until > NOW()) AS predplatne FROM users WHERE email = '$EMAIL'"
