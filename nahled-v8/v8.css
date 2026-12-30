@@ -2361,3 +2361,19 @@ html.v9 body main #brZdv:not([hidden]) ~ .jz-vyk{margin-top:16px}
 html.v9 body main .jz-krok:last-child{padding-bottom:40px}
 html.v9 body main .jz-hotovo{margin-bottom:40px}
 /* /jak-sazet-v1.4 */
+/* jtf-v1.5 (kritik 5. kolo): otevřená karta – VIDITELNÝ rozestup textů 24 px před podnadpisem, 8 px pod ním, 8 px mezi odstavci
+   (odstavce bez spodního paddingu, okraje dopočítané o prázdné místo řádku); Sbalit = vedlejší tlačítko webu na celou šířku;
+   ztráta u outsidera 16 px normální řez; kroužky jen dva stavy: šedý (zavřená část, kroky 1–3) a zelený plný (otevřená část, krok 4 Tip) */
+html.v9 body main .jtf-met .met-kap[open] > p{padding:0!important}
+html.v9 body main .jtf-met .met-kap[open] > p + p:not(.met-h){margin-top:4px!important}
+html.v9 body main .jtf-met .met-kap[open] p.met-h{margin:19px 0 5px!important}
+html.v9 body main .jtf-met .met-kap[open] .met-cw + p.met-h{margin-top:20px!important}
+html.v9 body main .jtf-met .met-kap > button.btn-s.jtf-sbal{display:flex!important;width:100%;height:48px;min-height:48px;margin:24px 0 16px!important;padding:0 16px;border:0!important;border-radius:14px;background:var(--k2)!important;color:var(--t)!important;font-size:15px!important;font-weight:600;justify-content:center}
+html.v9 body main .jtf-met .met-kap > button.btn-s.jtf-sbal:hover{background:rgba(255,255,255,.1)!important}
+html.v9 body main .jtf-met .met-kap[open]{padding-bottom:0!important}
+html.v9 body main .jtf-out .d1 p.num.ko{font-size:16px!important;font-weight:400!important}
+html.v9 body main .jtf-out .d1 p.num{min-height:28px;align-items:center!important;line-height:28px!important}
+html.v9 body main .jtf-k:not(.jtf-kp) .jtf-kn{background:rgba(255,255,255,.06)!important;border:1px solid rgba(255,255,255,.1)!important;color:#c9d1d9!important}
+html.v9 body main .jtf-kp .jtf-kn{border:1px solid #32d17a!important}
+html.v9 body main .jtf-k::before{background:rgba(255,255,255,.1)!important}
+/* /jtf-v1.5 */
