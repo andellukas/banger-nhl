@@ -3,7 +3,7 @@
 // Podle stavu (bez účtu / zkouška nebo předplatné bez Telegramu / připojený Telegram) upraví:
 //  - stránku telegram.html (prodej → „Připoj Telegram“ → „Otevřít kanál / Otevřít klub“ + soutěž),
 //  - menu (zkoušející a předplatitel má „Klub“ místo „Brankáři“),
-//  - řádek pod Tipem dne na úvodu (Připojit Telegram → Klub a soutěž) a přivítání po registraci (?vitej=1).
+//  - řádek pod Tipem dne na úvodu (Propojit Telegram → Klub a soutěž) a přivítání po registraci (?vitej=1).
 (function () {
   var S = String.fromCharCode(47), KOR = location.origin + S, K = 'banger_tg', H = document.documentElement;
   function api(c, telo) {
@@ -42,7 +42,7 @@
     var k = el('section', 'karta tip hk v10-klub');
     var kk = el('p', 'tip-k'); kk.appendChild(el('span', '', s.conn ? 'Připojeno' : 'V předplatném i ve zkoušce')); k.appendChild(kk);
     k.appendChild(el('h2', '', s.conn ? 'Kanál s tipy a klub' : 'Propoj Telegram s účtem'));
-    k.appendChild(el('p', 'hk-p', s.conn ? 'Tip přijde do mobilu, jakmile jsou jistí brankáři.' : 'Klepni, otevře se Telegram, tam zmáčkni Start. Hotovo.'));
+    k.appendChild(el('p', 'hk-p', s.conn ? 'Tip přijde do mobilu, jakmile jsou jistí brankáři.' : 'V Telegramu zmáčkni Start. Hotovo.'));
     var ak = el('div', 'akce v10-klub-akce');
     if (s.conn) {
       var a1 = el('a', 'btn-z', 'Otevřít kanál'); a1.href = s.url || '#'; if (!s.url) a1.addEventListener('click', function (e) { e.preventDefault(); pripojit(a1); }); ak.appendChild(a1);
@@ -51,15 +51,21 @@
       var b = el('button', 'btn-z', 'Propojit Telegram'); b.type = 'button'; b.addEventListener('click', function () { pripojit(b); }); ak.appendChild(b);
     } else ak.appendChild(el('p', 'cena', 'Telegram právě zapínáme. Dáme ti vědět.'));
     k.appendChild(ak);
+    if (!s.conn) {   // klub-novacek-v1.3: kdo Telegram nemá
+      var nt = el('p', 'v10-tg-nema', 'Nemáš Telegram? Je zdarma pro Android i iPhone. '); var nta = el('a', '', 'telegram.org'); nta.href = 'https://telegram.org'; nta.rel = 'nofollow noopener'; nta.target = '_blank'; nt.appendChild(nta); k.appendChild(nt);
+    }
     var tit = main.querySelector('.tit'); (tit || main.firstElementChild).insertAdjacentElement('afterend', k);
     H.classList.add('klub-prem', s.conn ? 'klub-conn' : 'klub-zk');   // klub-novacek-v1.2: první obrazovka podle stavu (v8.css)
     var dlz = main.querySelector('.klub-dl'); if (dlz) k.insertAdjacentElement('afterend', dlz);
     var soutez = main.querySelector('.v10-soutez'); if (soutez) (dlz || k).insertAdjacentElement('afterend', soutez);
-    var k1 = soutez && soutez.querySelector('.kr small');   // klub-novacek-v1.1: krok 1 podle stavu, připojený má tlačítko Otevřít klub
-    if (k1) {
-      k1.textContent = s.conn ? 'Jsi připojený. Klub je skupina v Telegramu.' : (s.tg ? 'Klepni nahoře na „Propojit Telegram“. Robot tě pustí dovnitř.' : 'Telegram právě zapínáme. Dáme ti vědět.');
-      if (s.conn && s.klub && !soutez.querySelector('.kr-akce')) { var ok = el('a', 'btn-s kr-akce', 'Otevřít klub'); ok.href = s.klub; k1.insertAdjacentElement('afterend', ok); }
-    }   // klub-v1.1: soutěž je na stránce pro všechny, přesune se hned pod kartu
+    var k1 = soutez && soutez.querySelector('.kr small');   // klub-novacek-v1.3: krok 1 podle stavu, jen text (tlačítka jsou nahoře)
+    if (k1) k1.textContent = s.conn ? 'Jsi připojený – klub otevřeš tlačítkem nahoře.' : (s.tg ? 'Klepni nahoře na „Propojit Telegram“. Robot tě pustí dovnitř.' : 'Telegram právě zapínáme. Dáme ti vědět.');
+    // klub-novacek-v1.3: dlaždice Tipy do mobilu a Klub vedou rovnou do kanálu / klubu, nepřipojený je propojí
+    [['.dl-tipy', s.url], ['.dl-klub', s.klub]].forEach(function (x) {
+      var d = main.querySelector(x[0]); if (!d) return;
+      if (s.conn && x[1]) { d.href = x[1]; d.target = '_blank'; d.rel = 'noopener'; }
+      else if (s.tg) { d.href = '#'; d.addEventListener('click', function (e) { e.preventDefault(); var bb = k.querySelector('.v10-klub-akce button'); if (bb) pripojit(bb); }); }
+    });   // klub-v1.1: soutěž je na stránce pro všechny, přesune se hned pod kartu
     // prodejní části pro toho, kdo už má, pryč
     main.querySelectorAll('.vipz, .tg-kroky').forEach(function (x) { x.style.setProperty('display', 'none', 'important'); });
     main.querySelectorAll('section.sek').forEach(function (x) { var h = x.querySelector('.sek-h h2'); if (h && /Proč nám věřit/.test(h.textContent)) x.style.setProperty('display', 'none', 'important'); });
