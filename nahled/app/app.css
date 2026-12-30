@@ -1023,3 +1023,16 @@ html body #dny#dny .sec .list.list > .m:has(.tp){background:rgba(50,209,122,.07)
 html body .rz8::after,html body .rz8::before,html body .m8::before,html body .m8::after{display:none!important}
 .rz8 span[style*="color"],.duel span[style*="color"],#hero span[style*="color"],main [style*="color: rgb"],main [style*="color:rgb"]{color:#f5f6f7!important}
 .ef svg text,.ef.zk svg text{fill:#f5f6f7!important}
+/* app-v2.39 (v10 podle webu v10-0.60): barevné zkratky týmů, ikony sekcí podle významu, zelená karta Tip dne, zelený podklad řádku s tipem */
+.v10-odz{display:inline-flex!important;align-items:center;justify-content:center;min-width:38px;height:24px;padding:0 6px;border-radius:7px;background:color-mix(in srgb,var(--tc) 22%,#15181c);color:#fff!important;font-size:13px!important;font-weight:800!important;letter-spacing:.02em;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--tc) 35%,transparent);flex:none}
+.v10-odz-v{min-width:56px;height:34px;font-size:15px!important;border-radius:10px}
+html.v9 #hero section.hero.s-tipem.s-tipem{background:#0f261a!important;box-shadow:inset 0 0 0 1px rgba(50,209,122,.28)!important}
+html.v9 .hero.s-tipem .kdy8 > span{color:#32d17a!important}
+html.v9 section.sec[data-ik]:not([data-ik=""]) > .sec-h h2{display:flex!important;align-items:center;gap:12px}
+html.v9 body section.sec[data-ik]:not([data-ik=""]) > .sec-h h2::before{content:"";display:block!important;position:static!important;margin:0!important;flex:none;width:26px;height:26px;border-radius:8px;background-color:color-mix(in srgb,var(--zc) 18%,transparent)!important;background-image:var(--zi)!important;background-repeat:no-repeat!important;background-position:center!important;background-size:15px!important}
+html.v9 section[data-ik="tipy"]{--zc:#7cd4f2;--zi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237cd4f2' stroke-width='2.2' stroke-linecap='round'%3E%3Crect x='4' y='5' width='16' height='15' rx='3'/%3E%3Cpath d='M4 10h16M9 3v4M15 3v4'../%3E%3C/svg%3E")}
+html.v9 section[data-ik="vysl"]{--zc:#32d17a;--zi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2332d17a' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 17l5-5 4 3 7-8'/%3E%3Cpath d='M15 7h5v5'../%3E%3C/svg%3E")}
+html.v9 section[data-ik="prodej"]{--zc:#f2c75e;--zi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23f2c75e'%3E%3Cpath d='M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6-4.5-4.2 6.1-.7z'../%3E%3C/svg%3E")}
+html.v9 section[data-ik="info"]{--zc:#9aa3ad;--zi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%239aa3ad' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='8'/%3E%3Cpath d='M12 11v5M12 8h.01'../%3E%3C/svg%3E")}
+html.v9 article.m.s-tipem .rz8{background:rgba(50,209,122,.07)}
+.v10-odz:not(.v10-odz-v){min-width:46px}
