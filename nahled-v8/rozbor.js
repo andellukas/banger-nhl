@@ -1,4 +1,5 @@
-/* rozbor-v1.3 (kritik 3. kolo): Góly – věta o šanci hned pod číslem; Brankáři pořadí + lidsky „chytá víc, než by měl“; Šance a obrana jen tabulka,
+/* rozbor-v1.4 (kritik 4. kolo): v Rozboru 5 střelců, vysvětlivka na Střelcích dne nad seznamem, popisky řádků lidsky.
+   rozbor-v1.3 (kritik 3. kolo): Góly – věta o šanci hned pod číslem; Brankáři pořadí + lidsky „chytá víc, než by měl“; Šance a obrana jen tabulka,
    „méně je lépe“ a vysvětlivky pod „Co to znamená“; Střelci dne pro nepřihlášeného veřejné shrnutí bez jmen (#sdSouhrn je ve stránce).
    rozbor-v1.2 (kritik 2. kolo): bez pruhů pod řádky (zelené % jen TOP 3), vybraný hráč bíle, lepší hodnota tučně bíle, Šance a obrana 3 řádky s pořadím pod číslem,
    klíčové číslo vpravo u zavřené karty, Střelci dne nahoře shrnutí večera (neopakuje 1. řádek).
@@ -61,7 +62,7 @@
       k.s.forEach(function (r) {
         var d = el('div', 'rb-sr');
         var va = el('span', 'rb-sv' + (r.la ? ' lep' : '')); va.appendChild(el('b', 'num', r.a)); va.appendChild(el('small', 'num', r.ra + '.\u00a0v\u00a0NHL')); d.appendChild(va);
-        var sn = el('span', 'rb-sn', r.n); if (r.n === 'Šance soupeře') sn.appendChild(el('small', '', 'méně je lépe')); d.appendChild(sn);
+        var sn = el('span', 'rb-sn', r.n); if (/^Soupeř/.test(r.n)) sn.appendChild(el('small', '', 'méně je lépe')); d.appendChild(sn);
         var vh = el('span', 'rb-sv' + (r.lh ? ' lep' : '')); vh.appendChild(el('b', 'num', r.h)); vh.appendChild(el('small', 'num', r.rh + '.\u00a0v\u00a0NHL')); d.appendChild(vh);
         s.appendChild(d);
       });
@@ -73,7 +74,7 @@
     } else (k.p || []).forEach(function (x, i) { if (k.k === 'goly' && i === 0 && k.c) return; if ((k.k === 'brankari' || (k.k === 'strelci' && z.hraci && z.hraci.length)) && i === k.p.length - 1) { t.appendChild(el('p', 'rb-leg', x)); return; } t.appendChild(el('p', 'rb-p', x)); });
     if (k.k === 'strelci' && z.hraci && z.hraci.length) {
       var sez = el('div', 'sd-list rb-hr');
-      z.hraci.forEach(function (h, i) { var r = hracR(h, i, null, sez); sez.appendChild(r[0]); sez.appendChild(r[1]); });
+      z.hraci.slice(0, 5).forEach(function (h, i) { var r = hracR(h, i, null, sez); sez.appendChild(r[0]); sez.appendChild(r[1]); });   // rozbor-v1.4: 5 nejpravděpodobnějších, zbytek na Střelcích dne
       t.appendChild(sez);
       var o = el('a', 'odk', 'Všichni střelci dne'); o.href = KOR + 'strelci-dne.html'; o.appendChild(el('span', 'chev')); t.appendChild(o);
     }
@@ -129,11 +130,11 @@
     fl.appendChild(chip('Všechny', null));
     zz.forEach(function (z) { fl.appendChild(chip(z.away + ' – ' + z.home, z.gameId)); });
     box.appendChild(fl);
+    box.appendChild(el('p', 'rb-leg sd-leg', 'Šance, že hráč dá aspoň jeden gól (kolik gólů dá, neodhadujeme). Zeleně 3 nejpravděpodobnější střelci. „Od“ = nejnižší kurz, při kterém se sázka vyplatí. Klepni na hráče.'));
     var sez = el('div', 'sd-list'); box.appendChild(sez);
     var vic = el('button', 'sd-vic'); vic.type = 'button'; box.appendChild(vic);
     var kolik = 20;
     vic.addEventListener('click', function () { kolik = 1e3; kresli(); });
-    box.appendChild(el('p', 'rb-leg', 'Šance, že hráč dá aspoň jeden gól (kolik gólů dá, neodhadujeme). Zeleně 3 nejpravděpodobnější střelci. „Od“ = nejnižší kurz, při kterém se sázka vyplatí. Klepni na hráče.'));
     function kresli() {
       vycisti(sez);
       var r = vsichni.filter(function (x) { return vyber == null || x.z.gameId === vyber; });

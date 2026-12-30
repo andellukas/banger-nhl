@@ -42,17 +42,19 @@
     var k = el('section', 'karta tip hk v10-klub');
     var kk = el('p', 'tip-k'); kk.appendChild(el('span', '', s.conn ? 'Připojeno' : 'V předplatném i ve zkoušce')); k.appendChild(kk);
     k.appendChild(el('h2', '', s.conn ? 'Kanál s tipy a klub' : 'Propoj Telegram s účtem'));
-    k.appendChild(el('p', 'hk-p', s.conn ? 'Tip přijde do mobilu, jakmile jsou jistí brankáři. V klubu ho probereš s ostatními a s Petrem.' : 'Klepni, otevře se Telegram, tam zmáčkni Start. Hotovo – robot tě pustí do kanálu s tipy i do klubu.'));
+    k.appendChild(el('p', 'hk-p', s.conn ? 'Tip přijde do mobilu, jakmile jsou jistí brankáři.' : 'Klepni, otevře se Telegram, tam zmáčkni Start. Hotovo.'));
     var ak = el('div', 'akce v10-klub-akce');
     if (s.conn) {
-      var a1 = el('a', 'btn-z', 'Otevřít kanál s tipy'); a1.href = s.url || '#'; if (!s.url) a1.addEventListener('click', function (e) { e.preventDefault(); pripojit(a1); }); ak.appendChild(a1);
+      var a1 = el('a', 'btn-z', 'Otevřít kanál'); a1.href = s.url || '#'; if (!s.url) a1.addEventListener('click', function (e) { e.preventDefault(); pripojit(a1); }); ak.appendChild(a1);
       if (s.klub) { var a2 = el('a', 'btn-s', 'Otevřít klub'); a2.href = s.klub; ak.appendChild(a2); }
     } else if (s.tg) {
       var b = el('button', 'btn-z', 'Propojit Telegram'); b.type = 'button'; b.addEventListener('click', function () { pripojit(b); }); ak.appendChild(b);
     } else ak.appendChild(el('p', 'cena', 'Telegram právě zapínáme. Dáme ti vědět.'));
     k.appendChild(ak);
     var tit = main.querySelector('.tit'); (tit || main.firstElementChild).insertAdjacentElement('afterend', k);
-    var soutez = main.querySelector('.v10-soutez'); if (soutez) k.insertAdjacentElement('afterend', soutez);
+    H.classList.add('klub-prem', s.conn ? 'klub-conn' : 'klub-zk');   // klub-novacek-v1.2: první obrazovka podle stavu (v8.css)
+    var dlz = main.querySelector('.klub-dl'); if (dlz) k.insertAdjacentElement('afterend', dlz);
+    var soutez = main.querySelector('.v10-soutez'); if (soutez) (dlz || k).insertAdjacentElement('afterend', soutez);
     var k1 = soutez && soutez.querySelector('.kr small');   // klub-novacek-v1.1: krok 1 podle stavu, připojený má tlačítko Otevřít klub
     if (k1) {
       k1.textContent = s.conn ? 'Jsi připojený. Klub je skupina v Telegramu.' : (s.tg ? 'Klepni nahoře na „Propojit Telegram“. Robot tě pustí dovnitř.' : 'Telegram právě zapínáme. Dáme ti vědět.');
@@ -61,7 +63,7 @@
     // prodejní části pro toho, kdo už má, pryč
     main.querySelectorAll('.vipz, .tg-kroky').forEach(function (x) { x.style.setProperty('display', 'none', 'important'); });
     main.querySelectorAll('section.sek').forEach(function (x) { var h = x.querySelector('.sek-h h2'); if (h && /Proč nám věřit/.test(h.textContent)) x.style.setProperty('display', 'none', 'important'); });
-    if (s.conn) main.querySelectorAll('section.sek').forEach(function (x) { var h = x.querySelector('.sek-h h2'); if (h && /Co v Telegramu dostaneš|Časté otázky/.test(h.textContent)) x.style.setProperty('display', 'none', 'important'); });   // klub-v1.2: připojenému neprodávat
+    if (s.conn) main.querySelectorAll('section.sek').forEach(function (x) { var h = x.querySelector('.sek-h h2'); if (h && /Časté otázky/.test(h.textContent)) x.style.setProperty('display', 'none', 'important'); });   // klub-v1.2: připojenému neprodávat
     main.querySelectorAll('details.ot').forEach(function (d) { if (/Platí se za Telegram|Je to jistá výhra/.test(d.textContent)) d.style.setProperty('display', 'none', 'important'); });
   }
 
