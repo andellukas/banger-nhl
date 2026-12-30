@@ -2372,53 +2372,10 @@ html.v9 body main .jz-ri b{font-size:16px;font-weight:600;color:var(--t);text-al
 @media (max-width:407px) and (min-height:644px){html.v9 body main .jz-ri[data-r="1"]{display:flex}}
 @media (max-width:407px) and (min-height:700px){html.v9 body main .jz-ri[data-r="1"],html.v9 body main .jz-ri[data-r="2"]{display:flex}}
 @media (max-width:407px) and (min-height:756px){html.v9 body main .jz-ri[data-r="1"],html.v9 body main .jz-ri[data-r="2"],html.v9 body main .jz-ri[data-r="3"]{display:flex}}
-@media (max-width:407px) and (min-height:560px){html.v9 body main #krok-1{padding-bottom:40px}}
-@media (max-width:407px) and (min-height:620px){html.v9 body main #krok-1{padding-bottom:56px}}
-@media (max-width:407px) and (min-height:640px){html.v9 body main #krok-1{padding-bottom:60px}}
-@media (max-width:407px) and (min-height:644px){html.v9 body main #krok-1{padding-bottom:40px}}
-@media (max-width:407px) and (min-height:680px){html.v9 body main #krok-1{padding-bottom:60px}}
-@media (max-width:407px) and (min-height:700px){html.v9 body main #krok-1{padding-bottom:40px}}
-@media (max-width:407px) and (min-height:720px){html.v9 body main #krok-1{padding-bottom:44px}}
-@media (max-width:407px) and (min-height:740px){html.v9 body main #krok-1{padding-bottom:60px}}
-@media (max-width:407px) and (min-height:756px){html.v9 body main #krok-1{padding-bottom:40px}}
-@media (max-width:407px) and (min-height:780px){html.v9 body main #krok-1{padding-bottom:48px}}
-@media (max-width:407px) and (min-height:800px){html.v9 body main #krok-1{padding-bottom:68px}}
-@media (max-width:407px) and (min-height:820px){html.v9 body main #krok-1{padding-bottom:88px}}
-@media (max-width:407px) and (min-height:840px){html.v9 body main #krok-1{padding-bottom:108px}}
-@media (max-width:407px) and (min-height:860px){html.v9 body main #krok-1{padding-bottom:128px}}
-@media (max-width:407px) and (min-height:880px){html.v9 body main #krok-1{padding-bottom:148px}}
-@media (max-width:407px) and (min-height:900px){html.v9 body main #krok-1{padding-bottom:168px}}
-@media (max-width:407px) and (min-height:920px){html.v9 body main #krok-1{padding-bottom:188px}}
-@media (max-width:407px) and (min-height:940px){html.v9 body main #krok-1{padding-bottom:208px}}
-@media (max-width:407px) and (min-height:960px){html.v9 body main #krok-1{padding-bottom:228px}}
-@media (max-width:407px) and (min-height:980px){html.v9 body main #krok-1{padding-bottom:248px}}
-@media (max-width:407px) and (min-height:1000px){html.v9 body main #krok-1{padding-bottom:249px}}
 @media (min-width:408px) and (max-width:719px) and (min-height:624px){html.v9 body main .jz-ri[data-r="1"]{display:flex}}
 @media (min-width:408px) and (max-width:719px) and (min-height:684px){html.v9 body main .jz-ri[data-r="1"],html.v9 body main .jz-ri[data-r="2"]{display:flex}}
 @media (min-width:408px) and (max-width:719px) and (min-height:744px){html.v9 body main .jz-ri[data-r="1"],html.v9 body main .jz-ri[data-r="2"],html.v9 body main .jz-ri[data-r="3"]{display:flex}}
 @media (min-width:408px) and (max-width:719px){html.v9 body main .jz-ri{min-height:60px}}
-@media (min-width:408px) and (max-width:719px) and (min-height:560px){html.v9 body main #krok-1{padding-bottom:40px}}
-@media (min-width:408px) and (max-width:719px) and (min-height:600px){html.v9 body main #krok-1{padding-bottom:60px}}
-@media (min-width:408px) and (max-width:719px) and (min-height:620px){html.v9 body main #krok-1{padding-bottom:64px}}
-@media (min-width:408px) and (max-width:719px) and (min-height:624px){html.v9 body main #krok-1{padding-bottom:40px}}
-@media (min-width:408px) and (max-width:719px) and (min-height:660px){html.v9 body main #krok-1{padding-bottom:60px}}
-@media (min-width:408px) and (max-width:719px) and (min-height:680px){html.v9 body main #krok-1{padding-bottom:64px}}
-@media (min-width:408px) and (max-width:719px) and (min-height:684px){html.v9 body main #krok-1{padding-bottom:40px}}
-@media (min-width:408px) and (max-width:719px) and (min-height:720px){html.v9 body main #krok-1{padding-bottom:60px}}
-@media (min-width:408px) and (max-width:719px) and (min-height:740px){html.v9 body main #krok-1{padding-bottom:64px}}
-@media (min-width:408px) and (max-width:719px) and (min-height:744px){html.v9 body main #krok-1{padding-bottom:40px}}
-@media (min-width:408px) and (max-width:719px) and (min-height:780px){html.v9 body main #krok-1{padding-bottom:60px}}
-@media (min-width:408px) and (max-width:719px) and (min-height:800px){html.v9 body main #krok-1{padding-bottom:80px}}
-@media (min-width:408px) and (max-width:719px) and (min-height:820px){html.v9 body main #krok-1{padding-bottom:100px}}
-@media (min-width:408px) and (max-width:719px) and (min-height:840px){html.v9 body main #krok-1{padding-bottom:120px}}
-@media (min-width:408px) and (max-width:719px) and (min-height:860px){html.v9 body main #krok-1{padding-bottom:140px}}
-@media (min-width:408px) and (max-width:719px) and (min-height:880px){html.v9 body main #krok-1{padding-bottom:160px}}
-@media (min-width:408px) and (max-width:719px) and (min-height:900px){html.v9 body main #krok-1{padding-bottom:180px}}
-@media (min-width:408px) and (max-width:719px) and (min-height:920px){html.v9 body main #krok-1{padding-bottom:200px}}
-@media (min-width:408px) and (max-width:719px) and (min-height:940px){html.v9 body main #krok-1{padding-bottom:220px}}
-@media (min-width:408px) and (max-width:719px) and (min-height:960px){html.v9 body main #krok-1{padding-bottom:240px}}
-@media (min-width:408px) and (max-width:719px) and (min-height:980px){html.v9 body main #krok-1{padding-bottom:260px}}
-@media (min-width:408px) and (max-width:719px) and (min-height:1000px){html.v9 body main #krok-1{padding-bottom:261px}}
 @media (min-width:720px){html.v9 body main .jz-ri{display:flex}html.v9 body main #krok-1{padding-bottom:40px}}
 /* /jak-sazet-v1.5 */
 /* klub-novacek-v1.2 (kritik 2. kolo stránky Klub): dlaždice 2×2, časová osa soutěže, tlačítka připojeného vedle sebe, kotva pod hlavičku */
@@ -2497,3 +2454,11 @@ html.v9 body main .klub-dl .dl-s .dl-v{color:#32d17a}
 html.v9 body main .jtf-met .met-kap .met-n.jtf-tecka{width:8px!important;height:8px!important;flex:0 0 8px!important;margin:0!important;padding:0!important;border:0!important;border-radius:50%!important;background:rgba(255,255,255,.28)!important;box-shadow:none!important}
 html.v9 body main .jtf-met .met-kap[open] .met-n.jtf-tecka{background:#32d17a!important;border:0!important}
 /* /jtf-v1.6 */
+/* jak-sazet-v1.6 (kritik 4. kolo): lišta kroků zase 5 stejných sloupců (kroužky ve stejných rozestupech), krátké popisky, klepací plocha
+   celý sloupec ≥ 56 px výšky; mezera mezi kroky 40 px všude (stupně mezer z v1.5 zrušené – první obrazovku řeší řádky v kartě rozpočtu);
+   vysvětlení v kvízu 16 px. */
+html.v9 body main .jz-osa{display:grid;grid-template-columns:repeat(5,1fr);gap:0}
+html.v9 body main .jz-osa a{flex:initial;min-height:56px;min-width:44px}
+html.v9 body main #krok-1{padding-bottom:40px}
+html.v9 body main .jz-ko,html.v9 body main .jz-ko.ok{font-size:16px;line-height:1.5}
+/* /jak-sazet-v1.6 */
