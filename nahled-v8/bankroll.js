@@ -1,4 +1,5 @@
-/* bankroll-v4.6 / jak-sazet-v1.6: řádek „Dnešní tipy N · nejvýš X Kč“ místo ukládání, Zdvojovat „Kdybys sázel X Kč a po každé prohře…“.
+/* bankroll-v4.7 / jak-sazet-v1.7: „zatím žádné“, Zdvojovat „Kdybys po prohře zdvojoval X Kč“ (na 360 jeden řádek), kvíz kratší odpověď.
+   bankroll-v4.6 / jak-sazet-v1.6: řádek „Dnešní tipy N · nejvýš X Kč“ místo ukládání, Zdvojovat „Kdybys sázel X Kč a po každé prohře…“.
    bankroll-v4.5 / jak-sazet-v1.5: karta rozpočtu má řádky Na jeden tip / Limit vkladu / Ukládání – podle výšky okna 1–3 (pevné stupně), první obrazovka bez prázdna.
    bankroll-v4.4 / jak-sazet-v1.4 (kritik 3. kolo): první obrazovka končí kartou rozpočtu (pevné stupně podle výšky), popisky kroků srozumitelně,
    Zdvojovat – hlavní číslo zelená stejná částka, zdvojování menší pod ním; kvíz přívětivě; „na každý tip“.
@@ -91,7 +92,7 @@
     if (pod) { K.textContent = 'Zadej v kroku 1 rozpočet aspoň 500\u00a0Kč'; V.textContent = '–'; V.className = 'num'; R.textContent = '–'; VY.hidden = true; G.textContent = ''; return; }
     VY.hidden = false;
     var A = prubeh(false, j), B = prubeh(true, j), X = honit ? B : A, konec = Math.max(0, st.bank + X.cum);
-    K.textContent = honit ? 'Kdybys sázel ' + kc(j) + ' a po každé prohře sázku zdvojnásobil' : 'Kdybys sázel ' + kc(j) + ' na každý tip';
+    K.textContent = honit ? 'Kdybys po prohře zdvojoval ' + kc(j) : 'Kdybys sázel ' + kc(j) + ' na každý tip';
     V.textContent = kcZn(honit ? A.cum : X.cum);   // jak-sazet-v1.4: i u Zdvojovat je hlavní velké číslo stejná částka (zeleně), zdvojování menší pod ním
     $('#brVysK').textContent = honit ? 'Se stejnou částkou' : 'Výsledek';
     VP.textContent = honit ? '' : A.ok + '\u00a0z\u00a0' + ht.length + ' tipů od ' + datum(ht[0].gameDate) + ' \u2013 minulost, ne slib.';
@@ -164,7 +165,7 @@
     // jak-sazet-v1.6: řádek v kartě rozpočtu – tipy nejbližšího večera a kolik nejvýš vsadíš (počet tipů × částka na tip)
     var r3 = $('#brR3'), n3 = t.length;
     $('#brR3K').textContent = $('#brDenH').textContent.indexOf('Zítřejší') === 0 ? 'Zítřejší tipy' : 'Dnešní tipy';
-    r3.textContent = !st.data ? '–' : !n3 ? 'zatím žádný' : n3 + '\u00a0' + (n3 === 1 ? 'tip' : n3 < 5 ? 'tipy' : 'tipů') + (j ? ' · nejvýš ' + kc(n3 * j) : '');
+    r3.textContent = !st.data ? '–' : !n3 ? 'zatím žádné' : n3 + '\u00a0' + (n3 === 1 ? 'tip' : n3 < 5 ? 'tipy' : 'tipů') + (j ? ' · nejvýš ' + kc(n3 * j) : '');
     kresliHist(j); kresliMes();
   }
   // osa kroků: krok je „hotový“, když ho člověk přečte (projede pod horní třetinu obrazovky) nebo v něm něco zkusí
