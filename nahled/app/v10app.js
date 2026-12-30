@@ -32,6 +32,12 @@
     l.classList.add('v10-cta'); l.textContent = 'Vyzkoušet 3 dny zdarma';
     var p = document.createElement('p'); p.className = 'v10-cta-p'; p.textContent = 'Tenhle tip máš zdarma. Ostatní zápasy s rozborem odemkneš na 3\u00a0dny.'; h.appendChild(p);
   }
+  function garText() {
+    document.querySelectorAll('#v-vysledky section.gar-s').forEach(function (g) {
+      var b = g.querySelector('.v10-gbtn'); if (!b || g.querySelector('.v10-gtxt')) return;
+      var gt = document.createElement('p'); gt.className = 'v10-gtxt'; gt.textContent = 'Všechny dnešní tipy, střelce a góly odemkneš na 3 dny zdarma, bez karty.'; b.parentNode.insertBefore(gt, b);
+    });
+  }
   function vysledky() {   // app-v2.40: Výsledky jako na webu – karty, ikony nadpisů, starší dny sbalené
     document.querySelectorAll('#v-vysledky .vys-panel').forEach(function (pn) {
       if (pn.dataset.v10 || !pn.querySelector('.skup')) return; pn.dataset.v10 = 1;
@@ -43,6 +49,7 @@
         (g.querySelector('.gar8') || g).appendChild(a); }
       var zv = pn.querySelector(':scope > .hk8.zive8'); if (g && zv && zv.nextElementSibling !== g) zv.after(g);   // app-v2.44: nabídka až za Živými tipy (bez +486 Kč dvakrát pod sebou)
       if (g) { var gp = g.querySelector('.gar8 > p'); if (gp && /^Prosinec|^Leden|zatím/.test(gp.textContent) && /\+\d/.test(gp.textContent)) gp.hidden = true; }   // app-v2.45: číslo je hned nad v grafu
+      if (g && !g.querySelector('.v10-gtxt')) { var gt = document.createElement('p'); gt.className = 'v10-gtxt'; gt.textContent = 'Všechny dnešní tipy, střelce a góly odemkneš na 3 dny zdarma, bez karty.'; var g8 = g.querySelector('.gar8') || g; g8.insertBefore(gt, g8.querySelector('.v10-gbtn')); }
       if (g && pn.id === 'vys-vitez') { var go = document.getElementById('vys-goly'); if (go && !go.querySelector('section.gar-s')) { var kl = g.cloneNode(true); kl.querySelectorAll('.v10-gbtn').forEach(function (b) { b.addEventListener('click', function (e) { var t = document.querySelector('.tabbar a[data-view="ucet"]'); if (t) { e.preventDefault(); t.click(); } }); });
         var ref = go.querySelector(':scope > .hk8.zive8') || go.querySelector(':scope > .hk8'); if (ref) ref.after(kl); } }   // app-v2.45 (Lukáš 10:12 + kritik): i u Gólů výzva k odemknutí
       var dny = [].filter.call(pn.children, function (e) { return e.matches('.sec-h.den'); });
@@ -72,7 +79,7 @@
     var hp = document.getElementById('hlavniPozn'); if (hp) hp.hidden = /bez karty/i.test(hp.textContent) && !!document.querySelector('#nabidka .pozn.gar');
     var vw = document.querySelector('#v-vysledky .vys-web'); if (vw) vw.classList.add('v10-vw');
   }
-  function vse() { ikony(document); odznaky(document); hero(); vysledky(); den(); }
+  function vse() { ikony(document); odznaky(document); hero(); vysledky(); garText(); den(); }
   var t = 0; new MutationObserver(function () { clearTimeout(t); t = setTimeout(vse, 30); }).observe(document.documentElement, { childList: true, subtree: true });
   document.addEventListener('DOMContentLoaded', vse); vse();
 })();

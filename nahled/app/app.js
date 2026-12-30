@@ -936,7 +936,8 @@ async function nactiVysledky() {
     const tt = el('span', 't'); tt.appendChild(el('span', 'h', `${z.away} – ${z.home}`));
     const ln = z.golyHranice || 5.5;   // app-v2.23 (pořadník 0b): tip proti čáře sázkovky
     tt.appendChild(el('span', 's', `tip: ${vic ? Math.round(ln + 0.5) + ' a víc' : Math.round(ln - 0.5) + ' a méně'} gólů${z.golyKurz ? ' · kurz ' + z.golyKurz.toFixed(2).replace('.', ',') : ''}`)); a.appendChild(tt);
-    const v = el('span', 'v'); v.appendChild(el('b', 'num', gol(z.golyCelkem))); v.appendChild(el('small', 'vv ' + (ok ? 'ok' : 'ko'), ok ? 'vyšel' : 'nevyšel'));   // app-v2.01: jako web   // app-v1.94: barva jako ve Vítězi a.appendChild(v);   // app-v1.04: jako web „7 gólů · nevyšel“
+    const v = el('span', 'v'); v.appendChild(el('b', 'num', gol(z.golyCelkem))); v.appendChild(el('small', 'vv ' + (ok ? 'ok' : 'ko'), ok ? 'vyšel' : 'nevyšel'));
+    a.appendChild(v);   // app-v2.46 (kritik aplikace 7. kolo): volání bylo omylem v komentáři – u gólových tipů chyběl výsledek; app-v2.01 jako web, app-v1.94 barva jako ve Vítězi, app-v1.04 „7 gólů · nevyšel“
     return a;
   };
   const dnyG = poDnech(gtip, radekG, (rr) => { const o = rr.filter((z) => z.golyVysel === 1).length; return `vyšlo ${o} ${zze(rr.length)} ${rr.length}`; });

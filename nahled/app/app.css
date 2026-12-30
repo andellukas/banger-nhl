@@ -1097,3 +1097,10 @@ html.v9 body #v-ucet{padding-top:16px!important}
 html.v9 body #v-vysledky .gar8 > p[hidden]{display:none!important}
 html.v9 body #hero .proc8{min-height:44px;min-width:44px;display:inline-flex;align-items:center;justify-content:flex-end}
 #prepZnacka{height:0}
+/* app-v2.46 (kritik aplikace 7. kolo) */
+html.v9 body #v-vysledky section.gar-s > .sec-h{display:none!important}
+html.v9 body #v-vysledky section.gar-s .v10-gtxt{margin:0;font-size:16px;line-height:1.45;color:var(--t,#f5f6f7);text-wrap:pretty}
+html.v9 body #v-zapasy #dny[hidden] + section.vc-sec{margin-top:12px!important}
+html.v9 body #v-zapasy section.muj-tym > .sec-h{border:0!important;padding-bottom:0!important}
+html.v9 body #v-zapasy section.muj-tym .mt-in{padding:16px!important}html.v9 body #v-zapasy section.muj-tym .mt-in > *:first-child{margin-top:0!important}
+html.v9 body #v-vysledky #vys-obsah section.gar-s .gar8 > p.v10-gtxt{display:block!important;margin:0!important}
