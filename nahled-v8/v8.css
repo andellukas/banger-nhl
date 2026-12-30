@@ -2105,3 +2105,109 @@ html.v9 body main .jz-vyk .jz-pozn{color:var(--m)}
 html.v9 body main .jz-vys span{font-size:13px;line-height:1.45;color:var(--s);text-wrap:pretty}
 html.v9 body main .jz-vys span[hidden]{display:none!important}
 /* /jak-sazet-v1.1 */
+/* jtf-v1.2 (kritik 2. kolo): 8 částí ve 3 skupinách se šedým nadpisem 13 px, Sbalit 44 px, světlejší šedá jen v blocích jtf, Výhoda s menším odsazením */
+html.v9 body main .jtf-hero,html.v9 body main .jtf-kr,html.v9 body main .jtf-pr,html.v9 body main .jtf-met,html.v9 body main .jtf-vy,html.v9 body main .jtf-out,html.v9 body main .jtf-faq{--m:#9aa0a6;--s:#a3a8ae}
+html.v9 body main .jtf-met p.jtf-sk{margin:16px 0 8px!important;padding:0 4px;font-size:13px!important;font-weight:600;line-height:1.4;color:var(--m)}
+html.v9 body main .jtf-met .sek-h + p.jtf-sk{margin-top:0!important}
+html.v9 body main .jtf-met > .karta + p.jtf-sk{margin-top:24px!important}
+html.v9 body main .jtf-met .met-kap > button.jtf-sbal{display:flex;align-items:center;justify-content:center;width:100%;min-height:44px;margin:16px 0 0!important;padding:0;border:0;border-top:1px solid var(--ln);background:none!important;color:var(--s)!important;font:inherit;font-size:13px!important;font-weight:600;cursor:pointer}
+html.v9 body main .jtf-met .met-kap > button.jtf-sbal:hover{color:var(--t)}
+html.v9 body main .jtf-met .met-kap[open]{padding-bottom:0}
+html.v9 body main .jtf-vy .blok-s{padding-top:16px!important;padding-bottom:16px!important}
+html.v9 body main .jtf-hs > div:last-child{padding-right:0}
+html.v9 body main .jtf-hs{display:flex!important}
+html.v9 body main .jtf-hs > div{flex:1 1 auto;padding:0 12px}
+html.v9 body main .jtf-hs > div:first-child{padding-left:0}
+html.v9 body main .jtf-hs b{width:auto}
+/* /jtf-v1.2 */
+
+/* ===== rozbor-v1.0 (Lukáš 30. 12. 2026 19:56): Rozbor zápasu ve větách + Střelci dne – jen pro předplatitele a zkoušející ===== */
+html.v9 body main .karta.rb-k,html.v9 body main .karta.sd-k{padding:4px 16px 8px!important}
+html.v9 body main .rb-r,html.v9 body main details.rb-d > summary{display:flex;align-items:center;gap:12px;min-height:64px;padding:12px 0;list-style:none;cursor:pointer}
+html.v9 body main .rb-r{cursor:default}
+html.v9 body main details.rb-d > summary::-webkit-details-marker{display:none}
+html.v9 body main .rb-k > .rb-r + .rb-r,html.v9 body main .rb-k > details.rb-d + details.rb-d{border-top:1px solid var(--ln)}
+html.v9 body main .rb-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+html.v9 body main .rb-t small{font-size:13px!important;line-height:18px;color:var(--m);font-weight:500}
+html.v9 body main .rb-h{font-size:16px!important;line-height:22px;color:var(--t);font-weight:600}
+html.v9 body main .rb-plus{flex:none;width:24px;text-align:center;font-size:20px;line-height:1;color:var(--m)}
+html.v9 body main .rb-plus::before{content:"+"}
+html.v9 body main details.rb-d[open] > summary .rb-plus::before{content:"\2212"}
+html.v9 body main .rb-zam .rb-plus{visibility:hidden}
+html.v9 body main .rb-blur{filter:blur(5px);user-select:none;pointer-events:none;color:var(--s)!important}
+html.v9 body main .rb-cta{border-top:1px solid var(--ln);padding:12px 0 0}
+html.v9 body main .rb-cta p{display:flex;gap:8px;align-items:flex-start;font-size:13px!important;line-height:18px;color:var(--s);margin:0}
+html.v9 body main .rb-cta p .zamek{flex:none;margin-top:1px;color:var(--m)}
+html.v9 body main .rb-cta .odk-i{margin-top:4px!important}
+html.v9 body main .sd-k .rb-cta{padding:16px 0 8px}
+html.v9 body main .sd-k .rb-cta .btn-z{width:100%;margin-top:12px}
+html.v9 body main .rb-b{padding:0 0 16px}
+html.v9 body main p.rb-p{font-size:16px!important;line-height:24px;color:var(--s);margin:0 0 8px}
+html.v9 body main p.rb-p:first-of-type{color:var(--t)}
+html.v9 body main p.rb-zat{padding:16px 0 8px;margin:0}
+html.v9 body main p.rb-leg{font-size:13px!important;line-height:18px;color:var(--m);margin:8px 0 0}
+html.v9 body main .rb-b .odk{padding:0!important;min-height:48px;margin-top:8px;border-top:1px solid var(--ln);background:none!important;color:var(--t)}
+/* góly: jedno velké číslo, vedle oba týmy */
+html.v9 body main .rb-g{display:grid;grid-template-columns:1fr auto auto;gap:24px;align-items:end;padding:4px 0 16px;margin-bottom:16px;border-bottom:1px solid var(--ln)}
+html.v9 body main .rb-g1 b{display:block;font-size:28px!important;line-height:32px;font-weight:700;color:var(--t)}
+html.v9 body main .rb-g small{display:block;font-size:13px!important;line-height:18px;color:var(--m)}
+html.v9 body main .rb-g2{text-align:right}
+html.v9 body main .rb-g2 b{display:block;font-size:20px!important;line-height:24px;font-weight:600;color:var(--t)}
+/* brankáři: dva řádky s hodnocením */
+html.v9 body main .rb-br{margin-bottom:8px}
+html.v9 body main .rb-brr{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;border-bottom:1px solid var(--ln)}
+html.v9 body main .rb-brj,html.v9 body main .rb-brv{display:flex;flex-direction:column;gap:2px;min-width:0}
+html.v9 body main .rb-brv{align-items:flex-end;flex:none}
+html.v9 body main .rb-brj b{font-size:16px!important;font-weight:600;color:var(--t);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html.v9 body main .rb-brv b{font-size:20px!important;line-height:24px;font-weight:600;color:var(--t)}
+html.v9 body main .rb-brj small,html.v9 body main .rb-brv small{font-size:13px!important;color:var(--m)}
+html.v9 body main .rb-br + .rb-leg{margin:0 0 16px}
+html.v9 body main .lep{color:var(--zl)!important}
+/* šance a obrana: srovnání jako ve FotMobu */
+html.v9 body main .rb-s{margin-bottom:16px}
+html.v9 body main .rb-sh{display:flex;justify-content:space-between;align-items:center;min-height:32px;font-size:13px!important;color:var(--m)}
+html.v9 body main .rb-sh b{font-size:13px!important;color:var(--t);font-weight:700}
+html.v9 body main .rb-sr{display:grid;grid-template-columns:60px 28px 1fr 28px 60px;align-items:center;min-height:44px;border-top:1px solid var(--ln)}
+html.v9 body main .rb-sr .rb-sv{font-size:16px!important;font-weight:600;color:var(--t)}
+html.v9 body main .rb-sr .rb-sv:last-child{text-align:right}
+html.v9 body main .rb-sr small{font-size:13px!important;color:var(--m)}
+html.v9 body main .rb-sr small:nth-child(4){text-align:right}
+html.v9 body main .rb-sn{font-size:13px!important;color:var(--s);text-align:center}
+/* hráči (rozbor i Střelci dne): řádek se šancí a tenkou zelenou čárou podle šance */
+html.v9 body main .sd-list{margin:0}
+html.v9 body main .rb-hr{margin-top:8px;border-top:1px solid var(--ln)}
+html.v9 body main .sd-r{position:relative;display:grid;grid-template-columns:28px 1fr auto;align-items:center;gap:8px;width:100%;min-height:60px;padding:8px 0;background:none;border:0;border-bottom:1px solid var(--ln);color:inherit;font:inherit;text-align:left;cursor:pointer}
+html.v9 body main div.sd-r{cursor:default}
+html.v9 body main .sd-n{font-size:13px!important;color:var(--m);font-weight:600}
+html.v9 body main .sd-j{display:flex;flex-direction:column;gap:2px;min-width:0}
+html.v9 body main .sd-j b{font-size:16px!important;line-height:22px;font-weight:600;color:var(--t);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html.v9 body main .sd-j small{font-size:13px!important;line-height:18px;color:var(--m);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html.v9 body main .sd-p{display:flex;flex-direction:column;align-items:flex-end;gap:2px}
+html.v9 body main .sd-p b{font-size:20px!important;line-height:24px;font-weight:700;color:var(--t)}
+html.v9 body main .sd-p b small{font-size:13px!important;font-weight:600;margin-left:1px;color:var(--s)}
+html.v9 body main .sd-p > small{font-size:13px!important;color:var(--m)}
+html.v9 body main .sd-bar{position:absolute;left:36px;bottom:-1px;height:2px;background:var(--zl);border-radius:1px;max-width:calc(100% - 36px)}
+html.v9 body main .sd-r[aria-expanded="true"]{border-bottom-color:transparent}
+html.v9 body main .sd-r[aria-expanded="true"] .sd-j b{color:var(--zl)}
+html.v9 body main p.sd-v{font-size:16px!important;line-height:24px;color:var(--s);margin:0;padding:0 0 16px 36px;border-bottom:1px solid var(--ln)}
+html.v9 body main p.sd-v[hidden]{display:none}
+html.v9 body main .sd-top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 0;border-bottom:1px solid var(--ln)}
+html.v9 body main .sd-tl{display:flex;flex-direction:column;gap:4px;min-width:0}
+html.v9 body main .sd-tl small,html.v9 body main .sd-tl span{font-size:13px!important;line-height:18px;color:var(--m)}
+html.v9 body main .sd-tl b{font-size:20px!important;line-height:26px;font-weight:700;color:var(--t)}
+html.v9 body main .sd-tc{font-size:28px!important;line-height:32px;font-weight:700;color:var(--zl)!important;flex:none}
+html.v9 body main .sd-tc small{font-size:16px!important;margin-left:2px}
+html.v9 body main .sd-f{display:flex;gap:8px;overflow-x:auto;padding:12px 0;margin:0 -16px;padding-left:16px;padding-right:16px;scrollbar-width:none;border-bottom:1px solid var(--ln)}
+html.v9 body main .sd-f::-webkit-scrollbar{display:none}
+html.v9 body main .sd-c{flex:none;min-height:44px;padding:0 16px;border-radius:22px;border:0;background:var(--k2);color:var(--s);font:inherit;font-size:13px!important;font-weight:600;cursor:pointer;white-space:nowrap}
+html.v9 body main .sd-c[aria-pressed="true"]{background:var(--t);color:var(--bg)}
+html.v9 body main .sd-vic{width:100%;min-height:48px;margin-top:8px;border:0;border-radius:12px;background:var(--k2);color:var(--t);font:inherit;font-size:16px!important;font-weight:600;cursor:pointer}
+html.v9 body main .sd-vic[hidden]{display:none}
+html.v9 body main .sd-k > .rb-leg{margin:12px 0 8px}
+html.v9 body main .sd-k.rb-zam .sd-list{max-height:330px;overflow:hidden}
+/* úvod: odkaz na Střelce dne jen pro předplatitele a zkoušející (anonym nic nevidí – rozložení se nemění) */
+html.v9 body main a.odk.rb-ja{display:none!important}
+html.ja-prem.v9 body main a.odk.rb-ja{display:flex!important;gap:8px;justify-content:flex-start;margin-top:8px;padding:0 16px!important;min-height:56px}
+html.ja-prem.v9 body main a.odk.rb-ja small{font-size:13px!important;font-weight:400;color:var(--m);margin-right:auto}
+@media (min-width:720px){html.v9 body main .karta.rb-k,html.v9 body main .karta.sd-k{padding:4px 24px 8px!important}html.v9 body main .sd-f{margin:0 -24px;padding-left:24px;padding-right:24px}}
+/* ===== konec rozbor-v1.0 ===== */

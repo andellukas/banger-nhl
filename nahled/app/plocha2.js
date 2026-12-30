@@ -54,7 +54,8 @@
       var akce = a.closest('.akce'), hero = a.closest('.hk, .karta.tip, .plan-h');
       // v10-0.21 (kritik 3. kolo – příčina: celá sekce se schovala kvůli prodejnímu odkazu): u Kdo dá gól schovat jen odkaz, sekci nechat – odemkne ji debata.js
       var gs = a.closest('section.sek'); if (gs && gs.querySelector('.karta.gt')) { (akce || a).style.display = 'none'; return; }
-      if (a.closest('#stZ, #stTab')) return;   // staty-v1.0: zámek Pokročilých statistik schová/odemkne staty.js (dřív se kvůli odkazu schovala celá sekce)
+      if (a.closest('#stZ, #stTab')) return;
+      if (a.closest('#rozbor, #sdBox')) return;   // rozbor-v1.0: zámek Rozboru a Střelců dne odemkne rozbor.js (sekce se nesmí schovat)   // staty-v1.0: zámek Pokročilých statistik schová/odemkne staty.js (dřív se kvůli odkazu schovala celá sekce)
       if (H.classList.contains('ja-zkus') && /^(ucet\.html|\.\.\/ucet\.html)/.test(a.getAttribute('href') || '') && a.classList.contains('btn-z') && !a.closest('section.karta.blok')) {
         // Lukáš 20:06: zkoušející ještě nezaplatil – předplatné nabídnout můžeme, „zdarma“ už ne
         var sz = a.closest('section.sek'), nh = sz && sz.querySelector('.sek-h');

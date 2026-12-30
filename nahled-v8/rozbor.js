@@ -1,0 +1,173 @@
+/* rozbor-v1.0 (Lukáš 30. 12. 2026 19:56): Rozbor zápasu ve větách (stránka zápasu, #rozbor) a Střelci dne (strelci-dne.html, #sdBox).
+   Jen pro předplatitele a zkoušející. Věty a čísla nejsou ve stránce – přijdou ze serveru jako placená sada „rozbor-RRRR-MM-DD“
+   (api/unlock.php, předplatné zdarma). Bez předplatného zůstane rozmazaná ukázka se zámkem a jedním tlačítkem.
+   Všechno se vkládá přes textContent (žádné HTML z dat). Neslibujeme výdělek – jen šance a od jakého kurzu se sázka vyplatí. */
+(function () {
+  var S = String.fromCharCode(47), API = location.origin + S + 'api' + S, KOR = location.origin + S;
+  function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }
+  function api(c, telo) {
+    var o = telo === undefined ? { credentials: 'same-origin', cache: 'no-store' } : { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(telo) };
+    return fetch(API + c, o).then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { j.ok = r.ok && j.ok !== false; return j; }); }).catch(function () { return { ok: false }; });
+  }
+  function pc(p) { return Math.round(p * 100); }
+  function vycisti(n) { while (n.firstChild) n.removeChild(n.firstChild); }
+  function panel() { try { dispatchEvent(new Event('banger:panel')); } catch (e) { } }
+
+  /* hráč: řádek (pořadí, jméno, tým · vyplatí se od, šance) – klepnutí rozbalí jeho větu; otevřený je vždy jen jeden */
+  function hracR(h, i, zap, seznam) {
+    var b = el('button', 'sd-r'); b.type = 'button'; b.setAttribute('aria-expanded', 'false');
+    b.appendChild(el('span', 'sd-n num', String(i + 1)));
+    var j = el('span', 'sd-j'); j.appendChild(el('b', '', h.j));
+    j.appendChild(el('small', '', h.t + (zap ? ' · ' + zap : '')));
+    b.appendChild(j);
+    var p = el('span', 'sd-p'); var pb = el('b', 'num', String(pc(h.p))); pb.appendChild(el('small', '', '%')); p.appendChild(pb);
+    p.appendChild(el('small', 'num', 'od ' + h.od)); b.appendChild(p);
+    var bar = el('i', 'sd-bar'); bar.style.width = Math.min(100, pc(h.p) * 2) + '%'; bar.setAttribute('aria-hidden', 'true'); b.appendChild(bar);
+    var v = el('p', 'sd-v', h.v); v.hidden = true;
+    b.addEventListener('click', function () {
+      var on = v.hidden;
+      seznam.querySelectorAll('.sd-v').forEach(function (x) { x.hidden = true; });
+      seznam.querySelectorAll('.sd-r').forEach(function (x) { x.setAttribute('aria-expanded', 'false'); });
+      v.hidden = !on; b.setAttribute('aria-expanded', on ? 'true' : 'false');
+    });
+    return [b, v];
+  }
+
+  /* ---------- stránka zápasu ---------- */
+  function telo(k, z, box) {
+    var t = el('div', 'rb-b');
+    if (k.k === 'goly' && k.c) {   // velké číslo nahoře, pod ním oba týmy
+      var c = el('div', 'rb-g');
+      var g1 = el('div', 'rb-g1'); g1.appendChild(el('b', 'num', k.c.xg)); g1.appendChild(el('small', '', 'gólů čekáme')); c.appendChild(g1);
+      [[z.away, k.c.a], [z.home, k.c.h]].forEach(function (x) { var d = el('div', 'rb-g2'); d.appendChild(el('small', '', x[0])); d.appendChild(el('b', 'num', x[1])); c.appendChild(d); });
+      t.appendChild(c);
+    }
+    if (k.k === 'brankari' && k.r) {
+      var l = el('div', 'rb-br');
+      k.r.forEach(function (r) {
+        var d = el('div', 'rb-brr'); var a = el('span', 'rb-brj'); a.appendChild(el('b', '', r.j)); a.appendChild(el('small', '', r.t + ' · ' + r.s)); d.appendChild(a);
+        var v = el('span', 'rb-brv'); v.appendChild(el('b', 'num' + (r.v && r.v.charAt(0) === '+' ? ' lep' : ''), r.v || '–')); v.appendChild(el('small', '', r.rk ? r.rk + '. z ' + k.N : 'málo dat')); d.appendChild(v);
+        l.appendChild(d);
+      });
+      t.appendChild(l); t.appendChild(el('p', 'rb-leg', 'Číslo = góly ubráněné navíc na 100 střel (vlastní xG).'));
+    }
+    if (k.k === 'sance' && k.s) {
+      var s = el('div', 'rb-s'); var hl = el('div', 'rb-sh'); hl.appendChild(el('b', '', z.away)); hl.appendChild(el('span', '', 'pořadí v NHL')); hl.appendChild(el('b', '', z.home)); s.appendChild(hl);
+      k.s.forEach(function (r) {
+        var d = el('div', 'rb-sr');
+        d.appendChild(el('span', 'num rb-sv' + (r.la ? ' lep' : ''), r.a)); d.appendChild(el('small', 'num', r.ra + '.'));
+        d.appendChild(el('span', 'rb-sn', r.n));
+        d.appendChild(el('small', 'num', r.rh + '.')); d.appendChild(el('span', 'num rb-sv' + (r.lh ? ' lep' : ''), r.h));
+        s.appendChild(d);
+      });
+      t.appendChild(s);
+    }
+    (k.p || []).forEach(function (x, i) { if ((k.k === 'brankari' || (k.k === 'strelci' && z.hraci && z.hraci.length)) && i === k.p.length - 1) { t.appendChild(el('p', 'rb-leg', x)); return; } t.appendChild(el('p', 'rb-p', x)); });
+    if (k.k === 'strelci' && z.hraci && z.hraci.length) {
+      var sez = el('div', 'sd-list rb-hr');
+      z.hraci.forEach(function (h, i) { var r = hracR(h, i, null, sez); sez.appendChild(r[0]); sez.appendChild(r[1]); });
+      t.appendChild(sez);
+      var o = el('a', 'odk', 'Všichni střelci dne'); o.href = KOR + 'strelci-dne.html'; o.appendChild(el('span', 'chev')); t.appendChild(o);
+    }
+    if (k.k === 'sance') { var o2 = el('a', 'odk', 'Celá tabulka týmů'); o2.href = KOR + 'statistiky.html'; o2.appendChild(el('span', 'chev')); t.appendChild(o2); }
+    return t;
+  }
+  function zapas(box, z) {
+    var k = box.querySelector('.rb-k'); vycisti(k);
+    z.karty.forEach(function (c) {
+      var d = el('details', 'rb-d'); d.dataset.k = c.k;
+      var s = el('summary'); var tt = el('span', 'rb-t'); tt.appendChild(el('small', '', c.n)); tt.appendChild(el('span', 'rb-h', c.h)); s.appendChild(tt);
+      s.appendChild(el('span', 'rb-plus')); d.appendChild(s);
+      var hot = false;
+      d.addEventListener('toggle', function () { if (d.open && !hot) { d.appendChild(telo(c, z, box)); hot = true; } panel(); });
+      k.appendChild(d);
+    });
+    box.classList.remove('rb-zam'); box.classList.add('rb-ok');
+    var bs = document.getElementById('brS'), cs = document.getElementById('ceS');   // jeden celek: brankáři a Češi jsou teď v rozboru
+    if (bs && z.karty.some(function (c) { return c.k === 'brankari'; })) bs.hidden = true;
+    if (cs && z.karty.some(function (c) { return c.k === 'cesi'; })) cs.hidden = true;
+    panel();
+  }
+  function zatim(box, txt) {
+    var k = box.querySelector('.rb-k'); vycisti(k);
+    var p = el('p', 'rb-p rb-zat', txt); k.appendChild(p);
+    box.classList.remove('rb-zam'); box.classList.add('rb-ok');
+  }
+
+  /* ---------- Střelci dne ---------- */
+  function hokejovyDen() { var d = new Date(Date.now() - 8 * 3600e3); return d.toLocaleDateString('sv-SE', { timeZone: 'Europe/Prague' }); }
+  function cas(iso) { try { return new Date(iso).toLocaleTimeString('cs-CZ', { hour: 'numeric', minute: '2-digit', timeZone: 'Europe/Prague' }); } catch (e) { return ''; } }
+  function strelciDne(box, d) {
+    var zz = (d.zapasy || []).filter(function (z) { return z.hraci && z.hraci.length; });
+    var vsichni = [];
+    zz.forEach(function (z) { z.hraci.forEach(function (h) { vsichni.push({ h: h, z: z }); }); });
+    vsichni.sort(function (a, b) { return b.h.p - a.h.p; });
+    vycisti(box); box.classList.remove('rb-zam'); box.classList.add('rb-ok');
+    var sub = document.getElementById('sdSub');
+    if (!vsichni.length) { box.appendChild(el('p', 'rb-p rb-zat', 'Střelce doplníme, až budou známé sestavy.')); return; }
+    var p = d.den.split('-'); if (sub) sub.textContent = 'Zápasy ' + (+p[2]) + '. ' + (+p[1]) + '. · ' + vsichni.length + ' hráčů podle šance na gól.';
+    // nahoře nejpravděpodobnější střelec dne (jedno velké číslo), pod tím filtr a seznam
+    var top = vsichni[0], hl = el('div', 'sd-top');
+    var tl = el('div', 'sd-tl'); tl.appendChild(el('small', '', 'Nejspíš dnes skóruje')); tl.appendChild(el('b', '', top.h.j)); tl.appendChild(el('span', '', top.z.away + ' – ' + top.z.home + ' · vyplatí se od ' + top.h.od)); hl.appendChild(tl);
+    var tc = el('b', 'num sd-tc', String(pc(top.h.p))); tc.appendChild(el('small', '', '%')); hl.appendChild(tc);
+    box.appendChild(hl);
+    var fl = el('div', 'sd-f'); fl.setAttribute('role', 'group'); fl.setAttribute('aria-label', 'Zápas');
+    var vyber = null;
+    function chip(txt, gid) { var b = el('button', 'sd-c', txt); b.type = 'button'; b.setAttribute('aria-pressed', gid === vyber ? 'true' : 'false');
+      b.addEventListener('click', function () { vyber = gid; fl.querySelectorAll('.sd-c').forEach(function (x) { x.setAttribute('aria-pressed', 'false'); }); b.setAttribute('aria-pressed', 'true'); kresli(); }); return b; }
+    fl.appendChild(chip('Všechny', null));
+    zz.forEach(function (z) { fl.appendChild(chip(z.away + ' – ' + z.home, z.gameId)); });
+    box.appendChild(fl);
+    var sez = el('div', 'sd-list'); box.appendChild(sez);
+    var vic = el('button', 'sd-vic'); vic.type = 'button'; box.appendChild(vic);
+    var kolik = 20;
+    vic.addEventListener('click', function () { kolik = 1e3; kresli(); });
+    box.appendChild(el('p', 'rb-leg', 'Šance, že hráč dá aspoň jeden gól. „Od“ = nejnižší kurz, při kterém se sázka vyplatí. Klepni na hráče.'));
+    function kresli() {
+      vycisti(sez);
+      var r = vsichni.filter(function (x) { return vyber == null || x.z.gameId === vyber; });
+      r.slice(0, vyber == null ? kolik : 1e3).forEach(function (x, i) {
+        var q = hracR(x.h, i, 'proti ' + (x.h.t === x.z.home ? x.z.away : x.z.home) + ' · ' + cas(x.z.start), sez); q[0].dataset.gid = x.z.gameId; sez.appendChild(q[0]); sez.appendChild(q[1]);
+      });
+      var zb = vyber == null ? r.length - kolik : 0;
+      vic.hidden = zb <= 0; vic.textContent = 'Zobrazit dalších ' + zb;
+      panel();
+    }
+    kresli();
+  }
+  function vyberSadu(packs) {
+    var r = (packs || []).filter(function (x) { return /^rozbor-\d{4}-\d{2}-\d{2}$/.test(x.slug); }).sort(function (a, b) { return a.slug < b.slug ? -1 : 1; });
+    var den = hokejovyDen();
+    return r.filter(function (x) { return x.slug.slice(7) >= den; });
+  }
+  function nactiDen(sady, i, box) {
+    if (i >= sady.length) { zatim(box, 'Střelce dne právě počítáme. Zkus to za chvíli.'); return; }
+    api('unlock.php', { slug: sady[i].slug }).then(function (u) {
+      var d = u && u.ok && u.pack && u.pack.content;
+      if (!d || !d.zapasy) { nactiDen(sady, i + 1, box); return; }
+      var ted = new Date().toISOString();
+      var zbyva = d.zapasy.some(function (z) { return z.start > ted; });
+      if (!zbyva && i + 1 < sady.length) { nactiDen(sady, i + 1, box); return; }   // všechny zápasy dne už začaly → další večer
+      strelciDne(box, d);
+    });
+  }
+
+  function start() {
+    var box = document.getElementById('rozbor'), sd = document.getElementById('sdBox');
+    if (!box && !sd) return;
+    api('me.php').then(function (ja) {
+      var prem = !!(ja.ok && (ja.premium || ja.vip));
+      if (!prem) return;   // zámek zůstává (je už ve stránce)
+      if (box) {
+        api('unlock.php', { slug: 'rozbor-' + box.dataset.den }).then(function (u) {
+          var d = u && u.ok && u.pack && u.pack.content;
+          var z = d && (d.zapasy || []).filter(function (x) { return String(x.gameId) === box.dataset.gid; })[0];
+          if (!z || !z.karty || !z.karty.length) { zatim(box, 'Rozbor připravujeme. Objeví se tady, jakmile se nahrají data dne.'); return; }
+          zapas(box, z);
+        });
+      }
+      if (sd) api('packs.php').then(function (p) { nactiDen(vyberSadu(p && p.packs), 0, sd); });
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+})();
