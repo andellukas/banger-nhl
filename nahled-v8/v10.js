@@ -82,7 +82,7 @@
       else if (/Debata/.test(t)) ik = 'deb';
       else if (/Telegram/.test(t)) ik = 'tg';
       else if (/249|Vyzkoušej|Co dostaneš|Celý BANGER/.test(t)) ik = 'prodej';
-      else if (/Výsledk|tipy od|zpětně|nám to jde|Tipy dne|Živé tipy/i.test(t)) ik = 'vysl';
+      else if (/Výsledk|tipy od|zpětně|zpětný|naše tipy|nám to jde|Tipy dne|Živé tipy/i.test(t)) ik = 'vysl';
       else if (/^(Dnes|Zítra|Včera|Další)|noci/.test(t)) ik = 'tipy';
       if (!ik && !s.classList.contains('den')) ik = 'info';   // v10-0.26 (kritik 4. kolo): jeden vzor nadpisu – každá sekce má ikonu, ostatní neutrální
       s.dataset.ik = ik;

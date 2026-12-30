@@ -106,13 +106,14 @@
       if (!bal) {   // debata-v2.2 (kritik-uživatel): zkoušející nesmí vidět zámek – data na večer ještě nejsou
         var c = document.querySelector('section.karta.blok .tip-k .zamek'); c = c && c.closest('section.karta.blok');
         if (c) { while (c.firstChild) c.removeChild(c.firstChild); var tk = el('p', 'tip-k'); tk.appendChild(el('span', '', (H9() ? 'Doporučení · odemčeno ve zkoušce' : 'Doporučení · máš v předplatném'))); c.appendChild(tk);
-          odemkniGoly({}); var h2 = el('h2', '', 'Předběžně: zatím nesázet'); c.appendChild(h2); var pt = el('p', 'txt', 'Výhodnou sázku zatím nevidíme. Konečné doporučení přidáme, až budou jistí brankáři – uvidíš ho tady i v Telegramu.'); c.appendChild(pt);
+          var h2 = el('h2', '', 'Předběžně: zatím nesázet'); c.appendChild(h2); var pt = el('p', 'txt', 'Výhodnou sázku zatím nevidíme. Konečné doporučení přidáme, až budou jistí brankáři – uvidíš ho tady i v Telegramu.'); c.appendChild(pt);
           // debata-v2.2 (kritik-uživatel: ve zkoušce hned něco konkrétního): od jakého kurzu by se sázka vyplatila – z veřejných dat dne
           fetch(location.origin + '/nahled/data/dnes.json', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) {
             var z = ((d && d.zapasy) || []).filter(function (x) { return String(x.gameId) === k.dataset.gid; })[0]; if (!z) return; if (z.tipZamceny) { h2.textContent = 'Tip je připravený'; pt.textContent = 'Doplníme ho sem během několika minut, až se nahrají data dne.'; return; } if (!z.vyplatiOd || !z.favShort) return;
             pt.textContent = 'Výhodnou sázku zatím nevidíme. Sázka na favorita (' + z.favShort + ') by se vyplatila až při kurzu ' + String(z.vyplatiOd).replace('.', ',') + ' a víc. Konečné doporučení přidáme, až budou jistí brankáři.';
           }).catch(function () { }); }
-        var z = k.querySelector('.db-z'); if (z) z.style.display = 'none';
+        odemkniGoly({});   // debata-v2.7 (kritik 30. 12.): střelce přepnout i když je tip na stránce už odemčený
+        k.querySelectorAll('.db-z').forEach(function (z2) { z2.style.setProperty('display', 'none', 'important'); });   // dřív style.display prohrál s !important v CSS
         var vp = k.querySelector('.db-v .db-t p'); if (vp) vp.textContent = 'Celou debatu přidáme, až budou jistí brankáři.';
         return;
       }

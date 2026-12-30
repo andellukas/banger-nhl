@@ -1795,3 +1795,4 @@ html.v9 body main .vr-t > small,html.v9 body main .vr-t > small *{font-size:13px
 .v9.v9 main .karta.gt > .gt-r.gt-ok .gt-j,.v9.v9 main .karta.gt > .gt-r.gt-ok .gt-p{color:var(--t,#f5f6f7)!important;text-shadow:none!important;filter:none!important}
 /* v10-0.62: provozovatel na stránce Kdo za tím stojí */
 .v9 main .odk.v10-prov{cursor:default}.v9 main .odk.v10-prov span{display:flex;flex-direction:column;gap:2px}.v9 main .odk.v10-prov small{font-size:13px;color:var(--m,#9aa3ad);font-weight:400}
+.v9 main .odk.v10-prov span{font-size:16px!important;font-weight:600!important;color:var(--t,#f5f6f7)}
