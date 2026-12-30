@@ -1683,11 +1683,11 @@ html.v9 body main .met-kap p.met-h{font-size:13px!important;font-weight:700!impo
 .v9 main nav.karta.v10-tgk{background:rgb(21,24,28)!important;border-radius:16px!important;display:block}
 /* v10-0.38 (kritik 11. kolo): texty přes celou šířku (žádné úzké max-width), řádky zápasů s časem vždy na stejné linii, Telegram jako samostatný blok */
 .v9 main .karta p,.v9 main .tit p,.v9 main .br-pv p,.v9 main .core-p,.v9 main .v10-dalsihl{max-width:none!important}
-.v9 main a.rz .st{justify-content:flex-start!important;min-height:36px}
+.v9 main a.rz .st{min-height:0}
 .v9 main nav.karta.v10-tgk{margin-top:16px!important}
 .v9 main .karta.nab > .akce,.v9 main .karta.gar-k > .akce{margin-top:0!important}
 .v9 main .karta.nab > p:last-of-type{margin-bottom:16px!important}
-.v9 main .br-pv p,.v9 main .tit p,.v9 main .karta p.txt,.v9 main .karta .leg,.v9 main p.core-p,.v9 main p.nab-p{text-wrap:wrap!important}
+.v9 main .br-pv p,.v9 main .tit p,.v9 main .karta p.txt,.v9 main .karta .leg,.v9 main p.core-p,.v9 main p.nab-p{text-wrap:pretty!important}
 /* v10-0.40 (kritik 12. kolo) */
 .v9 main a.rz .st{justify-content:center!important}
 .v9 main .ra > .v10-odz,.v9 main .ra .v10-odz{font-size:13px!important}
@@ -1695,3 +1695,9 @@ html.v9 body main .met-kap p.met-h{font-size:13px!important;font-weight:700!impo
 .v9 main .karta.nab > p:first-child,.v9 main .karta.nab > p.nab-p{font-size:16px!important}
 .v9 main .sek-h > a{color:var(--m,#9aa3ad)!important}
 .v9 main .sek-h > a .chev{border-color:var(--m,#9aa3ad)!important}
+/* v10-0.42 (kritik 13. kolo) */
+.v9 main p{text-wrap:pretty}
+.v9 main .karta.gt .gt-nad{color:#f5f6f7!important;font-size:16px!important;font-weight:600!important}
+.v9 main .karta.gt:has(.gt-nad:only-of-type){padding-bottom:16px!important}
+.v9 main #ucIn b,.v9 main .uc-k dd,.v9 main .uc-k .uc-v{font-weight:400!important}
+.v9 main .v10-dalsi{color:#c9d1d9!important}

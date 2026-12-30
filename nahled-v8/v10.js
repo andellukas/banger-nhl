@@ -144,6 +144,8 @@
   (function () { var ted = location.pathname.replace(/index\.html$/, ''); document.querySelectorAll('footer.pata nav a[href]').forEach(function (x) { try { var u = new URL(x.getAttribute('href'), location.href); if (u.pathname.replace(/index\.html$/, '') === ted && !u.hash) x.style.display = 'none'; } catch (e) { } }); })();
   // v10-0.40 (kritik 12. kolo): Tip dne na zápase má jeden podtitul – „Silný tip“ jako začátek věty pod nadpisem (nadtitulek se nesmí zkracovat)
   (function () { var d = document.querySelector('.v10-td p.druh'), t = document.querySelector('.v10-td p.txt'); if (d && t && t.textContent.indexOf(d.textContent.trim()) !== 0) { t.textContent = d.textContent.trim() + '. ' + t.textContent; d.style.display = 'none'; } })();
+  // v10-0.42: vysvětlivka „Číslo = šance…“ patří pod první seznam zápasů
+  (function () { var l = document.querySelector('main section .leg'); var k = document.querySelector('main .sek > .karta > a.rz'); if (!l || !k || !/Číslo = šance/.test(l.textContent)) return; var kk = k.closest('.karta'); if (l.previousElementSibling !== kk) kk.insertAdjacentElement('afterend', l); })();
   var hotovo = false;
   function vse() { odemceno(); tipPrvni(); pruhy(); odznaky(); ucet(); ikony(); if (!hotovo) { hotovo = true; jednaPlocha(); } }
   document.addEventListener('DOMContentLoaded', function () { tipPrvni(); pruhy(); odznaky(); ikony(); });
