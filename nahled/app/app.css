@@ -1042,7 +1042,7 @@ html.v9 body .sec > .text p:last-child,html.v9 body .sec > .offer p:last-child{m
 html.v9 body .sec > .offer .pozn.gar{margin-top:4px!important}
 html.v9 #hero button.lock.v10-cta{display:flex!important;align-items:center;justify-content:center;width:100%;min-height:48px;margin-top:16px;border:0!important;border-radius:12px!important;background:#32d17a!important;color:#06120b!important;font-size:16px!important;font-weight:700!important}
 html.v9 #hero .v10-cta-p{margin:12px 0 0;font-size:13px;line-height:1.45;color:var(--m,#9aa3ad)}
-html.v9 .tik li.ok .ik{color:#32d17a!important}html.v9 .tik li.ko .ik{color:#ff6b72!important}
+html.v9 .tik li .ik{color:var(--m,#9aa3ad)!important}
 html.v9 body .bok > section.sec::before,html.v9 body #v-zapasy section.sec.z-vysl::before,html.v9 body #v-zapasy section.sec.z-prodej::before{display:none!important}
 html.v9 body #nabidka.offer{background:#15181c!important;border-radius:16px!important;padding:16px!important}
 html.v9 #hero button.lock.v10-cta{padding:0 16px!important;line-height:1.2!important}
@@ -1077,3 +1077,11 @@ html.v9 body #v-vysledky .skup > .r + .r::before{left:0!important}
 html.v9 body #v-ucet h1.lead-h{display:block!important;margin:0 0 12px!important}
 html.v9 body #v-ucet .wrap{padding-top:0!important}html.v9 body #v-ucet{padding-top:16px!important}
 html.v9 body #loginForm .uc-h br{display:none}
+/* app-v2.43 (kritik aplikace 4. kolo): Včerejší Tip dne a včerejšek v kartě, fajfky favorita neutrální, graf bez přechodu, dny ve Výsledcích o stupeň níž */
+html.v9 body #v-zapasy #vcera a.vt8,html.v9 body #v-zapasy #vcera .vcera.tiket{background:#15181c!important;border-radius:16px!important;padding:12px 16px!important;border:0!important;box-shadow:none!important}
+html.v9 body #v-zapasy #vcera a.vt8{margin-top:24px!important;padding:12px!important;gap:12px!important}
+html.v9 body #v-zapasy #vcera .vc-sec .sec-h[hidden],html.v9 body #v-zapasy #vcera [hidden]{display:none!important}
+html.v9 body #v-vysledky .vys-panel > .sec-h.den h2{font-size:16px!important;font-weight:600!important}
+html.v9 body #v-vysledky .vys-panel > .sec-h{align-items:center!important}
+html.v9 body #v-ucet{padding-top:8px!important}html.v9 body #v-ucet h1.lead-h{margin-bottom:8px!important}html.v9 body #loginForm .uc-p{margin-bottom:12px!important}
+html.v9 body #v-zapasy #vcera a.vt8 *{white-space:nowrap}html.v9 body #v-zapasy #vcera a.vt8{margin-top:12px!important}

@@ -58,6 +58,9 @@
     if (vc && d !== 'vcera') vc.hidden = zitra;
     if (dn) dn.hidden = d === 'vcera' && !!vc;   // Včera: jen jeden seznam – ten s fajfkami a tipem
     if (vc && dn && d === 'vcera' && dn.nextElementSibling !== vc) dn.after(vc);
+    var vt = document.querySelector('#vcera > a.vt8'); if (vc && vt && d !== 'vcera' && vt.nextElementSibling !== vc) vt.after(vc);   // zpět na původní místo
+    if (vc) { var vh = vc.querySelector(':scope > .sec-h'); if (vh) vh.hidden = d === 'vcera';
+      vc.querySelectorAll('a.lnk').forEach(function (a) { if (!/Ukázat včerejšek/.test(a.textContent)) return; var r = a.parentElement; if (!r || r === vc || !vc.contains(r) || r.querySelector('ol')) r = a; r.hidden = d === 'vcera'; }); }
     var lg = document.querySelector('#v-zapasy .legenda');
     if (lg) { if (!lg.dataset.puv) lg.dataset.puv = lg.textContent; lg.hidden = d === 'vcera';
       var tipy = !!document.querySelector('#dny .s-tipem');
