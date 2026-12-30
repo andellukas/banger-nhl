@@ -2231,3 +2231,14 @@ html.v9 body main .jz-hotovo{align-items:flex-start;text-align:left}
 html.v9 body main .jz-hotovo .btn-z{align-self:stretch}
 @media (min-width:720px){html.v9 body main .jz-hotovo .btn-z{align-self:flex-start}}
 /* /jak-sazet-v1.2 */
+/* jtf-v1.3 (kritik 3. kolo): ikona +/− jako čistá 16px značka (2px čáry) na Podrobně i v otázkách; otevřená karta – mezi bloky 24 px, pod podnadpisem 8 px */
+html.v9 body main .jtf-met details.met-kap > summary::after,html.v9 body main .jtf-faq details.ot > summary::after{content:""!important;flex:0 0 16px!important;width:16px!important;height:16px!important;margin-left:auto;font-size:0!important;color:#c9d1d9!important;background:linear-gradient(currentColor,currentColor) center/16px 2px no-repeat,linear-gradient(currentColor,currentColor) center/2px 16px no-repeat!important;transform:none!important}
+html.v9 body main .jtf-met details.met-kap[open] > summary::after,html.v9 body main .jtf-faq details.ot[open] > summary::after{background:linear-gradient(currentColor,currentColor) center/16px 2px no-repeat!important}
+html.v9 body main .jtf-met .met-kap[open] > p,html.v9 body main .jtf-met .met-kap[open] > ul,html.v9 body main .jtf-met .met-kap[open] > .met-cw,html.v9 body main .jtf-met .met-kap[open] .met-cis{margin-top:0!important;margin-bottom:0!important}
+html.v9 body main .jtf-met .met-kap[open] p.met-h{margin:24px 0 8px!important;font-size:16px!important}
+html.v9 body main .jtf-met .met-kap[open] > p.met-j{margin-bottom:0!important}
+html.v9 body main .jtf-met .met-kap[open] .met-d{padding:8px 0!important}
+html.v9 body main .jtf-met .met-kap[open] .met-d:first-child{padding-top:0!important}
+html.v9 body main .jtf-met .met-kap[open] .met-d:last-child{padding-bottom:0!important}
+html.v9 body main .jtf-met .met-kap > button.jtf-sbal{margin-top:24px!important}
+/* /jtf-v1.3 */
