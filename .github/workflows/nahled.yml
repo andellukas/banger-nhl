@@ -71,6 +71,7 @@ jobs:
           python3 interni/server/tools/upload.py file dnes "$S/web/data/dnes.json" web-gen
           for f in "$S"/baliky/goly-*.json; do [ -f "$f" ] || continue; n=$(basename "$f" .json); python3 interni/server/tools/upload.py pack "$n" "$f" goals-v1+scorers-v1.1; done
           [ -f "$S/baliky/staty.json" ] && python3 interni/server/tools/upload.py pack staty "$S/baliky/staty.json" staty-v1.0 || true   # staty-v1.0 (30. 12.): pokročilé statistiky jen pro předplatitele
+          for f in "$S"/baliky/rozbor-*.json; do [ -f "$f" ] || continue; n=$(basename "$f" .json); python3 interni/server/tools/upload.py pack "$n" "$f" rozbor-v1.0; done   # rozbor-v1.0 (30. 12.): Rozbor zápasu ve větách a Střelci dne jen pro předplatitele
       - name: Nahrát, jen když se něco změnilo
         id: nahrat
         if: steps.klic.outputs.ok == '1'
