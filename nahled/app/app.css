@@ -1124,3 +1124,4 @@ html.v9 body #v-vysledky section.gar-s .v10-gtxt span{font-size:13px;line-height
 html.v9 #hero button.lock.v10-sek{display:flex!important;align-items:center;justify-content:space-between;width:100%;min-height:48px;margin-top:12px;padding:0 16px!important;border:0!important;border-radius:12px!important;background:rgba(255,255,255,.08)!important;color:#f5f6f7!important;font-size:16px!important;font-weight:600!important}
 html.v9 #hero button.lock.v10-sek .go{color:#32d17a!important}
 html.v9 body #v-ucet .tile,html.v9 body #v-ucet #vipBlok,html.v9 body #v-ucet .gar-box{padding:16px!important}
+html.v9 body #vys-goly a.r .v b.num.ok{color:#32d17a!important}html.v9 body #vys-goly a.r .v b.num.ko{color:#ff6b72!important}html.v9 body #vys-goly a.r .v small.vv{color:var(--m,#9aa3ad)!important}
