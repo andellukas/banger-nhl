@@ -15,7 +15,7 @@ GOLY = "goals_v1"                 # model gólů, který tipuje naživo
 PRAH = 0.05                       # tip jen při rozdílu aspoň 5 %
 # cisla_testu-v1.2 / obdobi-v1.0 (Lukáš 30. 12. 17:30: „od 2019 působí staře“): od které sezóny (rok začátku) ukazujeme zpětný výpočet.
 # Vybráno z dat backtest-v2.16 (obdobi): vítěz je v plusu jen od 2019 (od 2020 a později ≤ 0 Kč), góly mají nejlepší a nejnovější období od 2023/24.
-OD_VITEZ = 2021   # Lukáš 30. 12. 18:30: „posuň to na rok 2021“
+OD_VITEZ = 2019   # Lukáš 30. 12. 19:23: vítěz zase od 2019 (+2 728 Kč), na Výsledcích schovaný pod rozkliknutím
 OD_GOLY = 2023
 
 
