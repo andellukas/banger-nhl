@@ -1778,3 +1778,5 @@ html.v9 body main section[class] .karta[class] .kr-n.num{box-shadow:none!importa
 /* v10-0.55 (kritik 22. kolo) – Češi: jméno výrazně, detail menší */
 html.v9 body main .vr-t > span:first-child{font-size:16px!important;font-weight:600!important;color:#f5f6f7!important}
 html.v9 body main .vr-t > small,html.v9 body main .vr-t > small *{font-size:13px!important}
+/* v10-0.56 (kritik 23. kolo: 12 ze 14 obrazovek 10/10) – přepínač: segmenty podle délky slova, stejný vnitřní okraj */
+.v9 main .seg button{flex:1 1 auto!important;padding-left:12px!important;padding-right:12px!important}
