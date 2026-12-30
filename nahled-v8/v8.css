@@ -1796,3 +1796,16 @@ html.v9 body main .vr-t > small,html.v9 body main .vr-t > small *{font-size:13px
 /* v10-0.62: provozovatel na stránce Kdo za tím stojí */
 .v9 main .odk.v10-prov{cursor:default}.v9 main .odk.v10-prov span{display:flex;flex-direction:column;gap:2px}.v9 main .odk.v10-prov small{font-size:13px;color:var(--m,#9aa3ad);font-weight:400}
 .v9 main .odk.v10-prov span{font-size:16px!important;font-weight:600!important;color:var(--t,#f5f6f7)}
+/* v10-0.64 klub-v1.0: Klub (telegram.html) podle stavu, řádek Telegram pod Tipem dne s podtitulkem, přivítání po registraci */
+.v9 main .v10-klub .v10-klub-akce{display:flex;flex-direction:column;gap:8px;padding-top:16px}
+.v9 main .v10-klub .v10-klub-akce .btn-s{display:flex;align-items:center;justify-content:center;min-height:48px}
+.v9 main .v10-tgk a.odk{min-height:64px}
+.v9 main .v10-tgk .v10-tgk-t{display:flex;flex-direction:column;gap:2px;min-width:0}
+.v9 main .v10-tgk .v10-tgk-t b{font-size:16px;font-weight:600}
+.v9 main .v10-tgk .v10-tgk-t small{font-size:13px;color:var(--m,#9aa3ad);font-weight:400;text-wrap:pretty}
+.v9 main .v10-tgk .v10-vitej{margin:0;padding:16px 0 12px;font-size:13px;line-height:1.45;color:var(--m,#9aa3ad);border-bottom:1px solid var(--ln,rgba(255,255,255,.08))}
+.v9 main .v10-tgk .v10-vitej b{color:#32d17a;font-weight:600}
+/* v10-0.64 (Lukáš 30. 12. 12:00: proužek bílá-červená-modrá vypadal jako ruská vlajka): místo proužku malá správná česká vlajka u „Čech dne“ */
+.v9 main .karta.tip.hk-cz::before{display:none!important;content:none!important}
+.v9 main .karta.tip.hk-cz > .tip-k > span:first-child{display:inline-flex;align-items:center;gap:8px}
+.v9 main .karta.tip.hk-cz > .tip-k > span:first-child::before{content:"";flex:none;width:21px;height:14px;border-radius:2px;box-shadow:0 0 0 1px rgba(255,255,255,.18);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 900 600'%3E%3Cpath fill='%23fff' d='M0 0h900v300H0z'/%3E%3Cpath fill='%23d7141a' d='M0 300h900v300H0z'/%3E%3Cpath fill='%2311457e' d='M0 0l450 300L0 600z'/%3E%3C/svg%3E") center/cover no-repeat}

@@ -1,0 +1,84 @@
+// klub-v1.0 (Lukáš 30. 12. 11:50: „klub, který je lákadlo, nikde nevidím… potřebuje to být propojené a dávat smysl jako celek“)
+// Jedno pravidlo: Tipy = dnešek, Klub = lidi (stránka telegram.html), Bankroll = nástroj, Účet = já a moje předplatné.
+// Podle stavu (bez účtu / zkouška nebo předplatné bez Telegramu / připojený Telegram) upraví:
+//  - stránku telegram.html (prodej → „Připoj Telegram“ → „Otevřít kanál / Otevřít klub“ + soutěž),
+//  - menu (zkoušející a předplatitel má „Klub“ místo „Brankáři“),
+//  - řádek pod Tipem dne na úvodu (Připojit Telegram → Klub a soutěž) a přivítání po registraci (?vitej=1).
+(function () {
+  var S = String.fromCharCode(47), KOR = location.origin + S, K = 'banger_tg', H = document.documentElement;
+  function api(c, telo) {
+    var o = telo === undefined ? { credentials: 'same-origin' } : { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(telo) };
+    return fetch(KOR + 'api' + S + c, o).then(function (r) { return r.json().catch(function () { return {}; }); }).catch(function () { return {}; });
+  }
+  function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }
+  function stav() {
+    try { var c = JSON.parse(sessionStorage.getItem(K) || 'null'); if (c && Date.now() - c.t < 3e5 && !/vitej=1/.test(location.search)) return Promise.resolve(c); } catch (e) { }
+    return api('me.php').then(function (me) {
+      var s = { t: Date.now(), prem: !!(me && me.email && (me.premium || me.vip)), tg: !!(me && me.telegram), conn: !!(me && me.vip_telegram), url: '', klub: '' };
+      if (!s.prem || !s.tg || !s.conn) return s;
+      return api('vip-pozvanka.php', {}).then(function (r) { s.url = (r && r.url) || ''; s.klub = (r && r.klub_url) || ''; return s; });
+    }).then(function (s) { try { sessionStorage.setItem(K, JSON.stringify(s)); } catch (e) { } return s; });
+  }
+  function pripojit(btn) {
+    var puv = btn.textContent; btn.textContent = 'Chvíli…';
+    api('vip-pozvanka.php', {}).then(function (r) { if (r && r.url) { try { sessionStorage.removeItem(K); } catch (e) { } location.href = r.url; } else btn.textContent = 'Telegram teď neodpovídá, zkus to za minutu'; setTimeout(function () { if (btn.textContent !== puv && !(r && r.url)) btn.textContent = puv; }, 4000); });
+  }
+  var SOUTEZ = 'V klubu tipuješ příkazem /tip TÝM, pořadí ukáže /tabulka. Kdo za měsíc odehraje aspoň 10 tipů a porazí roboty, má měsíc předplatného zdarma.';
+
+  function menu(s) {   // zkoušející a předplatitel: Klub místo Brankářů (brankáři jsou u každého zápasu)
+    if (!s.prem) return;
+    document.querySelectorAll('.hl nav.zal a').forEach(function (a) {
+      if (!/kdo-chyta-dnes\.html/.test(a.getAttribute('href') || '')) return;
+      a.setAttribute('href', (a.getAttribute('href') || '').replace('kdo-chyta-dnes.html', 'telegram.html')); a.textContent = 'Klub';
+      if (/telegram\.html$/.test(location.pathname)) a.setAttribute('aria-current', 'page'); else if (/kdo-chyta-dnes/.test(location.pathname)) a.removeAttribute('aria-current');
+    });
+  }
+
+  function stranka(s) {   // telegram.html = domov klubu
+    if (!/telegram\.html$/.test(location.pathname) || !s.prem) return;
+    var main = document.querySelector('main'); if (!main || main.querySelector('.v10-klub')) return;
+    var h1 = main.querySelector('.tit h1'), pp = main.querySelector('.tit p');
+    if (h1) h1.textContent = 'Klub a Telegram'; if (pp) pp.textContent = s.conn ? 'Tipy do mobilu a debata s ostatními.' : 'Máš v předplatném. Stačí se připojit.';
+    var k = el('section', 'karta tip hk v10-klub');
+    var kk = el('p', 'tip-k'); kk.appendChild(el('span', '', s.conn ? 'Připojeno' : 'V předplatném i ve zkoušce')); k.appendChild(kk);
+    k.appendChild(el('h2', '', s.conn ? 'Kanál s tipy a klub' : 'Připoj si Telegram'));
+    k.appendChild(el('p', 'hk-p', s.conn ? 'Tip přijde do mobilu, jakmile jsou jistí brankáři. V klubu ho probereš s ostatními a s Petrem.' : 'Robot tě pustí do kanálu s tipy i do klubu. Jedno klepnutí.'));
+    var ak = el('div', 'akce v10-klub-akce');
+    if (s.conn) {
+      var a1 = el('a', 'btn-z', 'Otevřít kanál s tipy'); a1.href = s.url || '#'; if (!s.url) a1.addEventListener('click', function (e) { e.preventDefault(); pripojit(a1); }); ak.appendChild(a1);
+      if (s.klub) { var a2 = el('a', 'btn-s', 'Otevřít klub'); a2.href = s.klub; ak.appendChild(a2); }
+    } else if (s.tg) {
+      var b = el('button', 'btn-z', 'Připojit Telegram'); b.type = 'button'; b.addEventListener('click', function () { pripojit(b); }); ak.appendChild(b);
+    } else ak.appendChild(el('p', 'cena', 'Telegram právě zapínáme. Dáme ti vědět.'));
+    k.appendChild(ak);
+    var tit = main.querySelector('.tit'); (tit || main.firstElementChild).insertAdjacentElement('afterend', k);
+    var soutez = el('section', 'sek z-prodej v10-soutez'); soutez.dataset.ik = 'prodej';
+    var sh = el('div', 'sek-h'); sh.appendChild(el('h2', '', 'Soutěž měsíce')); sh.appendChild(el('span', '', 'o měsíc zdarma')); soutez.appendChild(sh);
+    var sk = el('div', 'karta blok-s'); sk.appendChild(el('p', 'txt', SOUTEZ)); soutez.appendChild(sk);
+    k.insertAdjacentElement('afterend', soutez);
+    // prodejní části pro toho, kdo už má, pryč
+    main.querySelectorAll('.vipz, .tg-kroky').forEach(function (x) { x.style.setProperty('display', 'none', 'important'); });
+    main.querySelectorAll('section.sek').forEach(function (x) { var h = x.querySelector('.sek-h h2'); if (h && /Proč nám věřit/.test(h.textContent)) x.style.setProperty('display', 'none', 'important'); });
+    main.querySelectorAll('details.ot').forEach(function (d) { if (/Platí se za Telegram|Je to jistá výhra/.test(d.textContent)) d.style.setProperty('display', 'none', 'important'); });
+  }
+
+  function uvod(s) {   // řádek pod Tipem dne podle stavu + přivítání po registraci
+    if (!s.prem) return;
+    var nv = document.querySelector('.v10-tgk'); if (!nv) return;
+    var a = nv.querySelector('a.odk'); if (!a) return;
+    a.setAttribute('href', KOR + 'telegram.html');
+    while (a.firstChild) a.removeChild(a.firstChild);
+    var t = el('span', 'v10-tgk-t'); t.appendChild(el('b', '', s.conn ? 'Klub a soutěž měsíce' : 'Připojit Telegram a klub'));
+    t.appendChild(el('small', '', s.conn ? 'Tipuj s ostatními proti robotům o měsíc zdarma' : 'Tipy do mobilu, debata s Petrem, soutěž o měsíc zdarma')); a.appendChild(t);
+    a.appendChild(el('span', 'chev'));
+    if (/vitej=1/.test(location.search) && !nv.querySelector('.v10-vitej')) {
+      var v = el('p', 'v10-vitej'); v.appendChild(el('b', '', 'Vítej! 3 dny máš všechno.')); v.appendChild(document.createTextNode(' Začni Telegramem a klubem, ať ti tipy chodí samy.'));
+      nv.insertBefore(v, nv.firstChild);
+    }
+  }
+
+  function vse() { stav().then(function (s) { menu(s); stranka(s); uvod(s); }); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', vse); else vse();
+  addEventListener('load', function () { setTimeout(function () { stav().then(function (s) { menu(s); uvod(s); }); }, 150); });   // plocha2 kreslí řádek Telegram až po načtení
+  addEventListener('banger:ja', function () { try { sessionStorage.removeItem(K); } catch (e) { } vse(); });
+})();
