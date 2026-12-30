@@ -1,6 +1,6 @@
 {
  "model": "CORE 4.3 SE v2.5",
- "vytvoreno": "2026-12-30T00:56:25Z",
+ "vytvoreno": "2026-12-30T01:00:34Z",
  "tipDne": 2026020636,
  "tipyZamcene": false,
  "tipuDnes": 1,
@@ -523,7 +523,7 @@
    "awayName": "San Jose Sharks",
    "slug": "2026-12-29-san-jose-calgary",
    "hasGoals": true,
-   "cas": "v noci 2:00",
+   "cas": "Hraje se",
    "kdy": "v noci na středu 2:00",
    "fav": "CGY",
    "favShort": "Calgary",
@@ -587,9 +587,9 @@
    },
    "gkAlt": {},
    "gkNepotvrzen": [],
-   "verdikt": null,
-   "rozborZamceny": true,
-   "tipDrive": null
+   "verdikt": "Bez sázky na vítěze. Výhoda proti sázkovkám nestačí.",
+   "rozborZamceny": false,
+   "tipDrive": "SJS"
   },
   {
    "gameId": 2026020631,
@@ -623,7 +623,7 @@
    "awayName": "Vegas Golden Knights",
    "slug": "2026-12-29-vegas-chicago",
    "hasGoals": true,
-   "cas": "v noci 2:00",
+   "cas": "Hraje se",
    "kdy": "v noci na středu 2:00",
    "fav": "VGK",
    "favShort": "Vegas",
@@ -687,8 +687,8 @@
    },
    "gkAlt": {},
    "gkNepotvrzen": [],
-   "verdikt": null,
-   "rozborZamceny": true,
+   "verdikt": "Bez sázky na vítěze. Výhoda proti sázkovkám nestačí.",
+   "rozborZamceny": false,
    "tipDrive": null
   },
   {

@@ -1655,3 +1655,12 @@ html.v9 body main section .sek-h > span:not(.tg-ja),html.v9 body main section[cl
 .v9 main .v10-osoba .karta.tip h2{font-size:28px!important}
 .v9 main .v10-dalsihl{margin:8px 16px 12px!important}
 .v9 main .karta.plan,.v9 main .karta.gar-k,.v9 main .karta.nab{padding-top:16px!important}.v9 main .karta.plan > :first-child,.v9 main .karta.gar-k > :first-child,.v9 main .karta.nab > :first-child{margin-top:0!important}
+/* v10-0.34 (kritik 9. kolo): jeden vzhled číslovaných kroků – šedý kroužek 32 px */
+html.v9 body main .kr-n,html.v9 body main .br-pv > b.num,html.v9 body main .met-n{width:32px!important;height:32px!important;flex:0 0 32px!important;border-radius:50%!important;background:rgba(255,255,255,.06)!important;border:1px solid rgba(255,255,255,.1)!important;color:#c9d1d9!important;box-sizing:border-box}
+html.v9 body main .kr-n:not(:empty),html.v9 body main .br-pv > b.num,html.v9 body main .met-n{font-size:13px!important}
+html.v9 body main .kr-n::before{color:#c9d1d9!important}
+/* řádek čísel v CORE kartě začíná na hraně textu */
+.v9 main .core-s > div:first-child{padding-left:0!important}
+.v9 main .zisk-t + p.txt{margin-top:8px!important}
+html.v9 body main section[class] .karta[class] .kr-n.num{background:rgba(255,255,255,.06)!important;border-color:rgba(255,255,255,.1)!important;color:#c9d1d9!important}
+html.v9 body main .tg-kroky .kr-n,html.v9 body main section[class] .tg-kroky .kr-n.num{font-size:0!important}
