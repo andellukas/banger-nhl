@@ -2242,3 +2242,13 @@ html.v9 body main .jtf-met .met-kap[open] .met-d:first-child{padding-top:0!impor
 html.v9 body main .jtf-met .met-kap[open] .met-d:last-child{padding-bottom:0!important}
 html.v9 body main .jtf-met .met-kap > button.jtf-sbal{margin-top:24px!important}
 /* /jtf-v1.3 */
+/* klub-novacek-v1.0 (Lukáš 30. 12. 20:37 „jak se tipuje, musí pochopit i nováček“): Soutěž měsíce v krocích + ukázka zprávy v klubu */
+.v10-soutez .soutez-ukazka{margin-top:8px}
+.v10-soutez .soutez-ukazka .tip-k{margin:0}
+.v10-soutez .vipz-chat{margin-top:8px}
+.v10-soutez .vipz-ty{align-self:flex-end;max-width:200px;border-radius:16px 16px 4px 16px;background:var(--k3,var(--k2))}
+.v10-soutez .vipz-b small{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:2px}
+.v10-soutez .soutez-ukazka .vipz-b small b{font-size:13px;line-height:18px;font-weight:700;color:#32d17a}
+.v10-soutez .soutez-ukazka .vipz-ty small b{color:var(--s)}
+.v10-soutez .vipz-b small i{font-style:normal;font-size:13px;color:var(--m)}
+.v10-soutez .vipz-ty{background:rgba(50,209,122,.12)}

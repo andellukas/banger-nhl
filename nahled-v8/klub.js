@@ -23,7 +23,7 @@
     var puv = btn.textContent; btn.textContent = 'Chvíli…';
     api('vip-pozvanka.php', {}).then(function (r) { var cil = r && (r.propojit_url || r.url); if (cil) { try { sessionStorage.removeItem(K); sessionStorage.setItem('banger_tg_cekam', '1'); } catch (e) { } location.href = cil; } else btn.textContent = 'Telegram teď neodpovídá, zkus to za minutu'; setTimeout(function () { if (btn.textContent !== puv && !(r && (r.url || r.propojit_url))) btn.textContent = puv; }, 4000); });
   }
-  var SOUTEZ = 'V klubu tipuješ příkazem /tip TÝM, pořadí ukáže /tabulka. Kdo za měsíc odehraje aspoň 10 tipů a porazí roboty, má měsíc předplatného zdarma.';
+  var SOUTEZ = 'V klubu napíšeš jen tým, který podle tebe vyhraje, třeba Boston. Robot tip zapíše a ráno vyhodnotí. Kdo za měsíc tipne aspoň 10× a trefí víc než naši roboti, má měsíc předplatného zdarma.';   // klub-novacek-v1.0: bez lomítek
 
   function menu(s) {   // zkoušející a předplatitel: Klub místo Brankářů (brankáři jsou u každého zápasu)
     if (!s.prem) return;
