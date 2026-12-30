@@ -52,7 +52,19 @@
       }
     });
   }
-  function vse() { ikony(document); odznaky(document); hero(); vysledky(); }
+  function den() {   // app-v2.41 (kritik aplikace 2. kolo): Včera bez zdvojeného seznamu, vysvětlivka jen kde platí, nabídka bez zdvojeného „bez karty“
+    var sel = document.querySelector('#prepinac [aria-selected="true"]'), d = sel ? sel.dataset.den : '';
+    var vc = document.querySelector('#v-zapasy section.vc-sec'), dn = document.getElementById('dny');
+    if (dn) dn.hidden = d === 'vcera' && !!vc;   // Včera: jen jeden seznam – ten s fajfkami a tipem
+    if (vc && dn && d === 'vcera' && dn.nextElementSibling !== vc) dn.after(vc);
+    var lg = document.querySelector('#v-zapasy .legenda');
+    if (lg) { if (!lg.dataset.puv) lg.dataset.puv = lg.textContent; lg.hidden = d === 'vcera';
+      var zit = sel && /Zítra/.test(sel.textContent) && !document.querySelector('#dny .s-tipem');
+      var t = zit ? 'Číslo = šance na výhru · tipy zveřejníme v den zápasu' : lg.dataset.puv; if (lg.textContent !== t) lg.textContent = t; }
+    var hp = document.getElementById('hlavniPozn'); if (hp) hp.hidden = /bez karty/i.test(hp.textContent) && !!document.querySelector('#nabidka .pozn.gar');
+    var vw = document.querySelector('#v-vysledky .vys-web'); if (vw) vw.classList.add('v10-vw');
+  }
+  function vse() { ikony(document); odznaky(document); hero(); vysledky(); den(); }
   var t = 0; new MutationObserver(function () { clearTimeout(t); t = setTimeout(vse, 30); }).observe(document.documentElement, { childList: true, subtree: true });
   document.addEventListener('DOMContentLoaded', vse); vse();
 })();

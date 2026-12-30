@@ -359,7 +359,7 @@ function kresli() {
     b.setAttribute('aria-selected', String(k === st.den));
     const n = naDen(k).length;
     b.append(t); b.appendChild(el('small', '', n ? `${n} ${n === 1 ? 'zápas' : n < 5 ? 'zápasy' : 'zápasů'}` : 'bez zápasů'));
-    b.addEventListener('click', () => { st.den = k; st.zvyrazni = null; kresli(); requestAnimationFrame(() => { const p = $('#prepinac'); if (p && p.getBoundingClientRect().top > 120) p.scrollIntoView({ block: 'start', behavior: 'smooth' }); }); });   // app-v2.40 (kritik aplikace): po přepnutí dne je změna vidět hned
+    b.addEventListener('click', () => { st.den = k; st.zvyrazni = null; kresli(); requestAnimationFrame(() => { const p = $('#prepinac'), h = $('.hdr'); if (p && p.getBoundingClientRect().top > 160) scrollBy({ top: p.getBoundingClientRect().top - (h ? h.getBoundingClientRect().height : 0) - 8, behavior: 'smooth' }); }); });   // app-v2.40 (kritik aplikace): po přepnutí dne je změna vidět hned
     pr.appendChild(b);
   }
   const db = $('#dny'); db.textContent = '';

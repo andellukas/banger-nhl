@@ -1053,3 +1053,15 @@ html.v9 body #v-vysledky .v10-starsi{display:block;width:100%;min-height:48px;ma
 html.v9 body #v-vysledky .v10-skryto[hidden]{display:none!important}
 html.v9 body #v-vysledky #vys-obsah section.gar-s{background:none!important}html.v9 body #v-vysledky #vys-obsah section.gar-s::before{display:none!important}
 html.v9 #hero button.lock.v10-cta{margin-top:12px!important}html.v9 #hero .v10-cta-p{margin-top:8px!important}
+/* app-v2.41 (kritik aplikace 2. kolo): stupnice písma 28/20, mezery mezi sekcemi 32, přepínač dne zůstává vidět, bez hover na dotyku */
+html.v9 body main[id] h1.lead-h.lead-h,html.v9 body #v-zapasy #nadpis.lead-h,html.v9 body #v-vysledky h1.lead-h.lead-h{font-size:28px!important;line-height:1.15!important}
+html.v9 body main[id] .sec > .sec-h h2,html.v9 body main[id] .vys-panel > .sec-h h2{font-size:20px!important;line-height:1.25!important}
+html.v9 body #v-zapasy .bok > section.sec,html.v9 body #v-zapasy .hl-sl > section.sec.vc-sec{margin-top:32px!important}
+html.v9 body #prepinac.dny-prepinac{position:sticky;top:var(--hdr-h,64px);z-index:5}
+html.v9 body #v-zapasy .vcera.tiket ol > li::after,html.v9 body #v-zapasy .vcera.tiket ol > li::before{left:0!important}
+html.v9 body #prihlaseni .pozn + .pozn,html.v9 body #v-ucet .tile p + p{margin-top:0!important}
+html.v9 body #nabidka .pozn.gar{margin-top:4px!important}
+html.v9 body #v-vysledky .vys-web.v10-vw{background:#15181c!important;border-radius:16px!important;padding:0 16px!important;margin-top:16px!important;border:0!important;min-height:56px}
+@media (hover:none){html.v9 body #v-vysledky a:hover,html.v9 body #v-vysledky a:hover *{color:inherit!important}}
+html.v9 body #dny[hidden]{display:none!important}
+html.v9 body #loginForm .uc-p{margin-bottom:16px!important;text-wrap:pretty}
