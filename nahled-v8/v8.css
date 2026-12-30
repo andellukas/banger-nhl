@@ -1701,3 +1701,9 @@ html.v9 body main .met-kap p.met-h{font-size:13px!important;font-weight:700!impo
 .v9 main .karta.gt:has(.gt-nad:only-of-type){padding-bottom:16px!important}
 .v9 main #ucIn b,.v9 main .uc-k dd,.v9 main .uc-k .uc-v{font-weight:400!important}
 .v9 main .v10-dalsi{color:#c9d1d9!important}
+/* v10-0.43 (kritik 13. kolo): jeden vzor řádku s výzvou k odemčení – bílý text vlevo, šedý doplněk vpravo, šedá šipka */
+.v9 main a.db-z{color:#f5f6f7!important;font-weight:600}
+.v9 main a.db-z .db-zt{color:#f5f6f7!important;font-size:16px!important}
+.v9 main a.db-z .db-go{color:var(--m,#9aa3ad)!important;font-weight:400!important;font-size:13px!important;margin-left:auto}
+.v9 main a.db-z::after{content:"";flex:0 0 auto;width:7px;height:7px;margin-left:10px;border-right:2px solid var(--m,#9aa3ad);border-top:2px solid var(--m,#9aa3ad);transform:rotate(45deg)}
+.v9 main a.db-z .zamek{color:var(--m,#9aa3ad)}
