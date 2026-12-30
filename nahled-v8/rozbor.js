@@ -1,4 +1,6 @@
-/* rozbor-v1.1 (kritik 30. 12.): jedno zaokrouhlení, šedé pruhy (zelené jen TOP 3), „v noci 1:30“, vysvětlivky místo odborných slov.
+/* rozbor-v1.2 (kritik 2. kolo): bez pruhů pod řádky (zelené % jen TOP 3), vybraný hráč bíle, lepší hodnota tučně bíle, Šance a obrana 3 řádky s pořadím pod číslem,
+   klíčové číslo vpravo u zavřené karty, Střelci dne nahoře shrnutí večera (neopakuje 1. řádek).
+   rozbor-v1.1 (kritik 30. 12.): jedno zaokrouhlení, šedé pruhy (zelené jen TOP 3), „v noci 1:30“, vysvětlivky místo odborných slov.
    rozbor-v1.0 (Lukáš 30. 12. 2026 19:56): Rozbor zápasu ve větách (stránka zápasu, #rozbor) a Střelci dne (strelci-dne.html, #sdBox).
    Jen pro předplatitele a zkoušející. Věty a čísla nejsou ve stránce – přijdou ze serveru jako placená sada „rozbor-RRRR-MM-DD“
    (api/unlock.php, předplatné zdarma). Bez předplatného zůstane rozmazaná ukázka se zámkem a jedním tlačítkem.
@@ -23,7 +25,6 @@
     b.appendChild(j);
     var p = el('span', 'sd-p'); var pb = el('b', 'num', String(pc(h.p))); pb.appendChild(el('small', '', '%')); p.appendChild(pb);
     p.appendChild(el('small', 'num', 'od ' + h.od)); b.appendChild(p);
-    var bar = el('i', 'sd-bar'); bar.style.width = Math.min(100, pc(h.p) * 2) + '%'; bar.setAttribute('aria-hidden', 'true'); b.appendChild(bar);
     var v = el('p', 'sd-v', h.v); v.hidden = true;
     b.addEventListener('click', function () {
       var on = v.hidden;
@@ -39,7 +40,7 @@
     var t = el('div', 'rb-b');
     if (k.k === 'goly' && k.c) {   // velké číslo nahoře, pod ním oba týmy
       var c = el('div', 'rb-g');
-      var g1 = el('div', 'rb-g1'); g1.appendChild(el('b', 'num', k.c.xg)); g1.appendChild(el('small', '', 'gólů čekáme')); c.appendChild(g1);
+      var g1 = el('div', 'rb-g1'); g1.appendChild(el('small', '', 'Čekáme v zápase')); var gb = el('b', 'num', k.c.xg); gb.appendChild(el('span', 'rb-gj', ' gólu')); g1.appendChild(gb); c.appendChild(g1);
       [[z.away, k.c.a], [z.home, k.c.h]].forEach(function (x) { var d = el('div', 'rb-g2'); d.appendChild(el('small', '', x[0])); d.appendChild(el('b', 'num', x[1])); c.appendChild(d); });
       t.appendChild(c);
     }
@@ -53,12 +54,12 @@
       t.appendChild(l);
     }
     if (k.k === 'sance' && k.s) {
-      var s = el('div', 'rb-s'); var hl = el('div', 'rb-sh'); hl.appendChild(el('b', '', z.away)); hl.appendChild(el('span', '', 'pořadí v NHL')); hl.appendChild(el('b', '', z.home)); s.appendChild(hl);
+      var s = el('div', 'rb-s'); var hl = el('div', 'rb-sh'); hl.appendChild(el('b', '', z.away)); hl.appendChild(el('span', '', '')); hl.appendChild(el('b', '', z.home)); s.appendChild(hl);
       k.s.forEach(function (r) {
         var d = el('div', 'rb-sr');
-        d.appendChild(el('span', 'num rb-sv' + (r.la ? ' lep' : ''), r.a)); d.appendChild(el('small', 'num', r.ra + '.'));
+        var va = el('span', 'rb-sv' + (r.la ? ' lep' : '')); va.appendChild(el('b', 'num', r.a)); va.appendChild(el('small', 'num', r.ra + '.\u00a0v\u00a0NHL')); d.appendChild(va);
         d.appendChild(el('span', 'rb-sn', r.n));
-        d.appendChild(el('small', 'num', r.rh + '.')); d.appendChild(el('span', 'num rb-sv' + (r.lh ? ' lep' : ''), r.h));
+        var vh = el('span', 'rb-sv' + (r.lh ? ' lep' : '')); vh.appendChild(el('b', 'num', r.h)); vh.appendChild(el('small', 'num', r.rh + '.\u00a0v\u00a0NHL')); d.appendChild(vh);
         s.appendChild(d);
       });
       t.appendChild(s);
@@ -78,6 +79,7 @@
     z.karty.forEach(function (c) {
       var d = el('details', 'rb-d'); d.dataset.k = c.k;
       var s = el('summary'); var tt = el('span', 'rb-t'); tt.appendChild(el('small', '', c.n)); tt.appendChild(el('span', 'rb-h', c.h)); s.appendChild(tt);
+      var kc = c.kc || (typeof c.c === 'string' ? c.c : null); if (kc) s.appendChild(el('b', 'num rb-c' + (c.k === 'strelci' ? ' sx' : ''), kc));
       s.appendChild(el('span', 'rb-plus')); d.appendChild(s);
       var hot = false;
       d.addEventListener('toggle', function () { if (d.open && !hot) { d.appendChild(telo(c, z, box)); hot = true; } panel(); });
@@ -109,8 +111,10 @@
     var p = d.den.split('-'); if (sub) sub.textContent = 'Zápasy ' + (+p[2]) + '. ' + (+p[1]) + '. · ' + vsichni.length + ' hráčů podle šance na gól.';
     // nahoře nejpravděpodobnější střelec dne (jedno velké číslo), pod tím filtr a seznam
     var top = vsichni[0], hl = el('div', 'sd-top');
-    var tl = el('div', 'sd-tl'); tl.appendChild(el('small', '', 'Nejspíš dnes skóruje')); tl.appendChild(el('b', '', top.h.j)); tl.appendChild(el('span', '', top.z.away + ' – ' + top.z.home + ' · vyplatí se od ' + top.h.od)); hl.appendChild(tl);
-    var tc = el('b', 'num sd-tc', String(pc(top.h.p))); tc.appendChild(el('small', '', '%')); hl.appendChild(tc);
+    var hr = 35, nad = vsichni.filter(function (x) { return pc(x.h.p) >= hr; }).length; if (!nad) { hr = 30; nad = vsichni.filter(function (x) { return pc(x.h.p) >= hr; }).length; }
+    var tc = el('b', 'num sd-tc', String(nad)); hl.appendChild(tc);
+    var tl = el('div', 'sd-tl'); tl.appendChild(el('b', '', (nad === 1 ? 'hráč má' : nad < 5 ? 'hráči mají' : 'hráčů má') + ' šanci na gól ' + hr + '\u00a0% a víc'));
+    tl.appendChild(el('span', '', 'Nejvyšší šanci večera má ' + top.h.j + ' (' + pc(top.h.p) + '\u00a0%, ' + top.z.away + ' – ' + top.z.home + ').')); hl.appendChild(tl);
     box.appendChild(hl);
     var fl = el('div', 'sd-f'); fl.setAttribute('role', 'group'); fl.setAttribute('aria-label', 'Zápas');
     var vyber = null;
@@ -123,7 +127,7 @@
     var vic = el('button', 'sd-vic'); vic.type = 'button'; box.appendChild(vic);
     var kolik = 20;
     vic.addEventListener('click', function () { kolik = 1e3; kresli(); });
-    box.appendChild(el('p', 'rb-leg', 'Šance, že hráč dá aspoň jeden gól. „Od“ = nejnižší kurz, při kterém se sázka vyplatí. Klepni na hráče.'));
+    box.appendChild(el('p', 'rb-leg', 'Šance, že hráč dá aspoň jeden gól (kolik gólů dá, neodhadujeme). „Od“ = nejnižší kurz, při kterém se sázka vyplatí. Klepni na hráče.'));
     function kresli() {
       vycisti(sez);
       var r = vsichni.filter(function (x) { return vyber == null || x.z.gameId === vyber; });
