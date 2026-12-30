@@ -1,6 +1,6 @@
 {
  "model": "CORE 4.3 SE v2.5",
- "vytvoreno": "2026-12-29T23:51:52Z",
+ "vytvoreno": "2026-12-30T00:02:28Z",
  "tipDne": 2026020636,
  "tipyZamcene": false,
  "tipuDnes": 1,
@@ -42,7 +42,7 @@
    "awayName": "Columbus Blue Jackets",
    "slug": "2026-12-29-columbus-montreal",
    "hasGoals": true,
-   "cas": "v noci 1:00",
+   "cas": "Hraje se",
    "kdy": "v noci na středu 1:00",
    "fav": "MTL",
    "favShort": "Montréal",
@@ -107,8 +107,8 @@
    },
    "gkAlt": {},
    "gkNepotvrzen": [],
-   "verdikt": null,
-   "rozborZamceny": true,
+   "verdikt": "Bez sázky na vítěze. Výhoda proti sázkovkám nestačí.",
+   "rozborZamceny": false,
    "tipDrive": null
   },
   {
@@ -143,7 +143,7 @@
    "awayName": "Detroit Red Wings",
    "slug": "2026-12-29-detroit-ny-rangers",
    "hasGoals": true,
-   "cas": "v noci 1:00",
+   "cas": "Hraje se",
    "kdy": "v noci na středu 1:00",
    "fav": "NYR",
    "favShort": "NY Rangers",
@@ -202,9 +202,9 @@
    },
    "gkAlt": {},
    "gkNepotvrzen": [],
-   "verdikt": null,
-   "rozborZamceny": true,
-   "tipDrive": null
+   "verdikt": "Bez sázky na vítěze. Výhoda proti sázkovkám nestačí.",
+   "rozborZamceny": false,
+   "tipDrive": "DET"
   },
   {
    "gameId": 2026020627,
@@ -238,7 +238,7 @@
    "awayName": "Dallas Stars",
    "slug": "2026-12-29-dallas-ottawa",
    "hasGoals": true,
-   "cas": "v noci 1:00",
+   "cas": "Hraje se",
    "kdy": "v noci na středu 1:00",
    "fav": "OTT",
    "favShort": "Ottawa",
@@ -297,8 +297,8 @@
    },
    "gkAlt": {},
    "gkNepotvrzen": [],
-   "verdikt": null,
-   "rozborZamceny": true,
+   "verdikt": "Bez sázky na vítěze. Výhoda proti sázkovkám nestačí.",
+   "rozborZamceny": false,
    "tipDrive": null
   },
   {
@@ -333,7 +333,7 @@
    "awayName": "Carolina Hurricanes",
    "slug": "2026-12-29-carolina-pittsburgh",
    "hasGoals": true,
-   "cas": "v noci 1:00",
+   "cas": "Hraje se",
    "kdy": "v noci na středu 1:00",
    "fav": "CAR",
    "favShort": "Carolina",
@@ -392,9 +392,9 @@
    },
    "gkAlt": {},
    "gkNepotvrzen": [],
-   "verdikt": null,
-   "rozborZamceny": true,
-   "tipDrive": null
+   "verdikt": "Bez sázky na vítěze. Výhoda proti sázkovkám nestačí.",
+   "rozborZamceny": false,
+   "tipDrive": "CAR"
   },
   {
    "gameId": 2026020628,
@@ -428,7 +428,7 @@
    "awayName": "Nashville Predators",
    "slug": "2026-12-29-nashville-tampa-bay",
    "hasGoals": true,
-   "cas": "v noci 1:00",
+   "cas": "Hraje se",
    "kdy": "v noci na středu 1:00",
    "fav": "TBL",
    "favShort": "Tampa Bay",
@@ -487,9 +487,9 @@
    },
    "gkAlt": {},
    "gkNepotvrzen": [],
-   "verdikt": null,
-   "rozborZamceny": true,
-   "tipDrive": null
+   "verdikt": "Bez sázky na vítěze. Výhoda proti sázkovkám nestačí.",
+   "rozborZamceny": false,
+   "tipDrive": "NSH"
   },
   {
    "gameId": 2026020632,
