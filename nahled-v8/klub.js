@@ -56,11 +56,13 @@
     // prodejní části pro toho, kdo už má, pryč
     main.querySelectorAll('.vipz, .tg-kroky').forEach(function (x) { x.style.setProperty('display', 'none', 'important'); });
     main.querySelectorAll('section.sek').forEach(function (x) { var h = x.querySelector('.sek-h h2'); if (h && /Proč nám věřit/.test(h.textContent)) x.style.setProperty('display', 'none', 'important'); });
+    if (s.conn) main.querySelectorAll('section.sek').forEach(function (x) { var h = x.querySelector('.sek-h h2'); if (h && /Co v Telegramu dostaneš|Časté otázky/.test(h.textContent)) x.style.setProperty('display', 'none', 'important'); });   // klub-v1.2: připojenému neprodávat
     main.querySelectorAll('details.ot').forEach(function (d) { if (/Platí se za Telegram|Je to jistá výhra/.test(d.textContent)) d.style.setProperty('display', 'none', 'important'); });
   }
 
   function uvod(s) {   // řádek pod Tipem dne podle stavu + přivítání po registraci
     if (!s.prem) return;
+    document.querySelectorAll('main section.sek').forEach(function (x) { var h = x.querySelector('.sek-h h2'); if (h && h.textContent.trim() === 'Klub' && document.querySelector('.v10-tgk')) x.style.setProperty('display', 'none', 'important'); });   // klub-v1.2: na úvodu jen jedno místo pro Klub
     var nv = document.querySelector('.v10-tgk'); if (!nv) return;
     var a = nv.querySelector('a.odk'); if (!a) return;
     a.setAttribute('href', KOR + 'telegram.html');

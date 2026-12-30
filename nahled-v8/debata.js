@@ -114,7 +114,7 @@
           }).catch(function () { }); }
         odemkniGoly({});   // debata-v2.7 (kritik 30. 12.): střelce přepnout i když je tip na stránce už odemčený
         k.querySelectorAll('.db-z').forEach(function (z2) { z2.style.setProperty('display', 'none', 'important'); });   // dřív style.display prohrál s !important v CSS
-        var vp = k.querySelector('.db-v .db-t p'); if (vp) vp.textContent = 'Celou debatu přidáme, až budou jistí brankáři.';
+        // debata-v2.8 (kritik celku 4. kolo): zkoušející nesmí vidět méně než návštěvník – verdikt Šéftipéra zůstává
         return;
       }
       api('unlock.php', { slug: bal.slug }).then(function (u) {

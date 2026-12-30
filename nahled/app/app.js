@@ -922,7 +922,7 @@ async function nactiVysledky() {
     gm.append(zm < 0 ? `. Výhoda se ukáže až na stovkách tipů, ne za jeden měsíc.` : '.'); gk.appendChild(gm); }
   // app-v0.87 (Lukáš 10:14): co vychází, je nahoře – živé tipy až při aspoň 50 tipech v plusu, jinak dlouhodobý test
   const pv = el('div', 'vys-panel'); pv.id = 'vys-vitez';
-  if (tipy.length) pv.replaceChildren(zh, s, t8, gsec, ...dnyV);   // app-v2.51 (Lukáš 30. 12. 12:31: sázkař chce hlavně živý záznam): živé tipy vždy nahoře
+  if (tipy.length) pv.replaceChildren(zh, s, ...dnyV, gsec, t8);   // app-v2.52: živé tipy pohromadě (souhrn + dny), zpětný výpočet až za nimi   // app-v2.51 (Lukáš 30. 12. 12:31: sázkař chce hlavně živý záznam): živé tipy vždy nahoře
   else pv.replaceChildren(t8, gsec, zh, s, ...dnyV);   // app-v1.00: garance pod zeleným číslem jako na webu
   // app-v1.01 (kritik 6–7, bod 29): přepínač Vítěz / Góly jako na webu
   const pg = el('div', 'vys-panel'); pg.id = 'vys-goly'; pg.hidden = true;
@@ -953,7 +953,7 @@ async function nactiVysledky() {
       gs.replaceChildren(el('p', 'hk8-v num' + (gzs < 0 ? ' ko' : gzs > 0 ? ' ok' : ''), kcS(gzs)), el('p', 'hk8-p', `kdybys vsadil 100 Kč na každý tip na góly s kurzem sázkovky od ${+odk[2]}.\u00a0${+odk[1]}.`));
       const r2 = el('div', 'hk8-r'); const t2 = el('span', null, 'Trefeno '); t2.appendChild(el('b', 'num', `${go} ${zze(gk.length)} ${gk.length}`)); t2.append(' tipů · zatím malý vzorek'); r2.appendChild(t2); gs.appendChild(r2);
       gh.querySelector('.meta').textContent = `od ${+odk[2]}.\u00a0${+odk[1]}.`; } }
-  pg.replaceChildren(...(gtip.length ? [gh, gs, tg] : [tg]), ...dnyG, ...statOdkazy());   // app-v2.51: živé nahoře   // app-v1.60: jako web – zelené číslo od 2019, pod ním živé tipy na góly   // app-v1.38 (4a-25): Tabulka pod Výsledky
+  pg.replaceChildren(...(gtip.length ? [gh, gs, ...dnyG, tg] : [tg, ...dnyG]), ...statOdkazy());   // app-v2.51: živé nahoře   // app-v1.60: jako web – zelené číslo od 2019, pod ním živé tipy na góly   // app-v1.38 (4a-25): Tabulka pod Výsledky
   pv.append(...statOdkazy());
   { const a = el('a', 'r st8'); a.href = 'https://github.com/andellukas/banger-nhl/commits/shadow-data/data/shadow'; a.rel = 'noopener'; const tt = el('span', 't'); tt.appendChild(el('span', 'h', 'Ověř si naše tipy'));
     tt.appendChild(el('span', 's', 'každý tip uložený předem i s časem')); a.appendChild(tt); const v = el('span', 'v'); v.appendChild(el('i', 'chev8')); a.appendChild(v); pv.lastChild.appendChild(a); }   // app-v1.38 (4a-27)   // app-v1.17 (Lukáš 12:47): bez souhrnu „Živé tipy od 6. 12.“ – neprodává
