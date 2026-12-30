@@ -76,7 +76,7 @@
     if (!t.length) box.appendChild(el('p', 'br-nic', st.data ? 'Dnes zatím žádný tip. Objeví se, jakmile výpočet najde výhodný kurz.' : 'Načítám dnešní tipy…'));
     t.forEach(function (x) { var v = radek(x, j); soucet += v[1]; if (x.zam) zamcenych++; box.appendChild(v[0]); });
     var n = t.filter(function (x) { return !x.zam; }).length;
-    var dh = $('#brDenH'); if (dh && t.length) { var dd = t[0].z.gameDate, dn = (st.data && st.data.zapasy || []).filter(function (z) { return z.homeScore == null; }).map(function (z) { return z.gameDate; }).sort()[0]; dh.textContent = dd && dn && dd > dn ? 'Zítra vsaď' : 'Dnes vsaď'; }   // bankroll-v2.8 (kritik 18. kolo): nadpis podle dne tipů   // bankroll-v2.2: součet jen za tipy s částkou
+    var dh = $('#brDenH'); if (dh && t.length) { var dd = t[0].z.gameDate, dn = (st.data && st.data.zapasy || []).filter(function (z) { return z.homeScore == null; }).map(function (z) { return z.gameDate; }).sort()[0]; dh.textContent = dd && dn && dd > dn ? 'Zítra nejvýš' : 'Dnes nejvýš'; }   // bankroll-v2.8 (kritik 18. kolo): nadpis podle dne tipů   // bankroll-v2.2: součet jen za tipy s částkou
     $('#brSoucet').hidden = n < 2 || !t.some(function (x) { return !x.zam; });
     $('#brSoucet').textContent = '';
     $('#brSoucet').appendChild(el('span', '', n > 1 ? 'Celkem ' + n + '\u00a0' + (n < 5 ? 'tipy' : 'tipů') : 'Celkem dnes'));   // bankroll-v2.4 (kritik 4. kolo): na jeden řádek
@@ -111,8 +111,8 @@
         return { body: body, cum: cum, dd: dd, ser: ser, ok: ok, kraj: kraj };
       }
       var A = pod ? null : prubeh(false), B = pod ? null : prubeh(true), P = st.sim === 'honit' ? B : A;
-      $('#brHistK').textContent = pod ? 'Zadej rozpočet aspoň 500 Kč' : 'Kdybys sázel ' + kc(j) + ' na každý náš tip (' + pct + '\u00a0% rozpočtu)';
-      $('#brHistD').textContent = pod ? '—' : (P.dd < 0 ? kcZn(P.dd) + ' · ' + Math.round(-P.dd / st.bank * 100) + '\u00a0%' : '0 Kč');
+      $('#brHistK').textContent = pod ? 'Zadej rozpočet aspoň 500 Kč' : st.sim === 'honit' ? 'Začneš na ' + kc(j) + ' a po každé prohře zdvojíš' : 'Kdybys sázel ' + kc(j) + ' na každý náš tip (' + pct + '\u00a0% rozpočtu)';
+      $('#brHistD').textContent = pod ? '—' : (P.dd < 0 ? kcZn(P.dd) + ' · ' + Math.min(100, Math.round(-P.dd / st.bank * 100)) + '\u00a0%' : '0 Kč');   // bankroll-v3.4: nikdy přes 100 %
       $('#brHistSer').textContent = pod ? '—' : String(A.ser);
       $('#brHistV').textContent = pod ? '—' : kcZn(P.cum); $('#brHistV').className = 'num ' + (pod ? '' : P.cum >= 0 ? 'ok' : 'ko');
       $('#brHistR').textContent = pod ? '—' : kc(st.bank) + ' → ' + kc(Math.max(0, st.bank + P.cum));
@@ -147,7 +147,7 @@
     document.querySelectorAll('.br-pr button[data-p]').forEach(function (b) { b.addEventListener('click', function () { st.profil = b.dataset.p; uloz(); kresli(); }); });
     document.querySelectorAll('.br-sim button').forEach(function (b) { b.addEventListener('click', function () { st.sim = b.dataset.s; kresli(); }); });
     document.querySelectorAll('.br-kv button').forEach(function (b) { b.addEventListener('click', function () {   // bankroll-v3.3: mini-kvíz
-      var o = b.closest('details').querySelector('.br-kv-o'), ok = b.dataset.ok === '1';
+      var o = b.closest('.br-kviz').querySelector('.br-kv-o'), ok = b.dataset.ok === '1';
       b.parentNode.querySelectorAll('button').forEach(function (x) { x.classList.toggle('ok', x.dataset.ok === '1'); x.classList.toggle('ko', x === b && !ok); });
       o.hidden = false; o.textContent = ok ? 'Správně. Stejná částka je celý trik – série proher je normální a výhoda se ukáže až na desítkách tipů.' : 'Tohle je honění ztráty. Při sérii proher rozpočet zmizí rychleji, než přijde výhra. Správně: stejná částka jako vždycky.';
     }); });
@@ -159,7 +159,7 @@
     api('me.php').then(function (ja) {
       if (!ja.ok || !(ja.premium || ja.vip)) return;
       st.prem = true;
-      if (ja.premium_until && $('#brPod')) $('#brPod').textContent = 'Kolik vsadit na dnešní tipy.';
+      if (ja.premium_until && $('#brPod')) $('#brPod').textContent = 'Kolik nejvýš vsadit na dnešní tip.';
       api('packs.php').then(function (p) {
         var baly = ((p && p.packs) || []).filter(function (x) { return /^goly-/.test(x.slug); });
         return Promise.all(baly.map(function (b) { return api('unlock.php', { slug: b.slug }); }));
