@@ -1,4 +1,6 @@
-/* bankroll-v4.3 / jak-sazet-v1.3 (kritik 2. kolo): kvíz „Chyba –/Správně –“ a × u špatné volby, Zdvojovat „Při zdvojování bys přišel o celý rozpočet“,
+/* bankroll-v4.4 / jak-sazet-v1.4 (kritik 3. kolo): první obrazovka končí kartou rozpočtu (pevné stupně podle výšky), popisky kroků srozumitelně,
+   Zdvojovat – hlavní číslo zelená stejná částka, zdvojování menší pod ním; kvíz přívětivě; „na každý tip“.
+   bankroll-v4.3 / jak-sazet-v1.3 (kritik 2. kolo): kvíz „Chyba –/Správně –“ a × u špatné volby, Zdvojovat „Při zdvojování bys přišel o celý rozpočet“,
    jedno číslování (lišta kroků nahoře se drží pod hlavičkou), popisek startu nad čárou vlevo bez křížení, krok 4 jedna věta.
    bankroll-v4.2 / jak-sazet-v1.2 (kritik 8/10): pod Výsledkem řádek „21 z 36 tipů – minulost, ne slib“, osa grafu (datum/dnes, start), Zdvojovat 20 px „Rozpočet by došel“,
    kvíz bez červené (zelená správně, šedá zvolená), krok 5 bez poznámky.
@@ -83,18 +85,20 @@
     if (!ht) { return; }
     L.hidden = !honit || pod;
     if (!ht.length) { V.textContent = '–'; V.className = 'num'; R.textContent = 'Zatím žádné vyhodnocené tipy'; VY.hidden = true; return; }
-    $('#brSrov').hidden = true; VP.textContent = ''; $('#brVysK').textContent = 'Výsledek'; V.classList.remove('mal'); $('#brOsy').hidden = true;
+    $('#brZdv').hidden = true; $('#brRoz').hidden = false; VP.textContent = ''; $('#brVysK').textContent = 'Výsledek'; V.classList.remove('mal'); $('#brOsy').hidden = true;
     if (pod) { K.textContent = 'Zadej v kroku 1 rozpočet aspoň 500\u00a0Kč'; V.textContent = '–'; V.className = 'num'; R.textContent = '–'; VY.hidden = true; G.textContent = ''; return; }
     VY.hidden = false;
     var A = prubeh(false, j), B = prubeh(true, j), X = honit ? B : A, konec = Math.max(0, st.bank + X.cum);
-    K.textContent = honit ? 'Kdybys začal na ' + kc(j) + ' a po každé prohře sázku zdvojnásobil' : 'Kdybys sázel ' + kc(j) + ' na každý náš tip';
-    V.textContent = kcZn(X.cum);
-    $('#brVysK').textContent = honit ? (B.kraj ? 'Při zdvojování bys přišel o celý rozpočet' : 'Výsledek se zdvojováním') : 'Výsledek';
-    VP.textContent = !honit ? A.ok + '\u00a0z\u00a0' + ht.length + ' tipů od ' + datum(ht[0].gameDate) + ' \u2013 minulost, ne slib.'
-      : B.kraj ? 'Stačilo pár proher za sebou a zdvojované sázky ho vyčerpaly.' : B.cum > A.cum ? 'Tentokrát by to vyšlo, ale s mnohem větším rizikem. Jedna delší série proher a rozpočet je pryč.' : 'Dopadl bys hůř a riskoval celý rozpočet.';
-    V.className = 'num ' + (honit ? 'neu mal' : X.cum > 0 ? 'ok' : X.cum < 0 ? 'ko' : '');
+    K.textContent = honit ? 'Kdybys začal na ' + kc(j) + ' a po každé prohře sázku zdvojnásobil' : 'Kdybys sázel ' + kc(j) + ' na každý tip';
+    V.textContent = kcZn(honit ? A.cum : X.cum);   // jak-sazet-v1.4: i u Zdvojovat je hlavní velké číslo stejná částka (zeleně), zdvojování menší pod ním
+    $('#brVysK').textContent = honit ? 'Se stejnou částkou' : 'Výsledek';
+    VP.textContent = honit ? '' : A.ok + '\u00a0z\u00a0' + ht.length + ' tipů od ' + datum(ht[0].gameDate) + ' \u2013 minulost, ne slib.';
+    $('#brZdv').hidden = !honit; $('#brRoz').hidden = honit;
+    $('#brZdvK').textContent = B.kraj ? 'Při zdvojování bys přišel o celý rozpočet' : 'Se zdvojováním';
+    $('#brZdvV').textContent = kcZn(B.cum);
+    $('#brZdvP').textContent = B.kraj ? 'Stačilo pár proher za sebou a zdvojované sázky ho vyčerpaly.' : B.cum > A.cum ? 'Tentokrát by to vyšlo, ale s mnohem větším rizikem. Jedna delší série proher a rozpočet je pryč.' : 'Dopadl bys hůř a riskoval celý rozpočet.';
+    var Vh = honit ? A.cum : X.cum; V.className = 'num ' + (Vh > 0 ? 'ok' : Vh < 0 ? 'ko' : '');
     R.textContent = kc(st.bank).replace('\u00a0Kč', '') + ' \u2192 ' + kc(konec);
-    var SR = $('#brSrov'); SR.hidden = !honit; SR.lastChild.textContent = kcZn(A.cum); SR.lastChild.className = 'num ' + (A.cum > 0 ? 'ok' : '');
     // rozkliknutí: co je propad, jak to dopadlo, série; při zdvojování největší sázka najednou
     var pd = -X.dd, pct = Math.round(pd / st.bank * 100);
     D.innerHTML = '';
@@ -164,7 +168,13 @@
     var hot = 0;
     kroky.forEach(function (k) { var i = k.dataset.k, h = !!st.hotovo[i]; if (h) hot++; k.classList.toggle('hot', h);
       var a = document.querySelector('.jz-osa a[data-k="' + i + '"]'); if (a) { a.classList.toggle('hot', h); a.classList.toggle('ted', !h && +i === akt); if (+i === akt) a.setAttribute('aria-current', 'step'); else a.removeAttribute('aria-current'); } });
-    var p = $('#jzOsP'); if (p) p.style.transform = 'scaleX(' + Math.min(1, Math.max(0, (Math.max(hot, akt) - 1) / 4)) + ')';
+    var p = $('#jzOsP'), L = document.querySelector('.jz-osl'), kr = document.querySelectorAll('.jz-osa .jz-oc');
+    if (p && L && kr.length) {   // jak-sazet-v1.4: čára od středu 1. do středu 5. kolečka, výplň do středu aktuálního (sloupce nejsou stejně široké)
+      var o = document.querySelector('.jz-osa').getBoundingClientRect(), st1 = kr[0].getBoundingClientRect(), st5 = kr[kr.length - 1].getBoundingClientRect();
+      var x1 = st1.left + st1.width / 2 - o.left, x5 = st5.left + st5.width / 2 - o.left, n = Math.max(hot, akt), cil = kr[Math.min(kr.length, Math.max(1, n)) - 1].getBoundingClientRect();
+      L.style.left = x1 + 'px'; L.style.right = (o.width - x5) + 'px';
+      p.style.transform = 'scaleX(' + Math.min(1, Math.max(0, (cil.left + cil.width / 2 - o.left - x1) / ((x5 - x1) || 1))) + ')';
+    }
   }
   function hotovo(i) { st.hotovo[i] = 1; osa(); }
   function lepOsu() { var o = document.querySelector('.jz-osa'), h = document.querySelector('.hl'); if (o) o.style.top = (h ? h.offsetHeight : 0) + 'px'; }
@@ -185,7 +195,7 @@
       var o = $('#brKvO'), ok = b.dataset.ok === '1';
       b.parentNode.querySelectorAll('button').forEach(function (x) { x.classList.toggle('ok', x.dataset.ok === '1'); x.classList.toggle('zv', x === b && !ok); x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
       o.hidden = false; o.className = 'jz-ko' + (ok ? ' ok' : '');
-      o.textContent = ok ? 'Správně – stejná částka ustojí i sérii proher a výhoda se ukáže až na desítkách tipů.' : 'Chyba – tohle je honění ztráty. Správně je vsadit stejnou částku jako vždycky.';
+      o.textContent = ok ? 'Správně! Stejná částka ustojí i sérii proher a výhoda se ukáže až na desítkách tipů.' : 'Tohle je honění ztráty. Správně: vsadit stejnou částku jako vždycky.';
       hotovo('4');
     }); });
     var dataUrl = inp.dataset.json;
