@@ -1,6 +1,6 @@
 {
  "model": "CORE 4.3 SE v2.5",
- "vytvoreno": "2026-12-30T02:18:23Z",
+ "vytvoreno": "2026-12-30T02:24:22Z",
  "tipDne": 2026020636,
  "tipyZamcene": false,
  "tipuDnes": 1,
@@ -8,7 +8,7 @@
  "tipDneTym": "ANA",
  "tipDneOd": 1.84,
  "tipDneKurz": 1.926,
- "aktualizace": "2026-12-30T02:08:41Z",
+ "aktualizace": "2026-12-30T02:23:39Z",
  "zapasy": [
   {
    "gameId": 2026020626,
@@ -900,10 +900,10 @@
    "start": "2026-12-30T02:40:00Z",
    "home": "SEA",
    "away": "PHI",
-   "predictedAt": "2026-12-30T02:08:41+00:00",
+   "predictedAt": "2026-12-30T02:23:39+00:00",
    "version": "shadow-v1.19",
    "tip": null,
-   "sha": "9987f30971348e69",
+   "sha": "df828f0605b15e63",
    "homeShort": "Seattle",
    "awayShort": "Philadelphia",
    "pHome": 0.4155,
@@ -937,7 +937,7 @@
    "brankari": {
     "SEA": {
      "jmeno": "Philipp Grubauer",
-     "stav": "projected",
+     "stav": "confirmed",
      "cech": null
     },
     "PHI": {
@@ -983,15 +983,8 @@
      }
     }
    },
-   "gkAlt": {
-    "SEA": [
-     "Daccord",
-     0.4165
-    ]
-   },
-   "gkNepotvrzen": [
-    "SEA"
-   ],
+   "gkAlt": {},
+   "gkNepotvrzen": [],
    "verdikt": null,
    "rozborZamceny": true,
    "tipDrive": null
