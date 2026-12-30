@@ -1757,3 +1757,10 @@ html.v9 body main section[class] .karta[class] .kr-n.num{box-shadow:none!importa
 .v9 main .karta.nab .akce > :last-child,.v9 main .karta.nab .akce p:last-child,.v9 main .karta.plan > :last-child,.v9 main .karta.plan a:last-child{margin-bottom:0!important}
 .v9 main .zpet a,.v9 main .zpet a *{font-size:16px!important}
 .v9 main .met-cis > .met-d small{font-size:13px!important}
+/* v10-0.52 (kritik 19. kolo: Brankáři, Telegram, Kdo za tím stojí, úvod po přihlášení 10/10) */
+.v9 main .karta.nab .akce{padding-bottom:0!important;margin-bottom:0!important}
+.v9 main p.nab-p,.v9 main .karta.nab p{text-wrap:pretty!important}
+.v9 main .v10-dalsihl{text-wrap:wrap!important}
+.v9 main .br-k .br-r,.v9 main .uc-k > .uc-r{margin-left:-16px!important;margin-right:-16px!important;padding-left:16px!important;padding-right:16px!important}
+.v9 main .karta.plan:has(> a.odk:last-child){padding-bottom:4px!important}
+.v9 main .karta.gt > .gt-h{padding-top:12px!important;padding-bottom:12px!important;min-height:0!important}
