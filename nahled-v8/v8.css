@@ -1645,7 +1645,7 @@ html.v9 body main section .sek-h > span:not(.tg-ja),html.v9 body main section[cl
 .v9 main .tabule b.cas,.v9 main b.cas{font-size:28px!important}
 .v9 main .v10-osoba .karta.tip h2{font-size:20px!important}
 .v9 main .kurz.zisk-t b.num,.v9 main .zisk-t b.num{font-size:28px!important}
-.v9 main .sek > .karta > a.rz:last-of-type{padding-bottom:12px!important}
+
 .v9 main .kurz b.num span,.v9 main b.num > span[data-t]{font-size:inherit!important}
 /* v10-0.33 (kritik 9. kolo): karty s nabídkou a jednou akcí – dole stejně jako nahoře */
 .v9 main .karta.nab,.v9 main .karta.gar-k,.v9 main .karta.plan{padding-bottom:16px!important}
@@ -1728,3 +1728,11 @@ html.v9 body main .met-kap p.met-h{font-size:13px!important;font-weight:700!impo
 .v9 footer .pata .chev,.v9 footer.pata .chev{border-color:var(--m,#9aa3ad)!important;border-width:0 1.5px 1.5px 0}
 .v9 main .met-kap p.met-h{margin-top:16px!important}
 .v9 main .met-kap > p,.v9 main .met-kap > ul,.v9 main .met-kap > .met-cw{margin-top:0!important;margin-bottom:8px!important}
+/* v10-0.48 (kritik 16. kolo: 5 stránek 10/10) */
+.v9 main p.nab-p,.v9 main .br-pv p,.v9 main .tit p{text-wrap:wrap!important}
+.v9 main .vr b.num,.v9 main .vr-v b.num{font-weight:400!important;color:var(--m,#9aa3ad)}
+.v9 main #brZamek p{font-size:13px!important}
+.v9 main .db-r:first-child,.v9 main .karta > .db-r:first-of-type{padding-top:16px!important}
+.v9 main .met-kap summary .met-t{font-size:16px!important;font-weight:600!important}
+.v9 main .karta.gt{min-height:0!important}
+.v9 main .karta.gt > p.txt:last-child{margin-bottom:0!important;padding-bottom:0!important}
