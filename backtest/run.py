@@ -91,6 +91,20 @@ def evaluate(rows, names, test_from_code, odds):
                 m = mes.setdefault(r["g"]["date"][:7], {"tipu": 0, "zisk": 0.0})
                 m["tipu"] += 1; m["zisk"] += zisk
             res["market"]["mesice"][n] = {k: {"tipu": v["tipu"], "zisk": round(v["zisk"] * 100)} for k, v in sorted(mes.items())}
+        # obdobi-v1.0 (Lukáš 30. 12. 17:30: od kterého roku je zpětný výpočet nejzajímavější): po sezónách a měsících tipy, vyšlo, zisk
+        res["market"]["obdobi"] = {}
+        for n in [x for x in ("core43se_v2_5_sestavy",) if x in names]:
+            sez, mes2 = {}, {}
+            for r, o in matched:
+                pm, pk = r["p"][n], o["pHome"]
+                s = sez.setdefault(str(r["g"]["season"]), {"zapasu": 0, "tipu": 0, "vyslo": 0, "zisk": 0.0}); s["zapasu"] += 1
+                if pm - pk >= 0.05 and pm - pk > 0: won = r["g"]["homeWin"] == 1; zisk = (o["decHome"] - 1) if won else -1
+                elif pk - pm >= 0.05 and pk - pm > 0: won = r["g"]["homeWin"] == 0; zisk = (o["decAway"] - 1) if won else -1
+                else: continue
+                m = mes2.setdefault(r["g"]["date"][:7], {"tipu": 0, "vyslo": 0, "zisk": 0.0})
+                for x in (s, m): x["tipu"] += 1; x["vyslo"] += int(won); x["zisk"] += zisk
+            res["market"]["obdobi"][n] = {"sezony": {k: {**v, "zisk": round(v["zisk"] * 100)} for k, v in sorted(sez.items())},
+                                          "mesice": {k: {**v, "zisk": round(v["zisk"] * 100)} for k, v in sorted(mes2.items())}}
     return res
 
 

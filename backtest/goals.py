@@ -217,6 +217,20 @@ def evaluate_goals_market(test, names, odds):
             bets.append({"edgeMin": e, "bets": n_b, "hitRate": round(won / n_b, 4) if n_b else None,
                          "profitUnits": round(prof, 2), "roi": round(prof / n_b, 4) if n_b else None})
         out[f"{n} betting"] = bets
+        # obdobi-v1.0 (30. 12. 2026): tipy s výhodou aspoň 5 % po sezónách a měsících (tipy, vyšlo, zisk ve stovkách Kč)
+        sez, mes = {}, {}
+        for (r, t), p, y in zip(matched, pm, ys):
+            s = sez.setdefault(str(r["g"]["season"]), {"zapasu": 0, "tipu": 0, "vyslo": 0, "zisk": 0.0}); s["zapasu"] += 1
+            eo, eu = p * t["decOver"] - 1, (1 - p) * t["decUnder"] - 1
+            if max(eo, eu) <= 0.05:
+                continue
+            side = "over" if eo >= eu else "under"
+            win = y if side == "over" else not y
+            zisk = (t["decOver"] if side == "over" else t["decUnder"]) - 1 if win else -1
+            m = mes.setdefault(r["g"]["date"][:7], {"tipu": 0, "vyslo": 0, "zisk": 0.0})
+            for x in (s, m): x["tipu"] += 1; x["vyslo"] += int(win); x["zisk"] += zisk
+        out.setdefault("obdobi", {})[n] = {"sezony": {k: {**v, "zisk": round(v["zisk"] * 100)} for k, v in sorted(sez.items())},
+                                           "mesice": {k: {**v, "zisk": round(v["zisk"] * 100)} for k, v in sorted(mes.items())}}
     return out
 
 

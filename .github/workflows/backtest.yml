@@ -46,7 +46,9 @@ jobs:
         with:
           path: backtest/cache
           key: backtest-data-${{ github.run_id }}
-          restore-keys: backtest-data-
+          restore-keys: |
+            backtest-data-
+            shadow-data-
 
       - name: Tests
         run: python -m unittest -q backtest.test_backtest
