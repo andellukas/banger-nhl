@@ -1,4 +1,5 @@
-/* bankroll-v4.0 / jak-sazet-v1.0 (Lukáš 30. 12. 2026 19:23): stránka „Jak sázet“ (adresa bankroll.html) – lekce pro nováčka v 5 krocích.
+/* bankroll-v4.1 / jak-sazet-v1.1: krok 3 bez propadu na první pohled (propad a série jen v rozkliknutí „Jak velké byly výkyvy“), Zdvojovat bez červené.
+   bankroll-v4.0 / jak-sazet-v1.0 (Lukáš 30. 12. 2026 19:23): stránka „Jak sázet“ (adresa bankroll.html) – lekce pro nováčka v 5 krocích.
    Krok 1 rozpočet (pole + rychlá volba), krok 2 kolik na tip (1/2/3 %) a dnešní tipy s částkou, krok 3 simulace na našich tipech
    (HLAVNÍ ČÍSLO = VÝSLEDEK, propad a série proher jen jako menší šedé údaje – Lukáš: „vidím mínus, přitom jsme v plusu“),
    krok 4 kvíz po prohře, krok 5 přepočet za měsíc. Osa kroků nahoře se plní, jak člověk lekcí projde (vzor Duolingo).
@@ -56,45 +57,61 @@
     r.appendChild(el('b', 'jz-rc num' + (j ? '' : ' nic'), j ? kc(j) : '\u2014'));
     return [r, j];
   }
-  function prubeh(honit, j) {   // body vývoje, výsledek, propad, série; honit = po prohře dvojnásobek, po výhře zpět na základ
-    var ht = st.hist || [], bank = st.bank, cum = 0, max = 0, dd = 0, ser = 0, s2 = 0, sazka = j, body = [0], ok = 0, kraj = false;
+  function prubeh(honit, j) {   // body vývoje, výsledek, propad (od vrcholu), dno propadu, série, největší sázka; honit = po prohře dvojnásobek, po výhře zpět na základ
+    var ht = st.hist || [], bank = st.bank, cum = 0, max = 0, dd = 0, dno = 0, ser = 0, s2 = 0, sazka = j, body = [0], ok = 0, kraj = false, maxS = j;
     ht.forEach(function (x) {
       if (kraj) { body.push(cum); return; }
       var s = honit ? Math.min(sazka, bank + cum) : j; if (s <= 0) { kraj = true; body.push(cum); return; }
-      var v = x.profit > 0 ? s * x.profit : -s; cum += v; if (cum > max) max = cum; if (cum - max < dd) dd = cum - max; body.push(cum);
+      if (s > maxS) maxS = s;
+      var v = x.profit > 0 ? s * x.profit : -s; cum += v; if (cum > max) max = cum; if (cum - max < dd) { dd = cum - max; dno = cum; } body.push(cum);
       if (x.profit > 0) { ok++; s2 = 0; sazka = j; } else { s2++; if (s2 > ser) ser = s2; sazka = sazka * 2; }
       if (bank + cum <= 0) kraj = true;
     });
-    return { body: body, cum: cum, dd: dd, ser: ser, ok: ok, kraj: kraj };
+    return { body: body, cum: cum, dd: dd, dno: dno, ser: ser, ok: ok, kraj: kraj, maxS: maxS };
   }
   function datum(g) { return g ? (+g.slice(8, 10)) + '.\u00a0' + (+g.slice(5, 7)) + '.' : ''; }
+  // jak-sazet-v1.1 (Lukáš 30. 12. 19:52): vidět jen věta, graf, VÝSLEDEK a Rozpočet. Propad a série proher jen v rozkliknutí, šedě, s vysvětlením.
+  // Červená jen u celkového výsledku v mínusu (režim Stejná částka); Zdvojovat je výuka – neutrální bílá/šedá, srovnání se stejnou částkou.
   function kresliHist(j) {
-    var ht = st.hist, pod = !j;
+    var ht = st.hist, pod = !j, honit = st.sim === 'honit';
     document.querySelectorAll('.jz-sim button').forEach(function (x) { var on = x.dataset.s === st.sim; x.classList.toggle('on', on); x.setAttribute('aria-pressed', on ? 'true' : 'false'); });
-    var V = $('#brHistV'), R = $('#brHistR'), D = $('#brHistD'), SE = $('#brHistSer'), P = $('#brHistP'), G = $('#brGraf');
+    var K = $('#brHistK'), V = $('#brHistV'), R = $('#brHistR'), D = $('#brHistD'), SE = $('#brHistSer'), P = $('#brHistP'), G = $('#brGraf'), L = $('#brLeg'), VY = $('#brVyk');
     if (!ht) { return; }
-    if (!ht.length) { V.textContent = '–'; R.textContent = 'Zatím žádné vyhodnocené tipy.'; return; }
-    $('#brHistK').textContent = 'Výsledek od ' + datum(ht[0].gameDate) + ' · ' + ht.length + '\u00a0tipů';   // detail sázky je v R
-    if (pod) { V.textContent = '–'; V.className = 'num'; R.textContent = 'Zadej v kroku 1 rozpočet aspoň 500 Kč.'; D.textContent = '–'; SE.textContent = '–'; P.textContent = ''; G.textContent = ''; return; }
-    var A = prubeh(false, j), B = prubeh(true, j), X = st.sim === 'honit' ? B : A;
-    V.textContent = kcZn(X.cum); V.className = 'num ' + (X.cum > 0 ? 'ok' : X.cum < 0 ? 'ko' : '');
-    R.textContent = 'Rozpočet ' + kc(st.bank) + ' → ' + kc(Math.max(0, st.bank + X.cum)) + (st.sim === 'honit' ? ' · po prohře 2×' : ' · ' + kc(j) + ' na tip');
-    D.textContent = X.dd < 0 ? kcZn(X.dd) : '0\u00a0Kč';
-    SE.textContent = A.ser + '\u00a0' + (A.ser === 1 ? 'prohra' : A.ser > 1 && A.ser < 5 ? 'prohry' : 'proher') + ' za sebou';
-    P.textContent = st.sim === 'honit'
-      ? (B.kraj ? 'Zdvojování by celý rozpočet vyčerpalo. Se stejnou částkou by ti zůstal.'
-        : B.cum > A.cum ? 'Tentokrát by to vyšlo, ale propad by byl ' + kcZn(B.dd) + ' místo ' + kcZn(A.dd) + '. Jedna delší série proher a rozpočet je pryč.'
-          : 'Zdvojováním bys dopadl hůř a riskoval celý rozpočet. Stejná částka je bezpečnější.') + ' Šedá čára = stejná částka.'
-      : 'Vyšlo ' + A.ok + '\u00a0z\u00a0' + ht.length + ' tipů. Je to minulost, ne slib – na posouzení je to krátká doba.';
+    L.hidden = !honit || pod;
+    if (!ht.length) { V.textContent = '–'; V.className = 'num'; R.textContent = 'Zatím žádné vyhodnocené tipy'; VY.hidden = true; return; }
+    $('#brSrov').hidden = true; $('#brVysP').hidden = true; $('#brVysK').textContent = 'Výsledek';
+    if (pod) { K.textContent = 'Zadej v kroku 1 rozpočet aspoň 500\u00a0Kč'; V.textContent = '–'; V.className = 'num'; R.textContent = '–'; VY.hidden = true; G.textContent = ''; return; }
+    VY.hidden = false;
+    var A = prubeh(false, j), B = prubeh(true, j), X = honit ? B : A, konec = Math.max(0, st.bank + X.cum);
+    K.textContent = honit ? 'Kdybys začal na ' + kc(j) + ' a po každé prohře sázku zdvojnásobil' : 'Kdybys sázel ' + kc(j) + ' na každý náš tip';
+    V.textContent = kcZn(X.cum);
+    $('#brVysK').textContent = honit ? 'Výsledek se zdvojováním' : 'Výsledek';
+    var VP = $('#brVysP'); VP.hidden = !honit;
+    VP.textContent = B.kraj ? 'Stačilo pár proher za sebou a rozpočet by došel.' : B.cum > A.cum ? 'Tentokrát by to vyšlo, ale s mnohem větším rizikem. Jedna delší série proher a rozpočet je pryč.' : 'Dopadl bys hůř a riskoval celý rozpočet.';
+    V.className = 'num ' + (honit ? 'neu' : X.cum > 0 ? 'ok' : X.cum < 0 ? 'ko' : '');
+    R.textContent = kc(st.bank).replace('\u00a0Kč', '') + ' \u2192 ' + kc(konec);
+    var SR = $('#brSrov'); SR.hidden = !honit; SR.lastChild.textContent = kcZn(A.cum); SR.lastChild.className = 'num ' + (A.cum > 0 ? 'ok' : '');
+    // rozkliknutí: co je propad, jak to dopadlo, série; při zdvojování největší sázka najednou
+    var pd = -X.dd, pct = Math.round(pd / st.bank * 100);
+    D.innerHTML = '';
+    if (pd <= 0) D.appendChild(document.createTextNode('Rozpočet během období ani jednou neklesl pod svůj předchozí vrchol.'));
+    else {
+      D.appendChild(document.createTextNode('Největší dočasný pokles během období: ')); D.appendChild(el('b', 'num', kcZn(X.dd)));
+      D.appendChild(document.createTextNode(' (' + pct + '\u00a0% rozpočtu). '
+        + (X.kraj ? 'Z toho se už rozpočet nevzpamatoval – došel.' : X.cum > X.dno ? 'Pak se rozpočet zase vrátil a skončil na ' + kcZn(X.cum) + '.' : 'Na konci období byl výsledek ' + kcZn(X.cum) + '.')));
+    }
+    SE.innerHTML = ''; SE.appendChild(document.createTextNode('Nejvíc proher za sebou: ')); SE.appendChild(el('b', 'num', String(A.ser)));
+    if (honit && B.maxS > j) SE.appendChild(document.createTextNode('. Při zdvojování bys v nejhorší chvíli musel vsadit ' + kc(B.maxS) + ' najednou místo ' + kc(j) + '.'));
+    P.textContent = 'Vyšlo ' + A.ok + '\u00a0z\u00a0' + ht.length + ' tipů od ' + datum(ht[0].gameDate) + ' Je to minulost, ne slib – na posouzení je to krátká doba.';
+    // vývoj: zelená = stejná částka; při zdvojování k ní bílá čára zdvojování (bez červené), nula přerušovaně
     G.textContent = '';
-    if (A.body.length > 2) {   // vývoj: zelená stejná částka, při zdvojování šedá stejná + červená zdvojování, nula přerušovaně
-      var W = 300, Hh = 64, all = A.body.concat(st.sim === 'honit' ? B.body : []), mn = Math.min.apply(null, all.concat([0])), mx = Math.max.apply(null, all.concat([0])), rg = (mx - mn) || 1;
+    if (A.body.length > 2) {
+      var W = 300, Hh = 80, all = A.body.concat(honit ? B.body : []), mn = Math.min.apply(null, all.concat([0])), mx = Math.max.apply(null, all.concat([0])), rg = (mx - mn) || 1;
       var Y = function (v) { return (Hh - 4 - (v - mn) / rg * (Hh - 8)).toFixed(1); };
       var cara = function (body, barva, sila) { return '<polyline points="' + body.map(function (v, i) { return (i / (body.length - 1) * W).toFixed(1) + ',' + Y(v); }).join(' ') + '" fill="none" stroke="' + barva + '" stroke-width="' + sila + '" vector-effect="non-scaling-stroke" stroke-linejoin="round" stroke-linecap="round"/>'; };
       G.innerHTML = '<svg viewBox="0 0 ' + W + ' ' + Hh + '" preserveAspectRatio="none"><line x1="0" x2="' + W + '" y1="' + Y(0) + '" y2="' + Y(0) + '" stroke="rgba(255,255,255,.16)" stroke-dasharray="3 4" vector-effect="non-scaling-stroke"/>'
-        + (st.sim === 'honit' ? cara(A.body, 'rgba(255,255,255,.28)', 1.5) + cara(B.body, '#ff6b72', 2) : cara(A.body, '#32d17a', 2)) + '</svg>';
+        + (honit ? cara(B.body, 'rgba(255,255,255,.55)', 2) : '') + cara(A.body, '#32d17a', 2) + '</svg>';
     }
-    var ser = $('#brSerT'); if (ser && A.ser >= 2) ser.textContent = 'Série proher je normální. I u našich tipů přišlo ' + A.ser + ' proher za sebou – a stejná částka je ustála. Výhoda se ukáže až na desítkách tipů.';
   }
   function kresliMes() {   // krok 5: tři řádky – teď, rozpočet vyrostl, rozpočet klesl
     var box = $('#brMes'); if (!box) return; box.textContent = '';

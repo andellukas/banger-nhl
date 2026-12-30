@@ -2071,3 +2071,37 @@ html.v9 body main .jtf-k::before{top:44px;bottom:-4px}
 html.v9 body main .jtf-kt{padding-top:0}
 html.v9 body main .jtf-kt small{margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 /* /jtf-v1.1 */
+/* jak-sazet-v1.1 (Lukáš 30. 12. 2026 19:52): krok 3 „Vždy stejná částka“ – na první pohled jen věta, graf, velký zelený Výsledek a Rozpočet.
+   Propad a série proher jen pod malým šedým rozkliknutím „Jak velké byly výkyvy“, i tam bez červené. Červená jen celkový výsledek v mínusu. */
+html.v9 body main #brHist{gap:0}
+html.v9 body main #brHist .jz-sim{margin-bottom:16px}
+html.v9 body main .jz-sv{margin:0 0 16px;font-size:16px;font-weight:600;line-height:1.4;color:var(--t);text-wrap:pretty}
+html.v9 body main #brHist .jz-graf{height:80px}
+html.v9 body main .jz-leg{display:flex;gap:16px;margin:8px 0 0;font-size:13px;color:var(--m)}
+html.v9 body main .jz-leg[hidden],html.v9 body main .jz-roz[hidden],html.v9 body main .jz-vyk[hidden]{display:none!important}
+html.v9 body main .jz-leg span{display:inline-flex;align-items:center;gap:8px}
+html.v9 body main .jz-leg span::before{content:"";width:16px;height:2px;border-radius:2px;background:#32d17a}
+html.v9 body main .jz-leg span.s::before{background:rgba(255,255,255,.55)}
+html.v9 body main .jz-vys{display:flex;flex-direction:column;gap:4px;margin:16px 0 0}
+html.v9 body main .jz-vys small{font-size:13px;font-weight:500;color:var(--m)}
+html.v9 body main #brHist #brHistV{font-size:28px!important;font-weight:800;line-height:1.15;letter-spacing:-.02em;color:var(--t)}
+html.v9 body main #brHist #brHistV.ok,html.v9 body main .jz-roz b.ok{color:#32d17a}
+html.v9 body main #brHist #brHistV.ko{color:#ff6b72}
+html.v9 body main #brHist #brHistV.neu{color:var(--t)}
+html.v9 body main .jz-roz{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:48px;margin:16px -16px 0;padding:0 16px;border-top:1px solid var(--ln)}
+html.v9 body main .jz-roz + .jz-roz{margin-top:0}
+html.v9 body main .jz-roz span{font-size:13px;color:var(--m)}
+html.v9 body main .jz-roz b{font-size:16px;font-weight:600;color:var(--t);text-align:right}
+html.v9 body main .jz-vyk{margin:0 -16px -16px;border-top:1px solid var(--ln)}
+html.v9 body main .jz-vyk summary{display:flex;align-items:center;gap:8px;min-height:48px;padding:0 16px;font-size:13px;font-weight:500;color:var(--m);cursor:pointer;list-style:none;-webkit-tap-highlight-color:transparent}
+html.v9 body main .jz-vyk summary::-webkit-details-marker{display:none}
+html.v9 body main .jz-chev{width:7px;height:7px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(-45deg);transition:transform .2s}
+html.v9 body main .jz-vyk[open] .jz-chev{transform:rotate(45deg) translate(-2px,-2px)}
+html.v9 body main .jz-vyk p{margin:0;padding:0 16px 12px;font-size:13px;line-height:1.5;color:var(--s);text-wrap:pretty}
+html.v9 body main .jz-vyk p b{font-weight:600;color:var(--t)}
+html.v9 body main .jz-vyk p:last-child{padding-bottom:16px}
+html.v9 body main .jz-vyk .jz-pozn{color:var(--m)}
+@media (prefers-reduced-motion:reduce){html.v9 body main .jz-chev{transition:none}}
+html.v9 body main .jz-vys span{font-size:13px;line-height:1.45;color:var(--s);text-wrap:pretty}
+html.v9 body main .jz-vys span[hidden]{display:none!important}
+/* /jak-sazet-v1.1 */
