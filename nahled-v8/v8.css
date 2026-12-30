@@ -1647,3 +1647,11 @@ html.v9 body main section .sek-h > span:not(.tg-ja),html.v9 body main section[cl
 .v9 main .kurz.zisk-t b.num,.v9 main .zisk-t b.num{font-size:28px!important}
 .v9 main .sek > .karta > a.rz:last-of-type{padding-bottom:12px!important}
 .v9 main .kurz b.num span,.v9 main b.num > span[data-t]{font-size:inherit!important}
+/* v10-0.33 (kritik 9. kolo): karty s nabídkou a jednou akcí – dole stejně jako nahoře */
+.v9 main .karta.nab,.v9 main .karta.gar-k,.v9 main .karta.plan{padding-bottom:16px!important}
+.v9 main .karta.nab > :last-child,.v9 main .karta.gar-k > :last-child,.v9 main .karta.plan > :last-child,.v9 main .karta.nab .akce > :last-child{margin-bottom:0!important}
+.v9 main .karta.tip.hk > :last-child{margin-bottom:0!important}
+.v9 main .karta.gt p.txt{font-size:16px!important}
+.v9 main .v10-osoba .karta.tip h2{font-size:28px!important}
+.v9 main .v10-dalsihl{margin:8px 16px 12px!important}
+.v9 main .karta.plan,.v9 main .karta.gar-k,.v9 main .karta.nab{padding-top:16px!important}.v9 main .karta.plan > :first-child,.v9 main .karta.gar-k > :first-child,.v9 main .karta.nab > :first-child{margin-top:0!important}
