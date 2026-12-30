@@ -1085,3 +1085,9 @@ html.v9 body #v-vysledky .vys-panel > .sec-h.den h2{font-size:16px!important;fon
 html.v9 body #v-vysledky .vys-panel > .sec-h{align-items:center!important}
 html.v9 body #v-ucet{padding-top:8px!important}html.v9 body #v-ucet h1.lead-h{margin-bottom:8px!important}html.v9 body #loginForm .uc-p{margin-bottom:12px!important}
 html.v9 body #v-zapasy #vcera a.vt8 *{white-space:nowrap}html.v9 body #v-zapasy #vcera a.vt8{margin-top:12px!important}
+/* app-v2.44 (kritik aplikace 5. kolo): mezery u včerejška, Účet s odsazeným nadpisem */
+html.v9 body #v-zapasy .legenda{margin-bottom:0!important}
+html.v9 body #v-zapasy #vcera a.vt8{margin-top:24px!important}
+html.v9 body #v-zapasy #vcera > section.vc-sec{margin-top:32px!important}
+html.v9 body #v-ucet{padding-top:24px!important}
+html.v9 body #loginForm .uc-h{font-size:20px!important;line-height:1.25!important}

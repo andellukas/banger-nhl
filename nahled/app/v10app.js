@@ -41,6 +41,7 @@
       if (g && !g.querySelector('.v10-gbtn')) { g.dataset.ik = 'prodej'; var a = document.createElement('a'); a.className = 'v10-gbtn'; a.href = '#ucet'; a.dataset.view = 'ucet'; a.textContent = 'Vyzkoušet 3 dny zdarma';
         a.addEventListener('click', function (e) { var t = document.querySelector('.tabbar a[data-view="ucet"]'); if (t) { e.preventDefault(); t.click(); } });
         (g.querySelector('.gar8') || g).appendChild(a); }
+      var zv = pn.querySelector(':scope > .hk8.zive8'); if (g && zv && zv.nextElementSibling !== g) zv.after(g);   // app-v2.44: nabídka až za Živými tipy (bez +486 Kč dvakrát pod sebou)
       var dny = [].filter.call(pn.children, function (e) { return e.matches('.sec-h.den'); });
       if (dny.length > 3) {
         var skryte = [];

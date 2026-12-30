@@ -359,7 +359,7 @@ function kresli() {
     b.setAttribute('aria-selected', String(k === st.den));
     const n = naDen(k).length;
     b.append(t); b.appendChild(el('small', '', n ? `${n} ${n === 1 ? 'zápas' : n < 5 ? 'zápasy' : 'zápasů'}` : 'bez zápasů'));
-    b.addEventListener('click', () => { st.den = k; st.zvyrazni = null; kresli(); requestAnimationFrame(() => { const p = $('#prepinac'), h = $('.hdr'); if (p && p.getBoundingClientRect().top > 160) scrollBy({ top: p.getBoundingClientRect().top - (h ? h.getBoundingClientRect().height : 0) - 8, behavior: 'smooth' }); }); });   // app-v2.40 (kritik aplikace): po přepnutí dne je změna vidět hned
+    b.addEventListener('click', () => { st.den = k; st.zvyrazni = null; kresli(); setTimeout(() => { const p = $('#prepinac'), h = $('.hdr'), c = (k === 'vcera' && $('#v-zapasy section.vc-sec:not([hidden])')) || $('#dny'); if (!p || !c) return; const nad = (h ? h.getBoundingClientRect().height : 0) + p.getBoundingClientRect().height + 16; const y = scrollY + c.getBoundingClientRect().top - nad; if (scrollY > 0 || y < scrollY) scrollTo({ top: Math.max(0, y), behavior: 'smooth' }); else if (c.getBoundingClientRect().top > innerHeight - 160) scrollTo({ top: Math.max(0, y), behavior: 'smooth' }); }, 80); });   // app-v2.40 (kritik aplikace): po přepnutí dne je změna vidět hned
     pr.appendChild(b);
   }
   const db = $('#dny'); db.textContent = '';
