@@ -33,6 +33,11 @@
     l.classList.add('v10-cta'); l.textContent = 'Vyzkoušet 3 dny zdarma';
     var p = document.createElement('p'); p.className = 'v10-cta-p'; p.textContent = 'Tenhle tip máš zdarma. Ostatní zápasy s rozborem odemkneš na 3\u00a0dny.'; h.appendChild(p);
   }
+  function garSchovej() {   // app-v2.50 (kritik 10. kolo): zkoušející a předplatitel nevidí „Vyzkoušet 3 dny zdarma“
+    var p = document.getElementById('prihlasen'), up = document.getElementById('uPremium');
+    var ma = !!(p && !p.hidden && up && /zkouška|ano|aktivní/.test(up.textContent));
+    document.querySelectorAll('#v-vysledky section.gar-s').forEach(function (g) { g.hidden = ma; g.style.display = ma ? 'none' : ''; });
+  }
   function garText() {
     document.querySelectorAll('#v-vysledky section.gar-s').forEach(function (g) {
       var b = g.querySelector('.v10-gbtn'); if (!b || g.querySelector('.v10-gtxt')) return;
@@ -80,7 +85,7 @@
     var hp = document.getElementById('hlavniPozn'); if (hp) hp.hidden = /bez karty/i.test(hp.textContent) && !!document.querySelector('#nabidka .pozn.gar');
     var vw = document.querySelector('#v-vysledky .vys-web'); if (vw) vw.classList.add('v10-vw');
   }
-  function vse() { ikony(document); odznaky(document); hero(); vysledky(); garText(); den(); }
+  function vse() { ikony(document); odznaky(document); hero(); vysledky(); garText(); garSchovej(); den(); }
   var t = 0; new MutationObserver(function () { clearTimeout(t); t = setTimeout(vse, 30); }).observe(document.documentElement, { childList: true, subtree: true });
   document.addEventListener('DOMContentLoaded', vse); vse();
 })();

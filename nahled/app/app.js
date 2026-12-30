@@ -933,7 +933,7 @@ async function nactiVysledky() {
   { const pg = el('p', 'hk8-p'); pg.appendChild(el('span', 'hk-r1', 'zpětný výpočet: 100\u00a0Kč na každý tip')); pg.appendChild(el('span', 'hk-r2', `(${tis(TG.vyslo)} ${zze(TG.tipu)} ${tis(TG.tipu)} tipů vyšlo)`)); tg.appendChild(pg); }   // app-v1.35 (Lukáš 22:26): po řádcích
   { const r = el('div', 'hk8-r'); r.appendChild(el('span', null, 'Tip na víc, nebo míň gólů, než čeká sázkovka')); tg.appendChild(r); }   // app-v1.60 (Lukáš 18:09): stejný styl jako u vítěze
   const gtip = hot.filter((z) => z.golyTip), gok = gtip.filter((z) => z.golyVysel === 1).length;
-  const gh = el('div', 'sec-h'); gh.appendChild(el('h2', null, 'Všechny naše tipy na góly')); gh.appendChild(el('span', 'meta', od ? `od ${+od[2]}.\u00a0${+od[1]}.` : ''));
+  const gh = el('div', 'sec-h'); gh.appendChild(el('h2', null, 'Všechny tipy na góly')); gh.appendChild(el('span', 'meta', od ? `od ${+od[2]}.\u00a0${+od[1]}.` : ''));
   const gs = el('section', 'hk8 zive8');   gs.appendChild(el('p', 'hk8-v num', `${gok} ${zze(gtip.length)} ${gtip.length}`)); gs.appendChild(el('p', 'hk8-p', `tipů vyšlo, to je ${gtip.length ? Math.round(gok / gtip.length * 100) : 0}\u00a0%`));
   const radekG = (z) => {
     const vic = String(z.golyTip).startsWith('vic'), ok = z.golyVysel === 1;
