@@ -21,7 +21,7 @@
   }
   function pripojit(btn) {
     var puv = btn.textContent; btn.textContent = 'Chvíli…';
-    api('vip-pozvanka.php', {}).then(function (r) { if (r && r.url) { try { sessionStorage.removeItem(K); } catch (e) { } location.href = r.url; } else btn.textContent = 'Telegram teď neodpovídá, zkus to za minutu'; setTimeout(function () { if (btn.textContent !== puv && !(r && r.url)) btn.textContent = puv; }, 4000); });
+    api('vip-pozvanka.php', {}).then(function (r) { var cil = r && (r.propojit_url || r.url); if (cil) { try { sessionStorage.removeItem(K); sessionStorage.setItem('banger_tg_cekam', '1'); } catch (e) { } location.href = cil; } else btn.textContent = 'Telegram teď neodpovídá, zkus to za minutu'; setTimeout(function () { if (btn.textContent !== puv && !(r && (r.url || r.propojit_url))) btn.textContent = puv; }, 4000); });
   }
   var SOUTEZ = 'V klubu tipuješ příkazem /tip TÝM, pořadí ukáže /tabulka. Kdo za měsíc odehraje aspoň 10 tipů a porazí roboty, má měsíc předplatného zdarma.';
 
@@ -81,3 +81,6 @@
   addEventListener('load', function () { setTimeout(function () { stav().then(function (s) { menu(s); uvod(s); }); }, 150); });   // plocha2 kreslí řádek Telegram až po načtení
   addEventListener('banger:ja', function () { try { sessionStorage.removeItem(K); } catch (e) { } vse(); });
 })();
+
+/* klub-v1.3: po návratu z Telegramu (propojení přes robota) jednou obnovit stav */
+document.addEventListener('visibilitychange', function () { try { if (document.visibilityState === 'visible' && sessionStorage.getItem('banger_tg_cekam')) { sessionStorage.removeItem('banger_tg_cekam'); sessionStorage.removeItem('banger_tg'); setTimeout(function () { location.reload(); }, 1500); } } catch (e) { } });

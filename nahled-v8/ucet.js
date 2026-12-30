@@ -69,7 +69,7 @@
     $('#ucPlatInfo').hidden = !st.platby; var zp = document.querySelector('#ucIn .z-prodej'); if (zp) zp.hidden = !box.children.length || (ja.premium && ja.zaplaceno);
     $('#ucVipR').onclick = function () {   // kritik: řádek Telegram jde rovnou připojit
       $('#ucVip').textContent = 'Chvíli…';
-      api('vip-pozvanka.php', {}).then(function (r) { if (r && r.url) location.href = r.url; else $('#ucVip').textContent = 'Telegram teď neodpovídá, zkus to za minutu'; });
+      api('vip-pozvanka.php', {}).then(function (r) { var cil = r && (r.propojit_url || r.url); if (cil) { try { sessionStorage.setItem('banger_tg_cekam', '1'); sessionStorage.removeItem('banger_tg'); } catch (e) { } location.href = cil; } else $('#ucVip').textContent = 'Telegram teď neodpovídá, zkus to za minutu'; });   // ucet-v3.0: nejdřív propojení přes robota (funguje i pro toho, kdo už v kanálu je)
     };
     // ucet-v2.6 (Lukáš 30. 12. 11:50: Účet není rozcestník): Telegram jen jako stav propojení; kanál a klub jsou na stránce Klub (telegram.html)
     var tgr = $('#ucTgR'); if (tgr) { tgr.hidden = !(ja.premium && ja.telegram && ja.vip_telegram); var ts = $('#ucTgS'); ts.textContent = ''; var ta = document.createElement('a'); ta.href = KOREN + 'telegram.html'; ta.textContent = 'připojený · Klub ›'; ts.appendChild(ta); }
@@ -143,3 +143,6 @@
     nacti();
   });
 })();
+
+/* ucet-v3.0 (Lukáš 30. 12. 17:29: „mám připojený Telegram a pořád svítí Připojit“): po návratu z Telegramu stránku jednou obnovit, ať je vidět nový stav */
+document.addEventListener('visibilitychange', function () { try { if (document.visibilityState === 'visible' && sessionStorage.getItem('banger_tg_cekam')) { sessionStorage.removeItem('banger_tg_cekam'); setTimeout(function () { location.reload(); }, 1500); } } catch (e) { } });
