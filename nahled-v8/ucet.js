@@ -118,7 +118,8 @@
         var po = nova && $('#ucTip').checked ? api('email-prefs.php', { tip_dne: true }) : Promise.resolve();
         po.then(function () {
           if (cilZapas && !koupit) { location.href = KOREN + 'zapas' + S + cilZapas + '.html'; return; }
-          nacti().then(function () { if (nova) $('#ucVitej').hidden = false; });
+          if (nova) { location.href = KOREN + '?vitej=1'; return; }   // ucet-v2.5 (kritik-uživatel, Lukáš 30. 12. 11:24): nový účet rovnou na dnešní tipy
+          nacti();
         });
       });
     });

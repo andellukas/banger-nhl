@@ -1793,3 +1793,5 @@ html.v9 body main .vr-t > small,html.v9 body main .vr-t > small *{font-size:13px
 /* v10-0.59 (kritik 26. kolo: 14 ze 14 obrazovek 10/10) – zamčený řádek Bankrollu klikací celý */
 .v9 main .br-r.zam{position:relative}.v9 main .br-r.zam > a.br-od::after{content:"";position:absolute;inset:0}
 .v9.v9 main .karta.gt > .gt-r.gt-ok .gt-j,.v9.v9 main .karta.gt > .gt-r.gt-ok .gt-p{color:var(--t,#f5f6f7)!important;text-shadow:none!important;filter:none!important}
+/* v10-0.62: provozovatel na stránce Kdo za tím stojí */
+.v9 main .odk.v10-prov{cursor:default}.v9 main .odk.v10-prov span{display:flex;flex-direction:column;gap:2px}.v9 main .odk.v10-prov small{font-size:13px;color:var(--m,#9aa3ad);font-weight:400}

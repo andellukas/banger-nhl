@@ -7,7 +7,7 @@
       for (var k in IK) if (s.classList.contains(k)) ik = IK[k];
       var h = (s.querySelector('.sec-h h2') || {}).textContent || '';
       if (!ik && /večer|noci|Dnes|Zítra|Pondělí|Úterý|Středa|Čtvrtek|Pátek|Sobota|Neděle/.test(h)) ik = 'tipy';
-      if (/^Tvůj tým/.test(h)) ik = 'info';
+      if (/^Tvůj tým|^Vyplatí se to|^Jak ukládáme/.test(h)) ik = 'info';
       if (/^Ceník/.test(h)) ik = '';
       s.dataset.ik = ik;
     });
@@ -28,6 +28,7 @@
     var h = document.querySelector('#hero section.hero'); if (!h || h.dataset.v10) return;
     var x = h.querySelector(':scope > p.x'); if (x) x.remove();
     var l = h.querySelector(':scope > button.lock'); if (!l) return; var go = l.querySelector('.go');
+    if (go && /Zobrazit/.test(go.textContent)) { l.classList.add('v10-sek'); var ic = l.querySelector('svg'); if (ic) ic.remove(); var sp = l.querySelector('span:not(.go)'); if (sp) sp.textContent = 'Kdo dá gól'; go.textContent = 'Ukázat ›'; return; }   // app-v2.48: zkoušející/předplatitel – bez zámku, vedlejší tlačítko
     if (!go || !/Vyzkoušet zdarma/.test(go.textContent)) return; h.dataset.v10 = 1;
     l.classList.add('v10-cta'); l.textContent = 'Vyzkoušet 3 dny zdarma';
     var p = document.createElement('p'); p.className = 'v10-cta-p'; p.textContent = 'Tenhle tip máš zdarma. Ostatní zápasy s rozborem odemkneš na 3\u00a0dny.'; h.appendChild(p);
@@ -35,7 +36,7 @@
   function garText() {
     document.querySelectorAll('#v-vysledky section.gar-s').forEach(function (g) {
       var b = g.querySelector('.v10-gbtn'); if (!b || g.querySelector('.v10-gtxt')) return;
-      var gt = document.createElement('p'); gt.className = 'v10-gtxt'; gt.textContent = 'Všechny dnešní tipy, střelce a góly odemkneš na 3 dny zdarma, bez karty.'; b.parentNode.insertBefore(gt, b);
+      var gt = document.createElement('div'); gt.className = 'v10-gtxt'; var gb = document.createElement('b'); gb.textContent = 'Odemkni všechno na 3 dny zdarma'; var gp2 = document.createElement('span'); gp2.textContent = 'Tipy u všech zápasů, střelci a góly. Bez karty.'; gt.appendChild(gb); gt.appendChild(gp2); b.parentNode.insertBefore(gt, b);
     });
   }
   function vysledky() {   // app-v2.40: Výsledky jako na webu – karty, ikony nadpisů, starší dny sbalené

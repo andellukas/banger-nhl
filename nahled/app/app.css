@@ -1117,3 +1117,10 @@ html.v9 body #v-ucet section.sec.z-prodej{background:none!important;box-shadow:n
 html.v9 body #v-ucet section.sec.z-prodej::before{display:none!important}
 html.v9 body #v-ucet section.sec.z-prodej .gar-box{border-radius:16px!important;padding:16px!important;margin-top:12px!important;color:var(--m,#9aa3ad)!important;font-size:13px!important;line-height:1.45!important}
 html.v9 body #v-ucet section.sec.z-prodej .gar-box b{display:block!important;color:var(--t,#f5f6f7)!important;font-size:16px!important;margin-bottom:4px!important}
+/* app-v2.48 (kritik aplikace 9. kolo) */
+html.v9 body #v-vysledky #vys-obsah section.gar-s .gar8 > .v10-gtxt{display:flex!important;flex-direction:column;gap:4px;margin:0!important}
+html.v9 body #v-vysledky section.gar-s .v10-gtxt b{font-size:16px;font-weight:700;color:var(--t,#f5f6f7)}
+html.v9 body #v-vysledky section.gar-s .v10-gtxt span{font-size:13px;line-height:1.45;color:var(--m,#9aa3ad)}
+html.v9 #hero button.lock.v10-sek{display:flex!important;align-items:center;justify-content:space-between;width:100%;min-height:48px;margin-top:12px;padding:0 16px!important;border:0!important;border-radius:12px!important;background:rgba(255,255,255,.08)!important;color:#f5f6f7!important;font-size:16px!important;font-weight:600!important}
+html.v9 #hero button.lock.v10-sek .go{color:#32d17a!important}
+html.v9 body #v-ucet .tile,html.v9 body #v-ucet #vipBlok,html.v9 body #v-ucet .gar-box{padding:16px!important}
