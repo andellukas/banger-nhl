@@ -1,6 +1,6 @@
 {
  "model": "CORE 4.3 SE v2.5",
- "vytvoreno": "2026-12-30T19:45:03Z",
+ "vytvoreno": "2026-12-30T19:49:12Z",
  "tipDne": 2026020637,
  "tipyZamcene": false,
  "tipuDnes": 1,
@@ -8,7 +8,7 @@
  "tipDneTym": "WSH",
  "tipDneOd": 1.6,
  "tipDneKurz": 1.676,
- "aktualizace": "2026-12-30T19:33:14Z",
+ "aktualizace": "2026-12-30T19:48:30Z",
  "zapasy": [
   {
    "gameId": 2026020637,
@@ -216,13 +216,13 @@
    "start": "2026-12-31T00:30:00Z",
    "home": "BOS",
    "away": "EDM",
-   "predictedAt": "2026-12-30T19:18:07+00:00",
+   "predictedAt": "2026-12-30T19:48:30+00:00",
    "version": "shadow-v1.19",
    "tip": null,
-   "sha": "00848c520d802917",
+   "sha": "a125daad334a1126",
    "homeShort": "Boston",
    "awayShort": "Edmonton",
-   "pHome": 0.446,
+   "pHome": 0.4401,
    "marketPHome": 0.4486,
    "decHome": 2.14,
    "decAway": 1.741,
@@ -246,8 +246,8 @@
    "kdy": "v noci na čtvrtek 1:30",
    "fav": "EDM",
    "favShort": "Edmonton",
-   "favP": 0.554,
-   "vyplatiOd": 1.81,
+   "favP": 0.5599,
+   "vyplatiOd": 1.79,
    "edge": null,
    "cesi": [
     {
@@ -266,8 +266,8 @@
      "cech": null
     },
     "EDM": {
-     "jmeno": "Tristan Jarry",
-     "stav": "posledni zapas",
+     "jmeno": "Devon Levi",
+     "stav": "confirmed",
      "cech": null
     }
    },
@@ -308,15 +308,8 @@
      }
     }
    },
-   "gkAlt": {
-    "EDM": [
-     "Andersen",
-     0.5607
-    ]
-   },
-   "gkNepotvrzen": [
-    "EDM"
-   ],
+   "gkAlt": {},
+   "gkNepotvrzen": [],
    "verdikt": null,
    "rozborZamceny": true,
    "tipDrive": null
@@ -680,16 +673,16 @@
    "start": "2026-12-31T19:00:00Z",
    "home": "OTT",
    "away": "PIT",
-   "predictedAt": "2026-12-30T19:18:07+00:00",
+   "predictedAt": "2026-12-30T19:48:30+00:00",
    "version": "shadow-v1.19",
    "tip": null,
    "sha": "c57b69ae41739510",
    "homeShort": "Ottawa",
    "awayShort": "Pittsburgh",
    "pHome": 0.6331,
-   "marketPHome": 0.6309,
-   "decHome": 1.521,
-   "decAway": 2.6,
+   "marketPHome": 0.6447,
+   "decHome": 1.488,
+   "decAway": 2.7,
    "homeScore": null,
    "awayScore": null,
    "homeWin": null,
