@@ -4,7 +4,7 @@
 // Data: /data/dnes.json (generátor), účet a kredity: /api/*.php (server-v0.3).
 // Všechna data se vkládají přes textContent, nikdy jako HTML.
 'use strict';
-const VERZE = 'app-v3.0';   // app-v2.53 (backtest-od-2023): zpětný výpočet od roku z test.json (góly od 2023/24)   // app-v2.26: tlačítko Vstoupit do klubu VIP
+const VERZE = 'app-v3.0';   // app-v2.54: vítěz od 2021/22; app-v2.53 (backtest-od-2023): zpětný výpočet od roku z test.json (góly od 2023/24)   // app-v2.26: tlačítko Vstoupit do klubu VIP
 //   // app-v2.25: zamčené tipy kromě Tipu dne, hlídání brankářů jen v předplatném
 //   // app-v2.24: nabídka Celý BANGER za 249 Kč místo jen Kdo dá gól (Lukáš 25. 12. 20:30)
 // app-v2.23: góly proti čáře sázkovky
@@ -844,7 +844,7 @@ let vysNacteno = false;
 // app-v0.97 (pořadník 4a-5): čísla ze zpětného testu z /data/test.json (obnovuje se při každém nasazení), jinak poslední známá
 const zze = (n) => { const t = String(n); return [12, 13, 14, 17].includes(+n) || '2347'.includes(t[0]) || (n >= 100 && n < 200) ? 'ze' : 'z'; };   // app-v1.07 kritik 12: „ze 4“, „z 5“
 const gol = (n) => `${n} ${n === 1 ? 'gól' : n >= 2 && n <= 4 ? 'góly' : 'gólů'}`;
-const TEST0 = { zapasu: 8831, vitez: { tipu: 1921, vyslo: 1064, zisk: 2728, od: '2019-10' } };
+const TEST0 = { zapasu: 8831, vitez: { zapasu: 6919, tipu: 1509, vyslo: 861, zisk: 210, od: '2021-10' } };   // app-v2.54 (backtest-od-2021)
 const MES2 = ['ledna', 'února', 'března', 'dubna', 'května', 'června', 'července', 'srpna', 'září', 'října', 'listopadu', 'prosince'];
 const odMes = (o, zal) => { const x = (o && o.od) || zal; return `${MES2[+x.slice(5, 7) - 1]} ${x.slice(0, 4)}`; };   // app-v2.53 (backtest-od): „října 2023“ z test.json
 const tis = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0');
@@ -874,7 +874,7 @@ async function nactiVysledky() {
   const fav = hot.filter((z) => (z.pHome >= 0.5) === !!z.homeWin).length;
   // app-v0.86 (Lukáš 12. 12. 10:13): nahoře dlouhodobý test na 8 828 zápasech, živé tipy pod ním
   const t8 = el('section', 'hk8 test8');
-  t8.appendChild(el('p', 'kdy', `Zpětný výpočet od ${odMes(TV, '2019-10')} · ${tis(TV.zapasu || TE.zapasu)} zápasů`));
+  t8.appendChild(el('p', 'kdy', `Zpětný výpočet od ${odMes(TV, '2021-10')} · ${tis(TV.zapasu || TE.zapasu)} zápasů`));
   t8.appendChild(el('p', 'hk8-v num ok', `${TV.zisk > 0 ? '+' : TV.zisk < 0 ? '\u2212' : ''}${tis(Math.abs(TV.zisk))}\u00a0Kč`));
   { const pv = el('p', 'hk8-p'); pv.appendChild(el('span', 'hk-r1', 'zpětný výpočet: 100\u00a0Kč na každý tip')); pv.appendChild(el('span', 'hk-r2', `(${Tpres} ${zze(TV.tipu)} ${tis(TV.tipu)} tipů vyšlo)`)); t8.appendChild(pv); }   // app-v1.35: po řádcích jako Góly
   const tr8 = el('div', 'hk8-r'); const a8 = el('span', null, 'Vítěze trefíme v '); a8.appendChild(el('b', 'num', `${Math.round(TE.trefaModel || 60)}\u00a0%`)); a8.append(' zápasů'); a8.childNodes[a8.childNodes.length - 1].textContent = ' všech zápasů'; tr8.appendChild(a8); t8.appendChild(tr8);   // app-v1.48 (kritik 5. kolo): jedna věta   // app-v1.44 jako web   // app-v1.34 (Lukáš 22:20): přesnost modelu místo 55 % tipů   // app-v0.95 (kritik): 59,9 vs 60,7 mátlo
