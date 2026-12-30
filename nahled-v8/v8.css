@@ -2493,3 +2493,7 @@ html.v9 body main .klub-dl .dl{box-sizing:border-box}
 html.v9 body main .klub-dl .dl-v{display:block;margin-top:auto;padding-top:8px;font-size:16px;font-weight:700;line-height:1.25;color:var(--t)}
 html.v9 body main .klub-dl .dl-s .dl-v{color:#32d17a}
 @media (max-height:727px){html.klub-prem body main .klub-dl .dl-v{display:none}}
+/* jtf-v1.6 (kritik 6. kolo): v „Podrobně“ místo čísel tečka 8 px – šedá zavřená, zelená otevřená (číslované jsou jen kroky Jak vzniká tip) */
+html.v9 body main .jtf-met .met-kap .met-n.jtf-tecka{width:8px!important;height:8px!important;flex:0 0 8px!important;margin:0!important;padding:0!important;border:0!important;border-radius:50%!important;background:rgba(255,255,255,.28)!important;box-shadow:none!important}
+html.v9 body main .jtf-met .met-kap[open] .met-n.jtf-tecka{background:#32d17a!important;border:0!important}
+/* /jtf-v1.6 */
