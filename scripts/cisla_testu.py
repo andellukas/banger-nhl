@@ -13,6 +13,10 @@ import sys
 MODEL = "core43se_v2_5_sestavy"   # model CORE 4.3 SE v2.5, který tipuje naživo
 GOLY = "goals_v1"                 # model gólů, který tipuje naživo
 PRAH = 0.05                       # tip jen při rozdílu aspoň 5 %
+# cisla_testu-v1.2 / obdobi-v1.0 (Lukáš 30. 12. 17:30: „od 2019 působí staře“): od které sezóny (rok začátku) ukazujeme zpětný výpočet.
+# Vybráno z dat backtest-v2.16 (obdobi): vítěz je v plusu jen od 2019 (od 2020 a později ≤ 0 Kč), góly mají nejlepší a nejnovější období od 2023/24.
+OD_VITEZ = 2019
+OD_GOLY = 2023
 
 
 def sazky(seznam, prah=PRAH):
@@ -22,13 +26,27 @@ def sazky(seznam, prah=PRAH):
     raise KeyError(f"chybí sázky s prahem {prah}")
 
 
+def obdobi(ob, od):
+    """Součty od sezóny `od` (rok začátku) + průběžný zisk po měsících pro graf."""
+    sez = {k: v for k, v in ob["sezony"].items() if int(k[:4]) >= od and v["tipu"]}
+    mes = {k: v for k, v in ob["mesice"].items() if (int(k[:4]) if int(k[5:7]) >= 9 else int(k[:4]) - 1) >= od}
+    if not sez or not mes:
+        raise KeyError(f"žádná data od sezóny {od}")
+    kum, krivka = 0, []
+    for k in sorted(mes):
+        kum += int(mes[k]["zisk"]); krivka.append([k, kum])
+    soucet = {x: sum(int(v[x]) for v in sez.values()) for x in ("zapasu", "tipu", "vyslo", "zisk")}
+    soucet["zapasu"] = sum(int(v["zapasu"]) for k, v in ob["sezony"].items() if int(k[:4]) >= od)
+    return {**soucet, "od": sorted(mes)[0], "odSezona": od}, krivka
+
+
 def spocitej(d):
     trh = d["result"]["market"]
     m = trh[MODEL]
     v = sazky(trh[f"{MODEL} betting"])
     tipu = int(v["bets"])
     out = {
-        "verze": "cisla_testu-v1.1",   # v1.1: průběžný zisk po měsících pro graf na Výsledcích (Lukáš 25. 12. 21:42)
+        "verze": "cisla_testu-v1.2",   # v1.2: období od OD_VITEZ / OD_GOLY (obdobi-v1.0); v1.1: průběžný zisk po měsících pro graf na Výsledcích (Lukáš 25. 12. 21:42)
         "zdroj": d.get("version"),
         "vytvoreno": d.get("generatedAt"),
         "zapasu": int(m["games"]),
@@ -43,8 +61,14 @@ def spocitej(d):
         for k in sorted(mes):
             kum += int(mes[k]["zisk"]); krivka.append([k, kum])
         out["vitezKrivka"] = krivka   # [[RRRR-MM, zisk v Kč na sázky po 100 Kč od začátku], …]
+    ob = (trh.get("obdobi") or {}).get(MODEL)
+    if ob:
+        out["vitez"], out["vitezKrivka"] = obdobi(ob, OD_VITEZ)
     g = (d.get("goals") or {}).get("market") or {}
-    if g.get(f"{GOLY} betting"):
+    gob = (g.get("obdobi") or {}).get(GOLY)
+    if gob:
+        out["goly"], out["golyKrivka"] = obdobi(gob, OD_GOLY)
+    elif g.get(f"{GOLY} betting"):
         gs = sazky(g[f"{GOLY} betting"])
         gt = int(gs["bets"])
         out["goly"] = {"zapasu": int(g.get("matchedGames", 0)), "tipu": gt, "vyslo": round(gs["hitRate"] * gt), "zisk": round(gs["profitUnits"] * 100)}
