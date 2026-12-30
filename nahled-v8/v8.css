@@ -1749,3 +1749,11 @@ html.v9.v9.v9:not(.ja-prem) body main .karta.nab.nab.nab > a.tg-ja.tg-ja{display
 html.v9.v9.v9.ja-prem body main .karta.nab.nab.nab > a.tg-ne.tg-ne{display:none!important}
 .v9 main .vr-v.ko b.num{color:#ff6b6b!important}
 .v9 main .vr-v.ok b.num{color:#32d17a!important}
+/* v10-0.51 (kritik 18. kolo: Kdo za tím stojí, zápas a Účet po přihlášení 10/10) – jedna tloušťka čar 1 px, jeden styl kroužků, spodní okraj karet s nabídkou */
+.v9 main .kroky > li,.v9 main ol.kroky > li.kr,.v9 main .br-pv{border-bottom:0!important}
+.v9 main .kroky > li + li,.v9 main .br-pv + .br-pv{border-top:1px solid rgba(255,255,255,.06)!important}
+.v9 main a.vt{border-bottom:0!important}
+html.v9 body main section[class] .karta[class] .kr-n.num{box-shadow:none!important}
+.v9 main .karta.nab .akce > :last-child,.v9 main .karta.nab .akce p:last-child,.v9 main .karta.plan > :last-child,.v9 main .karta.plan a:last-child{margin-bottom:0!important}
+.v9 main .zpet a,.v9 main .zpet a *{font-size:16px!important}
+.v9 main .met-cis > .met-d small{font-size:13px!important}

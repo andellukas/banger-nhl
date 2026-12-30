@@ -74,7 +74,8 @@
     $('#brJedP').classList.toggle('pozor', !j);
     if (!t.length) box.appendChild(el('p', 'br-nic', st.data ? 'Dnes zatím žádný tip. Objeví se, jakmile výpočet najde výhodný kurz.' : 'Načítám dnešní tipy…'));
     t.forEach(function (x) { var v = radek(x, j); soucet += v[1]; if (x.zam) zamcenych++; box.appendChild(v[0]); });
-    var n = t.filter(function (x) { return !x.zam; }).length;   // bankroll-v2.2: součet jen za tipy s částkou
+    var n = t.filter(function (x) { return !x.zam; }).length;
+    var dh = $('#brDenH'); if (dh && t.length) { var dd = t[0].z.gameDate, dn = (st.data && st.data.zapasy || []).filter(function (z) { return z.homeScore == null; }).map(function (z) { return z.gameDate; }).sort()[0]; dh.textContent = dd && dn && dd > dn ? 'Zítra vsaď' : 'Dnes vsaď'; }   // bankroll-v2.8 (kritik 18. kolo): nadpis podle dne tipů   // bankroll-v2.2: součet jen za tipy s částkou
     $('#brSoucet').hidden = n < 2 || !t.some(function (x) { return !x.zam; });
     $('#brSoucet').textContent = '';
     $('#brSoucet').appendChild(el('span', '', n > 1 ? 'Celkem ' + n + '\u00a0' + (n < 5 ? 'tipy' : 'tipů') : 'Celkem dnes'));   // bankroll-v2.4 (kritik 4. kolo): na jeden řádek
