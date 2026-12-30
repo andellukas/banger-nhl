@@ -1623,3 +1623,20 @@ html.v9 body main section .sek-h > span:not(.tg-ja),html.v9 body main section[cl
 .v9 main #brHistV{font-size:28px!important}
 .v9 main .br-r .br-c,.v9 main .br-r b.num{font-size:16px!important}
 .v9 main .karta.tip.vipz .tip-k span{color:#f2c75e!important}
+/* v10-0.31 (kritik 7. kolo): typografická stupnice – 13 (popisky) / 16 (text, řádky) / 20 (nadpisy sekcí, čísla v řádcích) / 28 (nadpisy stránek, hlavní čísla) */
+.v9 main .sek-h h2,.v9 main h3.jak-h3{font-size:20px!important}
+.v9 main a.odk,.v9 main button.odk,.v9 main .seg button,.v9 main p.hk-stat,.v9 main p.met-h,.v9 main p.met-j,.v9 main b.num.gt-p,.v9 main .vic-b{font-size:16px!important}
+.v9 main p.txt,.v9 main p.hk-p,.v9 main p.core-p,.v9 main .kroky li b{font-size:16px!important}
+.v9 main small,.v9 main p.gar-m,.v9 main .kroky li small{font-size:13px!important}
+.v9 main h2.core-n,.v9 main b.cas,.v9 main .tabule b.num{font-size:28px!important}
+.v9 main .karta.tip h2{font-size:24px!important}
+/* v10-0.31: zbylé mezivelikosti do stupnice */
+.v9 main .met-l li,.v9 main details.ot > p,.v9 main .vr-t span,.v9 main .bz-h b,.v9 main .bz-h span,.v9 main .kurz span,.v9 main .br-pv p,.v9 main .tb-t span{font-size:13px!important}
+.v9 main .bg .bj,.v9 main details.ot > summary,.v9 main .tit p,.v9 main .vr-v b.num,.v9 main summary .met-t,.v9 main .pl-l li span,.v9 main .db-t b,.v9 main .db-t p,.v9 main p.nab-p,.v9 main .gt-r .gt-j,.v9 main .db-z span,.v9 main .vipz-b span,.v9 main .ra span,.v9 main .vt-t b,.v9 main .vt-v b,.v9 main .karta > p:not([class]),.v9 main .karta > b{font-size:16px!important}
+.v9 main .met-d b.num,.v9 main .kurz b.num,.v9 main .tab-c b.num:not(.tp){font-size:20px!important}
+.v9 main .karta.blok.v10-td h2{font-size:24px!important}
+.v9 main .karta.blok.v10-td p.txt{font-size:13px!important}
+.v9 main .core-s{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important}
+.v9 main .core-s > div{min-width:0}
+.v9 main .core-s b.num{font-size:20px!important}
+.v9 main .core-s small{line-height:1.3}
