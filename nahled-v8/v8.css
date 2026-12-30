@@ -1707,3 +1707,19 @@ html.v9 body main .met-kap p.met-h{font-size:13px!important;font-weight:700!impo
 .v9 main a.db-z .db-go{color:var(--m,#9aa3ad)!important;font-weight:400!important;font-size:13px!important;margin-left:auto}
 .v9 main a.db-z::after{content:"";flex:0 0 auto;width:7px;height:7px;margin-left:10px;border-right:2px solid var(--m,#9aa3ad);border-top:2px solid var(--m,#9aa3ad);transform:rotate(45deg)}
 .v9 main a.db-z .zamek{color:var(--m,#9aa3ad)}
+/* v10-0.44 (kritik 14. kolo: Ceník a Kdo za tím stojí 10/10) – rozmazání střelců nesmí prosakovat do čar; poslední mezivelikosti písma do stupnice */
+.v9 main .karta.gt > .gt-r{overflow:hidden}
+.v9 .zal a{font-size:15px}
+.v9 main .tab .v10-odz,.v9 main .v10-odz-v{font-size:16px!important}
+.v9 main .karta.vys small{font-size:16px!important}
+.v9 main .karta.vys > div + div b.num{font-size:16px!important}
+.v9 main .vr b.num,.v9 main .vr-v b.num{font-size:16px!important}
+.v9 main .vipz-b b,.v9 main .vipz-b span{font-size:16px!important}
+.v9 main .zpet a{font-size:16px!important}
+.v9 main .uc-k,.v9 main .uc-k *:not(h2):not(.tip-k):not(.tip-k *){font-size:16px}
+.v9 main .uc-k .tip-k,.v9 main .uc-k .tip-k *{font-size:13px!important}
+.v9 main .br-k label,.v9 main .br-k .br-l,.v9 main .br-k small,.v9 main #brJedP{font-size:13px!important}
+.v9 main .br-k .br-jed b,.v9 main .br-k h3{font-size:20px!important}
+.v9 main .br-in .br-inl,.v9 main .br-in .br-kc,.v9 main .uc-tab,.v9 main .uc-odh,.v9 main p.br-nic{font-size:16px!important}
+.v9 main .br-hl span{font-size:20px!important}
+.v9 main label.uc-lb,.v9 main .uc-s > span,.v9 main .uc-s > span a{font-size:13px!important}
