@@ -21,7 +21,7 @@ import urllib.parse
 import urllib.request
 from datetime import datetime, timezone
 
-VERZE = "kurzy-cz-v2.0"   # v2.0: Merkur CZ, rozvrh 2× denně CZ + 1× Pinnacle; v1.1: i názvy trhů (markets); v1.2: malý souhrn posledni.json (vítěz, 1X2, góly) napárovaný na NHL zkratky, surová data jen 3 dny
+VERZE = "kurzy-cz-v2.1"   # v2.1: HTTP 404 (sázkovka bez NHL) taky vede k týdenní pauze; v2.0: Merkur CZ, rozvrh 2× denně CZ + 1× Pinnacle; v1.1: i názvy trhů (markets); v1.2: malý souhrn posledni.json (vítěz, 1X2, góly) napárovaný na NHL zkratky, surová data jen 3 dny
 HOST = "https://api.oddspapi.io/v4"
 NHL = 234
 HOKEJ = 15
@@ -170,6 +170,9 @@ def main():
                 sz["bez_nhl"] = sz.get("bez_nhl", 0) + 1
                 if sz["bez_nhl"] >= 3: sz["pauza_do"] = ted + 7 * 86400; sz["bez_nhl"] = 0
         else:
+            if k == 404:   # kurzy-cz-v2.1: FIXTURE_NOT_FOUND = sázkovka NHL nemá (Merkur 31. 12.) – počítá se jako běh bez NHL
+                sz["bez_nhl"] = sz.get("bez_nhl", 0) + 1
+                if sz["bez_nhl"] >= 3: sz["pauza_do"] = ted + 7 * 86400; sz["bez_nhl"] = 0
             stav.setdefault("chyby", []).append({"kdy": den, "sazkovka": s, "http": k, "text": (o or {}).get("chyba", "")[:200]})
             stav["chyby"] = stav["chyby"][-20:]
     stav.update({"posledni": ted, "verze": VERZE, "naposledy": souhrn, "kdy": den})
