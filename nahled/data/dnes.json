@@ -1,14 +1,14 @@
 {
  "model": "CORE 4.3 SE v2.5",
- "vytvoreno": "2026-12-30T23:53:20Z",
- "tipDne": 2026020637,
+ "vytvoreno": "2026-12-31T00:10:48Z",
+ "tipDne": 2026020646,
  "tipyZamcene": false,
- "tipuDnes": 1,
+ "tipuDnes": 3,
  "tipDneDruh": "model",
- "tipDneTym": "WSH",
- "tipDneOd": 1.6,
- "tipDneKurz": 1.676,
- "aktualizace": "2026-12-30T23:37:07Z",
+ "tipDneTym": "STL",
+ "tipDneOd": 2.14,
+ "tipDneKurz": 2.4,
+ "aktualizace": "2026-12-31T00:07:33Z",
  "zapasy": [
   {
    "gameId": 2026020637,
@@ -26,23 +26,23 @@
    "marketPHome": 0.4279,
    "decHome": 2.24,
    "decAway": 1.676,
-   "homeScore": null,
-   "awayScore": null,
-   "homeWin": null,
-   "profit": null,
-   "golyHranice": null,
-   "golyKurz": null,
-   "golyZisk": null,
-   "golyTip": null,
+   "homeScore": 2,
+   "awayScore": 4,
+   "homeWin": 0,
+   "profit": 0.676,
+   "golyHranice": 5.5,
+   "golyKurz": 2.09,
+   "golyZisk": -1.0,
+   "golyTip": "mene",
    "golySance": null,
-   "golyCelkem": null,
-   "golyVysel": null,
+   "golyCelkem": 6,
+   "golyVysel": 0,
    "url": "../zapas/2026-12-30-washington-ny-islanders.html",
    "homeName": "New York Islanders",
    "awayName": "Washington Capitals",
    "slug": "2026-12-30-washington-ny-islanders",
    "hasGoals": true,
-   "cas": "Hraje se",
+   "cas": "22:00",
    "kdy": "ve středu 22:00",
    "fav": "WSH",
    "favShort": "Washington",
@@ -106,7 +106,7 @@
    },
    "gkAlt": {},
    "gkNepotvrzen": [],
-   "verdikt": "Vsadit na Washington, ale jen při kurzu 1,60 a vyšším.",
+   "verdikt": null,
    "rozborZamceny": false,
    "tipDrive": null
   },
@@ -142,7 +142,7 @@
    "awayName": "Buffalo Sabres",
    "slug": "2026-12-30-buffalo-florida",
    "hasGoals": true,
-   "cas": "v noci 1:00",
+   "cas": "Hraje se",
    "kdy": "v noci na čtvrtek 1:00",
    "fav": "FLA",
    "favShort": "Florida",
@@ -206,8 +206,8 @@
    },
    "gkAlt": {},
    "gkNepotvrzen": [],
-   "verdikt": null,
-   "rozborZamceny": true,
+   "verdikt": "Bez sázky na vítěze. Výhoda proti sázkovkám nestačí.",
+   "rozborZamceny": false,
    "tipDrive": null
   },
   {
@@ -216,16 +216,16 @@
    "start": "2026-12-31T00:30:00Z",
    "home": "BOS",
    "away": "EDM",
-   "predictedAt": "2026-12-30T23:37:07+00:00",
+   "predictedAt": "2026-12-31T00:07:33+00:00",
    "version": "shadow-v1.19",
    "tip": null,
-   "sha": "eaf9432f2a18aa88",
+   "sha": "a2273a2a86ea22d8",
    "homeShort": "Boston",
    "awayShort": "Edmonton",
    "pHome": 0.4401,
-   "marketPHome": 0.4486,
-   "decHome": 2.14,
-   "decAway": 1.741,
+   "marketPHome": 0.4365,
+   "decHome": 2.2,
+   "decAway": 1.704,
    "homeScore": null,
    "awayScore": null,
    "homeWin": null,
@@ -320,10 +320,10 @@
    "start": "2026-12-31T02:30:00Z",
    "home": "VAN",
    "away": "SEA",
-   "predictedAt": "2026-12-30T23:37:07+00:00",
+   "predictedAt": "2026-12-31T00:07:33+00:00",
    "version": "shadow-v1.19",
    "tip": null,
-   "sha": "62c1dbb7562fb264",
+   "sha": "aa9dc284e01ba4b4",
    "homeShort": "Vancouver",
    "awayShort": "Seattle",
    "pHome": 0.4824,
@@ -427,10 +427,10 @@
    "start": "2026-12-31T03:00:00Z",
    "home": "LAK",
    "away": "TOR",
-   "predictedAt": "2026-12-30T23:37:07+00:00",
+   "predictedAt": "2026-12-31T00:07:33+00:00",
    "version": "shadow-v1.19",
    "tip": null,
-   "sha": "8fb612e51b976d62",
+   "sha": "6c73e9173b39d3de",
    "homeShort": "Los Angeles",
    "awayShort": "Toronto",
    "pHome": 0.6367,
@@ -529,13 +529,13 @@
    "start": "2026-12-31T19:00:00Z",
    "home": "CBJ",
    "away": "WSH",
-   "predictedAt": "2026-12-30T23:37:07+00:00",
+   "predictedAt": "2026-12-31T00:07:33+00:00",
    "version": "shadow-v1.19",
    "tip": null,
-   "sha": "38f12e708c03d6c4",
+   "sha": "1647d56f4f482f06",
    "homeShort": "Columbus",
    "awayShort": "Washington",
-   "pHome": 0.3697,
+   "pHome": 0.4381,
    "marketPHome": 0.4826,
    "decHome": 1.98,
    "decAway": 1.847,
@@ -559,8 +559,8 @@
    "kdy": "dnes 20:00",
    "fav": "WSH",
    "favShort": "Washington",
-   "favP": 0.6303,
-   "vyplatiOd": 1.59,
+   "favP": 0.5619,
+   "vyplatiOd": 1.78,
    "edge": null,
    "cesi": [],
    "brankari": {
@@ -575,7 +575,7 @@
      "cech": null
     }
    },
-   "tipZamceny": true,
+   "tipZamceny": false,
    "kurzyCZ": {
     "betano.cz": {
      "kdy": "2026-12-30T2321Z",
@@ -598,11 +598,11 @@
    "gkAlt": {
     "CBJ": [
      "Talbot",
-     0.3601
+     0.4278
     ],
     "WSH": [
      "Lindgren",
-     0.6171
+     0.5479
     ]
    },
    "gkNepotvrzen": [
@@ -619,10 +619,10 @@
    "start": "2026-12-31T19:00:00Z",
    "home": "DET",
    "away": "CAR",
-   "predictedAt": "2026-12-30T23:37:07+00:00",
+   "predictedAt": "2026-12-31T00:07:33+00:00",
    "version": "shadow-v1.19",
    "tip": null,
-   "sha": "e657f1120f8ff1e4",
+   "sha": "5a161ed18fc7bcf5",
    "homeShort": "Detroit",
    "awayShort": "Carolina",
    "pHome": 0.2495,
@@ -726,10 +726,10 @@
    "start": "2026-12-31T19:00:00Z",
    "home": "OTT",
    "away": "PIT",
-   "predictedAt": "2026-12-30T23:37:07+00:00",
+   "predictedAt": "2026-12-31T00:07:33+00:00",
    "version": "shadow-v1.19",
    "tip": null,
-   "sha": "357d3ee307545d19",
+   "sha": "2ff988f62d275dd8",
    "homeShort": "Ottawa",
    "awayShort": "Pittsburgh",
    "pHome": 0.6331,
@@ -833,10 +833,10 @@
    "start": "2026-12-31T19:00:00Z",
    "home": "TBL",
    "away": "MTL",
-   "predictedAt": "2026-12-30T23:37:07+00:00",
+   "predictedAt": "2026-12-31T00:07:33+00:00",
    "version": "shadow-v1.19",
    "tip": null,
-   "sha": "64cfff3de35fec60",
+   "sha": "81da607092a38e4d",
    "homeShort": "Tampa Bay",
    "awayShort": "Montréal",
    "pHome": 0.5285,
@@ -946,10 +946,10 @@
    "start": "2026-12-31T20:00:00Z",
    "home": "VGK",
    "away": "STL",
-   "predictedAt": "2026-12-30T23:37:07+00:00",
+   "predictedAt": "2026-12-31T00:07:33+00:00",
    "version": "shadow-v1.19",
-   "tip": null,
-   "sha": "2cf023c5454515dc",
+   "tip": "away",
+   "sha": "41862d896f7838d9",
    "homeShort": "Vegas",
    "awayShort": "St. Louis",
    "pHome": 0.5321,
@@ -977,8 +977,8 @@
    "fav": "VGK",
    "favShort": "Vegas",
    "favP": 0.5321,
-   "vyplatiOd": 1.88,
-   "edge": null,
+   "vyplatiOd": 2.14,
+   "edge": 0.123,
    "cesi": [
     {
      "tym": "VGK",
@@ -997,7 +997,7 @@
      "cech": null
     }
    },
-   "tipZamceny": true,
+   "tipZamceny": false,
    "kurzyCZ": {
     "betano.cz": {
      "kdy": "2026-12-30T2321Z",
@@ -1048,8 +1048,8 @@
     "STL",
     "VGK"
    ],
-   "verdikt": null,
-   "rozborZamceny": true,
+   "verdikt": "Vsadit na St. Louis, ale jen při kurzu 2,14 a vyšším. Nejlíp až po potvrzení brankáře.",
+   "rozborZamceny": false,
    "tipDrive": null
   },
   {
@@ -1058,10 +1058,10 @@
    "start": "2026-12-31T23:00:00Z",
    "home": "UTA",
    "away": "COL",
-   "predictedAt": "2026-12-30T23:37:07+00:00",
+   "predictedAt": "2026-12-31T00:07:33+00:00",
    "version": "shadow-v1.19",
    "tip": null,
-   "sha": "d327c2984354404a",
+   "sha": "692af3fe871e1983",
    "homeShort": "Utah",
    "awayShort": "Colorado",
    "pHome": 0.417,
@@ -1171,10 +1171,10 @@
    "start": "2027-01-01T01:00:00Z",
    "home": "CGY",
    "away": "WPG",
-   "predictedAt": "2026-12-30T23:37:07+00:00",
+   "predictedAt": "2026-12-31T00:07:33+00:00",
    "version": "shadow-v1.19",
    "tip": null,
-   "sha": "0d04bdaa0892b5ac",
+   "sha": "9f0e8741bd6dc60e",
    "homeShort": "Calgary",
    "awayShort": "Winnipeg",
    "pHome": 0.515,
@@ -1283,10 +1283,10 @@
    "start": "2027-01-01T02:00:00Z",
    "home": "DAL",
    "away": "NYR",
-   "predictedAt": "2026-12-30T23:37:07+00:00",
+   "predictedAt": "2026-12-31T00:07:33+00:00",
    "version": "shadow-v1.19",
    "tip": null,
-   "sha": "79a79303e71ac947",
+   "sha": "cb6d61ee47e6598f",
    "homeShort": "Dallas",
    "awayShort": "NY Rangers",
    "pHome": 0.5362,
@@ -2481,47 +2481,47 @@
   }
  },
  "ukazkaDebaty": {
-  "slug": "2026-12-28-tampa-bay-carolina",
-  "datum": "2026-12-28",
-  "away": "Tampa Bay",
-  "home": "Carolina",
-  "skore": "6:2",
-  "tipTym": "Carolina",
+  "slug": "2026-12-30-washington-ny-islanders",
+  "datum": "2026-12-30",
+  "away": "Washington",
+  "home": "NY Islanders",
+  "skore": "4:2",
+  "tipTym": "Washington",
   "vyslo": true,
-  "kurz": 1.42,
+  "kurz": 1.676,
   "hlasy": [
    {
     "kdo": "model",
-    "text": "Šance na výhru: Tampa Bay 26 %, Carolina 74 %. V bráně počítáme: Vasilevskiy (Tampa Bay) a Kochetkov (Carolina).",
+    "text": "Šance na výhru: Washington 63 %, NY Islanders 37 %. V bráně počítáme: Thompson (Washington) a Sorokin (NY Islanders).",
     "body": [
      {
-      "t": "Forma: Carolina 3 z 5, Tampa Bay 2 z 5 posledních zápasů",
+      "t": "Forma: Washington 3 z 5, NY Islanders 4 z 5 posledních zápasů",
       "s": "nerozhoduje"
      },
      {
-      "t": "Domácí led: Carolina hraje doma",
-      "s": "pro"
+      "t": "Domácí led: NY Islanders hraje doma",
+      "s": "proti"
      },
      {
-      "t": "Brankář Carolina: Kochetkov – potvrzený",
+      "t": "Brankář Washington: Thompson – potvrzený",
       "s": "nerozhoduje"
      },
      {
-      "t": "Brankář Tampa Bay: Vasilevskiy – potvrzený",
+      "t": "Brankář NY Islanders: Sorokin – potvrzený",
       "s": "nerozhoduje"
      }
     ]
    },
    {
     "kdo": "trh",
-    "text": "U sázkovek má Carolina 68 %, kurz 1,42. U nás 74 %, proto se ten kurz vyplatí.",
+    "text": "U sázkovek má Washington 57 %, kurz 1,68. U nás 63 %, proto se ten kurz vyplatí.",
     "body": [
      {
-      "t": "Naše šance o 7 bodů vyšší než u sázkovek (74 % proti 68 %)",
+      "t": "Naše šance o 5 bodů vyšší než u sázkovek (63 % proti 57 %)",
       "s": "rozhodlo"
      },
      {
-      "t": "Kurz 1,42 platí, dokud neklesne pod 1,35",
+      "t": "Kurz 1,68 platí, dokud neklesne pod 1,60",
       "s": "pro"
      }
     ]
@@ -2533,14 +2533,14 @@
    },
    {
     "kdo": "goly",
-    "text": "Čekáme 5,9 gólu. Sázkovka má hranici 5,5, na góly tu výhodu nevidíme."
+    "text": "Čekáme 5,8 gólu. Sázkovka má hranici 5,5, spíš padne méně, kurz 2,09."
    },
    {
     "kdo": "verdikt",
-    "text": "Vsadit na Carolinu, ale jen při kurzu 1,35 a vyšším.",
+    "text": "Vsadit na Washington, ale jen při kurzu 1,60 a vyšším.",
     "body": [
      {
-      "t": "Zvážili jsme 7 věcí: 2 pro, 1 proti. Rozhodlo: naše šance o 7 bodů vyšší než u sázkovek (74 % proti 68 %).",
+      "t": "Zvážili jsme 7 věcí: 1 pro, 2 proti. Rozhodlo: naše šance o 5 bodů vyšší než u sázkovek (63 % proti 57 %).",
       "s": "souhrn"
      }
     ]
@@ -2548,8 +2548,8 @@
   ]
  },
  "bilance": {
-  "tipu": 36,
-  "vyslo": 21,
-  "kc_na_100": 486
+  "tipu": 37,
+  "vyslo": 22,
+  "kc_na_100": 554
  }
 }
