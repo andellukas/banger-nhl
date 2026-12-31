@@ -1,0 +1,45 @@
+/* playoff-v2.0 (Lukáš 31. 12. 2026 18:28): Šance na play-off NHL (playoff.html).
+   Pořadí v divizích je ve stránce zdarma; šance na postup a změna za týden přijdou jen předplatitelům a zkoušejícím
+   jako placená sada „playoff“ (api/unlock.php). Bez předplatného zůstane zámek a tlačítko. Vše přes textContent. */
+(function () {
+  var S = String.fromCharCode(47), API = location.origin + S + 'api' + S;
+  function api(c, telo) {
+    var o = telo === undefined ? { credentials: 'same-origin', cache: 'no-store' } : { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(telo) };
+    return fetch(API + c, o).then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { j.ok = r.ok && j.ok !== false; return j; }); }).catch(function () { return { ok: false }; });
+  }
+  function sp(x) { return x > 0.995 ? '>99\u00a0%' : x < 0.005 ? '<1\u00a0%' : Math.round(x * 100) + '\u00a0%'; }
+  function datum(s) { if (!s) return ''; var p = s.slice(0, 10).split('-'); return +p[2] + '.\u00a0' + +p[1] + '.'; }
+  function start() {
+    var box = document.getElementById('poBox'); if (!box) return;
+    api('me.php').then(function (ja) {
+      if (!(ja.ok && (ja.premium || ja.vip))) return;
+      api('unlock.php', { slug: 'playoff' }).then(function (u) {
+        var d = u && u.ok && u.pack && u.pack.content; if (!d || !d.tymy) return;
+        var jm = {};
+        [].forEach.call(box.querySelectorAll('.po-r'), function (r) {
+          var t = r.getAttribute('data-t'), v = d.tymy[t]; if (!v) return;
+          jm[t] = (r.querySelector('.tl-t > span') || {}).textContent || t;
+          var b = r.querySelector('.po-p'); b.textContent = sp(v.p); b.classList.remove('po-uk');
+          var z = r.querySelector('.po-zm'), zm = Math.round((v.zm || 0) * 100);
+          if (v.zm != null && zm !== 0) { z.textContent = (zm > 0 ? '\u25B2\u00a0' : '\u25BC\u00a0') + Math.abs(zm); z.className = 'po-zm ' + (zm > 0 ? 'nah' : 'dol'); z.title = 'změna za týden v procentních bodech'; }
+          r.classList.toggle('po-jisty', v.p >= 0.9);
+        });
+        box.classList.remove('po-zam'); document.documentElement.classList.add('po-odemceno');
+        // hlavní karta: tým nejblíž 50 % (na hraně postupu)
+        var hr = Object.keys(d.tymy).filter(function (t) { return jm[t]; }).sort(function (a, b) { return Math.abs(d.tymy[a].p - 0.5) - Math.abs(d.tymy[b].p - 0.5); })[0];
+        var hk = document.getElementById('poHk');
+        if (hk && hr) {
+          hk.querySelector('.tip-k span').textContent = 'Na hraně postupu' + (d.aktualizace ? ' · ' + datum(d.aktualizace) : '');
+          var hv = hk.querySelector('.hk-v'); hv.textContent = sp(d.tymy[hr].p); hv.classList.add('num');
+          var pr = document.getElementById('poHp'), zm = d.tymy[hr].zm;
+          pr.textContent = jm[hr] + ' · na konci sezóny čekáme ' + d.tymy[hr].b + '\u00a0bodů';
+          var c = hk.querySelector('.po-cta'); if (c) c.remove(); var u = hk.querySelector('.po-ukz'); if (u) u.remove(); var z0 = hk.querySelector('.tip-k .zamek'); if (z0) z0.remove();
+        }
+        var sub = document.getElementById('poSub');
+        if (sub) sub.textContent = 'Z ' + (d.simulaci || 10000).toLocaleString('cs-CZ') + ' simulací zbytku sezóny' + (d.odDne ? ' · šipka = změna za poslední týden' : '');
+        try { dispatchEvent(new Event('banger:panel')); } catch (e) { }
+      });
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+})();

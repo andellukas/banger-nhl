@@ -2860,3 +2860,63 @@ html.v9 body main .pp-l details.pp-dal > summary .pp-dal-t b{color:var(--t)!impo
  html.v9 body main #co-dostanes .pp-l a.pp-r:nth-child(2){border-top:1px solid var(--ln)}
 }
 /* /predplatne-v2.0 */
+/* playoff-v2.0 + hraci-v1.0 + strely-v1.0 (Lukáš 31. 12. 2026 18:28): Šance na play-off, Statistiky hráčů, Mapa střel */
+html.v9 body main .po-hk .po-hv{font-size:20px!important;line-height:28px;font-weight:700}
+html.v9 body main .po-hk .hk-v.num{font-size:28px!important;line-height:34px}
+html.v9 body main .po-cta{margin-top:16px}
+html.v9 body main .po-cta .btn-z{display:flex;width:100%}
+html.v9 body main .po-v{display:flex;flex-direction:column;align-items:flex-end;gap:2px;min-width:56px}
+html.v9 body main .po-v .po-p{font-size:16px!important;line-height:22px;color:var(--t)}
+html.v9 body main .po-zam .po-v .po-p{color:var(--m)}
+html.v9 body main .po-v .po-zm{font-size:13px!important;line-height:16px;color:var(--m);font-weight:600;white-space:nowrap}
+html.v9 body main .po-v .po-zm:empty{display:none}
+html.v9 body main .po-v .po-zm.nah{color:var(--zl)}
+html.v9 body main .po-jisty .po-p{color:var(--zl)!important}
+html.v9 body main .hr-f{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:48px;margin:8px 0 0;padding:0;border:0;background:none;color:var(--t);font:inherit;cursor:pointer;text-align:left}
+html.v9 body main .hr-ft{display:flex;flex-direction:column;font-size:16px!important;line-height:22px;font-weight:600}
+html.v9 body main .hr-ft small{font-size:13px!important;line-height:18px;color:var(--m);font-weight:500}
+html.v9 body main .hr-sw{flex:none;position:relative;width:51px;height:31px;border-radius:16px;background:#3a3d42;transition:background .2s}
+html.v9 body main .hr-sw::after{content:"";position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;transition:transform .2s}
+html.v9 body main .hr-f[aria-checked=true] .hr-sw{background:var(--zl)}
+html.v9 body main .hr-f[aria-checked=true] .hr-sw::after{transform:translateX(20px)}
+html.v9 body main .hr-mimo{display:none!important}
+html.hr-jen-cz body main .hr-r:not(.hr-cz){display:none!important}
+html.hr-jen-cz body main .hr-r.hr-mimo{display:grid!important}
+html.v9 body main .hr-r .tl-v b{font-size:16px!important}
+html.v9 body main .mp .rb-plus,html.v9 body main .mp details.rb-d > summary .rb-plus{grid-area:p}
+html.v9 body main .mp-b{padding:4px 0 16px}
+html.v9 body main .mp-svg{display:block;width:100%;height:auto;margin:0 0 8px}
+html.v9 body main .mp-svg .mp-c{fill:none;stroke:rgba(255,255,255,.12);stroke-width:.5}
+html.v9 body main .mp-svg .mp-st{stroke:rgba(255,255,255,.24)}
+html.v9 body main .mp-svg .mp-t{stroke:rgba(255,255,255,.10)}
+html.v9 body main .mp-svg .mp-s{fill:none;stroke:#a3a8ae;stroke-width:.5;opacity:.75}
+html.v9 body main .mp-svg .mp-g{fill:var(--zl);stroke:none}
+html.v9 body main .mp-svg .mp-l{fill:#a3a8ae;font-size:5.2px;font-weight:600;font-family:inherit}
+html.v9 body main .mp-leg{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:0 0 12px;font-size:13px!important;line-height:18px;color:var(--s)}
+html.v9 body main .mp-li{display:inline-block;width:10px;height:10px;border-radius:50%;margin-left:8px}
+html.v9 body main .mp-li:first-child{margin-left:0}
+html.v9 body main .mp-lg{background:var(--zl)}
+html.v9 body main .mp-ls{border:1px solid #a3a8ae}
+html.v9 body main .mp-t3{border-top:1px solid var(--ln)}
+html.v9 body main .mp-tr{display:grid;grid-template-columns:64px 1fr 64px;align-items:center;min-height:44px;border-bottom:1px solid var(--ln)}
+html.v9 body main .mp-tr > span{text-align:center;font-size:13px!important;color:var(--s)}
+html.v9 body main .mp-tr > b{font-size:16px!important;font-weight:600;color:var(--s)}
+html.v9 body main .mp-tr > b:last-child{text-align:right}
+html.v9 body main .mp-tr > b.lep{color:var(--t)!important;font-weight:700}
+html.v9 body main .mp-th > b{font-size:13px!important;color:var(--m)}
+html.v9 body main .mp-gl{padding:8px 0;border-bottom:1px solid var(--ln)}
+html.v9 body main .mp-gr{display:flex;gap:8px;align-items:baseline;min-height:24px;font-size:13px!important;line-height:18px}
+html.v9 body main .mp-gr small{flex:none;width:124px;color:var(--m)}
+html.v9 body main .mp-gr span{color:var(--t);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html.v9 body main .mp-p{margin:12px 0 0;font-size:13px!important;line-height:18px;color:var(--s)}
+html.v9 body main .mp-hc{font-size:13px!important;line-height:18px;font-weight:500!important;color:var(--m)!important}   /* kritik: šance v hlavičce menším šedým (ne skóre) */
+html.v9 body main .mp-uk{margin:4px 0 4px;filter:blur(1.6px);opacity:.55}   /* zamčená mapa: rozmazaná ukázka bez dat */
+html.v9 body main .po-v .po-p:not(.po-uk){letter-spacing:.04em}
+html.v9 body main .po-zam .po-v .po-p.po-uk{color:var(--t)}
+html.v9 body main .po-ukz{margin:8px 0 0;font-size:16px!important;line-height:22px;color:var(--s)}
+html.v9 body main .po-ukz b{color:var(--t);font-weight:700}
+html.v9 body main .po-hk .tip-k .zamek{vertical-align:-2px;margin-right:4px}
+html.v9 body main #mapa .rb-k > details.rb-d{padding-left:0!important;padding-right:0!important}   /* kritik: stejný vnitřní okraj jako zamčená karta a Rozbor */
+html.v9 body main #mapa details.rb-d > summary .rb-c.mp-hc{font-size:13px!important;line-height:18px;font-weight:500!important;color:var(--m)!important}
+/* /playoff-v2.0 + hraci-v1.0 + strely-v1.0 */
+html.v9 body main .mp-sm{display:flex;justify-content:space-between;margin:0 0 4px;font-size:13px!important;line-height:18px;color:var(--s);font-weight:600}   /* strely-v1.0: směr útoku nad kluzištěm (text 13 px, ne v SVG) */
