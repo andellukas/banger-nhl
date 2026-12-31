@@ -96,7 +96,9 @@
     var m = document.querySelector('main'); if (!m) return;
     var k = document.createElement('a'); k.id = 'v10Konec'; k.className = 'v10-konec'; k.href = location.origin + S + 'ucet.html?koupit=premium_month';
     k.innerHTML = '<b>Zkušební dny skončily</b><span>Tipy na všechny zápasy, debata robotů a střelci jsou zase zamčené. Pokračuj za 249 Kč měsíčně.</span>';   // v10-0.68 (kritik celku): bez druhého tlačítka – hlavní výzva je v kartě
-    var t = m.querySelector('.tit'); if (t) t.insertAdjacentElement('afterend', k); else m.insertBefore(k, m.firstChild);
+    var t = m.querySelector('.tit');
+    if (/cenik\.html$/.test(location.pathname) && t && t.querySelector('p')) { t.querySelector('p').textContent = 'Zkušební dny skončily. Pokračuj s celým BANGERem.'; k = document.createElement('a'); }   // predplatne-v1.9 (kritik 6): v Ceníku bez druhého typu karty – jen podnadpis pod H1
+    else if (t) t.insertAdjacentElement('afterend', k); else m.insertBefore(k, m.firstChild);
     // v10-0.11 (kritik-uživatel): ztráta konkrétně – kolik dnešních tipů je teď zamčených
     try { fetch(location.origin + S + 'nahled/data/dnes.json', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) {
       var n = (d && d.tipuDnes) || 0, sp = k.querySelector('span'); if (!sp || n < 2) return;
@@ -119,7 +121,7 @@
   // predplatne-v1.7 (kritik): „Platby spouštíme brzy“ na 2,6 s místo podtextu pod klepnutým tlačítkem (výška podtextu se drží – nic se nehne); bez podtextu záložní hláška dole
   window.BANGER_brzy = function (b) {
     var t = null, row = b && b.closest && b.closest('.uc-plan');
-    if (row) t = row.querySelector('.uc-pt small');
+    if (row) { var bx = row.parentNode; t = (bx && bx.querySelector('.uc-ztrata')) || document.getElementById('ucPlatInfo'); }   // predplatne-v1.9 (kritik 6): cena v řádku zůstane, hláška místo řádku pod ním
     if (!t && b && b.classList && b.classList.contains('v10-konec')) t = b.querySelector('span');
     for (var n = b && b.nextElementSibling; !t && n; n = n.nextElementSibling) if (n.matches('p.cena, p.gar, p.pozn') && n.getClientRects().length) t = n;
     if (!t) { var ak = b && b.closest && b.closest('.akce, .nab, .gar-k'); t = ak && ak.querySelector('p.cena, p.gar, p.pozn'); }
