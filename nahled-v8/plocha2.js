@@ -103,7 +103,7 @@
       sp.textContent = 'Dnes máme ' + n + ' tipů a vidíš jen Tip dne. Zbylých ' + (n - 1) + ', debata robotů a střelci jsou zamčené. Pokračuj za 249 Kč měsíčně.';
     }).catch(function () { }); } catch (e) { }
     document.querySelectorAll('main a.btn-z').forEach(function (b) { if (/Vyzkoušet|3 dny zdarma|Odemknout/.test(b.textContent)) { b.textContent = 'Pokračovat za 249 Kč měsíčně'; b.setAttribute('href', location.origin + S + 'ucet.html?koupit=premium_month'); } });
-    document.querySelectorAll('main .cena').forEach(function (c) { if (/3 dny zdarma|odemkneš/.test(c.textContent)) c.textContent = 'Zrušíš kdykoli jedním klepnutím.'; });
+    document.querySelectorAll('main .cena').forEach(function (c) { if (/3 dny zdarma|odemkneš|Bez karty, po 3 dnech/.test(c.textContent)) c.textContent = 'Zrušíš kdykoli jedním klepnutím.'; });   // predplatne-v1.8: i text zkoušky v Ceníku
     // texty pro nového návštěvníka po konci zkoušky přepsat (kritik-uživatel)
     document.querySelectorAll('main a, main p, main small, main span').forEach(function (e) {
       if (e.children.length > 1) return;

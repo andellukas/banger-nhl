@@ -2695,6 +2695,16 @@ html.v9 body section[data-ik="deb"]{--zc:#9aa3ad;--zi:url("data:image/svg+xml,%3
 html.v9 .pl-brzy-t{color:var(--s)!important;font-size:13px!important;font-weight:400!important}
 html.v9 main button.btn-s.uc-odh{display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;color:var(--t)!important;font-size:16px!important}
 html.v9 .uc-sheet .btn-s{display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;text-align:center;color:var(--t)}
+/* predplatne-v1.8 (kritik 5. kolo) */
+html.v9 body main .plan .pl-l li.pl-ne,html.v9 body main .plan .pl-l li.pl-ne .pl-x{color:#8a8f98}   /* kontrast 5,5:1 na kartě */
+html.v9 body main .plan .pl-l li.pl-ne .pl-x{align-items:center;width:20px;height:22px}
+html.v9 body main .plan .pl-l li.pl-ne .pl-z{display:block;width:16px;height:16px}
+html.v9 #ucPlany a.uc-cenik{display:flex!important;align-items:center;justify-content:flex-start;gap:4px;width:auto;min-height:44px;margin:4px 16px 8px!important;padding:0!important;background:none!important;border:0!important;font-size:13px!important;line-height:18px;font-weight:600;color:var(--t);text-decoration:none}
+html.v9 #ucPlany a.uc-cenik .chev{opacity:.6}
+html.v9 body main > #v10Konec{margin-bottom:16px!important}html.v9 body main > #v10Konec + .pp-dk{margin-top:0!important}
+html.v9 .uc-ztr li::before{background:rgba(255,255,255,.08) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 16'%3E%3Crect x='3' y='7' width='8' height='6' rx='1.5' fill='%239aa0a8'/%3E%3Cpath d='M4.6 7V5.4a2.4 2.4 0 0 1 4.8 0V7' fill='none' stroke='%239aa0a8' stroke-width='1.3'/%3E%3C/svg%3E") center/10px 12px no-repeat!important}
+html.v9 main .uc-k:not(:has(> :not(.uc-r):not([hidden]))){padding-top:0!important;padding-bottom:0!important}
+html.v9 main .uc-k > .uc-r:not(:has(~ :not([hidden]))){border-bottom:0!important;box-shadow:none!important}
 /* záložní hláška dole, jen když tlačítko nemá podtext */
 .pl-brzy{position:fixed;left:50%;bottom:16px;z-index:60;margin:0;padding:8px 16px;transform:translate(-50%,8px);border-radius:8px;background:var(--k2);border:1px solid var(--ln);color:var(--s);font-size:13px;line-height:18px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s,transform .15s}
 .pl-brzy.on{opacity:1;transform:translate(-50%,0)}
@@ -2717,4 +2727,8 @@ html.v9 body main .st-tab3 tbody .st-t > .st-m{display:inline}
 html.v9 body main .st-tab3 tbody td.vis:not(.on){font-size:13px!important;color:var(--m);font-weight:500}
 html.v9 body main .st-tab3 tr > :last-child{width:64px;padding-right:16px}
 }
+/* premium-v1.3 (kritik): legenda pod tabulkou, vysvětlivky sloupců jako zavřená otázka */
+html.v9 body main p.st-leg{margin:0;padding:12px 16px 16px;font-size:13px!important;line-height:18px;color:var(--m);border-top:1px solid var(--ln)}
+html.v9 body main details.ot > .st-vys{padding:0 0 8px!important}
+html.v9 body main details.ot > .st-vys .st-vy{padding:8px 0}
 /* /premium-v1.1 */

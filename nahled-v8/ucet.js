@@ -72,10 +72,10 @@
     if (ja.premium && !ja.zaplaceno) {   // predplatne-v1.5: zkoušející – o co po zkoušce přijde + cesta na Ceník
       var zt = box.getAttribute('data-ztrata') || '', dd = new Date(String(ja.premium_until).replace(' ', 'T'));
       var rz = document.createElement('p'); rz.className = 'uc-ztrata'; rz.textContent = 'Po ' + dd.getDate() + '.\u00a0' + (dd.getMonth() + 1) + '. přijdeš o: ' + zt + '.'; box.appendChild(rz);
-      var ac = document.createElement('a'); ac.className = 'btn-s uc-cenik'; ac.href = KOREN + 'cenik.html'; ac.textContent = 'Co dostaneš za 249 Kč'; box.appendChild(ac);
+      var ac = document.createElement('a'); ac.className = 'uc-cenik'; ac.href = KOREN + 'cenik.html'; ac.textContent = 'Co dostaneš za 249 Kč'; var ach = document.createElement('span'); ach.className = 'chev'; ac.appendChild(ach); box.appendChild(ac);   // predplatne-v1.8 (kritik 5): textový odkaz, v kartě jediné tlačítko Koupit
     }
     $('#ucPlatInfo').textContent = 'Platba kartou, Apple Pay, Google Pay nebo převodem přes GoPay.';
-    $('#ucPlatInfo').hidden = false; var zp = document.querySelector('#ucIn .z-prodej'); if (zp) zp.hidden = !box.children.length || (ja.premium && ja.zaplaceno);
+    $('#ucPlatInfo').hidden = false; var zp = document.querySelector('#ucIn .z-prodej'); if (zp) zp.hidden = !box.children.length || (ja.premium && ja.zaplaceno) || konec;   // predplatne-v1.8: po zkoušce jen jedno hlavní tlačítko (Pokračovat v kartě nahoře)
     $('#ucVipR').onclick = function () {   // kritik: řádek Telegram jde rovnou připojit
       $('#ucVip').textContent = 'Chvíli…';
       api('vip-pozvanka.php', {}).then(function (r) { var cil = r && (r.propojit_url || r.url); if (cil) { try { sessionStorage.setItem('banger_tg_cekam', '1'); sessionStorage.removeItem('banger_tg'); } catch (e) { } location.href = cil; } else $('#ucVip').textContent = 'Telegram teď neodpovídá, zkus to za minutu'; });   // ucet-v3.0: nejdřív propojení přes robota (funguje i pro toho, kdo už v kanálu je)

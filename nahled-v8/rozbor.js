@@ -22,8 +22,9 @@
   function panel() { try { dispatchEvent(new Event('banger:panel')); } catch (e) { } }
 
   /* hráč: řádek (pořadí, jméno, tým · vyplatí se od, šance) – klepnutí rozbalí jeho větu; otevřený je vždy jen jeden */
+  var ZELENA = 30;   // premium-v1.3: zeleně šance 30 % a víc (Rozbor i Střelci dne)
   function hracR(h, i, zap, seznam) {
-    var b = el('button', 'sd-r' + (i < 3 ? ' top' : '')); b.type = 'button'; b.setAttribute('aria-expanded', 'false');
+    var b = el('button', 'sd-r' + (pc(h.p) >= ZELENA ? ' top' : ''));   // premium-v1.3 (kritik): zeleně podle pevné hranice, stejné číslo vždy stejně b.type = 'button'; b.setAttribute('aria-expanded', 'false');
     b.appendChild(el('span', 'sd-n num', String(i + 1)));
     var j = el('span', 'sd-j'); j.appendChild(el('b', '', h.j));
     j.appendChild(el('small', '', h.t + (zap ? ' · ' + zap : '')));
@@ -131,7 +132,7 @@
     fl.appendChild(chip('Všechny', null));
     zz.forEach(function (z) { fl.appendChild(chip(z.away + ' – ' + z.home, z.gameId)); });
     box.appendChild(fl);
-    box.appendChild(el('p', 'rb-leg sd-leg', 'Šance, že hráč dá aspoň jeden gól. „od ' + top.h.od + '“ = vyplatí se od kurzu ' + top.h.od + '.'));
+    box.appendChild(el('p', 'rb-leg sd-leg', 'Šance, že hráč dá aspoň jeden gól, zeleně od ' + ZELENA + ' %. „od ' + top.h.od + '“ = vyplatí se od kurzu ' + top.h.od + '.'));
     var sez = el('div', 'sd-list'); box.appendChild(sez);
     var vic = el('button', 'sd-vic'); vic.type = 'button'; box.appendChild(vic);
     var kolik = 20;

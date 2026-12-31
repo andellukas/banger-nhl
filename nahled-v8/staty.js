@@ -66,6 +66,7 @@
     });
     th.appendChild(tr); tb.appendChild(th);
     var tbody = el('tbody'); tb.appendChild(tbody); w.appendChild(tb); box.appendChild(w);
+    box.appendChild(el('p', 'st-leg', 'Zeleně 5 nejlepších v seřazeném sloupci.'));   // premium-v1.3 (kritik)
     function kresli() {
       var druhy = st.k === 'l10' ? 'xgp' : 'l10';
       tbody.textContent = '';
