@@ -1,4 +1,5 @@
-/* strely-v1.0 (Lukáš 31. 12. 2026 18:28): Mapa střel u odehraného zápasu (stránka zápasu, #mapa).
+/* nove-stranky-v1.0 (31. 12.): celé názvy týmů (Washington místo WSH), „šance 5,0 : 3,0“ místo „očekávané góly“.
+   strely-v1.0 (Lukáš 31. 12. 2026 18:28): Mapa střel u odehraného zápasu (stránka zápasu, #mapa).
    Zavřená karta (po načtení vždy zavřená): název, kdo měl víc šancí, náš xG obou týmů. Po otevření čisté kluziště (šedé čáry),
    střely jako šedé kroužky (větší = nebezpečnější), góly zeleně; hosté útočí doleva, domácí doprava; souhrn šancí, střel a gólů.
    Jen pro předplatitele a zkoušející – data přijdou jako placená sada „strely-RRRR-MM-DD“ (api/unlock.php). Žádné barvy týmů. */
@@ -56,7 +57,7 @@
 
   function start() {
     var box = document.getElementById('mapa'); if (!box) return;
-    var A = box.dataset.away, H = box.dataset.home, den = box.dataset.den, gid = box.dataset.gid;
+    var A = box.dataset.awayN || box.dataset.away, H = box.dataset.homeN || box.dataset.home, den = box.dataset.den, gid = box.dataset.gid;   // nove-stranky-v1.0: celé názvy týmů místo zkratek
     api('me.php').then(function (ja) {
       if (!(ja.ok && (ja.premium || ja.vip))) return;   // bez předplatného zůstane zámek
       api('unlock.php', { slug: 'strely-' + den }).then(function (u) {
@@ -68,7 +69,7 @@
         var rozdil = (m.xg.h || 0) - (m.xg.a || 0);
         tt.appendChild(el('small', '', 'Kde se střílelo'));
         tt.appendChild(el('span', 'rb-h', Math.abs(rozdil) < 0.4 ? 'Šance byly vyrovnané' : 'Víc šancí měl ' + (rozdil > 0 ? H : A)));
-        su.appendChild(tt); su.appendChild(el('span', 'rb-c num mp-hc', 'očekávané góly ' + ds(m.xg.a || 0, 1) + '\u00a0:\u00a0' + ds(m.xg.h || 0, 1)));   /* kritik: menším šedým, ať se neplete se skóre */ su.appendChild(el('span', 'rb-plus'));
+        su.appendChild(tt); su.appendChild(el('span', 'rb-c num mp-hc', 'šance ' + ds(m.xg.a || 0, 1) + '\u00a0:\u00a0' + ds(m.xg.h || 0, 1)));   /* kritik: menším šedým, ať se neplete se skóre */ su.appendChild(el('span', 'rb-plus'));
         su.querySelector('.rb-plus').setAttribute('aria-hidden', 'true');
         dt.appendChild(su); dt.appendChild(telo(m, A, H)); k.appendChild(dt);
         dt.addEventListener('toggle', function () { try { dispatchEvent(new Event('banger:panel')); } catch (e) { } });

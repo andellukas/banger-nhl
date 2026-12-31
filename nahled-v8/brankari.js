@@ -41,13 +41,17 @@
     if (meni && z.gkVeta) box.appendChild(el('span', 'bd-v', z.gkVeta));
     a.appendChild(box);
   }
-  function vysvetlivka(box, n) {
+  function vysvetlivka(box, n) {   // nove-stranky-v1.0: vysvětlivka jako zavřená karta (nadpis + podnadpis), ne zeď textu
     var k = box.querySelector('.bd-k'); while (k.firstChild) k.removeChild(k.firstChild);
     box.classList.remove('rb-zam'); box.classList.add('rb-ok', 'bd-info');
     var h = box.querySelector('.sek-h h2'); if (h) h.textContent = 'Jak to číst';
-    k.appendChild(el('p', 'rb-p', 'Šedé číslo u jména = naše pořadí brankáře ze 140 za celou sezónu.'));
-    k.appendChild(el('p', 'rb-leg', 'Počítáme ho z kvality střel, které brankář dostal: kolik gólů chytil navíc oproti průměrnému brankáři. Proto se může lišit od oficiální úspěšnosti zákroků NHL.'));
-    k.appendChild(el('p', 'rb-leg', n ? 'U nepotvrzeného brankáře vidíš i dvojku: jakou šanci na výhru by tým měl s ní. Seznam brankářů je dnešní, pořadí sezónní.' : 'Dnes jsou všichni brankáři potvrzení, šance už počítá s nimi.'));
+    var d = el('details', 'ot bd-ot'), su = el('summary'), t = el('span', 'bd-st');
+    t.appendChild(el('b', '', 'Šedé číslo u jména brankáře'));
+    t.appendChild(el('small', '', 'Naše pořadí ze 140 brankářů za sezónu'));
+    su.appendChild(t); su.appendChild(el('span', 'chev')); d.appendChild(su);
+    d.appendChild(el('p', '', 'Počítáme ho z kvality střel, které brankář dostal: kolik gólů chytil navíc oproti průměrnému brankáři. Proto se může lišit od oficiální úspěšnosti zákroků NHL.'));
+    d.appendChild(el('p', '', n ? 'U nepotvrzeného brankáře vidíš i dvojku: jakou šanci na výhru by tým měl s ní. Seznam brankářů je dnešní, pořadí sezónní.' : 'Dnes jsou všichni brankáři potvrzení, šance už počítá s nimi.'));
+    k.appendChild(d);
     var o = el('a', 'odk', 'Úspěšnost zákroků za sezónu (NHL)'); o.href = location.origin + S + 'hraci.html#brankari'; o.appendChild(el('span', 'chev')); k.appendChild(o);
   }
   function kresli(box, sady) {

@@ -1,4 +1,5 @@
-/* premium-v1.1 (31. 12.): ve sloupci Tým zkratka + celý název (dlouhý se zkrátí …), bez „xG“ a „Góly minus šance“ ve vysvětlivkách.
+/* nove-stranky-v1.0 (31. 12.): hlavní karta #stHk nahoře (odpověď stránky), tabulka pod ní.
+   premium-v1.1 (31. 12.): ve sloupci Tým zkratka + celý název (dlouhý se zkrátí …), bez „xG“ a „Góly minus šance“ ve vysvětlivkách.
    premium-v1.0 (31. 12.): tabulka se štítky sloupců, na mobilu 3 sloupce, věta z dat nahoře; bez předplatného ostrá struktura se zámky.
    staty-v1.0 (Lukáš a Petr 30. 12. 2026 17:02): pokročilé statistiky týmů jen pro předplatitele (i ve zkoušce).
    Data nejsou ve stránce – přijdou ze serveru jako placená sada „staty“ (unlock.php), stejně jako střelci.
@@ -46,10 +47,20 @@
     if (s.length < 2) return '';
     return 'Nejvíc šancí si teď tvoří ' + (MESTA[s[0].t] || s[0].t) + ' a ' + (MESTA[s[1].t] || s[1].t) + '.';
   }
+  function hlavni(tymy, d) {   // nove-stranky-v1.0: hlavní karta – tým s největším podílem šancí, pod ním nejlepší forma
+    var hk = document.getElementById('stHk'); if (!hk || tymy.length < 2) return;
+    var s = tymy.slice().sort(function (a, b) { return b.xgp - a.xgp; }), f = tymy.slice().sort(function (a, b) { return b.l10 - a.l10; });
+    var t0 = s[0], jm = function (t) { return MESTA[t] || t; };
+    hk.textContent = '';
+    var k = el('p', 'tip-k'); k.appendChild(el('span', '', 'Nejvíc šancí v NHL' + (d.od ? ' · od ' + datum(d.od) : ''))); hk.appendChild(k);
+    hk.appendChild(el('p', 'hk-v num', COL[0].f(t0.xgp)));
+    hk.appendChild(el('p', 'hk-p', jm(t0.t) + ' má na své straně ' + COL[0].f(t0.xgp) + ' všech šancí ve svých zápasech.'));
+    var r = el('div', 'hk-r'), sp = el('span', '', 'Nejlepší forma teď: '); sp.appendChild(el('b', '', jm(f[0].t) + ' ' + COL[6].f(f[0].l10))); r.appendChild(sp); hk.appendChild(r);
+  }
   function tabulka(box, d) {
     var tymy = d.tymy || [], rk = poradi(tymy), st = { k: 'xgp', smer: -1 };
     box.textContent = '';
-    var od = odpoved(tymy); if (od) box.appendChild(el('p', 'st-odp', od));
+    hlavni(tymy, d);   // nove-stranky-v1.0: odpověď stránky v hlavní kartě nahoře (jako ostatní stránky), ne věta v tabulce
     var seg = el('div', 'st-seg'); seg.setAttribute('role', 'group'); seg.setAttribute('aria-label', 'Sloupec');
     COL.forEach(function (c) {
       var b = el('button', '', c.n.replace(' ↓', '')); b.type = 'button'; b.dataset.k = c.k;
@@ -114,7 +125,7 @@
   }
 
   function zamceno(box) {   // ukázka bez skutečných čísel + jedno tlačítko (data ve stránce nejsou)
-    box.classList.add('st-zam'); var b = box.querySelector('.st-cta'); if (b) b.hidden = false;
+    box.classList.add('st-zam'); var b = box.querySelector('.st-cta'); if (b) b.hidden = !!document.getElementById('stHk');   // nove-stranky-v1.0: na statistiky.html je tlačítko v hlavní kartě nahoře
     
   }
   function barvy(box) { try { BARVY = JSON.parse(box.dataset.barvy || '{}'); } catch (e) {} try { MESTA = JSON.parse(box.dataset.mesta || '{}'); } catch (e) {} }
@@ -126,6 +137,7 @@
     barvy(tab || zap);
     api('me.php').then(function (ja) {
       var prem = !!(ja.ok && (ja.premium || ja.vip));
+      if (prem) { var hc = document.querySelector('#stHk .st-hcta'); if (hc) hc.remove(); var hz = document.querySelector('#stHk .tip-k .zamek'); if (hz) hz.remove(); }
       if (!prem) { if (tab) zamceno(tab); if (zap) { zap.hidden = false; zamceno(zap); } return; }
       api('unlock.php', { slug: 'staty' }).then(function (u) {
         var d = u && u.ok && u.pack && u.pack.content;

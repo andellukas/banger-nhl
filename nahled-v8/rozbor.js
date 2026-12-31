@@ -1,4 +1,5 @@
-/* rozbor-v1.7 (unava-v1.0, 31. 12.): karta Únava a odpočinek – tabulka jako Šance a obrana (bez pořadí), věty pod ní.
+/* nove-stranky-v1.0 (31. 12.): Střelci dne – nejpravděpodobnější střelec v hlavní kartě #sdHk nahoře.
+   rozbor-v1.7 (unava-v1.0, 31. 12.): karta Únava a odpočinek – tabulka jako Šance a obrana (bez pořadí), věty pod ní.
    rozbor-v1.6 (premium-v1.0, Lukáš 31. 12. 11:07 „musí to být opravdu prémiový“, kritik): zavřená karta = název + krátká hodnota na prvním řádku,
    nadpis na celou šířku na 1 řádek; Brankáři pod jménem jen tým · potvrzený; Střelci dne nahoře „Nejvyšší šance: Jméno 48 %“, vysvětlivka „od 2,10 = …“.
    rozbor-v1.4 (kritik 4. kolo): v Rozboru 5 střelců, vysvětlivka na Střelcích dne nad seznamem, popisky řádků lidsky.
@@ -122,11 +123,16 @@
     if (!vsichni.length) { box.appendChild(el('p', 'rb-p rb-zat', 'Střelce doplníme, až budou známé sestavy.')); return; }
     var p = d.den.split('-'); if (sub) sub.textContent = 'Zápasy ' + (+p[2]) + '. ' + (+p[1]) + '. · ' + vsichni.length + ' hráčů podle šance na gól.';
     // nahoře nejpravděpodobnější střelec dne (jedno velké číslo), pod tím filtr a seznam
-    var top = vsichni[0], hl = el('div', 'sd-top sd-top1');   // premium-v1.0 (kritik): jeden řádek „Nejvyšší šance: Jméno 48 %“
-    var tl = el('p', 'sd-tl1'); tl.appendChild(el('span', '', 'Nejvyšší šance: ')); tl.appendChild(el('b', '', top.h.j)); hl.appendChild(tl);
-    var tc = el('b', 'num sd-tc', String(pc(top.h.p))); tc.appendChild(el('small', '', '\u00a0%')); hl.appendChild(tc);
-    box.appendChild(hl);
-    if (tl.scrollWidth > tl.clientWidth + 1 && top.h.jk) tl.lastChild.textContent = top.h.jk;   // úzký mobil: jen příjmení, nic useknutého
+    var top = vsichni[0], hk = document.getElementById('sdHk');
+    if (hk) {   // nove-stranky-v1.0: nejpravděpodobnější střelec v hlavní kartě nahoře (jako ostatní stránky), ne řádek v seznamu
+      var M = {}; try { M = JSON.parse(hk.dataset.mesta || '{}'); } catch (e) { }
+      var sp = top.h.t === top.z.home ? top.z.away : top.z.home;
+      vycisti(hk);
+      var k = el('p', 'tip-k'); k.appendChild(el('span', '', 'Nejvyšší šance na gól · ' + (+p[2]) + '.\u00a0' + (+p[1]) + '.')); hk.appendChild(k);
+      hk.appendChild(el('p', 'hk-v num', pc(top.h.p) + '\u00a0%'));
+      hk.appendChild(el('p', 'hk-p', top.h.j + ' · ' + (M[top.h.t] || top.h.t) + ' proti ' + (M[sp] || sp) + ' · ' + cas(top.z.start)));
+      var r = el('div', 'hk-r'), s0 = el('span', '', 'Sázka na jeho gól se vyplatí od kurzu '); s0.appendChild(el('b', 'num', top.h.od)); r.appendChild(s0); hk.appendChild(r);
+    }
     var fl = el('div', 'sd-f'); fl.setAttribute('role', 'group'); fl.setAttribute('aria-label', 'Zápas');
     var vyber = null;
     function chip(txt, gid) { var b = el('button', 'sd-c', txt); b.type = 'button'; b.setAttribute('aria-pressed', gid === vyber ? 'true' : 'false');
@@ -182,6 +188,7 @@
           zapas(box, z);
         });
       }
+      var hc = document.querySelector('#sdHk .sd-cta'); if (hc) hc.remove(); var hz = document.querySelector('#sdHk .tip-k .zamek'); if (hz) hz.remove();   // nove-stranky-v1.0: předplatitel nevidí výzvu ani zámek
       if (sd) api('packs.php').then(function (p) { nactiDen(vyberSadu(p && p.packs), 0, sd); });
     });
   }

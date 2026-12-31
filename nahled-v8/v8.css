@@ -3084,3 +3084,50 @@ html.v9 body main .pp-dk-h .pp-dk-1{display:block;white-space:nowrap}
 html.v9 body main .pp-dk-h .pp-dk-1 b.num.ok{color:#32d17a}
 html.v9 body main .pp-dk-h small .pp-dk-2{white-space:nowrap}
 /* /pp-dk-v2.0 */
+/* ===== nove-stranky-v1.0 (Lukáš 31. 12. 2026 19:04: „nové stránky musí působit prémiově, jednotně, propojeně“) =====
+   Jen stránky s main.ns (Statistiky hráčů, Šance na play-off, Statistiky týmů, Střelci dne, Brankáři, Mapy střel, Tabulka, Češi, 404).
+   Hotové stránky (úvod, zápas, Výsledky, Ceník, Účet) beze změny. Systém v9: písmo 28/20/16/13, mezery po 8, jedna zelená. */
+html.v9 body main.ns .karta.hk .hk-v{font-size:28px!important;line-height:34px!important;letter-spacing:-.02em!important;margin-top:8px!important}
+html.v9 body main.ns .karta.hk .hk-v small{font-size:20px!important}
+html.v9 body main.ns .karta.hk h2{font-size:28px!important;line-height:34px!important;letter-spacing:-.02em;margin-top:8px}
+html.v9 body main.ns .karta.hk.st-hk h2,html.v9 body main.ns .po-hk .po-hv{font-size:20px!important;line-height:28px!important}
+html.v9 body main.ns .karta.hk .hk-p{font-size:16px!important;line-height:22px!important;margin-top:8px}
+html.v9 body main.ns .karta.hk .hk-r{margin-top:16px;padding-top:16px;border-top:1px solid var(--ln);font-size:13px;color:var(--s)}
+html.v9 body main.ns .karta.hk .hk-r b{color:var(--t);font-weight:700}
+html.v9 body main.ns .karta.hk .akce{margin-top:16px}
+html.v9 body main.ns .karta.hk .akce .btn-z{display:flex;width:100%;justify-content:center}
+html.v9 body main.ns .karta.hk .tip-k .zamek{vertical-align:-2px;margin-right:4px}
+html.v9 body main.ns .tl-r .tl-t>span,html.v9 body main.ns .tl-r .tl-v b{font-size:16px!important}
+html.v9 body main.ns .bz-h em{font-size:13px!important}
+/* Češi: hlavní karta jako všechny ostatní (bez modré), vlajka zůstává jako malá značka */
+html.v9 body main.ns .karta.tip.hk-cz{background:var(--k)!important;background-image:none!important;box-shadow:none!important}
+html.v9 body main.ns .karta.tip.hk-cz .tip-k>span{color:var(--s)!important}
+html.v9 body main.ns .karta.tip.hk-cz .tip-k a,html.v9 body main.ns .karta.tip.hk-cz .tip-k a *{color:var(--tip)!important}
+html.v9 body main.ns .karta.tip.hk-cz .tip-k a .chev{border-color:var(--tip)!important}
+html.v9 body main.ns .karta.tip.hk-cz .tab-c b,html.v9 body main.ns .karta.tip.hk-cz .kurz b{color:var(--t)!important}
+html.v9 body main.ns .karta.tip.hk-cz .kurz b.tp{color:var(--tip)!important}
+html.v9 body main.ns .vr-t small{white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;display:block}
+/* Play-off: přepínač Východ / Západ a viditelná hranice postupu v divokých kartách */
+html.v9 body main.ns .po-seg{margin-top:24px}
+html.v9 body main.ns .po-hr{display:flex;align-items:center;gap:8px;padding:0 16px;height:24px;font-size:13px;font-weight:600;color:var(--tip);letter-spacing:0}
+html.v9 body main.ns .po-hr::before,html.v9 body main.ns .po-hr::after{content:"";flex:1;height:1px;background:var(--tip);opacity:.55}
+html.v9 body main.ns .po-hr+.tl-r::before{display:none!important}
+/* Mapy střel: výsledková listina s celými názvy (vítěz bíle tučně, poražený šedě) */
+html.v9 body main.ns .ms-r{position:relative;display:grid;grid-template-columns:1fr auto 1fr 16px;align-items:center;gap:8px;min-height:52px;padding:0 16px;color:var(--s);font-size:16px;line-height:22px;text-decoration:none}
+html.v9 body main.ns .ms-r+.ms-r{border-top:1px solid var(--ln)}
+html.v9 body main.ns .ms-a,html.v9 body main.ns .ms-h{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html.v9 body main.ns .ms-a{text-align:right}
+html.v9 body main.ns .ms-w{color:var(--t);font-weight:700}
+html.v9 body main.ns .ms-s{min-width:48px;text-align:center;font-size:16px;font-weight:700;color:var(--t);font-variant-numeric:tabular-nums}
+html.v9 body main.ns .ms-r .chev{justify-self:end}
+/* Brankáři: vysvětlivka jako zavřená karta */
+html.v9 body main.ns .bd-ot summary{min-height:56px}
+html.v9 body main.ns .bd-st{display:flex;flex-direction:column;gap:2px;min-width:0}
+html.v9 body main.ns .bd-st b{font-size:16px;line-height:22px;font-weight:600;color:var(--t)}
+html.v9 body main.ns .bd-st small{font-size:13px;line-height:18px;color:var(--m);font-weight:400}
+/* ===== konec nove-stranky-v1.0 ===== */
+html.v9 body main.ns .karta.hk+.karta{margin-top:16px}   /* nove-stranky-v1.0: hlavní karta a panel pod ní nikdy slepené */
+html.v9 body main .mp-th b{white-space:nowrap}   /* nove-stranky-v1.0: celé názvy týmů v hlavičce mapy střel na 1 řádek */
+html.v9 body main.ns .sek.den>.karta{border-radius:16px;overflow:hidden}   /* nove-stranky-v1.0: Mapy střel – dny jako karty */
+html.v9 body main.ns #bdBox.bd-info .bd-k{background:var(--k)!important;border-radius:16px;padding:0!important}
+html.v9 body main.ns #bdBox.bd-info .bd-k>.odk{padding-left:16px!important;padding-right:16px!important}
