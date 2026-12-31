@@ -61,17 +61,15 @@
     var tymy = d.tymy || [], rk = poradi(tymy), st = { k: 'xgp', smer: -1 };
     box.textContent = '';
     hlavni(tymy, d);   // nove-stranky-v1.0: odpověď stránky v hlavní kartě nahoře (jako ostatní stránky), ne věta v tabulce
-    var seg = el('div', 'st-seg'); seg.setAttribute('role', 'group'); seg.setAttribute('aria-label', 'Sloupec');
-    COL.forEach(function (c) {
-      var b = el('button', '', c.n.replace(' ↓', '')); b.type = 'button'; b.dataset.k = c.k;
+    // nove-stranky-v1.3 (kritik 2. kolo: jeden typ přepínače na webu): segmentový přepínač jako Body/Góly/Brankáři, na mobilu ve dvou řadách, nic useknutého
+    var KR = { xgp: 'Šance', xgf: 'Útok', xga: 'Obrana' };
+    var seg = el('div', 'seg ns-seg st-seg'); seg.setAttribute('role', 'group'); seg.setAttribute('aria-label', 'Seřadit podle');
+    ['xgp', 'xgf', 'xga', 'l10', 'hdf', 'fin', 'gk'].map(function (k) { return COL.filter(function (c) { return c.k === k; })[0]; }).forEach(function (c) {   // 1. řada 4 hlavní, 2. řada 3
+      var b = el('button', '', KR[c.k] || c.n.replace(' ↓', '')); b.type = 'button'; b.dataset.k = c.k; b.title = c.n.replace(' ↓', '');
       b.addEventListener('click', function () { st.k = c.k; st.smer = c.up ? -1 : 1; kresli(); });
       seg.appendChild(b);
     });
-    // nove-stranky-v1.1 (kritik: jeden přepínač, nic useknutého): na stránce Statistiky výběr „Seřadit podle“ místo řady pilulek
-    var vyb = el('label', 'ns-vyb'), sel = el('select'); vyb.appendChild(el('span', '', 'Seřadit podle'));
-    COL.forEach(function (c) { var o = el('option', '', c.n.replace(' ↓', '')); o.value = c.k; sel.appendChild(o); });
-    sel.addEventListener('change', function () { var c = COL.filter(function (x) { return x.k === sel.value; })[0]; st.k = c.k; st.smer = c.up ? -1 : 1; kresli(); });
-    vyb.appendChild(sel); box.appendChild(vyb);
+    box.appendChild(seg);
     var w = el('div', 'st-wrap'), tb = el('table', 'st-tab st-tab3'); tb.setAttribute('aria-label', 'Pokročilé statistiky týmů');
     var th = el('thead'), tr = el('tr');
     var h0 = el('th', 'st-t', 'Tým'); h0.scope = 'col'; tr.appendChild(h0);
@@ -101,7 +99,6 @@
         h.setAttribute('aria-sort', on ? (st.smer < 0 ? 'descending' : 'ascending') : 'none');
       });
       seg.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.k === st.k ? 'true' : 'false'); });
-      sel.value = st.k;
     }
     kresli();
   }

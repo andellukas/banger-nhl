@@ -36,7 +36,7 @@
       p.appendChild(el('span', '', ': šance ' + g.t + ' ')); p.appendChild(el('b', 'num', pc(g.alt.pa))); p.appendChild(el('span', '', ' (teď ' + pc(g.alt.pt) + ')'));
       box.appendChild(p);
     });
-    if (stejne.length) { var q = el('span', 'bd-dv'); q.appendChild(el('span', '', (stejne.length > 1 ? 'Ani dvojky šanci nemění: ' : 'Ani dvojka šanci nemění: '))); q.appendChild(el('b', '', stejne.join(', '))); box.appendChild(q); }
+    if (stejne.length) { var q = el('span', 'bd-dv'); q.appendChild(el('span', '', (stejne.length > 1 ? 'Dvojky šanci nemění: ' : 'Dvojka šanci nemění: '))); q.appendChild(el('b', '', stejne.join(', '))); box.appendChild(q); }
     var meni = dv.some(function (g) { return Math.abs(g.alt.pa - g.alt.pt) >= 0.02; });
     if (meni && z.gkVeta) box.appendChild(el('span', 'bd-v', z.gkVeta));
     a.appendChild(box);

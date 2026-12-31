@@ -31,7 +31,7 @@
         var hk = document.getElementById('poHk');
         if (hk && hr) {
           hk.querySelector('.tip-k span').textContent = 'Na hraně postupu' + (d.aktualizace ? ' · ' + datum(d.aktualizace) : '');
-          var hv = hk.querySelector('.hk-v'); hv.textContent = sp(d.tymy[hr].p); hv.classList.add('num');
+          var hv = hk.querySelector('.hk-v'); hv.textContent = sp(d.tymy[hr].p); hv.classList.add('num'); hv.classList.remove('po-hv');   /* nove-stranky-v1.3: číslo 28 px */
           var pr = document.getElementById('poHp'), zm = d.tymy[hr].zm;
           pr.textContent = jm[hr] + ' · na konci sezóny čekáme ' + d.tymy[hr].b + '\u00a0bodů';
           var c = hk.querySelector('.po-cta'); if (c) c.remove(); var u = hk.querySelector('.po-ukz'); if (u) u.remove(); var dn = hk.querySelector('.po-dnes'); if (dn && dn.getAttribute('data-t') !== hr) dn.remove(); var z0 = hk.querySelector('.tip-k .zamek'); if (z0) z0.remove();

@@ -3202,3 +3202,59 @@ html.v9 body main section#brS > .sek-h h2::before,html.v9 body main section#ceS 
 /* zive-v2.0 (Lukáš 31. 12. 23:05): živé vyhodnocení tipu v řádku – vyšel zeleně, nevyšel šedě (žádná červená na prodejních místech) */
 .rz .st small.zv-ok{color:var(--tip)}.rz .st small.zv-ko{color:var(--m)}
 .rz8 .st small.zv-ok{color:var(--tip)}.rz8 .st small.zv-ko{color:var(--m)}
+/* ===== nove-stranky-v1.3 (kritik 2. kolo, 31. 12.) ===== */
+/* kotvy (#rozbor, #mapa, …) nedojedou pod lepicí hlavičku (101 px + 8) – bez vlivu na rozložení */
+html.v9{scroll-padding-top:109px}
+/* Rozbor na zápase: řádky 16 px od kraje karty jako ostatní seznamy, nadpis bez „…“ (2 řádky), zámek nepřihlášeného na střed řádku */
+html.v9 body main #rozbor .rb-k > details.rb-d{padding-left:0!important;padding-right:0!important}
+html.v9 body main #rozbor details.rb-d > summary .rb-h,html.v9 body main #mapa details.rb-d > summary .rb-h,html.v9 body main.ns .rb-r .rb-h{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;text-wrap:pretty}
+html.v9 body main #rozbor .rb-r{grid-template-areas:"l c p" "h c p"!important}
+html.v9 body main.ns .rb-r.bd-zr{grid-template-columns:minmax(0,1fr) auto!important;grid-template-areas:"l c" "h c"!important}
+html.v9 body main #rozbor .rb-r .rb-zc,html.v9 body main.ns .rb-r .rb-zc{align-self:center}
+/* Mapa střel na zápase: číslo šancí vpravo u hlavního řádku, rozmazaný náhled výraznější */
+html.v9 body main #mapa details.rb-d > summary{grid-template-areas:"l l p" "h c p"!important}
+html.v9 body main #mapa details.rb-d > summary .rb-c.mp-hc{font-size:16px!important;line-height:22px!important;font-weight:600!important;color:var(--t)!important;align-self:start}
+html.v9 body main .mp-uk{filter:blur(1px)!important;opacity:.85!important}
+/* nepřihlášený na zápase: „Co dostaneš za 249 Kč“ má klepací plochu 44 px (vzhled ani rozložení beze změny) */
+html.v9 body main .karta.blok .akce .cena a{position:relative}
+html.v9 body main .karta.blok .akce .cena a::after{content:"";position:absolute;left:-8px;right:-8px;top:50%;height:44px;margin-top:-22px}
+/* nové stránky: ikona jen u sekcí s časem (kalendář, šedá), ostatní nadpisy bez ikony */
+html.v9 body main.ns section.sek:not(.s-cas) > .sek-h h2::before{display:none!important}
+html.v9 body main.ns section.sek.s-cas > .sek-h h2::before{display:block!important;content:"";position:static!important;margin:0!important;flex:none;width:26px!important;height:26px!important;border-radius:8px!important;background:color-mix(in srgb,#9aa3ad 18%,transparent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%239aa3ad' stroke-width='2.2' stroke-linecap='round'%3E%3Crect x='4' y='5' width='16' height='15' rx='3'/%3E%3Cpath d='M4 10h16M9 3v4M15 3v4'/%3E%3C/svg%3E") no-repeat center/15px!important;filter:none!important}
+html.v9 body main.ns section.sek.s-cas > .sek-h h2{display:flex!important;align-items:center;gap:8px}
+/* pořadí v seznamech: šedé obyčejné, zarovnané doprava; Hráči širší sloupec (3 číslice + 8 px) */
+html.v9 body main.ns .tl-n,html.v9 body main.ns .sd-n{color:var(--m)!important;font-weight:400!important;font-size:13px!important;text-align:right}
+html.v9 body main.ns .hr-r,html.v9 body main.ns .hr-dn{grid-template-columns:24px 46px minmax(0,1fr) auto!important}
+/* Střelci: zámky v pevném sloupci vpravo, mezera pod „5 hráčů“ 8 px, jména bez „…“ */
+html.v9 body main.ns #sdSouhrn{padding:0!important}
+html.v9 body main.ns .sd-r.sd-zr{grid-template-columns:20px minmax(0,1fr) 24px!important}
+html.v9 body main.ns .sd-r.sd-zr .sd-p{justify-self:end;justify-content:flex-end;width:24px}
+html.v9 body main.ns .sd-r .sd-j small,html.v9 body main.ns .sd-r .sd-j b{white-space:normal!important;overflow:visible!important;text-overflow:clip!important}
+/* Play-off: hranice postupu šedá (čára i text), u nepřihlášeného „–“ šedě a bez vysvětlivky zelené */
+html.v9 body main.ns .po-hr{color:var(--m)!important;font-weight:400!important}
+html.v9 body main.ns .po-hr::before,html.v9 body main.ns .po-hr::after{background:var(--ln)!important;opacity:1!important}
+html.v9 body main.ns .po-zam .po-p{color:var(--m)!important;font-weight:400!important}
+html:not(.po-odemceno) body main.ns .po-leg-z{display:none}
+/* Statistiky týmů: segment místo výběru (2 řady, nic useknutého), zámek ve sloupci, písmo ≥ 13 px */
+html.v9 body main.ns .seg.ns-seg{display:grid!important;grid-template-columns:repeat(12,minmax(0,1fr));gap:2px;margin:8px 16px!important;padding:2px;border-radius:10px;background:rgba(255,255,255,.06)!important}
+html.v9 body main.ns .seg.ns-seg button{grid-column:span 3;min-height:44px;padding:0 4px;font-size:13px!important;white-space:nowrap;border-radius:8px!important}
+html.v9 body main.ns .seg.ns-seg button:nth-child(n+5){grid-column:span 4}
+html.v9 body main.ns .seg.ns-seg button[aria-pressed=true]{background:var(--k2);color:var(--t)}
+html.v9 body main.ns .st-tab th,html.v9 body main.ns .st-tab td,html.v9 body main.ns .st-tab th button,html.v9 body main.ns .st-tab th span{font-size:13px!important}
+html.v9 body main.ns td.st-zc{text-align:right!important;padding-right:16px!important}
+/* Tabulka: forma ve vlastním sloupci, tečky 10 px na střed řádku */
+html.v9 body main.ns .tl-r.tl-sf{grid-template-columns:16px 46px minmax(0,1fr) auto 28px!important;column-gap:8px!important}
+html.v9 body main.ns .tl-f{display:inline-flex;align-items:center;gap:3px;align-self:center}
+html.v9 body main.ns .tl-f span{display:block;width:10px;height:10px;border-radius:50%}
+html.v9 body main.ns .tl-f .fV{background:var(--tip)}
+html.v9 body main.ns .tl-f .fP{box-shadow:inset 0 0 0 1.5px var(--m)}
+html.v9 body main.ns .tl-r.tl-sf .tl-v{justify-self:end}
+/* Mapy: „Zobrazit starší dny“ uvnitř karty jako Zobrazit další jinde */
+html.v9 body main.ns .karta > .vic-b.ms-vic{width:calc(100% - 32px)!important;margin:8px 16px 16px!important}
+/* Češi (a další nové stránky): pod tlačítkem jeden šedý řádek */
+html.v9 body main.ns .akce p.ns-cena{margin:8px 0 0!important;font-size:13px!important;line-height:18px;color:var(--m)!important;text-align:left}
+/* ===== konec nove-stranky-v1.3 ===== */
+/* nove-stranky-v1.3: karta Propojit Telegram – stejné vnitřní okraje jako ostatní karty */
+html.v9 body main.ns nav.karta.v10-tgk a.odk{padding-top:12px!important;padding-bottom:12px!important}
+/* nove-stranky-v1.3: Brankáři – věta o dvojce na 1 řádek (jména se nezalomí doprostřed) */
+html.v9 body main.ns .bd-dv b{white-space:nowrap}

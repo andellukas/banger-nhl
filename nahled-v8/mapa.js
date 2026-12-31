@@ -67,9 +67,9 @@
         if (!m) { var vc = new Date(Date.now() - 36e5 * 30).toISOString().slice(0, 10); if (den < vc) { box.hidden = true; return; } var r0 = el('div', 'rb-r'); var t0 = el('span', 'rb-t'); t0.appendChild(el('small', '', 'Kde se střílelo')); t0.appendChild(el('span', 'rb-h', 'Mapa bude hotová do 2 hodin po zápase')); r0.appendChild(t0); k.appendChild(r0); return; }
         var dt = el('details', 'rb-d mp-d'), su = el('summary'), tt = el('span', 'rb-t');
         var rozdil = (m.xg.h || 0) - (m.xg.a || 0);
-        tt.appendChild(el('small', '', 'Kde se střílelo'));
+        tt.appendChild(el('small', '', 'Kde se střílelo · šance na gól'));   /* nove-stranky-v1.3 (kritik 2. kolo): číslo vpravo u hlavního řádku, kontext ve štítku */
         tt.appendChild(el('span', 'rb-h', Math.abs(rozdil) < 0.4 ? 'Šance byly vyrovnané' : 'Víc šancí měl ' + (rozdil > 0 ? H : A)));
-        su.appendChild(tt); su.appendChild(el('span', 'rb-c num mp-hc', 'šance na gól ' + ds(m.xg.a || 0, 1) + '\u00a0:\u00a0' + ds(m.xg.h || 0, 1)));   /* kritik: menším šedým, ať se neplete se skóre */ su.appendChild(el('span', 'rb-plus'));
+        su.appendChild(tt); su.appendChild(el('span', 'rb-c num mp-hc', ds(m.xg.a || 0, 1) + '\u00a0:\u00a0' + ds(m.xg.h || 0, 1)));   /* kritik: menším šedým, ať se neplete se skóre */ su.appendChild(el('span', 'rb-plus'));
         su.querySelector('.rb-plus').setAttribute('aria-hidden', 'true');
         dt.appendChild(su); dt.appendChild(telo(m, A, H)); k.appendChild(dt);
         dt.addEventListener('toggle', function () { try { dispatchEvent(new Event('banger:panel')); } catch (e) { } });
