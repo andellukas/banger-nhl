@@ -3071,3 +3071,16 @@ main .sek-h > span.rok-od{white-space:nowrap!important;text-wrap:nowrap!importan
 /* navigace-v1.0 (31. 12.): Mapy střel – nabídka zkoušky jen pro nepřihlášeného */
 html.ja-prem body main .ms-cta{display:none!important}
 html.v9 body main .zpet-s + script + .tit{padding-top:0}   /* navigace-v1.0: skript s názvem zpět mezi odkazem a nadpisem nesmí přidat mezeru */
+
+/* klub-souboj-v1.0 (Lukáš 31. 12. 21:09 „sekce Takhle to vypadá nesrozumitelná, musí prodat, o co jde“): ukázka souboje s BANGERem */
+.v10-soutez .soutez-ukazka .su-h{margin:8px 0 0;font-size:16px;line-height:24px;font-weight:600;color:var(--t)}
+.v10-soutez .soutez-ukazka .su-p{margin:0;font-size:13px;line-height:20px;color:var(--m)}
+.v10-soutez .soutez-ukazka .vipz-ty{max-width:280px}
+.v10-soutez .soutez-ukazka .vipz-b > span b{font-weight:600}
+.v10-soutez .soutez-ukazka .su-leg{margin:8px 0 0;font-size:13px;line-height:20px;color:var(--m)}
+/* /klub-souboj-v1.0 */
+/* pp-dk-v2.0 (Lukáš 31. 12. 21:09): bilance živých tipů – 1. řádek výsledek v plusu (nikdy se nezalomí), pod ním šedě vyšlo · sázka (zalomí se jen mezi celky) */
+html.v9 body main .pp-dk-h .pp-dk-1{display:block;white-space:nowrap}
+html.v9 body main .pp-dk-h .pp-dk-1 b.num.ok{color:#32d17a}
+html.v9 body main .pp-dk-h small .pp-dk-2{white-space:nowrap}
+/* /pp-dk-v2.0 */
