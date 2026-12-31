@@ -2768,3 +2768,11 @@ html.v9 body main .fd-c b small{font-size:13px;margin-left:1px}
 html.v9 body main .fd-r .chev{color:var(--m);flex:none}
 html.v9 body main .fd-p{padding:12px 20px;font-size:13px;line-height:1.45;color:var(--m)}
 @media (max-width:719px){ html.v9 body main .fd-r{padding:8px 0} html.v9 body main .fd-p{padding:12px 0} }
+/* ucet-login-v1.0 (Lukáš 31. 12. 2026): souhlasy a „Tip dne e-mailem“ jen u Nového účtu; u Přihlásit se plynule sbalené (nehýbe se nic nad tlačítkem), bez osamocené tečky za „ochranou údajů“ */
+html body main .uc-reg{display:grid;grid-template-rows:1fr;margin:0;opacity:1;transition:grid-template-rows .2s ease,margin-top .2s ease,opacity .15s ease,visibility 0s}
+html body main .uc-reg>div{min-height:0;overflow:hidden;display:flex;flex-direction:column;gap:8px}
+html body main .uc-reg.zavr{grid-template-rows:0fr;margin-top:-8px;opacity:0;visibility:hidden;transition:grid-template-rows .2s ease,margin-top .2s ease,opacity .15s ease,visibility 0s linear .2s}
+html body main .uc-f .gar[hidden]{display:none!important}
+html body main .uc-jiny{margin-top:6px}
+html body main .uc-prep{background:none;border:0;padding:12px 4px;margin:-12px -4px;font:inherit;color:#32d17a;font-weight:600;cursor:pointer}
+@media (prefers-reduced-motion:reduce){html body main .uc-reg,html body main .uc-reg.zavr{transition:none}}

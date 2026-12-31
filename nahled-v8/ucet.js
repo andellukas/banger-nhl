@@ -1,4 +1,4 @@
-// BANGER účet na webu – ucet-v1.4 (v8-24.0, Lukáš 27. 12. 19:13: „buď jsem v aplikaci, nebo na stránkách“).
+// BANGER účet na webu – ucet-login-v1.0 (31. 12. 2026, dřív ucet-v1.4 (v8-24.0, Lukáš 27. 12. 19:13: „buď jsem v aplikaci, nebo na stránkách“)).
 // Registrace, přihlášení, předplatné a nákup přímo na webu, bez skoku do aplikace. Stejné API jako aplikace.
 // Adresy se skládají za běhu (lomítka v textu přepisuje převod odkazů při stavbě náhledu).
 (function () {
@@ -30,7 +30,13 @@
     st.rezim = r;
     document.querySelectorAll('.uc-tab').forEach(function (b) { b.classList.toggle('on', b.dataset.r === r); b.setAttribute('aria-selected', b.dataset.r === r ? 'true' : 'false'); });
     $('#ucBtn').textContent = r === 'login' ? 'Přihlásit se' : 'Založit účet zdarma';
-    $('#ucSouhlasBox').hidden = r === 'login'; $('#ucTipBox').hidden = r === 'login';
+    // ucet-login-v1.0 (Lukáš 31. 12.: „při přihlášení tam nemůžou být je mi 18 let a Tip dne e-mailem“) – příčina: .uc-s{display:flex} přebíjel atribut hidden.
+    // Souhlasy a Tip dne e-mailem jsou jen u Nového účtu (zabalené v #ucReg, plynule se sbalí, inert = nejdou ani tabulátorem).
+    var lg = r === 'login', reg = $('#ucReg');
+    if (reg) { reg.classList.toggle('zavr', lg); reg.setAttribute('aria-hidden', lg ? 'true' : 'false'); if (lg) reg.setAttribute('inert', ''); else reg.removeAttribute('inert'); }
+    $('#ucGar').hidden = lg; $('#ucJiny').hidden = !lg;
+    if (!st.ja) $('#ucPod').textContent = lg ? 'Přihlas se ke svému účtu.' : 'Celý BANGER na 3 dny zdarma, bez karty.';
+    $('#ucErr').textContent = ''; $('#ucSouhlasBox').classList.remove('chyba');
     $('#ucHeslo').autocomplete = r === 'login' ? 'current-password' : 'new-password';
     $('#ucHeslo').placeholder = r === 'login' ? '' : 'aspoň 8 znaků';
   }
@@ -40,7 +46,7 @@
     oko();
     var ja = st.ja;
     $('#ucForm').hidden = !!ja; $('#ucIn').hidden = !ja; 
-    $('#ucPod').textContent = ja ? ('Tvůj účet a předplatné.') : 'Celý BANGER na 3 dny zdarma, bez karty.';
+    $('#ucPod').textContent = ja ? ('Tvůj účet a předplatné.') : st.rezim === 'login' ? 'Přihlas se ke svému účtu.' : 'Celý BANGER na 3 dny zdarma, bez karty.';
     if (!ja) return;
     $('#ucEmail').textContent = ja.email;
     var konec = !ja.premium && !ja.zaplaceno;   // v10-0.8 (Lukáš 18:42): zkušební dny skončily – jasně říct, co tím přichází, a nabídnout pokračování
@@ -110,7 +116,9 @@
 
   document.addEventListener('DOMContentLoaded', function () {
     if (!$('#ucForm')) return;
-    document.querySelectorAll('.uc-tab').forEach(function (b) { b.addEventListener('click', function () { rezim(b.dataset.r); }); });
+    // ucet-login-v1.0: po přepnutí záložky nesmí nadpis „Účet“ zůstat schovaný pod lepivou hlavičkou – vrátit stránku nahoru
+    function nahoru() { var h = $('main h1'), hl = document.querySelector('header'); if (!h) return; var spod = hl ? hl.getBoundingClientRect().bottom : 0; if (h.getBoundingClientRect().top < spod) window.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }
+    document.querySelectorAll('.uc-tab,.uc-prep').forEach(function (b) { b.addEventListener('click', function () { rezim(b.dataset.r); nahoru(); }); });
     if (q.get('prihlasit') !== null) rezim('login'); else rezim('register');
     if (cilZapas) fetch(KOREN + 'zapas' + S + cilZapas + '.html', { credentials: 'same-origin' }).then(function (r) { return r.ok ? r.text() : ''; }).then(function (h) {   // posudek bod 6: kam se po registraci vrátíš
       var m = /<title>([^<]+)<\/title>/.exec(h || ''); if (!m) return;

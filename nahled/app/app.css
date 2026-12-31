@@ -1146,3 +1146,4 @@ html body #v-zapasy a.cz-app::after{content:"";width:7px;height:7px;flex:none;bo
 #hero .fd8-c b{display:block;font-size:16px;font-weight:600;color:#a1a6ad}
 #hero .fd8-c b small{font-size:13px;margin-left:1px}
 #hero .fd8-p{margin:0;padding:12px 0 0;font-size:13px;line-height:1.45;color:#868b92}
+#v-ucet label.souhlas[hidden]{display:none!important}   /* app-v3.7 ucet-login-v1.0 (Lukáš 31. 12.): u Přihlásit žádné souhlasy ani Tip dne e-mailem – display:flex!important přebíjel hidden */
