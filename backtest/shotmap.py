@@ -15,7 +15,7 @@ from core43se import engine as E
 
 from .pbp import TYPES, compact
 
-VERSION = "shotmap-v1.3"   # v1.3: + brankariId (měření, jak často jsme brankáře trefili předem); v1.2: kdo skutečně chytal (Petr 11. 12.); v1.1: nejnovější zápasy první
+VERSION = "shotmap-v1.4"   # v1.4 (31. 12.): + čas střely (9. sloupec); v1.3: + brankariId (měření, jak často jsme brankáře trefili předem); v1.2: kdo skutečně chytal (Petr 11. 12.); v1.1: nejnovější zápasy první
 DIR = Path(__file__).resolve().parent.parent / "data" / "shadow" / "strely"
 
 
@@ -43,7 +43,7 @@ def record(game, model):
         xg["h" if s["h"] else "a"] += p
         typ = TYPES.index(s["type"]) if s["type"] in TYPES else -1
         rows.append([s["rx"], s["ry"], s["h"], s["goal"], round(float(p), 3), typ, s["per"],
-                     str(s["sh"]) if s["goal"] and s.get("sh") else None])
+                     str(s["sh"]) if s["goal"] and s.get("sh") else None, int(s.get("t") or 0)])   # v1.4: + čas od začátku zápasu v s (mapa střel: „2. třetina 34:12“)
         if s["goal"] and s.get("sh"):
             golmani.add(str(s["sh"]))
     # kdo skutečně chytal: brankář v bráně při střelách soupeře (podle počtu střel, první = chytal nejvíc)
