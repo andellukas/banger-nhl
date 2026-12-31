@@ -45,7 +45,7 @@
       var d = el('div', 'mp-tr'); d.appendChild(el('b', 'num' + (r[3] > 0 ? ' lep' : ''), String(r[1]))); d.appendChild(el('span', '', r[0])); d.appendChild(el('b', 'num' + (r[3] < 0 ? ' lep' : ''), String(r[2]))); t.appendChild(d);
     });
     b.appendChild(t);
-    if (m.goly && m.goly.length) {
+    if (m.goly && m.goly.length && !document.getElementById('golyS')) {   // brankari-dnes-v1.2 (audit 7): góly jsou zdarma nad mapou
       var g = el('div', 'mp-gl');
       m.goly.forEach(function (x) { var r = el('div', 'mp-gr'); r.appendChild(el('small', '', TR[Math.min(3, (x[0] || 1) - 1)] + (x[3] ? ' ' + Math.floor(x[3] / 60) + ':' + ('0' + x[3] % 60).slice(-2) : ''))); r.appendChild(el('span', '', (x[2] || 'gól') + ' (' + (x[1] ? H : A) + ')')); g.appendChild(r); });
       b.appendChild(g);

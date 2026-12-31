@@ -2634,6 +2634,20 @@ html.zpet-on body,html.zpet-on.v9 body{padding-bottom:calc(72px + env(safe-area-
 }
 @media (prefers-reduced-motion:reduce){.zpet-f{transition:opacity .15s linear}.zpet-f.pryc{transform:none}}
 /* /zpet-v1.5 */
+/* zpet-v3.0 (Lukáš 31. 12. 19:37): na stránkách s horním „‹ Zápasy“ dole vpravo šipka NAHORU a vlevo zelený odkaz zpět na stejném skle (zpet.js) */
+.zpet-o{display:none}
+@media (max-width:719px){
+.zpet-f.zpet-nahoru{left:auto;right:12px}
+.zpet-f.zpet-nahoru svg{margin:-1px 0 0}
+.zpet-o{display:inline-flex;align-items:center;gap:4px;position:fixed;z-index:6;left:12px;bottom:calc(16px + env(safe-area-inset-bottom));box-sizing:border-box;height:44px;max-width:calc(100% - 92px);margin:0;padding:0 16px 0 10px;border:.5px solid rgba(255,255,255,.14);border-radius:22px;background:rgba(28,30,34,.8);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);box-shadow:0 2px 8px rgba(0,0,0,.35);color:#32d17a;font-size:16px;line-height:20px;font-weight:600;text-decoration:none;white-space:nowrap;-webkit-tap-highlight-color:transparent;transition:transform .2s ease-out,opacity .2s ease-out}
+.zpet-o svg{flex:none;display:block;width:18px;height:18px}
+.zpet-o span{overflow:hidden;text-overflow:ellipsis}
+.zpet-o:active{transform:scale(.97)}
+.zpet-o:focus-visible{outline:2px solid #32d17a;outline-offset:2px}
+.zpet-o.uhne{opacity:0;pointer-events:none;transition:opacity .4s ease-out}
+}
+@media (prefers-reduced-motion:reduce){.zpet-o{transition:opacity .15s linear}}
+/* /zpet-v3.0 */
 /* premium-v1.0 (Lukáš 31. 12. 11:07: „to, co lidi dostanou za 249 Kč, musí být opravdu prémiové“, kritik): Rozbor, Střelci dne, Statistiky týmů */
 html.v9 body main details.rb-d > summary,html.v9 body main .rb-r{display:grid!important;grid-template-columns:minmax(0,1fr) auto 24px;grid-template-areas:"l c p" "h h h";column-gap:12px;row-gap:2px;align-items:center;min-height:64px}
 html.v9 body main details.rb-d > summary .rb-t,html.v9 body main .rb-r .rb-t{display:contents!important}
@@ -2935,3 +2949,28 @@ html.v9 body main .sek > .karta:has(> .bz) > a.bz:not(a.rz):not(.x),html.v9 body
 html.v9 body main .bs-od{font-size:13px;font-weight:500;color:var(--m);white-space:nowrap}
 html.v9 body main #bdBox .bd-tecky{font-size:16px!important;font-weight:600;color:var(--m);margin-right:8px;letter-spacing:1px}
 html.v9 body main #bdBox .rb-zc{display:inline-flex;align-items:center}
+/* brankari-dnes-v1.2 (audit 5, 6): placené údaje přímo v řádku zápasu – šedé naše pořadí u jména, řádek s dvojkou, věta pro tip; vysvětlivka pod seznamem */
+html.v9 body main .karta > a.bz .bd-rk{flex:0 0 auto;font-size:13px!important;font-weight:500;color:var(--m);margin-left:-2px}
+html.v9 body main .karta > a.bz > .bd-in{grid-column:1 / -1;margin-right:-16px;display:flex;flex-direction:column;gap:4px;margin-top:4px;padding-top:8px;border-top:1px solid var(--ln)}
+html.v9 body main .karta > a.bz .bd-dv{font-size:13px!important;line-height:18px;color:var(--m)}
+html.v9 body main .karta > a.bz .bd-dv b{font-weight:600;color:var(--s)}
+html.v9 body main .karta > a.bz .bd-v{font-size:13px!important;line-height:18px;color:var(--s)}
+html.v9 body main #bdBox.bd-info .bd-k{padding:12px 16px!important}
+html.v9 body main #bdBox.bd-info p.rb-p{font-size:16px!important;line-height:24px;color:var(--t);margin:0}
+html.v9 body main #bdBox.bd-info p.rb-leg{margin:8px 0 0}
+html.v9 body main #bdBox.bd-info a.odk{margin-top:8px;border-top:1px solid var(--ln)}
+/* brankari-dnes-v1.2 (audit 17): Ceník 900–999 px – Premium a Zdarma pod sebou (vedle sebe byla vedle dlouhé Premium díra 450 px) */
+@media (min-width:900px) and (max-width:999px){
+html.v9 body main:has(> .plan-h),html.v9 body .sl:has(> main .plan-h) main{display:block!important}
+html.v9 body main:has(> .plan-h) > section.karta.plan.plan:not(.plan-h){margin-top:16px!important}
+html.v9 body main .plan-h a.pp-zdarma{display:flex!important}
+}
+/* brankari-dnes-v1.2 (audit 7): Góly odehraného zápasu zdarma pod výsledkem */
+html.v9 body main .karta.gz{padding:0 16px!important}
+html.v9 body main .gz-r{display:flex;align-items:center;gap:12px;min-height:48px;padding:4px 0}
+html.v9 body main .gz-r + .gz-r{border-top:1px solid var(--ln)}
+html.v9 body main .gz-s{flex:0 0 40px;font-size:16px!important;font-weight:600;color:var(--t)}
+html.v9 body main .gz-j{display:flex;flex-direction:column;gap:2px;min-width:0}
+html.v9 body main .gz-j b{font-size:16px!important;font-weight:600;color:var(--t)}
+html.v9 body main .gz-j small{font-size:13px!important;color:var(--m)}
+html.v9 body main .karta > a.bz .bd-cas{color:var(--m)}

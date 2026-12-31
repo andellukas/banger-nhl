@@ -49,7 +49,7 @@
     tl = document.createElement('button'); tl.type = 'button'; tl.className = 'v10-dalsi odk';
     var n = radky.length - vidim;
     var co = karta.querySelector(':scope > a.rz') ? 'zápasů' : 'řádků';
-    tl.appendChild(document.createTextNode('Dalších ' + n + ' ' + (n < 5 ? 'zápasy' : 'zápasů'))); var ch = document.createElement('span'); ch.className = 'chev'; tl.appendChild(ch);
+    tl.appendChild(document.createTextNode(n === 1 ? 'Další zápas' : n < 5 ? 'Další ' + n + ' zápasy' : 'Dalších ' + n + ' zápasů'));   /* brankari-dnes-v1.2 (audit 20): Další 4 zápasy */ var ch = document.createElement('span'); ch.className = 'chev'; tl.appendChild(ch);
     tl.addEventListener('click', function () { H.dataset.v10Vse = '1'; vrat(); });
     karta.insertBefore(tl, radky[vidim]);
     var zbytek = dno - karta.getBoundingClientRect().bottom;

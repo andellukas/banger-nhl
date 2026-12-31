@@ -1,8 +1,12 @@
-/* brankari-dnes-v1.1 (kritik): pod procentem dvojky „šance CAR · místo 26 %“.
-   brankari-dnes-v1.0 (Lukáš 31. 12. 2026 18:28): placená část stránky Brankáři – „Když chytá dvojka“.
-   Seznam jmen a stav potvrzení je ve stránce zdarma. Pořadí brankáře mezi brankáři NHL (vlastní xG), čas potvrzení,
-   šance s dvojkou a věta „co to znamená pro tip“ přijdou jen předplatitelům a zkoušejícím ze sady rozbor-RRRR-MM-DD (api/unlock.php).
-   Každý zápas = vlastní karta; vše přes textContent (žádné HTML z dat). */
+/* brankari-dnes-v1.2 (audit celku 31. 12., bod 5 a 6): placené údaje přímo v řádku zápasu nahoře, žádný druhý seznam pod ním.
+   U předplatitele a zkoušejícího se do každého řádku zápasu (a.bz) doplní:
+   - u jména brankáře šedé číslo = NAŠE pořadí ze 140 za celou sezónu (z kvality střel, které dostal – gólů chycených navíc),
+   - u potvrzeného čas potvrzení („potvrzený 18:15“),
+   - u nepotvrzeného řádek s dvojkou „Dvojka P. Kochetkov · šance CAR 74 % · beze změny“ a věta pro tip, jen když dvojka šanci mění.
+   Sekce „Když chytá dvojka“ pod seznamem se pro předplatitele změní na krátkou vysvětlivku (dnes = kdo chytá, pořadí = sezóna).
+   Nepřihlášený vidí zamčenou ukázku (ve stránce). Data jen ze sady rozbor-RRRR-MM-DD (api/unlock.php), vše přes textContent.
+   brankari-dnes-v1.1 (kritik): pod procentem dvojky „šance CAR · místo 26 %“.
+   brankari-dnes-v1.0 (Lukáš 31. 12. 2026 18:28): placená část stránky Brankáři. */
 (function () {
   var S = String.fromCharCode(47), API = location.origin + S + 'api' + S;
   function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }
@@ -11,40 +15,49 @@
     return fetch(API + c, o).then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { j.ok = r.ok && j.ok !== false; return j; }); }).catch(function () { return { ok: false }; });
   }
   function pc(p) { return Math.round(p * 100) + '\u00a0%'; }
-  function z_(n) { return (/^(1\d\d|4|7)/.test(String(n)) ? 'ze ' : 'z ') + n; }
-  function cas(iso) { try { return new Date(iso).toLocaleTimeString('cs-CZ', { hour: 'numeric', minute: '2-digit', timeZone: 'Europe/Prague' }); } catch (e) { return ''; } }
-  function radek(g) {
-    var d = el('div', 'rb-brr'); var a = el('span', 'rb-brj');
-    a.appendChild(el('b', '', g.j || 'zatím nevíme'));
-    a.appendChild(el('small', '', g.t + ' · ' + (g.pot ? (g.cas ? 'potvrzený v\u00a0' + g.cas : 'potvrzený') : 'odhad, zatím nepotvrzený')));
-    d.appendChild(a);
-    var v = el('span', 'rb-brv'); v.appendChild(el('b', 'num', g.rk ? g.rk + '.' : '–')); v.appendChild(el('small', '', g.rk ? 'místo ' + z_(g.N) : 'málo dat')); d.appendChild(v);
-    return d;
+  function kratke(j) { var p = String(j || '').split(' '); return p.length > 1 ? p[0].charAt(0) + '. ' + p.slice(1).join(' ') : j; }   // jako seznam: „P. Kochetkov“
+  function doplnRadek(a, z) {
+    if (a.dataset.bd) return; a.dataset.bd = '1';
+    var bg = a.querySelectorAll('.bg');
+    z.gk.forEach(function (g, i) {
+      var b = bg[i]; if (!b || !g.j) return;
+      var bj = b.querySelector('.bj');
+      if (bj && g.rk) { var r = el('small', 'bd-rk num', g.rk + '.'); r.title = 'Naše pořadí ze ' + g.N + ' brankářů (sezóna)'; bj.parentNode.insertBefore(r, bj.nextSibling); }
+    });
+    // čas potvrzení do hlavičky zápasu (v řádku brankáře by se nevešlo jméno): „· potvrzeno 17:30“
+    var cas = z.gk.filter(function (g) { return g.pot && g.cas; }).map(function (g) { return g.cas; }).sort().pop();
+    var hl = a.querySelector('.bz-h > span'); if (hl && cas) hl.appendChild(el('span', 'bd-cas', ' · potvrzeno ' + cas));
+    var dv = z.gk.filter(function (g) { return g.alt; });
+    if (!dv.length) return;
+    var box = el('span', 'bd-in'), stejne = [];
+    dv.forEach(function (g) {
+      if (pc(g.alt.pa) === pc(g.alt.pt)) { stejne.push(kratke(g.alt.j)); return; }
+      var p = el('span', 'bd-dv'); p.appendChild(el('span', '', 'Dvojka ')); p.appendChild(el('b', '', kratke(g.alt.j)));
+      p.appendChild(el('span', '', ': šance ' + g.t + ' ')); p.appendChild(el('b', 'num', pc(g.alt.pa))); p.appendChild(el('span', '', ' (teď ' + pc(g.alt.pt) + ')'));
+      box.appendChild(p);
+    });
+    if (stejne.length) { var q = el('span', 'bd-dv'); q.appendChild(el('span', '', (stejne.length > 1 ? 'Ani dvojky šanci nemění: ' : 'Ani dvojka šanci nemění: '))); q.appendChild(el('b', '', stejne.join(', '))); box.appendChild(q); }
+    var meni = dv.some(function (g) { return Math.abs(g.alt.pa - g.alt.pt) >= 0.02; });
+    if (meni && z.gkVeta) box.appendChild(el('span', 'bd-v', z.gkVeta));
+    a.appendChild(box);
   }
-  function dvojka(g) {   // šedý řádek pod nepotvrzeným: „Když chytá Daws (57.)“ – vpravo šance týmu s ním a místo kolika
-    var d = el('div', 'rb-brr bd-alt'); var a = el('span', 'rb-brj');
-    a.appendChild(el('b', '', g.alt.jk));   // v1.1: krátce (sekce se jmenuje Když chytá dvojka), ať se na 360 px nic neusekne
-    a.appendChild(el('small', '', 'dvojka' + (g.alt.rk ? ' · ' + g.alt.rk + '.\u00a0' + z_(g.N) : '')));
-    d.appendChild(a);
-    var v = el('span', 'rb-brv'); v.appendChild(el('b', 'num', pc(g.alt.pa))); v.appendChild(el('small', '', 'šance ' + g.t + ' · ' + (pc(g.alt.pa) === pc(g.alt.pt) ? 'beze změny' : 'místo ' + pc(g.alt.pt)))); d.appendChild(v);   // v1.1 (kritik): čí šance
-    return d;
+  function vysvetlivka(box, n) {
+    var k = box.querySelector('.bd-k'); while (k.firstChild) k.removeChild(k.firstChild);
+    box.classList.remove('rb-zam'); box.classList.add('rb-ok', 'bd-info');
+    var h = box.querySelector('.sek-h h2'); if (h) h.textContent = 'Jak to číst';
+    k.appendChild(el('p', 'rb-p', 'Šedé číslo u jména = naše pořadí brankáře ze 140 za celou sezónu.'));
+    k.appendChild(el('p', 'rb-leg', 'Počítáme ho z kvality střel, které brankář dostal: kolik gólů chytil navíc oproti průměrnému brankáři. Proto se může lišit od oficiální úspěšnosti zákroků NHL.'));
+    k.appendChild(el('p', 'rb-leg', n ? 'U nepotvrzeného brankáře vidíš i dvojku: jakou šanci na výhru by tým měl s ní. Seznam brankářů je dnešní, pořadí sezónní.' : 'Dnes jsou všichni brankáři potvrzení, šance už počítá s nimi.'));
+    var o = el('a', 'odk', 'Úspěšnost zákroků za sezónu (NHL)'); o.href = location.origin + S + 'hraci.html#brankari'; o.appendChild(el('span', 'chev')); k.appendChild(o);
   }
   function kresli(box, sady) {
-    var k = box.querySelector('.bd-k'); while (k.firstChild) k.removeChild(k.firstChild);
-    box.classList.remove('rb-zam'); box.classList.add('rb-ok');
-    var ted = new Date().toISOString(), n = 0;
-    sady.forEach(function (d) {
-      (d.zapasy || []).forEach(function (z) {
-        if (!z.gk || z.start <= ted) return;
-        var c = el('div', 'karta bd-z'); c.dataset.gid = z.gameId;
-        var h = el('p', 'bd-h'); h.appendChild(el('b', '', z.away + ' – ' + z.home)); h.appendChild(el('span', '', cas(z.start))); c.appendChild(h);
-        z.gk.forEach(function (g) { c.appendChild(radek(g)); if (g.alt) c.appendChild(dvojka(g)); });
-        if (z.gkVeta) c.appendChild(el('p', 'rb-p bd-v', z.gkVeta));
-        k.appendChild(c); n++;
-      });
+    var ted = new Date().toISOString(), podle = {}, n = 0;
+    sady.forEach(function (d) { (d.zapasy || []).forEach(function (z) { if (z.gk) podle[String(z.gameId)] = z; }); });
+    document.querySelectorAll('main a.bz[data-gid]').forEach(function (a) {
+      var z = podle[a.dataset.gid]; if (!z || z.start <= ted) return;
+      doplnRadek(a, z); if (z.gk.some(function (g) { return g.alt; })) n++;
     });
-    if (!n) { k.appendChild(el('p', 'rb-p rb-zat', 'Brankáře na dnešní večer právě počítáme. Zkus to za chvíli.')); return; }
-    k.appendChild(el('p', 'rb-leg', 'Pořadí = kolik gólů brankář chytí navíc oproti průměrnému brankáři (naše vlastní data). Šance = šance týmu na výhru.'));
+    vysvetlivka(box, n);
     try { dispatchEvent(new Event('banger:panel')); } catch (e) { }
   }
   function start() {

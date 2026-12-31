@@ -1,6 +1,6 @@
 {
  "model": "CORE 4.3 SE v2.5",
- "vytvoreno": "2026-12-31T18:48:23Z",
+ "vytvoreno": "2026-12-31T18:58:17Z",
  "tipDne": 2026020648,
  "tipyZamcene": false,
  "tipuDnes": 3,
@@ -652,7 +652,7 @@
    },
    "gkAlt": {},
    "gkNepotvrzen": [],
-   "verdikt": "Vsadit na Calgary od kurzu 1,95.",
+   "verdikt": "Rozhodnuto: Calgary, sázet od kurzu 1,95.",
    "rozborZamceny": false,
    "tipDrive": null
   },
@@ -1628,7 +1628,7 @@
   "hlasy": [
    {
     "kdo": "model",
-    "text": "Šance na výhru: Toronto 35 %, Los Angeles 65 %.",
+    "text": "Souhlas, Šéftipére: Los Angeles 65 % proti 35 %.",
     "body": [
      {
       "t": "Domácí led: Los Angeles hraje doma",
@@ -1638,7 +1638,8 @@
       "t": "Pro kontrolu počítáme třikrát jinak: Los Angeles 65, 65 a 63 % – vychází to stejně",
       "s": "pro"
      }
-    ]
+    ],
+    "sance": "Toronto 35 %, Los Angeles 65 %"
    },
    {
     "kdo": "trh",
@@ -1660,12 +1661,12 @@
    },
    {
     "kdo": "skeptik",
-    "text": "Výhoda je jen 7 %, rozhoduje hlavně štěstí.",
+    "text": "Malá výhoda (7 %): smysl to dává až na hodně sázkách.",
     "body": []
    },
    {
     "kdo": "goly",
-    "text": "Čekáme 6,2 gólu, na hranici 6,5 výhodu nevidíme."
+    "text": "Odhad 6,2 gólu, hranice 6,5 sedí. Na góly nesázím."
    },
    {
     "kdo": "verdikt",

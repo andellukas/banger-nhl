@@ -1,4 +1,8 @@
-/* zpet-v2.1: rychlý posun nahoru = hlavní signál „chci zpátky“ – ukáže se vždy (i nad textem, sklo s rozmazáním, za 3 s pryč); jen nad volným místem zůstává nabídka po 20 s; zelená tlačítka a pole dál uhýbá.
+/* zpet-v3.0 (Lukáš 31. 12. 19:37, snímky stránky zápasu): na stránkách s horním zeleným odkazem zpět (‹ Zápasy, ‹ Tipy…) je dole místo kulatého Zpět
+   VPRAVO kulaté tlačítko se šipkou NAHORU (plynule na začátek) a VLEVO na stejném skle zelený odkaz „‹ Zápasy“ – stejný text, cíl i chytrý návrat jako horní odkaz.
+   Obojí se ukazuje spolu a stejně chytře jako v2.x (až horní odkaz odjede; rychlý posun nahoru, konec stránky, delší čtení; po 3 s pryč; nikdy přes zelené tlačítko či pole, nikdy na první obrazovce).
+   Na podstránkách bez horního odkazu zůstává kulaté Zpět vlevo (v2.1).
+   zpet-v2.1: rychlý posun nahoru = hlavní signál „chci zpátky“ – ukáže se vždy (i nad textem, sklo s rozmazáním, za 3 s pryč); jen nad volným místem zůstává nabídka po 20 s; zelená tlačítka a pole dál uhýbá.
    zpet-v2.0 (Lukáš 31. 12. 13:02: „tlačítko musí být inteligentní – nebude vidět, zobrazí se jen když systém vyhodnotí, že je potřeba“): výchozí stav skryté, ukáže se jen na konci stránky, po rychlém posunu nahoru nebo jednou po 20 s čtení; sklo z v1.5.
    zpet-v1.5 (kritik kolo 4): sklo průhlednější (.8, blur 24 px), chování beze změny.
    zpet-v1.4 (kritik kolo 3): hustší sklo v CSS, rezerva dole na všech podstránkách.
@@ -58,10 +62,24 @@
 
   if (HLAVNI[S]) return;
 
-  var b = document.createElement('button');
-  b.type = 'button'; b.className = 'zpet-f uhne'; b.tabIndex = -1; b.setAttribute('aria-label', 'Zpět'); b.title = 'Zpět';
-  b.innerHTML = '<svg viewBox="0 0 18 18" aria-hidden="true" focusable="false"><path d="M11.5 3.5 6 9l5.5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-  b.addEventListener('click', zpet);
+  var b = document.createElement('button'), odk = null, PRVKY;
+  b.type = 'button'; b.className = 'zpet-f uhne'; b.tabIndex = -1;
+  if (horni) {   /* v3.0: šipka nahoru vpravo + zelený odkaz zpět vlevo */
+    b.className = 'zpet-f zpet-nahoru uhne'; b.setAttribute('aria-label', 'Nahoru na začátek'); b.title = 'Nahoru';
+    b.innerHTML = '<svg viewBox="0 0 18 18" aria-hidden="true" focusable="false"><path d="M3.5 11.5 9 6l5.5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    b.addEventListener('click', function () { var r = W.matchMedia && W.matchMedia('(prefers-reduced-motion: reduce)').matches; try { scrollTo({ top: 0, behavior: r ? 'auto' : 'smooth' }); } catch (e) { scrollTo(0, 0); } });
+    odk = document.createElement('a');
+    odk.className = 'zpet-o uhne'; odk.tabIndex = -1; odk.href = horni.getAttribute('href');
+    var txt = (horni.textContent || '').replace(/\s+/g, ' ').trim() || 'Zpět';
+    odk.innerHTML = '<svg viewBox="0 0 18 18" aria-hidden="true" focusable="false"><path d="M11.5 3.5 6 9l5.5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span></span>';
+    odk.lastChild.textContent = txt; odk.setAttribute('aria-label', 'Zpět: ' + txt);
+    odk.addEventListener('click', function (e) { if (e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); horni.click(); });   // stejný cíl i chytrý návrat jako horní odkaz
+  } else {
+    b.setAttribute('aria-label', 'Zpět'); b.title = 'Zpět';
+    b.innerHTML = '<svg viewBox="0 0 18 18" aria-hidden="true" focusable="false"><path d="M11.5 3.5 6 9l5.5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    b.addEventListener('click', zpet);
+  }
+  PRVKY = odk ? [b, odk] : [b];
 
   var horniVidet = false, posl = scrollY, ceka = false, start = Date.now(), nabidnuto = false;
   if (horni && 'IntersectionObserver' in W) {
@@ -69,11 +87,13 @@
     new IntersectionObserver(function (z) { horniVidet = z[0].isIntersecting; stav(); }).observe(horni.closest('nav') || horni);
   }
   function prekryva() {
-    var r = b.getBoundingClientRect(); if (!r.width) return false;
     var c = document.querySelectorAll('main .btn-z, main .btn-s, main button:not(.zpet-f), main input, main select, main textarea, .uc-sheet');
-    for (var i = 0; i < c.length; i++) {
-      var q = c[i].getBoundingClientRect(); if (!q.width || !q.height) continue;
-      if (q.left < r.right + 8 && q.right > r.left - 8 && q.top < r.bottom + 8 && q.bottom > r.top - 8) return true;
+    for (var p = 0; p < PRVKY.length; p++) {
+      var r = PRVKY[p].getBoundingClientRect(); if (!r.width) continue;
+      for (var i = 0; i < c.length; i++) {
+        var q = c[i].getBoundingClientRect(); if (!q.width || !q.height) continue;
+        if (q.left < r.right + 8 && q.right > r.left - 8 && q.top < r.bottom + 8 && q.bottom > r.top - 8) return true;
+      }
     }
     return false;
   }
@@ -93,7 +113,8 @@
     }
     return false;
   }
-  function podNim() {
+  function podNim() { for (var p = 0; p < PRVKY.length; p++) if (podPrvkem(PRVKY[p])) return true; return false; }
+  function podPrvkem(b) {
     var r0 = b.getBoundingClientRect(); if (!r0.width) return false;
     var r = { left: r0.left - 4, right: r0.right + 4, top: r0.top - 4, bottom: r0.bottom + 4 }, vid = [], i, j, k;
     for (i = 0; i < 7; i++) for (j = 0; j < 7; j++) {
@@ -102,7 +123,7 @@
       for (k = 0; k < el.length; k++) if (vid.indexOf(el[k]) < 0) vid.push(el[k]);
     }
     for (i = 0; i < vid.length; i++) {
-      var e = vid[i]; if (e === b || b.contains(e) || e === H || e === document.body) continue;
+      var e = vid[i]; if (e === b || b.contains(e) || e === H || e === document.body || (odk && (odk.contains(e) || e === odk)) || e.closest('.zpet-f')) continue;
       var q = e.getBoundingClientRect(), kl = e.closest(KLIK);
       if (kl && kl !== b && pres(kl.getBoundingClientRect(), r)) return true;
       if (/^(IMG|SVG|svg|CANVAS|VIDEO|PICTURE|IFRAME|PATH|path|CIRCLE|circle)$/.test(e.tagName) && pres(q, r)) return true;
@@ -132,8 +153,11 @@
   function prvni() { return scrollY < innerHeight * 0.5; }
   function zakazano() { return innerWidth >= 720 || horniVidet || prvni() || prekryva(); }
   function nastav(v) {
-    b.classList.toggle('uhne', !v); b.classList.remove('pryc'); b.classList.toggle('klid', false);
-    b.tabIndex = v ? 0 : -1; b.setAttribute('aria-hidden', v ? 'false' : 'true');
+    for (var p = 0; p < PRVKY.length; p++) {
+      var x = PRVKY[p]; x.classList.toggle('uhne', !v); x.classList.remove('pryc'); x.classList.remove('klid');
+      x.tabIndex = v ? 0 : -1; x.setAttribute('aria-hidden', v ? 'false' : 'true');
+    }
+    if (v && odk) { var t = (horni.textContent || '').replace(/\s+/g, ' ').trim(); if (t && odk.lastChild.textContent !== t) { odk.lastChild.textContent = t; odk.setAttribute('aria-label', 'Zpět: ' + t); } odk.href = horni.href; }
   }
   function stav() {
     var v;
@@ -170,8 +194,8 @@
   }, { passive: true });
   b._pod = podNim;   // pro e2e: leží pod tlačítkem něco?
   addEventListener('resize', stav);
-  b.addEventListener('pointerdown', function () { clearTimeout(ukazT); });
+  PRVKY.forEach(function (x) { x.addEventListener('pointerdown', function () { clearTimeout(ukazT); }); });
   addEventListener('pageshow', function () { ukaz = false; posl = scrollY; stopa = []; stav(); });
-  function vloz() { document.body.appendChild(b); H.classList.add('zpet-on'); stav(); }
+  function vloz() { if (odk) document.body.appendChild(odk); document.body.appendChild(b); H.classList.add('zpet-on'); stav(); }
   if (document.body) vloz(); else document.addEventListener('DOMContentLoaded', vloz);
 })();
