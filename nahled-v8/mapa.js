@@ -69,7 +69,7 @@
         var rozdil = (m.xg.h || 0) - (m.xg.a || 0);
         tt.appendChild(el('small', '', 'Kde se střílelo'));
         tt.appendChild(el('span', 'rb-h', Math.abs(rozdil) < 0.4 ? 'Šance byly vyrovnané' : 'Víc šancí měl ' + (rozdil > 0 ? H : A)));
-        su.appendChild(tt); su.appendChild(el('span', 'rb-c num mp-hc', 'šance ' + ds(m.xg.a || 0, 1) + '\u00a0:\u00a0' + ds(m.xg.h || 0, 1)));   /* kritik: menším šedým, ať se neplete se skóre */ su.appendChild(el('span', 'rb-plus'));
+        su.appendChild(tt); su.appendChild(el('span', 'rb-c num mp-hc', 'šance na gól ' + ds(m.xg.a || 0, 1) + '\u00a0:\u00a0' + ds(m.xg.h || 0, 1)));   /* kritik: menším šedým, ať se neplete se skóre */ su.appendChild(el('span', 'rb-plus'));
         su.querySelector('.rb-plus').setAttribute('aria-hidden', 'true');
         dt.appendChild(su); dt.appendChild(telo(m, A, H)); k.appendChild(dt);
         dt.addEventListener('toggle', function () { try { dispatchEvent(new Event('banger:panel')); } catch (e) { } });

@@ -22,7 +22,7 @@
     z.gk.forEach(function (g, i) {
       var b = bg[i]; if (!b || !g.j) return;
       var bj = b.querySelector('.bj');
-      if (bj && g.rk) { var r = el('small', 'bd-rk num', g.rk + '.'); r.title = 'Naše pořadí ze ' + g.N + ' brankářů (sezóna)'; bj.parentNode.insertBefore(r, bj.nextSibling); }
+      if (bj && g.rk) { var r = el('small', 'bd-rk num', '\u00a0·\u00a0' + g.rk + '.'); r.title = 'Naše pořadí ze ' + g.N + ' brankářů (sezóna)'; bj.appendChild(r); }   // nove-stranky-v1.1 (kritik): „C. Lindgren · 48.“, stav vpravo
     });
     // čas potvrzení do hlavičky zápasu (v řádku brankáře by se nevešlo jméno): „· potvrzeno 17:30“
     var cas = z.gk.filter(function (g) { return g.pot && g.cas; }).map(function (g) { return g.cas; }).sort().pop();
@@ -51,8 +51,7 @@
     su.appendChild(t); su.appendChild(el('span', 'chev')); d.appendChild(su);
     d.appendChild(el('p', '', 'Počítáme ho z kvality střel, které brankář dostal: kolik gólů chytil navíc oproti průměrnému brankáři. Proto se může lišit od oficiální úspěšnosti zákroků NHL.'));
     d.appendChild(el('p', '', n ? 'U nepotvrzeného brankáře vidíš i dvojku: jakou šanci na výhru by tým měl s ní. Seznam brankářů je dnešní, pořadí sezónní.' : 'Dnes jsou všichni brankáři potvrzení, šance už počítá s nimi.'));
-    k.appendChild(d);
-    var o = el('a', 'odk', 'Úspěšnost zákroků za sezónu (NHL)'); o.href = location.origin + S + 'hraci.html#brankari'; o.appendChild(el('span', 'chev')); k.appendChild(o);
+    k.appendChild(d);   // nove-stranky-v1.1 (kritik): v kartě jen rozbalení (+), odkaz na úspěšnost zákroků je v Co dál
   }
   function kresli(box, sady) {
     var ted = new Date().toISOString(), podle = {}, n = 0;

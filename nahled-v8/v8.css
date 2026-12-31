@@ -3089,7 +3089,7 @@ html.v9 body main .pp-dk-h small .pp-dk-2{white-space:nowrap}
    Hotové stránky (úvod, zápas, Výsledky, Ceník, Účet) beze změny. Systém v9: písmo 28/20/16/13, mezery po 8, jedna zelená. */
 html.v9 body main.ns .karta.hk .hk-v{font-size:28px!important;line-height:34px!important;letter-spacing:-.02em!important;margin-top:8px!important}
 html.v9 body main.ns .karta.hk .hk-v small{font-size:20px!important}
-html.v9 body main.ns .karta.hk h2{font-size:28px!important;line-height:34px!important;letter-spacing:-.02em;margin-top:8px}
+html.v9 body main.ns .karta.hk h2{font-size:20px!important;line-height:28px!important;letter-spacing:-.01em;margin-top:8px}   /* v1.1 (kritik): nadpis v hlavní kartě 20, číslo 28 */
 html.v9 body main.ns .karta.hk.st-hk h2,html.v9 body main.ns .po-hk .po-hv{font-size:20px!important;line-height:28px!important}
 html.v9 body main.ns .karta.hk .hk-p{font-size:16px!important;line-height:22px!important;margin-top:8px}
 html.v9 body main.ns .karta.hk .hk-r{margin-top:16px;padding-top:16px;border-top:1px solid var(--ln);font-size:13px;color:var(--s)}
@@ -3099,13 +3099,7 @@ html.v9 body main.ns .karta.hk .akce .btn-z{display:flex;width:100%;justify-cont
 html.v9 body main.ns .karta.hk .tip-k .zamek{vertical-align:-2px;margin-right:4px}
 html.v9 body main.ns .tl-r .tl-t>span,html.v9 body main.ns .tl-r .tl-v b{font-size:16px!important}
 html.v9 body main.ns .bz-h em{font-size:13px!important}
-/* Češi: hlavní karta jako všechny ostatní (bez modré), vlajka zůstává jako malá značka */
-html.v9 body main.ns .karta.tip.hk-cz{background:var(--k)!important;background-image:none!important;box-shadow:none!important}
-html.v9 body main.ns .karta.tip.hk-cz .tip-k>span{color:var(--s)!important}
-html.v9 body main.ns .karta.tip.hk-cz .tip-k a,html.v9 body main.ns .karta.tip.hk-cz .tip-k a *{color:var(--tip)!important}
-html.v9 body main.ns .karta.tip.hk-cz .tip-k a .chev{border-color:var(--tip)!important}
-html.v9 body main.ns .karta.tip.hk-cz .tab-c b,html.v9 body main.ns .karta.tip.hk-cz .kurz b{color:var(--t)!important}
-html.v9 body main.ns .karta.tip.hk-cz .kurz b.tp{color:var(--tip)!important}
+/* Češi: hlavní karta v barvách české vlajky zůstává (Lukáš 29. 12. 18:34, v10-0.7) – stejně jako ledová karta Brankářů */
 html.v9 body main.ns .vr-t small{white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;display:block}
 /* Play-off: přepínač Východ / Západ a viditelná hranice postupu v divokých kartách */
 html.v9 body main.ns .po-seg{margin-top:24px}
@@ -3139,3 +3133,67 @@ html.v9 body main.ns #bdBox.bd-info .bd-k>.odk{padding-left:16px!important;paddi
 .gd-k .txt{margin:8px 0 0}
 .gd-k .odk{margin-top:8px}
 #rozbor details.rb-d[data-k=goly] .rb-gp{font-size:13px;line-height:1.4;color:var(--s)}   /* goly-dop-v1.0: doporučení pod číslem šedě 13 px jako všude */
+/* ===== nove-stranky-v1.1 (kritik po v1.0: jeden řádek, jeden přepínač, zelená jen jako signál) ===== */
+html.v9 body main.ns>.tit:first-child{padding-top:24px}   /* 404: mezera pod lištou */
+/* výběr (Seřadit podle / Zápas) – jeden přepínač pro dlouhé seznamy možností, nic useknutého */
+html.v9 body main.ns .ns-vyb{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;padding:6px 16px;border-bottom:1px solid var(--ln);font-size:13px;color:var(--m)}
+html.v9 body main.ns .ns-vyb select{min-width:0;max-width:70%;height:44px;padding:0 36px 0 12px;border:0;border-radius:10px;background:var(--k2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23a1a6ad' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 12px center;color:var(--t);font:inherit;font-size:16px;font-weight:600;-webkit-appearance:none;appearance:none;text-overflow:ellipsis}
+html.v9 body main.ns .st-leg{margin:0;padding:8px 16px 0;font-size:13px;color:var(--m)}
+html.v9 body main.ns .st-k .st-seg,html.v9 body main.ns .sd-k .sd-f{display:none!important}
+/* Statistiky týmů – nepřihlášený: zámek jen v hlavičce sloupce */
+html.v9 body main.ns .st-zam .st-zc{color:var(--m)}
+html.v9 body main.ns .st-zam th .zamek{vertical-align:-2px;margin-right:2px}
+/* Střelci: řádek jako všude (pořadí, odznak, jméno 16 + podtitulek 13, hodnota vpravo jednou velikostí) */
+html.v9 body main.ns .sd-r{display:grid!important;grid-template-columns:24px auto 1fr auto;align-items:center;gap:8px 12px}
+html.v9 body main.ns .sd-r .sd-n{text-align:right;color:var(--m);font-size:13px}
+html.v9 body main.ns .sd-r .sd-j b{font-size:16px!important}
+html.v9 body main.ns .sd-r .sd-j small{font-size:13px!important}
+html.v9 body main.ns .sd-p b,html.v9 body main.ns .sd-p b small{font-size:16px!important;line-height:22px}
+html.v9 body main.ns .sd-p small.num{font-size:13px!important}
+/* jedno vedlejší tlačítko „Zobrazit další“ = obrys (v9 6.1) */
+html.v9 body main.ns .sd-vic,html.v9 body main.ns .hr-vic,html.v9 body main.ns .vic-b{display:flex!important;align-items:center;justify-content:center;width:calc(100% - 32px)!important;min-height:44px;margin:16px!important;padding:0 16px;border:1px solid rgba(255,255,255,.14)!important;border-radius:999px!important;background:none!important;color:var(--t);font:inherit;font-size:16px!important;font-weight:600}
+html.v9 body main.ns>.vic-b,html.v9 body main.ns section>.vic-b{width:100%!important;margin:16px 0 0!important}
+html.v9 body main.ns .sd-vic[hidden]{display:none!important}
+html.hr-jen-cz body main.ns .hr-vic{display:none!important}
+/* nadpisy sekcí: ikony šedé (žádné barevné čtverečky ani žlutá hvězda) */
+html.v9 body main.ns section.sek > .sek-h h2::before{filter:grayscale(1) brightness(1.25)}
+/* Mapy střel: nadpisy dnů jako ostatní nadpisy sekcí, šipka 16 px od kraje */
+html.v9 body main.ns .sek.den .sek-h h2{color:var(--t)!important;font-weight:700!important}
+html.v9 body main.ns .karta>a.ms-r{padding:0 16px!important}
+/* Tabulka: forma jako 5 teček (výhra zelená plná, prohra šedý kroužek) */
+html.v9 body main.ns .tl-r small .fV,html.v9 body main.ns .tl-r small .fP{display:inline-block;width:8px;height:8px;margin-left:4px;border-radius:50%;font-size:0!important;line-height:0;vertical-align:0}
+html.v9 body main.ns .tl-r small .fV{background:var(--tip)}
+html.v9 body main.ns .tl-r small .fP{box-shadow:inset 0 0 0 1.5px var(--m)}
+/* Statistiky hráčů – Jen Češi: Dnes hrají jen Češi */
+html.hr-jen-cz body main.ns .hr-dn:not(.hr-cz),html.hr-jen-cz body main.ns .hr-dnes-s.hr-bez-cz{display:none!important}
+/* Češi: hodnota vpravo dvouřádkově (číslo 16 / popis 13), jméno a podtitulek mají místo */
+html.v9 body main.ns .vr-v{display:flex!important;flex-direction:column;align-items:flex-end;gap:0;white-space:nowrap}
+html.v9 body main.ns .vr-v b,html.v9 body main.ns .vr-v b small{font-size:16px!important;line-height:22px;color:var(--t)}
+html.v9 body main.ns .vr-v>small{font-size:13px!important;line-height:18px;color:var(--m)}
+/* Brankáři: šipka uprostřed bloku zápasu, pořadí hned za jménem */
+html.v9 body main.ns .karta>a.bz{padding-right:40px!important}
+html.v9 body main.ns .karta>a.bz>.bz-h>.chev{position:absolute;right:16px;top:calc(50% - 4px)}
+html.v9 body main.ns .bd-rk{font-size:13px!important;color:var(--m);font-weight:400}
+/* patička nových stránek: písmo 13, šipka jako v řádcích */
+html.v9 body main.ns ~ .pata nav a{font-size:13px!important}
+html.v9 body main.ns ~ .pata nav a::after{width:7px!important;height:7px!important;color:var(--m)}
+/* Mapa střel na zápase: hlavička tabulky s okrajem */
+html.v9 body main .mp-th{padding-left:0;padding-right:0}
+/* ===== konec nove-stranky-v1.1 ===== */
+/* nove-stranky-v1.1 – dorovnání po snímcích */
+html.v9 body main.ns .karta .ns-vyb{padding:6px 16px!important}
+html.v9 body main.ns .karta p.st-leg{padding:8px 16px 0!important}
+html.v9 body main.ns .karta>a.bz>.bz-h{position:static!important}
+html.v9 body main.ns .tl-r .tl-t small{white-space:nowrap!important}
+html.v9 body main.ns .tl-r small .fV,html.v9 body main.ns .tl-r small .fP{margin-left:0!important}
+html.v9 body main.ns .sd-r{column-gap:10px!important;grid-template-columns:20px auto 1fr auto!important}
+html.v9 body main.ns .sd-r .sd-j{min-width:0}
+html.v9 body main.ns .sd-r .sd-j small,html.v9 body main.ns .sd-r .sd-j b{display:block;white-space:nowrap!important;overflow:hidden;text-overflow:ellipsis}
+html.v9 body main.ns .tl-r small .fV,html.v9 body main.ns .tl-r small .fP{vertical-align:1px!important}
+/* Střelci: oddělovače přes celou šířku karty */
+html.v9 body main.ns .karta.sd-k{padding:0!important}
+html.v9 body main.ns .karta.sd-k .sd-r{padding:8px 16px!important}
+html.v9 body main.ns .karta.sd-k .sd-v,html.v9 body main.ns .karta.sd-k .sd-leg{padding-left:16px!important;padding-right:16px!important}
+html.v9 body main.ns .karta.sd-k .sd-r:last-child{border-bottom:0}
+html.v9 body main.ns .karta.hk.po-hk .hk-v.po-hv{font-size:20px!important;line-height:28px!important;letter-spacing:-.01em!important}   /* nadpis (ne číslo) v hlavní kartě 20 px */
+/* ===== konec nove-stranky-v1.1 ===== */

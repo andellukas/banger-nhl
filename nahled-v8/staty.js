@@ -67,7 +67,11 @@
       b.addEventListener('click', function () { st.k = c.k; st.smer = c.up ? -1 : 1; kresli(); });
       seg.appendChild(b);
     });
-    box.appendChild(seg);
+    // nove-stranky-v1.1 (kritik: jeden přepínač, nic useknutého): na stránce Statistiky výběr „Seřadit podle“ místo řady pilulek
+    var vyb = el('label', 'ns-vyb'), sel = el('select'); vyb.appendChild(el('span', '', 'Seřadit podle'));
+    COL.forEach(function (c) { var o = el('option', '', c.n.replace(' ↓', '')); o.value = c.k; sel.appendChild(o); });
+    sel.addEventListener('change', function () { var c = COL.filter(function (x) { return x.k === sel.value; })[0]; st.k = c.k; st.smer = c.up ? -1 : 1; kresli(); });
+    vyb.appendChild(sel); box.appendChild(vyb);
     var w = el('div', 'st-wrap'), tb = el('table', 'st-tab st-tab3'); tb.setAttribute('aria-label', 'Pokročilé statistiky týmů');
     var th = el('thead'), tr = el('tr');
     var h0 = el('th', 'st-t', 'Tým'); h0.scope = 'col'; tr.appendChild(h0);
@@ -77,7 +81,7 @@
     });
     th.appendChild(tr); tb.appendChild(th);
     var tbody = el('tbody'); tb.appendChild(tbody); w.appendChild(tb); box.appendChild(w);
-    box.appendChild(el('p', 'st-leg', 'Zeleně 5 nejlepších v seřazeném sloupci.'));   // premium-v1.3 (kritik)
+    box.insertBefore(el('p', 'st-leg', 'Zeleně 5 nejlepších v seřazeném sloupci.'), w);   // premium-v1.3 (kritik); nove-stranky-v1.1: vysvětlivka nad tabulkou
     function kresli() {
       var druhy = st.k === 'l10' ? 'xgp' : 'l10';
       tbody.textContent = '';
@@ -97,6 +101,7 @@
         h.setAttribute('aria-sort', on ? (st.smer < 0 ? 'descending' : 'ascending') : 'none');
       });
       seg.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.k === st.k ? 'true' : 'false'); });
+      sel.value = st.k;
     }
     kresli();
   }

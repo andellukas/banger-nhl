@@ -24,14 +24,16 @@
   function panel() { try { dispatchEvent(new Event('banger:panel')); } catch (e) { } }
 
   /* hráč: řádek (pořadí, jméno, tým · vyplatí se od, šance) – klepnutí rozbalí jeho větu; otevřený je vždy jen jeden */
-  var ZELENA = 30;   // premium-v1.3: zeleně šance 30 % a víc (Rozbor i Střelci dne)
+  var ZELENA = 35;   // nove-stranky-v1.1 (kritik: zelená jen jako signál): zeleně šance 35 % a víc (dřív 30) – Rozbor i Střelci dne
+  var BARVY = null;   // Střelci dne: barvy odznaků týmů (data-barvy na #sdHk) – řádek jako na ostatních stránkách
   function hracR(h, i, zap, seznam) {
     var b = el('button', 'sd-r' + (pc(h.p) >= ZELENA ? ' top' : ''));   // premium-v1.3 (kritik): zeleně podle pevné hranice, stejné číslo vždy stejně b.type = 'button'; b.setAttribute('aria-expanded', 'false');
     b.appendChild(el('span', 'sd-n num', String(i + 1)));
+    if (BARVY) { var oz = el('span', 'v10-odz sd-odz', h.t); oz.style.setProperty('--tc', BARVY[h.t] || '#8a8f98'); b.appendChild(oz); }
     var j = el('span', 'sd-j'); j.appendChild(el('b', '', h.j));
-    j.appendChild(el('small', '', h.t + (zap ? ' · ' + zap : '')));
+    j.appendChild(el('small', '', (BARVY ? '' : h.t + (zap ? ' · ' : '')) + (zap || '')));
     b.appendChild(j);
-    var p = el('span', 'sd-p'); var pb = el('b', 'num', String(pc(h.p))); pb.appendChild(el('small', '', '%')); p.appendChild(pb);
+    var p = el('span', 'sd-p'); var pb = el('b', 'num', pc(h.p) + '\u00a0%'); p.appendChild(pb);   // nove-stranky-v1.1: číslo i % stejně velké
     p.appendChild(el('small', 'num', 'od ' + h.od)); b.appendChild(p);
     var v = el('p', 'sd-v', h.v); v.hidden = true;
     b.addEventListener('click', function () {
@@ -124,6 +126,7 @@
     var p = d.den.split('-'); if (sub) sub.textContent = 'Zápasy ' + (+p[2]) + '. ' + (+p[1]) + '. · ' + vsichni.length + ' hráčů podle šance na gól.';
     // nahoře nejpravděpodobnější střelec dne (jedno velké číslo), pod tím filtr a seznam
     var top = vsichni[0], hk = document.getElementById('sdHk');
+    if (hk && hk.dataset.barvy) { try { BARVY = JSON.parse(hk.dataset.barvy); } catch (e) { } }
     if (hk) {   // nove-stranky-v1.0: nejpravděpodobnější střelec v hlavní kartě nahoře (jako ostatní stránky), ne řádek v seznamu
       var M = {}; try { M = JSON.parse(hk.dataset.mesta || '{}'); } catch (e) { }
       var sp = top.h.t === top.z.home ? top.z.away : top.z.home;
@@ -137,9 +140,13 @@
     var vyber = null;
     function chip(txt, gid) { var b = el('button', 'sd-c', txt); b.type = 'button'; b.setAttribute('aria-pressed', gid === vyber ? 'true' : 'false');
       b.addEventListener('click', function () { vyber = gid; fl.querySelectorAll('.sd-c').forEach(function (x) { x.setAttribute('aria-pressed', 'false'); }); b.setAttribute('aria-pressed', 'true'); kresli(); }); return b; }
-    fl.appendChild(chip('Všechny', null));
-    zz.forEach(function (z) { fl.appendChild(chip(z.away + ' – ' + z.home, z.gameId)); });
-    box.appendChild(fl);
+    // nove-stranky-v1.1 (kritik: jeden přepínač): výběr zápasu jako „Seřadit podle“ na Statistikách, celé názvy, nic useknutého
+    var M2 = {}; try { M2 = JSON.parse((hk && hk.dataset.mesta) || '{}'); } catch (e) { }
+    var vyb = el('label', 'ns-vyb'), sel = el('select', 'sd-sel'); vyb.appendChild(el('span', '', 'Zápas'));
+    var o0 = el('option', '', 'Všechny zápasy'); o0.value = ''; sel.appendChild(o0);
+    zz.forEach(function (z) { var o = el('option', '', (M2[z.away] || z.away) + ' – ' + (M2[z.home] || z.home)); o.value = String(z.gameId); sel.appendChild(o); });
+    sel.addEventListener('change', function () { vyber = sel.value ? zz.filter(function (z) { return String(z.gameId) === sel.value; })[0].gameId : null; kresli(); });
+    vyb.appendChild(sel); box.appendChild(vyb);
     box.appendChild(el('p', 'rb-leg sd-leg', 'Šance, že hráč dá aspoň jeden gól, zeleně od ' + ZELENA + ' %. „od ' + top.h.od + '“ = vyplatí se od kurzu ' + top.h.od + '.'));
     var sez = el('div', 'sd-list'); box.appendChild(sez);
     var vic = el('button', 'sd-vic'); vic.type = 'button'; box.appendChild(vic);
@@ -149,7 +156,7 @@
       vycisti(sez);
       var r = vsichni.filter(function (x) { return vyber == null || x.z.gameId === vyber; });
       r.slice(0, vyber == null ? kolik : 1e3).forEach(function (x, i) {
-        var q = hracR(x.h, i, 'proti ' + (x.h.t === x.z.home ? x.z.away : x.z.home) + ' · ' + cas(x.z.start), sez); q[0].dataset.gid = x.z.gameId; sez.appendChild(q[0]); sez.appendChild(q[1]);
+        var sp2 = x.h.t === x.z.home ? x.z.away : x.z.home, q = hracR(x.h, i, 'proti ' + (BARVY && M2[sp2] ? M2[sp2] : sp2) + ' · ' + (BARVY ? cas(x.z.start).replace(/^(v noci|ve) /, '') : cas(x.z.start)), sez); q[0].dataset.gid = x.z.gameId; sez.appendChild(q[0]); sez.appendChild(q[1]);
       });
       var zb = vyber == null ? r.length - kolik : 0;
       vic.hidden = zb <= 0; vic.textContent = 'Zobrazit dalších ' + zb;
