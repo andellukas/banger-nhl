@@ -999,7 +999,7 @@ const WEB_V8 = /\bnahled\/app\b/.test(location.pathname) ? location.pathname.rep
 function statOdkazy() {
   const h = el('div', 'sec-h'); h.appendChild(el('h2', null, 'Statistiky NHL'));
   const k = el('div', 'skup');
-  [['Tabulka NHL', 'pořadí a body', KOREN + 'tabulka.html'], ['Forma týmů', 'kdo je teď nejsilnější', KOREN + 'tabulka.html#forma'], ['Šance na play-off', 'ze simulací zbytku sezóny', KOREN + 'tabulka.html#playoff']].forEach(([t, s, u]) => {
+  [['Tabulka NHL', 'pořadí a body', KOREN + 'tabulka.html'], ['Forma týmů', 'kdo je teď nejsilnější', KOREN + 'tabulka.html#forma'], ['Šance na play-off', 'ze simulací zbytku sezóny', KOREN + 'playoff.html']].forEach(([t, s, u]) => {
     const a = el('a', 'r st8'); a.href = `${WEB_V8}/${u}`;
     const tt = el('span', 't'); tt.appendChild(el('span', 'h', t)); tt.appendChild(el('span', 's', s)); a.appendChild(tt);
     const v = el('span', 'v'); v.appendChild(el('i', 'chev8')); a.appendChild(v); k.appendChild(a); });

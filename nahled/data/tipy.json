@@ -4824,7 +4824,7 @@
    "away": "WSH",
    "predictedAt": "2026-12-31T18:47:11+00:00",
    "version": "shadow-v1.20",
-   "tip": null,
+   "tip": "away",
    "sha": "523cdc7c577b931b",
    "homeShort": "Columbus",
    "awayShort": "Washington",

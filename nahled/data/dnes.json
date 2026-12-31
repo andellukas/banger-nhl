@@ -1,6 +1,6 @@
 {
  "model": "CORE 4.3 SE v2.5",
- "vytvoreno": "2026-12-31T18:58:17Z",
+ "vytvoreno": "2026-12-31T19:03:06Z",
  "tipDne": 2026020648,
  "tipyZamcene": false,
  "tipuDnes": 3,
@@ -25,7 +25,7 @@
    "away": "WSH",
    "predictedAt": "2026-12-31T18:47:11+00:00",
    "version": "shadow-v1.20",
-   "tip": null,
+   "tip": "away",
    "sha": "523cdc7c577b931b",
    "homeShort": "Columbus",
    "awayShort": "Washington",
@@ -49,13 +49,13 @@
    "awayName": "Washington Capitals",
    "slug": "2026-12-31-washington-columbus",
    "hasGoals": true,
-   "cas": "20:00",
+   "cas": "Hraje se",
    "kdy": "dnes 20:00",
    "fav": "WSH",
    "favShort": "Washington",
    "favP": 0.565,
    "vyplatiOd": 1.77,
-   "edge": null,
+   "edge": 0.0695,
    "cesi": [],
    "brankari": {
     "CBJ": {
@@ -71,7 +71,7 @@
      "cas": "2026-12-31T05:11:56+00:00"
     }
    },
-   "tipZamceny": true,
+   "tipZamceny": false,
    "kurzyCZ": {
     "betano.cz": {
      "kdy": "2026-12-31T1803Z",
@@ -100,8 +100,8 @@
    },
    "gkAlt": {},
    "gkNepotvrzen": [],
-   "verdikt": null,
-   "rozborZamceny": true,
+   "verdikt": "Jdu do toho: Washington od kurzu 1,77.",
+   "rozborZamceny": false,
    "tipDrive": null
   },
   {
@@ -136,7 +136,7 @@
    "awayName": "Carolina Hurricanes",
    "slug": "2026-12-31-carolina-detroit",
    "hasGoals": true,
-   "cas": "20:00",
+   "cas": "Hraje se",
    "kdy": "dnes 20:00",
    "fav": "CAR",
    "favShort": "Carolina",
@@ -187,8 +187,8 @@
    },
    "gkAlt": {},
    "gkNepotvrzen": [],
-   "verdikt": null,
-   "rozborZamceny": true,
+   "verdikt": "Tady bez sázky. Lepší nic než sázka bez výhody.",
+   "rozborZamceny": false,
    "tipDrive": null
   },
   {
@@ -223,7 +223,7 @@
    "awayName": "Pittsburgh Penguins",
    "slug": "2026-12-31-pittsburgh-ottawa",
    "hasGoals": true,
-   "cas": "20:00",
+   "cas": "Hraje se",
    "kdy": "dnes 20:00",
    "fav": "OTT",
    "favShort": "Ottawa",
@@ -274,8 +274,8 @@
    },
    "gkAlt": {},
    "gkNepotvrzen": [],
-   "verdikt": null,
-   "rozborZamceny": true,
+   "verdikt": "Na vítěze ne, zajímavější jsou góly: pod 5,5.",
+   "rozborZamceny": false,
    "tipDrive": null
   },
   {
@@ -310,7 +310,7 @@
    "awayName": "Montréal Canadiens",
    "slug": "2026-12-31-montreal-tampa-bay",
    "hasGoals": true,
-   "cas": "20:00",
+   "cas": "Hraje se",
    "kdy": "dnes 20:00",
    "fav": "TBL",
    "favShort": "Tampa Bay",
@@ -361,8 +361,8 @@
    },
    "gkAlt": {},
    "gkNepotvrzen": [],
-   "verdikt": null,
-   "rozborZamceny": true,
+   "verdikt": "Tenhle nechám ležet. Na vítěze bez tipu.",
+   "rozborZamceny": false,
    "tipDrive": null
   },
   {

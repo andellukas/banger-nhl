@@ -165,7 +165,7 @@ gameId,gameDate,start,home,away,predictedAt,version,tip,sha,homeShort,awayShort,
 2026020639,2026-12-30,2026-12-31T00:30:00Z,BOS,EDM,2026-12-31T00:07:33+00:00,shadow-v1.19,,a2273a2a86ea22d8,Boston,Edmonton,0.4401,0.4365,2.2,1.704,1,4,0,,,,,,,,,/zapas/2026-12-30-edmonton-boston.html
 2026020640,2026-12-30,2026-12-31T02:30:00Z,VAN,SEA,2026-12-31T02:24:20+00:00,shadow-v1.19,,b7cdf69fe016e72f,Vancouver,Seattle,0.4819,0.4826,1.98,1.847,3,1,1,,,,,,,,,/zapas/2026-12-30-seattle-vancouver.html
 2026020641,2026-12-30,2026-12-31T03:00:00Z,LAK,TOR,2026-12-31T02:54:58+00:00,shadow-v1.19,home,342988aa05f9e814,Los Angeles,Toronto,0.6481,0.583,1.645,2.3,3,2,1,0.645,,,,,,,,/zapas/2026-12-30-toronto-los-angeles.html
-2026020645,2026-12-31,2026-12-31T19:00:00Z,CBJ,WSH,2026-12-31T18:47:11+00:00,shadow-v1.20,,523cdc7c577b931b,Columbus,Washington,0.435,0.4957,1.91,1.9,,,,,,,,,,,,/zapas/2026-12-31-washington-columbus.html
+2026020645,2026-12-31,2026-12-31T19:00:00Z,CBJ,WSH,2026-12-31T18:47:11+00:00,shadow-v1.20,away,523cdc7c577b931b,Columbus,Washington,0.435,0.4957,1.91,1.9,,,,,,,,,,,,/zapas/2026-12-31-washington-columbus.html
 2026020643,2026-12-31,2026-12-31T19:00:00Z,DET,CAR,2026-12-31T18:47:11+00:00,shadow-v1.20,,8e24ece4e0c9ace0,Detroit,Carolina,0.257,0.2864,3.25,1.34,,,,,,,,,,,,/zapas/2026-12-31-carolina-detroit.html
 2026020642,2026-12-31,2026-12-31T19:00:00Z,OTT,PIT,2026-12-31T18:47:11+00:00,shadow-v1.20,,b4993bc17ba428b3,Ottawa,Pittsburgh,0.6358,0.6447,1.5,2.6,,,,,,,,,,,,/zapas/2026-12-31-pittsburgh-ottawa.html
 2026020644,2026-12-31,2026-12-31T19:00:00Z,TBL,MTL,2026-12-31T18:47:11+00:00,shadow-v1.20,,afde2252c455b66d,Tampa Bay,Montréal,0.5157,0.4957,1.93,1.88,,,,,,,,,,,,/zapas/2026-12-31-montreal-tampa-bay.html

@@ -2932,6 +2932,20 @@ html.v9 body main .po-ukz b{color:var(--t);font-weight:700}
 html.v9 body main .po-hk .tip-k .zamek{vertical-align:-2px;margin-right:4px}
 html.v9 body main #mapa .rb-k > details.rb-d{padding-left:0!important;padding-right:0!important}   /* kritik: stejný vnitřní okraj jako zamčená karta a Rozbor */
 html.v9 body main #mapa details.rb-d > summary .rb-c.mp-hc{font-size:13px!important;line-height:18px;font-weight:500!important;color:var(--m)!important}
+/* playoff-v2.1 + hraci-v1.1 (audit 31. 12.): písmo v systému 28/20/16/13, klikací řádky, Jen Češi mění hlavní kartu, top 10 + další */
+html.v9 body main .po-r .tl-t>span,html.v9 body main .hr-r .tl-t>span,html.v9 body main .hr-dn .tl-t>span{font-size:16px!important;line-height:22px}
+html.v9 body main a.tl-r{color:inherit;text-decoration:none}
+html.v9 body main .hr-hk .hk-v{font-size:28px!important;line-height:34px}
+html.v9 body main .hr-hk-cz{display:none}
+html.hr-jen-cz body main .hr-hk-cz{display:block}
+html.hr-jen-cz body main .hr-hk-vse{display:none}
+html.hr-jen-cz body main .hr-dalsi{display:block!important}
+html.hr-jen-cz body main .hr-vic{display:none!important}
+html.v9 body main .hr-vic{display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;border:0;border-top:1px solid var(--ln);background:none;color:var(--t);font:inherit;font-size:16px!important;font-weight:600;cursor:pointer}
+html.v9 body main .hr-dnes{color:var(--t)}
+html.v9 body main .hr-hk-z,html.v9 body main .po-dnes{margin-top:12px!important;border-top:1px solid var(--ln);padding-left:0!important;padding-right:0!important;background:none!important}
+html.v9 body main .po-zam .po-v .po-p:empty{display:none}
+html.v9 body main .po-v .po-zm.dol{color:var(--m)}
 /* /playoff-v2.0 + hraci-v1.0 + strely-v1.0 */
 html.v9 body main .mp-sm{display:flex;justify-content:space-between;margin:0 0 4px;font-size:13px!important;line-height:18px;color:var(--s);font-weight:600}   /* strely-v1.0: směr útoku nad kluzištěm (text 13 px, ne v SVG) */
 /* brankari-dnes-v1.0 + unava-v1.0 (31. 12. 2026): Když chytá dvojka na stránce Brankáři – každý zápas vlastní karta, řádky jako Pořadí brankářů v Rozboru */
@@ -2974,3 +2988,4 @@ html.v9 body main .gz-j{display:flex;flex-direction:column;gap:2px;min-width:0}
 html.v9 body main .gz-j b{font-size:16px!important;font-weight:600;color:var(--t)}
 html.v9 body main .gz-j small{font-size:13px!important;color:var(--m)}
 html.v9 body main .karta > a.bz .bd-cas{color:var(--m)}
+html.v9 body main .hr-r .tl-t small,html.v9 body main .po-r .tl-t small,html.v9 body main .hr-dn .tl-t small{white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}   /* hraci-v1.1: podřádek vždy 1 řádek (stejně vysoké řádky) */

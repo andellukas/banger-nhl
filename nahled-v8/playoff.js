@@ -1,4 +1,5 @@
-/* playoff-v2.0 (Lukáš 31. 12. 2026 18:28): Šance na play-off NHL (playoff.html).
+/* playoff-v2.1 (audit 31. 12.): změna „+7 za týden“, odkaz na dnešní zápas týmu na hraně v hlavní kartě.
+   playoff-v2.0 (Lukáš 31. 12. 2026 18:28): Šance na play-off NHL (playoff.html).
    Pořadí v divizích je ve stránce zdarma; šance na postup a změna za týden přijdou jen předplatitelům a zkoušejícím
    jako placená sada „playoff“ (api/unlock.php). Bez předplatného zůstane zámek a tlačítko. Vše přes textContent. */
 (function () {
@@ -21,7 +22,7 @@
           jm[t] = (r.querySelector('.tl-t > span') || {}).textContent || t;
           var b = r.querySelector('.po-p'); b.textContent = sp(v.p); b.classList.remove('po-uk');
           var z = r.querySelector('.po-zm'), zm = Math.round((v.zm || 0) * 100);
-          if (v.zm != null && zm !== 0) { z.textContent = (zm > 0 ? '\u25B2\u00a0' : '\u25BC\u00a0') + Math.abs(zm); z.className = 'po-zm ' + (zm > 0 ? 'nah' : 'dol'); z.title = 'změna za týden v procentních bodech'; }
+          if (v.zm != null && zm !== 0) { z.textContent = (zm > 0 ? '+' : '\u2212') + Math.abs(zm) + '\u00a0za týden'; z.className = 'po-zm ' + (zm > 0 ? 'nah' : 'dol'); z.title = 'změna šance za poslední týden (procentní body)'; }   // playoff-v2.1 (audit): srozumitelně místo ▼ 14
           r.classList.toggle('po-jisty', v.p >= 0.9);
         });
         box.classList.remove('po-zam'); document.documentElement.classList.add('po-odemceno');
@@ -33,10 +34,10 @@
           var hv = hk.querySelector('.hk-v'); hv.textContent = sp(d.tymy[hr].p); hv.classList.add('num');
           var pr = document.getElementById('poHp'), zm = d.tymy[hr].zm;
           pr.textContent = jm[hr] + ' · na konci sezóny čekáme ' + d.tymy[hr].b + '\u00a0bodů';
-          var c = hk.querySelector('.po-cta'); if (c) c.remove(); var u = hk.querySelector('.po-ukz'); if (u) u.remove(); var z0 = hk.querySelector('.tip-k .zamek'); if (z0) z0.remove();
+          var c = hk.querySelector('.po-cta'); if (c) c.remove(); var u = hk.querySelector('.po-ukz'); if (u) u.remove(); var dn = hk.querySelector('.po-dnes'); if (dn && dn.getAttribute('data-t') !== hr) dn.remove(); var z0 = hk.querySelector('.tip-k .zamek'); if (z0) z0.remove();
         }
         var sub = document.getElementById('poSub');
-        if (sub) sub.textContent = 'Z ' + (d.simulaci || 10000).toLocaleString('cs-CZ') + ' simulací zbytku sezóny' + (d.odDne ? ' · šipka = změna za poslední týden' : '');
+        if (sub) sub.textContent = 'Z ' + (d.simulaci || 10000).toLocaleString('cs-CZ') + ' simulací zbytku sezóny' + (d.odDne ? ' · malé číslo = změna za týden' : '');
         try { dispatchEvent(new Event('banger:panel')); } catch (e) { }
       });
     });
