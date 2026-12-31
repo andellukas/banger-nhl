@@ -12,7 +12,7 @@
 - **Model ověřený na 8 828 zápasech NHL (2019–2026)** zpětným testem walk-forward (každý zápas předpovězen jen
   z dřívějších dat): CORE 4.3 SE v2.5 trefil vítěze v 59,9 % zápasů, log-loss 0,661.
 - **Model vidí sestavu:** pozná, kdo za tým skutečně nastoupí, a když chybí opora, tip upraví.
-- **Předplatné 249 Kč** (první 3 dny zdarma) – Rozbor zápasu a proč tipujeme takhle: střelci, góly, brankáři a šance. U každého robota celá úvaha; Střelci dne: všichni hráči večera podle šance na gól a od jakého kurzu se vyplatí; Tip u každého zápasu: nejen Tip dne. U každého zápasu víš, jestli vsadit a od jakého kurzu; Statistiky týmů: šance, obrana a brankáři všech 32 týmů z našich dat o každé střele; Telegram a klub s Petrem: tip přijde sám po brankářích. V klubu soutěž o měsíc zdarma; Jak sázet: kolik vsadit na každý dnešní tip podle tvého rozpočtu.
+- **Předplatné 249 Kč** (první 3 dny zdarma) – Rozbor: proč tipujeme takhle: střelci, góly, brankáři a šance. U každého robota celá úvaha; Střelci dne: kdo dnes nejspíš dá gól – a kdy se vyplatí na něj vsadit; Tip u každého zápasu: ke každému zápasu: vsadit, nebo nechat být. A od jakého kurzu; Statistiky týmů: jak si stojí všech 32 týmů – útok, obrana, brankáři; Klub s analytikem Petrem: tip ti přijde do mobilu, jakmile víme brankáře. Soutěž o měsíc zdarma; Jak sázet: kolik vsadit na každý tip, aby ti rozpočet vydržel.
 - **Tipy na počet gólů** (víc/méně než 5,5) s veřejně vyhodnocenými výsledky u odehraných zápasů.
 - **Čeští hráči v NHL:** kdo dnes nastoupí, kdo chytá, čísla za sezónu a posledních 5 zápasů (data NHL).
 - **Upozornění e-mailem**, jakmile jsou u zápasu potvrzení oba brankáři.
