@@ -1,6 +1,6 @@
 {
  "model": "CORE 4.3 SE v2.5",
- "vytvoreno": "2026-12-31T19:57:44Z",
+ "vytvoreno": "2026-12-31T20:05:10Z",
  "tipDne": 2026020646,
  "tipyZamcene": false,
  "tipuDnes": 3,
@@ -397,7 +397,7 @@
    "awayName": "St. Louis Blues",
    "slug": "2026-12-31-st-louis-vegas",
    "hasGoals": true,
-   "cas": "21:00",
+   "cas": "Hraje se",
    "kdy": "dnes 21:00",
    "fav": "VGK",
    "favShort": "Vegas",

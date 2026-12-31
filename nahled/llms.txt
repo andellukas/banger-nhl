@@ -2,7 +2,8 @@
 
 > BANGER je česká webová aplikace s pravděpodobnostmi a tipy na zápasy NHL. Tipy počítá vlastní statistický
 > model CORE 4.3 SE (metodika AxisLab Systems). Každý tip se uloží před začátkem zápasu i s časem a kurzem
-> sázkových kanceláří a po zápase se veřejně vyhodnotí – včetně proher. Autoři: Lukáš Anděl a Petr Malát.
+> sázkových kanceláří a po zápase se veřejně vyhodnotí – včetně proher. Autoři: analytik Petr Malát (algoritmus)
+> a AxisLab Systems, společnost Lukáše Anděla (web, aplikace, provoz).
 > Jazyk: čeština.
 
 ## To nejcennější na první pohled
@@ -69,9 +70,10 @@ u modelu i s verzí (např. CORE 4.3 SE v2.5).
 
 ## Provozovatel a ekosystém
 
-- AxisLab Systems – vývoj: Lukáš Anděl. Další projekty stejného autora: vyskovepraceandel.cz, sluzbyhorolezcu.cz
+- AxisLab Systems – společnost Lukáše Anděla, která vyvíjí a zavádí vlastní softwarová řešení na míru.
+  Provozovatel služby: Lukáš Anděl, IČO 76652301. Další projekty AxisLab Systems: vyskovepraceandel.cz, sluzbyhorolezcu.cz
   (AI auditor cenových nabídek), vyskove-prace-skoleni.cz (vzdělávací systém VERTIQ s AI průvodcem).
-- Kontakt: doplníme před spuštěním webu.
+- Kontakt: info@banger-tipy.cz
 
 ## Další strojově čitelné zdroje
 

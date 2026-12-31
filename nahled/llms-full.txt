@@ -2,7 +2,8 @@
 
 > BANGER je česká webová aplikace s pravděpodobnostmi a tipy na zápasy NHL. Tipy počítá vlastní statistický
 > model CORE 4.3 SE (metodika AxisLab Systems). Každý tip se uloží před začátkem zápasu i s časem a kurzem
-> sázkových kanceláří a po zápase se veřejně vyhodnotí – včetně proher. Autoři: Lukáš Anděl a Petr Malát.
+> sázkových kanceláří a po zápase se veřejně vyhodnotí – včetně proher. Autoři: analytik Petr Malát (algoritmus)
+> a AxisLab Systems, společnost Lukáše Anděla (web, aplikace, provoz).
 > Jazyk: čeština.
 
 ## To nejcennější na první pohled
@@ -69,9 +70,10 @@ u modelu i s verzí (např. CORE 4.3 SE v2.5).
 
 ## Provozovatel a ekosystém
 
-- AxisLab Systems – vývoj: Lukáš Anděl. Další projekty stejného autora: vyskovepraceandel.cz, sluzbyhorolezcu.cz
+- AxisLab Systems – společnost Lukáše Anděla, která vyvíjí a zavádí vlastní softwarová řešení na míru.
+  Provozovatel služby: Lukáš Anděl, IČO 76652301. Další projekty AxisLab Systems: vyskovepraceandel.cz, sluzbyhorolezcu.cz
   (AI auditor cenových nabídek), vyskove-prace-skoleni.cz (vzdělávací systém VERTIQ s AI průvodcem).
-- Kontakt: doplníme před spuštěním webu.
+- Kontakt: info@banger-tipy.cz
 
 ## Další strojově čitelné zdroje
 
@@ -213,7 +215,7 @@ Jednoduše: Každý den se díváme, kde jsme se spletli. Model ale neměníme n
 
 # Dnešní stav
 
-Stav dat: 31. 12. 2026 20:57 (český čas). Model CORE 4.3 SE v2.5. Časy zápasů jsou v českém čase.
+Stav dat: 31. 12. 2026 21:05 (český čas). Model CORE 4.3 SE v2.5. Časy zápasů jsou v českém čase.
 Šance = odhad modelu, že tým vyhraje (včetně prodloužení a nájezdů). Tip = model vidí výhodu proti kurzu sázkovek; „vyplatí se od kurzu X“ = sázka má smysl jen při kurzu aspoň X. Bez tipu = model nevidí výhodnou sázku.
 
 == Zápasy dnes (31. 12. 2026, hokejový večer) ==
@@ -221,7 +223,7 @@ Stav dat: 31. 12. 2026 20:57 (český čas). Model CORE 4.3 SE v2.5. Časy zápa
 - Carolina Hurricanes (hosté) – Detroit Red Wings (domácí), začátek Hraje se. Zápas už se hraje, výsledek ještě nemáme. Šance: Detroit 26 %, Carolina 74 %. Nejlepší český kurz: Detroit 3,25 (Betano), Carolina 1,34 (Betano). Bez tipu (favorit Carolina 74 %). Brankáři: Detroit Michal Postava (potvrzený), Carolina Pyotr Kochetkov (potvrzený). Tip uložen 31. 12. 19:47, kontrolní kód 8e24ece4e0c9ace0, detail https://banger-tipy.cz/nahled/zapas/2026-12-31-carolina-detroit.html
 - Pittsburgh Penguins (hosté) – Ottawa Senators (domácí), začátek Hraje se. Zápas už se hraje, výsledek ještě nemáme. Šance: Ottawa 64 %, Pittsburgh 36 %. Nejlepší český kurz: Ottawa 1,50 (Betano), Pittsburgh 2,60 (Betano). Bez tipu (favorit Ottawa 64 %). Brankáři: Ottawa Linus Ullmark (potvrzený), Pittsburgh Arturs Silovs (potvrzený). Tip uložen 31. 12. 19:47, kontrolní kód b4993bc17ba428b3, detail https://banger-tipy.cz/nahled/zapas/2026-12-31-pittsburgh-ottawa.html
 - Montréal Canadiens (hosté) – Tampa Bay Lightning (domácí), začátek Hraje se. Zápas už se hraje, výsledek ještě nemáme. Šance: Tampa Bay 52 %, Montréal 48 %. Nejlepší český kurz: Tampa Bay 1,93 (Betano), Montréal 1,88 (Betano). Bez tipu (favorit Tampa Bay 52 %). Brankáři: Tampa Bay Andrei Vasilevskiy (potvrzený), Montréal Jacob Fowler (potvrzený). Tip uložen 31. 12. 19:47, kontrolní kód afde2252c455b66d, detail https://banger-tipy.cz/nahled/zapas/2026-12-31-montreal-tampa-bay.html
-- St. Louis Blues (hosté) – Vegas Golden Knights (domácí), začátek 21:00. Šance: Vegas 53 %, St. Louis 47 %. Nejlepší český kurz: Vegas 1,65 (Betano), St. Louis 2,25 (Betano). TIP: Vsaď na tým St. Louis (outsider), vyplatí se od kurzu 2,14. (Tip dne) Brankáři: Vegas Carter Hart (potvrzený), St. Louis Jordan Binnington (potvrzený). Češi: Hertl (Vegas). Tip uložen 31. 12. 20:47, kontrolní kód 723ebee5dedc2ee4, detail https://banger-tipy.cz/nahled/zapas/2026-12-31-st-louis-vegas.html
+- St. Louis Blues (hosté) – Vegas Golden Knights (domácí), začátek Hraje se. Zápas už se hraje, výsledek ještě nemáme. Šance: Vegas 53 %, St. Louis 47 %. Nejlepší český kurz: Vegas 1,65 (Betano), St. Louis 2,25 (Betano). TIP: Vsaď na tým St. Louis (outsider), vyplatí se od kurzu 2,14. (Tip dne) Brankáři: Vegas Carter Hart (potvrzený), St. Louis Jordan Binnington (potvrzený). Češi: Hertl (Vegas). Tip uložen 31. 12. 20:47, kontrolní kód 723ebee5dedc2ee4, detail https://banger-tipy.cz/nahled/zapas/2026-12-31-st-louis-vegas.html
 - Colorado Avalanche (hosté) – Utah Mammoth (domácí), začátek v noci 0:00. Šance: Utah 42 %, Colorado 58 %. Nejlepší český kurz: Utah 2,02 (Betano), Colorado 1,80 (Betano). Bez tipu (favorit Colorado 58 %). Brankáři: Utah Karel Vejmelka (potvrzený), Colorado Scott Wedgewood (potvrzený). Češi: Nečas (Colorado), Vejmelka (Utah, brankář). Tip uložen 31. 12. 20:47, kontrolní kód 555e15267817783b, detail https://banger-tipy.cz/nahled/zapas/2026-12-31-colorado-utah.html
 - Winnipeg Jets (hosté) – Calgary Flames (domácí), začátek v noci 2:00. Šance: Calgary 51 %, Winnipeg 49 %. Nejlepší český kurz: Calgary 2,10 (Betano), Winnipeg 1,75 (Betano). Bez tipu (favorit Calgary 51 %). Brankáři: Calgary Dustin Wolf (potvrzený), Winnipeg Stuart Skinner (potvrzený). Češi: Klapka (Calgary). Tip uložen 31. 12. 20:47, kontrolní kód 9fcfc7e251a03e5e, detail https://banger-tipy.cz/nahled/zapas/2026-12-31-winnipeg-calgary.html
 - New York Rangers (hosté) – Dallas Stars (domácí), začátek v noci 3:00. Šance: Dallas 55 %, NY Rangers 45 %. Nejlepší český kurz: Dallas 1,72 (Betano), NY Rangers 2,15 (Betano). Bez tipu (favorit Dallas 55 %). Brankáři: Dallas Casey DeSmith (potvrzený), NY Rangers Joonas Korpisalo (potvrzený). Tip uložen 31. 12. 20:47, kontrolní kód cb6843f64fc3119b, detail https://banger-tipy.cz/nahled/zapas/2026-12-31-ny-rangers-dallas.html

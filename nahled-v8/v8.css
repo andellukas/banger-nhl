@@ -3060,3 +3060,7 @@ html.v9 body main .km .km-c-a{width:32px;height:32px;border-radius:50%;box-sizin
 html.v9 body main .km .km-c-t b{display:block;font-size:16px;font-weight:600;line-height:1.35;color:var(--t)}
 html.v9 body main .km .km-c-t small{display:block;margin-top:2px;font-size:13px;line-height:1.4;color:var(--s);font-weight:400}
 /* /kdo-mluvi-v1.0 */
+/* axislab-v1.0 (Lukáš 31. 12. 20:34): Kdo za BANGERem stojí – pod jménem šedý řádek role (Petr / AxisLab Systems) */
+html.v9 body main .karta.tip .ax-pod{font-size:13px!important;line-height:18px!important;color:var(--m,#9aa3ad)!important;font-weight:400!important;margin:4px 0 0!important;letter-spacing:0}
+html.v9 body main .karta.tip .ax-pod + .hk-p{margin-top:8px!important}
+/* /axislab-v1.0 */
