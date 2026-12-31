@@ -106,7 +106,7 @@
     return Promise.all([api('me.php'), api('products.php')]).then(function (v) {
       st.ja = v[0] && v[0].email ? v[0] : null;
       try { sessionStorage.setItem('banger_ja', JSON.stringify({ p: !!(st.ja && (st.ja.premium || st.ja.vip)), z: !!(st.ja && (st.ja.zaplaceno || st.ja.vip)), d: st.ja && st.ja.premium_until ? datum(st.ja.premium_until) : '', pl: !!(st.ja && st.ja.platby), t: Date.now() })); dispatchEvent(new Event('banger:ja')); } catch (e) { }   // ostatní stránky hned bez prodejních bloků
-      if (v[1] && v[1].products) { st.produkty = v[1].products; st.platby = !!v[1].payments_enabled; }
+      if (v[1] && v[1].products) { st.produkty = v[1].products.filter(function (x) { return x.product === 'premium_month'; }); st.platby = !!v[1].payments_enabled; }   // predplatne-v1.7: prodáváme jen 249 Kč měsíčně (sezóna a další produkty z configu se ignorují)
       kresli();
       if (st.ja && koupit) { var p = st.produkty.find(function (x) { return x.product === koupit; }); koupit = null; if (p && p.price_czk > 0) otevriNakup(p, true); }
     });

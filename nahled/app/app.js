@@ -4,7 +4,7 @@
 // Data: /data/dnes.json (generátor), účet a kredity: /api/*.php (server-v0.3).
 // Všechna data se vkládají přes textContent, nikdy jako HTML.
 'use strict';
-const VERZE = 'app-v3.2';   // app-v3.2 (menu-bez-cechu-v1.0): Češi v NHL pod dnešními zápasy   // app-v3.1 (jak-sazet-v1.0): Bankroll v menu a liště přejmenován na Jak sázet   // app-v2.54: vítěz od 2021/22; app-v2.53 (backtest-od-2023): zpětný výpočet od roku z test.json (góly od 2023/24)   // app-v2.26: tlačítko Vstoupit do klubu VIP
+const VERZE = 'app-v3.5';   // app-v3.5 (predplatne-v1.7): z nabídky jen premium_month (249 Kč měsíčně)   // app-v3.2 (menu-bez-cechu-v1.0): Češi v NHL pod dnešními zápasy   // app-v3.1 (jak-sazet-v1.0): Bankroll v menu a liště přejmenován na Jak sázet   // app-v2.54: vítěz od 2021/22; app-v2.53 (backtest-od-2023): zpětný výpočet od roku z test.json (góly od 2023/24)   // app-v2.26: tlačítko Vstoupit do klubu VIP
 //   // app-v2.25: zamčené tipy kromě Tipu dne, hlídání brankářů jen v předplatném
 //   // app-v2.24: nabídka Celý BANGER za 249 Kč místo jen Kdo dá gól (Lukáš 25. 12. 20:30)
 // app-v2.23: góly proti čáře sázkovky
@@ -694,7 +694,7 @@ const PLANY = { den: 'Jen na dnešek', mesic: 'Doporučujeme', sezona: 'Vyjde ne
 async function nactiProdukty() {
   const r = await api('products.php');
   if (!r.ok) return;
-  st.produkty = r.products; st.platbyZapnute = r.payments_enabled;
+  st.produkty = r.products.filter((p) => p.product === 'premium_month'); st.platbyZapnute = r.payments_enabled;
   if (r.welcome_credits != null) { st.uvitaci = r.welcome_credits; $('#uvitaciKredity').textContent = r.welcome_credits; $('#loginUvod').hidden = !(r.welcome_credits > 0); }
   const box = $('#produkty'); box.textContent = '';
   if (V_APLIKACI) {   // app-v0.76: v aplikaci žádný ceník ani tlačítko Koupit – předplatné se kupuje na webu, tady se jen odemkne po přihlášení
