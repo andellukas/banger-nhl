@@ -39,7 +39,7 @@ jobs:
           cp -r nahled/. site/nahled/; cp -r nahled-v8/. site/nahled-v8/
           find site -name .htaccess -delete
           cat > site/.htaccess <<'H'
-          # BANGER deploy-v0.6 – Apache (WEB4U). Do spuštění noindex (Lukáš 23. 12. 2026), před spuštěním odstranit X-Robots-Tag.
+          # BANGER deploy-v0.9 – Apache (WEB4U). Do spuštění noindex (Lukáš 23. 12. 2026), před spuštěním odstranit X-Robots-Tag.
           Options -Indexes
           AddDefaultCharset UTF-8
           AddCharset UTF-8 .txt .xml .json .html
@@ -61,6 +61,12 @@ jobs:
           RewriteEngine On
           RewriteCond %{HTTP:X-Forwarded-Proto} =http
           RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+          # navigace-v1.0 (31. 12.): aplikace je na /nahled/app/ – /app/ a /nahled-v8/app/ tam přesměrovat; staré stránky webu na nové
+          RewriteRule ^(?:nahled-v8/)?app(?:/(.*))?$ /nahled/app/$1 [R=302,L]
+          RewriteRule ^nahled/kdo-da-gol\.html$ /strelci-dne.html [R=301,L]
+          RewriteRule ^nahled/historie\.html$ /vysledky.html [R=301,L]
+          # vlastní stránka 404 ve vzhledu webu (s odkazy na Tipy a Výsledky)
+          ErrorDocument 404 /nahled-v8/404.html
           # deploy-v0.8: hezké adresy – web v8 přímo na banger-tipy.cz/ (staré /nahled-v8/ dál funguje)
           RewriteRule ^$ nahled-v8/index.html [L]
           RewriteCond %{REQUEST_URI} !^/(nahled|nahled-v8|api|data|statistika|robots\.txt)
