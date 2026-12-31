@@ -2,7 +2,7 @@
  "verze": "stin-tipdne-v1.0",
  "den": "2026-12-31",
  "casTipu": "2026-12-31T15:00:00Z",
- "aktualizace": "2026-12-31T21:34:32Z",
+ "aktualizace": "2026-12-31T21:49:46Z",
  "stav": "pred_zapasy",
  "uzavreno": false,
  "vyber": {
@@ -644,9 +644,9 @@
     "souper": "UTA",
     "doma": false,
     "sance": 0.583,
-    "trh": 0.5427,
-    "kurz": 1.769,
-    "vyhoda": 0.0403,
+    "trh": 0.5514,
+    "kurz": 1.741,
+    "vyhoda": 0.0316,
     "elo": null,
     "golyModel": 0.538,
     "shoda3": false,
@@ -656,15 +656,15 @@
     "brankarStav": "confirmed",
     "jednicka": null,
     "nahradnik": false,
-    "zaznam": "2026-12-31T21:34:30+00:00",
+    "zaznam": "2026-12-31T21:49:43+00:00",
     "zdrojKurzu": "espn:DraftKings"
    },
    "kurzyZaver": {
-    "pHome": 0.4573,
-    "decHome": 2.1,
-    "decAway": 1.769,
+    "pHome": 0.4486,
+    "decHome": 2.14,
+    "decAway": 1.741,
     "zdroj": "espn:DraftKings",
-    "kdy": "2026-12-31T21:34:30+00:00"
+    "kdy": "2026-12-31T21:49:43+00:00"
    },
    "rano": {
     "gameId": 2026020647,
