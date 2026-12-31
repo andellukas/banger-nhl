@@ -81,10 +81,11 @@ jobs:
           open("config.php", "w", encoding="utf-8").write(s)
           PY
       - name: Nahrát lib/, api/ a config.php (FTPS)
+        timeout-minutes: 12   # deploy-v0.8: zaseknuté spojení už nevisí věčně
         env: { FTP_HOST: "${{ secrets.FTP_HOST }}", FTP_USER: "${{ secrets.FTP_USER }}", FTP_PASS: "${{ secrets.FTP_PASS }}" }
         run: |
           sudo apt-get install -y -qq lftp >/dev/null
-          lftp -e "set ftp:ssl-force true; set ssl:verify-certificate yes; \
+          lftp -e "set ftp:ssl-force true; set ssl:verify-certificate yes; set net:timeout 30; set net:max-retries 6; set net:reconnect-interval-base 5; set net:reconnect-interval-max 30; set mirror:parallel-transfer-count 4; \
             \
             mirror -R --transfer-all server/lib /data/lib; \
             mkdir -pf /data/tools; put server/tools/hlidac.php -o /data/tools/hlidac.php; \
