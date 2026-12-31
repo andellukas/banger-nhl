@@ -1,4 +1,5 @@
-/* premium-v1.0 (31. 12.): tabulka se štítky sloupců, na mobilu 3 sloupce, věta z dat nahoře; bez předplatného ostrá struktura se zámky.
+/* premium-v1.1 (31. 12.): ve sloupci Tým zkratka + celý název (dlouhý se zkrátí …), bez „xG“ a „Góly minus šance“ ve vysvětlivkách.
+   premium-v1.0 (31. 12.): tabulka se štítky sloupců, na mobilu 3 sloupce, věta z dat nahoře; bez předplatného ostrá struktura se zámky.
    staty-v1.0 (Lukáš a Petr 30. 12. 2026 17:02): pokročilé statistiky týmů jen pro předplatitele (i ve zkoušce).
    Data nejsou ve stránce – přijdou ze serveru jako placená sada „staty“ (unlock.php), stejně jako střelci.
    statistiky.html: tabulka 32 týmů (řazení klepnutím na sloupec, tým připnutý vlevo, pořadí v lize).
@@ -15,11 +16,11 @@
   function zn(n, d) { return (n > 0 ? '+' : n < 0 ? '\u2212' : '') + cs(Math.abs(n), d); }
   // sloupce: klíč, nadpis, krátký nadpis, formát, vyšší = lepší?
   var COL = [
-    { k: 'xgp', n: 'Podíl šancí', f: function (v) { return cs(v, 1) + '\u00a0%'; }, up: true, d: 'Kolik ze všech šancí v zápase (xG) měl tým na své straně. Nad 50 % = víc šancí než soupeři.' },
-    { k: 'xgf', n: 'Šance na zápas', f: function (v) { return cs(v, 2); }, up: true, d: 'Očekávané góly (xG) za zápas – součet šancí ze všech střel podle místa a typu střely.' },
-    { k: 'xga', n: 'Šance proti ↓', f: function (v) { return cs(v, 2); }, up: false, d: 'Kolik šancí (xG) za zápas tým pustí soupeři. Nižší číslo = lepší obrana (proto šipka ↓).' },
-    { k: 'hdf', n: 'Velké šance', f: function (v) { return cs(v, 1); }, up: true, d: 'Střely z bezprostřední blízkosti brány (xG aspoň 0,15) za zápas.' },
-    { k: 'fin', n: 'Zakončení', f: function (v) { return zn(v, 1); }, up: true, d: 'Góly minus šance za celé období. Hodně v plusu = kvalitní střelci, nebo štěstí, které se může otočit.' },
+    { k: 'xgp', n: 'Podíl šancí', f: function (v) { return cs(v, 1) + '\u00a0%'; }, up: true, d: 'Kolik ze všech šancí v zápase měl tým na své straně. Nad 50 % = víc šancí než soupeři.' },
+    { k: 'xgf', n: 'Šance na zápas', f: function (v) { return cs(v, 2); }, up: true, d: 'Kolik gólů by tým měl dát za zápas podle toho, odkud a jak střílí.' },
+    { k: 'xga', n: 'Šance proti ↓', f: function (v) { return cs(v, 2); }, up: false, d: 'Kolik šancí za zápas tým pustí soupeři. Nižší číslo = lepší obrana (proto šipka ↓).' },
+    { k: 'hdf', n: 'Velké šance', f: function (v) { return cs(v, 1); }, up: true, d: 'Střely z bezprostřední blízkosti brány za zápas.' },
+    { k: 'fin', n: 'Zakončení', f: function (v) { return zn(v, 1); }, up: true, d: 'Dává tým víc gólů, než by podle šancí měl? Plus = víc gólů (kvalitní střelci, nebo štěstí, které se může otočit).' },
     { k: 'gk', n: 'Brankáři', f: function (v) { return zn(v, 1); }, up: true, d: 'Kolik gólů brankáři ubránili navíc oproti šancím soupeře. Plus = brankář drží tým.' },
     { k: 'l10', n: 'Forma', f: function (v) { return cs(v, 1) + '\u00a0%'; }, up: true, d: 'Podíl šancí v posledních 10 zápasech. Ukáže, jestli se tým zlepšuje, nebo propadá.' }
   ];
@@ -70,7 +71,7 @@
       var s = tymy.slice().sort(function (a, b) { return st.smer * (a[st.k] - b[st.k]); });
       s.forEach(function (t, i) {
         var r = el('tr'), c0 = el('th', 'st-t'); c0.scope = 'row';
-        c0.appendChild(el('span', 'st-n num', String(i + 1))); c0.appendChild(odz(t.t)); r.appendChild(c0);
+        c0.appendChild(el('span', 'st-n num', String(i + 1))); c0.appendChild(odz(t.t)); c0.appendChild(el('span', 'st-m', MESTA[t.t] || t.t)); r.appendChild(c0);   // premium-v1.1 (kritik): zkratka + celý název jako bez předplatného
         COL.forEach(function (c) {
           var p = rk[t.t][c.k], on = c.k === st.k;
           var td = el('td', 'num' + (on ? ' on vis' : '') + (c.k === druhy ? ' vis' : '') + (on && p <= 5 ? ' top' : ''), c.f(t[c.k]));

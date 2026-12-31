@@ -9,9 +9,9 @@
   var k = document.querySelector('#debata .deb-k'); if (!k) return;
   var S = String.fromCharCode(47);
   var KOUC = ['Ko', 'Kouč', 'hlídá sestavy a brankáře'];
-  var UKAZKA = ['Podle našeho výpočtu má jeden z týmů o několik bodů vyšší šanci, než ukazují kurzy sázkovek, a právě v tom je celá výhoda.',
+  var UKAZKA = ['Podle našeho výpočtu má jeden z týmů o několik procent vyšší šanci, než ukazují kurzy sázkovek, a právě v tom je celá výhoda.',
     'Kurz se vyplatí jen do určité hranice, pod ní už výhoda mizí a sázka nedává smysl.',
-    'Rozhodnout může i brankář, únava nebo forma posledních zápasů – každá z těch věcí posune šanci o pár bodů.'];
+    'Rozhodnout může i brankář, únava nebo forma posledních zápasů – každá z těch věcí posune šanci o pár procent.'];
   var hotovo = false;
   function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }
   function zamek() {

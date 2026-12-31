@@ -2620,19 +2620,20 @@ html body main .deb-k .db-uvl{list-style:none;margin:8px 0 0;padding:0;display:f
 html body main .deb-k .db-uvl li{position:relative;padding-left:16px;font-size:13px;line-height:18px;color:var(--s)}
 html body main .deb-k .db-uvl li::before{content:"";position:absolute;left:2px;top:7px;width:5px;height:5px;border-radius:50%;background:#32d17a}   /* v1.2: na stránce zápasu jsou detaily v „Proč takhle“, zavřená debata krátká */
 /* /debata-detail-v1.0 */
-/* zpet-v1.2 (Lukáš 31. 12. 10:01, kritik kolo 2): plovoucí tlačítko Zpět na mobilu – jen podstránky, vlevo dole, průhledné, bez stínu, záře a přechodů barev (zpet.js); v klidu ztlumené na 60 %, nad textem se neschovává */
+/* zpet-v1.3 (kritik 7/10): kruh přesně 44 px (border-box, bez obalu), 12 px od levého okraje; v klidu nad textem plynule pryč (.uhne, 0,4 s). zpet-v1.2 (Lukáš 31. 12. 10:01, kritik kolo 2): plovoucí tlačítko Zpět na mobilu – jen podstránky, vlevo dole, průhledné, bez stínu, záře a přechodů barev (zpet.js); v klidu ztlumené na 60 %, nad textem se neschovává */
 .zpet-f{display:none}
 @media (max-width:719px){
 html.zpet-on body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
-.zpet-f{display:flex;align-items:center;justify-content:center;position:fixed;z-index:6;left:8px;bottom:calc(16px + env(safe-area-inset-bottom));width:44px;height:44px;margin:0;padding:0;border:1px solid rgba(255,255,255,.14);border-radius:50%;background:rgba(28,31,36,.72);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:none;color:rgba(255,255,255,.9);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .2s ease-out,opacity .2s ease-out}
+.zpet-f{display:flex;align-items:center;justify-content:center;position:fixed;z-index:6;left:12px;box-sizing:border-box;min-width:0;min-height:0;max-width:44px;max-height:44px;bottom:calc(16px + env(safe-area-inset-bottom));width:44px;height:44px;margin:0;padding:0;border:1px solid rgba(255,255,255,.14);border-radius:50%;background:rgba(28,31,36,.72);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:none;color:rgba(255,255,255,.9);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .2s ease-out,opacity .2s ease-out}
 .zpet-f svg{display:block;width:18px;height:18px;margin-left:-1px}
 .zpet-f:active{transform:scale(.94)}
 .zpet-f:focus-visible{outline:2px solid #32d17a;outline-offset:2px}
 .zpet-f.klid{opacity:.6}
 .zpet-f.pryc{opacity:0;transform:translateY(12px);pointer-events:none}
+.zpet-f.uhne{opacity:0;pointer-events:none;transition:opacity .4s ease-out}
 }
 @media (prefers-reduced-motion:reduce){.zpet-f{transition:opacity .15s linear}.zpet-f.pryc{transform:none}}
-/* /zpet-v1.2 */
+/* /zpet-v1.3 */
 /* premium-v1.0 (Lukáš 31. 12. 11:07: „to, co lidi dostanou za 249 Kč, musí být opravdu prémiové“, kritik): Rozbor, Střelci dne, Statistiky týmů */
 html.v9 body main details.rb-d > summary,html.v9 body main .rb-r{display:grid!important;grid-template-columns:minmax(0,1fr) auto 24px;grid-template-areas:"l c p" "h h h";column-gap:12px;row-gap:2px;align-items:center;min-height:64px}
 html.v9 body main details.rb-d > summary .rb-t,html.v9 body main .rb-r .rb-t{display:contents!important}
@@ -2693,3 +2694,17 @@ html.v9 body section[data-ik="deb"]{--zc:#9aa3ad;--zi:url("data:image/svg+xml,%3
 .pl-brzy{position:fixed;left:50%;bottom:16px;z-index:60;margin:0;padding:8px 16px;transform:translate(-50%,8px);border-radius:8px;background:var(--k2);border:1px solid var(--ln);color:var(--s);font-size:13px;line-height:18px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s,transform .15s}
 .pl-brzy.on{opacity:1;transform:translate(-50%,0)}
 /* /predplatne-v1.6 */
+/* premium-v1.1 (kritik): Statistiky – ve sloupci Tým zkratka + celý název, dlouhý název se zkrátí „…“, čísla napravo */
+@media (max-width:719px){
+html.v9 body main .st-tab3{table-layout:fixed;width:100%}
+html.v9 body main .st-tab3 .st-t{width:auto}
+html.v9 body main .st-tab3 th.st-h,html.v9 body main .st-tab3 td.num{width:64px;padding:0 0 0 8px}
+html.v9 body main .st-tab3 tr > :last-child{width:80px;padding-right:16px}
+html.v9 body main .st-tab3 tbody .st-t{padding-right:8px}
+html.v9 body main .st-tab3 thead th.st-h{direction:rtl;text-align:right;overflow:visible}
+html.v9 body main .st-tab3 thead th.st-h button{direction:ltr;white-space:nowrap}
+html.v9 body main .st-tab3 tbody .st-t > *{margin-right:6px}
+html.v9 body main .st-tab3 tbody .st-t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html.v9 body main .st-tab3 tbody .st-t > .st-m{display:inline}
+}
+/* /premium-v1.1 */
