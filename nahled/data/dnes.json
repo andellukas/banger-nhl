@@ -1,6 +1,6 @@
 {
  "model": "CORE 4.3 SE v2.5",
- "vytvoreno": "2026-12-31T09:44:47Z",
+ "vytvoreno": "2026-12-31T09:54:51Z",
  "tipDne": 2026020648,
  "tipyZamcene": false,
  "tipuDnes": 3,
@@ -1139,7 +1139,13 @@
    "favP": 0.5189,
    "vyplatiOd": 1.93,
    "edge": null,
-   "cesi": [],
+   "cesi": [
+    {
+     "tym": "PHI",
+     "jmeno": "Vladař",
+     "brankar": true
+    }
+   ],
    "brankari": {
     "SJS": {
      "jmeno": "Eric Comrie",
@@ -1149,7 +1155,7 @@
     "PHI": {
      "jmeno": "Dan Vladar",
      "stav": "posledni zapas",
-     "cech": null
+     "cech": "Vladař"
     }
    },
    "tipZamceny": false,
@@ -1778,26 +1784,14 @@
   "hlasy": [
    {
     "kdo": "model",
-    "text": "Šance na výhru: Toronto 35 %, Los Angeles 65 %. V bráně počítáme: Bobrovsky (Toronto) a Forsberg (Los Angeles).",
+    "text": "Šance na výhru: Toronto 35 %, Los Angeles 65 %.",
     "body": [
-     {
-      "t": "Forma: Los Angeles 3 z 5, Toronto 1 z 5 posledních zápasů",
-      "s": "pro"
-     },
      {
       "t": "Domácí led: Los Angeles hraje doma",
       "s": "pro"
      },
      {
-      "t": "Brankář Los Angeles: Forsberg – potvrzený",
-      "s": "nerozhoduje"
-     },
-     {
-      "t": "Brankář Toronto: Bobrovsky – potvrzený",
-      "s": "nerozhoduje"
-     },
-     {
-      "t": "Únava: Toronto hrál včera",
+      "t": "Pro kontrolu počítáme třikrát jinak: Los Angeles 65, 65 a 63 % – vychází to stejně",
       "s": "pro"
      }
     ]
@@ -1807,7 +1801,7 @@
     "text": "U sázkovek má Los Angeles 58 %, kurz 1,65. U nás 65 %, proto se ten kurz vyplatí.",
     "body": [
      {
-      "t": "Naše šance o 7 bodů vyšší než u sázkovek (65 % proti 58 %)",
+      "t": "Dáváme 65 %, sázkovky 58 %: kurz 1,65 je o 7 % vyšší, než by měl být",
       "s": "rozhodlo"
      },
      {
@@ -1830,7 +1824,7 @@
     "text": "Vsadit na Los Angeles, ale jen při kurzu 1,55 a vyšším.",
     "body": [
      {
-      "t": "Zvážili jsme 8 věcí: 4 pro, 1 proti. Rozhodlo: naše šance o 7 bodů vyšší než u sázkovek (65 % proti 58 %).",
+      "t": "Rozhodla jedna věc: dáváme Los Angeles 65 %, sázkovky jen 58 %.",
       "s": "souhrn"
      }
     ]

@@ -1,4 +1,4 @@
-/* debata-v2.9 (31. 12.): hlásí stav pro debata-detail.js.
+/* debata-v3.0 (31. 12., debata-detail-v1.1): štítek „riziko“. debata-v2.9 (31. 12.): hlásí stav pro debata-detail.js.
    debata-v1.0 (Lukáš 21. 12. 2026): Debata k zápasu a AI průvodce na stránce zápasu.
    Bez přihlášení (a na náhledu bez serveru) zůstane jen Verdikt a zamčený řádek – stránka se nijak nemění.
    Předplatné 249 Kč a zkušební 3 dny: celá debata z placené sady dne (api/unlock.php). debata-v1.8: VIP a AI průvodce zrušeny.
@@ -16,7 +16,7 @@
     return fetch('/api/' + cesta, o).then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { j.ok = r.ok; return j; }); })
       .catch(function () { return { ok: false }; });
   }
-  var ZN = { rozhodlo: 'rozhodlo', pro: 'pro', proti: 'proti', nerozhoduje: 'zváženo' };   // debata-v2.1: co robot zvážil
+  var ZN = { rozhodlo: 'rozhodlo', pro: 'pro', proti: 'proti', nerozhoduje: 'zváženo', riziko: 'riziko' };   // debata-detail-v1.1: riziko (Brzdař)   // debata-v2.1: co robot zvážil
   function body(t, b) { if (!b || !b.length) return; var ul = el('ul', 'db-body'); b.forEach(function (x) { var li = el('li', 'db-b ' + x.s); if (ZN[x.s]) li.appendChild(el('i', '', ZN[x.s])); li.appendChild(el('span', '', x.t)); ul.appendChild(li); }); t.appendChild(ul); }
   function radek(kdo, text, bb) {
     var h = HLASY[kdo] || ['·', kdo, ''];

@@ -1,4 +1,5 @@
-/* debata-detail-v1.0 (Lukáš 31. 12. 2026 10:00: „hlavním tahákem bude detailní rozbor, PROČ tipujeme právě takhle“).
+/* debata-detail-v1.1 (kritik 31. 12.): první věta tučně jako závěr, nejvýš 4 věty, zbytek pod „Víc“; zámek: 6 robotů, při otevřeném zámku se schová řádek Celá debata.
+   debata-detail-v1.0 (Lukáš 31. 12. 2026 10:00: „hlavním tahákem bude detailní rozbor, PROČ tipujeme právě takhle“).
    U každého robota v Debatě k zápasu řádek „Proč takhle ›“ – po klepnutí se pod zprávou rozbalí detailní úvaha (otevřená vždy jen jedna).
    Úvahy nejsou ve stránce: přijdou ze serveru jako placená sada „uvahy-RRRR-MM-DD“ (api/unlock.php, předplatné a zkouška zdarma).
    Bez předplatného: stejný řádek se zámkem – po klepnutí rozmazaná ukázka (vymyšlený text, žádná skutečná data) a jedno tlačítko.
@@ -38,6 +39,7 @@
       if (!p) { p = panelFn(); p.id = 'db-uv-' + (++cit); p.hidden = true; b.setAttribute('aria-controls', p.id); b.parentNode.insertBefore(p, b.nextSibling); }
       var otevrit = p.hidden; zavriVse(b);
       p.hidden = !otevrit; b.setAttribute('aria-expanded', otevrit ? 'true' : 'false');
+      k.classList.toggle('db-zo', zam && otevrit);   // v1.1: Celá debata 249 Kč nesoupeří se zeleným tlačítkem
       try { dispatchEvent(new Event('banger:panel')); } catch (e) { }
     });
     t.appendChild(b);
@@ -49,15 +51,27 @@
       u.c.forEach(function (c) { var x = el('li', 'db-uvs'); x.appendChild(el('small', '', c[0])); x.appendChild(el('b', 'num', c[1])); s.appendChild(x); });
       d.appendChild(s);
     }
-    (u.p || []).forEach(function (t) { d.appendChild(el('p', '', t)); });
+    var pp = u.p || [];
+    pp.slice(0, 4).forEach(function (t, i) { d.appendChild(el('p', i === 0 ? 'db-uv1' : '', t)); });
+    if (pp.length > 4) {
+      var dal = el('div', 'db-uvd'); dal.hidden = true; pp.slice(4).forEach(function (t) { dal.appendChild(el('p', '', t)); });
+      var v = el('button', 'db-vic'); v.type = 'button'; v.setAttribute('aria-expanded', 'false'); v.appendChild(el('span', '', 'Víc')); v.appendChild(el('span', 'db-chev')).setAttribute('aria-hidden', 'true');
+      v.addEventListener('click', function () { var on = dal.hidden; dal.hidden = !on; v.setAttribute('aria-expanded', on ? 'true' : 'false'); v.firstChild.textContent = on ? 'Méně' : 'Víc'; });
+      d.appendChild(dal); d.appendChild(v);
+    }
     return d;
   }
   function panelZamek() {
     var d = el('div', 'db-uv db-uv-z');
+    var rb = el('div', 'db-uvr');   // debata-detail-v1.1 (kritik): 6 robotů, 6 pohledů na zápas
+    var av = el('span', 'db-uva'); av.setAttribute('aria-hidden', 'true');
+    [['Šé', 'verdikt'], ['Pr', 'model'], ['Ku', 'trh'], ['Br', 'skeptik'], ['Gó', 'goly'], ['Ko', 'kouc']].forEach(function (x) { av.appendChild(el('span', 'db-a db-a-' + x[1], x[0])); });
+    rb.appendChild(av); var rt = el('span', 'db-uvrt'); rt.appendChild(el('b', '', '6 robotů, 6 pohledů na zápas')); rt.appendChild(el('small', '', 'U každého rozbor, proč to vidí právě takhle'));
+    rb.appendChild(rt); d.appendChild(rb);
     var uk = el('div', 'db-uvb'); uk.setAttribute('aria-hidden', 'true');
     UKAZKA.forEach(function (t) { uk.appendChild(el('p', '', t)); }); d.appendChild(uk);
     var c = el('div', 'db-uvcta');
-    c.appendChild(el('p', '', 'Každý robot tu rozepíše, jak nad zápasem přemýšlel: šance, kurzy, brankáři, rizika a od jakého kurzu se sázka vyplatí.'));
+    c.appendChild(el('p', '', 'Odemkneš úvahy všech robotů: šance a síla týmů, kurzy a výhoda, brankáři a forma, rizika, góly a od jakého kurzu se sázka vyplatí.'));
     var z = k.querySelector('a.db-z'), a = el('a', 'btn-z', 'Vyzkoušet 3 dny zdarma');
     a.href = z ? z.getAttribute('href') : '..' + S + 'ucet.html';
     c.appendChild(a); d.appendChild(c); return d;
