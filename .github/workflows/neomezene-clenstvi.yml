@@ -1,4 +1,4 @@
-# BANGER – neomezené členství pro Lukáše a Petra (neomezene-v1.0, Lukáš 31. 12. 2026)
+# BANGER – neomezené členství jen pro Petra (neomezene-v1.1, Lukáš 31. 12. 2026 17:58: Lukáš má normální zkoušku, prodlužuje si ji workflow „BANGER prodloužit zkoušku“)
 # Ruční spuštění, bez vstupů. Nastaví premium_until = 2099-12-31 23:59:59 účtům v seznamu níže.
 # Účty jsou zapsané jen jako SHA-256 otisk e-mailu (malými písmeny) – e-mail se v repu ani v logu neobjeví.
 # Žádná platba se nezapisuje.
@@ -12,8 +12,8 @@ jobs:
       - name: Nastavit Premium bez konce
         env:
           DB_PASS: "${{ secrets.DB_PASS }}"
-          # 1 = Lukáš, 2 = Petr
-          OTISKY: "6733fb9576b78b27da90290497b05dd1a3be3c951e9f0cd165e03a60a0b06091 783eb089a2bccb6e6830b8ba54192f2c91ed1ff2ab6bd0571a04f65f21300301"
+          # 1 = Petr
+          OTISKY: "783eb089a2bccb6e6830b8ba54192f2c91ed1ff2ab6bd0571a04f65f21300301"
         run: |
           sudo apt-get install -y -qq mariadb-client >/dev/null
           M="mysql -N -h sql24.web4u.cz -u bangerti -p$DB_PASS bangerti"
