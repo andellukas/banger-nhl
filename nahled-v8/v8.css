@@ -3068,3 +3068,6 @@ html.v9 body main .karta.tip .ax-pod + .hk-p{margin-top:8px!important}
 /* rok-od-v1.0 (Lukáš 31. 12. 20:34): „od 6. 12. 2026“ v hlavičce sekce Výsledků vždy na jednom řádku */
 main .sek-h > span.rok-od{white-space:nowrap!important;text-wrap:nowrap!important;flex:none!important;overflow:visible!important}
 @media (max-width:379px){ #p-goly .sek-h > span.rok-od{display:none!important} }   /* na 360 px se vedle „Všechny tipy na góly“ nevejde – datum i s rokem je hned pod tím ve větě */
+/* navigace-v1.0 (31. 12.): Mapy střel – nabídka zkoušky jen pro nepřihlášeného */
+html.ja-prem body main .ms-cta{display:none!important}
+html.v9 body main .zpet-s + script + .tit{padding-top:0}   /* navigace-v1.0: skript s názvem zpět mezi odkazem a nadpisem nesmí přidat mezeru */

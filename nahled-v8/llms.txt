@@ -30,6 +30,7 @@
 ## Stránky
 
 - [Tipy na NHL dnes – tip dne, šance a brankáři](https://banger-tipy.cz/) – Hokejové tipy na NHL na dnešní noc: tip dne, šance na výhru u každého zápasu zdarma a kdo chytá. Česky, výsledky veřejně i s prohrami.
+- [Mapy střel NHL – odkud se střílelo a kde padly góly](https://banger-tipy.cz/mapy-strel.html) – Mapy střel odehraných zápasů NHL: každá střela obou týmů, góly po třetinách a kdo měl víc šancí.
 - [Výsledky tipů na NHL – úspěšnost i prohry](https://banger-tipy.cz/vysledky.html) – Úspěšnost tipů BANGER na NHL: každý tip uložený před zápasem, výhry i prohry a zisk při sázce 100 Kč na tip.
 - [Brankáři NHL dnes – kdo chytá](https://banger-tipy.cz/kdo-chyta-dnes.html) – Brankáři NHL dnes: kdo chytá v každém zápase, kdo je potvrzený a jak změna v bráně mění šanci na výhru.
 - [Češi v NHL dnes – kdo hraje a kdo chytá](https://banger-tipy.cz/cesi-v-nhl.html) – Kdo z Čechů hraje dnes v noci v NHL, proti komu a jak mu to jde v sezóně.

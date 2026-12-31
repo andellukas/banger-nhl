@@ -2,7 +2,7 @@
 <html lang="cs">
 <head>
 <meta charset="utf-8">
-<script>/* web-gen-v8.24 (Lukáš 27. 12. 18:45): staré stránky přesměrovat na nový web; bez lomítek v textu, jinak je přepíše převod odkazů */(function(){var S=String.fromCharCode(47),k=S+'nahled'+S,p=location.pathname,i=p.indexOf(k);if(i<0)return;var r=p.slice(i+k.length),m={'':'','index.html':'','cesi-v-nhl.html':'cesi-v-nhl.html','jak-to-funguje.html':'jak-to-funguje.html','kdo-chyta-dnes.html':'kdo-chyta-dnes.html','vysledky.html':'vysledky.html','nhl-tabulka.html':'tabulka.html','power-ranking.html':'tabulka.html#forma','sance-na-play-off.html':'playoff.html'},c=(r.indexOf('zapas'+S)===0&&r.slice(-5)==='.html')?r:m[r];if(c!==undefined)location.replace(p.slice(0,i)+S+c+(c.indexOf('#')<0?location.hash:''))})();</script>
+<script>/* web-gen-v8.24 (Lukáš 27. 12. 18:45): staré stránky přesměrovat na nový web; bez lomítek v textu, jinak je přepíše převod odkazů */(function(){var S=String.fromCharCode(47),k=S+'nahled'+S,p=location.pathname,i=p.indexOf(k);if(i<0)return;var r=p.slice(i+k.length),m={'':'','index.html':'','cesi-v-nhl.html':'cesi-v-nhl.html','jak-to-funguje.html':'jak-to-funguje.html','kdo-chyta-dnes.html':'kdo-chyta-dnes.html','vysledky.html':'vysledky.html','nhl-tabulka.html':'tabulka.html','power-ranking.html':'tabulka.html#forma','sance-na-play-off.html':'playoff.html','kdo-da-gol.html':'strelci-dne.html','historie.html':'vysledky.html'},c=(r.indexOf('zapas'+S)===0&&r.slice(-5)==='.html')?r:m[r];if(c!==undefined)location.replace(p.slice(0,i)+S+c+(c.indexOf('#')<0?location.hash:''))})();</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Kdo chytá dnes v NHL – brankáři dnešních zápasů | BANGER</title>
 <meta name="description" content="Brankáři NHL dnes: kdo chytá v každém zápase, jestli je potvrzený, a jak to mění šanci týmu. Aktualizováno několikrát za hodinu.">
@@ -16,7 +16,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="./app/ikona-192.png"><link rel="apple-touch-icon" href="./app/ikona-192.png">
 <link rel="alternate" type="application/rss+xml" title="BANGER – tip dne a výsledky" href="./tipy.xml">
 <link rel="preload" href="./fonty/archivo-v3-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="./styl.css?v=web-gen-v8.25">
+<link rel="stylesheet" href="./styl.css?v=web-gen-v8.26">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://banger-tipy.cz/nahled/#org", "name": "BANGER", "alternateName": "BANGER NHL", "url": "https://banger-tipy.cz/nahled/", "founder": [{"@id": "https://banger-tipy.cz/nahled/#axislab"}, {"@id": "https://banger-tipy.cz/nahled/#petr"}], "areaServed": "CZ", "inLanguage": "cs"}, {"@type": "Organization", "@id": "https://banger-tipy.cz/nahled/#axislab", "name": "AxisLab Systems", "founder": {"@type": "Person", "name": "Lukáš Anděl"}}, {"@type": "Person", "@id": "https://banger-tipy.cz/nahled/#petr", "name": "Petr Malát"}, {"@type": "WebSite", "@id": "https://banger-tipy.cz/nahled/#web", "url": "https://banger-tipy.cz/nahled/", "name": "BANGER – tipy na NHL", "inLanguage": "cs", "publisher": {"@id": "https://banger-tipy.cz/nahled/#org"}}, {"@type": "FAQPage", "@id": "https://banger-tipy.cz/nahled/kdo-chyta-dnes.html#faq", "mainEntity": [{"@type": "Question", "name": "Kdo dnes chytá v NHL?", "acceptedAnswer": {"@type": "Answer", "text": "Dnes chytají: Charlie Lindgren (Washington), Cam Talbot (Columbus), Pyotr Kochetkov (Carolina), Michal Postava (Detroit), Arturs Silovs (Pittsburgh), Linus Ullmark (Ottawa), Jacob Fowler (Montréal), Andrei Vasilevskiy (Tampa Bay), Jordan Binnington (St. Louis), Carter Hart (Vegas), Scott Wedgewood (Colorado), Karel Vejmelka (Utah), Stuart Skinner (Winnipeg), Dustin Wolf (Calgary), Joonas Korpisalo (NY Rangers), Casey DeSmith (Dallas)."}}, {"@type": "Question", "name": "Potvrzený, nebo nepotvrzený?", "acceptedAnswer": {"@type": "Answer", "text": "Potvrzený = tým nebo novináři ze zápasu oznámili, kdo chytá. Nepotvrzený = podle hlášení z tréninku. „Chytal minule“ = zatím nic oznámeného, uvádíme toho, kdo chytal naposledy. Aktualizujeme několikrát za hodinu, potvrzení obvykle přijde pár hodin před zápasem."}}, {"@type": "Question", "name": "Proč na brankáři záleží?", "acceptedAnswer": {"@type": "Answer", "text": "Brankář je nejdůležitější hráč na ledě. Náš výpočet brankáře započítává a šanci přepočítá, jakmile se potvrdí. Podle testu na 8 900 zápasech ale výměna brankáře mění šanci méně, než se čeká – obvykle do 1 %, protože jak brankář chytal dřív, o dalším zápase hodně neříká."}}]}]}</script>
 </head>
 <body>
@@ -38,6 +38,6 @@
  <p>Šance jsou odhad, ne jistota. Sázení je jen pro dospělé, hrajte s rozumem. BANGER není spojený s NHL ani se sázkovými kancelářemi.</p>
  <p>BANGER dělají analytik Petr Malát a AxisLab Systems, společnost Lukáše Anděla.</p>
 </div></footer>
-<script src="./obrazovka.js?v=web-gen-v8.25" defer></script>
+<script src="./obrazovka.js?v=web-gen-v8.26" defer></script>
 </body>
 </html>
