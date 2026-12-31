@@ -1,11 +1,11 @@
 {
  "verze": "strely-odhad-v1.0",
- "aktualizace": "2026-12-31T22:35:45Z",
- "zapasu": 4,
- "odhaduTymu": 8,
- "prumernaChyba": 5.51,
- "prumernaChybaPrumeruLigy": 6.12,
- "do3Strel": 0.25,
- "do5Strel": 0.625,
+ "aktualizace": "2026-12-31T22:51:00Z",
+ "zapasu": 5,
+ "odhaduTymu": 10,
+ "prumernaChyba": 5.3,
+ "prumernaChybaPrumeruLigy": 5.8,
+ "do3Strel": 0.3,
+ "do5Strel": 0.6,
  "vysvetleni": "prumernaChyba = o kolik střel na branku se odhad pro jeden tým v průměru spletl; prumernaChybaPrumeruLigy = totéž pro hloupý odhad (průměr ligy) – náš odhad musí být menší, jinak nemá cenu"
 }
