@@ -164,12 +164,12 @@ gameId,gameDate,start,home,away,predictedAt,version,tip,sha,homeShort,awayShort,
 2026020638,2026-12-30,2026-12-31T00:00:00Z,FLA,BUF,2026-12-30T23:37:07+00:00,shadow-v1.19,,c04d01606d6740d2,Florida,Buffalo,0.6096,0.6369,1.505,2.64,,,,,,,,,,,,/zapas/2026-12-30-buffalo-florida.html
 2026020639,2026-12-30,2026-12-31T00:30:00Z,BOS,EDM,2026-12-31T00:07:33+00:00,shadow-v1.19,,a2273a2a86ea22d8,Boston,Edmonton,0.4401,0.4365,2.2,1.704,,,,,,,,,,,,/zapas/2026-12-30-edmonton-boston.html
 2026020640,2026-12-30,2026-12-31T02:30:00Z,VAN,SEA,2026-12-31T02:24:20+00:00,shadow-v1.19,,b7cdf69fe016e72f,Vancouver,Seattle,0.4819,0.4826,1.98,1.847,,,,,,,,,,,,/zapas/2026-12-30-seattle-vancouver.html
-2026020641,2026-12-30,2026-12-31T03:00:00Z,LAK,TOR,2026-12-31T02:39:42+00:00,shadow-v1.19,home,342988aa05f9e814,Los Angeles,Toronto,0.6481,0.583,1.645,2.3,,,,,,,,,,,,/zapas/2026-12-30-toronto-los-angeles.html
-2026020645,2026-12-31,2026-12-31T19:00:00Z,CBJ,WSH,2026-12-31T02:39:42+00:00,shadow-v1.19,,316752fc4f2e51d2,Columbus,Washington,0.4313,0.4826,1.98,1.847,,,,,,,,,,,,/zapas/2026-12-31-washington-columbus.html
-2026020643,2026-12-31,2026-12-31T19:00:00Z,DET,CAR,2026-12-31T02:39:42+00:00,shadow-v1.19,,061541a51d5c973a,Detroit,Carolina,0.2495,0.295,3.25,1.36,,,,,,,,,,,,/zapas/2026-12-31-carolina-detroit.html
-2026020642,2026-12-31,2026-12-31T19:00:00Z,OTT,PIT,2026-12-31T02:39:42+00:00,shadow-v1.19,,7f532f5c313f821f,Ottawa,Pittsburgh,0.6331,0.6447,1.488,2.7,,,,,,,,,,,,/zapas/2026-12-31-pittsburgh-ottawa.html
-2026020644,2026-12-31,2026-12-31T19:00:00Z,TBL,MTL,2026-12-31T02:39:42+00:00,shadow-v1.19,,930ca52968556d05,Tampa Bay,Montréal,0.5285,0.5174,1.847,1.98,,,,,,,,,,,,/zapas/2026-12-31-montreal-tampa-bay.html
-2026020646,2026-12-31,2026-12-31T20:00:00Z,VGK,STL,2026-12-31T02:39:42+00:00,shadow-v1.19,,731a984f8643bbe2,Vegas,St. Louis,0.5321,0.583,1.645,2.3,,,,,,,,,,,,/zapas/2026-12-31-st-louis-vegas.html
-2026020647,2026-12-31,2026-12-31T23:00:00Z,UTA,COL,2026-12-31T02:39:42+00:00,shadow-v1.19,,d5cc0a6f0d72f918,Utah,Colorado,0.417,0.4573,2.1,1.769,,,,,,,,,,,,/zapas/2026-12-31-colorado-utah.html
-2026020648,2026-12-31,2027-01-01T01:00:00Z,CGY,WPG,2026-12-31T02:39:42+00:00,shadow-v1.19,,34c6fd4b77fe475a,Calgary,Winnipeg,0.515,0.4486,2.14,1.741,,,,,,,,,,,,/zapas/2026-12-31-winnipeg-calgary.html
-2026020649,2026-12-31,2027-01-01T02:00:00Z,DAL,NYR,2026-12-31T02:39:42+00:00,shadow-v1.19,,7d3194adcde57b72,Dallas,NY Rangers,0.5362,0.5934,1.617,2.36,,,,,,,,,,,,/zapas/2026-12-31-ny-rangers-dallas.html
+2026020641,2026-12-30,2026-12-31T03:00:00Z,LAK,TOR,2026-12-31T02:54:58+00:00,shadow-v1.19,home,342988aa05f9e814,Los Angeles,Toronto,0.6481,0.583,1.645,2.3,,,,,,,,,,,,/zapas/2026-12-30-toronto-los-angeles.html
+2026020645,2026-12-31,2026-12-31T19:00:00Z,CBJ,WSH,2026-12-31T02:54:58+00:00,shadow-v1.19,,316752fc4f2e51d2,Columbus,Washington,0.4313,0.4826,1.98,1.847,,,,,,,,,,,,/zapas/2026-12-31-washington-columbus.html
+2026020643,2026-12-31,2026-12-31T19:00:00Z,DET,CAR,2026-12-31T02:54:58+00:00,shadow-v1.19,,061541a51d5c973a,Detroit,Carolina,0.2495,0.295,3.25,1.36,,,,,,,,,,,,/zapas/2026-12-31-carolina-detroit.html
+2026020642,2026-12-31,2026-12-31T19:00:00Z,OTT,PIT,2026-12-31T02:54:58+00:00,shadow-v1.19,,7f532f5c313f821f,Ottawa,Pittsburgh,0.6331,0.6447,1.488,2.7,,,,,,,,,,,,/zapas/2026-12-31-pittsburgh-ottawa.html
+2026020644,2026-12-31,2026-12-31T19:00:00Z,TBL,MTL,2026-12-31T02:54:58+00:00,shadow-v1.19,,930ca52968556d05,Tampa Bay,Montréal,0.5285,0.5174,1.847,1.98,,,,,,,,,,,,/zapas/2026-12-31-montreal-tampa-bay.html
+2026020646,2026-12-31,2026-12-31T20:00:00Z,VGK,STL,2026-12-31T02:54:58+00:00,shadow-v1.19,,731a984f8643bbe2,Vegas,St. Louis,0.5321,0.583,1.645,2.3,,,,,,,,,,,,/zapas/2026-12-31-st-louis-vegas.html
+2026020647,2026-12-31,2026-12-31T23:00:00Z,UTA,COL,2026-12-31T02:54:58+00:00,shadow-v1.19,,d5cc0a6f0d72f918,Utah,Colorado,0.417,0.4573,2.1,1.769,,,,,,,,,,,,/zapas/2026-12-31-colorado-utah.html
+2026020648,2026-12-31,2027-01-01T01:00:00Z,CGY,WPG,2026-12-31T02:54:58+00:00,shadow-v1.19,,34c6fd4b77fe475a,Calgary,Winnipeg,0.515,0.4486,2.14,1.741,,,,,,,,,,,,/zapas/2026-12-31-winnipeg-calgary.html
+2026020649,2026-12-31,2027-01-01T02:00:00Z,DAL,NYR,2026-12-31T02:54:58+00:00,shadow-v1.19,,7d3194adcde57b72,Dallas,NY Rangers,0.5362,0.5934,1.617,2.36,,,,,,,,,,,,/zapas/2026-12-31-ny-rangers-dallas.html
