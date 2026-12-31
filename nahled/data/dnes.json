@@ -1,6 +1,6 @@
 {
  "model": "CORE 4.3 SE v2.5",
- "vytvoreno": "2026-12-31T21:57:33Z",
+ "vytvoreno": "2026-12-31T22:08:29Z",
  "tipDne": 2026020646,
  "tipyZamcene": false,
  "tipuDnes": 3,
@@ -15,7 +15,7 @@
  },
  "bezTipuDen": null,
  "favorite": [],
- "aktualizace": "2026-12-31T21:49:43Z",
+ "aktualizace": "2026-12-31T22:04:58Z",
  "zapasy": [
   {
    "gameId": 2026020645,
@@ -31,12 +31,12 @@
    "awayShort": "Washington",
    "pHome": 0.435,
    "marketPHome": 0.4957,
-   "decHome": 1.91,
-   "decAway": 1.9,
-   "homeScore": null,
-   "awayScore": null,
-   "homeWin": null,
-   "profit": null,
+   "decHome": 1.926,
+   "decAway": 1.893,
+   "homeScore": 3,
+   "awayScore": 8,
+   "homeWin": 0,
+   "profit": 0.893,
    "golyHranice": null,
    "golyKurz": null,
    "golyZisk": null,
@@ -49,7 +49,7 @@
    "awayName": "Washington Capitals",
    "slug": "2026-12-31-washington-columbus",
    "hasGoals": true,
-   "cas": "Hraje se",
+   "cas": "20:00",
    "kdy": "dnes 20:00",
    "fav": "WSH",
    "favShort": "Washington",
@@ -72,35 +72,12 @@
     }
    },
    "tipZamceny": false,
-   "kurzyCZ": {
-    "betano.cz": {
-     "kdy": "2026-12-31T1803Z",
-     "vitez": {
-      "home": 1.91,
-      "away": 1.9
-     },
-     "goly": {
-      "hranice": 6.5,
-      "over": 1.75,
-      "under": 2.07
-     },
-     "odkaz": "https://www.betano.cz/quoten/e-e/96014306",
-     "nazev": "Betano"
-    }
-   },
-   "czHome": {
-    "kurz": 1.91,
-    "saz": "Betano",
-    "url": "https://www.betano.cz/quoten/e-e/96014306"
-   },
-   "czAway": {
-    "kurz": 1.9,
-    "saz": "Betano",
-    "url": "https://www.betano.cz/quoten/e-e/96014306"
-   },
+   "kurzyCZ": null,
+   "czHome": null,
+   "czAway": null,
    "gkAlt": {},
    "gkNepotvrzen": [],
-   "verdikt": "Jdu do toho: Washington od kurzu 1,77.",
+   "verdikt": null,
    "rozborZamceny": false,
    "tipDrive": null
   },
@@ -118,25 +95,25 @@
    "awayShort": "Carolina",
    "pHome": 0.257,
    "marketPHome": 0.2864,
-   "decHome": 3.25,
-   "decAway": 1.34,
-   "homeScore": null,
-   "awayScore": null,
-   "homeWin": null,
+   "decHome": 3.35,
+   "decAway": 1.345,
+   "homeScore": 3,
+   "awayScore": 5,
+   "homeWin": 0,
    "profit": null,
-   "golyHranice": null,
-   "golyKurz": null,
-   "golyZisk": null,
-   "golyTip": null,
+   "golyHranice": 6.5,
+   "golyKurz": 1.77,
+   "golyZisk": -1.0,
+   "golyTip": "mene",
    "golySance": null,
-   "golyCelkem": null,
-   "golyVysel": null,
+   "golyCelkem": 8,
+   "golyVysel": 0,
    "url": "../zapas/2026-12-31-carolina-detroit.html",
    "homeName": "Detroit Red Wings",
    "awayName": "Carolina Hurricanes",
    "slug": "2026-12-31-carolina-detroit",
    "hasGoals": true,
-   "cas": "Hraje se",
+   "cas": "20:00",
    "kdy": "dnes 20:00",
    "fav": "CAR",
    "favShort": "Carolina",
@@ -159,35 +136,12 @@
     }
    },
    "tipZamceny": false,
-   "kurzyCZ": {
-    "betano.cz": {
-     "kdy": "2026-12-31T1803Z",
-     "vitez": {
-      "home": 3.25,
-      "away": 1.34
-     },
-     "goly": {
-      "hranice": 6.5,
-      "over": 2.02,
-      "under": 1.8
-     },
-     "odkaz": "https://www.betano.cz/quoten/e-e/96016244",
-     "nazev": "Betano"
-    }
-   },
-   "czHome": {
-    "kurz": 3.25,
-    "saz": "Betano",
-    "url": "https://www.betano.cz/quoten/e-e/96016244"
-   },
-   "czAway": {
-    "kurz": 1.34,
-    "saz": "Betano",
-    "url": "https://www.betano.cz/quoten/e-e/96016244"
-   },
+   "kurzyCZ": null,
+   "czHome": null,
+   "czAway": null,
    "gkAlt": {},
    "gkNepotvrzen": [],
-   "verdikt": "Tady bez sázky. Lepší nic než sázka bez výhody.",
+   "verdikt": null,
    "rozborZamceny": false,
    "tipDrive": null
   },
@@ -205,25 +159,25 @@
    "awayShort": "Pittsburgh",
    "pHome": 0.6358,
    "marketPHome": 0.6447,
-   "decHome": 1.5,
-   "decAway": 2.6,
-   "homeScore": null,
-   "awayScore": null,
-   "homeWin": null,
+   "decHome": 1.488,
+   "decAway": 2.7,
+   "homeScore": 6,
+   "awayScore": 3,
+   "homeWin": 1,
    "profit": null,
-   "golyHranice": null,
-   "golyKurz": null,
-   "golyZisk": null,
-   "golyTip": null,
+   "golyHranice": 5.5,
+   "golyKurz": 2.21,
+   "golyZisk": -1.0,
+   "golyTip": "mene",
    "golySance": null,
-   "golyCelkem": null,
-   "golyVysel": null,
+   "golyCelkem": 9,
+   "golyVysel": 0,
    "url": "../zapas/2026-12-31-pittsburgh-ottawa.html",
    "homeName": "Ottawa Senators",
    "awayName": "Pittsburgh Penguins",
    "slug": "2026-12-31-pittsburgh-ottawa",
    "hasGoals": true,
-   "cas": "Hraje se",
+   "cas": "20:00",
    "kdy": "dnes 20:00",
    "fav": "OTT",
    "favShort": "Ottawa",
@@ -246,35 +200,12 @@
     }
    },
    "tipZamceny": false,
-   "kurzyCZ": {
-    "betano.cz": {
-     "kdy": "2026-12-31T1803Z",
-     "vitez": {
-      "home": 1.5,
-      "away": 2.6
-     },
-     "goly": {
-      "hranice": 6.5,
-      "over": 2.0,
-      "under": 1.82
-     },
-     "odkaz": "https://www.betano.cz/quoten/e-e/96016246",
-     "nazev": "Betano"
-    }
-   },
-   "czHome": {
-    "kurz": 1.5,
-    "saz": "Betano",
-    "url": "https://www.betano.cz/quoten/e-e/96016246"
-   },
-   "czAway": {
-    "kurz": 2.6,
-    "saz": "Betano",
-    "url": "https://www.betano.cz/quoten/e-e/96016246"
-   },
+   "kurzyCZ": null,
+   "czHome": null,
+   "czAway": null,
    "gkAlt": {},
    "gkNepotvrzen": [],
-   "verdikt": "Rozhodnutí: nesázet. Kurz nedává výhodu.",
+   "verdikt": null,
    "rozborZamceny": false,
    "tipDrive": null
   },
@@ -292,11 +223,11 @@
    "awayShort": "Montréal",
    "pHome": 0.5157,
    "marketPHome": 0.4957,
-   "decHome": 1.93,
-   "decAway": 1.88,
-   "homeScore": null,
-   "awayScore": null,
-   "homeWin": null,
+   "decHome": 1.926,
+   "decAway": 1.893,
+   "homeScore": 1,
+   "awayScore": 4,
+   "homeWin": 0,
    "profit": null,
    "golyHranice": null,
    "golyKurz": null,
@@ -310,7 +241,7 @@
    "awayName": "Montréal Canadiens",
    "slug": "2026-12-31-montreal-tampa-bay",
    "hasGoals": true,
-   "cas": "Hraje se",
+   "cas": "20:00",
    "kdy": "dnes 20:00",
    "fav": "TBL",
    "favShort": "Tampa Bay",
@@ -333,35 +264,12 @@
     }
    },
    "tipZamceny": false,
-   "kurzyCZ": {
-    "betano.cz": {
-     "kdy": "2026-12-31T1803Z",
-     "vitez": {
-      "home": 1.93,
-      "away": 1.88
-     },
-     "goly": {
-      "hranice": 5.5,
-      "over": 1.93,
-      "under": 1.88
-     },
-     "odkaz": "https://www.betano.cz/quoten/e-e/96015428",
-     "nazev": "Betano"
-    }
-   },
-   "czHome": {
-    "kurz": 1.93,
-    "saz": "Betano",
-    "url": "https://www.betano.cz/quoten/e-e/96015428"
-   },
-   "czAway": {
-    "kurz": 1.88,
-    "saz": "Betano",
-    "url": "https://www.betano.cz/quoten/e-e/96015428"
-   },
+   "kurzyCZ": null,
+   "czHome": null,
+   "czAway": null,
    "gkAlt": {},
    "gkNepotvrzen": [],
-   "verdikt": "Tenhle nechám ležet. Na vítěze bez tipu.",
+   "verdikt": null,
    "rozborZamceny": false,
    "tipDrive": null
   },
@@ -463,10 +371,10 @@
    "start": "2026-12-31T23:00:00Z",
    "home": "UTA",
    "away": "COL",
-   "predictedAt": "2026-12-31T21:49:43+00:00",
+   "predictedAt": "2026-12-31T22:04:58+00:00",
    "version": "shadow-v1.21",
    "tip": null,
-   "sha": "afce4474d32ed102",
+   "sha": "4a0cdc60fb4a9541",
    "homeShort": "Utah",
    "awayShort": "Colorado",
    "pHome": 0.417,
@@ -560,10 +468,10 @@
    "start": "2027-01-01T01:00:00Z",
    "home": "CGY",
    "away": "WPG",
-   "predictedAt": "2026-12-31T21:34:30+00:00",
+   "predictedAt": "2026-12-31T22:04:58+00:00",
    "version": "shadow-v1.21",
    "tip": null,
-   "sha": "7fb065741f5a7aa3",
+   "sha": "ea8ec9566f8a7604",
    "homeShort": "Calgary",
    "awayShort": "Winnipeg",
    "pHome": 0.5115,
@@ -652,10 +560,10 @@
    "start": "2027-01-01T02:00:00Z",
    "home": "DAL",
    "away": "NYR",
-   "predictedAt": "2026-12-31T21:34:30+00:00",
+   "predictedAt": "2026-12-31T22:04:58+00:00",
    "version": "shadow-v1.21",
    "tip": null,
-   "sha": "cb32a5bfacf958fa",
+   "sha": "acea62fa67a082f6",
    "homeShort": "Dallas",
    "awayShort": "NY Rangers",
    "pHome": 0.5474,
@@ -739,10 +647,10 @@
    "start": "2027-01-01T19:00:00Z",
    "home": "NSH",
    "away": "FLA",
-   "predictedAt": "2026-12-31T21:34:30+00:00",
+   "predictedAt": "2026-12-31T22:04:58+00:00",
    "version": "shadow-v1.21",
    "tip": null,
-   "sha": "d04788c5c60cbdd7",
+   "sha": "871b079d311ebb17",
    "homeShort": "Nashville",
    "awayShort": "Florida",
    "pHome": 0.4317,
@@ -836,10 +744,10 @@
    "start": "2027-01-01T20:00:00Z",
    "home": "CHI",
    "away": "BOS",
-   "predictedAt": "2026-12-31T21:34:30+00:00",
+   "predictedAt": "2026-12-31T22:04:58+00:00",
    "version": "shadow-v1.21",
    "tip": null,
-   "sha": "91c14611faebfa37",
+   "sha": "93fa3f620a74b967",
    "homeShort": "Chicago",
    "awayShort": "Boston",
    "pHome": 0.4546,
@@ -942,10 +850,10 @@
    "start": "2027-01-01T21:00:00Z",
    "home": "ANA",
    "away": "NJD",
-   "predictedAt": "2026-12-31T21:34:30+00:00",
+   "predictedAt": "2026-12-31T22:04:58+00:00",
    "version": "shadow-v1.21",
    "tip": null,
-   "sha": "a08f40254e0e6caa",
+   "sha": "c180a934ca18b817",
    "homeShort": "Anaheim",
    "awayShort": "New Jersey",
    "pHome": 0.4227,
@@ -1045,10 +953,10 @@
    "start": "2027-01-01T21:00:00Z",
    "home": "SJS",
    "away": "PHI",
-   "predictedAt": "2026-12-31T21:34:30+00:00",
+   "predictedAt": "2026-12-31T22:04:58+00:00",
    "version": "shadow-v1.21",
    "tip": null,
-   "sha": "25df85cf116c1417",
+   "sha": "361106a1f5e4b428",
    "homeShort": "San Jose",
    "awayShort": "Philadelphia",
    "pHome": 0.4882,
@@ -1148,13 +1056,13 @@
    "start": "2027-01-01T23:00:00Z",
    "home": "PIT",
    "away": "MIN",
-   "predictedAt": "2026-12-31T21:34:30+00:00",
+   "predictedAt": "2026-12-31T22:04:58+00:00",
    "version": "shadow-v1.21",
    "tip": null,
-   "sha": "4646dc7ba53c1d00",
+   "sha": "7f5f406efbd87f71",
    "homeShort": "Pittsburgh",
    "awayShort": "Minnesota",
-   "pHome": 0.3449,
+   "pHome": 0.2685,
    "marketPHome": 0.3691,
    "decHome": 2.57,
    "decAway": 1.45,
@@ -1178,13 +1086,13 @@
    "kdy": "v noci na sobotu 0:00",
    "fav": "MIN",
    "favShort": "Minnesota",
-   "favP": 0.6551,
-   "vyplatiOd": 1.53,
+   "favP": 0.7315,
+   "vyplatiOd": 1.37,
    "edge": null,
    "cesi": [],
    "brankari": {
     "PIT": {
-     "jmeno": "Sergei Murashov",
+     "jmeno": "Arturs Silovs",
      "stav": "posledni zapas",
      "cech": null
     },
@@ -1194,7 +1102,7 @@
      "cech": null
     }
    },
-   "tipZamceny": false,
+   "tipZamceny": true,
    "kurzyCZ": {
     "betano.cz": {
      "kdy": "2026-12-31T1803Z",
@@ -1223,12 +1131,12 @@
    },
    "gkAlt": {
     "PIT": [
-     "Silovs",
-     0.3424
+     "Murashov",
+     0.2714
     ],
     "MIN": [
      "Wallstedt",
-     0.6586
+     0.7345
     ]
    },
    "gkNepotvrzen": [
@@ -1607,50 +1515,50 @@
   }
  },
  "ukazkaDebaty": {
-  "slug": "2026-12-30-toronto-los-angeles",
-  "datum": "2026-12-30",
-  "away": "Toronto",
-  "home": "Los Angeles",
-  "skore": "3:2",
-  "tipTym": "Los Angeles",
+  "slug": "2026-12-31-washington-columbus",
+  "datum": "2026-12-31",
+  "away": "Washington",
+  "home": "Columbus",
+  "skore": "8:3",
+  "tipTym": "Washington",
   "vyslo": true,
-  "kurz": 1.645,
+  "kurz": 1.893,
   "hlasy": [
    {
     "kdo": "verdikt",
-    "text": "Vsadit na Los Angeles od kurzu 1,55.",
+    "text": "Jdu do toho: Washington od kurzu 1,77.",
     "body": [
      {
-      "t": "Rozhodla jedna věc: dáváme Los Angeles 65 %, sázkovky jen 58 %.",
+      "t": "Rozhodla jedna věc: dáváme Washingtonu 56 %, sázkovky jen 50 %.",
       "s": "souhrn"
      }
     ]
    },
    {
     "kdo": "model",
-    "text": "Souhlas, Šéftipére: Los Angeles 65 % proti 35 %.",
+    "text": "Podepisuju to, Šéftipére – Washington 56 % proti 44 %.",
     "body": [
      {
-      "t": "Domácí led: Los Angeles hraje doma",
-      "s": "pro"
+      "t": "Domácí led: Columbus hraje doma",
+      "s": "proti"
      },
      {
-      "t": "Pro kontrolu počítáme třikrát jinak: Los Angeles 65, 65 a 63 % – vychází to stejně",
+      "t": "Pro kontrolu počítáme třikrát jinak: Washington 56, 54 a 53 % – vychází to stejně",
       "s": "pro"
      }
     ],
-    "sance": "Toronto 35 %, Los Angeles 65 %"
+    "sance": "Washington 56 %, Columbus 44 %"
    },
    {
     "kdo": "trh",
-    "text": "Nejlepší český kurz: česká sázkovka 1,65, vyplatí se od 1,55.",
+    "text": "Česká sázkovka: 1,89. Naše férová cena je 1,77, výhoda 7 %.",
     "body": [
      {
-      "t": "Dáváme 65 %, sázkovky 58 %: kurz 1,65 je o 7 % vyšší, než by měl být",
+      "t": "Dáváme 56 %, sázkovky 50 %: kurz 1,89 je o 7 % vyšší, než by měl být",
       "s": "rozhodlo"
      },
      {
-      "t": "Kurz 1,65 platí, dokud neklesne pod 1,55",
+      "t": "Kurz 1,89 platí, dokud neklesne pod 1,77",
       "s": "pro"
      },
      {
@@ -1661,18 +1569,23 @@
    },
    {
     "kdo": "skeptik",
-    "text": "Malá výhoda (7 %): smysl to dává až na hodně sázkách.",
-    "body": []
+    "text": "Druhý zápas za dva dny – pro Washington je to zátěž.",
+    "body": [
+     {
+      "t": "Výhoda je jen 7 %, rozhoduje hlavně štěstí",
+      "s": "riziko"
+     }
+    ]
    },
    {
     "kdo": "goly",
-    "text": "Sázkovka 6,5, já 6,2 gólu. Zatím nesázet, výpočet ladíme."
+    "text": "Vychází mi 6,4 gólu, čára 6,5. Zatím nesázet, výpočet ladíme."
    }
   ]
  },
  "bilance": {
-  "tipu": 38,
-  "vyslo": 23,
-  "kc_na_100": 618
+  "tipu": 39,
+  "vyslo": 24,
+  "kc_na_100": 708
  }
 }
