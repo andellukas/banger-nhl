@@ -3197,3 +3197,5 @@ html.v9 body main.ns .karta.sd-k .sd-v,html.v9 body main.ns .karta.sd-k .sd-leg{
 html.v9 body main.ns .karta.sd-k .sd-r:last-child{border-bottom:0}
 html.v9 body main.ns .karta.hk.po-hk .hk-v.po-hv{font-size:20px!important;line-height:28px!important;letter-spacing:-.01em!important}   /* nadpis (ne číslo) v hlavní kartě 20 px */
 /* ===== konec nove-stranky-v1.1 ===== */
+/* nove-stranky-v1.2 (kritik po v1.0, zbytek): stránka zápasu pod první obrazovkou – ikony nadpisů šedé jako na nových stránkách (Brankáři byla modrá) */
+html.v9 body main section#brS > .sek-h h2::before,html.v9 body main section#ceS > .sek-h h2::before,html.v9 body main section#mapa > .sek-h h2::before,html.v9 body main section#rozbor > .sek-h h2::before{filter:grayscale(1) brightness(1.25)}
