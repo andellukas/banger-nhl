@@ -7,7 +7,7 @@
   var k = document.querySelector('.deb-k'); if (!k) return;
   /* debata-v1.2 (Lukáš 21. 12. 20:21): role ze světa sázek, jméno + malé „bot“, ať je jasné, že píše robot */
   var HLASY = { model: ['Pr', 'Profesor', 'počítá šance'], trh: ['Ku', 'Kurzař', 'čte kurzy sázkovek'],
-    skeptik: ['Br', 'Brzdař', 'hledá, co se může pokazit'], goly: ['Gó', 'Gólomat', 'počítá góly'], verdikt: ['Šé', 'Šéftipér', 'má poslední slovo'],
+    skeptik: ['Br', 'Brzdař', 'hledá, co se může pokazit'], goly: ['Gó', 'Gólomat', 'počítá góly'], verdikt: ['Šé', 'Šéftipér', 'rozhoduje o tipu'],   /* debata-poradi-v1.0: Šéftipér mluví první */
     pruvodce: ['Ko', 'Kouč', 'odpovídá jen tobě'] };
   function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }
   function H9() { return document.documentElement.classList.contains('ja-zkus'); }

@@ -5,7 +5,7 @@
 (function () {
   var S = String.fromCharCode(47), API = location.origin + S + 'api' + S;
   var HLASY = { model: ['Pr', 'Profesor', 'počítá šance'], trh: ['Ku', 'Kurzař', 'čte kurzy sázkovek'],
-    skeptik: ['Br', 'Brzdař', 'hledá, co se může pokazit'], goly: ['Gó', 'Gólomat', 'počítá góly'], verdikt: ['Šé', 'Šéftipér', 'má poslední slovo'] };
+    skeptik: ['Br', 'Brzdař', 'hledá, co se může pokazit'], goly: ['Gó', 'Gólomat', 'počítá góly'], verdikt: ['Šé', 'Šéftipér', 'rozhoduje o tipu'] };   /* debata-poradi-v1.0 */
   function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }
   function api(c, telo) {
     var o = telo === undefined ? { credentials: 'same-origin', cache: 'no-store' } : { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(telo) };
@@ -77,8 +77,8 @@
       k.appendChild(zav);
       k.appendChild(el('p', 'db-zap', (g.zapas || (z[0] + ' – ' + z[1])) + ' · ' + cas(g) + ' · napsáno z dat před zápasem'));   // celé názvy jen tady, v pásu zkratky (Lukáš 12:27)
       var v = g.debata.filter(function (x) { return x.kdo === 'verdikt'; })[0];
+      if (v) k.appendChild(radek('verdikt', v.text, v.body));   // debata-poradi-v1.0 (Lukáš 31. 12. 21:09): Šéftipér začne, ostatní na něj reagují
       g.debata.filter(function (x) { return x.kdo !== 'verdikt'; }).forEach(function (x) { k.appendChild(radek(x.kdo, x.text, x.body)); });
-      if (v) k.appendChild(radek('verdikt', v.text, v.body));
       if (window.bangerDebata) try { window.bangerDebata(k); } catch (e) { }
     }
     ukaz(start);

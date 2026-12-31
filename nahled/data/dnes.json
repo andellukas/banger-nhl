@@ -1,6 +1,6 @@
 {
  "model": "CORE 4.3 SE v2.5",
- "vytvoreno": "2026-12-31T20:24:30Z",
+ "vytvoreno": "2026-12-31T20:28:54Z",
  "tipDne": 2026020646,
  "tipyZamcene": false,
  "tipuDnes": 3,
@@ -1617,6 +1617,16 @@
   "kurz": 1.645,
   "hlasy": [
    {
+    "kdo": "verdikt",
+    "text": "Vsadit na Los Angeles od kurzu 1,55.",
+    "body": [
+     {
+      "t": "Rozhodla jedna věc: dáváme Los Angeles 65 %, sázkovky jen 58 %.",
+      "s": "souhrn"
+     }
+    ]
+   },
+   {
     "kdo": "model",
     "text": "Souhlas, Šéftipére: Los Angeles 65 % proti 35 %.",
     "body": [
@@ -1657,16 +1667,6 @@
    {
     "kdo": "goly",
     "text": "Odhad 6,2 gólu, hranice 6,5 sedí. Na góly nesázím."
-   },
-   {
-    "kdo": "verdikt",
-    "text": "Vsadit na Los Angeles od kurzu 1,55.",
-    "body": [
-     {
-      "t": "Rozhodla jedna věc: dáváme Los Angeles 65 %, sázkovky jen 58 %.",
-      "s": "souhrn"
-     }
-    ]
    }
   ]
  },
