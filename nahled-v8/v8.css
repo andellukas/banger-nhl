@@ -2745,4 +2745,5 @@ html.v9 body main details.zv-d > summary .zv-t{min-width:0;flex:1 1 auto}
 html.v9 body main details.zv-d > summary .chev{display:none}
 html.v9 body main details.zv-d > summary::after{content:"";flex:0 0 16px;width:16px;height:16px;margin-left:auto;color:#c9d1d9;background:linear-gradient(currentColor,currentColor) center/16px 2px no-repeat,linear-gradient(currentColor,currentColor) center/2px 16px no-repeat}
 html.v9 body main details.zv-d[open] > summary::after{background:linear-gradient(currentColor,currentColor) center/16px 2px no-repeat}
+@media (min-width:720px){html.v9 body main details.zv-d > summary{padding:12px 16px!important}}   /* na desktopu má karta podklad – text i ikona 16 px od okraje jako obsah */
 /* /zv-v1.1 */
