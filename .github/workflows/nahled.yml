@@ -75,6 +75,7 @@ jobs:
           for f in "$S"/baliky/uvahy-*.json; do [ -f "$f" ] || continue; n=$(basename "$f" .json); python3 interni/server/tools/upload.py pack "$n" "$f" debata-detail-v1.0; done   # debata-detail-v1.0 (31. 12.): „Proč takhle“ – detailní úvahy robotů jen pro předplatitele
           [ -f "$S/baliky/playoff.json" ] && python3 interni/server/tools/upload.py pack playoff "$S/baliky/playoff.json" playoff-v2.0 || true   # playoff-v2.0 (31. 12.): šance na play-off jen pro předplatitele
           for f in "$S"/baliky/strely-*.json; do [ -f "$f" ] || continue; n=$(basename "$f" .json); python3 interni/server/tools/upload.py pack "$n" "$f" strely-v1.0; done   # strely-v1.0 (31. 12.): mapa střel odehraných zápasů jen pro předplatitele
+          [ -f "$S/baliky/klub.json" ] && python3 interni/server/tools/upload.py pack klub "$S/baliky/klub.json" klub-data-v1.0 || true   # klub-chytry-v2.0 (31. 12.): data pro robota v Telegramu (tabulka, forma, hráči) – jen server
       - name: Nahrát, jen když se něco změnilo
         id: nahrat
         if: steps.klic.outputs.ok == '1'
