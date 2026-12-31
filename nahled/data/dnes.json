@@ -1,6 +1,6 @@
 {
  "model": "CORE 4.3 SE v2.5",
- "vytvoreno": "2026-12-31T21:21:23Z",
+ "vytvoreno": "2026-12-31T21:27:18Z",
  "tipDne": 2026020646,
  "tipyZamcene": false,
  "tipuDnes": 3,
@@ -274,7 +274,7 @@
    },
    "gkAlt": {},
    "gkNepotvrzen": [],
-   "verdikt": "Na vítěze ne, zajímavější jsou góly: pod 5,5.",
+   "verdikt": "Rozhodnutí: nesázet. Kurz nedává výhodu.",
    "rozborZamceny": false,
    "tipDrive": null
   },
@@ -1666,7 +1666,7 @@
    },
    {
     "kdo": "goly",
-    "text": "Odhad 6,2 gólu, hranice 6,5 sedí. Na góly nesázím."
+    "text": "Sázkovka 6,5, já 6,2 gólu. Zatím nesázet, výpočet ladíme."
    }
   ]
  },

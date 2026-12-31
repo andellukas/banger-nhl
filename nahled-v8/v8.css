@@ -3131,3 +3131,11 @@ html.v9 body main .mp-th b{white-space:nowrap}   /* nove-stranky-v1.0: celé ná
 html.v9 body main.ns .sek.den>.karta{border-radius:16px;overflow:hidden}   /* nove-stranky-v1.0: Mapy střel – dny jako karty */
 html.v9 body main.ns #bdBox.bd-info .bd-k{background:var(--k)!important;border-radius:16px;padding:0!important}
 html.v9 body main.ns #bdBox.bd-info .bd-k>.odk{padding-left:16px!important;padding-right:16px!important}
+/* goly-dop-v1.0 (Lukáš 31. 12. 2026 21:47): doporučení u gólů – klidný šedý řádek (žádná červená, žádný box); záložka Góly ve Výsledcích: nahoře jen doporučení, naše tipy na góly po rozkliknutí */
+.gd-p{margin:8px 0 0;font-size:13px;line-height:1.4;color:var(--s)}
+.gd-vse .zv-in .gd-proc{margin:12px 0 0}
+.gd-vse .gd-dny .sek.den{margin:16px 0 0}
+.gd-vse .gd-dny .sek.den .karta{padding-left:0;padding-right:0;background:none;border:0;box-shadow:none}
+.gd-k .txt{margin:8px 0 0}
+.gd-k .odk{margin-top:8px}
+#rozbor details.rb-d[data-k=goly] .rb-gp{font-size:13px;line-height:1.4;color:var(--s)}   /* goly-dop-v1.0: doporučení pod číslem šedě 13 px jako všude */

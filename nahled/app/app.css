@@ -1156,3 +1156,14 @@ html body #v-zapasy a.cz-app::after{content:"";width:7px;height:7px;flex:none;bo
 
 /* predplatne-v2.1 (kritik): text v tlačítku nabídky svisle na střed – flex měl align-items:normal (stretch), text stál nahoře */
 #nabidka .btn-gold{align-items:center!important}
+
+/* goly-dop-v1.0 (app-v4.9, Lukáš 31. 12. 21:47): doporučení u gólů – šedý řádek; Výsledky Góly nahoře jen doporučení, tipy po rozkliknutí */
+.gd-p{margin:6px 0 0;font-size:13px;line-height:1.4;color:var(--mute)}
+.gd8 .gd8-h{margin:8px 0 0;font-size:20px;font-weight:700;line-height:1.25;color:var(--text)}
+.gd8-vse{margin-top:16px;border-top:1px solid var(--line)}
+.gd8-vse>summary{display:flex;align-items:center;justify-content:space-between;min-height:64px;padding:12px 0;cursor:pointer;list-style:none;outline:none;-webkit-tap-highlight-color:transparent}
+.gd8-vse>summary::-webkit-details-marker{display:none}
+.gd8-vse>summary::after{content:"+";font-size:20px;color:var(--mute);margin-left:12px}
+.gd8-vse[open]>summary::after{content:"−"}
+.gd8-st{display:flex;flex-direction:column;gap:2px}.gd8-st b{font-size:16px;font-weight:600;color:var(--text)}.gd8-st small{font-size:13px;color:var(--sub)}
+.gd8-vse>.hk8-pozn{margin:0 0 8px}

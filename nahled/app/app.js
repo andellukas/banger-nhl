@@ -4,7 +4,8 @@
 // Data: /data/dnes.json (generátor), účet a kredity: /api/*.php (server-v0.3).
 // Všechna data se vkládají přes textContent, nikdy jako HTML.
 'use strict';
-const VERZE = 'app-v4.8';   // app-v4.8 (rok-od-v1.0, Lukáš 31. 12. 20:34): „od 6. 12. 2026“ i s rokem     // app-v3.9 (ucet-neomezene-v1.0): Neomezené členství     // app-v3.8 (kurzy-cz-v2.0): Tip dne a favorité s nejlepším českým kurzem a názvem sázkovky   // app-v3.7 (ucet-login-v1.0): u Přihlásit bez souhlasů   // app-v3.5 (predplatne-v1.7): z nabídky jen premium_month (249 Kč měsíčně)   // app-v3.2 (menu-bez-cechu-v1.0): Češi v NHL pod dnešními zápasy   // app-v3.1 (jak-sazet-v1.0): Bankroll v menu a liště přejmenován na Jak sázet   // app-v2.54: vítěz od 2021/22; app-v2.53 (backtest-od-2023): zpětný výpočet od roku z test.json (góly od 2023/24)   // app-v2.26: tlačítko Vstoupit do klubu VIP
+const VERZE = 'app-v4.9';   // app-v4.9 (goly-dop-v1.0, Lukáš 31. 12. 21:47): u gólů doporučení „Výpočet gólů ještě ladíme…“, tipy na góly ve Výsledcích po rozkliknutí
+// app-v4.8:   // app-v4.8 (rok-od-v1.0, Lukáš 31. 12. 20:34): „od 6. 12. 2026“ i s rokem     // app-v3.9 (ucet-neomezene-v1.0): Neomezené členství     // app-v3.8 (kurzy-cz-v2.0): Tip dne a favorité s nejlepším českým kurzem a názvem sázkovky   // app-v3.7 (ucet-login-v1.0): u Přihlásit bez souhlasů   // app-v3.5 (predplatne-v1.7): z nabídky jen premium_month (249 Kč měsíčně)   // app-v3.2 (menu-bez-cechu-v1.0): Češi v NHL pod dnešními zápasy   // app-v3.1 (jak-sazet-v1.0): Bankroll v menu a liště přejmenován na Jak sázet   // app-v2.54: vítěz od 2021/22; app-v2.53 (backtest-od-2023): zpětný výpočet od roku z test.json (góly od 2023/24)   // app-v2.26: tlačítko Vstoupit do klubu VIP
 //   // app-v2.25: zamčené tipy kromě Tipu dne, hlídání brankářů jen v předplatném
 //   // app-v2.24: nabídka Celý BANGER za 249 Kč místo jen Kdo dá gól (Lukáš 25. 12. 20:30)
 // app-v2.23: góly proti čáře sázkovky
@@ -558,6 +559,8 @@ function karta(z, goly) {
   return k;
 }
 
+// goly-dop-v1.0: stejný text jako web/generator/goly_doporuceni.py (GOLY_DOP) a server GOLY_DOPORUCENI
+const GOLY_DOP_1 = 'Výpočet gólů ještě ladíme', GOLY_DOP_2 = 'Na góly proto zatím sázet nedoporučujeme. Sázej podle Tipu dne.', GOLY_DOP = GOLY_DOP_1 + '. ' + GOLY_DOP_2;
 // Řádek gólů: odemčeno → jednoduchá věta; zamčeno → rozmazaný řádek se zlatou výzvou (jediný nákupní prvek na kartě).
 function golyRadek(z, goly, zamekOk) {
   if (!z.hasGoals || (!goly && (hotovo(z) || hraje(z)))) return null;   // zamčené tipy se po začátku zápasu už nenabízejí
@@ -578,6 +581,7 @@ function golyRadek(z, goly, zamekOk) {
       s.appendChild(el('b', 'num', pct(v >= 0.5 ? v : 1 - v))); d.appendChild(s);
     }
     if (goly.ocekavane_goly != null) { const s = el('span', '', 'čekáme '); s.appendChild(el('b', 'num', cislo(goly.ocekavane_goly))); s.append(' gólu'); d.appendChild(s); }
+    d.appendChild(el('p', 'gd-p', GOLY_DOP));   // goly-dop-v1.0
     return d;
   }
   const b = balikNaDen(z.gameDate);
@@ -984,7 +988,12 @@ async function nactiVysledky() {
       gs.replaceChildren(el('p', 'hk8-v num' + (gzs < 0 ? ' ko' : gzs > 0 ? ' ok' : ''), kcS(gzs)), el('p', 'hk8-p', `kdybys vsadil 100 Kč na každý tip s\u00a0kurzem sázkovky od ${+odk[2]}.\u00a0${+odk[1]}.\u00a0${odk[0]}`));
       const r2 = el('div', 'hk8-r'); const t2 = el('span', null, 'Trefeno '); t2.appendChild(el('b', 'num', `${go} ${zze(gk.length)} ${gk.length}`)); t2.append(' tipů · zatím malý vzorek'); r2.appendChild(t2); gs.appendChild(r2);
       gh.querySelector('.meta').textContent = innerWidth < 380 ? '' : `od ${+odk[2]}.\u00a0${+odk[1]}.\u00a0${odk[0]}`; } }   // rok-od-v1.0: na úzkém mobilu se datum s rokem do hlavičky nevejde – je hned pod ní ve větě
-  pg.replaceChildren(...(gtip.length ? [gh, gs, ...dnyG, tg] : [tg, ...dnyG]), ...statOdkazy());   // app-v2.51: živé nahoře   // app-v1.60: jako web – zelené číslo od 2019, pod ním živé tipy na góly   // app-v1.38 (4a-25): Tabulka pod Výsledky
+  // goly-dop-v1.0 (Lukáš 31. 12. 21:47): nahoře jen doporučení, naše tipy na góly (zatím v mínusu) a zpětný výpočet až po rozkliknutí
+  const gd = el('section', 'hk8 gd8'); gd.appendChild(el('p', 'kdy', 'Tipy na góly')); gd.appendChild(el('p', 'gd8-h', GOLY_DOP_1)); gd.appendChild(el('p', 'hk8-pozn', GOLY_DOP_2));
+  const gdv = el('details', 'gd8-vse'); { const su = el('summary'); const tt = el('span', 'gd8-st'); tt.appendChild(el('b', '', 'Naše tipy na góly')); tt.appendChild(el('small', '', 'Jak vyšly a zpětný výpočet')); su.appendChild(tt); gdv.appendChild(su);
+    { const gk2 = gtip.filter((z) => z.golyZisk != null), mi = gk2.length && gk2.reduce((a, z) => a + z.golyZisk, 0) < 0;   // stejná věta jako web (postav.py _gd_vse)
+      gdv.appendChild(el('p', 'hk8-pozn', mi ? 'Tipy na góly zatím vycházejí do mínusu. Proto je teď nedoporučujeme a výpočet gólů dál ladíme.' : 'Výpočet gólů ještě ladíme, tipy na góly proto zatím nedoporučujeme.')); } gdv.append(...(gtip.length ? [gh, gs, ...dnyG, tg] : [tg, ...dnyG])); }
+  pg.replaceChildren(gd, gdv, ...statOdkazy());   // app-v2.51: živé nahoře   // app-v1.60: jako web – zelené číslo od 2019, pod ním živé tipy na góly   // app-v1.38 (4a-25): Tabulka pod Výsledky
   pv.append(...statOdkazy());
   { const a = el('a', 'r st8'); a.href = 'https://github.com/andellukas/banger-nhl/commits/shadow-data/data/shadow'; a.rel = 'noopener'; const tt = el('span', 't'); tt.appendChild(el('span', 'h', 'Ověř si naše tipy'));
     tt.appendChild(el('span', 's', 'každý tip uložený předem i s časem')); a.appendChild(tt); const v = el('span', 'v'); v.appendChild(el('i', 'chev8')); a.appendChild(v); pv.lastChild.appendChild(a); }   // app-v1.38 (4a-27)   // app-v1.17 (Lukáš 12:47): bez souhrnu „Živé tipy od 6. 12.“ – neprodává
