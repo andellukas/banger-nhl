@@ -2731,4 +2731,7 @@ html.v9 body main .st-tab3 tr > :last-child{width:64px;padding-right:16px}
 html.v9 body main p.st-leg{margin:0;padding:12px 16px 16px;font-size:13px!important;line-height:18px;color:var(--m);border-top:1px solid var(--ln)}
 html.v9 body main details.ot > .st-vys{padding:0 0 8px!important}
 html.v9 body main details.ot > .st-vys .st-vy{padding:8px 0}
+/* premium-v1.4 (kritik): otevřená karta Góly – „Čekáme 6,2 gólu“ a hodnota vpravo se neopakují nad velkým číslem */
+html.v9 body main details.rb-d.rb-opak[open] > summary .rb-h{display:none}
+html.v9 body main details.rb-d[data-k=goly][open] > summary .rb-c{visibility:hidden}
 /* /premium-v1.1 */

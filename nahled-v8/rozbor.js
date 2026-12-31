@@ -87,7 +87,7 @@
   function zapas(box, z) {
     var k = box.querySelector('.rb-k'); vycisti(k);
     z.karty.forEach(function (c) {
-      var d = el('details', 'rb-d'); d.dataset.k = c.k;
+      var d = el('details', 'rb-d' + (c.k === 'goly' && /^Čekáme/.test(c.h || '') ? ' rb-opak' : '')); d.dataset.k = c.k;   // premium-v1.4: otevřené Góly neopakují „Čekáme 6,2 gólu“ nad velkým číslem
       var s = el('summary'); var tt = el('span', 'rb-t'); tt.appendChild(el('small', '', c.n)); tt.appendChild(el('span', 'rb-h', String(c.h || '').replace(/\.$/, ''))); s.appendChild(tt);
       var kc = c.kc || (typeof c.c === 'string' ? c.c : null); s.appendChild(el('b', 'num rb-c' + (c.k === 'strelci' ? ' sx' : ''), kc || ''));
       s.appendChild(el('span', 'rb-plus')); d.appendChild(s);
