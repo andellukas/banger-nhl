@@ -61,7 +61,9 @@
         // Lukáš 20:06: zkoušející ještě nezaplatil – předplatné nabídnout můžeme, „zdarma“ už ne
         var sz = a.closest('section.sek'), nh = sz && sz.querySelector('.sek-h');
         if (sz && nh && /zdarma/i.test(nh.textContent)) { sz.style.display = 'none'; return; }
-        if (PL) { a.textContent = 'Předplatit za 249 Kč měsíčně'; a.setAttribute('href', location.origin + S + 'ucet.html?koupit=premium_month'); }
+        if (PL) { a.textContent = 'Předplatit za 249 Kč měsíčně'; a.setAttribute('href', location.origin + S + 'ucet.html?koupit=premium_month');   // stejná cesta jako tlačítko Koupit v Účtu (ucet.js → pay.php → GoPay)
+          if (a.closest('.plan-h') && !a.parentNode.querySelector('.pp-dalsi')) { var dl = document.createElement('a'); dl.className = 'btn-s pp-dalsi'; dl.href = location.origin + S; dl.textContent = 'Ukázat dnešní tipy'; a.parentNode.insertBefore(dl, a.nextSibling); }   // predplatne-v1.2: v Ceníku hlavní Předplatit + vedlejší tipy
+        }
         else {   // v8-29.0 (kritik 3. kolo): placení ještě nejede – žádná slepá ulička, zkoušející dostane to, co už má
           var zt = hero && hero.querySelector('a[href*="zapas"]:not(.pp-r)');
           if (!hero) { if (sz) sz.style.display = 'none'; else if (akce) akce.style.display = 'none'; return; }   // kritik 4. kolo: prodejní blok zkoušejícímu nic nedá
@@ -73,6 +75,9 @@
         bl.querySelectorAll('.cena, .gar, .cen-o').forEach(function (x) { var y = x.closest('.cena, .gar') || x; if (prv && DO && y.matches('.cena, .gar')) { y.textContent = zt0 ? 'Do ' + DO + ' máš odemčené všechno.' : 'Zkušební dny do ' + DO + '. Pak 249 Kč měsíčně, nic se samo nezaplatí.'; prv = false; } else y.style.display = 'none'; });
         if (zt0 && DO && !document.querySelector('.v10-tgk')) { var hk = bl.closest('.karta'); if (hk) { var nv = document.createElement('nav'); nv.className = 'karta v10-tgk'; var tgl = document.createElement('a'); tgl.className = 'odk'; tgl.href = location.origin + S + 'ucet.html#telegram'; tgl.textContent = 'Propojit Telegram'; var tch = document.createElement('span'); tch.className = 'chev'; tgl.appendChild(tch); nv.appendChild(tgl); hk.insertAdjacentElement('afterend', nv); } }   // v10-0.37 (kritik 10. kolo): Telegram pod hlavní kartou, v kartě jen jedna výzva
         return;
+      }
+      if (akce && a.closest('.plan-h') && !H.classList.contains('ja-zkus')) {   // predplatne-v1.2: předplatitel v Ceníku vidí stav, žádné tlačítko k nákupu
+        akce.textContent = ''; var pa = document.createElement('p'); pa.className = 'pp-aktivni'; pa.textContent = DO ? 'Předplatné máš aktivní do ' + DO + '.' : 'Předplatné máš aktivní.'; akce.appendChild(pa); return;
       }
       if (hero && akce) { akce.style.display = 'none'; return; }
       if (a.closest('.plan')) { a.style.display = 'none'; return; }   // kritik 4. kolo: v Ceníku zůstane karta Zdarma, jen bez odkazu

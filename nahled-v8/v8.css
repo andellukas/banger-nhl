@@ -2513,17 +2513,26 @@ html.v9 body main .plan .pp-l.pp-plan{background:none!important;box-shadow:none!
 html.v9 body main .plan .pp-l.pp-plan a.pp-r:first-child{border-top:1px solid var(--ln)}
 @media (min-width:720px){html.v9 body main #co-dostanes .pp-l{display:grid;grid-template-columns:1fr 1fr;column-gap:24px}html.v9 body main #co-dostanes .pp-l a.pp-r:nth-child(2){border-top:0}}
 /* /predplatne-v1.0 */
-/* predplatne-v1.1 (kritik): důkaz pod nadpisem (skutečná bilance živých tipů, jen v plusu), nabídka bez čáry, jeden řádek pod tlačítkem */
-html.v9 body main a.pp-dk{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;margin:-8px 0 8px;font-size:13px!important;line-height:18px;color:var(--s);text-decoration:none}
-html.v9 body main a.pp-dk b{font-weight:600;color:var(--t)}
-html.v9 body main a.pp-dk b.ok{color:#32d17a}
-html.v9 body main a.pp-dk .chev{flex:none;opacity:.6}
-html.v9 body main .tit + a.pp-dk{margin:16px 0 0}
-html.v9 body main .tit + a.pp-dk + .plan-h{margin-top:8px}
+/* predplatne-v1.2 (kritik 2): důkaz = věta 16 px + šedý doplněk 13 px + samostatný odkaz 44 px; Ceník Premium → Zdarma → ukázka */
+html.v9 body main .pp-dk{margin:-8px 0 8px}
+html.v9 body main .pp-dk-h{margin:0;font-size:16px!important;line-height:22px;color:var(--t)}
+html.v9 body main .pp-dk-h b{font-weight:600}
+html.v9 body main .pp-dk-h small{display:block;margin-top:2px;font-size:13px!important;line-height:18px;color:var(--s)}
+html.v9 body main a.pp-dk-a{display:flex;align-items:center;gap:4px;min-height:44px;font-size:13px!important;line-height:18px;font-weight:600;color:var(--t);text-decoration:none}
+html.v9 body main a.pp-dk-a .chev{opacity:.6}
+html.v9 body main .tit + .pp-dk{margin:16px 0 0}
+html.v9 body main .tit + .pp-dk + .plan-h{margin-top:8px!important}
+html.v9 body main .pp-l div.pp-r{display:grid;grid-template-columns:40px minmax(0,1fr);align-items:center;column-gap:12px;min-height:64px;padding:12px 0;box-sizing:border-box;border-top:1px solid var(--ln)}
+html.v9 body main .pp-l div.pp-r:first-child{border-top:0}
+html.v9 body main .plan .pl-l li.pl-ne{color:var(--m)}
+html.v9 body main .plan .pl-l li.pl-ne .pl-x{display:inline-flex;justify-content:center;width:20px;color:var(--m)}
 html.v9 body main #co-dostanes .nab .akce{border-top:0!important;padding-top:16px!important}
 html.v9 body main #co-dostanes .nab .akce .cena,html.v9 body main .plan-h .akce .cena{font-size:13px!important;line-height:18px;color:var(--s);text-wrap:pretty}
-html.v9 body main > section.sek + section.karta.plan{margin-top:24px!important}
-@media (min-width:900px){html.v9 body main:has(> .plan-h) > *{order:5}html.v9 body main:has(> .plan-h) > .tit{order:1}html.v9 body main:has(> .plan-h) > a.pp-dk{order:2}html.v9 body main:has(> .plan-h) > section.karta.plan.plan{order:3;margin-top:8px!important}html.v9 body main:has(> .plan-h) > section.sek{margin-top:24px!important}}
+html.v9 body main > section.sek + section.karta.plan,html.v9 body main > section.karta.plan + section.sek{margin-top:24px!important}
+html.v9 body main .plan-h .akce .btn-s.pp-dalsi{display:flex;width:100%;justify-content:center;margin-top:8px}
+html.v9 body main .plan-h .akce .pp-aktivni{margin:0;font-size:16px!important;line-height:22px;color:var(--t)}
+@media (min-width:900px){html.v9 body main:has(> .plan-h) > section.karta.plan.plan{align-self:stretch;margin-top:8px!important}html.v9 body main:has(> .plan-h) > .tit + .pp-dk{grid-column:1/-1}}
+/* /predplatne-v1.2 */
 /* predplatne-v1.1 (příčina 6 chyb zámku 644/648 px): u odehraného zápasu má karta Tip dne navíc řádky výsledku; věta .txt se ukazuje od 641 px
    (pravidlo max-height:640px výš) a karta pak končí na 652 px pod okrajem. U odehraného zápasu se věta ukáže až od 652 px. */
 @media (max-width:719px) and (max-height:651px){html.v9 body main .blok:has(.vys-r) .txt{display:none!important}}
