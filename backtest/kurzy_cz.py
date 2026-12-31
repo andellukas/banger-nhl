@@ -1,12 +1,16 @@
-"""kurzy-cz-v1.0 (24. 12. 2026, pořadník 0e): sběr kurzů NHL z OddsPapi – Betano CZ (česká licence) a Pinnacle
-(férová cena). Zatím jen sbírá surová data do data/shadow/kurzy_cz/, výpočty a web je zatím nepoužívají.
+"""kurzy-cz-v2.0 (31. 12. 2026, Lukáš a Petr 15:38: „výhodu počítáme ze všech sázkovek, ale doporučujeme Čechům –
+na webu musí být vidět české kurzy“): sběr kurzů NHL z OddsPapi do data/shadow/kurzy_cz/ (posledni.json čte web).
 
-Free tarif = 250 dotazů za měsíc (každé volání se počítá, i chybné). Proto:
-- kurzy celé NHL jedním dotazem na sázkovku (odds-by-tournaments, tournamentId 234),
-- nejvýš každých 8 hodin (≈ 3× denně × 2 sázkovky ≈ 180 dotazů/měsíc),
-- jména týmů (participants) jednou za 14 dní, ověření klíče přes /v4/account (to se nepočítá),
-- strop 230 dotazů v kalendářním měsíci podle vlastního počítadla.
-Bez klíče (ODDSPAPI_KEY) se nic nedělá.
+Které sázkovky (OddsPapi, free tarif = všechny sázkovky, 250 dotazů za měsíc; ověřeno 31. 12. v dokumentaci):
+- s českou licencí: Betano CZ (betano.cz), MerkurXtip CZ (merkurxtip.cz) – jejich kurz se ukazuje uživatelům;
+- Tipsport, Fortuna CZ, Chance a Synot OddsPapi vůbec nemá (ani placeně) – jejich kurzy nemáme;
+- Pinnacle = férová cena, jen záloha výpočtu (shadow.market_zaloha), uživatelům se neukazuje.
+
+Rozvrh (kurzy-cz-v2.0): české sázkovky 2× denně (okna od 8:00 a od 18:00 UTC = 9:00 a 19:00 v Praze, večerní je
+před zápasy), Pinnacle 1× denně (večerní okno). 31 dní × 5 = 155 dotazů + jména týmů (1× za 14 dní) + trhy (1× za 30 dní)
+≈ 160 dotazů/měsíc. Strop 230 podle vlastního počítadla; když dochází, jako první se vynechá Merkur, pak Pinnacle.
+Sázkovka, která 3× po sobě nevrátí žádný zápas NHL, se na 7 dní vynechá (šetří dotazy).
+Každé volání se počítá (i chybné), /v4/account se nepočítá. Bez klíče (ODDSPAPI_KEY) se nic nedělá.
 """
 import json
 import os
@@ -17,12 +21,14 @@ import urllib.parse
 import urllib.request
 from datetime import datetime, timezone
 
-VERZE = "kurzy-cz-v1.2"   # v1.1: i názvy trhů (markets); v1.2: malý souhrn posledni.json (vítěz, 1X2, góly) napárovaný na NHL zkratky, surová data jen 3 dny
+VERZE = "kurzy-cz-v2.0"   # v2.0: Merkur CZ, rozvrh 2× denně CZ + 1× Pinnacle; v1.1: i názvy trhů (markets); v1.2: malý souhrn posledni.json (vítěz, 1X2, góly) napárovaný na NHL zkratky, surová data jen 3 dny
 HOST = "https://api.oddspapi.io/v4"
 NHL = 234
 HOKEJ = 15
-SAZKOVKY = ["betano.cz", "pinnacle"]
-INTERVAL_H = 8
+SAZKOVKY = ["betano.cz", "merkurxtip.cz", "pinnacle"]          # pořadí = priorita (Betano nejdůležitější)
+CESKE = {"betano.cz": "Betano", "merkurxtip.cz": "Merkur"}      # česká licence – jejich kurz vidí uživatelé
+OKNA_UTC = {"betano.cz": (8, 18), "merkurxtip.cz": (8, 18), "pinnacle": (18,)}   # začátky oken (hodina UTC), v každém okně 1×
+VYNECHAT_PRI = {"merkurxtip.cz": 15, "pinnacle": 8}   # kolik dotazů musí zbýt pod stropem, aby se sázkovka ještě stahovala
 STROP = 230
 ADR = os.path.join("data", "shadow", "kurzy_cz")
 
@@ -91,7 +97,28 @@ def souhrn_kurzu(adr=ADR):
             if bo.get("fixturePath"): r["odkaz"] = bo["fixturePath"]
             out.setdefault(klic, {})[s] = r   # novější soubor přepíše starší (soubory jdou podle času)
             kdy[s] = f[:16]
-    json.dump({"verze": VERZE, "kdy": kdy, "zapasy": out}, open(os.path.join(adr, "posledni.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=0)
+    json.dump({"verze": VERZE, "kdy": kdy, "ceske": CESKE, "zapasy": out}, open(os.path.join(adr, "posledni.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=0)
+    return out
+
+
+def zacatek_okna(sazkovka, ted):
+    """Začátek posledního okna (unix čas), do kterého teď spadáme, podle OKNA_UTC."""
+    d = datetime.fromtimestamp(ted, timezone.utc)
+    zac = [d.replace(hour=h, minute=0, second=0, microsecond=0).timestamp() for h in OKNA_UTC[sazkovka]]
+    zac += [z - 86400 for z in zac]
+    return max(z for z in zac if z <= ted)
+
+
+def na_rade(stav, ted, mes):
+    """Které sázkovky se mají teď stáhnout (rozvrh, strop, vynechání bez NHL)."""
+    out = []
+    dotazy = stav.get("dotazy", {}).get(mes, 0)
+    for s in SAZKOVKY:
+        sz = stav.setdefault("sazkovky", {}).setdefault(s, {})
+        if sz.get("posledni", 0) >= zacatek_okna(s, ted): continue          # v tomhle okně už staženo
+        if sz.get("pauza_do", 0) > ted: continue                             # 3× bez NHL – týden pauza
+        if dotazy + len(out) + 1 + VYNECHAT_PRI.get(s, 0) > STROP: continue   # šetříme na Betano
+        out.append(s)
     return out
 
 
@@ -105,10 +132,11 @@ def main():
     except Exception: stav = {}
     ted = time.time()
     mes = datetime.now(timezone.utc).strftime("%Y-%m")
-    if ted - stav.get("posledni", 0) < INTERVAL_H * 3600:
-        print("kurzy-cz: posledně před méně než", INTERVAL_H, "h, přeskočeno"); return 0
-    if stav.get("dotazy", {}).get(mes, 0) + len(SAZKOVKY) > STROP:
-        print("kurzy-cz: měsíční strop dotazů, přeskočeno"); return 0
+    if "sazkovky" not in stav and stav.get("posledni"):   # přechod z v1.x (jeden společný čas)
+        stav["sazkovky"] = {s: {"posledni": stav["posledni"]} for s in ("betano.cz", "pinnacle")}
+    rada = na_rade(stav, ted, mes)
+    if not rada:
+        print("kurzy-cz: podle rozvrhu teď nic, dotazů tento měsíc:", stav.get("dotazy", {}).get(mes, 0)); return 0
     k, a = _get("account", {}, klic, stav, platit=False)
     stav["ucet"] = {"http": k, "ok": k == 200, "kdy": datetime.now(timezone.utc).isoformat(timespec="seconds")}
     if k != 200:
@@ -127,11 +155,20 @@ def main():
             json.dump(t, open(mp, "w", encoding="utf-8"), ensure_ascii=False); stav["trhy_kdy"] = ted
     den = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H%MZ")
     souhrn = {}
-    for s in SAZKOVKY:
+    for s in rada:
+        sz = stav["sazkovky"][s]
         k, o = _get("odds-by-tournaments", {"tournamentIds": NHL, "bookmaker": s, "verbosity": 3}, klic, stav)
         souhrn[s] = k
+        sz.update({"posledni": ted, "http": k})
         if k == 200:
-            json.dump(o, open(os.path.join(ADR, f"{den}_{s}.json"), "w", encoding="utf-8"), ensure_ascii=False)
+            n = sum(1 for z in (o if isinstance(o, list) else []) if ((z.get("bookmakerOdds") or {}).get(s) or {}).get("markets"))
+            sz["zapasu"] = n
+            if n:
+                sz["bez_nhl"] = 0
+                json.dump(o, open(os.path.join(ADR, f"{den}_{s}.json"), "w", encoding="utf-8"), ensure_ascii=False)
+            else:
+                sz["bez_nhl"] = sz.get("bez_nhl", 0) + 1
+                if sz["bez_nhl"] >= 3: sz["pauza_do"] = ted + 7 * 86400; sz["bez_nhl"] = 0
         else:
             stav.setdefault("chyby", []).append({"kdy": den, "sazkovka": s, "http": k, "text": (o or {}).get("chyba", "")[:200]})
             stav["chyby"] = stav["chyby"][-20:]
