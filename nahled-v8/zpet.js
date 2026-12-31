@@ -1,4 +1,5 @@
-/* zpet-v1.4 (kritik kolo 3): hustší sklo v CSS, rezerva dole na všech podstránkách.
+/* zpet-v1.5 (kritik kolo 4): sklo průhlednější (.8, blur 24 px), chování beze změny.
+   zpet-v1.4 (kritik kolo 3): hustší sklo v CSS, rezerva dole na všech podstránkách.
    zpet-v1.3 (kritik 7/10: v klidu ležel přes text, např. „Chance“ v Kde vsadit, „Jak s tím pracovat?“ v Častých otázkách): kruh přesně 44 px, 12 px od levého okraje; při posunu dolů schované, při posunu nahoru vidět; po zastavení (1 s) zůstane vidět jen tam, kde pod ním není text, ikona ani odkaz (mřížka elementsFromPoint + textové uzly + ::before/::after), jinak se plynule schová a vrátí při dalším posunu nahoru; na konci stránky (rezerva 72 px) vidět vždy.
    zpet-v1.2 (kritik kolo 2: nad textem se nikdy neschovává; ukáže se po posunu nahoru od 8 px, schová po posunu dolů o víc než 48 px; v klidu 2 s ztlumení na 60 %). zpet-v1.1 (kritik 6/10: v klidu se ztlumí na .4, nad textem nebo ikonou se v klidu schová, left 8 px, šipka SVG 18 px). zpet-v1.0 (Lukáš 31. 12. 2026 10:01): na mobilu nepatrné plovoucí tlačítko Zpět – vrací vždy o jeden krok tam, odkud jsem přišel.
    - Jen šířka < 720 px, jen podstránky (zápas, Střelci dne, Statistiky, Češi, ceník, účet…); na hlavních záložkách menu ne – tam je menu.
