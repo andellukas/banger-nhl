@@ -1,6 +1,6 @@
 {
  "model": "CORE 4.3 SE v2.5",
- "vytvoreno": "2026-12-31T18:04:17Z",
+ "vytvoreno": "2026-12-31T18:11:50Z",
  "tipDne": 2026020646,
  "tipyZamcene": false,
  "tipuDnes": 3,
@@ -1644,7 +1644,7 @@
    },
    {
     "kdo": "trh",
-    "text": "Kurzy bereme z více sázkovek; nejlepší český kurz na Los Angeles: česká sázkovka 1,65. Vyplatí se od 1,55.",
+    "text": "Nejlepší český kurz: česká sázkovka 1,65, vyplatí se od 1,55.",
     "body": [
      {
       "t": "Dáváme 65 %, sázkovky 58 %: kurz 1,65 je o 7 % vyšší, než by měl být",
@@ -1653,6 +1653,10 @@
      {
       "t": "Kurz 1,65 platí, dokud neklesne pod 1,55",
       "s": "pro"
+     },
+     {
+      "t": "Kurzy bereme z více sázkovek, ukazujeme nejlepší český",
+      "s": "nerozhoduje"
      }
     ]
    },
