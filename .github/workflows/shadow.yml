@@ -90,6 +90,13 @@ jobs:
           ODDSPAPI_KEY: ${{ secrets.ODDSPAPI_KEY }}
         run: python -m backtest.kurzy_cz
 
+      - name: Stínový Tip dne (stin-tipdne-v1.0)
+        # Tiše: pravidla R2/R3 z docs/analyza/tip_dne_70.md, vyhodnocení a archiv kurzů OddsPapi do data/shadow/tip_dne_stin/.
+        # Web ani živý Tip dne se nemění. Chyba nesmí zastavit tipy.
+        continue-on-error: true
+        timeout-minutes: 5
+        run: python -m backtest.stin_tipdne
+
       - name: Save data cache (full only)
         if: env.MODE == 'full'
         uses: actions/cache/save@v4

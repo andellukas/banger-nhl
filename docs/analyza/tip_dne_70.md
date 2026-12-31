@@ -168,3 +168,12 @@ Model je dobře kalibrovaný; od 2023 je v pásmu 60–70 % lehce optimistický 
 - Zpětně známe **skutečného** startujícího brankáře; v živém provozu bývá jen odhad → živě může být trefa o něco nižší, proto pojistka „až po potvrzení“.
 - Práh 64 % jsme viděli v datech; poctivá čísla jsou ta z walk-forwardu (kap. 3): **73,7–74,1 %, +1 438 až +2 655 Kč za 6 sezón**.
 - 2026/27 je zatím jen 48 tipů (72,9 %, +6 Kč) – málo na závěr.
+
+## 9. Stínový běh (stin-tipdne-v1.0, od 31. 12. 2026)
+Tiše, web ani živý Tip dne se nemění. Každý stínový běh (`shadow.yml`, krok „Stínový Tip dne“) spustí `python -m backtest.stin_tipdne`; plný běh navíc zapíše podklady (Elo, „jednička“ brankářů, časy zápasů). Zápis na větev `shadow-data`, složka `data/shadow/tip_dne_stin/`:
+- `souhrn.json` – průběžný souhrn od 31. 12. (jen uzavřené dny): R2, R3 a pro srovnání dnešní pravidlo T0; varianty **zaver** (hlavní: poslední záznam před zápasem = po potvrzení brankářů), **brankar** (při náhradníkovi tipovaného týmu další zápas), **rano** (výběr v 10:00 New York); počet, trefa %, zisk Kč za závěrečný kurz, za kurz v čase tipu, za Betano CZ; „zrušeno“ (kurz proti nám ≥ 2 b.) a „bez zrušených“; `dnes` = dnešní výběry vedle sebe; `rozhodnuti.chybi` = kolik tipů R2 zbývá do 80.
+- `RRRR-MM-DD.json` – hrací den: všechny zápasy (šance, Elo, model gólů, trh, b2b, brankář vs. jednička, kurzy v čase tipu a před zápasem), výběry a výsledky.
+- `prubeh.jsonl` – kdy se během dne výběr změnil.
+- `kurzy/RRRR-MM-DD.json` – denní archiv OddsPapi (Betano CZ, Pinnacle): nejstarší snímek, první snímek dne, poslední před zápasem – vítěz, 1X2, handicap, celkové góly, góly domácích a hostů (všechny čáry), kurzy na vítěze ze všech snímků.
+- Rozdíl proti analýze: model gólů je živý `goals_v1` (analýza `goals_v1_1`), sázkovka = ESPN/DraftKings ze stínového záznamu.
+- Kontrola: `python -m unittest backtest.test_stin_tipdne`.

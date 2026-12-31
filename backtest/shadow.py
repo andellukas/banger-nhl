@@ -25,7 +25,7 @@ from core43se import engine as E
 from .history import ET, load_seasons, season_code
 from .odds import parse_espn_day
 
-VERSION = "shadow-v1.20"   # v1.20: doplňkové výstupy doplnky-v1.0 – tichý odhad střel na branku (strely_odhad.jsonl, na webu se neukazuje), góly po třetinách, starty brankářů; play-off s historií (playoff-v1.2); tipy beze změny; v1.19: záloha kurzů z OddsPapi (Pinnacle/Betano), když ESPN kurz nedá (kurzy-zaloha-v1); v1.18: + data/shadow/brankari_gsax.json – hodnocení brankářů z vlastního xG (náhrada MoneyPucku v živém CORE, Lukáš 27. 12.); v1.17: checkout -f; v1.16: kurzy na počet gólů z The Odds API (free 500 kreditů/měs., secret ODDS_API_KEY, nejvýš 1× za 3 h, Lukáš 21. 12.); v1.15: tiché sledování tipu proti unavenému týmu (unava); v1.14: zápis i při změně goalieAlt; v1.13: goalieAlt – šance s druhým brankářem u nepotvrzených (Petr 11. 12.); v1.12: mapa střel ukládá, kdo skutečně chytal (shotmap-v1.2); v1.11: play-off s nejistotou síly (playoff-v1.1); v1.10: + data/shadow/playoff.json (šance na play-off, playoff-v1); v1.9: + mapa střel a xG odehraných zápasů (data/shadow/strely, shotmap-v1); v1.8: tipy na střelce se zapíšou i k zápasům, které už tip mají; v1.7: tipy na střelce scorers-v1.1; v1.6: + tipy na střelce (scorers-v1) a po zápase skuteční střelci; v1.5: + data/shadow/standings.json (tabulka z odehraných zápasů, nic jiného se nemění)
+VERSION = "shadow-v1.21"   # v1.21: podklady pro stínový Tip dne (stin-tipdne-v1.0, data/shadow/tip_dne_stin/podklady.json), tipy beze změny; v1.20: doplňkové výstupy doplnky-v1.0 – tichý odhad střel na branku (strely_odhad.jsonl, na webu se neukazuje), góly po třetinách, starty brankářů; play-off s historií (playoff-v1.2); tipy beze změny; v1.19: záloha kurzů z OddsPapi (Pinnacle/Betano), když ESPN kurz nedá (kurzy-zaloha-v1); v1.18: + data/shadow/brankari_gsax.json – hodnocení brankářů z vlastního xG (náhrada MoneyPucku v živém CORE, Lukáš 27. 12.); v1.17: checkout -f; v1.16: kurzy na počet gólů z The Odds API (free 500 kreditů/měs., secret ODDS_API_KEY, nejvýš 1× za 3 h, Lukáš 21. 12.); v1.15: tiché sledování tipu proti unavenému týmu (unava); v1.14: zápis i při změně goalieAlt; v1.13: goalieAlt – šance s druhým brankářem u nepotvrzených (Petr 11. 12.); v1.12: mapa střel ukládá, kdo skutečně chytal (shotmap-v1.2); v1.11: play-off s nejistotou síly (playoff-v1.1); v1.10: + data/shadow/playoff.json (šance na play-off, playoff-v1); v1.9: + mapa střel a xG odehraných zápasů (data/shadow/strely, shotmap-v1); v1.8: tipy na střelce se zapíšou i k zápasům, které už tip mají; v1.7: tipy na střelce scorers-v1.1; v1.6: + tipy na střelce (scorers-v1) a po zápase skuteční střelci; v1.5: + data/shadow/standings.json (tabulka z odehraných zápasů, nic jiného se nemění)
 STATE = Path(__file__).resolve().parent / "cache" / "shadow_state.pkl"
 OUT = Path(__file__).resolve().parent.parent / "data" / "shadow"
 MODELS = ("core43se_v2_kandidat", "core43se_v2_5_sestavy")
@@ -561,6 +561,11 @@ def main(argv=None):
         print(f"třetiny / starty brankářů: {write_tretiny_starty(games, xg_games, now)}")
     except Exception as err:          # noqa: BLE001 – nesmí zastavit tipy
         print(f"třetiny / starty brankářů: {type(err).__name__}: {err}")
+    try:                              # v1.21 (stin-tipdne-v1.0): podklady pro stínový Tip dne (Elo, jednička brankářů, časy zápasů)
+        from .stin_tipdne import zapis_podklady
+        print(f"stínový Tip dne – podklady: {zapis_podklady(games, xg_games, now)} týmů")
+    except Exception as err:          # noqa: BLE001 – nesmí zastavit tipy
+        print(f"stínový Tip dne – podklady: {type(err).__name__}: {err}")
     doplnky_odhad(now)
     written = predict_upcoming(now, models, xg_games, last_roster, last_starter,
                                load_json(args.goalies), load_json(args.lineups), load_json(args.rosters), scorer)
