@@ -1368,7 +1368,7 @@ main > .karta.blok:has(.kurz),main > .karta.blok:has(h3),.karta.plan-h,.karta.pl
 /* v9-0.7 (kritik v9, 6. kolo) */
 .v9 main .karta > .rz + .rz::before,.v9 main .karta > .vr + .vr::before,.v9 main .karta > .tl-r + .tl-r::before,.v9 main .karta > .bz + .bz::before,.v9 main .karta > .ra + .ra::before,.v9 main .karta > .ot + .ot::before,.v9 main .karta > .ot::before,.v9 main .karta > .odk + .odk::before{display:none!important}
 .v9 .vr-t .tz.dup,.v9 i.dup{display:none!important}
-.v9 #ucOdhlasit{color:#ff6166;justify-content:center}.v9 #ucOdhlasit .chev{display:none}
+.v9 #ucOdhlasit{justify-content:center}.v9 #ucOdhlasit .chev{display:none}
 /* v9-0.8 (kritik v9, 7. kolo) */
 @media (min-width:720px){.v9 main > .tit + .plan,.v9 main > .tit ~ .plan{margin-top:24px!important}}
 /* v9-1.0 (Lukáš 29. 12. 17:12: „monotónní, působí to na mě špatně“): zpět barevné zóny podle významu sekce (schválené v8-22)
@@ -2691,6 +2691,11 @@ html.v9 body main .st-tab3 thead th{background:none}
 html.v9 body section[data-ik="deb"]{--zc:#9aa3ad;--zi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%239aa3ad' stroke-width='2.2' stroke-linejoin='round'%3E%3Cpath d='M4 5h16v11H9l-5 4z'/%3E%3C/svg%3E")}
 /* /premium-v1.0 */
 /* predplatne-v1.6 (Lukáš 31. 12. 11:41): tlačítka nákupu vidět, bez zapnutého placení klepnutí ukáže jen krátkou šedou hlášku dole (fixní, rozložení se nehne) */
+/* predplatne-v1.7 (kritik 8,5): hláška místo podtextu pod klepnutým tlačítkem (stejná výška, nic se nehne); Odhlásit šedé vedlejší; Zpět ve shrnutí na střed */
+html.v9 .pl-brzy-t{color:var(--s)!important;font-size:13px!important;font-weight:400!important}
+html.v9 main button.btn-s.uc-odh{display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;color:var(--t)!important;font-size:16px!important}
+html.v9 .uc-sheet .btn-s{display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;text-align:center;color:var(--t)}
+/* záložní hláška dole, jen když tlačítko nemá podtext */
 .pl-brzy{position:fixed;left:50%;bottom:16px;z-index:60;margin:0;padding:8px 16px;transform:translate(-50%,8px);border-radius:8px;background:var(--k2);border:1px solid var(--ln);color:var(--s);font-size:13px;line-height:18px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s,transform .15s}
 .pl-brzy.on{opacity:1;transform:translate(-50%,0)}
 /* /predplatne-v1.6 */

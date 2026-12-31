@@ -116,14 +116,27 @@
     document.querySelectorAll('main a').forEach(function (a) { if (/^\s*Založit\s+účet\s+zdarma\s*$/.test(a.textContent)) { a.textContent = 'Zůstat zdarma'; a.setAttribute('href', location.origin + S); } });
     document.querySelectorAll('.tg-kroky .kr:first-child').forEach(function (k) { k.style.display = 'none'; });
   }
+  // predplatne-v1.7 (kritik): „Platby spouštíme brzy“ na 2,6 s místo podtextu pod klepnutým tlačítkem (výška podtextu se drží – nic se nehne); bez podtextu záložní hláška dole
+  window.BANGER_brzy = function (b) {
+    var t = null, row = b && b.closest && b.closest('.uc-plan');
+    if (row) t = row.querySelector('.uc-pt small');
+    if (!t && b && b.classList && b.classList.contains('v10-konec')) t = b.querySelector('span');
+    for (var n = b && b.nextElementSibling; !t && n; n = n.nextElementSibling) if (n.matches('p.cena, p.gar, p.pozn') && n.getClientRects().length) t = n;
+    if (!t) { var ak = b && b.closest && b.closest('.akce, .nab, .gar-k'); t = ak && ak.querySelector('p.cena, p.gar, p.pozn'); }
+    if (!t || t.children.length) {
+      var f = document.getElementById('plBrzy');
+      if (!f) { f = document.createElement('p'); f.id = 'plBrzy'; f.className = 'pl-brzy'; f.setAttribute('role', 'status'); document.body.appendChild(f); }
+      f.textContent = 'Platby spouštíme brzy'; f.classList.add('on'); clearTimeout(f._t); f._t = setTimeout(function () { f.classList.remove('on'); }, 2600); return;
+    }
+    if (t._brzy == null) { t._brzy = t.textContent; t.style.minHeight = t.getBoundingClientRect().height + 'px'; t.setAttribute('role', 'status'); }
+    t.textContent = 'Platby spouštíme brzy'; t.classList.add('pl-brzy-t'); clearTimeout(t._brzyT);
+    t._brzyT = setTimeout(function () { t.textContent = t._brzy; t._brzy = null; t.classList.remove('pl-brzy-t'); t.style.minHeight = ''; }, 2600);
+  };
   // predplatne-v1.6: přihlášený bez zapnutého placení – klepnutí na nákup (…?koupit=) nikam nevede, jen krátká šedá hláška dole; v Účtu to řeší ucet.js
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a[href*="koupit="]');
     if (!a || PL || /ucet\.html$/.test(location.pathname) || !(H.classList.contains('ja-prem') || H.classList.contains('ja-konec'))) return;
-    e.preventDefault();
-    var t = document.getElementById('plBrzy');
-    if (!t) { t = document.createElement('p'); t.id = 'plBrzy'; t.className = 'pl-brzy'; t.setAttribute('role', 'status'); document.body.appendChild(t); }
-    t.textContent = 'Platby spouštíme brzy'; t.classList.add('on'); clearTimeout(t._t); t._t = setTimeout(function () { t.classList.remove('on'); }, 2600);
+    e.preventDefault(); window.BANGER_brzy(a);
   });
   // v8-28.2 (kritik 2. kolo): po registraci nebo přihlášení v Účtu se menu přepne hned, bez nového načtení
   addEventListener('banger:ja', function () { try { var c = JSON.parse(sessionStorage.getItem(K) || 'null'); if (c) { nastav(c.p, c.z); DO = c.d || ''; PL = !!c.pl; if (c.p) uklid(); } } catch (e) { } });

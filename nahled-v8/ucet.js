@@ -47,7 +47,7 @@
     $('#ucKonec').hidden = !konec;
     var kb = document.querySelector('#ucKonec .btn-z');
     if (kb) { kb.hidden = false; var kc0 = document.querySelector('#ucKonec .cena'); if (kc0) kc0.textContent = 'Zrušíš kdykoli jedním klepnutím.'; }   // predplatne-v1.6 (Lukáš 31. 12. 11:41): tlačítko k nákupu vidět vždy, bez placení klepnutí ukáže jen „Platby spouštíme brzy“
-    if (kb && !kb.dataset.ok) { kb.dataset.ok = 1; kb.addEventListener('click', function (e) { var p = st.produkty.find(function (x) { return x.product === 'premium_month'; }); if (p) { e.preventDefault(); otevriNakup(p); } }); }
+    if (kb && !kb.dataset.ok) { kb.dataset.ok = 1; kb.addEventListener('click', function (e) { var p = st.produkty.find(function (x) { return x.product === 'premium_month'; }); if (p) { e.preventDefault(); otevriNakup(p, false, kb); } }); }
     if (konec) $('#ucPod').textContent = 'Teď vidíš jen Tip dne.';
     var ucPP = $('#ucPremP');   // ucet-v2.3 (příčina chyby: textContent u #ucPrem smazal vnořený #ucPremP a zbytek funkce spadl – v Účtu chybělo Připojit Telegram)
     $('#ucPrem').textContent = ja.premium ? (ja.zaplaceno ? 'aktivní do ' : 'zkouška do ') + datum(ja.premium_until) : 'zdarma (jen Tip dne)';
@@ -65,7 +65,7 @@
       var b = document.createElement('b'); b.textContent = p.title; t.appendChild(b);
       var sm = document.createElement('small'); sm.textContent = (p.price_czk > 0 ? kc(p.price_czk) : 'cenu doplníme') + (p.monthly ? ' měsíčně' : '') + (p.zakladatel ? ' · navždy pro prvních 200' : ''); t.appendChild(sm);
       var k = document.createElement('button'); k.type = 'button'; k.className = p.plan === 'vip' ? 'btn-s' : 'btn-z mal'; k.textContent = 'Koupit';
-      k.addEventListener('click', function () { otevriNakup(p); });
+      k.addEventListener('click', function () { otevriNakup(p, false, k); });
       r.appendChild(t); r.appendChild(p.price_czk > 0 ? k : el('small', 'uc-brzy', ''));
       box.appendChild(r);   // predplatne-v1.6: řádky Koupit vždy (v1.3 je bez placení schovala); příčina v1.3: box.appendChild byl omylem v komentáři
     });
@@ -85,13 +85,9 @@
   }
 
   // predplatne-v1.6: bez zapnutého placení klepnutí na Koupit nic neotevře, jen krátká šedá hláška dole (rozložení se nehne)
-  function brzy() {
-    var t = document.getElementById('plBrzy');
-    if (!t) { t = document.createElement('p'); t.id = 'plBrzy'; t.className = 'pl-brzy'; t.setAttribute('role', 'status'); document.body.appendChild(t); }
-    t.textContent = 'Platby spouštíme brzy'; t.classList.add('on'); clearTimeout(t._t); t._t = setTimeout(function () { t.classList.remove('on'); }, 2600);
-  }
-  function otevriNakup(p, zUrl) {
-    if (!st.platby && !zUrl) { brzy(); return; }   // ?koupit= smí shrnutí otevřít, Zaplatit pak nic neodešle
+  function brzy(b) { if (window.BANGER_brzy) window.BANGER_brzy(b); }   // predplatne-v1.7: hláška pod klepnutým tlačítkem (plocha2.js)
+  function otevriNakup(p, zUrl, b) {
+    if (!st.platby && !zUrl) { brzy(b); return; }   // ?koupit= smí shrnutí otevřít, Zaplatit pak nic neodešle
     st.nakup = p;
     $('#ucNNazev').textContent = p.title;
     $('#ucNCena').textContent = kc(p.price_czk) + (p.monthly ? ' měsíčně' : '');
@@ -141,7 +137,7 @@
     $('#ucNZpet').addEventListener('click', function () { $('#ucNakup').hidden = true; });
     $('#ucNPlatit').addEventListener('click', function () {
       if (!st.nakup || !$('#ucNSouhlas').checked) return;
-      if (!st.platby) { brzy(); return; }   // predplatne-v1.6: bez zapnutého placení žádný požadavek na pay.php (server payments_off je pojistka)
+      if (!st.platby) { brzy($('#ucNPlatit')); return; }   // predplatne-v1.6: bez zapnutého placení žádný požadavek na pay.php (server payments_off je pojistka)
       $('#ucNPlatit').disabled = true;
       api('pay.php', { product: st.nakup.product, digital_now: true, odkud: 'web', zpet: cilZapas || undefined }).then(function (r) {
         if (r.ok && r.gw_url) { location.href = r.gw_url; return; }
