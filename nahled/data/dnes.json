@@ -1,14 +1,14 @@
 {
  "model": "CORE 4.3 SE v2.5",
- "vytvoreno": "2026-12-31T00:42:58Z",
- "tipDne": 2026020646,
+ "vytvoreno": "2026-12-31T00:53:58Z",
+ "tipDne": 2026020641,
  "tipyZamcene": false,
- "tipuDnes": 3,
+ "tipuDnes": 2,
  "tipDneDruh": "model",
- "tipDneTym": "STL",
- "tipDneOd": 2.14,
- "tipDneKurz": 2.4,
- "aktualizace": "2026-12-31T00:07:33Z",
+ "tipDneTym": "LAK",
+ "tipDneOd": 1.55,
+ "tipDneKurz": 1.645,
+ "aktualizace": "2026-12-31T00:53:12Z",
  "zapasy": [
   {
    "gameId": 2026020637,
@@ -320,7 +320,7 @@
    "start": "2026-12-31T02:30:00Z",
    "home": "VAN",
    "away": "SEA",
-   "predictedAt": "2026-12-31T00:07:33+00:00",
+   "predictedAt": "2026-12-31T00:53:12+00:00",
    "version": "shadow-v1.19",
    "tip": null,
    "sha": "aa9dc284e01ba4b4",
@@ -427,13 +427,13 @@
    "start": "2026-12-31T03:00:00Z",
    "home": "LAK",
    "away": "TOR",
-   "predictedAt": "2026-12-31T00:07:33+00:00",
+   "predictedAt": "2026-12-31T00:53:12+00:00",
    "version": "shadow-v1.19",
-   "tip": null,
-   "sha": "6c73e9173b39d3de",
+   "tip": "home",
+   "sha": "74e758dd3474e0a8",
    "homeShort": "Los Angeles",
    "awayShort": "Toronto",
-   "pHome": 0.6367,
+   "pHome": 0.6481,
    "marketPHome": 0.583,
    "decHome": 1.645,
    "decAway": 2.3,
@@ -457,9 +457,9 @@
    "kdy": "v noci na čtvrtek 4:00",
    "fav": "LAK",
    "favShort": "Los Angeles",
-   "favP": 0.6367,
-   "vyplatiOd": 1.58,
-   "edge": null,
+   "favP": 0.6481,
+   "vyplatiOd": 1.55,
+   "edge": 0.0662,
    "cesi": [],
    "brankari": {
     "LAK": {
@@ -468,8 +468,8 @@
      "cech": null
     },
     "TOR": {
-     "jmeno": "Anthony Stolarz",
-     "stav": "posledni zapas",
+     "jmeno": "Sergei Bobrovsky",
+     "stav": "confirmed",
      "cech": null
     }
    },
@@ -510,17 +510,10 @@
      }
     }
    },
-   "gkAlt": {
-    "TOR": [
-     "Bobrovsky",
-     0.3519
-    ]
-   },
-   "gkNepotvrzen": [
-    "TOR"
-   ],
-   "verdikt": null,
-   "rozborZamceny": true,
+   "gkAlt": {},
+   "gkNepotvrzen": [],
+   "verdikt": "Vsadit na Los Angeles, ale jen při kurzu 1,55 a vyšším.",
+   "rozborZamceny": false,
    "tipDrive": null
   },
   {
@@ -529,13 +522,13 @@
    "start": "2026-12-31T19:00:00Z",
    "home": "CBJ",
    "away": "WSH",
-   "predictedAt": "2026-12-31T00:07:33+00:00",
+   "predictedAt": "2026-12-31T00:53:12+00:00",
    "version": "shadow-v1.19",
    "tip": null,
-   "sha": "1647d56f4f482f06",
+   "sha": "32bb567fe0009755",
    "homeShort": "Columbus",
    "awayShort": "Washington",
-   "pHome": 0.4381,
+   "pHome": 0.4313,
    "marketPHome": 0.4826,
    "decHome": 1.98,
    "decAway": 1.847,
@@ -559,8 +552,8 @@
    "kdy": "dnes 20:00",
    "fav": "WSH",
    "favShort": "Washington",
-   "favP": 0.5619,
-   "vyplatiOd": 1.78,
+   "favP": 0.5687,
+   "vyplatiOd": 1.76,
    "edge": null,
    "cesi": [],
    "brankari": {
@@ -575,7 +568,7 @@
      "cech": null
     }
    },
-   "tipZamceny": false,
+   "tipZamceny": true,
    "kurzyCZ": {
     "betano.cz": {
      "kdy": "2026-12-30T2321Z",
@@ -598,11 +591,11 @@
    "gkAlt": {
     "CBJ": [
      "Talbot",
-     0.4278
+     0.4211
     ],
     "WSH": [
      "Lindgren",
-     0.5479
+     0.5548
     ]
    },
    "gkNepotvrzen": [
@@ -619,7 +612,7 @@
    "start": "2026-12-31T19:00:00Z",
    "home": "DET",
    "away": "CAR",
-   "predictedAt": "2026-12-31T00:07:33+00:00",
+   "predictedAt": "2026-12-31T00:53:12+00:00",
    "version": "shadow-v1.19",
    "tip": null,
    "sha": "5a161ed18fc7bcf5",
@@ -726,7 +719,7 @@
    "start": "2026-12-31T19:00:00Z",
    "home": "OTT",
    "away": "PIT",
-   "predictedAt": "2026-12-31T00:07:33+00:00",
+   "predictedAt": "2026-12-31T00:53:12+00:00",
    "version": "shadow-v1.19",
    "tip": null,
    "sha": "2ff988f62d275dd8",
@@ -833,7 +826,7 @@
    "start": "2026-12-31T19:00:00Z",
    "home": "TBL",
    "away": "MTL",
-   "predictedAt": "2026-12-31T00:07:33+00:00",
+   "predictedAt": "2026-12-31T00:53:12+00:00",
    "version": "shadow-v1.19",
    "tip": null,
    "sha": "81da607092a38e4d",
@@ -946,9 +939,9 @@
    "start": "2026-12-31T20:00:00Z",
    "home": "VGK",
    "away": "STL",
-   "predictedAt": "2026-12-31T00:07:33+00:00",
+   "predictedAt": "2026-12-31T00:53:12+00:00",
    "version": "shadow-v1.19",
-   "tip": "away",
+   "tip": null,
    "sha": "41862d896f7838d9",
    "homeShort": "Vegas",
    "awayShort": "St. Louis",
@@ -977,8 +970,8 @@
    "fav": "VGK",
    "favShort": "Vegas",
    "favP": 0.5321,
-   "vyplatiOd": 2.14,
-   "edge": 0.123,
+   "vyplatiOd": 1.88,
+   "edge": null,
    "cesi": [
     {
      "tym": "VGK",
@@ -997,7 +990,7 @@
      "cech": null
     }
    },
-   "tipZamceny": false,
+   "tipZamceny": true,
    "kurzyCZ": {
     "betano.cz": {
      "kdy": "2026-12-30T2321Z",
@@ -1048,8 +1041,8 @@
     "STL",
     "VGK"
    ],
-   "verdikt": "Vsadit na St. Louis, ale jen při kurzu 2,14 a vyšším. Nejlíp až po potvrzení brankáře.",
-   "rozborZamceny": false,
+   "verdikt": null,
+   "rozborZamceny": true,
    "tipDrive": null
   },
   {
@@ -1058,7 +1051,7 @@
    "start": "2026-12-31T23:00:00Z",
    "home": "UTA",
    "away": "COL",
-   "predictedAt": "2026-12-31T00:07:33+00:00",
+   "predictedAt": "2026-12-31T00:53:12+00:00",
    "version": "shadow-v1.19",
    "tip": null,
    "sha": "692af3fe871e1983",
@@ -1171,7 +1164,7 @@
    "start": "2027-01-01T01:00:00Z",
    "home": "CGY",
    "away": "WPG",
-   "predictedAt": "2026-12-31T00:07:33+00:00",
+   "predictedAt": "2026-12-31T00:53:12+00:00",
    "version": "shadow-v1.19",
    "tip": null,
    "sha": "9f0e8741bd6dc60e",
@@ -1283,7 +1276,7 @@
    "start": "2027-01-01T02:00:00Z",
    "home": "DAL",
    "away": "NYR",
-   "predictedAt": "2026-12-31T00:07:33+00:00",
+   "predictedAt": "2026-12-31T00:53:12+00:00",
    "version": "shadow-v1.19",
    "tip": null,
    "sha": "cb6d61ee47e6598f",
