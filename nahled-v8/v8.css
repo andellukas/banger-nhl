@@ -2735,3 +2735,14 @@ html.v9 body main details.ot > .st-vys .st-vy{padding:8px 0}
 html.v9 body main details.rb-d.rb-opak[open] > summary .rb-h{display:none}
 html.v9 body main details.rb-d[data-k=goly][open] > summary .rb-c{visibility:hidden}
 /* /premium-v1.1 */
+/* zv-v1.1 (Lukáš 31. 12., Android 360 px): po klepnutí na rozbalovací řádek bílý rámeček (výchozí focus ring prohlížeče na <summary>/<button>), šipka přes okraj. Kořen: summary/button bez resetu outline + .zv-d plochá (padding 0) a otočená .chev přesahovala. Oprava pro všechny rozbalovací prvky webu. */
+html.v9 summary,html.v9 button,html.v9 [role=tab],html.v9 [role=button]{-webkit-tap-highlight-color:transparent}
+html.v9 summary:focus,html.v9 button:focus,html.v9 [role=tab]:focus,html.v9 [role=button]:focus{outline:none}
+html.v9 summary:focus-visible,html.v9 button:focus-visible,html.v9 [role=tab]:focus-visible,html.v9 [role=button]:focus-visible{outline:2px solid rgba(50,209,122,.5);outline-offset:-2px;border-radius:8px}
+@media (hover:none) and (pointer:coarse){html.v9 summary:focus-visible,html.v9 button:focus-visible,html.v9 [role=tab]:focus-visible,html.v9 [role=button]:focus-visible,html.v9 a:focus-visible{outline:none}}
+html.v9 body main details.zv-d > summary{box-sizing:border-box;min-height:64px;padding:12px 0!important;border:0;background:none;-webkit-appearance:none;appearance:none}
+html.v9 body main details.zv-d > summary .zv-t{min-width:0;flex:1 1 auto}
+html.v9 body main details.zv-d > summary .chev{display:none}
+html.v9 body main details.zv-d > summary::after{content:"";flex:0 0 16px;width:16px;height:16px;margin-left:auto;color:#c9d1d9;background:linear-gradient(currentColor,currentColor) center/16px 2px no-repeat,linear-gradient(currentColor,currentColor) center/2px 16px no-repeat}
+html.v9 body main details.zv-d[open] > summary::after{background:linear-gradient(currentColor,currentColor) center/16px 2px no-repeat}
+/* /zv-v1.1 */
