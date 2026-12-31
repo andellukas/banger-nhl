@@ -1,22 +1,22 @@
 {
  "season": 20262027,
- "version": "shadow-v1.20",
- "updatedAt": "2026-12-31T20:03:13Z",
+ "version": "shadow-v1.21",
+ "updatedAt": "2026-12-31T22:04:58Z",
  "source": "výsledky NHL (api-web.nhle.com), spočítáno BANGERem",
  "teams": [
   {
    "team": "CAR",
-   "gp": 39,
-   "w": 30,
+   "gp": 40,
+   "w": 31,
    "l": 6,
    "otl": 3,
-   "pts": 63,
-   "rw": 26,
-   "row": 30,
-   "gf": 164,
-   "ga": 84,
-   "form": "VVVVPVPVVV",
-   "ptsPct": 0.808
+   "pts": 65,
+   "rw": 27,
+   "row": 31,
+   "gf": 169,
+   "ga": 87,
+   "form": "VVVPVPVVVV",
+   "ptsPct": 0.812
   },
   {
    "team": "EDM",
@@ -47,6 +47,20 @@
    "ptsPct": 0.695
   },
   {
+   "team": "OTT",
+   "gp": 41,
+   "w": 25,
+   "l": 11,
+   "otl": 5,
+   "pts": 55,
+   "rw": 22,
+   "row": 23,
+   "gf": 132,
+   "ga": 111,
+   "form": "VVVPPPVPVV",
+   "ptsPct": 0.671
+  },
+  {
    "team": "NJD",
    "gp": 41,
    "w": 27,
@@ -59,20 +73,6 @@
    "ga": 120,
    "form": "VVPVVPPPPP",
    "ptsPct": 0.659
-  },
-  {
-   "team": "OTT",
-   "gp": 40,
-   "w": 24,
-   "l": 11,
-   "otl": 5,
-   "pts": 53,
-   "rw": 21,
-   "row": 22,
-   "gf": 126,
-   "ga": 108,
-   "form": "VVVVPPPVPV",
-   "ptsPct": 0.662
   },
   {
    "team": "FLA",
@@ -132,17 +132,17 @@
   },
   {
    "team": "MTL",
-   "gp": 41,
-   "w": 20,
+   "gp": 42,
+   "w": 21,
    "l": 13,
    "otl": 8,
-   "pts": 48,
-   "rw": 12,
-   "row": 18,
-   "gf": 118,
-   "ga": 123,
-   "form": "PPVVPVPVVP",
-   "ptsPct": 0.585
+   "pts": 50,
+   "rw": 13,
+   "row": 19,
+   "gf": 122,
+   "ga": 124,
+   "form": "PVVPVPVVPV",
+   "ptsPct": 0.595
   },
   {
    "team": "DAL",
@@ -173,18 +173,18 @@
    "ptsPct": 0.573
   },
   {
-   "team": "TBL",
-   "gp": 40,
-   "w": 20,
-   "l": 14,
-   "otl": 6,
+   "team": "WSH",
+   "gp": 38,
+   "w": 23,
+   "l": 15,
+   "otl": 0,
    "pts": 46,
-   "rw": 17,
-   "row": 20,
-   "gf": 122,
-   "ga": 121,
-   "form": "PVPVVPPPPP",
-   "ptsPct": 0.575
+   "rw": 21,
+   "row": 23,
+   "gf": 143,
+   "ga": 123,
+   "form": "VVVPPVVVVV",
+   "ptsPct": 0.605
   },
   {
    "team": "BUF",
@@ -199,6 +199,20 @@
    "ga": 129,
    "form": "PVVVVVVVPP",
    "ptsPct": 0.575
+  },
+  {
+   "team": "TBL",
+   "gp": 41,
+   "w": 20,
+   "l": 15,
+   "otl": 6,
+   "pts": 46,
+   "rw": 17,
+   "row": 20,
+   "gf": 123,
+   "ga": 125,
+   "form": "VPVVPPPPPP",
+   "ptsPct": 0.561
   },
   {
    "team": "STL",
@@ -271,20 +285,6 @@
    "ptsPct": 0.523
   },
   {
-   "team": "WSH",
-   "gp": 37,
-   "w": 22,
-   "l": 15,
-   "otl": 0,
-   "pts": 44,
-   "rw": 20,
-   "row": 22,
-   "gf": 135,
-   "ga": 120,
-   "form": "VVVVPPVVVV",
-   "ptsPct": 0.595
-  },
-  {
    "team": "BOS",
    "gp": 40,
    "w": 21,
@@ -314,17 +314,17 @@
   },
   {
    "team": "CBJ",
-   "gp": 39,
+   "gp": 40,
    "w": 19,
-   "l": 18,
+   "l": 19,
    "otl": 2,
    "pts": 40,
    "rw": 9,
    "row": 15,
-   "gf": 108,
-   "ga": 129,
-   "form": "PPPVVVVPPV",
-   "ptsPct": 0.513
+   "gf": 111,
+   "ga": 137,
+   "form": "PPVVVVPPVP",
+   "ptsPct": 0.5
   },
   {
    "team": "LAK",
@@ -384,31 +384,31 @@
   },
   {
    "team": "DET",
-   "gp": 40,
+   "gp": 41,
    "w": 15,
-   "l": 20,
+   "l": 21,
    "otl": 5,
    "pts": 35,
    "rw": 13,
    "row": 13,
-   "gf": 110,
-   "ga": 122,
-   "form": "PPVVPVVPVP",
-   "ptsPct": 0.438
+   "gf": 113,
+   "ga": 127,
+   "form": "PVVPVVPVPP",
+   "ptsPct": 0.427
   },
   {
    "team": "PIT",
-   "gp": 39,
+   "gp": 40,
    "w": 15,
-   "l": 21,
+   "l": 22,
    "otl": 3,
    "pts": 33,
    "rw": 7,
    "row": 12,
-   "gf": 118,
-   "ga": 141,
-   "form": "VVPVVPVPPP",
-   "ptsPct": 0.423
+   "gf": 121,
+   "ga": 147,
+   "form": "VPVVPVPPPP",
+   "ptsPct": 0.412
   },
   {
    "team": "TOR",
