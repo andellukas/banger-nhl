@@ -1,4 +1,5 @@
-/* zpet-v1.5 (kritik kolo 4): sklo průhlednější (.8, blur 24 px), chování beze změny.
+/* zpet-v2.0 (Lukáš 31. 12. 13:02: „tlačítko musí být inteligentní – nebude vidět, zobrazí se jen když systém vyhodnotí, že je potřeba“): výchozí stav skryté, ukáže se jen na konci stránky, po rychlém posunu nahoru nebo jednou po 20 s čtení; sklo z v1.5.
+   zpet-v1.5 (kritik kolo 4): sklo průhlednější (.8, blur 24 px), chování beze změny.
    zpet-v1.4 (kritik kolo 3): hustší sklo v CSS, rezerva dole na všech podstránkách.
    zpet-v1.3 (kritik 7/10: v klidu ležel přes text, např. „Chance“ v Kde vsadit, „Jak s tím pracovat?“ v Častých otázkách): kruh přesně 44 px, 12 px od levého okraje; při posunu dolů schované, při posunu nahoru vidět; po zastavení (1 s) zůstane vidět jen tam, kde pod ním není text, ikona ani odkaz (mřížka elementsFromPoint + textové uzly + ::before/::after), jinak se plynule schová a vrátí při dalším posunu nahoru; na konci stránky (rezerva 72 px) vidět vždy.
    zpet-v1.2 (kritik kolo 2: nad textem se nikdy neschovává; ukáže se po posunu nahoru od 8 px, schová po posunu dolů o víc než 48 px; v klidu 2 s ztlumení na 60 %). zpet-v1.1 (kritik 6/10: v klidu se ztlumí na .4, nad textem nebo ikonou se v klidu schová, left 8 px, šipka SVG 18 px). zpet-v1.0 (Lukáš 31. 12. 2026 10:01): na mobilu nepatrné plovoucí tlačítko Zpět – vrací vždy o jeden krok tam, odkud jsem přišel.
@@ -57,12 +58,11 @@
   if (HLAVNI[S]) return;
 
   var b = document.createElement('button');
-  b.type = 'button'; b.className = 'zpet-f'; b.setAttribute('aria-label', 'Zpět'); b.title = 'Zpět';
+  b.type = 'button'; b.className = 'zpet-f uhne'; b.tabIndex = -1; b.setAttribute('aria-label', 'Zpět'); b.title = 'Zpět';
   b.innerHTML = '<svg viewBox="0 0 18 18" aria-hidden="true" focusable="false"><path d="M11.5 3.5 6 9l5.5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   b.addEventListener('click', zpet);
-  function vloz() { document.body.appendChild(b); H.classList.add('zpet-on'); pohyb(); stav(); }
 
-  var horniVidet = false, schovat = false, posl = scrollY, ceka = false, smerNahoru = false, kotva = scrollY;
+  var horniVidet = false, posl = scrollY, ceka = false, start = Date.now(), nabidnuto = false;
   if (horni && 'IntersectionObserver' in W) {
     horniVidet = true;
     new IntersectionObserver(function (z) { horniVidet = z[0].isIntersecting; stav(); }).observe(horni.closest('nav') || horni);
@@ -80,6 +80,18 @@
   var KLIK = 'a,button,input,select,textarea,summary,label,[role=button],[role=tab],[role=link],[onclick],[tabindex]:not([tabindex="-1"])';
   function pres(q, r) { return q.width > 0 && q.height > 0 && q.left < r.right && q.right > r.left && q.top < r.bottom && q.bottom > r.top; }
   function pruhledna(c) { return !c || c === 'transparent' || /rgba\([^)]*,\s*0(\.0+)?\)$/.test(c); }
+  function hrana(e, q, r) {   // vede přes plochu tlačítka okraj (rámeček nebo hrana pozadí) většího prvku?
+    var cs = getComputedStyle(e), bg = !pruhledna(cs.backgroundColor) || cs.backgroundImage !== 'none';
+    var st = [['Top', q.top, 1], ['Bottom', q.bottom, 1], ['Left', q.left, 0], ['Right', q.right, 0]];
+    for (var i = 0; i < 4; i++) {
+      var ram = parseFloat(cs['border' + st[i][0] + 'Width']) > 0 && !pruhledna(cs['border' + st[i][0] + 'Color']) && cs['border' + st[i][0] + 'Style'] !== 'none';
+      if (!ram && !bg) continue;
+      if (!st[i][2] && q.height > 120) continue;   // svislý okraj vysoké karty pod sklem nevadí (jako v iOS), vadí vodorovná čára a text
+      var v = st[i][1];
+      if (st[i][2] ? (v > r.top && v < r.bottom && q.left < r.right && q.right > r.left) : (v > r.left && v < r.right && q.top < r.bottom && q.bottom > r.top)) return true;
+    }
+    return false;
+  }
   function podNim() {
     var r0 = b.getBoundingClientRect(); if (!r0.width) return false;
     var r = { left: r0.left - 4, right: r0.right + 4, top: r0.top - 4, bottom: r0.bottom + 4 }, vid = [], i, j, k;
@@ -98,6 +110,7 @@
         var g = document.createRange(); g.selectNodeContents(n); var rr = g.getClientRects();
         for (j = 0; j < rr.length; j++) if (pres(rr[j], r)) return true;
       }
+      if (hrana(e, q, r)) return true;   // v2.0: přes tlačítko nevede okraj karty ani čára
       var maly = q.width <= 160 && q.height <= 160;
       if (maly) {
         var cs = getComputedStyle(e);
@@ -107,30 +120,59 @@
     }
     return false;
   }
-  var klidT = 0, vKlidu = false, uhnout = false;
-  function pohyb() { vKlidu = false; uhnout = false; clearTimeout(klidT); klidT = setTimeout(function () { vKlidu = true; stav(true); }, 1000); }
-  function stav(test) {
-    var konec = innerHeight + scrollY >= document.documentElement.scrollHeight - 4;
-    var skryt = innerWidth >= 720 || horniVidet || (schovat && !konec);
-    if (!skryt && prekryva()) skryt = true;
-    if (!skryt && vKlidu && !konec && (test ? (uhnout = podNim()) : uhnout)) skryt = true;   // v klidu nad textem: plynule pryč
-    else if (konec) uhnout = false;
-    b.classList.toggle('pryc', skryt && !uhnout);
-    b.classList.toggle('uhne', skryt && uhnout);
-    b.classList.toggle('klid', vKlidu && !skryt);
-    b.tabIndex = skryt ? -1 : 0;
+  /* zpet-v2.0: výchozí stav SKRYTÉ. Ukáže se jen na signál „chci zpátky“:
+     1) konec stránky (dočetl) – vidět, dokud je u konce (rezerva 72 px, nic pod ním);
+     2) rychlý posun nahoru ≥ 120 px během 0,6 s;
+     3) horní ‹ Zápasy už není vidět, na stránce je déle než 20 s a právě se zastavil – nabídne se jednou;
+     u 2) a 3) jen když pod ním není text, ikona ani odkaz; po 3 s bez interakce se plynule schová.
+     Nikdy: první obrazovka, vidět horní ‹ Zápasy, posun dolů, nad zeleným tlačítkem/polem (a hlavní záložky, počítač, aplikace – výše). */
+  var ukaz = false, ukazT = 0, klidT = 0, stopa = [];
+  function konec() { return innerHeight + scrollY >= document.documentElement.scrollHeight - 4; }
+  function prvni() { return scrollY < innerHeight * 0.5; }
+  function zakazano() { return innerWidth >= 720 || horniVidet || prvni() || prekryva(); }
+  function nastav(v) {
+    b.classList.toggle('uhne', !v); b.classList.remove('pryc'); b.classList.toggle('klid', false);
+    b.tabIndex = v ? 0 : -1; b.setAttribute('aria-hidden', v ? 'false' : 'true');
   }
+  function stav() {
+    var v;
+    if (zakazano()) { ukaz = false; v = false; }
+    else if (konec()) v = true;
+    else v = ukaz;
+    nastav(v);
+  }
+  function nabidni() {   // ukázat na 3 s, jen když pod ním nic není
+    if (zakazano() || konec()) { stav(); return; }
+    nastav(true);   // změřit na místě (neviditelné kvůli opacity přechodu nevadí – měří se poloha)
+    if (podNim()) { ukaz = false; stav(); return; }
+    ukaz = true; stav(); casovac();
+  }
+  function casovac() { clearTimeout(ukazT); ukazT = setTimeout(function () { ukaz = false; stav(); }, 3000); }
+  var chce = false, zastT = 0;
   addEventListener('scroll', function () {
-    var y = scrollY, d = y - posl;
-    if (d < 0) { if (!smerNahoru) { smerNahoru = true; kotva = posl; } if (kotva - y >= 8) schovat = false; }   // nahoru: ukázat už od 8 px
-    else if (d > 0) { if (smerNahoru) { smerNahoru = false; kotva = posl; } if ((y - kotva > 48 && y > 80) || b.classList.contains('uhne') || b.classList.contains('pryc')) schovat = true; }   // dolů: schovat po 48 px, a co je schované (i uhnuté nad textem), zůstane schované   // dolů: schovat až po víc než 48 px
-    posl = y;
-    pohyb();
+    var y = scrollY, t = Date.now(), d = y - posl; posl = y;
+    stopa.push([t, y]); while (stopa.length && t - stopa[0][0] > 600) stopa.shift();
+    if (d > 2 && !konec()) { ukaz = false; chce = false; }    // posun dolů: pryč
+    else if (d < 0) {                                          // rychlý posun nahoru ≥ 120 px / 0,6 s
+      var max = 0; for (var i = 0; i < stopa.length; i++) if (stopa[i][1] > max) max = stopa[i][1];
+      if (max - y >= 120) chce = true;
+      if (ukaz) casovac();
+    }
+    clearTimeout(zastT);
+    zastT = setTimeout(function () {                           // posun doběhl (150 ms): rozhodnout na místě
+      if (chce) { chce = false; stopa = []; nabidni(); }
+      else if (ukaz && !konec() && podNim()) { ukaz = false; stav(); }
+    }, 150);
+    clearTimeout(klidT);
+    klidT = setTimeout(function () {                           // zastavil se (1 s)
+      if (!nabidnuto && !ukaz && Date.now() - start > 20000 && !horniVidet && !prvni() && !konec()) { nabidnuto = true; nabidni(); }
+    }, 1000);
     if (!ceka) { ceka = true; requestAnimationFrame(function () { ceka = false; stav(); }); }
   }, { passive: true });
+  b._pod = podNim;   // pro e2e: leží pod tlačítkem něco?
   addEventListener('resize', stav);
-  addEventListener('touchstart', function () { if (vKlidu && !uhnout) { pohyb(); stav(); } }, { passive: true });   // uhnuté nad textem se dotykem nevrací (až posunem nahoru)
-  b.addEventListener('pointerdown', function () { vKlidu = false; b.classList.remove('klid'); });
-  addEventListener('pageshow', function () { schovat = false; posl = kotva = scrollY; pohyb(); stav(); });
+  b.addEventListener('pointerdown', function () { clearTimeout(ukazT); });
+  addEventListener('pageshow', function () { ukaz = false; posl = scrollY; stopa = []; stav(); });
+  function vloz() { document.body.appendChild(b); H.classList.add('zpet-on'); stav(); }
   if (document.body) vloz(); else document.addEventListener('DOMContentLoaded', vloz);
 })();
