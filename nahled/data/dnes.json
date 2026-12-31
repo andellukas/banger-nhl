@@ -1,6 +1,6 @@
 {
  "model": "CORE 4.3 SE v2.5",
- "vytvoreno": "2026-12-31T02:11:35Z",
+ "vytvoreno": "2026-12-31T02:25:06Z",
  "tipDne": 2026020641,
  "tipyZamcene": false,
  "tipuDnes": 2,
@@ -8,7 +8,7 @@
  "tipDneTym": "LAK",
  "tipDneOd": 1.55,
  "tipDneKurz": 1.645,
- "aktualizace": "2026-12-31T02:09:09Z",
+ "aktualizace": "2026-12-31T02:24:20Z",
  "zapasy": [
   {
    "gameId": 2026020637,
@@ -320,13 +320,13 @@
    "start": "2026-12-31T02:30:00Z",
    "home": "VAN",
    "away": "SEA",
-   "predictedAt": "2026-12-31T01:23:41+00:00",
+   "predictedAt": "2026-12-31T02:24:20+00:00",
    "version": "shadow-v1.19",
    "tip": null,
-   "sha": "a9517393872d58fe",
+   "sha": "b7cdf69fe016e72f",
    "homeShort": "Vancouver",
    "awayShort": "Seattle",
-   "pHome": 0.4824,
+   "pHome": 0.4819,
    "marketPHome": 0.4826,
    "decHome": 1.98,
    "decAway": 1.847,
@@ -350,7 +350,7 @@
    "kdy": "v noci na čtvrtek 3:30",
    "fav": "SEA",
    "favShort": "Seattle",
-   "favP": 0.5176,
+   "favP": 0.5181,
    "vyplatiOd": 1.94,
    "edge": null,
    "cesi": [
@@ -366,8 +366,8 @@
      "cech": null
     },
     "SEA": {
-     "jmeno": "Philipp Grubauer",
-     "stav": "posledni zapas",
+     "jmeno": "Joey Daccord",
+     "stav": "confirmed",
      "cech": null
     }
    },
@@ -408,15 +408,8 @@
      }
     }
    },
-   "gkAlt": {
-    "SEA": [
-     "Daccord",
-     0.5181
-    ]
-   },
-   "gkNepotvrzen": [
-    "SEA"
-   ],
+   "gkAlt": {},
+   "gkNepotvrzen": [],
    "verdikt": null,
    "rozborZamceny": true,
    "tipDrive": null
