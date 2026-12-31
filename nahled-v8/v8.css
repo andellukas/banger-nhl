@@ -2494,3 +2494,22 @@ html.v9 body main .jtf-vy p.jtf-vk{margin:8px 0 0;padding-top:8px;border-top:1px
 @media (max-width:719px) and (min-height:832px){html.v9 body main .vipz .vipz-chat{margin-top:41px!important}html.v9 body main .vipz .hk-p{margin-top:41px!important}html.v9 body main .vipz .akce{margin-top:45px!important}html.v9 body main .vipz .vipz-2,html.v9 body main .vipz .vipz-3{display:flex!important}html.klub-zk body main .klub-dl .dl-x{display:flex!important}html.klub-zk.klub-zk body main section.karta.v10-klub.v10-klub{margin-top:18px!important;padding-top:20px!important;padding-bottom:20px!important}html.klub-zk body main .klub-dl{margin-top:27px!important}html.klub-zk body main .klub-dl .dl{padding-top:14px;padding-bottom:14px}html.klub-conn body main .klub-dl .dl-x{display:flex!important}html.klub-conn.klub-conn body main section.karta.v10-klub.v10-klub{margin-top:21px!important;padding-top:23px!important;padding-bottom:23px!important}html.klub-conn body main .klub-dl{margin-top:29px!important}html.klub-conn body main .klub-dl .dl{padding-top:17px;padding-bottom:17px}}
 @media (max-width:719px) and (min-height:840px){html.v9 body main .vipz .vipz-chat{margin-top:44px!important}html.v9 body main .vipz .hk-p{margin-top:44px!important}html.v9 body main .vipz .akce{margin-top:47px!important}html.v9 body main .vipz .vipz-2,html.v9 body main .vipz .vipz-3{display:flex!important}html.klub-zk body main .klub-dl .dl-x{display:flex!important}html.klub-zk.klub-zk body main section.karta.v10-klub.v10-klub{margin-top:19px!important;padding-top:21px!important;padding-bottom:21px!important}html.klub-zk body main .klub-dl{margin-top:26px!important}html.klub-zk body main .klub-dl .dl{padding-top:15px;padding-bottom:15px}html.klub-conn body main .klub-dl .dl-x{display:flex!important}html.klub-conn.klub-conn body main section.karta.v10-klub.v10-klub{margin-top:22px!important;padding-top:24px!important;padding-bottom:24px!important}html.klub-conn body main .klub-dl{margin-top:28px!important}html.klub-conn body main .klub-dl .dl{padding-top:18px;padding-bottom:18px}}
 /* /klub-novacek-v1.2 stupně */
+/* predplatne-v1.0 (Lukáš 31. 12. 10:00): seznam obsahu předplatného – jeden zdroj PREDPLATNE v postav.py (úvod, Ceník).
+   Řádek jako nastavení v Apple / FotMob: ikona v šedém čtverci (zelený tah), nadpis 16, přínos 13, šipka; celý řádek je odkaz na ukázku. */
+html.v9 body main .pp-l.pp-l{display:block;padding:0 16px!important;border-radius:var(--r,16px)!important;overflow:hidden}
+html.v9 body main .pp-l a.pp-r{display:grid;grid-template-columns:40px minmax(0,1fr) 8px;align-items:center;column-gap:12px;min-height:64px;padding:12px 0;box-sizing:border-box;color:var(--t);text-decoration:none;border-top:1px solid var(--ln)}
+html.v9 body main .pp-l a.pp-r:first-child{border-top:0}
+html.v9 body main .pp-l .pp-i{display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:12px;background:rgba(255,255,255,.06);color:#32d17a}
+html.v9 body main .pp-l .pp-i svg{display:block}
+html.v9 body main .pp-l .pp-t{display:flex;flex-direction:column;min-width:0}
+html.v9 body main .pp-l .pp-t b{font-size:16px!important;line-height:20px;font-weight:600;color:var(--t);text-wrap:balance}
+html.v9 body main .pp-l .pp-t small{margin-top:4px;font-size:13px!important;line-height:18px;font-weight:400;color:var(--s);text-wrap:pretty}
+html.v9 body main .pp-l .chev{justify-self:end;opacity:.6}
+html.v9 body main .pp-l + .karta.nab{margin-top:8px}
+html.v9 body main .pp-l a.pp-r:active{opacity:.7}
+@media (hover:hover){html.v9 body main .pp-l a.pp-r:hover .pp-t b{color:#32d17a}}
+/* v Ceníku uvnitř karty Premium: bez vlastního pozadí karty, řádky od okraje karty */
+html.v9 body main .plan .pp-l.pp-plan{background:none!important;box-shadow:none!important;border:0!important;padding:0!important;margin:16px 0 0;border-radius:0!important}
+html.v9 body main .plan .pp-l.pp-plan a.pp-r:first-child{border-top:1px solid var(--ln)}
+@media (min-width:720px){html.v9 body main #co-dostanes .pp-l{display:grid;grid-template-columns:1fr 1fr;column-gap:24px}html.v9 body main #co-dostanes .pp-l a.pp-r:nth-child(2){border-top:0}}
+/* /predplatne-v1.0 */

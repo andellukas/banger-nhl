@@ -20,6 +20,7 @@
     else if (a.target === '_blank') a.removeAttribute('target');
   }, true);
 })();
+// predplatne-v1.0: řádky seznamu předplatného (.pp-r) nejsou odkaz na Tip dne – v Ceníku se tlačítko nemění na „Celý rozbor tipu“.
 // v8-25.0 (Lukáš 27. 12. 20:04): kdo má předplatné nebo zkušební 3 večery, nevidí na webu „Vyzkoušet zdarma“ ani nabídky na 249 Kč.
 // Stav účtu z api/me.php (na 10 min v sessionStorage, ať se stránka neprokresluje); prodejní bloky se schovají, první obrazovka se přepočítá.
 (function () {
@@ -62,13 +63,13 @@
         if (sz && nh && /zdarma/i.test(nh.textContent)) { sz.style.display = 'none'; return; }
         if (PL) { a.textContent = 'Předplatit za 249 Kč měsíčně'; a.setAttribute('href', location.origin + S + 'ucet.html?koupit=premium_month'); }
         else {   // v8-29.0 (kritik 3. kolo): placení ještě nejede – žádná slepá ulička, zkoušející dostane to, co už má
-          var zt = hero && hero.querySelector('a[href*="zapas"]');
+          var zt = hero && hero.querySelector('a[href*="zapas"]:not(.pp-r)');
           if (!hero) { if (sz) sz.style.display = 'none'; else if (akce) akce.style.display = 'none'; return; }   // kritik 4. kolo: prodejní blok zkoušejícímu nic nedá
           if (zt) { a.textContent = 'Celý rozbor tipu'; a.setAttribute('href', zt.getAttribute('href').split('#')[0] + '#debata'); }
           else { a.textContent = 'Ukázat dnešní tipy'; a.className = 'btn-s'; a.setAttribute('href', location.origin + S); }
         }
         var bl = a.closest('.akce, .nab, .gar-k') || a.parentNode;
-        var prv = true, zt0 = hero && hero.querySelector('a[href*="zapas"]');
+        var prv = true, zt0 = hero && hero.querySelector('a[href*="zapas"]:not(.pp-r)');
         bl.querySelectorAll('.cena, .gar, .cen-o').forEach(function (x) { var y = x.closest('.cena, .gar') || x; if (prv && DO && y.matches('.cena, .gar')) { y.textContent = zt0 ? 'Do ' + DO + ' máš odemčené všechno.' : 'Zkušební dny do ' + DO + '. Pak 249 Kč měsíčně, nic se samo nezaplatí.'; prv = false; } else y.style.display = 'none'; });
         if (zt0 && DO && !document.querySelector('.v10-tgk')) { var hk = bl.closest('.karta'); if (hk) { var nv = document.createElement('nav'); nv.className = 'karta v10-tgk'; var tgl = document.createElement('a'); tgl.className = 'odk'; tgl.href = location.origin + S + 'ucet.html#telegram'; tgl.textContent = 'Propojit Telegram'; var tch = document.createElement('span'); tch.className = 'chev'; tgl.appendChild(tch); nv.appendChild(tgl); hk.insertAdjacentElement('afterend', nv); } }   // v10-0.37 (kritik 10. kolo): Telegram pod hlavní kartou, v kartě jen jedna výzva
         return;
