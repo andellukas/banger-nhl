@@ -123,6 +123,7 @@
     var tl = el('p', 'sd-tl1'); tl.appendChild(el('span', '', 'Nejvyšší šance: ')); tl.appendChild(el('b', '', top.h.j)); hl.appendChild(tl);
     var tc = el('b', 'num sd-tc', String(pc(top.h.p))); tc.appendChild(el('small', '', '\u00a0%')); hl.appendChild(tc);
     box.appendChild(hl);
+    if (tl.scrollWidth > tl.clientWidth + 1 && top.h.jk) tl.lastChild.textContent = top.h.jk;   // úzký mobil: jen příjmení, nic useknutého
     var fl = el('div', 'sd-f'); fl.setAttribute('role', 'group'); fl.setAttribute('aria-label', 'Zápas');
     var vyber = null;
     function chip(txt, gid) { var b = el('button', 'sd-c', txt); b.type = 'button'; b.setAttribute('aria-pressed', gid === vyber ? 'true' : 'false');
