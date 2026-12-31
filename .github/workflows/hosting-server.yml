@@ -85,12 +85,16 @@ jobs:
         env: { FTP_HOST: "${{ secrets.FTP_HOST }}", FTP_USER: "${{ secrets.FTP_USER }}", FTP_PASS: "${{ secrets.FTP_PASS }}" }
         run: |
           sudo apt-get install -y -qq lftp >/dev/null
-          lftp -e "set ftp:ssl-force true; set ssl:verify-certificate yes; set net:timeout 30; set net:max-retries 6; set net:reconnect-interval-base 5; set net:reconnect-interval-max 30; set mirror:parallel-transfer-count 4; \
-            \
-            mirror -R --transfer-all server/lib /data/lib; \
-            mkdir -pf /data/tools; put server/tools/hlidac.php -o /data/tools/hlidac.php; \
-            mirror -R --transfer-all --exclude-glob data/ --exclude-glob .htaccess server/public /html; \
-            put config.php -o /data/config.php; bye" -u "$FTP_USER","$FTP_PASS" "$FTP_HOST"
+          # deploy-v0.9 (1. 1. 2027): chyba přenosu = chyba kroku (cmd:fail-exit), celé nahrání až 3× znovu – dřív „mirror: Fatal error“ prošlo jako success a server zůstal napůl nahraný
+          for pokus in 1 2 3; do
+            if lftp -e "set cmd:fail-exit yes; set ftp:ssl-force true; set ssl:verify-certificate yes; set net:timeout 30; set net:max-retries 8; set net:reconnect-interval-base 5; set net:reconnect-interval-max 30; set mirror:parallel-transfer-count 2; \
+              mirror -R --transfer-all server/lib /data/lib; \
+              mkdir -pf /data/tools; put server/tools/hlidac.php -o /data/tools/hlidac.php; \
+              mirror -R --transfer-all --exclude-glob data/ --exclude-glob .htaccess server/public /html; \
+              put config.php -o /data/config.php; bye" -u "$FTP_USER","$FTP_PASS" "$FTP_HOST"; then ok=1; break; fi
+            echo "::warning::Nahrání serveru selhalo (pokus $pokus), zkouším znovu"; ok=0; sleep 20
+          done
+          [ "$ok" = 1 ] || { rm -f config.php; echo "::error::Nahrání serveru selhalo 3×"; exit 1; }
           rm -f config.php
       - name: Databáze – založit a doplnit tabulky (schema.sql nic nemaže)
         env: { DB_PASS: "${{ secrets.DB_PASS }}" }
