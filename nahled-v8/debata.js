@@ -1,4 +1,5 @@
-/* debata-v1.0 (Lukáš 21. 12. 2026): Debata k zápasu a AI průvodce na stránce zápasu.
+/* debata-v2.9 (31. 12.): hlásí stav pro debata-detail.js.
+   debata-v1.0 (Lukáš 21. 12. 2026): Debata k zápasu a AI průvodce na stránce zápasu.
    Bez přihlášení (a na náhledu bez serveru) zůstane jen Verdikt a zamčený řádek – stránka se nijak nemění.
    Předplatné 249 Kč a zkušební 3 dny: celá debata z placené sady dne (api/unlock.php). debata-v1.8: VIP a AI průvodce zrušeny.
    Všechno se vkládá přes textContent (žádné HTML z dat). */
@@ -99,8 +100,10 @@
     k.classList.remove('nab'); k.classList.add('gt-v9');
     try { dispatchEvent(new Event('banger:panel')); } catch (e) { }
   }
+  // debata-detail-v1.0 (31. 12.): stav debaty pro debata-detail.js („Proč takhle“ u robotů)
+  function stav(x) { k.dataset.deb = x; try { document.dispatchEvent(new Event('banger:debata')); } catch (e) { } }
   api('me.php').then(function (ja) {
-    if (!ja.ok || !(ja.premium || ja.vip)) return;
+    if (!ja.ok || !(ja.premium || ja.vip)) { stav('zamek'); return; }
     api('packs.php?date=' + encodeURIComponent(k.dataset.den)).then(function (p) {
       var bal = ((p && p.packs) || []).filter(function (x) { return /^goly-/.test(x.slug); })[0];
       if (!bal) {   // debata-v2.2 (kritik-uživatel): zkoušející nesmí vidět zámek – data na večer ještě nejsou
@@ -115,15 +118,16 @@
         odemkniGoly({});   // debata-v2.7 (kritik 30. 12.): střelce přepnout i když je tip na stránce už odemčený
         k.querySelectorAll('.db-z').forEach(function (z2) { z2.style.setProperty('display', 'none', 'important'); });   // dřív style.display prohrál s !important v CSS
         // debata-v2.8 (kritik celku 4. kolo): zkoušející nesmí vidět méně než návštěvník – verdikt Šéftipéra zůstává
-        return;
+        stav('plna'); return;
       }
       api('unlock.php', { slug: bal.slug }).then(function (u) {
-        if (!u.ok || !u.pack) return;
+        if (!u.ok || !u.pack) { stav('plna'); return; }
         var g = (u.pack.content || []).filter(function (x) { return String(x.gameId) === k.dataset.gid; })[0];
         odemkniDoporuceni(g); odemkniGoly(g);   // debata-v1.6 (Lukáš 27. 12.: stránky po registraci): předplatitel vidí místo zámku rovnou doporučení
         if (g && g.debata && g.debata.length) { cela(g.debata); if (window.bangerDebata) window.bangerDebata(k); }
         else { k.querySelectorAll('.db-z').forEach(function (z2) { z2.style.setProperty('display', 'none', 'important'); }); if (!k.querySelector('.v10-dalsihl')) { var dh = el('p', 'leg v10-dalsihl', 'Další hlasy debaty přidáme, až budou jistí brankáři.'); var dv = k.querySelector('.db-v'); (dv && dv.parentNode || k).appendChild(dh); } }   // debata-v2.4: bez zámku, když debata ještě není   // debata-v1.5: celá debata se taky „napíše“ živě
         // debata-v1.8 (29. 12.): VIP zrušeno – AI průvodce Kouč se zatím nenabízí
+        stav('plna');
       });
     });
   });
