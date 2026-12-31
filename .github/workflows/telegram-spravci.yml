@@ -1,0 +1,58 @@
+name: BANGER Telegram štítky správců
+# telegram-spravci-v1.0 (1. 1. 2027, Lukáš): zjistí správce skupiny BANGER klub a kanálu BANGER VIP
+# a lidským správcům nastaví štítek „Analytik“ (setChatAdministratorCustomTitle).
+# Do Telegramu neposílá žádné zprávy. Token jen ze Secrets, nikdy se nevypisuje.
+# Do logu jde jen user_id, jméno profilu, stav, práva a výsledek ok/description.
+on:
+  workflow_dispatch:
+    inputs:
+      stitek: { description: 'štítek správce (max 16 znaků)', required: false, default: 'Analytik' }
+      nastavit: { description: 'nastavit štítek (ano/ne – ne = jen vypsat)', required: false, default: 'ano' }
+permissions: { contents: read }
+jobs:
+  spravci:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Správci a štítky
+        env:
+          TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          VIP: ${{ secrets.TELEGRAM_VIP_CHAT_ID || '-1005993055231' }}
+          KLUB: ${{ secrets.TELEGRAM_KLUB_CHAT_ID || '-1005855107976' }}
+          STITEK: ${{ inputs.stitek }}
+          NASTAVIT: ${{ inputs.nastavit }}
+        run: |
+          python3 - <<'PY'
+          import json, os, urllib.request, urllib.error
+          t = os.environ.get("TOKEN")
+          if not t: raise SystemExit("Chybí secret TELEGRAM_BOT_TOKEN")
+          stitek = (os.environ.get("STITEK") or "Analytik")[:16]
+          nastavit = (os.environ.get("NASTAVIT") or "ano").lower() in ("ano", "yes", "true", "1")
+          def tg(m, **p):
+              req = urllib.request.Request(f"https://api.telegram.org/bot{t}/{m}", data=json.dumps(p).encode(), headers={"Content-Type": "application/json"})
+              try:
+                  return json.load(urllib.request.urlopen(req, timeout=20))
+              except urllib.error.HTTPError as e:
+                  return json.load(e)
+          me = tg("getMe").get("result", {}); bot_id = me.get("id")
+          print("robot:", me.get("username"), bot_id)
+          for n, c in (("klub", os.environ["KLUB"]), ("kanál VIP", os.environ["VIP"])):
+              ch = tg("getChat", chat_id=c).get("result", {})
+              print(f"\n=== {n}: {ch.get('title')} ({ch.get('type')}) ===")
+              r = tg("getChatAdministrators", chat_id=c)
+              if not r.get("ok"):
+                  print("getChatAdministrators chyba:", r.get("description")); continue
+              for a in r["result"]:
+                  u = a.get("user", {})
+                  jm = " ".join(x for x in (u.get("first_name"), u.get("last_name")) if x)
+                  print(f"- user_id={u.get('id')} jméno='{jm}' bot={u.get('is_bot')} stav={a.get('status')} štítek='{a.get('custom_title') or ''}'"
+                        f" robot_ho_povýšil(can_be_edited)={a.get('can_be_edited')} can_promote_members={a.get('can_promote_members')}")
+                  if u.get("id") == bot_id:
+                      print("  → to je robot; může povyšovat:", a.get("can_promote_members"))
+              if not nastavit: continue
+              for a in r["result"]:
+                  u = a.get("user", {})
+                  if u.get("is_bot"): continue
+                  x = tg("setChatAdministratorCustomTitle", chat_id=c, user_id=u.get("id"), custom_title=stitek)
+                  print(f"  setChatAdministratorCustomTitle user_id={u.get('id')} '{stitek}' → ok={x.get('ok')} {x.get('description', '')}")
+          PY
