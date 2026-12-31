@@ -1,7 +1,7 @@
 {
  "season": 20262027,
  "version": "shadow-v1.19",
- "updatedAt": "2026-12-30T22:05:43Z",
+ "updatedAt": "2026-12-31T00:07:33Z",
  "source": "výsledky NHL (api-web.nhle.com), spočítáno BANGERem",
  "teams": [
   {
@@ -215,20 +215,6 @@
    "ptsPct": 0.577
   },
   {
-   "team": "NYI",
-   "gp": 39,
-   "w": 19,
-   "l": 13,
-   "otl": 7,
-   "pts": 45,
-   "rw": 13,
-   "row": 17,
-   "gf": 112,
-   "ga": 109,
-   "form": "PPPVPVVVPV",
-   "ptsPct": 0.577
-  },
-  {
    "team": "NYR",
    "gp": 40,
    "w": 21,
@@ -240,6 +226,20 @@
    "gf": 115,
    "ga": 125,
    "form": "PVVVPPPVVV",
+   "ptsPct": 0.562
+  },
+  {
+   "team": "NYI",
+   "gp": 40,
+   "w": 19,
+   "l": 14,
+   "otl": 7,
+   "pts": 45,
+   "rw": 13,
+   "row": 17,
+   "gf": 114,
+   "ga": 113,
+   "form": "PPVPVVVPVP",
    "ptsPct": 0.562
   },
   {
@@ -271,6 +271,20 @@
    "ptsPct": 0.523
   },
   {
+   "team": "WSH",
+   "gp": 37,
+   "w": 22,
+   "l": 15,
+   "otl": 0,
+   "pts": 44,
+   "rw": 20,
+   "row": 22,
+   "gf": 135,
+   "ga": 120,
+   "form": "VVVVPPVVVV",
+   "ptsPct": 0.595
+  },
+  {
    "team": "BOS",
    "gp": 39,
    "w": 21,
@@ -283,20 +297,6 @@
    "ga": 122,
    "form": "VPPVPPPPVV",
    "ptsPct": 0.551
-  },
-  {
-   "team": "WSH",
-   "gp": 36,
-   "w": 21,
-   "l": 15,
-   "otl": 0,
-   "pts": 42,
-   "rw": 19,
-   "row": 21,
-   "gf": 131,
-   "ga": 118,
-   "form": "VVVVVPPVVV",
-   "ptsPct": 0.583
   },
   {
    "team": "ANA",
