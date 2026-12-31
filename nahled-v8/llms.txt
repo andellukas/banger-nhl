@@ -40,7 +40,7 @@
 - [Proč BANGER – tipy na NHL, které nic neschovávají](https://banger-tipy.cz/proc-banger.html) – Každý tip zapsaný předem, výsledky veřejně i s prohrami. Proč jsme postavili BANGER a čím se liší od tipařů.
 - [Tipy na NHL do Telegramu a klub sázkařů](https://banger-tipy.cz/telegram.html) – Tipy na NHL samy do Telegramu po potvrzení brankářů a klub sázkařů s analytikem. V předplatném 249 Kč.
 - [Kdo dá dnes gól v NHL – Střelci dne](https://banger-tipy.cz/strelci-dne.html) – Všichni hráči dnešních zápasů NHL seřazení podle šance na gól, s kurzem, od kterého se sázka vyplatí. Z vlastního modelu, pro předplatitele BANGERu.
-- [Pokročilé statistiky týmů NHL (xG)](https://banger-tipy.cz/statistiky.html) – Podíl šancí, očekávané góly, obrana, brankáři a forma všech 32 týmů NHL z vlastního xG. Pro předplatitele BANGERu.
+- [Pokročilé statistiky týmů NHL – šance](https://banger-tipy.cz/statistiky.html) – Podíl šancí, šance na zápas, obrana, brankáři a forma všech 32 týmů NHL z našich vlastních dat o každé střele. Pro předplatitele BANGERu.
 - [Jak sázet na NHL s rozumem – lekce pro začátečníky](https://banger-tipy.cz/bankroll.html) – Lekce pro začátečníky v 5 krocích: rozpočet, kolik vsadit na jeden tip (1–3 %), proč vždy stejná částka a co dělat po prohře. S kalkulačkou pro dnešní tipy NHL. 18+
 - Stránka každého zápasu: https://banger-tipy.cz/zapas/RRRR-MM-DD-hoste-domaci.html (tip, šance, brankáři, po zápase vyhodnocení)
 

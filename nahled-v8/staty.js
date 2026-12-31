@@ -40,6 +40,7 @@
   // premium-v1.0 (Lukáš 31. 12. 11:07, kritik): nahoře jedna věta z dat, štítky nad tabulkou vyberou sloupec (44 px),
   // na mobilu jen 3 sloupce (Tým | vybraný | Forma) bez vodorovného posouvání, zeleně jen 5 nejlepších ve vybraném sloupci.
   var MESTA = {};
+  var KRATKE = { NYI: 'Islanders', NYR: 'Rangers' };   // premium-v1.2 (kritik): na 360 nic useknutého – dlouhé názvy krátce
   function odpoved(tymy) {
     var s = tymy.slice().sort(function (a, b) { return b.xgp - a.xgp; });
     if (s.length < 2) return '';
@@ -71,7 +72,7 @@
       var s = tymy.slice().sort(function (a, b) { return st.smer * (a[st.k] - b[st.k]); });
       s.forEach(function (t, i) {
         var r = el('tr'), c0 = el('th', 'st-t'); c0.scope = 'row';
-        c0.appendChild(el('span', 'st-n num', String(i + 1))); c0.appendChild(odz(t.t)); c0.appendChild(el('span', 'st-m', MESTA[t.t] || t.t)); r.appendChild(c0);   // premium-v1.1 (kritik): zkratka + celý název jako bez předplatného
+        c0.appendChild(el('span', 'st-n num', String(i + 1))); c0.appendChild(odz(t.t)); c0.appendChild(el('span', 'st-m', KRATKE[t.t] || MESTA[t.t] || t.t)); r.appendChild(c0);   // premium-v1.1 (kritik): zkratka + celý název jako bez předplatného
         COL.forEach(function (c) {
           var p = rk[t.t][c.k], on = c.k === st.k;
           var td = el('td', 'num' + (on ? ' on vis' : '') + (c.k === druhy ? ' vis' : '') + (on && p <= 5 ? ' top' : ''), c.f(t[c.k]));

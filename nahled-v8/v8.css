@@ -2707,4 +2707,9 @@ html.v9 body main .st-tab3 tbody .st-t > *{margin-right:6px}
 html.v9 body main .st-tab3 tbody .st-t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 html.v9 body main .st-tab3 tbody .st-t > .st-m{display:inline}
 }
+@media (max-width:719px){
+/* premium-v1.2 (kritik): Forma jako vedlejší sloupec šedě 13 px, užší – název týmu se vejde celý */
+html.v9 body main .st-tab3 tbody td.vis:not(.on){font-size:13px!important;color:var(--m);font-weight:500}
+html.v9 body main .st-tab3 tr > :last-child{width:64px;padding-right:16px}
+}
 /* /premium-v1.1 */
