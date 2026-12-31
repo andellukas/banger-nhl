@@ -57,7 +57,7 @@ def text(d):
             radky.append(f"{'✅' if ok else '❌'} {x.get('awayShort')} – {x.get('homeShort')} {x.get('awayScore')}:{x.get('homeScore')}, tip {tym}")
     b = d.get("bilance") or {}
     if b.get("tipu"):
-        radky.append(f"Od 6. 12.: {b['vyslo']} z {b['tipu']}, {kc(b.get('kc_na_100', 0))}. Ukazujeme všechno, i prohry.")
+        radky.append(f"Od 6. 12. 2026: {b['vyslo']} z {b['tipu']}, {kc(b.get('kc_na_100', 0))}. Ukazujeme všechno, i prohry.")
     if not radky:
         return None
     radky += ["", f"Všechny tipy a 3 dny zdarma bez karty: {WEB}", "", "18+ · Sázení je spojeno s rizikem a není zdroj příjmu."]
