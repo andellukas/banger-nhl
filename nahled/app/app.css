@@ -1149,3 +1149,7 @@ html body #v-zapasy a.cz-app::after{content:"";width:7px;height:7px;flex:none;bo
 #v-ucet label.souhlas[hidden]{display:none!important}   /* app-v3.7 ucet-login-v1.0 (Lukáš 31. 12.): u Přihlásit žádné souhlasy ani Tip dne e-mailem – display:flex!important přebíjel hidden */
 /* kurzy-cz-v2.0 (31. 12.): český kurz pod hranicí „vyplatí se od“ – číslo šedě (není to výhoda) */
 .kurz8 b.cz-ne{color:var(--mute)!important}
+/* tip-dne-v2.1: 2 favorité, nižší řádky, aby se vše vešlo nad lištu a přepínač dnů nezačínal useknutý nad lištou (360×664) */
+#hero .fd8{padding-bottom:24px}
+#hero .fd8-r{min-height:48px;padding:4px 0}
+#hero .fd8-p{padding-top:8px}

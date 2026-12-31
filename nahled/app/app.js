@@ -403,11 +403,11 @@ function heroBezTipu(d) {
   const kh = el('p', 'kdy kdy8'); kh.appendChild(el('span', '', 'Doporučení na dnešek')); s.appendChild(kh);
   s.appendChild(el('h2', 'hl', 'Dnes tip nemáme'));
   s.appendChild(el('p', 'why bt8-d', 'Spíš nesázet – kurzy dnes odpovídají našim šancím.'));
-  s.appendChild(el('p', 'why bt8-t', 'Tip dáváme, jen když sázkovka platí víc, než by měla. Když se to během dne změní, tip tu hned bude.'));
+  s.appendChild(el('p', 'why bt8-t', 'Tip dáváme, jen když sázkovka platí víc, než by měla. Nový tip ti hned pošleme do Telegramu.'));   // tip-dne-v2.1: v aplikaci se nekupuje – bez tlačítka
   return s;
 }
 function favDne(d) {
-  const fv = (d.favorite || []).filter((f) => d.zapasy.some((z) => z.gameId === f.gameId));
+  const fv = (d.favorite || []).filter((f) => d.zapasy.some((z) => z.gameId === f.gameId)).slice(0, 2);   // tip-dne-v2.1: 2 favorité, ať se vše vejde nad lištu
   if (!fv.length) return null;
   const s = el('section', 'fd8'); s.setAttribute('aria-label', 'Favorité dne');
   s.appendChild(el('h2', 'fd8-h', 'Když chceš vsadit i tak: favorité dne'));

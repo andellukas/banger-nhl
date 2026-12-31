@@ -2781,3 +2781,19 @@ html body main .uc-prep{background:none;border:0;padding:12px 4px;margin:-12px -
 .odk.kv-k{gap:8px}
 .odk .kv-c{margin-left:auto;color:var(--sub,#a1a6ae);font-size:13px;white-space:nowrap}
 .odk .kv-c b{color:var(--text,#fff);font-weight:600;font-size:13px}
+/* tip-dne-v2.1 (kritik dne bez tipu): favorité ploché (jeden typ karty – žádné šedé pozadí), věta pod nadpisem, šipky uvnitř odsazení,
+   v den bez tipu bez vysvětlivky „zeleně = tip“; stránka zápasu: doporučení 16 px bíle, věta o favoritovi 13 px šedě, vedlejší tlačítko */
+html.v9 body main section.sek.fd{margin-top:24px}
+html.v9 body main section.sek.fd > .fd-p{margin:0 0 8px;padding:0;font-size:13px;line-height:1.45;color:var(--m)}
+html.v9 body main .fd-l{border-top:1px solid var(--ln)}
+html.v9 body main .fd-l .fd-r{padding:8px 0;background:none}
+html.v9 body main .fd-l .fd-r[hidden]{display:none}
+html.v9 body main .fd-l .fd-r .chev{margin-right:0}
+html.v9 body main.bez-tipu .leg{display:none!important}
+html.v9 body main .bt-z .druh{margin-top:8px!important;font-size:16px!important;line-height:1.4!important;font-weight:600!important;color:var(--t)!important}
+html.v9 body main .bt-z .txt{margin-top:8px!important;font-size:13px!important;line-height:1.45!important;color:var(--s)!important}
+html.v9 body main a.btn-s.bt-cta{display:flex;align-items:center;justify-content:center;width:100%;min-height:44px;height:auto;margin-top:8px;padding:0 12px;font-size:13px;white-space:nowrap;text-align:center}
+html.ja-prem body main a.btn-s.bt-cta{display:none!important}
+html.v9 body main section.sek.fd{margin-top:16px!important}
+html.v9 body main .fd-l .fd-r{min-height:48px;padding:4px 0}
+html.v9 body main section.sek.fd + script + section.sek,html.v9 body main section.sek.fd + section.sek{margin-top:32px!important}
