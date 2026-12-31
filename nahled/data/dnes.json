@@ -1,21 +1,21 @@
 {
  "model": "CORE 4.3 SE v2.5",
- "vytvoreno": "2026-12-31T17:32:12Z",
- "tipDne": 2026020648,
+ "vytvoreno": "2026-12-31T17:47:01Z",
+ "tipDne": 2026020646,
  "tipyZamcene": false,
  "tipuDnes": 3,
  "tipDneDruh": "model",
- "tipDneTym": "CGY",
- "tipDneOd": 1.95,
- "tipDneKurz": 2.05,
+ "tipDneTym": "STL",
+ "tipDneOd": 2.07,
+ "tipDneKurz": 2.27,
  "tipDneKurzCZ": {
-  "kurz": 2.05,
+  "kurz": 2.27,
   "saz": "Betano",
-  "url": "https://www.betano.cz/quoten/e-e/96016382"
+  "url": "https://www.betano.cz/quoten/e-e/96015448"
  },
  "bezTipuDen": null,
  "favorite": [],
- "aktualizace": "2026-12-31T17:31:04Z",
+ "aktualizace": "2026-12-31T17:46:12Z",
  "zapasy": [
   {
    "gameId": 2026020645,
@@ -23,8 +23,8 @@
    "start": "2026-12-31T19:00:00Z",
    "home": "CBJ",
    "away": "WSH",
-   "predictedAt": "2026-12-31T17:31:04+00:00",
-   "version": "shadow-v1.19",
+   "predictedAt": "2026-12-31T17:46:12+00:00",
+   "version": "shadow-v1.20",
    "tip": null,
    "sha": "200050886b1c4e5b",
    "homeShort": "Columbus",
@@ -108,13 +108,13 @@
    "start": "2026-12-31T19:00:00Z",
    "home": "DET",
    "away": "CAR",
-   "predictedAt": "2026-12-31T17:31:04+00:00",
-   "version": "shadow-v1.19",
+   "predictedAt": "2026-12-31T17:46:12+00:00",
+   "version": "shadow-v1.20",
    "tip": null,
-   "sha": "4f5793d02f259811",
+   "sha": "87f02642773ad1f3",
    "homeShort": "Detroit",
    "awayShort": "Carolina",
-   "pHome": 0.2597,
+   "pHome": 0.257,
    "marketPHome": 0.2864,
    "decHome": 3.0,
    "decAway": 1.34,
@@ -138,8 +138,8 @@
    "kdy": "dnes 20:00",
    "fav": "CAR",
    "favShort": "Carolina",
-   "favP": 0.7403,
-   "vyplatiOd": 1.36,
+   "favP": 0.743,
+   "vyplatiOd": 1.35,
    "edge": null,
    "cesi": [],
    "brankari": {
@@ -149,8 +149,8 @@
      "cech": null
     },
     "CAR": {
-     "jmeno": "Brandon Bussi",
-     "stav": "posledni zapas",
+     "jmeno": "Pyotr Kochetkov",
+     "stav": "confirmed",
      "cech": null
     }
    },
@@ -184,15 +184,10 @@
    "gkAlt": {
     "DET": [
      "Gibson",
-     0.2515
-    ],
-    "CAR": [
-     "Kochetkov",
-     0.743
+     0.2488
     ]
    },
    "gkNepotvrzen": [
-    "CAR",
     "DET"
    ],
    "verdikt": null,
@@ -205,8 +200,8 @@
    "start": "2026-12-31T19:00:00Z",
    "home": "OTT",
    "away": "PIT",
-   "predictedAt": "2026-12-31T17:31:04+00:00",
-   "version": "shadow-v1.19",
+   "predictedAt": "2026-12-31T17:46:12+00:00",
+   "version": "shadow-v1.20",
    "tip": null,
    "sha": "46a7edb696ea8dee",
    "homeShort": "Ottawa",
@@ -290,8 +285,8 @@
    "start": "2026-12-31T19:00:00Z",
    "home": "TBL",
    "away": "MTL",
-   "predictedAt": "2026-12-31T17:31:04+00:00",
-   "version": "shadow-v1.19",
+   "predictedAt": "2026-12-31T17:46:12+00:00",
+   "version": "shadow-v1.20",
    "tip": null,
    "sha": "d56160d3442fb6f3",
    "homeShort": "Tampa Bay",
@@ -387,13 +382,13 @@
    "start": "2026-12-31T20:00:00Z",
    "home": "VGK",
    "away": "STL",
-   "predictedAt": "2026-12-31T17:31:04+00:00",
-   "version": "shadow-v1.19",
-   "tip": null,
-   "sha": "a95a2574a64032c4",
+   "predictedAt": "2026-12-31T17:46:12+00:00",
+   "version": "shadow-v1.20",
+   "tip": "away",
+   "sha": "7d10343e37c1937e",
    "homeShort": "Vegas",
    "awayShort": "St. Louis",
-   "pHome": 0.5321,
+   "pHome": 0.5155,
    "marketPHome": 0.583,
    "decHome": 1.57,
    "decAway": 2.27,
@@ -417,9 +412,9 @@
    "kdy": "dnes 21:00",
    "fav": "VGK",
    "favShort": "Vegas",
-   "favP": 0.5321,
-   "vyplatiOd": 1.88,
-   "edge": null,
+   "favP": 0.5155,
+   "vyplatiOd": 2.07,
+   "edge": 0.1143,
    "cesi": [
     {
      "tym": "VGK",
@@ -438,7 +433,7 @@
      "cech": null
     }
    },
-   "tipZamceny": true,
+   "tipZamceny": false,
    "kurzyCZ": {
     "betano.cz": {
      "kdy": "2026-12-31T0814Z",
@@ -468,19 +463,19 @@
    "gkAlt": {
     "VGK": [
      "Hart",
-     0.5303
+     0.5138
     ],
     "STL": [
      "Binnington",
-     0.4499
+     0.4664
     ]
    },
    "gkNepotvrzen": [
     "STL",
     "VGK"
    ],
-   "verdikt": null,
-   "rozborZamceny": true,
+   "verdikt": "Vsadit na St. Louis od kurzu 2,07, nejlíp po potvrzení brankáře.",
+   "rozborZamceny": false,
    "tipDrive": null
   },
   {
@@ -489,8 +484,8 @@
    "start": "2026-12-31T23:00:00Z",
    "home": "UTA",
    "away": "COL",
-   "predictedAt": "2026-12-31T17:31:04+00:00",
-   "version": "shadow-v1.19",
+   "predictedAt": "2026-12-31T17:46:12+00:00",
+   "version": "shadow-v1.20",
    "tip": null,
    "sha": "b373cb8d7e22ae6d",
    "homeShort": "Utah",
@@ -584,10 +579,10 @@
    "start": "2027-01-01T01:00:00Z",
    "home": "CGY",
    "away": "WPG",
-   "predictedAt": "2026-12-31T17:31:04+00:00",
-   "version": "shadow-v1.19",
-   "tip": "home",
-   "sha": "4e1bdf6095683bba",
+   "predictedAt": "2026-12-31T17:46:12+00:00",
+   "version": "shadow-v1.20",
+   "tip": null,
+   "sha": "1db7cbd15bf07a6c",
    "homeShort": "Calgary",
    "awayShort": "Winnipeg",
    "pHome": 0.515,
@@ -616,7 +611,7 @@
    "favShort": "Calgary",
    "favP": 0.515,
    "vyplatiOd": 1.95,
-   "edge": 0.1021,
+   "edge": null,
    "cesi": [
     {
      "tym": "CGY",
@@ -626,16 +621,16 @@
    "brankari": {
     "CGY": {
      "jmeno": "Dustin Wolf",
-     "stav": "projected",
+     "stav": "confirmed",
      "cech": null
     },
     "WPG": {
      "jmeno": "Stuart Skinner",
-     "stav": "projected",
+     "stav": "confirmed",
      "cech": null
     }
    },
-   "tipZamceny": false,
+   "tipZamceny": true,
    "kurzyCZ": {
     "betano.cz": {
      "kdy": "2026-12-31T0814Z",
@@ -662,22 +657,10 @@
     "saz": "Betano",
     "url": "https://www.betano.cz/quoten/e-e/96016382"
    },
-   "gkAlt": {
-    "CGY": [
-     "Cooley",
-     0.5179
-    ],
-    "WPG": [
-     "Daws",
-     0.4809
-    ]
-   },
-   "gkNepotvrzen": [
-    "CGY",
-    "WPG"
-   ],
-   "verdikt": "Vsadit na Calgary od kurzu 1,95, nejlíp po potvrzení brankáře.",
-   "rozborZamceny": false,
+   "gkAlt": {},
+   "gkNepotvrzen": [],
+   "verdikt": null,
+   "rozborZamceny": true,
    "tipDrive": null
   },
   {
@@ -686,8 +669,8 @@
    "start": "2027-01-01T02:00:00Z",
    "home": "DAL",
    "away": "NYR",
-   "predictedAt": "2026-12-31T17:31:04+00:00",
-   "version": "shadow-v1.19",
+   "predictedAt": "2026-12-31T17:46:12+00:00",
+   "version": "shadow-v1.20",
    "tip": null,
    "sha": "cb15ef017432ea55",
    "homeShort": "Dallas",
@@ -778,8 +761,8 @@
    "start": "2027-01-01T19:00:00Z",
    "home": "NSH",
    "away": "FLA",
-   "predictedAt": "2026-12-31T17:31:04+00:00",
-   "version": "shadow-v1.19",
+   "predictedAt": "2026-12-31T17:46:12+00:00",
+   "version": "shadow-v1.20",
    "tip": null,
    "sha": "66680ffa22d10144",
    "homeShort": "Nashville",
@@ -852,8 +835,8 @@
    "start": "2027-01-01T20:00:00Z",
    "home": "CHI",
    "away": "BOS",
-   "predictedAt": "2026-12-31T17:31:04+00:00",
-   "version": "shadow-v1.19",
+   "predictedAt": "2026-12-31T17:46:12+00:00",
+   "version": "shadow-v1.20",
    "tip": null,
    "sha": "66adc0536e70bcd6",
    "homeShort": "Chicago",
@@ -935,8 +918,8 @@
    "start": "2027-01-01T21:00:00Z",
    "home": "ANA",
    "away": "NJD",
-   "predictedAt": "2026-12-31T17:31:04+00:00",
-   "version": "shadow-v1.19",
+   "predictedAt": "2026-12-31T17:46:12+00:00",
+   "version": "shadow-v1.20",
    "tip": null,
    "sha": "fd6c20c1ac4b397d",
    "homeShort": "Anaheim",
@@ -1015,8 +998,8 @@
    "start": "2027-01-01T21:00:00Z",
    "home": "SJS",
    "away": "PHI",
-   "predictedAt": "2026-12-31T17:31:04+00:00",
-   "version": "shadow-v1.19",
+   "predictedAt": "2026-12-31T17:46:12+00:00",
+   "version": "shadow-v1.20",
    "tip": null,
    "sha": "90db18182f1285cd",
    "homeShort": "San Jose",
@@ -1095,14 +1078,14 @@
    "start": "2027-01-01T23:00:00Z",
    "home": "PIT",
    "away": "MIN",
-   "predictedAt": "2026-12-31T17:31:04+00:00",
-   "version": "shadow-v1.19",
+   "predictedAt": "2026-12-31T17:46:12+00:00",
+   "version": "shadow-v1.20",
    "tip": null,
    "sha": "bdc7ffb95a244618",
    "homeShort": "Pittsburgh",
    "awayShort": "Minnesota",
    "pHome": 0.3449,
-   "marketPHome": 0.3836,
+   "marketPHome": 0.3691,
    "decHome": null,
    "decAway": null,
    "homeScore": null,
