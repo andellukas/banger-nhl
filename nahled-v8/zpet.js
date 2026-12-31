@@ -1,4 +1,5 @@
-/* zpet-v2.0 (Lukáš 31. 12. 13:02: „tlačítko musí být inteligentní – nebude vidět, zobrazí se jen když systém vyhodnotí, že je potřeba“): výchozí stav skryté, ukáže se jen na konci stránky, po rychlém posunu nahoru nebo jednou po 20 s čtení; sklo z v1.5.
+/* zpet-v2.1: rychlý posun nahoru = hlavní signál „chci zpátky“ – ukáže se vždy (i nad textem, sklo s rozmazáním, za 3 s pryč); jen nad volným místem zůstává nabídka po 20 s; zelená tlačítka a pole dál uhýbá.
+   zpet-v2.0 (Lukáš 31. 12. 13:02: „tlačítko musí být inteligentní – nebude vidět, zobrazí se jen když systém vyhodnotí, že je potřeba“): výchozí stav skryté, ukáže se jen na konci stránky, po rychlém posunu nahoru nebo jednou po 20 s čtení; sklo z v1.5.
    zpet-v1.5 (kritik kolo 4): sklo průhlednější (.8, blur 24 px), chování beze změny.
    zpet-v1.4 (kritik kolo 3): hustší sklo v CSS, rezerva dole na všech podstránkách.
    zpet-v1.3 (kritik 7/10: v klidu ležel přes text, např. „Chance“ v Kde vsadit, „Jak s tím pracovat?“ v Častých otázkách): kruh přesně 44 px, 12 px od levého okraje; při posunu dolů schované, při posunu nahoru vidět; po zastavení (1 s) zůstane vidět jen tam, kde pod ním není text, ikona ani odkaz (mřížka elementsFromPoint + textové uzly + ::before/::after), jinak se plynule schová a vrátí při dalším posunu nahoru; na konci stránky (rezerva 72 px) vidět vždy.
@@ -141,10 +142,9 @@
     else v = ukaz;
     nastav(v);
   }
-  function nabidni() {   // ukázat na 3 s, jen když pod ním nic není
+  function nabidni(vzdy) {   // ukázat na 3 s; nabídka po 20 s jen nad volným místem, rychlý posun nahoru vždy (sklo rozmaže, za 3 s pryč)
     if (zakazano() || konec()) { stav(); return; }
-    nastav(true);   // změřit na místě (neviditelné kvůli opacity přechodu nevadí – měří se poloha)
-    if (podNim()) { ukaz = false; stav(); return; }
+    if (!vzdy) { nastav(true); if (podNim()) { ukaz = false; stav(); return; } }
     ukaz = true; stav(); casovac();
   }
   function casovac() { clearTimeout(ukazT); ukazT = setTimeout(function () { ukaz = false; stav(); }, 3000); }
@@ -160,12 +160,11 @@
     }
     clearTimeout(zastT);
     zastT = setTimeout(function () {                           // posun doběhl (150 ms): rozhodnout na místě
-      if (chce) { chce = false; stopa = []; nabidni(); }
-      else if (ukaz && !konec() && podNim()) { ukaz = false; stav(); }
+      if (chce) { chce = false; stopa = []; nabidni(true); }
     }, 150);
     clearTimeout(klidT);
     klidT = setTimeout(function () {                           // zastavil se (1 s)
-      if (!nabidnuto && !ukaz && Date.now() - start > 20000 && !horniVidet && !prvni() && !konec()) { nabidnuto = true; nabidni(); }
+      if (!nabidnuto && !ukaz && Date.now() - start > 20000 && !horniVidet && !prvni() && !konec()) { nabidnuto = true; nabidni(false); }
     }, 1000);
     if (!ceka) { ceka = true; requestAnimationFrame(function () { ceka = false; stav(); }); }
   }, { passive: true });
