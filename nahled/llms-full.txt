@@ -213,7 +213,7 @@ Jednoduše: Každý den se díváme, kde jsme se spletli. Model ale neměníme n
 
 # Dnešní stav
 
-Stav dat: 31. 12. 2026 17:45 (český čas). Model CORE 4.3 SE v2.5. Časy zápasů jsou v českém čase.
+Stav dat: 31. 12. 2026 18:01 (český čas). Model CORE 4.3 SE v2.5. Časy zápasů jsou v českém čase.
 Šance = odhad modelu, že tým vyhraje (včetně prodloužení a nájezdů). Tip = model vidí výhodu proti kurzu sázkovek; „vyplatí se od kurzu X“ = sázka má smysl jen při kurzu aspoň X. Bez tipu = model nevidí výhodnou sázku.
 
 == Zápasy dnes (31. 12. 2026, hokejový večer) ==
@@ -224,7 +224,7 @@ Stav dat: 31. 12. 2026 17:45 (český čas). Model CORE 4.3 SE v2.5. Časy zápa
 - St. Louis Blues (hosté) – Vegas Golden Knights (domácí), začátek 21:00. Šance: Vegas 53 %, St. Louis 47 %. Nejlepší český kurz: Vegas 1,57 (Betano), St. Louis 2,27 (Betano). Bez tipu (favorit Vegas 53 %). Brankáři: Vegas Adin Hill (podle posledního zápasu), St. Louis Joel Hofer (nepotvrzený). Češi: Hertl (Vegas). Tip uložen 31. 12. 17:30, kontrolní kód b00c605f8089f8fc, detail https://banger-tipy.cz/nahled/zapas/2026-12-31-st-louis-vegas.html
 - Colorado Avalanche (hosté) – Utah Mammoth (domácí), začátek v noci 0:00. Šance: Utah 42 %, Colorado 58 %. Nejlepší český kurz: Utah 2,00 (Betano), Colorado 1,72 (Betano). Bez tipu (favorit Colorado 58 %). Brankáři: Utah Karel Vejmelka (potvrzený), Colorado Scott Wedgewood (potvrzený). Češi: Nečas (Colorado), Vejmelka (Utah, brankář). Tip uložen 31. 12. 17:30, kontrolní kód 453744e53a0fe17f, detail https://banger-tipy.cz/nahled/zapas/2026-12-31-colorado-utah.html
 - Winnipeg Jets (hosté) – Calgary Flames (domácí), začátek v noci 2:00. Šance: Calgary 52 %, Winnipeg 48 %. Nejlepší český kurz: Calgary 2,05 (Betano), Winnipeg 1,70 (Betano). TIP: Vsaď na tým Calgary, vyplatí se od kurzu 1,95. (Tip dne) Brankáři: Calgary Dustin Wolf (nepotvrzený), Winnipeg Stuart Skinner (nepotvrzený). Češi: Klapka (Calgary). Tip uložen 31. 12. 17:30, kontrolní kód dad4d6a32d87df6a, detail https://banger-tipy.cz/nahled/zapas/2026-12-31-winnipeg-calgary.html
-- New York Rangers (hosté) – Dallas Stars (domácí), začátek v noci 3:00. Šance: Dallas 54 %, NY Rangers 46 %. Nejlepší český kurz: Dallas 1,62 (Betano), NY Rangers 2,15 (Betano). Bez tipu (favorit Dallas 54 %). Brankáři: Dallas Jake Oettinger (nepotvrzený), NY Rangers Dylan Garand (podle posledního zápasu). Tip uložen 31. 12. 17:45, kontrolní kód dffb37e6dc7bdb12, detail https://banger-tipy.cz/nahled/zapas/2026-12-31-ny-rangers-dallas.html
+- New York Rangers (hosté) – Dallas Stars (domácí), začátek v noci 3:00. Šance: Dallas 53 %, NY Rangers 47 %. Nejlepší český kurz: Dallas 1,62 (Betano), NY Rangers 2,15 (Betano). Bez tipu (favorit Dallas 53 %). Brankáři: Dallas Casey DeSmith (potvrzený), NY Rangers Dylan Garand (podle posledního zápasu). Tip uložen 31. 12. 18:00, kontrolní kód 7ca2fba985a11c71, detail https://banger-tipy.cz/nahled/zapas/2026-12-31-ny-rangers-dallas.html
 
 == Zápasy zítra (1. 1. 2027, hokejový večer) ==
 - Florida Panthers (hosté) – Nashville Predators (domácí), začátek 20:00. Šance: Nashville 43 %, Florida 57 %. Bez tipu (favorit Florida 57 %). Brankáři: Nashville Juuse Saros (podle posledního zápasu), Florida Jacob Markstrom (podle posledního zápasu). Tip uložen 31. 12. 17:30, kontrolní kód 3639e446ca0c2f93, detail https://banger-tipy.cz/nahled/zapas/2027-01-01-florida-nashville.html

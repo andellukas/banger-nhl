@@ -1,6 +1,6 @@
 {
  "model": "CORE 4.3 SE v2.5",
- "vytvoreno": "2026-12-31T16:45:53Z",
+ "vytvoreno": "2026-12-31T17:01:21Z",
  "tipDne": 2026020648,
  "tipyZamcene": false,
  "tipuDnes": 3,
@@ -15,7 +15,7 @@
  },
  "bezTipuDen": null,
  "favorite": [],
- "aktualizace": "2026-12-31T16:45:12Z",
+ "aktualizace": "2026-12-31T17:00:39Z",
  "zapasy": [
   {
    "gameId": 2026020645,
@@ -698,13 +698,13 @@
    "start": "2027-01-01T02:00:00Z",
    "home": "DAL",
    "away": "NYR",
-   "predictedAt": "2026-12-31T16:45:12+00:00",
+   "predictedAt": "2026-12-31T17:00:39+00:00",
    "version": "shadow-v1.19",
    "tip": null,
-   "sha": "dffb37e6dc7bdb12",
+   "sha": "7ca2fba985a11c71",
    "homeShort": "Dallas",
    "awayShort": "NY Rangers",
-   "pHome": 0.5361,
+   "pHome": 0.5333,
    "marketPHome": 0.5721,
    "decHome": 1.62,
    "decAway": 2.15,
@@ -728,14 +728,14 @@
    "kdy": "v noci na pátek 3:00",
    "fav": "DAL",
    "favShort": "Dallas",
-   "favP": 0.5361,
-   "vyplatiOd": 1.87,
+   "favP": 0.5333,
+   "vyplatiOd": 1.88,
    "edge": null,
    "cesi": [],
    "brankari": {
     "DAL": {
-     "jmeno": "Jake Oettinger",
-     "stav": "projected",
+     "jmeno": "Casey DeSmith",
+     "stav": "confirmed",
      "cech": null
     },
     "NYR": {
@@ -772,17 +772,12 @@
     "url": "https://www.betano.cz/quoten/e-e/96016234"
    },
    "gkAlt": {
-    "DAL": [
-     "DeSmith",
-     0.5333
-    ],
     "NYR": [
      "Shesterkin",
-     0.4759
+     0.4788
     ]
    },
    "gkNepotvrzen": [
-    "DAL",
     "NYR"
    ],
    "verdikt": null,
