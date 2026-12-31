@@ -1,17 +1,17 @@
 {
  "model": "CORE 4.3 SE v2.5",
- "vytvoreno": "2026-12-31T22:36:43Z",
- "tipDne": 2026020646,
+ "vytvoreno": "2026-12-31T22:49:54Z",
+ "tipDne": 2026020654,
  "tipyZamcene": false,
- "tipuDnes": 3,
+ "tipuDnes": 1,
  "tipDneDruh": "model",
- "tipDneTym": "STL",
- "tipDneOd": 2.14,
- "tipDneKurz": 2.25,
+ "tipDneTym": "MIN",
+ "tipDneOd": 1.37,
+ "tipDneKurz": 1.45,
  "tipDneKurzCZ": {
-  "kurz": 2.25,
+  "kurz": 1.45,
   "saz": "Betano",
-  "url": "https://www.betano.cz/quoten/e-e/96015448"
+  "url": "https://www.betano.cz/quoten/e-e/97428498"
  },
  "bezTipuDen": null,
  "favorite": [],
@@ -287,12 +287,12 @@
    "awayShort": "St. Louis",
    "pHome": 0.5318,
    "marketPHome": 0.5934,
-   "decHome": 1.65,
-   "decAway": 2.25,
-   "homeScore": null,
-   "awayScore": null,
-   "homeWin": null,
-   "profit": null,
+   "decHome": 1.617,
+   "decAway": 2.36,
+   "homeScore": 2,
+   "awayScore": 4,
+   "homeWin": 0,
+   "profit": 1.36,
    "golyHranice": null,
    "golyKurz": null,
    "golyZisk": null,
@@ -305,7 +305,7 @@
    "awayName": "St. Louis Blues",
    "slug": "2026-12-31-st-louis-vegas",
    "hasGoals": true,
-   "cas": "Hraje se",
+   "cas": "21:00",
    "kdy": "dnes 21:00",
    "fav": "VGK",
    "favShort": "Vegas",
@@ -333,35 +333,12 @@
     }
    },
    "tipZamceny": false,
-   "kurzyCZ": {
-    "betano.cz": {
-     "kdy": "2026-12-31T1803Z",
-     "vitez": {
-      "home": 1.65,
-      "away": 2.25
-     },
-     "goly": {
-      "hranice": 6.5,
-      "over": 1.95,
-      "under": 1.87
-     },
-     "odkaz": "https://www.betano.cz/quoten/e-e/96015448",
-     "nazev": "Betano"
-    }
-   },
-   "czHome": {
-    "kurz": 1.65,
-    "saz": "Betano",
-    "url": "https://www.betano.cz/quoten/e-e/96015448"
-   },
-   "czAway": {
-    "kurz": 2.25,
-    "saz": "Betano",
-    "url": "https://www.betano.cz/quoten/e-e/96015448"
-   },
+   "kurzyCZ": null,
+   "czHome": null,
+   "czAway": null,
    "gkAlt": {},
    "gkNepotvrzen": [],
-   "verdikt": "Můj tip: St. Louis, vyplatí se od kurzu 2,14.",
+   "verdikt": null,
    "rozborZamceny": false,
    "tipDrive": null
   },
@@ -1058,7 +1035,7 @@
    "away": "MIN",
    "predictedAt": "2026-12-31T22:20:23+00:00",
    "version": "shadow-v1.21",
-   "tip": null,
+   "tip": "away",
    "sha": "7f5f406efbd87f71",
    "homeShort": "Pittsburgh",
    "awayShort": "Minnesota",
@@ -1088,7 +1065,7 @@
    "favShort": "Minnesota",
    "favP": 0.7315,
    "vyplatiOd": 1.37,
-   "edge": null,
+   "edge": 0.1125,
    "cesi": [],
    "brankari": {
     "PIT": {
@@ -1102,7 +1079,7 @@
      "cech": null
     }
    },
-   "tipZamceny": true,
+   "tipZamceny": false,
    "kurzyCZ": {
     "betano.cz": {
      "kdy": "2026-12-31T1803Z",
@@ -1143,8 +1120,8 @@
     "MIN",
     "PIT"
    ],
-   "verdikt": null,
-   "rozborZamceny": true,
+   "verdikt": "Sázím na Minnesotu od kurzu 1,37. Brankář rozhodne, kdy.",
+   "rozborZamceny": false,
    "tipDrive": null
   }
  ],
@@ -1515,50 +1492,50 @@
   }
  },
  "ukazkaDebaty": {
-  "slug": "2026-12-31-washington-columbus",
+  "slug": "2026-12-31-st-louis-vegas",
   "datum": "2026-12-31",
-  "away": "Washington",
-  "home": "Columbus",
-  "skore": "8:3",
-  "tipTym": "Washington",
+  "away": "St. Louis",
+  "home": "Vegas",
+  "skore": "4:2",
+  "tipTym": "St. Louis",
   "vyslo": true,
-  "kurz": 1.893,
+  "kurz": 2.36,
   "hlasy": [
    {
     "kdo": "verdikt",
-    "text": "Jdu do toho: Washington od kurzu 1,77.",
+    "text": "Můj tip: St. Louis, vyplatí se od kurzu 2,14.",
     "body": [
      {
-      "t": "Rozhodla jedna věc: dáváme Washingtonu 56 %, sázkovky jen 50 %.",
+      "t": "Rozhodla jedna věc: dáváme St. Louis 47 %, sázkovky jen 41 %.",
       "s": "souhrn"
      }
     ]
    },
    {
     "kdo": "model",
-    "text": "Podepisuju to, Šéftipére – Washington 56 % proti 44 %.",
+    "text": "Šéftipére, St. Louis má jen 47 % proti 53 %, ale kurz to vynahradí.",
     "body": [
      {
-      "t": "Domácí led: Columbus hraje doma",
+      "t": "Domácí led: Vegas hraje doma",
       "s": "proti"
      },
      {
-      "t": "Pro kontrolu počítáme třikrát jinak: Washington 56, 54 a 53 % – vychází to stejně",
+      "t": "Pro kontrolu počítáme třikrát jinak: St. Louis 47, 44 a 45 % – vychází to stejně",
       "s": "pro"
      }
     ],
-    "sance": "Washington 56 %, Columbus 44 %"
+    "sance": "St. Louis 47 %, Vegas 53 %"
    },
    {
     "kdo": "trh",
-    "text": "Česká sázkovka: 1,89. Naše férová cena je 1,77, výhoda 7 %.",
+    "text": "Tady je cena: česká sázkovka 2,36, vyplatí se od 2,14.",
     "body": [
      {
-      "t": "Dáváme 56 %, sázkovky 50 %: kurz 1,89 je o 7 % vyšší, než by měl být",
+      "t": "Dáváme 47 %, sázkovky 41 %: kurz 2,36 je o 10 % vyšší, než by měl být",
       "s": "rozhodlo"
      },
      {
-      "t": "Kurz 1,89 platí, dokud neklesne pod 1,77",
+      "t": "Kurz 2,36 platí, dokud neklesne pod 2,14",
       "s": "pro"
      },
      {
@@ -1569,23 +1546,18 @@
    },
    {
     "kdo": "skeptik",
-    "text": "Druhý zápas za dva dny – pro Washington je to zátěž.",
-    "body": [
-     {
-      "t": "Výhoda je jen 7 %, rozhoduje hlavně štěstí",
-      "s": "riziko"
-     }
-    ]
+    "text": "Víc takových zápasů St. Louis prohraje, než vyhraje. Jen malá sázka.",
+    "body": []
    },
    {
     "kdo": "goly",
-    "text": "Vychází mi 6,4 gólu, čára 6,5. Zatím nesázet, výpočet ladíme."
+    "text": "Podle mě padne 6,1 gólu. Zatím nesázet, výpočet ladíme."
    }
   ]
  },
  "bilance": {
-  "tipu": 39,
-  "vyslo": 24,
-  "kc_na_100": 708
+  "tipu": 40,
+  "vyslo": 25,
+  "kc_na_100": 844
  }
 }

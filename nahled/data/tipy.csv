@@ -169,7 +169,7 @@ gameId,gameDate,start,home,away,predictedAt,version,tip,sha,homeShort,awayShort,
 2026020643,2026-12-31,2026-12-31T19:00:00Z,DET,CAR,2026-12-31T18:47:11+00:00,shadow-v1.20,,8e24ece4e0c9ace0,Detroit,Carolina,0.257,0.2864,3.35,1.345,3,5,0,,6.5,1.77,-1.0,mene,,8,0,/zapas/2026-12-31-carolina-detroit.html
 2026020642,2026-12-31,2026-12-31T19:00:00Z,OTT,PIT,2026-12-31T18:47:11+00:00,shadow-v1.20,,b4993bc17ba428b3,Ottawa,Pittsburgh,0.6358,0.6447,1.488,2.7,6,3,1,,5.5,2.21,-1.0,mene,,9,0,/zapas/2026-12-31-pittsburgh-ottawa.html
 2026020644,2026-12-31,2026-12-31T19:00:00Z,TBL,MTL,2026-12-31T18:47:11+00:00,shadow-v1.20,,afde2252c455b66d,Tampa Bay,Montréal,0.5157,0.4957,1.926,1.893,1,4,0,,,,,,,,,/zapas/2026-12-31-montreal-tampa-bay.html
-2026020646,2026-12-31,2026-12-31T20:00:00Z,VGK,STL,2026-12-31T19:47:59+00:00,shadow-v1.20,away,723ebee5dedc2ee4,Vegas,St. Louis,0.5318,0.5934,1.65,2.25,,,,,,,,,,,,/zapas/2026-12-31-st-louis-vegas.html
+2026020646,2026-12-31,2026-12-31T20:00:00Z,VGK,STL,2026-12-31T19:47:59+00:00,shadow-v1.20,away,723ebee5dedc2ee4,Vegas,St. Louis,0.5318,0.5934,1.617,2.36,2,4,0,1.36,,,,,,,,/zapas/2026-12-31-st-louis-vegas.html
 2026020647,2026-12-31,2026-12-31T23:00:00Z,UTA,COL,2026-12-31T22:20:23+00:00,shadow-v1.21,,4a0cdc60fb4a9541,Utah,Colorado,0.417,0.4486,2.02,1.8,,,,,,,,,,,,/zapas/2026-12-31-colorado-utah.html
 2026020648,2026-12-31,2027-01-01T01:00:00Z,CGY,WPG,2026-12-31T22:20:23+00:00,shadow-v1.21,,ea8ec9566f8a7604,Calgary,Winnipeg,0.5115,0.4486,2.1,1.75,,,,,,,,,,,,/zapas/2026-12-31-winnipeg-calgary.html
 2026020649,2026-12-31,2027-01-01T02:00:00Z,DAL,NYR,2026-12-31T22:20:23+00:00,shadow-v1.21,,acea62fa67a082f6,Dallas,NY Rangers,0.5474,0.5514,1.72,2.15,,,,,,,,,,,,/zapas/2026-12-31-ny-rangers-dallas.html
@@ -177,4 +177,4 @@ gameId,gameDate,start,home,away,predictedAt,version,tip,sha,homeShort,awayShort,
 2026020651,2027-01-01,2027-01-01T20:00:00Z,CHI,BOS,2026-12-31T22:20:23+00:00,shadow-v1.21,,93fa3f620a74b967,Chicago,Boston,0.4546,0.417,2.27,1.57,,,,,,,,,,,,/zapas/2027-01-01-boston-chicago.html
 2026020652,2027-01-01,2027-01-01T21:00:00Z,ANA,NJD,2026-12-31T22:20:23+00:00,shadow-v1.21,,c180a934ca18b817,Anaheim,New Jersey,0.4227,0.4279,2.2,1.6,,,,,,,,,,,,/zapas/2027-01-01-new-jersey-anaheim.html
 2026020653,2027-01-01,2027-01-01T21:00:00Z,SJS,PHI,2026-12-31T22:20:23+00:00,shadow-v1.21,,361106a1f5e4b428,San Jose,Philadelphia,0.4882,0.4957,1.8,1.9,,,,,,,,,,,,/zapas/2027-01-01-philadelphia-san-jose.html
-2026020654,2027-01-01,2027-01-01T23:00:00Z,PIT,MIN,2026-12-31T22:20:23+00:00,shadow-v1.21,,7f5f406efbd87f71,Pittsburgh,Minnesota,0.2685,0.3691,2.57,1.45,,,,,,,,,,,,/zapas/2027-01-01-minnesota-pittsburgh.html
+2026020654,2027-01-01,2027-01-01T23:00:00Z,PIT,MIN,2026-12-31T22:20:23+00:00,shadow-v1.21,away,7f5f406efbd87f71,Pittsburgh,Minnesota,0.2685,0.3691,2.57,1.45,,,,,,,,,,,,/zapas/2027-01-01-minnesota-pittsburgh.html

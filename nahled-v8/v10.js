@@ -112,6 +112,7 @@
       var n = 0, nt = 0;
       radky.forEach(function (r) {
         var x = g[r.dataset.gid], st = r.querySelector('.st'); if (!x || !st) return;
+        if (st.querySelector('.zv-ok,.zv-ko') || (st.querySelector('.skr.zv') && !st.querySelector('.zive'))) return;   // zive-v2.0: dohraný zápas už ukazuje „tip vyšel/nevyšel“ (zive.js)
         var z = st.querySelector('small.tipz'); if (z && !z.classList.contains('zk')) { n++; nt++; return; }
         if (!z) { z = document.createElement('small'); st.appendChild(z); }
         n++;
