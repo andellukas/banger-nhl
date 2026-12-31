@@ -167,7 +167,7 @@ a.karta.odk{padding:0 20px}
 .vr-t{min-width:0;font-size:14px;font-weight:600}
 .vr-t>span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .vr-t b{margin-left:4px;color:var(--s);font-weight:700}
-.vr-t small{display:block;margin-top:1px;font-size:13px;font-weight:500;color:var(--s);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vr-t small{display:block;margin-top:1px;font-size:13px;font-weight:500;color:var(--s);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;text-wrap:pretty}
 .vr-v{text-align:right}
 .vr-v b{display:block;font-size:15px;font-weight:800;letter-spacing:-.01em;white-space:nowrap}
 .vr-v small{display:block;font-size:13px;font-weight:500;color:var(--m)}
@@ -445,7 +445,7 @@ main .karta p.kurz b.num span{color:inherit;font:inherit}   /* v8-6.1: zelené +
 .tl-r.hranice::before{left:16px;height:2px;background:var(--ice)}
 .tl-n{font-size:13px;font-weight:600;color:var(--m);text-align:right}
 .tl-t{min-width:0;font-size:15px;font-weight:600;text-align:left}.tl-t>span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.tl-t small{display:block;margin-top:1px;font-size:13px;font-weight:500;color:var(--s);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tl-t small{display:block;margin-top:1px;font-size:13px;font-weight:500;color:var(--s);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;text-wrap:pretty}
 .tl-v b{font-size:15px;font-weight:700}.tl-v.ok b{color:var(--tip)}.tl-v.ko b{color:var(--s)}
 .tl-r .tl-t,.tl-r .tl-t>span,.tl-r .tl-t small{text-align:left!important}.tl-r .tl-v{text-align:right}
 /* v8-7.8 (kritik): čára postupu ne v barvě odkazů */
@@ -2760,7 +2760,7 @@ html.v9 body main section.sek.fd > .sek-h h2{font-size:16px!important;font-weigh
 html.v9 body main section.sek.fd > .sek-h h2::before{display:none!important}
 html.v9 body main .fd-r{display:flex;align-items:center;gap:12px;min-height:56px;padding:8px 20px;border-bottom:1px solid var(--ln)}
 html.v9 body main .fd-t{flex:1;min-width:0}
-html.v9 body main .fd-t b{display:block;font-size:16px;font-weight:600;color:var(--s);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html.v9 body main .fd-t b{display:block;font-size:16px;font-weight:600;color:var(--s);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;text-wrap:pretty}
 html.v9 body main .fd-t small,html.v9 body main .fd-c > small{display:block;font-size:13px;font-weight:400;color:var(--m)}
 html.v9 body main .fd-c{text-align:right;flex:none}
 html.v9 body main .fd-c b{display:block;font-size:16px;font-weight:600;color:var(--s)}
@@ -2829,3 +2829,34 @@ html.v9 body main .srv-d{margin:0;padding:0 0 16px;font-size:13px;line-height:18
 }
 html.v9 body main .srv-hero .hk-p.srv-my{margin-top:8px;max-width:none;color:var(--t)}   /* srovnani-v1.1: věta o BANGERu nad tlačítkem */
 /* /srovnani-v1.0 */
+/* predplatne-v2.0 (Lukáš 31. 12. 18:28: seznam na mobilu moc dlouhý): 3 hlavní přínosy + „A k tomu N dalších nástrojů“.
+   Mobil: zavřený řádek (čtverec „+N“, nadpis 16, šedý výčet 13 na 1 řádek, ikona +/−), po rozbalení 2 sloupce jen s názvy.
+   Počítač (≥ 720 px): stejné názvy rovnou jako mřížka, bez rozbalování. Zdroj PREDPLATNE v postav.py. */
+html.v9 body main .pp-l .pp-dal-w{border-top:1px solid var(--ln)}
+html.v9 body main .pp-l details.pp-dal > summary{display:grid;grid-template-columns:40px minmax(0,1fr) 16px;align-items:center;column-gap:12px;min-height:64px;padding:12px 0;box-sizing:border-box;list-style:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+html.v9 body main .pp-l details.pp-dal > summary::-webkit-details-marker{display:none}
+html.v9 body main .pp-l .pp-dal-n{display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:12px;background:rgba(255,255,255,.06);color:#32d17a;font-size:16px!important;line-height:20px;font-weight:600;font-variant-numeric:tabular-nums}
+html.v9 body main .pp-l .pp-dal-t{display:flex;flex-direction:column;min-width:0}
+html.v9 body main .pp-l .pp-dal-t b{font-size:16px!important;line-height:20px;font-weight:600;color:var(--t)}
+html.v9 body main .pp-l .pp-dal-t small{margin-top:4px;font-size:13px!important;line-height:18px;color:var(--s);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;text-wrap:pretty}
+html.v9 body main .pp-l details.pp-dal[open] .pp-dal-t small{visibility:hidden;height:0;margin:0}
+html.v9 body main .pp-l .pp-dal-z{width:16px;height:16px;color:#c9d1d9;background:linear-gradient(currentColor,currentColor) center/16px 2px no-repeat,linear-gradient(currentColor,currentColor) center/2px 16px no-repeat}
+html.v9 body main .pp-l details.pp-dal[open] .pp-dal-z{background:linear-gradient(currentColor,currentColor) center/16px 2px no-repeat}
+html.v9 body main .pp-l ul.pp-dal-l{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:16px;margin:0;padding:0 0 16px;list-style:none}
+html.v9 body main .pp-l ul.pp-dal-l li{display:flex;align-items:center;gap:8px;min-height:32px;margin:0;padding:0;font-size:13px!important;line-height:18px;font-weight:600;color:var(--t);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html.v9 body main .pp-l ul.pp-dal-l li::before{content:none!important}
+html.v9 body main .pp-l ul.pp-dal-l li svg{flex:0 0 16px;color:#32d17a}
+html.v9 body main .pp-l ul.pp-dal-l li span{overflow:hidden;text-overflow:ellipsis}
+html.v9 body main .pp-l .pp-dal-d{display:none}
+html.v9 body main .pp-l details.pp-dal > summary .pp-dal-t b{color:var(--t)!important}   /* predplatne-v2.1: nadpis vždy bílý, zeleně jen +N a fajfky */
+@media (min-width:1024px){html.v9 body main .plan .pp-l .pp-dal-d ul.pp-dal-l{display:flex;flex-wrap:wrap;column-gap:20px}html.v9 body main .plan .pp-l .pp-dal-d ul.pp-dal-l li{min-height:28px}}   /* predplatne-v2.1: v Ceníku na počítači názvy za sebou, Premium nevyroste nad Zdarma */
+@media (min-width:720px){
+ html.v9 body main .pp-l details.pp-dal{display:none}
+ html.v9 body main .pp-l .pp-dal-w{grid-column:1/-1}
+ html.v9 body main .pp-l .pp-dal-d{display:block;padding:16px 0 8px}
+ html.v9 body main .pp-l .pp-dal-d > p{margin:0 0 8px;font-size:13px!important;line-height:18px;font-weight:600;color:var(--s)}
+ html.v9 body main .pp-l .pp-dal-d ul.pp-dal-l{grid-template-columns:repeat(auto-fill,minmax(160px,1fr));padding-bottom:8px}
+ html.v9 body main #co-dostanes .pp-l{display:block!important}
+ html.v9 body main #co-dostanes .pp-l a.pp-r:nth-child(2){border-top:1px solid var(--ln)}
+}
+/* /predplatne-v2.0 */

@@ -12,7 +12,7 @@
 - **Model ověřený na 8 828 zápasech NHL (2019–2026)** zpětným testem walk-forward (každý zápas předpovězen jen
   z dřívějších dat): CORE 4.3 SE v2.5 trefil vítěze v 59,9 % zápasů, log-loss 0,661.
 - **Model vidí sestavu:** pozná, kdo za tým skutečně nastoupí, a když chybí opora, tip upraví.
-- **Předplatné 249 Kč** (první 3 dny zdarma) – Víš, proč zrovna tenhle tip: střelci, góly, brankáři a šance – ke každému tipu důvod; Kdo dá gól: střelci dne: kdo nejspíš skóruje a od jakého kurzu se to vyplatí; Vsadit, nebo nechat být?: doporučení ke každému zápasu, ne jen Tip dne. I s kurzem; Kdo je ve formě: útok, obrana a brankáři všech 32 týmů; Klub s analytikem Petrem: tip do mobilu, jakmile víme brankáře. Soutěž o měsíc zdarma; Kolik vsadit: jak sázet: částka na každý tip podle tvého rozpočtu.
+- **Předplatné 249 Kč** (první 3 dny zdarma) – Vsadit, nebo nechat být?: doporučení ke každému zápasu, ne jen Tip dne. I s kurzem; Víš, proč zrovna tenhle tip: střelci, góly, brankáři a šance – ke každému tipu důvod; Tip ti přijde do mobilu: jakmile víme brankáře. Klub s analytikem Petrem v Telegramu; Střelci dne: kdo nejspíš dá gól a od jakého kurzu se to vyplatí; Statistiky týmů: útok, obrana a brankáři všech 32 týmů; Jak sázet: kolik vsadit na každý tip podle tvého rozpočtu.
 - **Tipy na počet gólů** (víc/méně než 5,5) s veřejně vyhodnocenými výsledky u odehraných zápasů.
 - **Čeští hráči v NHL:** kdo dnes nastoupí, kdo chytá, čísla za sezónu a posledních 5 zápasů (data NHL).
 - **Upozornění e-mailem**, jakmile jsou u zápasu potvrzení oba brankáři.
@@ -36,7 +36,7 @@
 - [Tabulka NHL, forma týmů a šance na play-off](https://banger-tipy.cz/tabulka.html) – Aktuální tabulka NHL, forma týmů a šance každého týmu na postup do play-off.
 - [Metodika CORE 4.3 SE – jak počítáme tipy na NHL](https://banger-tipy.cz/metodika.html) – Podrobná metodika výpočtu BANGER: kvalita střel (xG), brankáři (GSAx), sestavy, únava a Elo, ověřeno na 8 831 zápasech NHL 2019–2026.
 - [Program NHL dnes v noci – zápasy v českém čase](https://banger-tipy.cz/program-nhl.html) – Program zápasů NHL na dnešní noc a zítřek v českém čase, u každého zápasu šance na výhru a tip, když se sázka vyplatí.
-- [Ceník – tipy na NHL zdarma a za 249 Kč](https://banger-tipy.cz/cenik.html) – Tip dne zdarma. Za 249 Kč měsíčně rozbor každého zápasu, Střelci dne, tip u každého zápasu, statistiky týmů, Telegram s klubem a Jak sázet.
+- [Ceník – tipy na NHL zdarma a za 249 Kč](https://banger-tipy.cz/cenik.html) – Tip dne zdarma. Za 249 Kč měsíčně tip u každého zápasu, rozbor s důvodem tipu, Telegram s klubem a 3 další nástroje.
 - [Proč BANGER – tipy na NHL, které nic neschovávají](https://banger-tipy.cz/proc-banger.html) – Každý tip zapsaný předem, výsledky veřejně i s prohrami. Proč jsme postavili BANGER a čím se liší od tipařů.
 - [Tipy na NHL do Telegramu a klub sázkařů](https://banger-tipy.cz/telegram.html) – Tipy na NHL samy do Telegramu po potvrzení brankářů a klub sázkařů s analytikem. V předplatném 249 Kč.
 - [Kdo dá dnes gól v NHL – Střelci dne](https://banger-tipy.cz/strelci-dne.html) – Všichni hráči dnešních zápasů NHL seřazení podle šance na gól, s kurzem, od kterého se sázka vyplatí. Z vlastního modelu, pro předplatitele BANGERu.

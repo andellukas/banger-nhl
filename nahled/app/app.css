@@ -1153,3 +1153,6 @@ html body #v-zapasy a.cz-app::after{content:"";width:7px;height:7px;flex:none;bo
 #hero .fd8{padding-bottom:24px}
 #hero .fd8-r{min-height:48px;padding:4px 0}
 #hero .fd8-p{padding-top:8px}
+
+/* predplatne-v2.1 (kritik): text v tlačítku nabídky svisle na střed – flex měl align-items:normal (stretch), text stál nahoře */
+#nabidka .btn-gold{align-items:center!important}
