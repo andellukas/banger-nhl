@@ -1,0 +1,28 @@
+# BANGER – neomezené členství pro Lukáše a Petra (neomezene-v1.0, Lukáš 31. 12. 2026)
+# Ruční spuštění, bez vstupů. Nastaví premium_until = 2099-12-31 23:59:59 účtům v seznamu níže.
+# Účty jsou zapsané jen jako SHA-256 otisk e-mailu (malými písmeny) – e-mail se v repu ani v logu neobjeví.
+# Žádná platba se nezapisuje.
+name: BANGER neomezené členství
+on: { workflow_dispatch: {} }
+permissions: { contents: read }
+jobs:
+  neomezene:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Nastavit Premium bez konce
+        env:
+          DB_PASS: "${{ secrets.DB_PASS }}"
+          # 1 = Lukáš, 2 = Petr
+          OTISKY: "6733fb9576b78b27da90290497b05dd1a3be3c951e9f0cd165e03a60a0b06091 783eb089a2bccb6e6830b8ba54192f2c91ed1ff2ab6bd0571a04f65f21300301"
+        run: |
+          sudo apt-get install -y -qq mariadb-client >/dev/null
+          M="mysql -N -h sql24.web4u.cz -u bangerti -p$DB_PASS bangerti"
+          i=0
+          for h in $OTISKY; do
+            i=$((i+1))
+            echo "$h" | grep -Eq '^[0-9a-f]{64}$' || { echo "účet $i: špatný otisk"; exit 1; }
+            n=$($M -e "UPDATE users SET premium_until = '2099-12-31 23:59:59' WHERE SHA2(LOWER(TRIM(email)), 256) = '$h'; SELECT ROW_COUNT();" | tail -1)
+            ma=$($M -e "SELECT COUNT(*) FROM users WHERE SHA2(LOWER(TRIM(email)), 256) = '$h' AND premium_until = '2099-12-31 23:59:59'" | tail -1)
+            if [ "$ma" -ge 1 ]; then echo "účet $i: změněno $n, Premium do 31. 12. 2099 (účet má neomezené členství)"
+            else echo "účet $i: změněno 0 – účet s tímto e-mailem neexistuje"; fi
+          done
