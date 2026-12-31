@@ -1,7 +1,7 @@
 {
  "season": 20262027,
  "version": "shadow-v1.19",
- "updatedAt": "2026-12-31T04:11:11Z",
+ "updatedAt": "2026-12-31T06:12:12Z",
  "source": "výsledky NHL (api-web.nhle.com), spočítáno BANGERem",
  "teams": [
   {
@@ -327,32 +327,32 @@
    "ptsPct": 0.513
   },
   {
+   "team": "LAK",
+   "gp": 38,
+   "w": 18,
+   "l": 17,
+   "otl": 3,
+   "pts": 39,
+   "rw": 13,
+   "row": 16,
+   "gf": 118,
+   "ga": 120,
+   "form": "PPPVPPVVVV",
+   "ptsPct": 0.513
+  },
+  {
    "team": "SEA",
-   "gp": 37,
+   "gp": 38,
    "w": 16,
-   "l": 14,
+   "l": 15,
    "otl": 7,
    "pts": 39,
    "rw": 13,
    "row": 14,
-   "gf": 123,
-   "ga": 134,
-   "form": "VPPPVPPPPV",
-   "ptsPct": 0.527
-  },
-  {
-   "team": "LAK",
-   "gp": 37,
-   "w": 17,
-   "l": 17,
-   "otl": 3,
-   "pts": 37,
-   "rw": 12,
-   "row": 15,
-   "gf": 115,
-   "ga": 118,
-   "form": "VPPPVPPVVV",
-   "ptsPct": 0.5
+   "gf": 124,
+   "ga": 137,
+   "form": "PPPVPPPPVP",
+   "ptsPct": 0.513
   },
   {
    "team": "PHI",
@@ -412,17 +412,17 @@
   },
   {
    "team": "TOR",
-   "gp": 41,
+   "gp": 42,
    "w": 13,
-   "l": 21,
+   "l": 22,
    "otl": 7,
    "pts": 33,
    "rw": 11,
    "row": 13,
-   "gf": 115,
-   "ga": 136,
-   "form": "PVPPPPPPPV",
-   "ptsPct": 0.402
+   "gf": 117,
+   "ga": 139,
+   "form": "VPPPPPPPVP",
+   "ptsPct": 0.393
   },
   {
    "team": "CHI",
@@ -440,17 +440,17 @@
   },
   {
    "team": "VAN",
-   "gp": 41,
-   "w": 8,
+   "gp": 42,
+   "w": 9,
    "l": 31,
    "otl": 2,
-   "pts": 18,
-   "rw": 5,
-   "row": 7,
-   "gf": 104,
-   "ga": 170,
-   "form": "PPPVPPPVPP",
-   "ptsPct": 0.22
+   "pts": 20,
+   "rw": 6,
+   "row": 8,
+   "gf": 107,
+   "ga": 171,
+   "form": "PPVPPPVPPV",
+   "ptsPct": 0.238
   }
  ]
 }
