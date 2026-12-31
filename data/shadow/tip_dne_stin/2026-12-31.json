@@ -2,7 +2,7 @@
  "verze": "stin-tipdne-v1.0",
  "den": "2026-12-31",
  "casTipu": "2026-12-31T15:00:00Z",
- "aktualizace": "2026-12-31T22:51:02Z",
+ "aktualizace": "2026-12-31T23:06:17Z",
  "stav": "pred_zapasy",
  "uzavreno": false,
  "vyber": {
@@ -817,7 +817,7 @@
    "start": "2026-12-31T23:00:00Z",
    "home": "UTA",
    "away": "COL",
-   "zmrazeno": false,
+   "zmrazeno": true,
    "zaver": {
     "gameId": 2026020647,
     "start": "2026-12-31T23:00:00Z",
