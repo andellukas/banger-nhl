@@ -1,4 +1,5 @@
-/* rozbor-v1.6 (premium-v1.0, Lukáš 31. 12. 11:07 „musí to být opravdu prémiový“, kritik): zavřená karta = název + krátká hodnota na prvním řádku,
+/* rozbor-v1.7 (unava-v1.0, 31. 12.): karta Únava a odpočinek – tabulka jako Šance a obrana (bez pořadí), věty pod ní.
+   rozbor-v1.6 (premium-v1.0, Lukáš 31. 12. 11:07 „musí to být opravdu prémiový“, kritik): zavřená karta = název + krátká hodnota na prvním řádku,
    nadpis na celou šířku na 1 řádek; Brankáři pod jménem jen tým · potvrzený; Střelci dne nahoře „Nejvyšší šance: Jméno 48 %“, vysvětlivka „od 2,10 = …“.
    rozbor-v1.4 (kritik 4. kolo): v Rozboru 5 střelců, vysvětlivka na Střelcích dne nad seznamem, popisky řádků lidsky.
    rozbor-v1.3 (kritik 3. kolo): Góly – věta o šanci hned pod číslem; Brankáři pořadí + lidsky „chytá víc, než by měl“; Šance a obrana jen tabulka,
@@ -60,13 +61,13 @@
       });
       t.appendChild(l);
     }
-    if (k.k === 'sance' && k.s) {
+    if ((k.k === 'sance' || k.k === 'unava') && k.s) {   // unava-v1.0: stejná tabulka (dny volna, zápasy za 6 dní, cesta), bez pořadí v NHL
       var s = el('div', 'rb-s'); var hl = el('div', 'rb-sh'); hl.appendChild(el('b', '', z.away)); hl.appendChild(el('span', '', '')); hl.appendChild(el('b', '', z.home)); s.appendChild(hl);
       k.s.forEach(function (r) {
         var d = el('div', 'rb-sr');
-        var sh = r.a === r.h, va = el('span', 'rb-sv' + (r.la && !sh ? ' lep' : '')); va.appendChild(el('b', 'num', r.a)); va.appendChild(el('small', 'num', r.ra + '.\u00a0v\u00a0NHL')); d.appendChild(va);
-        var sn = el('span', 'rb-sn', r.n); if (/soupeře$/.test(r.n)) sn.appendChild(el('small', '', 'méně je lépe')); d.appendChild(sn);
-        var vh = el('span', 'rb-sv' + (r.lh && !sh ? ' lep' : '')); vh.appendChild(el('b', 'num', r.h)); vh.appendChild(el('small', 'num', r.rh + '.\u00a0v\u00a0NHL')); d.appendChild(vh);
+        var sh = r.a === r.h, va = el('span', 'rb-sv' + (r.la && !sh ? ' lep' : '')); va.appendChild(el('b', 'num', r.a)); if (r.ra) va.appendChild(el('small', 'num', r.ra + '.\u00a0v\u00a0NHL')); d.appendChild(va);
+        var sn = el('span', 'rb-sn', r.n); if (/soupeře$/.test(r.n) || r.m) sn.appendChild(el('small', '', 'méně je lépe')); d.appendChild(sn);
+        var vh = el('span', 'rb-sv' + (r.lh && !sh ? ' lep' : '')); vh.appendChild(el('b', 'num', r.h)); if (r.rh) vh.appendChild(el('small', 'num', r.rh + '.\u00a0v\u00a0NHL')); d.appendChild(vh);
         s.appendChild(d);
       });
       t.appendChild(s);
@@ -81,6 +82,7 @@
       t.appendChild(sez);
       var o = el('a', 'odk', 'Všichni střelci dne'); o.href = KOR + 'strelci-dne.html'; o.appendChild(el('span', 'chev')); t.appendChild(o);
     }
+    if (k.k === 'brankari') { var o3 = el('a', 'odk', 'Brankáři všech dnešních zápasů'); o3.href = KOR + 'kdo-chyta-dnes.html'; o3.appendChild(el('span', 'chev')); t.appendChild(o3); }   // brankari-dnes-v1.0
     if (k.k === 'sance') { var o2 = el('a', 'odk', 'Celá tabulka týmů'); o2.href = KOR + 'statistiky.html'; o2.appendChild(el('span', 'chev')); t.appendChild(o2); }
     return t;
   }
