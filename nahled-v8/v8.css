@@ -3033,3 +3033,30 @@ html.v9 body main .vipz.kp .akce .cena{margin-top:8px}
 @media (max-width:719px) and (min-height:840px){html.v9:not(.klub-prem) body main .klub-dl .dl-v{display:block!important}html.v9:not(.klub-prem) body main .vipz.kp{margin-top:23px!important;padding-top:25px!important;padding-bottom:25px!important}html.v9:not(.klub-prem) body main .vipz.kp .hk-p{margin-top:17px!important}html.v9:not(.klub-prem) body main .vipz.kp .akce{margin-top:25px!important}html.v9:not(.klub-prem) body main .klub-dl{margin-top:38px!important}html.v9:not(.klub-prem) body main .klub-dl .dl{padding-top:19px!important;padding-bottom:19px!important}html.klub-zk body main .klub-dl .dl-x{display:flex!important}html.klub-zk.klub-zk body main section.karta.v10-klub.v10-klub{margin-top:19px!important;padding-top:21px!important;padding-bottom:21px!important}html.klub-zk body main .klub-dl{margin-top:26px!important}html.klub-zk body main .klub-dl .dl{padding-top:15px;padding-bottom:15px}html.klub-conn body main .klub-dl .dl-x{display:flex!important}html.klub-conn.klub-conn body main section.karta.v10-klub.v10-klub{margin-top:22px!important;padding-top:24px!important;padding-bottom:24px!important}html.klub-conn body main .klub-dl{margin-top:28px!important}html.klub-conn body main .klub-dl .dl{padding-top:18px;padding-bottom:18px}}
 @media (max-width:719px) and (min-height:844px){html.v9:not(.klub-prem) body main .klub-dl .dl-v{display:block!important}html.v9:not(.klub-prem) body main .vipz.kp{margin-top:23px!important;padding-top:25px!important;padding-bottom:25px!important}html.v9:not(.klub-prem) body main .vipz.kp .hk-p{margin-top:17px!important}html.v9:not(.klub-prem) body main .vipz.kp .akce{margin-top:25px!important}html.v9:not(.klub-prem) body main .klub-dl{margin-top:42px!important}html.v9:not(.klub-prem) body main .klub-dl .dl{padding-top:19px!important;padding-bottom:19px!important}}
 /* /klub-novacek-v1.2 stupně */
+/* betano-v1.0 (Lukáš 31. 12. 20:34): Kde vsadit = jen „Doporučujeme Betano“ – jeden řádek ve dvou patrech (jako řádky Co dostaneš: 16/13), kurz vpravo šedě, bez loga a bez nové barvy */
+html.v9 body main a.odk.kv-dop{display:flex;align-items:center;gap:12px;min-height:64px;padding-top:12px;padding-bottom:12px;box-sizing:border-box;color:var(--t);text-decoration:none}
+html.v9 body main a.odk.kv-dop .kv-t{display:flex;flex-direction:column;min-width:0;flex:1 1 auto}
+html.v9 body main a.odk.kv-dop .kv-t b{font-size:16px!important;line-height:20px;font-weight:600;color:var(--t)}
+html.v9 body main a.odk.kv-dop .kv-t small{margin-top:4px;font-size:13px!important;line-height:18px;font-weight:400;color:var(--s)}
+html.v9 body main a.odk.kv-dop .kv-c{margin-left:auto;flex:0 0 auto;font-size:13px;color:var(--s);white-space:nowrap}
+html.v9 body main a.odk.kv-dop .kv-c b{font-size:16px;font-weight:600;color:var(--t)}
+html.v9 body main a.odk.kv-dop:active{opacity:.7}
+@media (hover:hover){html.v9 body main a.odk.kv-dop:hover .kv-t b{color:#32d17a}}
+html.v9 body main a.odk.kv-dop .kv-c.kv-2{display:flex;flex-direction:column;align-items:flex-end;gap:2px;line-height:20px}html.v9 body main a.odk.kv-dop .kv-c.kv-2 span,html.v9 body main a.odk.kv-dop .kv-c.kv-2 b{line-height:20px}html.v9 body main a.odk.kv-dop .kv-c.kv-2>span{height:20px}
+html.v9 body main .pozn.kv-proc{margin-top:8px}
+/* /betano-v1.0 */
+/* kdo-mluvi-v1.0 (Lukáš 31. 12. 20:34): Proč BANGER – nejdřív živý člověk Petr, pod ním pět robotů a pod nimi CORE 4.3 SE */
+html.v9 body main .km .km-petr{padding:0;overflow:hidden}
+html.v9 body main .km .km-h{display:grid;grid-template-columns:48px 1fr;gap:12px;align-items:center;padding:16px 16px 0}
+html.v9 body main .km .km-a{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:#32d17a;color:#062612;font-size:16px;font-weight:700;letter-spacing:.02em}
+html.v9 body main .km .km-n b{display:block;font-size:20px;font-weight:700;line-height:1.2;color:var(--t);letter-spacing:-.01em}
+html.v9 body main .km .km-tag{margin-left:8px;font-size:13px;font-weight:600;color:#32d17a;letter-spacing:0}
+html.v9 body main .km .km-n small{display:block;margin-top:4px;font-size:13px;line-height:1.4;color:var(--s)}
+html.v9 body main .km .km-p{margin:0;padding:12px 16px 16px;border-top:0!important;font-size:16px;line-height:1.45;color:var(--s)}
+html.v9 body main .km .km-odk{min-height:48px;padding:0 16px;border-top:1px solid rgba(255,255,255,.06)}
+html.v9 body main .km .km-core{list-style:none;border-top:1px solid rgba(255,255,255,.06);background:rgba(255,255,255,.025)}
+html.v9 body main .km .km-core .odk{display:grid;grid-template-columns:32px 1fr 16px;gap:12px;align-items:center;min-height:56px;padding:14px 16px;font-weight:400}
+html.v9 body main .km .km-c-a{width:32px;height:32px;border-radius:50%;box-sizing:border-box;border:1px solid rgba(50,209,122,.35);background:rgba(50,209,122,.1) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2332d17a' stroke-width='2' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='M12 3l9 5-9 5-9-5z'/%3E%3Cpath d='M3 13l9 5 9-5'/%3E%3C/svg%3E") center/16px no-repeat}
+html.v9 body main .km .km-c-t b{display:block;font-size:16px;font-weight:600;line-height:1.35;color:var(--t)}
+html.v9 body main .km .km-c-t small{display:block;margin-top:2px;font-size:13px;line-height:1.4;color:var(--s);font-weight:400}
+/* /kdo-mluvi-v1.0 */
