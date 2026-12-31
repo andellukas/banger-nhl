@@ -1,6 +1,6 @@
 {
  "model": "CORE 4.3 SE v2.5",
- "vytvoreno": "2026-12-31T00:23:23Z",
+ "vytvoreno": "2026-12-31T00:38:43Z",
  "tipDne": 2026020646,
  "tipyZamcene": false,
  "tipuDnes": 3,
@@ -242,7 +242,7 @@
    "awayName": "Edmonton Oilers",
    "slug": "2026-12-30-edmonton-boston",
    "hasGoals": true,
-   "cas": "v noci 1:30",
+   "cas": "Hraje se",
    "kdy": "v noci na čtvrtek 1:30",
    "fav": "EDM",
    "favShort": "Edmonton",
@@ -310,8 +310,8 @@
    },
    "gkAlt": {},
    "gkNepotvrzen": [],
-   "verdikt": null,
-   "rozborZamceny": true,
+   "verdikt": "Bez sázky na vítěze. Výhoda proti sázkovkám nestačí.",
+   "rozborZamceny": false,
    "tipDrive": null
   },
   {
