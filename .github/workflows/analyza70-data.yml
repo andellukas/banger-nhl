@@ -1,0 +1,62 @@
+name: BANGER analýza 70 % – podklady
+
+# analyza70-data-v1.0 (31. 12. 2026): podklady pro analýzu Tip dne 70 % a dalších trhů (handicap, góly).
+# Jen čte cache backtestu a veřejné archivy kurzů. Nemění web, živý model, main ani shadow-data.
+# Výsledek jde na samostatnou větev analyza-70-data (jde kdykoli smazat).
+on:
+  workflow_dispatch:
+    inputs:
+      run:
+        description: "Číslo běhu zpětného testu na větvi backtest-results (runs/<N>/games.csv)"
+        default: "20"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: banger-analyza70
+  cancel-in-progress: false
+
+jobs:
+  podklady:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install
+        run: pip install -q pandas openpyxl xlrd lxml scikit-learn
+
+      - name: Restore data cache
+        uses: actions/cache/restore@v4
+        with:
+          path: backtest/cache
+          key: backtest-data-${{ github.run_id }}
+          restore-keys: |
+            backtest-data-
+            shadow-data-
+
+      - name: Predikce z backtest-results
+        run: |
+          git fetch -q --depth 1 origin backtest-results
+          git show "FETCH_HEAD:runs/${{ inputs.run }}/games.csv" > /tmp/games.csv
+          wc -l /tmp/games.csv; ls backtest/cache | head -50
+
+      - name: Podklady
+        run: python scripts/analyza70_data.py /tmp/games.csv /tmp/podklady
+
+      - name: Nahrát na větev analyza-70-data
+        run: |
+          set -e
+          cd /tmp/podklady && ls -la
+          git init -q . && git checkout -q -b analyza-70-data
+          git -c user.name="Lukáš Anděl" -c user.email="info@vyskovepraceandel.cz" add -A
+          git -c user.name="Lukáš Anděl" -c user.email="info@vyskovepraceandel.cz" commit -q -m "Podklady analýzy 70 % (běh ${{ github.run_number }})"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" analyza-70-data
