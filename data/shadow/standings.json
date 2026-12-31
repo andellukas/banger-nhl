@@ -1,7 +1,7 @@
 {
  "season": 20262027,
  "version": "shadow-v1.19",
- "updatedAt": "2026-12-31T02:09:09Z",
+ "updatedAt": "2026-12-31T04:11:11Z",
  "source": "výsledky NHL (api-web.nhle.com), spočítáno BANGERem",
  "teams": [
   {
@@ -20,17 +20,17 @@
   },
   {
    "team": "EDM",
-   "gp": 41,
-   "w": 28,
+   "gp": 42,
+   "w": 29,
    "l": 9,
    "otl": 4,
-   "pts": 60,
-   "rw": 20,
-   "row": 26,
-   "gf": 145,
-   "ga": 109,
-   "form": "VVVVPVVVVP",
-   "ptsPct": 0.732
+   "pts": 62,
+   "rw": 21,
+   "row": 27,
+   "gf": 149,
+   "ga": 110,
+   "form": "VVVPVVVVPV",
+   "ptsPct": 0.738
   },
   {
    "team": "MIN",
@@ -75,6 +75,20 @@
    "ptsPct": 0.662
   },
   {
+   "team": "FLA",
+   "gp": 40,
+   "w": 24,
+   "l": 11,
+   "otl": 5,
+   "pts": 53,
+   "rw": 19,
+   "row": 22,
+   "gf": 133,
+   "ga": 114,
+   "form": "VVVPPVPVVV",
+   "ptsPct": 0.662
+  },
+  {
    "team": "VGK",
    "gp": 41,
    "w": 21,
@@ -101,20 +115,6 @@
    "ga": 108,
    "form": "VVPPPVPVPV",
    "ptsPct": 0.671
-  },
-  {
-   "team": "FLA",
-   "gp": 39,
-   "w": 23,
-   "l": 11,
-   "otl": 5,
-   "pts": 51,
-   "rw": 19,
-   "row": 22,
-   "gf": 130,
-   "ga": 111,
-   "form": "PVVVPPVPVV",
-   "ptsPct": 0.654
   },
   {
    "team": "NSH",
@@ -187,6 +187,20 @@
    "ptsPct": 0.575
   },
   {
+   "team": "BUF",
+   "gp": 40,
+   "w": 20,
+   "l": 14,
+   "otl": 6,
+   "pts": 46,
+   "rw": 14,
+   "row": 20,
+   "gf": 131,
+   "ga": 129,
+   "form": "PVVVVVVVPP",
+   "ptsPct": 0.575
+  },
+  {
    "team": "STL",
    "gp": 41,
    "w": 21,
@@ -199,20 +213,6 @@
    "ga": 134,
    "form": "PPPPVVVVPP",
    "ptsPct": 0.561
-  },
-  {
-   "team": "BUF",
-   "gp": 39,
-   "w": 20,
-   "l": 14,
-   "otl": 5,
-   "pts": 45,
-   "rw": 14,
-   "row": 20,
-   "gf": 128,
-   "ga": 126,
-   "form": "PPVVVVVVVP",
-   "ptsPct": 0.577
   },
   {
    "team": "NYR",
@@ -286,17 +286,17 @@
   },
   {
    "team": "BOS",
-   "gp": 39,
+   "gp": 40,
    "w": 21,
-   "l": 17,
+   "l": 18,
    "otl": 1,
    "pts": 43,
    "rw": 16,
    "row": 20,
-   "gf": 131,
-   "ga": 122,
-   "form": "VPPVPPPPVV",
-   "ptsPct": 0.551
+   "gf": 132,
+   "ga": 126,
+   "form": "PPVPPPPVVP",
+   "ptsPct": 0.537
   },
   {
    "team": "ANA",
