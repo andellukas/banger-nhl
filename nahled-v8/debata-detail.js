@@ -1,4 +1,5 @@
-/* debata-detail-v1.1 (kritik 31. 12.): první věta tučně jako závěr, nejvýš 4 věty, zbytek pod „Víc“; zámek: 6 robotů, při otevřeném zámku se schová řádek Celá debata.
+/* debata-detail-v1.3 (kritik 2. kolo): na první pohled 3 věty; zámek bez rozmazaného textu – šedé čáry a „Co se dozvíš“, jediná výzva (řádek Celá debata 249 Kč se při zámku schová).
+   debata-detail-v1.1 (kritik 31. 12.): první věta tučně jako závěr, nejvýš 4 věty, zbytek pod „Víc“; zámek: 6 robotů, při otevřeném zámku se schová řádek Celá debata.
    debata-detail-v1.0 (Lukáš 31. 12. 2026 10:00: „hlavním tahákem bude detailní rozbor, PROČ tipujeme právě takhle“).
    U každého robota v Debatě k zápasu řádek „Proč takhle ›“ – po klepnutí se pod zprávou rozbalí detailní úvaha (otevřená vždy jen jedna).
    Úvahy nejsou ve stránce: přijdou ze serveru jako placená sada „uvahy-RRRR-MM-DD“ (api/unlock.php, předplatné a zkouška zdarma).
@@ -52,9 +53,9 @@
       d.appendChild(s);
     }
     var pp = u.p || [];
-    pp.slice(0, 4).forEach(function (t, i) { d.appendChild(el('p', i === 0 ? 'db-uv1' : '', t)); });
-    if (pp.length > 4) {
-      var dal = el('div', 'db-uvd'); dal.hidden = true; pp.slice(4).forEach(function (t) { dal.appendChild(el('p', '', t)); });
+    pp.slice(0, 3).forEach(function (t, i) { d.appendChild(el('p', i === 0 ? 'db-uv1' : '', t)); });
+    if (pp.length > 3) {
+      var dal = el('div', 'db-uvd'); dal.hidden = true; pp.slice(3).forEach(function (t) { dal.appendChild(el('p', '', t)); });
       var v = el('button', 'db-vic'); v.type = 'button'; v.setAttribute('aria-expanded', 'false'); v.appendChild(el('span', '', 'Víc')); v.appendChild(el('span', 'db-chev')).setAttribute('aria-hidden', 'true');
       v.addEventListener('click', function () { var on = dal.hidden; dal.hidden = !on; v.setAttribute('aria-expanded', on ? 'true' : 'false'); v.firstChild.textContent = on ? 'Méně' : 'Víc'; });
       d.appendChild(dal); d.appendChild(v);
@@ -66,12 +67,16 @@
     var rb = el('div', 'db-uvr');   // debata-detail-v1.1 (kritik): 6 robotů, 6 pohledů na zápas
     var av = el('span', 'db-uva'); av.setAttribute('aria-hidden', 'true');
     [['Šé', 'verdikt'], ['Pr', 'model'], ['Ku', 'trh'], ['Br', 'skeptik'], ['Gó', 'goly'], ['Ko', 'kouc']].forEach(function (x) { av.appendChild(el('span', 'db-a db-a-' + x[1], x[0])); });
-    rb.appendChild(av); var rt = el('span', 'db-uvrt'); rt.appendChild(el('b', '', '6 robotů, 6 pohledů na zápas')); rt.appendChild(el('small', '', 'U každého rozbor, proč to vidí právě takhle'));
+    rb.appendChild(av); var rt = el('span', 'db-uvrt'); rt.appendChild(el('b', '', '6 robotů, 6 pohledů na zápas')); rt.appendChild(el('small', '', 'Šéftipér, Profesor, Kurzař, Brzdař, Gólomat a Kouč'));
     rb.appendChild(rt); d.appendChild(rb);
-    var uk = el('div', 'db-uvb'); uk.setAttribute('aria-hidden', 'true');
-    UKAZKA.forEach(function (t) { uk.appendChild(el('p', '', t)); }); d.appendChild(uk);
+    var sk = el('div', 'db-uvsk'); sk.setAttribute('aria-hidden', 'true');
+    [92, 78, 60].forEach(function (w) { var i = el('i'); i.style.width = w + '%'; sk.appendChild(i); }); d.appendChild(sk);
     var c = el('div', 'db-uvcta');
-    c.appendChild(el('p', '', 'Odemkneš úvahy všech robotů: šance a síla týmů, kurzy a výhoda, brankáři a forma, rizika, góly a od jakého kurzu se sázka vyplatí.'));
+    c.appendChild(el('p', 'db-uvct', 'Co se dozvíš'));
+    var ul = el('ul', 'db-uvl');
+    ['Proč tip padl právě takhle – u každého ze 6 robotů', 'Od jakého kurzu se sázka vyplatí a co ji může pokazit', 'Brankáři, forma, góly a střelci k zápasu']
+      .forEach(function (t) { ul.appendChild(el('li', '', t)); });
+    c.appendChild(ul);
     var z = k.querySelector('a.db-z'), a = el('a', 'btn-z', 'Vyzkoušet 3 dny zdarma');
     a.href = z ? z.getAttribute('href') : '..' + S + 'ucet.html';
     c.appendChild(a); d.appendChild(c); return d;
@@ -101,7 +106,7 @@
   }
   function zamceno() {
     var v = k.querySelector('.db-r.db-v .db-t'); if (!v || v.querySelector('.db-pr')) return;
-    tlacitko(v, panelZamek, true); k.classList.add('db-det');
+    tlacitko(v, panelZamek, true); k.classList.add('db-det', 'db-zam');
   }
   function spust() {
     if (hotovo || !k.dataset.deb) return; hotovo = true;

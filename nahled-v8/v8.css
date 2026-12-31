@@ -2545,6 +2545,17 @@ html.ja-prem body main .plan-h a.pp-zdarma{display:none!important}
 @media (min-width:900px){html.v9 body main .plan-h a.pp-zdarma{display:none!important}}
 html.v9 body main .plan-h .akce .pp-aktivni + .btn-s.pp-dalsi{margin-top:12px}
 /* /predplatne-v1.4 */
+/* predplatne-v1.5 (kritik 4): Účet – stav zkoušky jednou, ztráta po zkoušce + Ceník; úvod – Proč BANGER samostatně; Ceník – ukázka jako karta tipu */
+html.v9 #ucIn .uc-r[hidden]{display:none!important}
+html.v9 #ucPlany .uc-ztrata{margin:0;padding:12px 0 0;font-size:13px!important;line-height:18px;color:var(--s)}
+html.v9 #ucPlany a.uc-cenik{display:flex;justify-content:center;align-items:center;width:auto;min-height:48px;margin:12px 16px 16px!important}
+html.v9 #ucPlany .uc-ztrata{padding-left:16px!important;padding-right:16px!important;border:0!important}
+html.v9 body main #co-dostanes nav.pp-proc{margin-top:8px}
+html.v9 body main .uk-tip h2{font-size:20px!important;line-height:26px}
+html.v9 body main .uk-tip .kurz{margin-top:12px}
+html.v9 body main .uk-tip + .leg{margin-top:8px;font-size:13px!important;line-height:18px;color:var(--s)}
+@media (min-width:900px){html.v9 body main:has(> .plan-h) > section.karta.plan.plan:not(.plan-h){align-self:start}}
+/* /predplatne-v1.5 */
 /* predplatne-v1.1 (příčina 6 chyb zámku 644/648 px): u odehraného zápasu má karta Tip dne navíc řádky výsledku; věta .txt se ukazuje od 641 px
    (pravidlo max-height:640px výš) a karta pak končí na 652 px pod okrajem. U odehraného zápasu se věta ukáže až od 652 px. */
 @media (max-width:719px) and (max-height:651px){html.v9 body main .blok:has(.vys-r) .txt{display:none!important}}
@@ -2599,7 +2610,15 @@ html body main .deb-k .db-uvrt{min-width:0;display:flex;flex-direction:column}
 html body main .deb-k .db-uvrt b{font-size:16px;line-height:20px;font-weight:600;color:var(--t)}
 html body main .deb-k .db-uvrt small{font-size:13px;line-height:18px;color:var(--s)}
 html.v9.v9 body main .deb-k.db-zo .db-z{display:none!important}
-html body main #debata .deb-k.db-det .db-body{display:none}   /* v1.2: na stránce zápasu jsou detaily v „Proč takhle“, zavřená debata krátká */
+html body main #debata .deb-k.db-det .db-body{display:none}
+/* debata-detail-v1.3 (kritik 2. kolo): zámek = jedna výzva, šedé čáry místo rozmazaného textu, Co se dozvíš */
+html.v9.v9 body main #debata .deb-k.db-zam .db-z{display:none!important}
+html body main .deb-k .db-uvsk{display:flex;flex-direction:column;gap:8px;margin:0 0 16px}
+html body main .deb-k .db-uvsk i{display:block;height:8px;border-radius:4px;background:rgba(255,255,255,.08)}
+html body main .deb-k .db-uvcta .db-uvct{font-size:13px;line-height:18px;font-weight:600;color:var(--t)}
+html body main .deb-k .db-uvl{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
+html body main .deb-k .db-uvl li{position:relative;padding-left:16px;font-size:13px;line-height:18px;color:var(--s)}
+html body main .deb-k .db-uvl li::before{content:"";position:absolute;left:2px;top:7px;width:5px;height:5px;border-radius:50%;background:#32d17a}   /* v1.2: na stránce zápasu jsou detaily v „Proč takhle“, zavřená debata krátká */
 /* /debata-detail-v1.0 */
 /* zpet-v1.2 (Lukáš 31. 12. 10:01, kritik kolo 2): plovoucí tlačítko Zpět na mobilu – jen podstránky, vlevo dole, průhledné, bez stínu, záře a přechodů barev (zpet.js); v klidu ztlumené na 60 %, nad textem se neschovává */
 .zpet-f{display:none}
@@ -2670,3 +2689,7 @@ html.v9 body main .st-tab3 thead th{background:none}
 /* Debata: ikona nadpisu podle v9 šedá (žádná fialová) */
 html.v9 body section[data-ik="deb"]{--zc:#9aa3ad;--zi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%239aa3ad' stroke-width='2.2' stroke-linejoin='round'%3E%3Cpath d='M4 5h16v11H9l-5 4z'/%3E%3C/svg%3E")}
 /* /premium-v1.0 */
+/* predplatne-v1.6 (Lukáš 31. 12. 11:41): tlačítka nákupu vidět, bez zapnutého placení klepnutí ukáže jen krátkou šedou hlášku dole (fixní, rozložení se nehne) */
+.pl-brzy{position:fixed;left:50%;bottom:16px;z-index:60;margin:0;padding:8px 16px;transform:translate(-50%,8px);border-radius:8px;background:var(--k2);border:1px solid var(--ln);color:var(--s);font-size:13px;line-height:18px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s,transform .15s}
+.pl-brzy.on{opacity:1;transform:translate(-50%,0)}
+/* /predplatne-v1.6 */
