@@ -4,7 +4,7 @@
 // Data: /data/dnes.json (generátor), účet a kredity: /api/*.php (server-v0.3).
 // Všechna data se vkládají přes textContent, nikdy jako HTML.
 'use strict';
-const VERZE = 'app-v3.9';   // app-v3.9 (ucet-neomezene-v1.0): Neomezené členství     // app-v3.8 (kurzy-cz-v2.0): Tip dne a favorité s nejlepším českým kurzem a názvem sázkovky   // app-v3.7 (ucet-login-v1.0): u Přihlásit bez souhlasů   // app-v3.5 (predplatne-v1.7): z nabídky jen premium_month (249 Kč měsíčně)   // app-v3.2 (menu-bez-cechu-v1.0): Češi v NHL pod dnešními zápasy   // app-v3.1 (jak-sazet-v1.0): Bankroll v menu a liště přejmenován na Jak sázet   // app-v2.54: vítěz od 2021/22; app-v2.53 (backtest-od-2023): zpětný výpočet od roku z test.json (góly od 2023/24)   // app-v2.26: tlačítko Vstoupit do klubu VIP
+const VERZE = 'app-v4.8';   // app-v4.8 (rok-od-v1.0, Lukáš 31. 12. 20:34): „od 6. 12. 2026“ i s rokem     // app-v3.9 (ucet-neomezene-v1.0): Neomezené členství     // app-v3.8 (kurzy-cz-v2.0): Tip dne a favorité s nejlepším českým kurzem a názvem sázkovky   // app-v3.7 (ucet-login-v1.0): u Přihlásit bez souhlasů   // app-v3.5 (predplatne-v1.7): z nabídky jen premium_month (249 Kč měsíčně)   // app-v3.2 (menu-bez-cechu-v1.0): Češi v NHL pod dnešními zápasy   // app-v3.1 (jak-sazet-v1.0): Bankroll v menu a liště přejmenován na Jak sázet   // app-v2.54: vítěz od 2021/22; app-v2.53 (backtest-od-2023): zpětný výpočet od roku z test.json (góly od 2023/24)   // app-v2.26: tlačítko Vstoupit do klubu VIP
 //   // app-v2.25: zamčené tipy kromě Tipu dne, hlídání brankářů jen v předplatném
 //   // app-v2.24: nabídka Celý BANGER za 249 Kč místo jen Kdo dá gól (Lukáš 25. 12. 20:30)
 // app-v2.23: góly proti čáře sázkovky
@@ -907,13 +907,13 @@ async function nactiVysledky() {
   t8.appendChild(el('p', 'hk8-v num ok', `${TV.zisk > 0 ? '+' : TV.zisk < 0 ? '\u2212' : ''}${tis(Math.abs(TV.zisk))}\u00a0Kč`));
   { const pv = el('p', 'hk8-p'); pv.appendChild(el('span', 'hk-r1', 'zpětný výpočet: 100\u00a0Kč na každý tip')); pv.appendChild(el('span', 'hk-r2', `(${Tpres} ${zze(TV.tipu)} ${tis(TV.tipu)} tipů vyšlo)`)); t8.appendChild(pv); }   // app-v1.35: po řádcích jako Góly
   const tr8 = el('div', 'hk8-r'); const a8 = el('span', null, 'Vítěze trefíme v '); a8.appendChild(el('b', 'num', `${Math.round(TE.trefaModel || 60)}\u00a0%`)); a8.append(' zápasů'); a8.childNodes[a8.childNodes.length - 1].textContent = ' všech zápasů'; tr8.appendChild(a8); t8.appendChild(tr8);   // app-v1.48 (kritik 5. kolo): jedna věta   // app-v1.44 jako web   // app-v1.34 (Lukáš 22:20): přesnost modelu místo 55 % tipů   // app-v0.95 (kritik): 59,9 vs 60,7 mátlo
-  const zh = el('div', 'sec-h'); zh.appendChild(el('h2', null, 'Všechny naše tipy')); zh.appendChild(el('span', 'meta', 'od 6.\u00a012.'));
+  const zh = el('div', 'sec-h'); zh.appendChild(el('h2', null, 'Všechny naše tipy')); zh.appendChild(el('span', 'meta', 'od 6.\u00a012.\u00a02026'));
   // app-v0.82: karta živých tipů – zisk/ztráta, křivka, trefeno X z Y
   const s = el('section', 'hk8 zive8');
   const od = tipy.length ? tipy[tipy.length - 1].gameDate.split('-') : null;
-  zh.querySelector('.meta').textContent = od ? `od ${+od[2]}.\u00a0${+od[1]}.` : '';   // app-v1.08 jako web
+  zh.querySelector('.meta').textContent = od ? `od ${+od[2]}.\u00a0${+od[1]}.\u00a0${od[0]}` : '';   // app-v1.08 jako web; rok-od-v1.0 (31. 12.): i s rokem
   s.appendChild(el('p', 'hk8-v num' + (zisk < 0 ? ' ko' : zisk > 0 ? ' ok' : ''), `${zisk > 0 ? '+' : zisk < 0 ? '−' : ''}${Math.abs(zisk)}\u00a0Kč`));
-  s.appendChild(el('p', 'hk8-p', 'kdybys vsadil 100 Kč na každý tip, který jsme od 6.\u00a012. zveřejnili'));
+  s.appendChild(el('p', 'hk8-p', `kdybys vsadil 100 Kč na každý tip, který jsme od ${od ? `${+od[2]}.\u00a0${+od[1]}.\u00a0${od[0]}` : '6.\u00a012.\u00a02026'} zveřejnili`));
   const body = [0]; let su = 0; for (const z of [...tipy].reverse()) { su += z.profit || 0; body.push(su); }
   if (body.length > 2) {
     let lo = Math.min(0, ...body), hi = Math.max(0, ...body);   // app-v1.92 (kritik 45. kolo, 6.5): kulatá osa jako web
@@ -964,7 +964,7 @@ async function nactiVysledky() {
   { const pg = el('p', 'hk8-p'); pg.appendChild(el('span', 'hk-r1', 'zpětný výpočet: 100\u00a0Kč na každý tip')); pg.appendChild(el('span', 'hk-r2', `(${tis(TG.vyslo)} ${zze(TG.tipu)} ${tis(TG.tipu)} tipů vyšlo)`)); tg.appendChild(pg); }   // app-v1.35 (Lukáš 22:26): po řádcích
   { const r = el('div', 'hk8-r'); r.appendChild(el('span', null, 'Tip na víc, nebo míň gólů, než čeká sázkovka')); tg.appendChild(r); }   // app-v1.60 (Lukáš 18:09): stejný styl jako u vítěze
   const gtip = hot.filter((z) => z.golyTip), gok = gtip.filter((z) => z.golyVysel === 1).length;
-  const gh = el('div', 'sec-h'); gh.appendChild(el('h2', null, 'Všechny tipy na góly')); gh.appendChild(el('span', 'meta', od ? `od ${+od[2]}.\u00a0${+od[1]}.` : ''));
+  const gh = el('div', 'sec-h'); gh.appendChild(el('h2', null, 'Všechny tipy na góly')); gh.appendChild(el('span', 'meta', od ? `od ${+od[2]}.\u00a0${+od[1]}.\u00a0${od[0]}` : ''));   // rok-od-v1.0: i s rokem
   const gs = el('section', 'hk8 zive8');   gs.appendChild(el('p', 'hk8-v num', `${gok} ${zze(gtip.length)} ${gtip.length}`)); gs.appendChild(el('p', 'hk8-p', `tipů vyšlo, to je ${gtip.length ? Math.round(gok / gtip.length * 100) : 0}\u00a0%`));
   const radekG = (z) => {
     const vic = String(z.golyTip).startsWith('vic'), ok = z.golyVysel === 1;
@@ -981,9 +981,9 @@ async function nactiVysledky() {
   const dnyG = poDnech(gtip, radekG, (rr) => { if (rr.every((z) => z.golyZisk != null)) return kcS(Math.round(rr.reduce((a, z) => a + z.golyZisk, 0) * 100)); const o = rr.filter((z) => z.golyVysel === 1).length; return `vyšlo ${o} ${zze(rr.length)} ${rr.length}`; });
   { const gk = gtip.filter((z) => z.golyZisk != null);   // app-v2.51: souhrn v Kč jen z tipů s kurzem sázkovky (od 21. 12.)
     if (gk.length) { const gzs = Math.round(gk.reduce((a, z) => a + z.golyZisk, 0) * 100), go = gk.filter((z) => z.golyVysel === 1).length, odk = gk[gk.length - 1].gameDate.split('-');
-      gs.replaceChildren(el('p', 'hk8-v num' + (gzs < 0 ? ' ko' : gzs > 0 ? ' ok' : ''), kcS(gzs)), el('p', 'hk8-p', `kdybys vsadil 100 Kč na každý tip na góly s kurzem sázkovky od ${+odk[2]}.\u00a0${+odk[1]}.`));
+      gs.replaceChildren(el('p', 'hk8-v num' + (gzs < 0 ? ' ko' : gzs > 0 ? ' ok' : ''), kcS(gzs)), el('p', 'hk8-p', `kdybys vsadil 100 Kč na každý tip s\u00a0kurzem sázkovky od ${+odk[2]}.\u00a0${+odk[1]}.\u00a0${odk[0]}`));
       const r2 = el('div', 'hk8-r'); const t2 = el('span', null, 'Trefeno '); t2.appendChild(el('b', 'num', `${go} ${zze(gk.length)} ${gk.length}`)); t2.append(' tipů · zatím malý vzorek'); r2.appendChild(t2); gs.appendChild(r2);
-      gh.querySelector('.meta').textContent = `od ${+odk[2]}.\u00a0${+odk[1]}.`; } }
+      gh.querySelector('.meta').textContent = innerWidth < 380 ? '' : `od ${+odk[2]}.\u00a0${+odk[1]}.\u00a0${odk[0]}`; } }   // rok-od-v1.0: na úzkém mobilu se datum s rokem do hlavičky nevejde – je hned pod ní ve větě
   pg.replaceChildren(...(gtip.length ? [gh, gs, ...dnyG, tg] : [tg, ...dnyG]), ...statOdkazy());   // app-v2.51: živé nahoře   // app-v1.60: jako web – zelené číslo od 2019, pod ním živé tipy na góly   // app-v1.38 (4a-25): Tabulka pod Výsledky
   pv.append(...statOdkazy());
   { const a = el('a', 'r st8'); a.href = 'https://github.com/andellukas/banger-nhl/commits/shadow-data/data/shadow'; a.rel = 'noopener'; const tt = el('span', 't'); tt.appendChild(el('span', 'h', 'Ověř si naše tipy'));
