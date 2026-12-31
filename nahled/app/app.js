@@ -330,8 +330,8 @@ function kresli() {
   const budouci = d.zapasy.filter((z) => !hotovo(z));
   const h = d.zapasy.find((z) => z.gameId === d.tipDne && z.homeScore == null);   // app-v1.39: klíč homeScore je v datech i s null – appka pak Tip dne nenašla a ukazovala favorita   // app-v1.37: Tip dne drží i během zápasu (web-gen-v8.9)
   const druh = d.tipDneDruh || 'model';
-  TIP_KURZ = druh === 'kurz' && d.tipDneTym ? { [d.tipDne]: d.tipDneTym } : {};   // app-v1.22 (Lukáš 13. 12. 17:53): Tip dne je vždycky – model / výhodný kurz / nejvyšší šance
-  if (h && druh !== 'model') hb.appendChild(hero(h, true, gol[h.gameId], d));
+  TIP_KURZ = {};   // tip-dne-v2.0 (Lukáš 31. 12. 15:07): Tip dne je jen tip modelu – náhradní „kurz“ / „sance“ už nejsou
+  if (druh !== 'model') { hb.appendChild(heroBezTipu(d)); const fs = favDne(d); if (fs) hb.appendChild(fs); }   // tip-dne-v2.0: den bez tipu
   else if (h) hb.appendChild(h.tipZamceny && !tipKdo(h) ? heroZamceny(h, budouci) : hero(h, true, gol[h.gameId], d.tipDneDruh ? d : undefined));
   else {
     let zbyva = budouci.filter((z) => z.start > ted);
@@ -395,6 +395,32 @@ function kresli() {
     $('#bKc').textContent = kc(b.kc_na_100);
   }
   if (st.cil) ukazCil();
+}
+
+// tip-dne-v2.0 (Lukáš 31. 12. 2026 15:07): den bez tipu modelu – „Dnes tip nemáme · spíš nesázet“, pod tím šedí favorité dne (nejsou to tipy)
+function heroBezTipu(d) {
+  const s = el('section', 'hero bt8');
+  const kh = el('p', 'kdy kdy8'); kh.appendChild(el('span', '', 'Doporučení na dnešek')); s.appendChild(kh);
+  s.appendChild(el('h2', 'hl', 'Dnes tip nemáme'));
+  s.appendChild(el('p', 'why bt8-d', 'Spíš nesázet – kurzy dnes odpovídají našim šancím.'));
+  s.appendChild(el('p', 'why bt8-t', 'Tip dáváme, jen když sázkovka platí víc, než by měla. Když se to během dne změní, tip tu hned bude.'));
+  return s;
+}
+function favDne(d) {
+  const fv = (d.favorite || []).filter((f) => d.zapasy.some((z) => z.gameId === f.gameId));
+  if (!fv.length) return null;
+  const s = el('section', 'fd8'); s.setAttribute('aria-label', 'Favorité dne');
+  s.appendChild(el('h2', 'fd8-h', 'Když chceš vsadit i tak: favorité dne'));
+  for (const f of fv) {
+    const z = d.zapasy.find((x) => x.gameId === f.gameId);
+    const a = el('a', 'fd8-r'); a.href = '#'; a.addEventListener('click', (e) => { e.preventDefault(); st.den = z.gameDate; st.cil = z.slug; kresli(); });
+    const t = el('span', 'fd8-t'); t.appendChild(el('b', '', f.kratce)); t.appendChild(el('small', '', `${z.awayShort} – ${z.homeShort} · ${z.cas}`)); a.appendChild(t);
+    const c = el('span', 'fd8-c'); const b = el('b', 'num', String(Math.round(f.p * 100))); b.appendChild(el('small', '', '%')); c.appendChild(b);
+    c.appendChild(el('small', '', f.kurz ? `kurz ${kurz(f.kurz)}` : 'kurz zatím není')); a.appendChild(c);
+    s.appendChild(a);
+  }
+  s.appendChild(el('p', 'fd8-p', 'Nejsou to naše tipy, jen kdo má dnes největší šanci vyhrát.'));
+  return s;
 }
 
 function heroZamceny(z, budouci) {   // app-v0.60 (návrh): Tip dne zamčený, tým a kurz jen po odemčení, zdarma po začátku zápasu

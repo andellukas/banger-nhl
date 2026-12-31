@@ -2747,3 +2747,24 @@ html.v9 body main details.zv-d > summary::after{content:"";flex:0 0 16px;width:1
 html.v9 body main details.zv-d[open] > summary::after{background:linear-gradient(currentColor,currentColor) center/16px 2px no-repeat}
 @media (min-width:720px){html.v9 body main details.zv-d > summary{padding:12px 16px!important}}   /* na desktopu má karta podklad – text i ikona 16 px od okraje jako obsah */
 /* /zv-v1.1 */
+
+/* tip-dne-v2.0 (Lukáš 31. 12. 2026 15:07): den bez tipu modelu – hlavní karta „Dnes tip nemáme · spíš nesázet“ (neutrální, ne zelená
+   karta tipu), pod ní oddělení a vizuálně slabší „favorité dne“ (šedé, žádná zelená, žádné „tip“). Den s tipem se nemění (jen nové třídy .bt, .fd, .bt-z). */
+html.v9 body main .karta.tip.hero.bt{background:var(--k)!important;box-shadow:inset 0 0 0 1px var(--ln)!important}
+html.v9 body main .karta.tip.hero.bt .tip-k,html.v9 body main .karta.tip.hero.bt .tip-k span{color:var(--s)!important}
+html.v9 body main .karta.tip.hero.bt .druh{margin-top:8px!important;font-size:16px!important;line-height:1.4!important;font-weight:600!important;color:var(--t)!important}
+html.v9 body main .karta.tip.hero.bt .bt-txt{margin-top:8px;font-size:13px;line-height:1.45;color:var(--s)}
+html.v9 body main section.sek.fd{margin-top:32px}
+html.v9 body main section.sek.fd > .sek-h{margin:0 0 8px!important}
+html.v9 body main section.sek.fd > .sek-h h2{font-size:16px!important;font-weight:600!important;letter-spacing:0!important;color:var(--s)!important}
+html.v9 body main section.sek.fd > .sek-h h2::before{display:none!important}
+html.v9 body main .fd-r{display:flex;align-items:center;gap:12px;min-height:56px;padding:8px 20px;border-bottom:1px solid var(--ln)}
+html.v9 body main .fd-t{flex:1;min-width:0}
+html.v9 body main .fd-t b{display:block;font-size:16px;font-weight:600;color:var(--s);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html.v9 body main .fd-t small,html.v9 body main .fd-c > small{display:block;font-size:13px;font-weight:400;color:var(--m)}
+html.v9 body main .fd-c{text-align:right;flex:none}
+html.v9 body main .fd-c b{display:block;font-size:16px;font-weight:600;color:var(--s)}
+html.v9 body main .fd-c b small{font-size:13px;margin-left:1px}
+html.v9 body main .fd-r .chev{color:var(--m);flex:none}
+html.v9 body main .fd-p{padding:12px 20px;font-size:13px;line-height:1.45;color:var(--m)}
+@media (max-width:719px){ html.v9 body main .fd-r{padding:8px 0} html.v9 body main .fd-p{padding:12px 0} }

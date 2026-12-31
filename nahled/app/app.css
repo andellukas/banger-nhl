@@ -1130,3 +1130,19 @@ html body #v-zapasy a.cz-app{display:flex;align-items:center;gap:8px;min-height:
 html body #v-zapasy a.cz-app small{margin-left:auto;font-size:13px;font-weight:400;color:var(--mute,#9aa3ad)}
 html body #v-zapasy a.cz-app::after{content:"";width:7px;height:7px;flex:none;box-sizing:border-box;border-right:2px solid var(--mute,#9aa3ad);border-top:2px solid var(--mute,#9aa3ad);transform:rotate(45deg);margin-left:4px}
 /* /menu-bez-cechu-v1.0 */
+
+/* tip-dne-v2.0 (Lukáš 31. 12. 2026 15:07): den bez tipu – neutrální karta „Dnes tip nemáme“ a šedí favorité dne (nejsou to tipy) */
+#hero .hero.bt8 .kdy8,#hero .hero.bt8 .kdy8 span{color:var(--m,#9aa3ad)}
+#hero .hero.bt8 .bt8-d{margin-top:8px;font-size:16px;line-height:1.4;font-weight:600;color:#f5f6f7}
+#hero .hero.bt8 .bt8-t{margin-top:8px;font-size:13px;line-height:1.45;color:#a1a6ad}
+#hero .fd8{margin-top:24px}
+#hero section.fd8 h2.fd8-h{margin:0 0 8px!important;font-size:16px!important;line-height:1.35!important;font-weight:600!important;letter-spacing:0!important;color:#a1a6ad!important}
+#hero .fd8-r{display:flex;align-items:center;gap:12px;min-height:56px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.07);color:#a1a6ad;text-decoration:none}
+#hero .fd8-r:first-of-type{border-top:1px solid rgba(255,255,255,.07)}
+#hero .fd8-t{flex:1;min-width:0}
+#hero .fd8-t b{display:block;font-size:16px;font-weight:600;color:#a1a6ad;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#hero .fd8-t small,#hero .fd8-c > small{display:block;font-size:13px;font-weight:400;color:#868b92}
+#hero .fd8-c{text-align:right;flex:none}
+#hero .fd8-c b{display:block;font-size:16px;font-weight:600;color:#a1a6ad}
+#hero .fd8-c b small{font-size:13px;margin-left:1px}
+#hero .fd8-p{margin:0;padding:12px 0 0;font-size:13px;line-height:1.45;color:#868b92}
