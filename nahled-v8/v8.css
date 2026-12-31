@@ -2532,7 +2532,19 @@ html.v9 body main > section.sek + section.karta.plan,html.v9 body main > section
 html.v9 body main .plan-h .akce .btn-s.pp-dalsi{display:flex;width:100%;justify-content:center;margin-top:8px}
 html.v9 body main .plan-h .akce .pp-aktivni{margin:0;font-size:16px!important;line-height:22px;color:var(--t)}
 @media (min-width:900px){html.v9 body main:has(> .plan-h) > section.karta.plan.plan{align-self:stretch;margin-top:8px!important}html.v9 body main:has(> .plan-h) > .tit + .pp-dk{grid-column:1/-1}}
+html.v9 #ucKonec .btn-z[hidden]{display:none!important}   /* predplatne-v1.3: bez placení v kartě Zkušební dny skončily jen text */
+html.v9 #ucIn .uc-brzy-r .uc-pt small{color:var(--s)}
 /* /predplatne-v1.2 */
+/* predplatne-v1.4 (kritik 3): Ceník – fajfky místo šipek, „Zdarma: jen Tip dne“ pod tlačítkem (mobil), důkaz na jeden řádek */
+html.v9 body main .pp-l div.pp-r:has(.pp-ok){grid-template-columns:40px minmax(0,1fr) 16px}
+html.v9 body main .pp-l .pp-ok{justify-self:end;color:#32d17a;font-size:16px;font-weight:700;line-height:1}
+html.v9 body main .pp-dk-h b.num{color:var(--t);font-weight:600}
+html.v9 body main .plan-h a.pp-zdarma{display:flex;align-items:center;gap:4px;min-height:44px;margin-top:4px;font-size:13px!important;font-weight:600;color:var(--t);text-decoration:none}
+html.v9 body main .plan-h a.pp-zdarma .chev{opacity:.6}
+html.ja-prem body main .plan-h a.pp-zdarma{display:none!important}
+@media (min-width:900px){html.v9 body main .plan-h a.pp-zdarma{display:none!important}}
+html.v9 body main .plan-h .akce .pp-aktivni + .btn-s.pp-dalsi{margin-top:12px}
+/* /predplatne-v1.4 */
 /* predplatne-v1.1 (příčina 6 chyb zámku 644/648 px): u odehraného zápasu má karta Tip dne navíc řádky výsledku; věta .txt se ukazuje od 641 px
    (pravidlo max-height:640px výš) a karta pak končí na 652 px pod okrajem. U odehraného zápasu se věta ukáže až od 652 px. */
 @media (max-width:719px) and (max-height:651px){html.v9 body main .blok:has(.vys-r) .txt{display:none!important}}
@@ -2587,6 +2599,7 @@ html body main .deb-k .db-uvrt{min-width:0;display:flex;flex-direction:column}
 html body main .deb-k .db-uvrt b{font-size:16px;line-height:20px;font-weight:600;color:var(--t)}
 html body main .deb-k .db-uvrt small{font-size:13px;line-height:18px;color:var(--s)}
 html.v9.v9 body main .deb-k.db-zo .db-z{display:none!important}
+html body main #debata .deb-k.db-det .db-body{display:none}   /* v1.2: na stránce zápasu jsou detaily v „Proč takhle“, zavřená debata krátká */
 /* /debata-detail-v1.0 */
 /* zpet-v1.1 (Lukáš 31. 12. 10:01, kritik 6/10): plovoucí tlačítko Zpět na mobilu – jen podstránky, vlevo dole, průhledné, bez stínu, záře a přechodů barev (zpet.js); v klidu se ztlumí, nad textem se schová */
 .zpet-f{display:none}

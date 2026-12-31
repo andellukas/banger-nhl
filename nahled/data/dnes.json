@@ -1,6 +1,6 @@
 {
  "model": "CORE 4.3 SE v2.5",
- "vytvoreno": "2026-12-31T10:16:35Z",
+ "vytvoreno": "2026-12-31T10:21:27Z",
  "tipDne": 2026020648,
  "tipyZamcene": false,
  "tipuDnes": 3,
@@ -758,7 +758,7 @@
     "CGY",
     "WPG"
    ],
-   "verdikt": "Vsadit na Calgary, ale jen při kurzu 1,95 a vyšším. Nejlíp až po potvrzení brankáře.",
+   "verdikt": "Vsadit na Calgary od kurzu 1,95, nejlíp po potvrzení brankáře.",
    "rozborZamceny": false,
    "tipDrive": null
   },
@@ -1798,7 +1798,7 @@
    },
    {
     "kdo": "trh",
-    "text": "U sázkovek má Los Angeles 58 %, kurz 1,65. U nás 65 %, proto se ten kurz vyplatí.",
+    "text": "Kurz 1,65 na Los Angeles se vyplatí: sázkovky 58 %, my 65 %.",
     "body": [
      {
       "t": "Dáváme 65 %, sázkovky 58 %: kurz 1,65 je o 7 % vyšší, než by měl být",
@@ -1812,16 +1812,16 @@
    },
    {
     "kdo": "skeptik",
-    "text": "Výhoda je jen 7 %. Na jednom zápase rozhoduje hlavně štěstí.",
+    "text": "Výhoda je jen 7 %, rozhoduje hlavně štěstí.",
     "body": []
    },
    {
     "kdo": "goly",
-    "text": "Čekáme 6,2 gólu. Sázkovka má hranici 6,5, na góly tu výhodu nevidíme."
+    "text": "Čekáme 6,2 gólu, na hranici 6,5 výhodu nevidíme."
    },
    {
     "kdo": "verdikt",
-    "text": "Vsadit na Los Angeles, ale jen při kurzu 1,55 a vyšším.",
+    "text": "Vsadit na Los Angeles od kurzu 1,55.",
     "body": [
      {
       "t": "Rozhodla jedna věc: dáváme Los Angeles 65 %, sázkovky jen 58 %.",

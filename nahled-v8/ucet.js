@@ -13,7 +13,7 @@
     bad_login: 'Špatný e-mail nebo heslo.', email_taken: 'Tento e-mail už má účet. Přihlas se.',
     weak_password: 'Heslo musí mít aspoň 8 znaků.', bad_email: 'Napiš svůj e-mail.', too_many_attempts: 'Moc pokusů. Zkus to za 15 minut.',
     consent_required: 'Zaškrtni, že je ti 18 let a souhlasíš s podmínkami.', payments_disabled: 'Platby spouštíme během několika dní. Dáme ti vědět e-mailem.',
-    gateway_error: 'Platební brána teď neodpovídá. Zkus to za chvíli.', already_premium: 'Předplatné už máš.',
+    gateway_error: 'Platební brána teď neodpovídá. Zkus to za chvíli.', payments_off: 'Předplatné spustíme brzy. Zatím máš zkušební dny.', already_premium: 'Předplatné už máš.',
     offer_changed: 'Místa za 249 Kč se právě vyprodala. Obnov stránku.', offline: 'Nejsi připojený k internetu.'
   };
   function chyba(r) { return CHYBY[r && r.error] || 'Něco se nepovedlo. Zkus to prosím znovu.'; }
@@ -45,7 +45,9 @@
     $('#ucEmail').textContent = ja.email;
     var konec = !ja.premium && !ja.zaplaceno;   // v10-0.8 (Lukáš 18:42): zkušební dny skončily – jasně říct, co tím přichází, a nabídnout pokračování
     $('#ucKonec').hidden = !konec;
-    var kb = document.querySelector('#ucKonec .btn-z'); if (kb && !kb.dataset.ok) { kb.dataset.ok = 1; kb.addEventListener('click', function (e) { var p = st.produkty.find(function (x) { return x.product === 'premium_month'; }); if (p) { e.preventDefault(); otevriNakup(p); } }); }
+    var kb = document.querySelector('#ucKonec .btn-z');
+    if (kb) { kb.hidden = !st.platby; var kc0 = document.querySelector('#ucKonec .cena'); if (kc0) kc0.textContent = st.platby ? 'Zrušíš kdykoli jedním klepnutím.' : 'Předplatné spustíme brzy. Do té doby máš zdarma Tip dne.'; }   // predplatne-v1.3
+    if (kb && !kb.dataset.ok) { kb.dataset.ok = 1; kb.addEventListener('click', function (e) { var p = st.produkty.find(function (x) { return x.product === 'premium_month'; }); if (p) { e.preventDefault(); otevriNakup(p); } }); }
     if (konec) $('#ucPod').textContent = 'Teď vidíš jen Tip dne.';
     var ucPP = $('#ucPremP');   // ucet-v2.3 (příčina chyby: textContent u #ucPrem smazal vnořený #ucPremP a zbytek funkce spadl – v Účtu chybělo Připojit Telegram)
     $('#ucPrem').textContent = ja.premium ? (ja.zaplaceno ? 'aktivní do ' : 'zkouška do ') + datum(ja.premium_until) : 'zdarma (jen Tip dne)';
@@ -63,8 +65,16 @@
       var sm = document.createElement('small'); sm.textContent = (p.price_czk > 0 ? kc(p.price_czk) : 'cenu doplníme') + (p.monthly ? ' měsíčně' : '') + (p.zakladatel ? ' · navždy pro prvních 200' : ''); t.appendChild(sm);
       var k = document.createElement('button'); k.type = 'button'; k.className = p.plan === 'vip' ? 'btn-s' : 'btn-z mal'; k.textContent = 'Koupit';
       k.addEventListener('click', function () { otevriNakup(p); });
-      r.appendChild(t); r.appendChild(p.price_czk > 0 ? k : el('small', 'uc-brzy', ''));   // v10-0.8 (Lukáš 18:44): tlačítka k placení jsou vždy, brána se zapne později box.appendChild(r);   // kritik: místo ztlumeného tlačítka text
+      r.appendChild(t); r.appendChild(p.price_czk > 0 ? k : el('small', 'uc-brzy', ''));
+      if (st.platby) box.appendChild(r);   // predplatne-v1.3 (příčina: box.appendChild byl omylem v komentáři – řádky se nikdy nevykreslily); Koupit jen při zapnutém placení
     });
+    if (!st.platby && !(ja.premium && ja.zaplaceno)) {   // predplatne-v1.3: placení ještě nejede → klidný řádek místo Koupit (žádná slepá ulička do pay.php)
+      var rb = document.createElement('div'); rb.className = 'uc-plan uc-brzy-r';
+      var tb = document.createElement('span'); tb.className = 'uc-pt';
+      var bb = document.createElement('b'); bb.textContent = 'Předplatné spustíme brzy'; tb.appendChild(bb);
+      var sb = document.createElement('small'); sb.textContent = ja.premium && ja.premium_until ? 'Zatím máš zkušební dny do ' + datum(ja.premium_until) + '.' : 'Do té doby máš zdarma Tip dne.'; tb.appendChild(sb);
+      rb.appendChild(tb); box.appendChild(rb);
+    }
     $('#ucPlatInfo').textContent = st.platby ? 'Platba kartou, Apple Pay, Google Pay nebo převodem přes GoPay.' : '';
     $('#ucPlatInfo').hidden = !st.platby; var zp = document.querySelector('#ucIn .z-prodej'); if (zp) zp.hidden = !box.children.length || (ja.premium && ja.zaplaceno);
     $('#ucVipR').onclick = function () {   // kritik: řádek Telegram jde rovnou připojit
@@ -76,6 +86,7 @@
   }
 
   function otevriNakup(p) {
+    if (!st.platby) return;   // predplatne-v1.3: bez zapnuté brány se shrnutí nákupu neotevře (Zaplatit by skončilo chybou brány)
     st.nakup = p;
     $('#ucNNazev').textContent = p.title;
     $('#ucNCena').textContent = kc(p.price_czk) + (p.monthly ? ' měsíčně' : '');

@@ -72,12 +72,13 @@
         }
         var bl = a.closest('.akce, .nab, .gar-k') || a.parentNode;
         var prv = true, zt0 = hero && hero.querySelector('a[href*="zapas"]:not(.pp-r)');
-        bl.querySelectorAll('.cena, .gar, .cen-o').forEach(function (x) { var y = x.closest('.cena, .gar') || x; if (prv && DO && y.matches('.cena, .gar')) { y.textContent = zt0 ? 'Do ' + DO + ' máš odemčené všechno.' : 'Zkušební dny do ' + DO + '. Pak 249 Kč měsíčně, nic se samo nezaplatí.'; prv = false; } else y.style.display = 'none'; });
+        bl.querySelectorAll('.cena, .gar, .cen-o').forEach(function (x) { var y = x.closest('.cena, .gar') || x; if (prv && DO && y.matches('.cena, .gar')) { y.textContent = zt0 ? 'Do ' + DO + ' máš odemčené všechno.' : 'Zkušební dny do ' + DO + (PL ? '. Pak 249 Kč měsíčně, nic se samo nezaplatí.' : '. Předplatné spustíme brzy.'); prv = false; } else y.style.display = 'none'; });
         if (zt0 && DO && !document.querySelector('.v10-tgk')) { var hk = bl.closest('.karta'); if (hk) { var nv = document.createElement('nav'); nv.className = 'karta v10-tgk'; var tgl = document.createElement('a'); tgl.className = 'odk'; tgl.href = location.origin + S + 'ucet.html#telegram'; tgl.textContent = 'Propojit Telegram'; var tch = document.createElement('span'); tch.className = 'chev'; tgl.appendChild(tch); nv.appendChild(tgl); hk.insertAdjacentElement('afterend', nv); } }   // v10-0.37 (kritik 10. kolo): Telegram pod hlavní kartou, v kartě jen jedna výzva
         return;
       }
       if (akce && a.closest('.plan-h') && !H.classList.contains('ja-zkus')) {   // predplatne-v1.2: předplatitel v Ceníku vidí stav, žádné tlačítko k nákupu
-        akce.textContent = ''; var pa = document.createElement('p'); pa.className = 'pp-aktivni'; pa.textContent = DO ? 'Předplatné máš aktivní do ' + DO + '.' : 'Předplatné máš aktivní.'; akce.appendChild(pa); return;
+        akce.textContent = ''; var pa = document.createElement('p'); pa.className = 'pp-aktivni'; pa.textContent = DO ? 'Předplatné máš aktivní do ' + DO + '.' : 'Předplatné máš aktivní.'; akce.appendChild(pa);
+        var sp = document.createElement('a'); sp.className = 'btn-s pp-dalsi'; sp.href = location.origin + S + 'ucet.html'; sp.textContent = 'Spravovat předplatné'; akce.appendChild(sp); return;   // predplatne-v1.4: správa (zrušení) je v Účtu
       }
       if (hero && akce) { akce.style.display = 'none'; return; }
       if (a.closest('.plan')) { a.style.display = 'none'; return; }   // kritik 4. kolo: v Ceníku zůstane karta Zdarma, jen bez odkazu
