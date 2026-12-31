@@ -1,0 +1,56 @@
+name: BANGER Tip dne zpětně
+
+# tip-dne-zpetne-v1.0 (Lukáš 31. 12. 2026): kolik by vydělal jen jeden tip denně (Tip dne) proti všem tipům s výhodou ≥ 5 %.
+# Jen počítá – nic nemění na webu, v archivu ani na větvích. Výsledek: artefakt + souhrn běhu.
+on:
+  workflow_dispatch:
+    inputs:
+      run:
+        description: "Číslo běhu zpětného testu na větvi backtest-results (runs/<N>/games.csv)"
+        default: "20"
+
+permissions:
+  contents: read
+
+jobs:
+  tip-dne:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install
+        run: pip install -q pandas openpyxl xlrd lxml
+
+      - name: Restore data cache
+        uses: actions/cache/restore@v4
+        with:
+          path: backtest/cache
+          key: backtest-data-${{ github.run_id }}
+          restore-keys: |
+            backtest-data-
+            shadow-data-
+
+      - name: Predikce z backtest-results
+        run: |
+          git fetch -q --depth 1 origin backtest-results
+          git show "FETCH_HEAD:runs/${{ inputs.run }}/games.csv" > /tmp/games.csv
+          wc -l /tmp/games.csv; ls -la backtest/cache || true
+
+      - name: Spočítat
+        run: |
+          mkdir -p out
+          python scripts/tip_dne_zpetne.py /tmp/games.csv out/tip_dne_zpetne.json out/tip_dne_zpetne.md
+          cat out/tip_dne_zpetne.md >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tip-dne-zpetne
+          path: out/
