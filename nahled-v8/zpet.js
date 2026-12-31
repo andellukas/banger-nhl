@@ -1,4 +1,4 @@
-/* zpet-v1.0 (Lukáš 31. 12. 2026 10:01): na mobilu nepatrné plovoucí tlačítko Zpět – vrací vždy o jeden krok tam, odkud jsem přišel.
+/* zpet-v1.1 (kritik 6/10: v klidu se ztlumí na .4, nad textem nebo ikonou se v klidu schová, left 8 px, šipka SVG 18 px). zpet-v1.0 (Lukáš 31. 12. 2026 10:01): na mobilu nepatrné plovoucí tlačítko Zpět – vrací vždy o jeden krok tam, odkud jsem přišel.
    - Jen šířka < 720 px, jen podstránky (zápas, Střelci dne, Statistiky, Češi, ceník, účet…); na hlavních záložkách menu ne – tam je menu.
    - Předchozí stránka je náš web → history.back() (prohlížeč vrátí stejnou záložku, např. Výsledky #goly, i pozici posunu;
      pozici si navíc pamatujeme v sessionStorage, kdyby ji prohlížeč neobnovil). Jinak (Google, odkaz) → logický rodič, nikdy pryč z webu.
@@ -55,9 +55,9 @@
 
   var b = document.createElement('button');
   b.type = 'button'; b.className = 'zpet-f'; b.setAttribute('aria-label', 'Zpět'); b.title = 'Zpět';
-  b.innerHTML = '<span class="zpet-f-s" aria-hidden="true"></span>';
+  b.innerHTML = '<svg viewBox="0 0 18 18" aria-hidden="true" focusable="false"><path d="M11.5 3.5 6 9l5.5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   b.addEventListener('click', zpet);
-  function vloz() { document.body.appendChild(b); H.classList.add('zpet-on'); stav(); }
+  function vloz() { document.body.appendChild(b); H.classList.add('zpet-on'); pohyb(); stav(); }
 
   var horniVidet = false, schovat = false, posl = scrollY, ceka = false;
   if (horni && 'IntersectionObserver' in W) {
@@ -73,19 +73,52 @@
     }
     return false;
   }
+  /* zpet-v1.1: leží tlačítko nad textem nebo ikonou? (body mřížky → nejvyšší prvek pod tlačítkem → jeho textové uzly / ikona) */
+  function prunik(q, r) { return q.width > 0 && q.height > 0 && q.left < r.right && q.right > r.left && q.top < r.bottom && q.bottom > r.top; }
+  function maPseudo(el, k) { var c = getComputedStyle(el, k); return c.content && c.content !== 'none' && c.content !== 'normal' && c.display !== 'none' && (c.width !== 'auto' || c.content.length > 2); }
+  function nadTextem() {
+    var r0 = b.getBoundingClientRect(); if (!r0.width) return false;
+    var r = { left: r0.left - 2, right: r0.right + 2, top: r0.top - 2, bottom: r0.bottom + 2 }, vid = [], i, j;
+    b.style.visibility = 'hidden';
+    try {
+      for (i = 0; i < 4; i++) for (j = 0; j < 4; j++) {
+        var el = document.elementFromPoint(r.left + 4 + i * (r.right - r.left - 8) / 3, r.top + 4 + j * (r.bottom - r.top - 8) / 3);
+        if (el && vid.indexOf(el) < 0) vid.push(el);
+      }
+    } finally { b.style.visibility = ''; }
+    for (i = 0; i < vid.length; i++) {
+      var e = vid[i]; if (e === document.documentElement || e === document.body || e.tagName === 'MAIN') continue;
+      if (/^(IMG|SVG|svg|CANVAS|INPUT|SELECT|TEXTAREA|path|circle|rect|line|polyline|BUTTON)$/.test(e.tagName)) return true;
+      for (var n = e.firstChild; n; n = n.nextSibling) {
+        if (n.nodeType !== 3 || !/\S/.test(n.nodeValue)) continue;
+        var rg = document.createRange(); rg.selectNodeContents(n); var rs = rg.getClientRects();
+        for (j = 0; j < rs.length; j++) if (prunik(rs[j], r)) return true;
+      }
+      if ((maPseudo(e, '::before') || maPseudo(e, '::after')) && !e.classList.contains('karta')) {
+        var q = e.getBoundingClientRect(); if (q.height < 120 && prunik(q, r)) return true;   // ikona kreslená ::before (ⓘ u nadpisů, šipka)
+      }
+    }
+    return false;
+  }
+  var klidT = 0, vKlidu = false, nad = false;
+  function pohyb() { vKlidu = false; nad = false; clearTimeout(klidT); klidT = setTimeout(function () { vKlidu = true; nad = nadTextem(); stav(); }, 2000); }
   function stav() {
     var konec = innerHeight + scrollY >= document.documentElement.scrollHeight - 4;
-    var skryt = innerWidth >= 720 || horniVidet || (schovat && !konec);
+    var skryt = innerWidth >= 720 || horniVidet || (schovat && !konec) || nad;
     b.classList.toggle('pryc', skryt);
     if (!skryt) b.classList.toggle('pryc', prekryva());
+    b.classList.toggle('klid', vKlidu && !b.classList.contains('pryc'));
     b.tabIndex = b.classList.contains('pryc') ? -1 : 0;
   }
   addEventListener('scroll', function () {
     var y = scrollY, d = y - posl;
     if (Math.abs(d) > 6) { schovat = d > 0 && y > 80; posl = y; }
+    pohyb();
     if (!ceka) { ceka = true; requestAnimationFrame(function () { ceka = false; stav(); }); }
   }, { passive: true });
   addEventListener('resize', stav);
-  addEventListener('pageshow', function () { schovat = false; posl = scrollY; stav(); });
+  addEventListener('touchstart', function () { if (vKlidu) { pohyb(); stav(); } }, { passive: true });
+  b.addEventListener('pointerdown', function () { vKlidu = false; b.classList.remove('klid'); });
+  addEventListener('pageshow', function () { schovat = false; posl = scrollY; pohyb(); stav(); });
   if (document.body) vloz(); else document.addEventListener('DOMContentLoaded', vloz);
 })();

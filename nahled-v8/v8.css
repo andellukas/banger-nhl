@@ -2588,15 +2588,16 @@ html body main .deb-k .db-uvrt b{font-size:16px;line-height:20px;font-weight:600
 html body main .deb-k .db-uvrt small{font-size:13px;line-height:18px;color:var(--s)}
 html.v9.v9 body main .deb-k.db-zo .db-z{display:none!important}
 /* /debata-detail-v1.0 */
-/* zpet-v1.0 (Lukáš 31. 12. 10:01): plovoucí tlačítko Zpět na mobilu – jen podstránky, vlevo dole, průhledné, bez záře a přechodů barev (zpet.js) */
+/* zpet-v1.1 (Lukáš 31. 12. 10:01, kritik 6/10): plovoucí tlačítko Zpět na mobilu – jen podstránky, vlevo dole, průhledné, bez stínu, záře a přechodů barev (zpet.js); v klidu se ztlumí, nad textem se schová */
 .zpet-f{display:none}
 @media (max-width:719px){
 html.zpet-on body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
-.zpet-f{display:flex;align-items:center;justify-content:center;position:fixed;z-index:6;left:16px;bottom:calc(16px + env(safe-area-inset-bottom));width:44px;height:44px;margin:0;padding:0;border:1px solid rgba(255,255,255,.12);border-radius:50%;background:rgba(22,24,27,.72);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);color:var(--t);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .2s ease-out,opacity .2s ease-out}
+.zpet-f{display:flex;align-items:center;justify-content:center;position:fixed;z-index:6;left:8px;bottom:calc(16px + env(safe-area-inset-bottom));width:44px;height:44px;margin:0;padding:0;border:1px solid rgba(255,255,255,.14);border-radius:50%;background:rgba(28,31,36,.72);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:none;color:rgba(255,255,255,.9);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .2s ease-out,opacity .2s ease-out}
+.zpet-f svg{display:block;width:18px;height:18px;margin-left:-1px}
 .zpet-f:active{transform:scale(.94)}
 .zpet-f:focus-visible{outline:2px solid #32d17a;outline-offset:2px}
-.zpet-f-s{width:9px;height:9px;margin-left:3px;border-left:2px solid currentColor;border-bottom:2px solid currentColor;border-radius:1px;transform:rotate(45deg)}
+.zpet-f.klid{opacity:.4}
 .zpet-f.pryc{opacity:0;transform:translateY(12px);pointer-events:none}
 }
 @media (prefers-reduced-motion:reduce){.zpet-f{transition:opacity .15s linear}.zpet-f.pryc{transform:none}}
-/* /zpet-v1.0 */
+/* /zpet-v1.1 */
