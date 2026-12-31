@@ -1,4 +1,5 @@
-/* staty-v1.0 (Lukáš a Petr 30. 12. 2026 17:02): pokročilé statistiky týmů jen pro předplatitele (i ve zkoušce).
+/* premium-v1.0 (31. 12.): tabulka se štítky sloupců, na mobilu 3 sloupce, věta z dat nahoře; bez předplatného ostrá struktura se zámky.
+   staty-v1.0 (Lukáš a Petr 30. 12. 2026 17:02): pokročilé statistiky týmů jen pro předplatitele (i ve zkoušce).
    Data nejsou ve stránce – přijdou ze serveru jako placená sada „staty“ (unlock.php), stejně jako střelci.
    statistiky.html: tabulka 32 týmů (řazení klepnutím na sloupec, tým připnutý vlevo, pořadí v lize).
    stránka zápasu (#stZ): oba týmy proti sobě (jako srovnání ve FotMobu) s pořadím v lize.
@@ -35,34 +36,53 @@
   function datum(s) { if (!s) return ''; var p = s.split('-'); return +p[2] + '.\u00a0' + +p[1] + '.'; }
 
   /* ---------- statistiky.html: tabulka ---------- */
+  // premium-v1.0 (Lukáš 31. 12. 11:07, kritik): nahoře jedna věta z dat, štítky nad tabulkou vyberou sloupec (44 px),
+  // na mobilu jen 3 sloupce (Tým | vybraný | Forma) bez vodorovného posouvání, zeleně jen 5 nejlepších ve vybraném sloupci.
+  var MESTA = {};
+  function odpoved(tymy) {
+    var s = tymy.slice().sort(function (a, b) { return b.xgp - a.xgp; });
+    if (s.length < 2) return '';
+    return 'Nejvíc šancí si teď tvoří ' + (MESTA[s[0].t] || s[0].t) + ' a ' + (MESTA[s[1].t] || s[1].t) + '.';
+  }
   function tabulka(box, d) {
     var tymy = d.tymy || [], rk = poradi(tymy), st = { k: 'xgp', smer: -1 };
     box.textContent = '';
-    var w = el('div', 'st-wrap'), tb = el('table', 'st-tab'); tb.setAttribute('aria-label', 'Pokročilé statistiky týmů');
+    var od = odpoved(tymy); if (od) box.appendChild(el('p', 'st-odp', od));
+    var seg = el('div', 'st-seg'); seg.setAttribute('role', 'group'); seg.setAttribute('aria-label', 'Sloupec');
+    COL.forEach(function (c) {
+      var b = el('button', '', c.n.replace(' ↓', '')); b.type = 'button'; b.dataset.k = c.k;
+      b.addEventListener('click', function () { st.k = c.k; st.smer = c.up ? -1 : 1; kresli(); });
+      seg.appendChild(b);
+    });
+    box.appendChild(seg);
+    var w = el('div', 'st-wrap'), tb = el('table', 'st-tab st-tab3'); tb.setAttribute('aria-label', 'Pokročilé statistiky týmů');
     var th = el('thead'), tr = el('tr');
     var h0 = el('th', 'st-t', 'Tým'); h0.scope = 'col'; tr.appendChild(h0);
     COL.forEach(function (c) {
-      var h = el('th', 'st-h'); h.scope = 'col'; var b = el('button', '', c.n); b.type = 'button'; b.dataset.k = c.k; h.appendChild(b); tr.appendChild(h);
+      var h = el('th', 'st-h'); h.scope = 'col'; h.dataset.k = c.k; var b = el('button', '', c.n); b.type = 'button'; b.dataset.k = c.k; h.appendChild(b); tr.appendChild(h);
       b.addEventListener('click', function () { if (st.k === c.k) st.smer = -st.smer; else { st.k = c.k; st.smer = c.up ? -1 : 1; } kresli(); });
     });
     th.appendChild(tr); tb.appendChild(th);
     var tbody = el('tbody'); tb.appendChild(tbody); w.appendChild(tb); box.appendChild(w);
     function kresli() {
+      var druhy = st.k === 'l10' ? 'xgp' : 'l10';
       tbody.textContent = '';
       var s = tymy.slice().sort(function (a, b) { return st.smer * (a[st.k] - b[st.k]); });
       s.forEach(function (t, i) {
         var r = el('tr'), c0 = el('th', 'st-t'); c0.scope = 'row';
         c0.appendChild(el('span', 'st-n num', String(i + 1))); c0.appendChild(odz(t.t)); r.appendChild(c0);
         COL.forEach(function (c) {
-          var p = rk[t.t][c.k], td = el('td', 'num' + (c.k === st.k ? ' on' : '') + (p <= 5 ? ' top' : ''), c.f(t[c.k]));
+          var p = rk[t.t][c.k], on = c.k === st.k;
+          var td = el('td', 'num' + (on ? ' on vis' : '') + (c.k === druhy ? ' vis' : '') + (on && p <= 5 ? ' top' : ''), c.f(t[c.k]));
           r.appendChild(td);
         });
         tbody.appendChild(r);
       });
-      tb.querySelectorAll('thead button').forEach(function (b) {
-        var on = b.dataset.k === st.k; b.parentNode.classList.toggle('on', on);
-        b.parentNode.setAttribute('aria-sort', on ? (st.smer < 0 ? 'descending' : 'ascending') : 'none');
+      tb.querySelectorAll('thead th.st-h').forEach(function (h) {
+        var on = h.dataset.k === st.k; h.classList.toggle('on', on); h.classList.toggle('vis', on || h.dataset.k === druhy);
+        h.setAttribute('aria-sort', on ? (st.smer < 0 ? 'descending' : 'ascending') : 'none');
       });
+      seg.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.k === st.k ? 'true' : 'false'); });
     }
     kresli();
   }
@@ -92,9 +112,9 @@
 
   function zamceno(box) {   // ukázka bez skutečných čísel + jedno tlačítko (data ve stránce nejsou)
     box.classList.add('st-zam'); var b = box.querySelector('.st-cta'); if (b) b.hidden = false;
-    var sub = document.getElementById('stSub'); if (sub && box.id === 'stTab') sub.textContent = 'Šance, obrana a brankáři všech 32 týmů.';
+    
   }
-  function barvy(box) { try { BARVY = JSON.parse(box.dataset.barvy || '{}'); } catch (e) {} }
+  function barvy(box) { try { BARVY = JSON.parse(box.dataset.barvy || '{}'); } catch (e) {} try { MESTA = JSON.parse(box.dataset.mesta || '{}'); } catch (e) {} }
 
   function start() {
     var tab = document.getElementById('stTab'), zap = document.getElementById('stZ'), vy = document.getElementById('stVy');
@@ -107,7 +127,7 @@
       api('unlock.php', { slug: 'staty' }).then(function (u) {
         var d = u && u.ok && u.pack && u.pack.content;
         if (!d || !d.tymy) { if (tab) { tab.textContent = ''; tab.appendChild(el('p', 'txt', 'Statistiky se právě počítají. Zkus to za chvíli.')); } if (zap) zap.hidden = true; return; }
-        var sub = document.getElementById('stSub'); if (sub) sub.textContent = 'Z ' + d.zapasu + ' zápasů od ' + datum(d.od) + ' Zelená = 5 nejlepších. Posuň do strany ›';
+        var sub = document.getElementById('stSub'); if (sub && tab) sub.textContent = d.zapasu + ' zápasů od ' + datum(d.od);   // premium-v1.0 (kritik): podnadpis jen z dat
         if (tab) { tab.classList.remove('st-zam'); tabulka(tab, d); }
         if (zap) { zap.classList.remove('st-zam'); srovnani(zap, d); }
       });

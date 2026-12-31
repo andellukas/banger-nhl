@@ -1,4 +1,6 @@
-/* rozbor-v1.4 (kritik 4. kolo): v Rozboru 5 střelců, vysvětlivka na Střelcích dne nad seznamem, popisky řádků lidsky.
+/* rozbor-v1.6 (premium-v1.0, Lukáš 31. 12. 11:07 „musí to být opravdu prémiový“, kritik): zavřená karta = název + krátká hodnota na prvním řádku,
+   nadpis na celou šířku na 1 řádek; Brankáři pod jménem jen tým · potvrzený; Střelci dne nahoře „Nejvyšší šance: Jméno 48 %“, vysvětlivka „od 2,10 = …“.
+   rozbor-v1.4 (kritik 4. kolo): v Rozboru 5 střelců, vysvětlivka na Střelcích dne nad seznamem, popisky řádků lidsky.
    rozbor-v1.3 (kritik 3. kolo): Góly – věta o šanci hned pod číslem; Brankáři pořadí + lidsky „chytá víc, než by měl“; Šance a obrana jen tabulka,
    „méně je lépe“ a vysvětlivky pod „Co to znamená“; Střelci dne pro nepřihlášeného veřejné shrnutí bez jmen (#sdSouhrn je ve stránce).
    rozbor-v1.2 (kritik 2. kolo): bez pruhů pod řádky (zelené % jen TOP 3), vybraný hráč bíle, lepší hodnota tučně bíle, Šance a obrana 3 řádky s pořadím pod číslem,
@@ -51,7 +53,7 @@
     if (k.k === 'brankari' && k.r) {
       var l = el('div', 'rb-br');
       k.r.forEach(function (r) {
-        var d = el('div', 'rb-brr'); var a = el('span', 'rb-brj'); a.appendChild(el('b', '', r.j)); a.appendChild(el('small', '', r.t + ' · ' + r.s + (r.l ? ' · ' + r.l : ''))); d.appendChild(a);
+        var d = el('div', 'rb-brr'); var a = el('span', 'rb-brj'); a.appendChild(el('b', '', r.j)); a.appendChild(el('small', '', r.t + ' · ' + r.s)); d.appendChild(a);
         var v = el('span', 'rb-brv'); v.appendChild(el('b', 'num', r.rk ? r.rk + '.' : '–')); v.appendChild(el('small', '', r.rk ? 'místo ' + ((/^(1\d\d|4|7)/.test(String(k.N)) ? 'ze ' : 'z ') + k.N) : 'málo dat')); d.appendChild(v);
         l.appendChild(d);
       });
@@ -61,9 +63,9 @@
       var s = el('div', 'rb-s'); var hl = el('div', 'rb-sh'); hl.appendChild(el('b', '', z.away)); hl.appendChild(el('span', '', '')); hl.appendChild(el('b', '', z.home)); s.appendChild(hl);
       k.s.forEach(function (r) {
         var d = el('div', 'rb-sr');
-        var va = el('span', 'rb-sv' + (r.la ? ' lep' : '')); va.appendChild(el('b', 'num', r.a)); va.appendChild(el('small', 'num', r.ra + '.\u00a0v\u00a0NHL')); d.appendChild(va);
+        var sh = r.a === r.h, va = el('span', 'rb-sv' + (r.la && !sh ? ' lep' : '')); va.appendChild(el('b', 'num', r.a)); va.appendChild(el('small', 'num', r.ra + '.\u00a0v\u00a0NHL')); d.appendChild(va);
         var sn = el('span', 'rb-sn', r.n); if (/soupeře$/.test(r.n)) sn.appendChild(el('small', '', 'méně je lépe')); d.appendChild(sn);
-        var vh = el('span', 'rb-sv' + (r.lh ? ' lep' : '')); vh.appendChild(el('b', 'num', r.h)); vh.appendChild(el('small', 'num', r.rh + '.\u00a0v\u00a0NHL')); d.appendChild(vh);
+        var vh = el('span', 'rb-sv' + (r.lh && !sh ? ' lep' : '')); vh.appendChild(el('b', 'num', r.h)); vh.appendChild(el('small', 'num', r.rh + '.\u00a0v\u00a0NHL')); d.appendChild(vh);
         s.appendChild(d);
       });
       t.appendChild(s);
@@ -85,8 +87,8 @@
     var k = box.querySelector('.rb-k'); vycisti(k);
     z.karty.forEach(function (c) {
       var d = el('details', 'rb-d'); d.dataset.k = c.k;
-      var s = el('summary'); var tt = el('span', 'rb-t'); tt.appendChild(el('small', '', c.n)); tt.appendChild(el('span', 'rb-h', c.h)); s.appendChild(tt);
-      var kc = c.kc || (typeof c.c === 'string' ? c.c : null); if (kc) s.appendChild(el('b', 'num rb-c' + (c.k === 'strelci' ? ' sx' : ''), kc));
+      var s = el('summary'); var tt = el('span', 'rb-t'); tt.appendChild(el('small', '', c.n)); tt.appendChild(el('span', 'rb-h', String(c.h || '').replace(/\.$/, ''))); s.appendChild(tt);
+      var kc = c.kc || (typeof c.c === 'string' ? c.c : null); s.appendChild(el('b', 'num rb-c' + (c.k === 'strelci' ? ' sx' : ''), kc || ''));
       s.appendChild(el('span', 'rb-plus')); d.appendChild(s);
       var hot = false;
       d.addEventListener('toggle', function () { if (d.open && !hot) { d.appendChild(telo(c, z, box)); hot = true; } panel(); });
@@ -117,11 +119,9 @@
     if (!vsichni.length) { box.appendChild(el('p', 'rb-p rb-zat', 'Střelce doplníme, až budou známé sestavy.')); return; }
     var p = d.den.split('-'); if (sub) sub.textContent = 'Zápasy ' + (+p[2]) + '. ' + (+p[1]) + '. · ' + vsichni.length + ' hráčů podle šance na gól.';
     // nahoře nejpravděpodobnější střelec dne (jedno velké číslo), pod tím filtr a seznam
-    var top = vsichni[0], hl = el('div', 'sd-top');
-    var hr = 35, nad = vsichni.filter(function (x) { return pc(x.h.p) >= hr; }).length; if (!nad) { hr = 30; nad = vsichni.filter(function (x) { return pc(x.h.p) >= hr; }).length; }
-    var tc = el('b', 'num sd-tc', String(nad)); hl.appendChild(tc);
-    var tl = el('div', 'sd-tl'); tl.appendChild(el('b', '', (nad === 1 ? 'hráč má' : nad < 5 ? 'hráči mají' : 'hráčů má') + ' šanci na gól ' + hr + '\u00a0% a víc'));
-    tl.appendChild(el('span', '', 'Nejvyšší šanci večera má ' + top.h.j + ' (' + pc(top.h.p) + '\u00a0%, ' + top.z.away + ' – ' + top.z.home + ').')); hl.appendChild(tl);
+    var top = vsichni[0], hl = el('div', 'sd-top sd-top1');   // premium-v1.0 (kritik): jeden řádek „Nejvyšší šance: Jméno 48 %“
+    var tl = el('p', 'sd-tl1'); tl.appendChild(el('span', '', 'Nejvyšší šance: ')); tl.appendChild(el('b', '', top.h.j)); hl.appendChild(tl);
+    var tc = el('b', 'num sd-tc', String(pc(top.h.p))); tc.appendChild(el('small', '', '\u00a0%')); hl.appendChild(tc);
     box.appendChild(hl);
     var fl = el('div', 'sd-f'); fl.setAttribute('role', 'group'); fl.setAttribute('aria-label', 'Zápas');
     var vyber = null;
@@ -130,7 +130,7 @@
     fl.appendChild(chip('Všechny', null));
     zz.forEach(function (z) { fl.appendChild(chip(z.away + ' – ' + z.home, z.gameId)); });
     box.appendChild(fl);
-    box.appendChild(el('p', 'rb-leg sd-leg', 'Šance na aspoň jeden gól, zeleně top 3. „Od“ = kurz, od kterého se sázka vyplatí.'));
+    box.appendChild(el('p', 'rb-leg sd-leg', 'Šance, že hráč dá aspoň jeden gól. „od ' + top.h.od + '“ = vyplatí se od kurzu ' + top.h.od + '.'));
     var sez = el('div', 'sd-list'); box.appendChild(sez);
     var vic = el('button', 'sd-vic'); vic.type = 'button'; box.appendChild(vic);
     var kolik = 20;
