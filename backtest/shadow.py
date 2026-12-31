@@ -25,7 +25,7 @@ from core43se import engine as E
 from .history import ET, load_seasons, season_code
 from .odds import parse_espn_day
 
-VERSION = "shadow-v1.19"   # v1.19: záloha kurzů z OddsPapi (Pinnacle/Betano), když ESPN kurz nedá (kurzy-zaloha-v1); v1.18: + data/shadow/brankari_gsax.json – hodnocení brankářů z vlastního xG (náhrada MoneyPucku v živém CORE, Lukáš 27. 12.); v1.17: checkout -f; v1.16: kurzy na počet gólů z The Odds API (free 500 kreditů/měs., secret ODDS_API_KEY, nejvýš 1× za 3 h, Lukáš 21. 12.); v1.15: tiché sledování tipu proti unavenému týmu (unava); v1.14: zápis i při změně goalieAlt; v1.13: goalieAlt – šance s druhým brankářem u nepotvrzených (Petr 11. 12.); v1.12: mapa střel ukládá, kdo skutečně chytal (shotmap-v1.2); v1.11: play-off s nejistotou síly (playoff-v1.1); v1.10: + data/shadow/playoff.json (šance na play-off, playoff-v1); v1.9: + mapa střel a xG odehraných zápasů (data/shadow/strely, shotmap-v1); v1.8: tipy na střelce se zapíšou i k zápasům, které už tip mají; v1.7: tipy na střelce scorers-v1.1; v1.6: + tipy na střelce (scorers-v1) a po zápase skuteční střelci; v1.5: + data/shadow/standings.json (tabulka z odehraných zápasů, nic jiného se nemění)
+VERSION = "shadow-v1.20"   # v1.20: doplňkové výstupy doplnky-v1.0 – tichý odhad střel na branku (strely_odhad.jsonl, na webu se neukazuje), góly po třetinách, starty brankářů; play-off s historií (playoff-v1.2); tipy beze změny; v1.19: záloha kurzů z OddsPapi (Pinnacle/Betano), když ESPN kurz nedá (kurzy-zaloha-v1); v1.18: + data/shadow/brankari_gsax.json – hodnocení brankářů z vlastního xG (náhrada MoneyPucku v živém CORE, Lukáš 27. 12.); v1.17: checkout -f; v1.16: kurzy na počet gólů z The Odds API (free 500 kreditů/měs., secret ODDS_API_KEY, nejvýš 1× za 3 h, Lukáš 21. 12.); v1.15: tiché sledování tipu proti unavenému týmu (unava); v1.14: zápis i při změně goalieAlt; v1.13: goalieAlt – šance s druhým brankářem u nepotvrzených (Petr 11. 12.); v1.12: mapa střel ukládá, kdo skutečně chytal (shotmap-v1.2); v1.11: play-off s nejistotou síly (playoff-v1.1); v1.10: + data/shadow/playoff.json (šance na play-off, playoff-v1); v1.9: + mapa střel a xG odehraných zápasů (data/shadow/strely, shotmap-v1); v1.8: tipy na střelce se zapíšou i k zápasům, které už tip mají; v1.7: tipy na střelce scorers-v1.1; v1.6: + tipy na střelce (scorers-v1) a po zápase skuteční střelci; v1.5: + data/shadow/standings.json (tabulka z odehraných zápasů, nic jiného se nemění)
 STATE = Path(__file__).resolve().parent / "cache" / "shadow_state.pkl"
 OUT = Path(__file__).resolve().parent.parent / "data" / "shadow"
 MODELS = ("core43se_v2_kandidat", "core43se_v2_5_sestavy")
@@ -500,6 +500,15 @@ def write_goalies(models, now):
     return len(out)
 
 
+def doplnky_odhad(now):
+    """v1.20 (strely-odhad-v1.0, Lukáš 31. 12.): tichý odhad střel na branku – jen se ukládá a vyhodnocuje, na webu se neukazuje."""
+    try:
+        from .doplnky import write_strely_odhad
+        print(f"odhad střel na branku: {write_strely_odhad(now)} nových záznamů")
+    except Exception as err:          # noqa: BLE001 – nesmí zastavit tipy
+        print(f"odhad střel na branku: {type(err).__name__}: {err}")
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--goalies")
@@ -527,6 +536,7 @@ def main(argv=None):
                                    load_json(args.goalies), load_json(args.lineups), load_json(args.rosters),
                                    st.get("scorer"))
         print(f"shadow light (model z {st['savedAt']}): {written} nových tipů")
+        doplnky_odhad(now)
         return 0
     models, xg_games, last_roster, last_starter, games, scorer = build(now)
     added = finalize(games, xg_games)
@@ -546,6 +556,12 @@ def main(argv=None):
         print(f"brankáři GSAx: {write_goalies(models, now)}")
     except Exception as err:          # noqa: BLE001 – nesmí zastavit tipy
         print(f"brankáři GSAx: {type(err).__name__}: {err}")
+    try:                              # v1.20 (doplnky-v1.0): góly po třetinách a starty brankářů pro Rozbor zápasu
+        from .doplnky import write_tretiny_starty
+        print(f"třetiny / starty brankářů: {write_tretiny_starty(games, xg_games, now)}")
+    except Exception as err:          # noqa: BLE001 – nesmí zastavit tipy
+        print(f"třetiny / starty brankářů: {type(err).__name__}: {err}")
+    doplnky_odhad(now)
     written = predict_upcoming(now, models, xg_games, last_roster, last_starter,
                                load_json(args.goalies), load_json(args.lineups), load_json(args.rosters), scorer)
     print(f"shadow: {written} nových tipů, {added} vyhodnocených zápasů")

@@ -30,9 +30,12 @@ jobs:
         run: |
           mkdir -p /tmp/live /tmp/players
           git fetch -q --depth 1 origin live-data && git show FETCH_HEAD:nhl_rosters.json > /tmp/live/nhl_rosters.json
-          if git fetch -q --depth 1 origin shadow-data; then git show FETCH_HEAD:data/players/players.json > /tmp/players/players.json 2>/dev/null || true; fi
+          if git fetch -q --depth 1 origin shadow-data; then git show FETCH_HEAD:data/players/players.json > /tmp/players/players.json 2>/dev/null || true; git show FETCH_HEAD:data/players/liga.json > /tmp/players/liga.json 2>/dev/null || true; fi
       - name: Statistiky hráčů
         run: python scripts/update_player_stats.py --rosters /tmp/live/nhl_rosters.json --out /tmp/players/players.json
+      - name: Statistiky celé ligy (hraci-v1.0, 31. 12. 2026 – stránka hraci.html, kanadské bodování a Češi)
+        continue-on-error: true
+        run: python scripts/update_league_stats.py --out /tmp/players/liga.json
       - name: Uložit do shadow-data
         run: |
           set -e
@@ -42,7 +45,8 @@ jobs:
             git fetch -q origin shadow-data
             git checkout -q -f -B shadow-data FETCH_HEAD
             mkdir -p data/players && cp /tmp/players/players.json data/players/players.json
-            git add data/players/players.json
+            [ -f /tmp/players/liga.json ] && cp /tmp/players/liga.json data/players/liga.json || true
+            git add data/players/players.json $( [ -f data/players/liga.json ] && echo data/players/liga.json )
             git commit -q -m "hráči $(date -u +%Y-%m-%dT%H:%MZ)" || { echo "beze změny"; exit 0; }
             git push -q origin shadow-data && exit 0
             sleep 7

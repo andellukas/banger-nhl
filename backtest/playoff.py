@@ -16,7 +16,7 @@ from core43se import engine as E
 
 from .history import ET, season_code
 
-VERSION = "playoff-v1.1"   # v1.1: nejistota síly týmu v každé simulaci (v1 dávala v prosinci 100 % / 0 %)
+VERSION = "playoff-v1.2"   # v1.2 (31. 12.): + playoff_historie.json – denní snímek šancí (pro „změna za týden“ na playoff.html); v1.1: nejistota síly týmu v každé simulaci (v1 dávala v prosinci 100 % / 0 %)
 OUT = Path(__file__).resolve().parent.parent / "data" / "shadow" / "playoff.json"
 DIVIZE = {
     "Atlantická": ["BOS", "BUF", "DET", "FLA", "MTL", "OTT", "TBL", "TOR"],
@@ -104,4 +104,19 @@ def write_playoff(standings, now, n=10000):
            "tymy": tymy}
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(rec, ensure_ascii=False, indent=1), encoding="utf-8")
+    zapis_historii(rec, now)
     return rec
+
+
+def zapis_historii(rec, now, dni=60):
+    """playoff-v1.2: poslední snímek každého dne (datum v New Yorku) – {"dny": {"2026-12-31": {"BOS": 0.488, ...}}}, nejvýš 60 dní."""
+    p = OUT.parent / "playoff_historie.json"
+    try:
+        h = json.loads(p.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        h = {"dny": {}}
+    den = now.astimezone(ET).date().isoformat()
+    h.setdefault("dny", {})[den] = {t: v["playoff"] for t, v in rec["tymy"].items()}
+    h["dny"] = dict(sorted(h["dny"].items())[-dni:])
+    h["verze"] = VERSION
+    p.write_text(json.dumps(h, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
