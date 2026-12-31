@@ -27,9 +27,9 @@
   if (location.pathname.indexOf('nahled') >= 0 && location.pathname.indexOf('app') >= 0) return;   // aplikace má vlastní účet
   var K = 'banger_ja', S = String.fromCharCode(47), H = document.documentElement;
   function nastav(p, z) { H.classList.toggle('ja-prem', !!p); H.classList.toggle('ja-zkus', !!p && !z); }   // ja-zkus = zkušební 3 večery (ještě nezaplatil)
-  var DO = '', PL = false;   // v8-28.2 (kritik 2. kolo): do kdy běží zkušební dny – zkoušející to vidí u nabídky předplatného
+  var DO = '', PL = false, NE = false;   // NE = neomezené členství (ucet-neomezene-v1.0)   // v8-28.2 (kritik 2. kolo): do kdy běží zkušební dny – zkoušející to vidí u nabídky předplatného
   function dat(x) { var m = /^(\d{4})-(\d\d)-(\d\d)/.exec(x || ''); return m ? (+m[3]) + '.\u00a0' + (+m[2]) + '.\u00a0' + m[1] : ''; }
-  try { var c = JSON.parse(sessionStorage.getItem(K) || 'null'); if (c && Date.now() - c.t < 6e5) { nastav(c.p, c.z); DO = c.d || ''; PL = !!c.pl; } } catch (e) { }
+  try { var c = JSON.parse(sessionStorage.getItem(K) || 'null'); if (c && Date.now() - c.t < 6e5) { nastav(c.p, c.z || c.n); DO = c.d || ''; PL = !!c.pl; NE = !!c.n; } } catch (e) { }
   function prodejni(a) { var h = a.getAttribute('href') || ''; return /ucet\.html/.test(h) && !/koupit=vip/.test(h) || /cenik\.html/.test(h) && a.closest('.akce,.nab,.gar-k'); }
   function uklid() {
     if (!H.classList.contains('ja-prem')) return;
@@ -71,8 +71,8 @@
         return;
       }
       if (akce && a.closest('.plan-h') && !H.classList.contains('ja-zkus')) {   // predplatne-v1.2: předplatitel v Ceníku vidí stav, žádné tlačítko k nákupu
-        akce.textContent = ''; var pa = document.createElement('p'); pa.className = 'pp-aktivni'; pa.textContent = DO ? 'Předplatné máš aktivní do ' + DO + '.' : 'Předplatné máš aktivní.'; akce.appendChild(pa);
-        var sp = document.createElement('a'); sp.className = 'btn-s pp-dalsi'; sp.href = location.origin + S + 'ucet.html'; sp.textContent = 'Spravovat předplatné'; akce.appendChild(sp); return;   // predplatne-v1.4: správa (zrušení) je v Účtu
+        akce.textContent = ''; var pa = document.createElement('p'); pa.className = 'pp-aktivni'; pa.textContent = NE ? 'Máš neomezené členství.' : DO ? 'Předplatné máš aktivní do ' + DO + '.' : 'Předplatné máš aktivní.'; akce.appendChild(pa);
+        var sp = document.createElement('a'); sp.className = 'btn-s pp-dalsi'; sp.href = location.origin + S + 'ucet.html'; sp.textContent = NE ? 'Můj účet' : 'Spravovat předplatné'; akce.appendChild(sp); return;   // predplatne-v1.4: správa (zrušení) je v Účtu
       }
       if (hero && akce) { akce.style.display = 'none'; return; }
       if (a.closest('.plan')) { a.style.display = 'none'; return; }   // kritik 4. kolo: v Ceníku zůstane karta Zdarma, jen bez odkazu
@@ -141,14 +141,14 @@
     e.preventDefault(); window.BANGER_brzy(a);
   });
   // v8-28.2 (kritik 2. kolo): po registraci nebo přihlášení v Účtu se menu přepne hned, bez nového načtení
-  addEventListener('banger:ja', function () { try { var c = JSON.parse(sessionStorage.getItem(K) || 'null'); if (c) { nastav(c.p, c.z); DO = c.d || ''; PL = !!c.pl; if (c.p) uklid(); } } catch (e) { } });
+  addEventListener('banger:ja', function () { try { var c = JSON.parse(sessionStorage.getItem(K) || 'null'); if (c) { nastav(c.p, c.z || c.n); DO = c.d || ''; PL = !!c.pl; NE = !!c.n; if (c.p) uklid(); } } catch (e) { } });
   document.addEventListener('DOMContentLoaded', function () {
     uklid();
     fetch(location.origin + S + 'api' + S + 'me.php', { credentials: 'same-origin', cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (j) {
-      var p = !!(j && (j.premium || j.vip)), z = !!(j && (j.zaplaceno || j.vip)), bylo = H.classList.contains('ja-prem');
-      DO = dat(j && j.premium_until); PL = !!(j && j.platby);
+      var p = !!(j && (j.premium || j.vip)), z = !!(j && (j.zaplaceno || j.vip || j.neomezene)), bylo = H.classList.contains('ja-prem');
+      DO = dat(j && j.premium_until); PL = !!(j && j.platby); NE = !!(j && j.neomezene);
       konec(!!(j && j.email) && !p && !z);   // v10-0.8: zkušební dny skončily
-      try { sessionStorage.setItem(K, JSON.stringify({ p: p, z: z, d: DO, pl: PL, t: Date.now() })); } catch (e) { }
+      try { sessionStorage.setItem(K, JSON.stringify({ p: p, z: z, d: DO, pl: PL, n: NE, t: Date.now() })); } catch (e) { }
       nastav(p, z); if (p && !bylo) { uklid(); try { dispatchEvent(new Event('banger:panel')); } catch (e) { } }
       else if (!p && bylo) location.reload();
     }).catch(function () { });

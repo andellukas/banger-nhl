@@ -4,7 +4,7 @@
 // Data: /data/dnes.json (generátor), účet a kredity: /api/*.php (server-v0.3).
 // Všechna data se vkládají přes textContent, nikdy jako HTML.
 'use strict';
-const VERZE = 'app-v3.7';   // app-v3.7 (ucet-login-v1.0): u Přihlásit bez souhlasů   // app-v3.5 (predplatne-v1.7): z nabídky jen premium_month (249 Kč měsíčně)   // app-v3.2 (menu-bez-cechu-v1.0): Češi v NHL pod dnešními zápasy   // app-v3.1 (jak-sazet-v1.0): Bankroll v menu a liště přejmenován na Jak sázet   // app-v2.54: vítěz od 2021/22; app-v2.53 (backtest-od-2023): zpětný výpočet od roku z test.json (góly od 2023/24)   // app-v2.26: tlačítko Vstoupit do klubu VIP
+const VERZE = 'app-v3.9';   // app-v3.9 (ucet-neomezene-v1.0): Neomezené členství     // app-v3.8 (kurzy-cz-v2.0): Tip dne a favorité s nejlepším českým kurzem a názvem sázkovky   // app-v3.7 (ucet-login-v1.0): u Přihlásit bez souhlasů   // app-v3.5 (predplatne-v1.7): z nabídky jen premium_month (249 Kč měsíčně)   // app-v3.2 (menu-bez-cechu-v1.0): Češi v NHL pod dnešními zápasy   // app-v3.1 (jak-sazet-v1.0): Bankroll v menu a liště přejmenován na Jak sázet   // app-v2.54: vítěz od 2021/22; app-v2.53 (backtest-od-2023): zpětný výpočet od roku z test.json (góly od 2023/24)   // app-v2.26: tlačítko Vstoupit do klubu VIP
 //   // app-v2.25: zamčené tipy kromě Tipu dne, hlídání brankářů jen v předplatném
 //   // app-v2.24: nabídka Celý BANGER za 249 Kč místo jen Kdo dá gól (Lukáš 25. 12. 20:30)
 // app-v2.23: góly proti čáře sázkovky
@@ -416,7 +416,7 @@ function favDne(d) {
     const a = el('a', 'fd8-r'); a.href = '#'; a.addEventListener('click', (e) => { e.preventDefault(); st.den = z.gameDate; st.cil = z.slug; kresli(); });
     const t = el('span', 'fd8-t'); t.appendChild(el('b', '', f.kratce)); t.appendChild(el('small', '', `${z.awayShort} – ${z.homeShort} · ${z.cas}`)); a.appendChild(t);
     const c = el('span', 'fd8-c'); const b = el('b', 'num', String(Math.round(f.p * 100))); b.appendChild(el('small', '', '%')); c.appendChild(b);
-    c.appendChild(el('small', '', f.kurz ? `kurz ${kurz(f.kurz)}` : 'kurz zatím není')); a.appendChild(c);
+    c.appendChild(el('small', '', f.kurz ? `${f.saz || 'kurz'} ${kurz(f.kurz)}` : 'kurz zatím není')); a.appendChild(c);   // app-v3.7: český kurz + sázkovka
     s.appendChild(a);
   }
   s.appendChild(el('p', 'fd8-p', 'Nejsou to naše tipy, jen kdo má dnes největší šanci vyhrát.'));
@@ -475,9 +475,11 @@ function hero(z, jeTip, goly, dd) {   // app-v0.12: stejný Tip dne jako web (we
   else s.appendChild(el('p', 'why druh8', druh === 'kurz' ? 'Velká šance, ale malý zisk' : druh === 'sance' ? 'Bez výhody · sázkovky to odhadly dobře' : (z.marketPHome != null ? `Sázkovky ${AKUZ[kratce(z, t)] ? 'jí' : 'mu'} dávají ${Math.round((t === z.home ? z.marketPHome : 1 - z.marketPHome) * 100)}\u00a0%, my ${Math.round(p * 100)}\u00a0%` : 'Silný tip · sázkovky ho podceňují')));   // app-v1.39 (kritik): jako web   // app-v1.22: poctivě, odkud tip je (stejně jako web v8-6.2)
   s.appendChild(tabule(z, t, jeTip && druh !== 'sance'));   // app-v0.80: tabule jako na webu v8
   if (dd) {   // app-v1.22: kurz pro tým Tipu dne + skutečný kurz sázkovky
-    const k = el('p', 'kurz8'); const ks = el('span', '', dd.tipDneKurz ? 'Kurz na vítěze do rozhodnutí' : 'Vyplatí se od kurzu');   // app-v1.26 (kritik): velké číslo = skutečný kurz
-    ks.appendChild(el('small', '', dd.tipDneKurz ? `vyplatí se od ${kurz(dd.tipDneOd)}` : 'na vítěze do rozhodnutí'));
-    k.appendChild(ks); k.appendChild(el('b', 'num', kurz(dd.tipDneKurz || dd.tipDneOd))); s.appendChild(k);
+    // app-v3.7 (kurzy-cz-v2.0, Lukáš a Petr 31. 12.): velké číslo = nejlepší kurz českých sázkovek + název, jinak „vyplatí se od“
+    const cz = dd.tipDneKurzCZ || null, kt = dd.tipDneKurz, od = dd.tipDneOd, nev = kt && cz && kt + 1e-9 < od;
+    const k = el('p', 'kurz8'); const ks = el('span', '', kt && cz ? (nev ? 'U českých se teď nevyplatí' : `Nejlepší český kurz · ${cz.saz}`) : 'Vyplatí se od kurzu');
+    ks.appendChild(el('small', '', kt && cz ? (nev ? `nejlepší ${cz.saz}, potřeba aspoň ${kurz(od)}` : `na vítěze do rozhodnutí, od ${kurz(od)}`) : 'na vítěze do rozhodnutí'));
+    k.appendChild(ks); k.appendChild(el('b', 'num' + (nev ? ' cz-ne' : ''), kurz(kt && cz ? kt : od))); s.appendChild(k);
   } else if (jeTip) {   // app-v0.85: řádek kurzu jako web
     const trh = t === z.home ? z.marketPHome : 1 - z.marketPHome;
     const k = el('p', 'kurz8'); const ks = el('span', '', 'Vyplatí se od kurzu');
@@ -657,14 +659,15 @@ async function nactiBaliky() {
 async function nactiMe() {
   const r = await api('me.php');
   st.ja = r.ok ? r : null;
+  if (st.ja && st.ja.neomezene) st.ja.zaplaceno = true;   // app-v3.9 ucet-neomezene-v1.0: neomezené členství = předplatitel
   $('#prihlasen').hidden = !st.ja; $('#loginForm').hidden = !!st.ja;
   $('#hdrUcet').textContent = st.ja ? 'Účet' : 'Přihlásit';   // app-v0.36: delší text se na 360 px nevešel vedle loga
   if (st.ja) {
     $('#uEmail').textContent = st.ja.email; $('#uKredit').textContent = vecery(st.ja.credits);
     st.zkouska = !!(st.ja.premium && st.ja.zaplaceno === false);   // app-v2.47 (Lukáš 30. 12. 10:12 + kritik 8. kolo): zkoušející není předplatitel – vidí konec zkoušky a cestu k předplatnému
     const doKdy = st.ja.premium_until ? new Date(st.ja.premium_until.replace(' ', 'T')).toLocaleDateString('cs-CZ') : '';
-    $('#uPremium').textContent = st.zkouska ? ('zkouška do\u00a0' + doKdy).trim() : (st.ja.premium && doKdy ? 'ano, do ' + doKdy : 'ne');
-    $('#zrusit').hidden = !st.ja.premium || st.zkouska;
+    $('#uPremium').textContent = st.ja.neomezene ? 'Neomezené členství' : st.zkouska ? ('zkouška do\u00a0' + doKdy).trim() : (st.ja.premium && doKdy ? 'ano, do ' + doKdy : 'ne');
+    $('#zrusit').hidden = !st.ja.premium || st.zkouska || !!st.ja.neomezene;
     // app-v2.30 (Lukáš 27. 12.: obrazovky po registraci): předplatitel nevidí řádek „Střelci a góly zbývají na 0 večerů“ (má je v Premium)
     // ani ceník s tlačítkem Koupit na to, co už má
     $('#uKredit').closest('.row').hidden = !!st.ja.premium;

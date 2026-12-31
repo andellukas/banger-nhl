@@ -2776,3 +2776,8 @@ html body main .uc-f .gar[hidden]{display:none!important}
 html body main .uc-jiny{margin-top:6px}
 html body main .uc-prep{background:none;border:0;padding:12px 4px;margin:-12px -4px;font:inherit;color:#32d17a;font-weight:600;cursor:pointer}
 @media (prefers-reduced-motion:reduce){html body main .uc-reg,html body main .uc-reg.zavr{transition:none}}
+/* kurzy-cz-v2.0 (31. 12. 2026, Lukáš a Petr): český kurz u tipu a v Kde vsadit */
+.kurz b.cz-ne{color:var(--mute,#8a8f98)}
+.odk.kv-k{gap:8px}
+.odk .kv-c{margin-left:auto;color:var(--sub,#a1a6ae);font-size:13px;white-space:nowrap}
+.odk .kv-c b{color:var(--text,#fff);font-weight:600;font-size:13px}

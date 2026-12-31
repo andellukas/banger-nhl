@@ -56,14 +56,14 @@
     if (kb && !kb.dataset.ok) { kb.dataset.ok = 1; kb.addEventListener('click', function (e) { var p = st.produkty.find(function (x) { return x.product === 'premium_month'; }); if (p) { e.preventDefault(); otevriNakup(p, false, kb); } }); }
     if (konec) $('#ucPod').textContent = 'Teď vidíš jen Tip dne.';
     var ucPP = $('#ucPremP');   // ucet-v2.3 (příčina chyby: textContent u #ucPrem smazal vnořený #ucPremP a zbytek funkce spadl – v Účtu chybělo Připojit Telegram)
-    $('#ucPrem').textContent = ja.premium ? (ja.zaplaceno ? 'aktivní do ' : 'zkouška do ') + datum(ja.premium_until) : 'zdarma (jen Tip dne)';
+    $('#ucPrem').textContent = ja.neomezene ? 'Neomezené členství' : ja.premium ? (ja.zaplaceno ? 'aktivní do ' : 'zkouška do ') + datum(ja.premium_until) : 'zdarma (jen Tip dne)';
     if (ucPP) $('#ucPrem').appendChild(ucPP);
     if (ucPP) ucPP.textContent = ja.premium && !ja.zaplaceno ? 'pak jen Tip dne, nic se samo nezaplatí' : !ja.premium ? '' : '';
     $('#ucPrem').className = '';
     var prR = $('#ucPrem').closest('.uc-r'); if (prR) prR.hidden = !!(ja.premium && !ja.zaplaceno);   // predplatne-v1.5: stav zkoušky jen jednou – v sekci Předplatné
     $('#ucVipR').hidden = !ja.premium || !ja.telegram || !!ja.vip_telegram;   // v10-0.8: Telegram jen s předplatným nebo ve zkoušce   // ucet-v1.3: Telegram je v předplatném (VIP zrušeno)
     $('#ucTipEmail').checked = !!ja.tip_dne_email;
-    $('#ucZrusit').hidden = !(ja.premium && new Date(String(ja.premium_until).replace(' ', 'T')) - Date.now() > 4 * 864e5);   // zkušební 3 dny nejsou předplatné
+    $('#ucZrusit').hidden = !!ja.neomezene || !(ja.premium && new Date(String(ja.premium_until).replace(' ', 'T')) - Date.now() > 4 * 864e5);   // zkušební 3 dny nejsou předplatné
     var box = $('#ucPlany'); box.textContent = '';
     st.produkty.filter(function (p) { return (p.premium_days > 0 || p.monthly) && p.plan !== 'vip'; }).forEach(function (p) {
       var r = document.createElement('div'); r.className = 'uc-plan' + (p.plan === 'vip' ? ' vip' : '');
@@ -107,7 +107,8 @@
   function nacti() {
     return Promise.all([api('me.php'), api('products.php')]).then(function (v) {
       st.ja = v[0] && v[0].email ? v[0] : null;
-      try { sessionStorage.setItem('banger_ja', JSON.stringify({ p: !!(st.ja && (st.ja.premium || st.ja.vip)), z: !!(st.ja && (st.ja.zaplaceno || st.ja.vip)), d: st.ja && st.ja.premium_until ? datum(st.ja.premium_until) : '', pl: !!(st.ja && st.ja.platby), t: Date.now() })); dispatchEvent(new Event('banger:ja')); } catch (e) { }   // ostatní stránky hned bez prodejních bloků
+      if (st.ja && st.ja.neomezene) st.ja.zaplaceno = true;   // ucet-neomezene-v1.0: neomezené členství = předplatitel (žádná zkouška, žádný nákup)
+      try { sessionStorage.setItem('banger_ja', JSON.stringify({ p: !!(st.ja && (st.ja.premium || st.ja.vip)), z: !!(st.ja && (st.ja.zaplaceno || st.ja.vip)), d: st.ja && st.ja.premium_until ? datum(st.ja.premium_until) : '', pl: !!(st.ja && st.ja.platby), n: !!(st.ja && st.ja.neomezene), t: Date.now() })); dispatchEvent(new Event('banger:ja')); } catch (e) { }   // ostatní stránky hned bez prodejních bloků
       if (v[1] && v[1].products) { st.produkty = v[1].products.filter(function (x) { return x.product === 'premium_month'; }); st.platby = !!v[1].payments_enabled; }   // predplatne-v1.7: prodáváme jen 249 Kč měsíčně (sezóna a další produkty z configu se ignorují)
       kresli();
       if (st.ja && koupit) { var p = st.produkty.find(function (x) { return x.product === koupit; }); koupit = null; if (p && p.price_czk > 0) otevriNakup(p, true); }
