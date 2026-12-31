@@ -76,6 +76,7 @@ jobs:
           [ -f "$S/baliky/playoff.json" ] && python3 interni/server/tools/upload.py pack playoff "$S/baliky/playoff.json" playoff-v2.0 || true   # playoff-v2.0 (31. 12.): šance na play-off jen pro předplatitele
           for f in "$S"/baliky/strely-*.json; do [ -f "$f" ] || continue; n=$(basename "$f" .json); python3 interni/server/tools/upload.py pack "$n" "$f" strely-v1.0; done   # strely-v1.0 (31. 12.): mapa střel odehraných zápasů jen pro předplatitele
           [ -f "$S/baliky/klub.json" ] && python3 interni/server/tools/upload.py pack klub "$S/baliky/klub.json" klub-data-v1.0 || true   # klub-chytry-v2.0 (31. 12.): data pro robota v Telegramu (tabulka, forma, hráči) – jen server
+          [ -f "$S/baliky/znalosti.json" ] && python3 interni/server/tools/upload.py pack znalosti "$S/baliky/znalosti.json" klub-znalosti-v1.0 || true   # klub-znalosti-v1.0 (1. 1. 2027): znalosti robota v klubu z veřejných textů webu – jen server
       - name: Nahrát, jen když se něco změnilo
         id: nahrat
         if: steps.klic.outputs.ok == '1'
