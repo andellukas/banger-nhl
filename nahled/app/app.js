@@ -4,7 +4,8 @@
 // Data: /data/dnes.json (generátor), účet a kredity: /api/*.php (server-v0.3).
 // Všechna data se vkládají přes textContent, nikdy jako HTML.
 'use strict';
-const VERZE = 'app-v4.9';   // app-v4.9 (goly-dop-v1.0, Lukáš 31. 12. 21:47): u gólů doporučení „Výpočet gólů ještě ladíme…“, tipy na góly ve Výsledcích po rozkliknutí
+const VERZE = 'app-v5.0';   // app-v5.0 (zive-v2.0, Lukáš 31. 12. 23:05): živý stav zápasů a vyhodnocení tipu z /api/zive.php
+// app-v4.9:   // app-v4.9 (goly-dop-v1.0, Lukáš 31. 12. 21:47): u gólů doporučení „Výpočet gólů ještě ladíme…“, tipy na góly ve Výsledcích po rozkliknutí
 // app-v4.8:   // app-v4.8 (rok-od-v1.0, Lukáš 31. 12. 20:34): „od 6. 12. 2026“ i s rokem     // app-v3.9 (ucet-neomezene-v1.0): Neomezené členství     // app-v3.8 (kurzy-cz-v2.0): Tip dne a favorité s nejlepším českým kurzem a názvem sázkovky   // app-v3.7 (ucet-login-v1.0): u Přihlásit bez souhlasů   // app-v3.5 (predplatne-v1.7): z nabídky jen premium_month (249 Kč měsíčně)   // app-v3.2 (menu-bez-cechu-v1.0): Češi v NHL pod dnešními zápasy   // app-v3.1 (jak-sazet-v1.0): Bankroll v menu a liště přejmenován na Jak sázet   // app-v2.54: vítěz od 2021/22; app-v2.53 (backtest-od-2023): zpětný výpočet od roku z test.json (góly od 2023/24)   // app-v2.26: tlačítko Vstoupit do klubu VIP
 //   // app-v2.25: zamčené tipy kromě Tipu dne, hlídání brankářů jen v předplatném
 //   // app-v2.24: nabídka Celý BANGER za 249 Kč místo jen Kdo dá gól (Lukáš 25. 12. 20:30)
@@ -387,6 +388,7 @@ function kresli() {
   $('#nadpis').textContent = 'Tipy na NHL';   // app-v1.13: stejně jako web
   const nd = d.zapasy.filter((z) => z.gameDate === dnes).length;   // app-v0.21: stejný podnadpis jako web
   const nz = d.zapasy.filter((z) => z.gameDate === zitra).length, nh = d.zapasy.filter((z) => z.gameDate === dnes && hraje(z)).length;   // app-v1.29 (kritik bod 29): stejný podnadpis jako web
+  $('#podnadpis').dataset.zgids = d.zapasy.filter((z) => z.gameDate === dnes).map((z) => z.gameId).join(',');   // zive-v2.0: počet „se hraje“ živě
   $('#podnadpis').textContent = nd ? `Dnes v noci ${nd} ${nd === 1 ? 'zápas' : nd < 5 ? 'zápasy' : 'zápasů'}${nh ? ` (${nh} se ${nh === 1 ? 'hraje' : 'hrají'})` : ''}${nz ? `, zítra ${nz}` : ''}` : (nz ? `Dnes NHL nehraje, zítra ${nz} ${nz === 1 ? 'zápas' : nz < 5 ? 'zápasy' : 'zápasů'}` : 'Tip dáváme jen tam, kde se sázka vyplatí.');   // app-v0.95: na 1 řádek
   // důvěra
   const b = d.bilance;
@@ -459,8 +461,8 @@ function hero(z, jeTip, goly, dd) {   // app-v0.12: stejný Tip dne jako web (we
   const outs = jeTip && p < 0.5;   // app-v0.85 (kritik 3): hlavička jako web – „Tip dne · čas“ a vpravo Proč ›
   const kh = el('p', 'kdy kdy8'); const khs = el('span', '', jeTip ? `Tip dne · ${kdy.replace(/v noci na \S+ /, '')}` : `Favorit · ${kdy}`); kh.appendChild(khs);
   if (jeTip && z.start) {   // app-v1.33 (Petr + Lukáš 13. 12. 21:51): kdy vsadit – po potvrzení brankářů, nejpozději hodinu před zápasem
-    const b = el('b', 'vsad'), pot = z.brankari && Object.keys(z.brankari).length && Object.values(z.brankari).every((v) => v && v.stav === 'confirmed');
-    const kresli = () => { const st = Date.parse(z.start), ted = Date.now(), od = st - 3600000; if (ted >= st) { b.className = 'vsad'; b.textContent = ' · hraje se'; return; }
+    const b = el('b', 'vsad'); b.dataset.zgid = z.gameId; b.dataset.tym = druh === 'sance' ? '' : (t || ''); b.dataset.home = z.home; b.dataset.away = z.away; const pot = z.brankari && Object.keys(z.brankari).length && Object.values(z.brankari).every((v) => v && v.stav === 'confirmed');
+    const kresli = () => { if (b.dataset.zv) return; const st = Date.parse(z.start), ted = Date.now(), od = st - 3600000; if (ted >= st) { b.className = 'vsad'; b.textContent = ' · hraje se'; return; }
       const hned = pot; b.className = 'vsad' + (hned ? ' hned' : ''); void od;   // app-v1.42 (Lukáš 14. 12. 21:14): „vsaď teď“ jen po potvrzení obou brankářů
       if (hned) { b.textContent = ' · vsaď teď'; return; }
       b.textContent = ' · vsaď'; const h0 = kh.getBoundingClientRect().height; b.textContent = ' · vsaď těsně před zápasem';
@@ -529,7 +531,7 @@ function duel(z, velky) {
 function karta(z, goly) {
   const t = tipKdo(z), hot = hotovo(z);
   const mt = mujTym(), muj = mt && (z.home === mt || z.away === mt);
-  const k = el('article', 'm' + (t && !hot ? ' s-tipem' : '') + (z.slug === st.zvyrazni ? ' cil' : '') + (muj ? ' muj' : '')); k.dataset.slug = z.slug;
+  const k = el('article', 'm' + (t && !hot ? ' s-tipem' : '') + (z.slug === st.zvyrazni ? ' cil' : '') + (muj ? ' muj' : '')); k.dataset.slug = z.slug; k.dataset.zgid = z.gameId; if (z.start) k.dataset.start = z.start;   // zive-v2.0: karta bez řádku (span.t) živě
   k.style.setProperty('--away', BARVY[z.away] || '#21455c'); k.style.setProperty('--home', BARVY[z.home] || '#21455c');   // barvy klubů VOL2 (app-v0.13)
   k.appendChild(el('span', 't num', hot ? `Konec ${z.awayScore}:${z.homeScore}` : hraje(z) ? "Hraje se" : String(z.cas || "").replace(/^(v noci|ráno) /, "")));   // app-v0.71: „v noci“ je v nadpisu sekce
   if (!t && !hot && z.tipZamceny) k.appendChild(el('span', 'tip zamk', 'Tip připravený · odemknout'));   // app-v0.60 (návrh)
@@ -544,7 +546,7 @@ function karta(z, goly) {
     // app-v0.81: řádek jako na webu v8 – hosté (erb, zkratka, šance) | čas nebo skóre (+ tip) | (šance, zkratka, erb) domácí
     const pa = 1 - z.pHome, ph = z.pHome;
     const cl = (tm, p, q) => (t === tm ? 'tp' : p >= q ? 'hi' : '');
-    const r = el('a', 'rz8'); r.href = wurl(z.url); r.dataset.gid = z.gameId;   // app-v1.33: živé skóre (zive.js)
+    const r = el('a', 'rz8'); r.href = wurl(z.url); r.dataset.gid = z.gameId; if (z.start) r.dataset.start = z.start;   // app-v1.33: živé skóre (zive.js)
     const A = el('span', 'a'); A.appendChild(erbF(z.away, false, true)); { const zs = el('span', '', z.away); if (ERB_ZK_ON) zs.style.color = ERB_ZK[z.away] || ''; A.appendChild(zs); }
     const H = el('span', 'h');
     if (!hot) { const ba = el('b', 'num ' + cl(z.away, pa, ph), String(Math.round(pa * 100))); ba.appendChild(el('small', '', '%')); A.appendChild(ba);

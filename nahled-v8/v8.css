@@ -3199,3 +3199,6 @@ html.v9 body main.ns .karta.hk.po-hk .hk-v.po-hv{font-size:20px!important;line-h
 /* ===== konec nove-stranky-v1.1 ===== */
 /* nove-stranky-v1.2 (kritik po v1.0, zbytek): stránka zápasu pod první obrazovkou – ikony nadpisů šedé jako na nových stránkách (Brankáři byla modrá) */
 html.v9 body main section#brS > .sek-h h2::before,html.v9 body main section#ceS > .sek-h h2::before,html.v9 body main section#mapa > .sek-h h2::before,html.v9 body main section#rozbor > .sek-h h2::before{filter:grayscale(1) brightness(1.25)}
+/* zive-v2.0 (Lukáš 31. 12. 23:05): živé vyhodnocení tipu v řádku – vyšel zeleně, nevyšel šedě (žádná červená na prodejních místech) */
+.rz .st small.zv-ok{color:var(--tip)}.rz .st small.zv-ko{color:var(--m)}
+.rz8 .st small.zv-ok{color:var(--tip)}.rz8 .st small.zv-ko{color:var(--m)}
