@@ -1,6 +1,6 @@
 {
  "model": "CORE 4.3 SE v2.5",
- "vytvoreno": "2026-12-31T21:35:06Z",
+ "vytvoreno": "2026-12-31T21:52:34Z",
  "tipDne": 2026020646,
  "tipyZamcene": false,
  "tipuDnes": 3,
@@ -15,7 +15,7 @@
  },
  "bezTipuDen": null,
  "favorite": [],
- "aktualizace": "2026-12-31T21:34:30Z",
+ "aktualizace": "2026-12-31T21:49:43Z",
  "zapasy": [
   {
    "gameId": 2026020645,
@@ -463,14 +463,14 @@
    "start": "2026-12-31T23:00:00Z",
    "home": "UTA",
    "away": "COL",
-   "predictedAt": "2026-12-31T21:34:30+00:00",
+   "predictedAt": "2026-12-31T21:49:43+00:00",
    "version": "shadow-v1.21",
    "tip": null,
    "sha": "afce4474d32ed102",
    "homeShort": "Utah",
    "awayShort": "Colorado",
    "pHome": 0.417,
-   "marketPHome": 0.4573,
+   "marketPHome": 0.4486,
    "decHome": 2.02,
    "decAway": 1.8,
    "homeScore": null,
