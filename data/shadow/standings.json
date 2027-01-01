@@ -1,7 +1,7 @@
 {
  "season": 20262027,
  "version": "shadow-v1.21",
- "updatedAt": "2027-01-01T00:06:51Z",
+ "updatedAt": "2027-01-01T02:08:19Z",
  "source": "výsledky NHL (api-web.nhle.com), spočítáno BANGERem",
  "teams": [
   {
@@ -104,17 +104,17 @@
   },
   {
    "team": "COL",
-   "gp": 38,
+   "gp": 39,
    "w": 23,
-   "l": 10,
+   "l": 11,
    "otl": 5,
    "pts": 51,
    "rw": 19,
    "row": 21,
-   "gf": 145,
-   "ga": 108,
-   "form": "VVPPPVPVPV",
-   "ptsPct": 0.671
+   "gf": 146,
+   "ga": 110,
+   "form": "VPPPVPVPVP",
+   "ptsPct": 0.654
   },
   {
    "team": "NSH",
@@ -145,6 +145,20 @@
    "ptsPct": 0.595
   },
   {
+   "team": "UTA",
+   "gp": 42,
+   "w": 22,
+   "l": 15,
+   "otl": 5,
+   "pts": 49,
+   "rw": 16,
+   "row": 20,
+   "gf": 129,
+   "ga": 135,
+   "form": "VVVPVPPPVV",
+   "ptsPct": 0.583
+  },
+  {
    "team": "STL",
    "gp": 42,
    "w": 22,
@@ -171,20 +185,6 @@
    "ga": 103,
    "form": "VVVPPPVVPP",
    "ptsPct": 0.618
-  },
-  {
-   "team": "UTA",
-   "gp": 41,
-   "w": 21,
-   "l": 15,
-   "otl": 5,
-   "pts": 47,
-   "rw": 15,
-   "row": 19,
-   "gf": 127,
-   "ga": 134,
-   "form": "PVVVPVPPPV",
-   "ptsPct": 0.573
   },
   {
    "team": "WSH",
