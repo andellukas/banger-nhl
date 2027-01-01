@@ -1,7 +1,7 @@
 {
  "season": 20262027,
  "version": "shadow-v1.21",
- "updatedAt": "2027-01-01T04:10:08Z",
+ "updatedAt": "2027-01-01T06:11:33Z",
  "source": "výsledky NHL (api-web.nhle.com), spočítáno BANGERem",
  "teams": [
   {
@@ -174,17 +174,31 @@
   },
   {
    "team": "DAL",
-   "gp": 38,
+   "gp": 39,
    "w": 22,
-   "l": 13,
+   "l": 14,
    "otl": 3,
    "pts": 47,
    "rw": 16,
    "row": 20,
-   "gf": 115,
-   "ga": 103,
-   "form": "VVVPPPVVPP",
-   "ptsPct": 0.618
+   "gf": 119,
+   "ga": 108,
+   "form": "VVPPPVVPPP",
+   "ptsPct": 0.603
+  },
+  {
+   "team": "NYR",
+   "gp": 41,
+   "w": 22,
+   "l": 16,
+   "otl": 3,
+   "pts": 47,
+   "rw": 21,
+   "row": 22,
+   "gf": 120,
+   "ga": 129,
+   "form": "VVVPPPVVVV",
+   "ptsPct": 0.573
   },
   {
    "team": "WSH",
@@ -227,20 +241,6 @@
    "ga": 125,
    "form": "VPVVPPPPPP",
    "ptsPct": 0.561
-  },
-  {
-   "team": "NYR",
-   "gp": 40,
-   "w": 21,
-   "l": 16,
-   "otl": 3,
-   "pts": 45,
-   "rw": 20,
-   "row": 21,
-   "gf": 115,
-   "ga": 125,
-   "form": "PVVVPPPVVV",
-   "ptsPct": 0.562
   },
   {
    "team": "NYI",
