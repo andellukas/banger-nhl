@@ -52,3 +52,43 @@ jobs:
           elif [ "$age" -lt 6 ] && [ -n "$open" ]; then
             gh issue close "$open" --repo "$REPO" --comment "✅ Data jsou zase čerstvá (${age} min)."
           fi
+
+      # provoz-v1.0 (1. 1. 2027, Lukáš: „upozornění, když selžou platby, e-maily nebo tipy“): zdraví serveru banger-tipy.cz
+      # a nahrání webu. Nezávislé na e-mailu hostingu – GitHub issue s nálepkou server-alert pošle e-mail majiteli repa.
+      # Zavře se samo, až je vše zase v pořádku. Nic tajného: health.php vrací jen časy, počty a zapnuto/vypnuto.
+      - name: Zdraví serveru a nahrání webu (provoz-v1.0)
+        run: |
+          H=""; for i in 1 2 3; do H=$(curl -sf -m 20 "https://banger-tipy.cz/api/health.php?w=$(date +%s)") && break; H=""; sleep 10; done
+          web_vzdal=0
+          r=$(gh run list --repo "$REPO" --workflow hosting-web.yml --limit 8 --json status,conclusion --jq '[.[] | select(.status != "completed")] | length')
+          k=$(gh run list --repo "$REPO" --workflow hosting-web.yml --limit 1 --json status,conclusion --jq '.[0] | select(.status == "completed") | .conclusion' || true)
+          [ "$r" = "0" ] && [ "$k" = "failure" ] && web_vzdal=1
+          export H web_vzdal
+          python3 - <<'PY' > /tmp/problemy.txt
+          import json, os
+          p = []
+          h = os.environ.get("H", "")
+          if not h:
+              p.append("Server banger-tipy.cz neodpovídá (api/health.php 3× za sebou).")
+          else:
+              j = json.loads(h)
+              if j.get("db") is False: p.append("Databáze na hostingu neodpovídá – registrace, přihlášení a placení nejdou.")
+              if "dnes_min" in j and (j["dnes_min"] is None or j["dnes_min"] > 120): p.append(f"Data na serveru (dnes.json) jsou stará {j['dnes_min'] if j['dnes_min'] is not None else '?'} min – nahrávání dat z náhledu (ingest) nejde.")
+              hl = j.get("hlidac") or {}
+              if "posledni_min" in hl and (hl["posledni_min"] is None or hl["posledni_min"] > 20):
+                  p.append(f"Hlídač na hostingu neběžel {hl['posledni_min'] if hl['posledni_min'] is not None else 'dlouho'} min (Správce úloh WEB4U) – Telegram, Tip dne e-mailem a ranní výsledky se neposílají.")
+              rz = j.get("rozesilani") or {}
+              if rz.get("chyby") and (rz.get("min") or 0) <= 20: p.append("Rozesílání padá: " + ", ".join(rz["chyby"]) + " (Telegram / e-maily).")
+              if (j.get("emaily_24h") or {}).get("selhalo", 0) > 0: p.append(f"E-maily zákazníkům: {j['emaily_24h']['selhalo']} se za 24 h nepodařilo odeslat.")
+          if os.environ.get("web_vzdal") == "1": p.append("Web se nenahrál na hosting (FTP WEB4U) ani po 6 pokusech – na banger-tipy.cz je starší verze.")
+          print("\n".join(p))
+          PY
+          cat /tmp/problemy.txt
+          open=$(gh issue list --repo "$REPO" --label server-alert --state open --json number --jq '.[0].number // empty')
+          if [ -s /tmp/problemy.txt ] && [ -z "$open" ]; then
+            gh label create server-alert --repo "$REPO" --color d73a4a --description "Server banger-tipy.cz nebo nahrání webu" 2>/dev/null || true
+            { echo "Hlídač našel problém ($(date -u +%Y-%m-%dT%H:%MZ)):"; echo; sed 's/^/- /' /tmp/problemy.txt; echo; echo "Zdraví: https://banger-tipy.cz/api/health.php · Issue se zavře samo, až bude vše v pořádku."; } > /tmp/body.txt
+            gh issue create --repo "$REPO" --label server-alert --title "⚠️ BANGER: $(head -1 /tmp/problemy.txt | cut -c1-80)" --body-file /tmp/body.txt
+          elif [ ! -s /tmp/problemy.txt ] && [ -n "$open" ]; then
+            gh issue close "$open" --repo "$REPO" --comment "✅ Server i nahrání webu jsou zase v pořádku."
+          fi

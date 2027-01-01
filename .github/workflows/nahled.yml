@@ -68,15 +68,18 @@ jobs:
           if [ -z "$DB_PASS$INGEST_SECRET" ]; then echo "chybí DB_PASS – data na server nejdou"; exit 0; fi
           export BANGER_INGEST_SECRET="${INGEST_SECRET:-$(python3 -c 'import hmac,hashlib,os;print(hmac.new(os.environ["DB_PASS"].encode(),b"banger-ingest-v1",hashlib.sha256).hexdigest())')}"
           S="${{ runner.temp }}/stavba"
-          python3 interni/server/tools/upload.py file dnes "$S/web/data/dnes.json" web-gen
-          for f in "$S"/baliky/goly-*.json; do [ -f "$f" ] || continue; n=$(basename "$f" .json); python3 interni/server/tools/upload.py pack "$n" "$f" goals-v1+scorers-v1.1; done
-          [ -f "$S/baliky/staty.json" ] && python3 interni/server/tools/upload.py pack staty "$S/baliky/staty.json" staty-v1.0 || true   # staty-v1.0 (30. 12.): pokročilé statistiky jen pro předplatitele
-          for f in "$S"/baliky/rozbor-*.json; do [ -f "$f" ] || continue; n=$(basename "$f" .json); python3 interni/server/tools/upload.py pack "$n" "$f" rozbor-v1.0; done   # rozbor-v1.0 (30. 12.): Rozbor zápasu ve větách a Střelci dne jen pro předplatitele
-          for f in "$S"/baliky/uvahy-*.json; do [ -f "$f" ] || continue; n=$(basename "$f" .json); python3 interni/server/tools/upload.py pack "$n" "$f" debata-detail-v1.0; done   # debata-detail-v1.0 (31. 12.): „Proč takhle“ – detailní úvahy robotů jen pro předplatitele
-          [ -f "$S/baliky/playoff.json" ] && python3 interni/server/tools/upload.py pack playoff "$S/baliky/playoff.json" playoff-v2.0 || true   # playoff-v2.0 (31. 12.): šance na play-off jen pro předplatitele
-          for f in "$S"/baliky/strely-*.json; do [ -f "$f" ] || continue; n=$(basename "$f" .json); python3 interni/server/tools/upload.py pack "$n" "$f" strely-v1.0; done   # strely-v1.0 (31. 12.): mapa střel odehraných zápasů jen pro předplatitele
-          [ -f "$S/baliky/klub.json" ] && python3 interni/server/tools/upload.py pack klub "$S/baliky/klub.json" klub-data-v1.0 || true   # klub-chytry-v2.0 (31. 12.): data pro robota v Telegramu (tabulka, forma, hráči) – jen server
-          [ -f "$S/baliky/znalosti.json" ] && python3 interni/server/tools/upload.py pack znalosti "$S/baliky/znalosti.json" klub-znalosti-v1.0 || true   # klub-znalosti-v1.0 (1. 1. 2027): znalosti robota v klubu z veřejných textů webu – jen server
+          # ingest-v1.1 (1. 1. 2027): jedna nepovedená sada už nezastaví ostatní (dřív bash -e skončil u první chyby); chyby se sečtou a krok je na konci označí
+          CH=0; up(){ python3 interni/server/tools/upload.py "$@" || { echo "::warning::ingest $2 se nepovedl"; CH=$((CH+1)); }; }
+          up file dnes "$S/web/data/dnes.json" web-gen
+          for f in "$S"/baliky/goly-*.json; do [ -f "$f" ] || continue; n=$(basename "$f" .json); up pack "$n" "$f" goals-v1+scorers-v1.1; done
+          [ -f "$S/baliky/staty.json" ] && up pack staty "$S/baliky/staty.json" staty-v1.0 || true   # staty-v1.0 (30. 12.): pokročilé statistiky jen pro předplatitele
+          for f in "$S"/baliky/rozbor-*.json; do [ -f "$f" ] || continue; n=$(basename "$f" .json); up pack "$n" "$f" rozbor-v1.0; done   # rozbor-v1.0 (30. 12.): Rozbor zápasu ve větách a Střelci dne jen pro předplatitele
+          for f in "$S"/baliky/uvahy-*.json; do [ -f "$f" ] || continue; n=$(basename "$f" .json); up pack "$n" "$f" debata-detail-v1.0; done   # debata-detail-v1.0 (31. 12.): „Proč takhle“ – detailní úvahy robotů jen pro předplatitele
+          [ -f "$S/baliky/playoff.json" ] && up pack playoff "$S/baliky/playoff.json" playoff-v2.0 || true   # playoff-v2.0 (31. 12.): šance na play-off jen pro předplatitele
+          for f in "$S"/baliky/strely-*.json; do [ -f "$f" ] || continue; n=$(basename "$f" .json); up pack "$n" "$f" strely-v1.0; done   # strely-v1.0 (31. 12.): mapa střel odehraných zápasů jen pro předplatitele
+          [ -f "$S/baliky/klub.json" ] && up pack klub "$S/baliky/klub.json" klub-data-v1.0 || true   # klub-chytry-v2.0 (31. 12.): data pro robota v Telegramu (tabulka, forma, hráči) – jen server
+          [ -f "$S/baliky/znalosti.json" ] && up pack znalosti "$S/baliky/znalosti.json" klub-znalosti-v1.0 || true   # klub-znalosti-v1.0 (1. 1. 2027): znalosti robota v klubu z veřejných textů webu – jen server
+          [ "$CH" -eq 0 ] || { echo "::error::ingest: $CH sad se nenahrálo"; exit 1; }
       - name: Nahrát, jen když se něco změnilo
         id: nahrat
         if: steps.klic.outputs.ok == '1'
