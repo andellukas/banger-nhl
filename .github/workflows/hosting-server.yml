@@ -87,7 +87,7 @@ jobs:
           sudo apt-get install -y -qq lftp >/dev/null
           # deploy-v0.9 (1. 1. 2027): chyba přenosu = chyba kroku (cmd:fail-exit), celé nahrání až 3× znovu – dřív „mirror: Fatal error“ prošlo jako success a server zůstal napůl nahraný
           for pokus in 1 2 3; do
-            if lftp -e "set cmd:fail-exit yes; set ftp:ssl-force true; set ssl:verify-certificate yes; set net:timeout 30; set net:max-retries 8; set net:reconnect-interval-base 5; set net:reconnect-interval-max 30; set mirror:parallel-transfer-count 2; \
+            if lftp -e "set cmd:fail-exit yes; set ftp:ssl-force true; set ssl:verify-certificate yes; set net:timeout 60; set net:max-retries 12; set net:reconnect-interval-base 10; set net:reconnect-interval-max 60; set mirror:parallel-transfer-count 1; set ftp:passive-mode true; set ftp:ssl-protect-data true; \
               mirror -R --transfer-all server/lib /data/lib; \
               mkdir -pf /data/tools; put server/tools/hlidac.php -o /data/tools/hlidac.php; \
               mirror -R --transfer-all --exclude-glob data/ --exclude-glob .htaccess server/public /html; \
