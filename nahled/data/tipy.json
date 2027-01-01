@@ -1,6 +1,6 @@
 {
  "model": "CORE 4.3 SE v2.5",
- "generator": "web-gen-v8.26",
+ "generator": "web-gen-v8.27",
  "tipy": [
   {
    "gameId": 2026020476,
@@ -4998,7 +4998,7 @@
    "away": "WPG",
    "predictedAt": "2027-01-01T00:21:59+00:00",
    "version": "shadow-v1.21",
-   "tip": null,
+   "tip": "home",
    "sha": "b9ea5cf04d3185fc",
    "homeShort": "Calgary",
    "awayShort": "Winnipeg",
@@ -5172,7 +5172,7 @@
    "away": "MIN",
    "predictedAt": "2027-01-01T00:21:59+00:00",
    "version": "shadow-v1.21",
-   "tip": "away",
+   "tip": null,
    "sha": "0aff2025fd5f597d",
    "homeShort": "Pittsburgh",
    "awayShort": "Minnesota",

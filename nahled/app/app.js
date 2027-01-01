@@ -4,7 +4,8 @@
 // Data: /data/dnes.json (generátor), účet a kredity: /api/*.php (server-v0.3).
 // Všechna data se vkládají přes textContent, nikdy jako HTML.
 'use strict';
-const VERZE = 'app-v5.1';   // app-v5.1 (goly-dop-v2.0, Lukáš 1. 1. 2027 0:24): u gólů „Góly nám teď nevycházejí“ + obhajoba a obě čísla, věty podle živé bilance
+const VERZE = 'app-v5.2';   // app-v5.2 (den-noci-v1.0, 1. 1. 2027): hokejový den do 10:00, Tip dne patří k noci, čas vůči teď (kdyTed)
+// app-v5.1:   // app-v5.1 (goly-dop-v2.0, Lukáš 1. 1. 2027 0:24): u gólů „Góly nám teď nevycházejí“ + obhajoba a obě čísla, věty podle živé bilance
 // app-v5.0:   // app-v5.0 (zive-v2.0, Lukáš 31. 12. 23:05): živý stav zápasů a vyhodnocení tipu z /api/zive.php
 // app-v4.9:   // app-v4.9 (goly-dop-v1.0, Lukáš 31. 12. 21:47): u gólů doporučení (text v1, od app-v5.1 goly-dop-v2.0), tipy na góly ve Výsledcích po rozkliknutí
 // app-v4.8:   // app-v4.8 (rok-od-v1.0, Lukáš 31. 12. 20:34): „od 6. 12. 2026“ i s rokem     // app-v3.9 (ucet-neomezene-v1.0): Neomezené členství     // app-v3.8 (kurzy-cz-v2.0): Tip dne a favorité s nejlepším českým kurzem a názvem sázkovky   // app-v3.7 (ucet-login-v1.0): u Přihlásit bez souhlasů   // app-v3.5 (predplatne-v1.7): z nabídky jen premium_month (249 Kč měsíčně)   // app-v3.2 (menu-bez-cechu-v1.0): Češi v NHL pod dnešními zápasy   // app-v3.1 (jak-sazet-v1.0): Bankroll v menu a liště přejmenován na Jak sázet   // app-v2.54: vítěz od 2021/22; app-v2.53 (backtest-od-2023): zpětný výpočet od roku z test.json (góly od 2023/24)   // app-v2.26: tlačítko Vstoupit do klubu VIP
@@ -66,14 +67,25 @@ function pct(p) { return Math.round(p * 100) + '\u00a0%'; }
 function kurz(x) { return x ? x.toFixed(2).replace('.', ',') : '–'; }
 function cislo(x) { return (Math.round(x * 10) / 10).toLocaleString('cs-CZ'); }   // app-v0.21: vždy jedno desetinné místo (dřív 6,17 vedle 6,1)
 function prahaDatum(iso) { return new Intl.DateTimeFormat('en-CA', { timeZone: PRAHA }).format(new Date(iso)); }
-function dnesPraha() { return prahaDatum(new Date(Date.now() - 8 * 3600e3).toISOString()); }   // app-v0.31: hokejový den – do 8:00 ráno ještě včerejší večer
+function dnesPraha() { const d = prahaDatum(new Date(Date.now() - 10 * 3600e3).toISOString()), dn = (st.data && st.data.den) || ''; return dn > d ? dn : d; }   // den-noci-v1.0 (app-v5.1): hokejový den jako web a server – do 10:00 ještě noc, dřív jen když je celá dohraná (den z dnes.json)
+const DNY4 = ['neděli', 'pondělí', 'úterý', 'středu', 'čtvrtek', 'pátek', 'sobotu'];
+function prahaCasti(t) { const o = {}; new Intl.DateTimeFormat('en-GB', { timeZone: PRAHA, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(t).forEach((x) => { o[x.type] = x.value; }); return o; }
+function kdyTed(iso) {   // kdy-v1.0 (app-v5.1, Lukáš 1. 1. 2027 0:11): čas zápasu vždy jednoznačně vůči teď – stejně jako web (VSAD_JS) a server (kdy.php)
+  const s = new Date(iso); if (isNaN(s)) return null; const n = new Date(Date.now()), a = prahaCasti(s), c = prahaCasti(n);
+  const ds = Date.UTC(+a.year, +a.month - 1, +a.day), k = Math.round((ds - Date.UTC(+c.year, +c.month - 1, +c.day)) / 864e5), h = +a.hour % 24, nh = +c.hour % 24, t = h + ':' + a.minute, den = DNY4[new Date(ds).getUTCDay()];
+  if (s <= n) return k === 0 ? 'dnes ' + t : k === -1 ? 'včera ' + t : (+a.day) + '. ' + (+a.month) + '. ' + t;
+  if (h < 6) return k === 0 || (k === 1 && nh >= 6) ? 'dnes v noci ' + t : 'v noci na ' + den + ' ' + t;
+  if (k === 0) return 'dnes ' + t; if (k === 1 && nh >= 6) return 'zítra ' + t;
+  return (den === 'středu' || den === 'čtvrtek' ? 've ' : 'v ') + den + ' ' + t;
+}
 function posunDen(d, n) { return new Date(Date.parse(d + 'T12:00:00Z') + n * 864e5).toISOString().slice(0, 10); }
 function kc(sto) { return (sto > 0 ? '+' : sto < 0 ? '−' : '') + Math.abs(sto).toLocaleString('cs-CZ') + ' Kč'; }
 const DNY = ['neděle', 'pondělí', 'úterý', 'středa', 'čtvrtek', 'pátek', 'sobota'];
 function denSlovy(d) {
   const dnes = dnesPraha();
-  if (d === dnes) return 'Dnes večer a v noci';
-  if (d === posunDen(dnes, 1)) return 'Zítra večer a v noci';
+  const pp = prahaDatum(new Date(Date.now()).toISOString()) > dnes;   // kdy-v1.0: po půlnoci (noc ještě běží) je další hokejový den už dnešní večer
+  if (d === dnes) return pp ? 'Dnes v noci' : 'Dnes večer a v noci';
+  if (d === posunDen(dnes, 1)) return pp ? 'Dnes večer a v noci' : 'Zítra večer a v noci';
   const x = new Date(d + 'T12:00:00Z'); const n = DNY[x.getUTCDay()];
   return `${n.charAt(0).toUpperCase() + n.slice(1)} ${x.getUTCDate()}. ${x.getUTCMonth() + 1}.`;
 }
@@ -331,7 +343,7 @@ function kresli() {
   const hb = $('#hero'); hb.textContent = '';
   const ted = new Date().toISOString();
   const budouci = d.zapasy.filter((z) => !hotovo(z));
-  const h = d.zapasy.find((z) => z.gameId === d.tipDne && z.homeScore == null);   // app-v1.39: klíč homeScore je v datech i s null – appka pak Tip dne nenašla a ukazovala favorita   // app-v1.37: Tip dne drží i během zápasu (web-gen-v8.9)
+  const h = d.zapasy.find((z) => z.gameId === d.tipDne && (z.homeScore == null || z.gameDate === dnesPraha()));   // den-noci-v1.0: dohraný Tip dne běžící noci zůstává (s výsledkem), další noc až ráno   // app-v1.39: klíč homeScore je v datech i s null – appka pak Tip dne nenašla a ukazovala favorita   // app-v1.37: Tip dne drží i během zápasu (web-gen-v8.9)
   const druh = d.tipDneDruh || 'model';
   TIP_KURZ = {};   // tip-dne-v2.0 (Lukáš 31. 12. 15:07): Tip dne je jen tip modelu – náhradní „kurz“ / „sance“ už nejsou
   if (druh !== 'model') { hb.appendChild(heroBezTipu(d)); const fs = favDne(d); if (fs) hb.appendChild(fs); }   // tip-dne-v2.0: den bez tipu
@@ -347,7 +359,7 @@ function kresli() {
   const naDen = (k) => (k === 'vcera' ? vz2 : d.zapasy.filter((z) => z.gameDate === k));
   const volby = [];
   if (vz2.length) volby.push(['vcera', (!d.vcera.datum || d.vcera.datum === posunDen(dnes, -1)) ? 'Včera' : denSlovy(d.vcera.datum)]);   // app-v0.33: o přestávce datum
-  volby.push([dnes, 'Dnes'], [zitra, 'Zítra']);
+  volby.push([dnes, 'Dnes'], [zitra, prahaDatum(new Date(Date.now()).toISOString()) > dnes ? 'Večer' : 'Zítra']);   // kdy-v1.0: po půlnoci není další noc „zítra“
   if (st.cil) {   // odkaz na konkrétní zápas → přepnout na jeho den
     const c = d.zapasy.find((z) => z.slug === st.cil);
     if (c) st.den = c.gameDate; else if (vz2.some((z) => z.slug === st.cil)) st.den = 'vcera';
@@ -390,7 +402,8 @@ function kresli() {
   const nd = d.zapasy.filter((z) => z.gameDate === dnes).length;   // app-v0.21: stejný podnadpis jako web
   const nz = d.zapasy.filter((z) => z.gameDate === zitra).length, nh = d.zapasy.filter((z) => z.gameDate === dnes && hraje(z)).length;   // app-v1.29 (kritik bod 29): stejný podnadpis jako web
   $('#podnadpis').dataset.zgids = d.zapasy.filter((z) => z.gameDate === dnes).map((z) => z.gameId).join(',');   // zive-v2.0: počet „se hraje“ živě
-  $('#podnadpis').textContent = nd ? `Dnes v noci ${nd} ${nd === 1 ? 'zápas' : nd < 5 ? 'zápasy' : 'zápasů'}${nh ? ` (${nh} se ${nh === 1 ? 'hraje' : 'hrají'})` : ''}${nz ? `, zítra ${nz}` : ''}` : (nz ? `Dnes NHL nehraje, zítra ${nz} ${nz === 1 ? 'zápas' : nz < 5 ? 'zápasy' : 'zápasů'}` : 'Tip dáváme jen tam, kde se sázka vyplatí.');   // app-v0.95: na 1 řádek
+  const poPul = prahaDatum(new Date(Date.now()).toISOString()) > dnesPraha();   // kdy-v1.0: po půlnoci je další noc „večer“, ne „zítra“
+  $('#podnadpis').textContent = nd ? `Dnes v noci ${nd} ${nd === 1 ? 'zápas' : nd < 5 ? 'zápasy' : 'zápasů'}${nh ? ` (${nh} se ${nh === 1 ? 'hraje' : 'hrají'})` : ''}${nz ? `, ${poPul ? 'večer' : 'zítra'} ${nz}` : ''}` : (nz ? `Dnes NHL nehraje, ${poPul ? 'večer' : 'zítra'} ${nz} ${nz === 1 ? 'zápas' : nz < 5 ? 'zápasy' : 'zápasů'}` : 'Tip dáváme jen tam, kde se sázka vyplatí.');   // app-v0.95: na 1 řádek
   // důvěra
   const b = d.bilance;
   if (b && b.tipu >= 30) {   // app-v0.20: čísla až od 30 tipů, malý vzorek mate
@@ -429,7 +442,7 @@ function favDne(d) {
 
 function heroZamceny(z, budouci) {   // app-v0.60 (návrh): Tip dne zamčený, tým a kurz jen po odemčení, zdarma po začátku zápasu
   const s = el('section', 'hero s-tipem zamceny-tip');
-  const kdy = z.kdy || ((z.gameDate === dnesPraha() ? 'dnes ' : z.gameDate === posunDen(dnesPraha(), 1) ? 'zítra ' : '') + z.cas);   // app-v0.70: stejný čas jako web („v noci na neděli 3:00“)
+  const kdy = (z.start && kdyTed(z.start)) || z.kdy || ((z.gameDate === dnesPraha() ? 'dnes ' : z.gameDate === posunDen(dnesPraha(), 1) ? 'zítra ' : '') + z.cas);   // kdy-v1.0   // app-v0.70: stejný čas jako web („v noci na neděli 3:00“)
   s.appendChild(el('p', 'kdy', `Tip dne, ${kdy}`));
   s.appendChild(el('h2', 'hl', 'Tip dne je připravený'));
   const uk = el('div', 'zt-ukazka'); uk.setAttribute('aria-hidden', 'true');
@@ -458,9 +471,9 @@ function hero(z, jeTip, goly, dd) {   // app-v0.12: stejný Tip dne jako web (we
   const t = dd ? dd.tipDneTym : jeTip ? tipKdo(z) : z.fav;
   const p = t === z.home ? z.pHome : 1 - z.pHome;
   const s = el('section', 'hero' + (jeTip ? ' s-tipem' : ''));
-  const kdy = z.kdy || ((z.gameDate === dnesPraha() ? 'dnes ' : z.gameDate === posunDen(dnesPraha(), 1) ? 'zítra ' : '') + z.cas);   // app-v0.70: stejný čas jako web („v noci na neděli 3:00“)
+  const kdy = (z.start && kdyTed(z.start)) || z.kdy || ((z.gameDate === dnesPraha() ? 'dnes ' : z.gameDate === posunDen(dnesPraha(), 1) ? 'zítra ' : '') + z.cas);   // kdy-v1.0   // app-v0.70: stejný čas jako web („v noci na neděli 3:00“)
   const outs = jeTip && p < 0.5;   // app-v0.85 (kritik 3): hlavička jako web – „Tip dne · čas“ a vpravo Proč ›
-  const kh = el('p', 'kdy kdy8'); const khs = el('span', '', jeTip ? `Tip dne · ${kdy.replace(/v noci na \S+ /, '')}` : `Favorit · ${kdy}`); kh.appendChild(khs);
+  const kh = el('p', 'kdy kdy8'); const khs = el('span', '', jeTip ? `Tip dne · ${kdy}` : `Favorit · ${kdy}`); kh.appendChild(khs);
   if (jeTip && z.start) {   // app-v1.33 (Petr + Lukáš 13. 12. 21:51): kdy vsadit – po potvrzení brankářů, nejpozději hodinu před zápasem
     const b = el('b', 'vsad'); b.dataset.zgid = z.gameId; b.dataset.tym = druh === 'sance' ? '' : (t || ''); b.dataset.home = z.home; b.dataset.away = z.away; const pot = z.brankari && Object.keys(z.brankari).length && Object.values(z.brankari).every((v) => v && v.stav === 'confirmed');
     const kresli = () => { if (b.dataset.zv) return; const st = Date.parse(z.start), ted = Date.now(), od = st - 3600000; if (ted >= st) { b.className = 'vsad'; b.textContent = ' · hraje se'; return; }
@@ -469,7 +482,7 @@ function hero(z, jeTip, goly, dd) {   // app-v0.12: stejný Tip dne jako web (we
       b.textContent = ' · vsaď'; const h0 = kh.getBoundingClientRect().height; b.textContent = ' · vsaď těsně před zápasem';
       const moc = () => kh.getBoundingClientRect().height > h0 + 2 || khs.scrollWidth > khs.clientWidth + 1;
       if (moc()) b.textContent = ' · vsaď před zápasem';
-      if (moc()) [...khs.childNodes].forEach((n) => { if (n.nodeType === 3) n.textContent = n.textContent.replace(/(v[\s\u00a0]noci|dnes|zítra|ráno)[\s\u00a0]/, ''); });
+      if (moc()) [...khs.childNodes].forEach((n) => { if (n.nodeType === 3) n.textContent = n.textContent.replace(/v[\s\u00a0]noci[\s\u00a0](na[\s\u00a0])?/, (m, na) => (na ? 'na ' : '')); });   // kdy-v1.0: nikdy dvojznačné „v noci 0:00“
       if (moc()) [...khs.childNodes].forEach((n) => { if (n.nodeType === 3) n.textContent = n.textContent.replace(/ · .*$/, ''); }); };   // čas je i v řádku zápasu
     khs.appendChild(b); kresli(); setInterval(kresli, 60000); requestAnimationFrame(kresli); addEventListener('resize', kresli);
   }

@@ -115,7 +115,7 @@
   }
 
   /* ---------- Střelci dne ---------- */
-  function hokejovyDen() { var d = new Date(Date.now() - 8 * 3600e3); return d.toLocaleDateString('sv-SE', { timeZone: 'Europe/Prague' }); }
+  function hokejovyDen() { var d = new Date(Date.now() - 10 * 3600e3);   /* den-noci-v1.0: do 10:00 ještě noc (jako server) */ return d.toLocaleDateString('sv-SE', { timeZone: 'Europe/Prague' }); }
   function cas(iso) { try { var t = new Date(iso).toLocaleTimeString('cs-CZ', { hour: 'numeric', minute: '2-digit', timeZone: 'Europe/Prague' }); return (parseInt(t, 10) < 6 ? 'v noci ' : 've ') + t; } catch (e) { return ''; } }
   function strelciDne(box, d) {
     var zz = (d.zapasy || []).filter(function (z) { return z.hraci && z.hraci.length; });
