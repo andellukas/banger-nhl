@@ -106,8 +106,13 @@
     var ids = (p.dataset.zgids || '').split(',').filter(Boolean), n = 0, zn = 0;
     ids.forEach(function (i) { if (hry[i]) { zn++; if (hry[i].stav === 'hraje') n++; } });
     if (!zn) return;
-    var t = p.textContent, m = /^(.*?\d+\s+zápas\S*)(\s\(\d+ se \S+\))?(.*)$/.exec(t); if (!m) return;
-    txt(p, m[1] + (n ? ' (' + n + ' se ' + (n === 1 ? 'hraje' : n < 5 ? 'hrají' : 'hraje') + ')' : '') + m[3]);
+    var t = p.textContent, m = /^(.*?\d+\s+zápas\S*)(\s\(\d+ (?:se \S+|živě)\))?(.*)$/.exec(t); if (!m) return;
+    // zive-v2.4 (noc NA): podnadpis se nesmí zalomit – „(5 se hraje)“ na 360 px přidal řádek a celý úvod sjel o 23 px.
+    // Výška a konec věty („ · večer 14“) se uloží před první změnou; použije se první varianta, která se vejde na stejnou výšku.
+    if (p.dataset.zh0 === undefined) { p.dataset.zh0 = p.getBoundingClientRect().height; p.dataset.zb = m[3]; }
+    var h0 = +p.dataset.zh0, zb = p.dataset.zb, se = n ? ' (' + n + ' se ' + (n === 1 ? 'hraje' : n < 5 ? 'hrají' : 'hraje') + ')' : '', zv = n ? ' (' + n + ' živě)' : '';
+    var v = [m[1] + se + zb, m[1] + zv + zb, m[1] + se, m[1] + zv, m[1]];
+    for (var i = 0; i < v.length; i++) { txt(p, v[i]); if (!h0 || p.getBoundingClientRect().height <= h0 + 1) break; }
   }
   function karta(el, r) {   // aplikace: karta zápasu bez řádku (span.t nahoře)
     var t = el.querySelector(':scope > .t'); if (!t || r.stav === 'pred' || /^Konec \d/.test(t.textContent) && !t.classList.contains('zv')) return;
