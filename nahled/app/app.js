@@ -584,8 +584,8 @@ const MES2G = ['ledna', 'února', 'března', 'dubna', 'května', 'června', 'če
 // gb = dnes.json golyBilance {tipu, vyslo, kc, od}; tg = test.json goly → {stav, kratka, h, txt}
 function golyStav(gb, tg) {
   const s = !gb || !gb.tipu ? 'nic' : (gb.kc || 0) < 0 ? 'minus' : 'plus';
-  const odZ = gb && gb.od ? `${+gb.od.slice(8)}.\u00a0${+gb.od.slice(5, 7)}.` : null, zp = tg && tg.zisk > 0;
-  const txt = s === 'minus' ? (zp ? `Zpětně jsou v plusu, naše tipy od ${odZ} zatím ne. ` : '') + 'U gólů je víc náhody – dokud se to neotočí, sázej Tip dne.'
+  const odZ = gb && gb.od ? `${+gb.od.slice(8)}.\u00a0${+gb.od.slice(5, 7)}.\u00a0${gb.od.slice(0, 4)}` : null, zp = tg && tg.zisk > 0;
+  const txt = s === 'minus' ? (zp ? 'Zpětně jsou v plusu, naše skutečné tipy zatím ne. ' : '') + 'U gólů je víc náhody – dokud se to neotočí, sázej Tip dne.'
     : s === 'plus' ? (zp ? `Zpětně i v našich tipech od ${odZ} ` : `Naše tipy od ${odZ} jsou v plusu. `) + 'U gólů je ale víc náhody, proto je hlavní tip pořád Tip dne.' : 'Hlavní tip je Tip dne.';
   return { stav: s, kratka: { minus: KR_MINUS, plus: KR_PLUS }[s] || KR_NIC, h: { minus: H_MINUS, plus: H_PLUS }[s] || H_NIC, txt };
 }
