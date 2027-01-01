@@ -67,7 +67,7 @@
       var z = podle[a.dataset.gid]; if (!z) return;
       doplnRadek(a, z, z.start <= ted); if (z.start > ted && z.gk.some(function (g) { return g.alt; })) n++;
       // nove-stranky-v1.5 (kritik 4. kolo): vpravo je pořadí – popisek v hlavičce sekce, stejně dnes i zítra
-      var sh = a.closest('section.sek'), hs = sh && sh.querySelector(':scope > .sek-h > span'); if (hs && a.querySelector('.bd-rk')) hs.textContent = 'pořadí ' + zze(z.gk[0] && z.gk[0].N || 140) + ' ' + ((z.gk[0] && z.gk[0].N) || 140) + ' · stav';
+      var sh = a.closest('section.sek'), hs = sh && sh.querySelector(':scope > .sek-h > span'); if (hs && a.querySelector('.bd-rk')) hs.textContent = 'pořadí brankáře (' + zze(z.gk[0] && z.gk[0].N || 140) + '\u00a0' + ((z.gk[0] && z.gk[0].N) || 140) + ')';   // nove-stranky-v1.8
     });
     vysvetlivka(box, n);
     try { dispatchEvent(new Event('banger:panel')); } catch (e) { }

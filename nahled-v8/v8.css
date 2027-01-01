@@ -3443,3 +3443,8 @@ html.v9 body main .st-z .st-z-v.lep{color:#32d17a!important}
 html body main #ucForm [hidden]{display:none!important}
 html body main .uc-zapom{margin-top:0}
 html body main .uc-f .uc-zapom:not([hidden]){display:block!important}   /* i při chybě („Špatný e-mail nebo heslo“) – právě tehdy je potřeba */
+/* ===== nove-stranky-v1.8 (kritik 7. kolo) ===== */
+/* Pokročilé statistiky: popisky řádků vždy na 1 řádek (stejná výška zamčených i odemčených) */
+html.v9 body main .st-z-r .st-z-m{white-space:nowrap;overflow:visible}
+html.v9 body main .st-z-r .st-z-m .st-z-pozn{white-space:nowrap}
+/* ===== konec nove-stranky-v1.8 ===== */

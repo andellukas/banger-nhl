@@ -48,7 +48,8 @@
     b.appendChild(t);
     if (m.goly && m.goly.length && !document.getElementById('golyS')) {   // brankari-dnes-v1.2 (audit 7): góly jsou zdarma nad mapou
       var g = el('div', 'mp-gl');
-      m.goly.forEach(function (x) { var r = el('div', 'mp-gr'); r.appendChild(el('small', '', TR[Math.min(3, (x[0] || 1) - 1)] + (x[3] ? ' ' + Math.floor(x[3] / 60) + ':' + ('0' + x[3] % 60).slice(-2) : ''))); r.appendChild(el('span', '', (x[2] || 'gól') + ' (' + (x[1] ? H : A) + ')')); g.appendChild(r); });
+      m.goly.forEach(function (x) { var r = el('div', 'mp-gr'); var pr = Math.max(1, x[0] || 1), sk = x[3]; if (sk && sk >= (pr - 1) * 1200) sk -= (pr - 1) * 1200;   // nove-stranky-v1.8: čas v rámci třetiny
+      r.appendChild(el('small', '', TR[Math.min(3, pr - 1)] + (sk ? ' ' + Math.floor(sk / 60) + ':' + ('0' + sk % 60).slice(-2) : ''))); r.appendChild(el('span', '', (x[2] || 'gól') + ' (' + (x[1] ? H : A) + ')')); g.appendChild(r); });
       b.appendChild(g);
     }
     b.appendChild(el('p', 'mp-p', 'Šance = kolik gólů by tým podle svých střel měl dát (místo a typ střely, náš výpočet). Střely = na branku i vedle, bez zblokovaných a bez nájezdů.'));
@@ -64,7 +65,7 @@
         var zz = u && u.ok && u.pack && u.pack.content && u.pack.content.zapasy, m = zz && zz[gid];
         var k = box.querySelector('.karta'); k.textContent = '';
         box.classList.remove('rb-zam');
-        if (!m) { var vc = new Date(Date.now() - 36e5 * 30).toISOString().slice(0, 10); if (den < vc) { box.hidden = true; return; } var r0 = el('div', 'rb-r'); var t0 = el('span', 'rb-t'); t0.appendChild(el('small', '', 'Kde se střílelo')); t0.appendChild(el('span', 'rb-h', 'Mapa bude hotová do 2 hodin po zápase')); r0.appendChild(t0); k.appendChild(r0); return; }
+        if (!m) { var vc = new Date(Date.now() - 36e5 * 30).toISOString().slice(0, 10); if (den < vc) { box.hidden = true; return; } var r0 = el('div', 'rb-r'); var t0 = el('span', 'rb-t'); t0.appendChild(el('small', '', 'Kde se střílelo')); t0.appendChild(el('span', 'rb-h', 'Hotová do 2 hodin po zápase')); r0.appendChild(t0); k.appendChild(r0); return; }
         var dt = el('details', 'rb-d mp-d'), su = el('summary'), tt = el('span', 'rb-t');
         var rozdil = (m.xg.h || 0) - (m.xg.a || 0);
         tt.appendChild(el('small', '', 'Kde se střílelo · šance na gól'));   /* nove-stranky-v1.3 (kritik 2. kolo): číslo vpravo u hlavního řádku, kontext ve štítku */

@@ -105,9 +105,7 @@
       k.appendChild(d);
     });
     box.classList.remove('rb-zam'); box.classList.add('rb-ok');
-    var bs = document.getElementById('brS'), cs = document.getElementById('ceS');   // jeden celek: brankáři a Češi jsou teď v rozboru
-    if (bs && z.karty.some(function (c) { return c.k === 'brankari'; })) bs.hidden = true;
-    if (cs && z.karty.some(function (c) { return c.k === 'cesi'; })) cs.hidden = true;
+    // nove-stranky-v1.8 (kritik 7. kolo): Kdo chytá a Češi v zápase zůstávají i u předplatitele – stejná skladba stránky pro všechny
     panel();
   }
   function zatim(box, txt) {
@@ -174,7 +172,7 @@
       r = r.filter(function (x) { return stav(x) !== 'konec'; }).concat(r.filter(function (x) { return stav(x) === 'konec'; }));
       r.slice(0, vyber == null ? kolik : 1e3).forEach(function (x, i) {
         var sp2 = x.h.t === x.z.home ? x.z.away : x.z.home, q = hracR(x.h, i, 'proti\u00a0' + (BARVY && (D2[sp2] || M2[sp2]) ? (D2[sp2] || M2[sp2]) : sp2) + '\u00a0· ', sez), sv = stav(x);
-        var sm = q[0].querySelector('.sd-j small'), tc = el('span', 'nz-t', sv === 'konec' ? 'konec' : sv === 'hraje' ? 'živě' : (BARVY ? cas(x.z.start).replace(/^(v\u00a0noci|ve)\u00a0/, '') : cas(x.z.start)));
+        var sm = q[0].querySelector('.sd-j small'), tc = el('span', 'nz-t', sv === 'konec' ? 'konec' : (BARVY ? cas(x.z.start).replace(/^(v\u00a0noci|ve)\u00a0/, '') : cas(x.z.start)));
         tc.dataset.nzgid = x.z.gameId; tc.dataset.start = x.z.start; tc.dataset.nzl = 'a';   /* nove-stranky-v1.7: skóre vždy hosté : domácí */ if (sm) sm.appendChild(tc);
         q[0].dataset.nzrow = ''; q[0].dataset.zap = x.z.gameId; if (sv === 'konec') q[0].classList.add('nz-odeh');
         sez.appendChild(q[0]); sez.appendChild(q[1]);   // bez data-gid – řádek nepřepisuje zive.js

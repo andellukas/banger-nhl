@@ -4,7 +4,8 @@
 // Data: /data/dnes.json (generátor), účet a kredity: /api/*.php (server-v0.3).
 // Všechna data se vkládají přes textContent, nikdy jako HTML.
 'use strict';
-const VERZE = 'app-v5.7';   // app-v5.7 (stavy-v1.0, NB): me.php anonymu 200 → přihlášený jen s e-mailem, zrušené předplatné, odhlášení maže stav, zámek gólů „V předplatném“
+const VERZE = 'app-v5.8';   // app-v5.8 (nove-stranky-v1.8, 1. 1. 2027): věta o gólech jen u budoucích zápasů
+//      // app-v5.7 (stavy-v1.0, NB): me.php anonymu 200 → přihlášený jen s e-mailem, zrušené předplatné, odhlášení maže stav, zámek gólů „V předplatném“
 //    // app-v5.6 (noc-NC, 1. 1. 2027): Účet ve všech stavech jako web (konec zkoušky, po zkoušce, Koupit → „Platby spouštíme brzy“), čas konce v UTC, Statistiky NHL bez 404, Jak nám to jde
 // app-v5.4:   // app-v5.4 (konec-zkousky-v1.0, 1. 1. 2027): zkoušející vidí, o co všechno přijde
 // app-v5.3:   // app-v5.3 (zavri-v1.0, 1. 1. 2027): rozbalené se samo zavře mimo obraz (zavri.js)
@@ -617,7 +618,7 @@ function golyRadek(z, goly, zamekOk) {
       s.appendChild(el('b', 'num', pct(v >= 0.5 ? v : 1 - v))); d.appendChild(s);
     }
     if (goly.ocekavane_goly != null) { const s = el('span', '', 'čekáme '); s.appendChild(el('b', 'num', cislo(goly.ocekavane_goly))); s.append(' gólu'); d.appendChild(s); }
-    d.appendChild(el('p', 'gd-p', golyStav(golyGb()).kratka));   // goly-dop-v2.0
+    if (!hotovo(z) && !hraje(z)) d.appendChild(el('p', 'gd-p', golyStav(golyGb()).kratka));   // goly-dop-v2.0; app-v5.8 (nove-stranky-v1.8): doporučení jen u budoucích zápasů
     return d;
   }
   const b = balikNaDen(z.gameDate);

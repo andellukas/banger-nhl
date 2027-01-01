@@ -38,7 +38,7 @@
       var e = els[i], st = Date.parse(e.getAttribute('data-start')); if (isNaN(st) || n < st || n > st + 3 * 36e5) continue;
       if (posl && posl[e.getAttribute('data-nzgid')] && posl[e.getAttribute('data-nzgid')].stav !== 'pred') continue;
       if (e.getAttribute('data-nzv') === 'tab') { var b = e.querySelector('b'); if (b && /^\d+:\d\d$/.test(b.textContent)) { var s0 = e.querySelector('small'); txt(b, 'živě'); if (s0) txt(s0, 'právě teď'); } }
-      else if (/^\d+:\d\d$/.test(e.textContent.trim())) txt(e, 'živě');
+      /* nove-stranky-v1.8: řádek bez živých dat nechá čas začátku – „živě“ jen se skóre */
     }
   }
   function tik() { var z = window.BangerZive; if (z && z.posledni && z.posledni !== posl) { posl = z.posledni; try { kresli(posl); } catch (e) { } try { dispatchEvent(new Event('banger:zive')); } catch (e) { } } }
