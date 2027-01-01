@@ -215,7 +215,7 @@ Jednoduše: Každý den se díváme, kde jsme se spletli. Model ale neměníme n
 
 # Dnešní stav
 
-Stav dat: 01. 01. 2027 04:25 (český čas). Model CORE 4.3 SE v2.5. Časy zápasů jsou v českém čase.
+Stav dat: 01. 01. 2027 04:40 (český čas). Model CORE 4.3 SE v2.5. Časy zápasů jsou v českém čase.
 Šance = odhad modelu, že tým vyhraje (včetně prodloužení a nájezdů). Tip = model vidí výhodu proti kurzu sázkovek; „vyplatí se od kurzu X“ = sázka má smysl jen při kurzu aspoň X. Bez tipu = model nevidí výhodnou sázku.
 
 == Zápasy dnes (31. 12. 2026, hokejový večer) ==
@@ -225,7 +225,7 @@ Stav dat: 01. 01. 2027 04:25 (český čas). Model CORE 4.3 SE v2.5. Časy zápa
 - Montréal Canadiens (hosté) – Tampa Bay Lightning (domácí), začátek 20:00. KONEC 4:1, vyhrál Montréal. Šance: Tampa Bay 52 %, Montréal 48 %. Nejlepší český kurz: Tampa Bay 1,93, Montréal 1,89. Bez tipu (favorit Tampa Bay 52 %). Brankáři: Tampa Bay Andrei Vasilevskiy (potvrzený), Montréal Jacob Fowler (potvrzený). Tip uložen 31. 12. 19:47, kontrolní kód afde2252c455b66d, detail https://banger-tipy.cz/nahled/zapas/2026-12-31-montreal-tampa-bay.html
 - St. Louis Blues (hosté) – Vegas Golden Knights (domácí), začátek 21:00. KONEC 4:2, vyhrál St. Louis. Šance: Vegas 53 %, St. Louis 47 %. Nejlepší český kurz: Vegas 1,62, St. Louis 2,36. TIP: Vsaď na tým St. Louis (outsider), vyplatí se od kurzu 2,14. Brankáři: Vegas Carter Hart (potvrzený), St. Louis Jordan Binnington (potvrzený). Češi: Hertl (Vegas). Tip uložen 31. 12. 20:47, kontrolní kód 723ebee5dedc2ee4, detail https://banger-tipy.cz/nahled/zapas/2026-12-31-st-louis-vegas.html
 - Colorado Avalanche (hosté) – Utah Mammoth (domácí), začátek v noci 0:00. KONEC 1:2, vyhrál Utah. Šance: Utah 42 %, Colorado 58 %. Nejlepší český kurz: Utah 2,14, Colorado 1,74. Bez tipu (favorit Colorado 58 %). Brankáři: Utah Karel Vejmelka (potvrzený), Colorado Scott Wedgewood (potvrzený). Češi: Nečas (Colorado), Vejmelka (Utah, brankář). Tip uložen 31. 12. 23:51, kontrolní kód 4a0cdc60fb4a9541, detail https://banger-tipy.cz/nahled/zapas/2026-12-31-colorado-utah.html
-- Winnipeg Jets (hosté) – Calgary Flames (domácí), začátek Hraje se. Zápas už se hraje, výsledek ještě nemáme. Šance: Calgary 51 %, Winnipeg 49 %. Nejlepší český kurz: Calgary 2,10 (Betano), Winnipeg 1,75 (Betano). TIP: Vsaď na tým Calgary, vyplatí se od kurzu 1,96. (Tip dne) Brankáři: Calgary Dustin Wolf (potvrzený), Winnipeg Stuart Skinner (potvrzený). Češi: Klapka (Calgary). Tip uložen 01. 01. 01:52, kontrolní kód b9ea5cf04d3185fc, detail https://banger-tipy.cz/nahled/zapas/2026-12-31-winnipeg-calgary.html
+- Winnipeg Jets (hosté) – Calgary Flames (domácí), začátek v noci 2:00. KONEC 2:5, vyhrál Calgary. Šance: Calgary 51 %, Winnipeg 49 %. Nejlepší český kurz: Calgary 2,20, Winnipeg 1,70. TIP: Vsaď na tým Calgary, vyplatí se od kurzu 1,96. (Tip dne) Brankáři: Calgary Dustin Wolf (potvrzený), Winnipeg Stuart Skinner (potvrzený). Češi: Klapka (Calgary). Tip uložen 01. 01. 01:52, kontrolní kód b9ea5cf04d3185fc, detail https://banger-tipy.cz/nahled/zapas/2026-12-31-winnipeg-calgary.html
 - New York Rangers (hosté) – Dallas Stars (domácí), začátek Hraje se. Zápas už se hraje, výsledek ještě nemáme. Šance: Dallas 55 %, NY Rangers 45 %. Nejlepší český kurz: Dallas 1,72 (Betano), NY Rangers 2,15 (Betano). Bez tipu (favorit Dallas 55 %). Brankáři: Dallas Casey DeSmith (potvrzený), NY Rangers Joonas Korpisalo (potvrzený). Tip uložen 01. 01. 02:53, kontrolní kód b02c0e0f14280e72, detail https://banger-tipy.cz/nahled/zapas/2026-12-31-ny-rangers-dallas.html
 
 == Zápasy zítra (1. 1. 2027, hokejový večer) ==
@@ -235,7 +235,8 @@ Stav dat: 01. 01. 2027 04:25 (český čas). Model CORE 4.3 SE v2.5. Časy zápa
 - Philadelphia Flyers (hosté) – San Jose Sharks (domácí), začátek 22:00. Šance: San Jose 49 %, Philadelphia 51 %. Nejlepší český kurz: San Jose 1,80 (Betano), Philadelphia 1,90 (Betano). Bez tipu (favorit Philadelphia 51 %). Brankáři: San Jose Eric Comrie (podle posledního zápasu), Philadelphia Dan Vladar (podle posledního zápasu). Češi: Vladař (Philadelphia, brankář). Tip uložen 01. 01. 04:09, kontrolní kód cfe39cca819d6193, detail https://banger-tipy.cz/nahled/zapas/2027-01-01-philadelphia-san-jose.html
 - Minnesota Wild (hosté) – Pittsburgh Penguins (domácí), začátek v noci 0:00. Šance: Pittsburgh 27 %, Minnesota 73 %. Nejlepší český kurz: Pittsburgh 2,57 (Betano), Minnesota 1,45 (Betano). Bez tipu (favorit Minnesota 73 %). Brankáři: Pittsburgh Arturs Silovs (podle posledního zápasu), Minnesota Filip Gustavsson (podle posledního zápasu). Tip uložen 01. 01. 04:09, kontrolní kód 2112dc7ccba7d1bb, detail https://banger-tipy.cz/nahled/zapas/2027-01-01-minnesota-pittsburgh.html
 
-== Historie živých tipů (uložených předem, od 6. 12. 2026): počet tipů 40, vyšlo 25, kdo sázel 100 Kč na každý: +844 Kč. Vzorek je zatím malý. ==
+== Historie živých tipů (uložených předem, od 6. 12. 2026): počet tipů 41, vyšlo 26, kdo sázel 100 Kč na každý: +964 Kč. Vzorek je zatím malý. ==
+- 31. 12.: Winnipeg – Calgary 2:5, tip Calgary VYŠEL.
 - 31. 12.: St. Louis – Vegas 4:2, tip St. Louis VYŠEL.
 - 31. 12.: Washington – Columbus 8:3, tip Washington VYŠEL.
 - 30. 12.: Toronto – Los Angeles 2:3, tip Los Angeles VYŠEL.
@@ -255,7 +256,6 @@ Stav dat: 01. 01. 2027 04:25 (český čas). Model CORE 4.3 SE v2.5. Časy zápa
 - 21. 12.: Carolina – Vegas 1:4, tip Carolina NEVYŠEL.
 - 21. 12.: St. Louis – Florida 7:5, tip St. Louis VYŠEL.
 - 21. 12.: Columbus – Philadelphia 4:3, tip Philadelphia NEVYŠEL.
-- 20. 12.: Los Angeles – Buffalo 2:5, tip Buffalo VYŠEL.
 
 == Zpětný test (historie 2019–2026, model znal jen to, co bylo známo před zápasem) ==
 - Vítěz zápasu: 8 828 zápasů, model trefil 59,9 % vítězů, sázkové kanceláře 60,7 %.

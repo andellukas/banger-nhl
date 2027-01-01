@@ -1,6 +1,6 @@
 {
  "model": "CORE 4.3 SE v2.5",
- "vytvoreno": "2027-01-01T03:25:15Z",
+ "vytvoreno": "2027-01-01T03:40:56Z",
  "den": "2026-12-31",
  "tipDne": 2026020648,
  "tipyZamcene": false,
@@ -8,12 +8,8 @@
  "tipDneDruh": "model",
  "tipDneTym": "CGY",
  "tipDneOd": 1.96,
- "tipDneKurz": 2.1,
- "tipDneKurzCZ": {
-  "kurz": 2.1,
-  "saz": "Betano",
-  "url": "https://www.betano.cz/quoten/e-e/96016382"
- },
+ "tipDneKurz": 2.2,
+ "tipDneKurzCZ": null,
  "bezTipuDen": null,
  "favorite": [],
  "aktualizace": "2027-01-01T03:09:24Z",
@@ -431,12 +427,12 @@
    "awayShort": "Winnipeg",
    "pHome": 0.5115,
    "marketPHome": 0.4365,
-   "decHome": 2.1,
-   "decAway": 1.75,
-   "homeScore": null,
-   "awayScore": null,
-   "homeWin": null,
-   "profit": null,
+   "decHome": 2.2,
+   "decAway": 1.704,
+   "homeScore": 5,
+   "awayScore": 2,
+   "homeWin": 1,
+   "profit": 1.2,
    "golyHranice": null,
    "golyKurz": null,
    "golyZisk": null,
@@ -449,7 +445,7 @@
    "awayName": "Winnipeg Jets",
    "slug": "2026-12-31-winnipeg-calgary",
    "hasGoals": true,
-   "cas": "Hraje se",
+   "cas": "v noci 2:00",
    "kdy": "dnes 2:00",
    "fav": "CGY",
    "favShort": "Calgary",
@@ -477,35 +473,12 @@
     }
    },
    "tipZamceny": false,
-   "kurzyCZ": {
-    "betano.cz": {
-     "kdy": "2026-12-31T1803Z",
-     "vitez": {
-      "home": 2.1,
-      "away": 1.75
-     },
-     "goly": {
-      "hranice": 6.5,
-      "over": 2.1,
-      "under": 1.75
-     },
-     "odkaz": "https://www.betano.cz/quoten/e-e/96016382",
-     "nazev": "Betano"
-    }
-   },
-   "czHome": {
-    "kurz": 2.1,
-    "saz": "Betano",
-    "url": "https://www.betano.cz/quoten/e-e/96016382"
-   },
-   "czAway": {
-    "kurz": 1.75,
-    "saz": "Betano",
-    "url": "https://www.betano.cz/quoten/e-e/96016382"
-   },
+   "kurzyCZ": null,
+   "czHome": null,
+   "czAway": null,
    "gkAlt": {},
    "gkNepotvrzen": [],
-   "verdikt": "Rozhodnuto: Calgary, sázet od kurzu 1,96.",
+   "verdikt": null,
    "rozborZamceny": false,
    "tipDrive": null
   },
@@ -1470,50 +1443,50 @@
   }
  },
  "ukazkaDebaty": {
-  "slug": "2026-12-31-st-louis-vegas",
+  "slug": "2026-12-31-winnipeg-calgary",
   "datum": "2026-12-31",
-  "away": "St. Louis",
-  "home": "Vegas",
-  "skore": "4:2",
-  "tipTym": "St. Louis",
+  "away": "Winnipeg",
+  "home": "Calgary",
+  "skore": "5:2",
+  "tipTym": "Calgary",
   "vyslo": true,
-  "kurz": 2.36,
+  "kurz": 2.2,
   "hlasy": [
    {
     "kdo": "verdikt",
-    "text": "Můj tip: St. Louis, vyplatí se od kurzu 2,14.",
+    "text": "Rozhodnuto: Calgary, sázet od kurzu 1,96.",
     "body": [
      {
-      "t": "Rozhodla jedna věc: dáváme St. Louis 47 %, sázkovky jen 41 %.",
+      "t": "Rozhodla jedna věc: dáváme Calgary 51 %, sázkovky jen 44 %.",
       "s": "souhrn"
      }
     ]
    },
    {
     "kdo": "model",
-    "text": "Šéftipére, St. Louis má jen 47 % proti 53 %, ale kurz to vynahradí.",
+    "text": "Calgary o kousek líp: 51 %, Winnipeg 49 %.",
     "body": [
      {
-      "t": "Domácí led: Vegas hraje doma",
-      "s": "proti"
+      "t": "Domácí led: Calgary hraje doma",
+      "s": "pro"
      },
      {
-      "t": "Pro kontrolu počítáme třikrát jinak: St. Louis 47, 44 a 45 % – vychází to stejně",
-      "s": "pro"
+      "t": "Pro kontrolu počítáme třikrát jinak: Calgary 51, 46 a 57 % – výpočty se liší, jistota je menší",
+      "s": "nerozhoduje"
      }
     ],
-    "sance": "St. Louis 47 %, Vegas 53 %"
+    "sance": "Winnipeg 49 %, Calgary 51 %"
    },
    {
     "kdo": "trh",
-    "text": "Tady je cena: česká sázkovka 2,36, vyplatí se od 2,14.",
+    "text": "Výhoda 13 %: česká sázkovka nabízí 2,20, vyplatí se od 1,96.",
     "body": [
      {
-      "t": "Dáváme 47 %, sázkovky 41 %: kurz 2,36 je o 10 % vyšší, než by měl být",
+      "t": "Dáváme 51 %, sázkovky 44 %: kurz 2,20 je o 13 % vyšší, než by měl být",
       "s": "rozhodlo"
      },
      {
-      "t": "Kurz 2,36 platí, dokud neklesne pod 2,14",
+      "t": "Kurz 2,20 platí, dokud neklesne pod 1,96",
       "s": "pro"
      },
      {
@@ -1524,19 +1497,19 @@
    },
    {
     "kdo": "skeptik",
-    "text": "Riziko je jasné: St. Louis 47 %, Vegas 53 %.",
+    "text": "Calgary: jen 2 výhry z posledních 5 zápasů.",
     "body": []
    },
    {
     "kdo": "goly",
-    "text": "Podle mě padne 6,1 gólu. Góly nám teď nevycházejí – nesázet."
+    "text": "6,2 gólu proti čáře 5,5. Góly nám teď nevycházejí – nesázet."
    }
   ]
  },
  "bilance": {
-  "tipu": 40,
-  "vyslo": 25,
-  "kc_na_100": 844
+  "tipu": 41,
+  "vyslo": 26,
+  "kc_na_100": 964
  },
  "golyBilance": {
   "tipu": 22,
