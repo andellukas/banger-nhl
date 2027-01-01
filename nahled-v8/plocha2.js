@@ -29,8 +29,11 @@
   function nastav(p, z) { H.classList.toggle('ja-prem', !!p); H.classList.toggle('ja-zkus', !!p && !z); }   // ja-zkus = zkušební 3 večery (ještě nezaplatil)
   var DO = '', DU = '', PL = false, NE = false;   // DU = přesný konec zkoušky (konec-zkousky-v1.0)
   // konec-zkousky-v1.0: posledních 24 h zkoušky místo data přesný čas („Zkouška končí dnes v 18:00.“)   // NE = neomezené členství (ucet-neomezene-v1.0)   // v8-28.2 (kritik 2. kolo): do kdy běží zkušební dny – zkoušející to vidí u nabídky předplatného
-  function posl() { if (!DU) return ''; var d = new Date(String(DU).replace(' ', 'T')), t = new Date(), zb = d - t; if (!(zb > 0 && zb < 864e5)) return ''; return 'Zkouška končí ' + (d.getDate() === t.getDate() ? 'dnes' : 'zítra') + ' v\u00a0' + d.getHours() + ':' + ('0' + d.getMinutes()).slice(-2) + '.'; }
-  function dat(x) { var m = /^(\d{4})-(\d\d)-(\d\d)/.exec(x || ''); return m ? (+m[3]) + '.\u00a0' + (+m[2]) + '.\u00a0' + m[1] : ''; }
+  function posl() { var d = utcD(DU); if (!d) return ''; var t = new Date(), zb = d - t; if (!(zb > 0 && zb < 864e5)) return ''; var pd = praha(d), pt = praha(t); return 'Zkouška končí ' + (pd.d === pt.d ? 'dnes' : 'zítra') + ' v\u00a0' + pd.h + ':' + ('0' + pd.mi).slice(-2) + '.'; }
+  // stavy-v1.0 (noc 1. 1. 2027): premium_until je ve světovém čase (databáze +00:00) – číst jako UTC, ukazovat v českém čase
+  function utcD(x) { var m = /^(\d{4})-(\d\d)-(\d\d)[ T](\d\d):(\d\d)(?::(\d\d))?/.exec(String(x || '')); return m ? new Date(Date.UTC(+m[1], m[2] - 1, +m[3], +m[4], +m[5], +(m[6] || 0))) : null; }
+  function praha(d) { try { var o = {}; new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Prague', year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: '2-digit', hourCycle: 'h23' }).formatToParts(d).forEach(function (x) { o[x.type] = x.value; }); return { y: +o.year, m: +o.month, d: +o.day, h: (+o.hour) % 24, mi: +o.minute }; } catch (e) { return { y: d.getFullYear(), m: d.getMonth() + 1, d: d.getDate(), h: d.getHours(), mi: d.getMinutes() }; } }
+  function dat(x) { var d = utcD(x); if (!d) return ''; var p = praha(d); return p.d + '.\u00a0' + p.m + '.\u00a0' + p.y; }
   try { var c = JSON.parse(sessionStorage.getItem(K) || 'null'); if (c && Date.now() - c.t < 6e5) { nastav(c.p, c.z || c.n); DO = c.d || ''; DU = c.u || ''; PL = !!c.pl; NE = !!c.n; } } catch (e) { }
   function prodejni(a) { var h = a.getAttribute('href') || ''; return /ucet\.html/.test(h) && !/koupit=vip/.test(h) || /cenik\.html/.test(h) && a.closest('.akce,.nab,.gar-k'); }
   function uklid() {
@@ -92,19 +95,20 @@
     document.querySelectorAll('.hl .btn-s').forEach(function (b) { if (/app/.test(b.getAttribute('href') || '')) { b.textContent = 'Účet'; b.setAttribute('href', location.origin + S + 'ucet.html'); } });
   }
   // v10-0.8 (Lukáš 29. 12. 18:42: „nic se nezměnilo, proč bych platil“): po konci zkoušky na každé stránce jasný pruh – co tím přišel a pokračování za 249 Kč
-  function konec(ano) {
+  function konec(ano, bylPred) {
     H.classList.toggle('ja-konec', ano);
     if (!ano || document.getElementById('v10Konec') || /ucet\.html$/.test(location.pathname)) return;
     var m = document.querySelector('main'); if (!m) return;
     var k = document.createElement('a'); k.id = 'v10Konec'; k.className = 'v10-konec'; k.href = location.origin + S + 'ucet.html?koupit=premium_month';
-    k.innerHTML = '<b>Zkušební dny skončily</b><span>Tipy na všechny zápasy, debata robotů a střelci jsou zase zamčené. Pokračuj za 249 Kč měsíčně.</span>';   // v10-0.68 (kritik celku): bez druhého tlačítka – hlavní výzva je v kartě
+    k.innerHTML = '<b>' + (bylPred ? 'Předplatné skončilo' : 'Zkušební dny skončily') + '</b><span>Tipy na všechny zápasy, debata robotů a střelci jsou zase zamčené. Pokračuj za 249 Kč měsíčně.</span>';   // v10-0.68 (kritik celku): bez druhého tlačítka – hlavní výzva je v kartě
     var t = m.querySelector('.tit');
-    if (/cenik\.html$/.test(location.pathname) && t && t.querySelector('p')) { t.querySelector('p').textContent = 'Zkušební dny skončily. Pokračuj s celým BANGERem.'; k = document.createElement('a'); }   // predplatne-v1.9 (kritik 6): v Ceníku bez druhého typu karty – jen podnadpis pod H1
+    if (/cenik\.html$/.test(location.pathname) && t && t.querySelector('p')) { t.querySelector('p').textContent = (bylPred ? 'Předplatné skončilo' : 'Zkušební dny skončily') + '. Pokračuj s celým BANGERem.'; k = document.createElement('a'); }   // predplatne-v1.9 (kritik 6): v Ceníku bez druhého typu karty – jen podnadpis pod H1
     else if (t) t.insertAdjacentElement('afterend', k); else m.insertBefore(k, m.firstChild);
     // v10-0.11 (kritik-uživatel): ztráta konkrétně – kolik dnešních tipů je teď zamčených
     try { fetch(location.origin + S + 'nahled/data/dnes.json', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) {
       var n = (d && d.tipuDnes) || 0, sp = k.querySelector('span'); if (!sp || n < 2) return;
-      sp.textContent = 'Dnes máme ' + n + ' tipů a vidíš jen Tip dne. Zbylých ' + (n - 1) + ', debata robotů a střelci jsou zamčené. Pokračuj za 249 Kč měsíčně.';
+      var zb = n - 1;   // stavy-v1.0: čeština – „3 tipy“, „Zbylé 2“ (dřív „3 tipů“, „Zbylých 2“)
+      sp.textContent = 'Dnes máme ' + n + ' ' + (n < 5 ? 'tipy' : 'tipů') + ' a vidíš jen Tip dne. ' + (zb === 1 ? 'Druhý tip' : (zb < 5 ? 'Zbylé ' : 'Zbylých ') + zb) + ', debata robotů a střelci jsou zamčené. Pokračuj za 249 Kč měsíčně.';
     }).catch(function () { }); } catch (e) { }
     document.querySelectorAll('main a.btn-z').forEach(function (b) { if (/Vyzkoušet|3 dny zdarma|Odemknout/.test(b.textContent)) { b.textContent = 'Pokračovat za 249 Kč měsíčně'; b.setAttribute('href', location.origin + S + 'ucet.html?koupit=premium_month'); } });
     document.querySelectorAll('main .cena').forEach(function (c) { if (/3 dny zdarma|odemkneš|Bez karty, po 3 dnech/.test(c.textContent)) c.textContent = 'Zrušíš kdykoli jedním klepnutím.'; });   // predplatne-v1.8: i text zkoušky v Ceníku
@@ -114,6 +118,9 @@
       var t = e.firstChild && e.firstChild.nodeType === 3 ? e.firstChild : null; if (!t) return;
       var v = t.nodeValue;
       v = v.replace(/Odemkni na 3 dny zdarma\./, 'Odemkni za 249 Kč měsíčně.').replace(/Bez karty a\s+bez\s+závazku\./, 'Bez závazku.');
+      // stavy-v1.0: po zkoušce nikde „3 dny zdarma, bez karty“ (Jak sázet, krok 1 klubu na stránce Telegram)
+      v = v.replace(/ 3 dny zdarma, bez karty\./, ' Pokračuj za 249 Kč měsíčně.').replace(/^Založ si účet \(3 dny zdarma, bez karty\) a\s+klepni/, 'Pokračuj v předplatném a\u00a0v Účtu klepni')
+        .replace(/^Ne\. 3 dny zkusíš zdarma bez karty\. Platíš bezpečně přes GoPay, až když chceš pokračovat\./, 'Zkušební dny už máš za sebou. Platíš bezpečně přes GoPay – kartou, Apple Pay, Google Pay nebo převodem.');
       v = v.replace(/^Vyzkoušet 3 dny zdarma$/, 'Pokračovat za 249 Kč měsíčně').replace(/· 3 dny zdarma/g, '· 249 Kč měsíčně').replace(/Bez karty\. Po 3 dnech se nic samo nezaplatí\./, 'Zrušíš kdykoli jedním klepnutím.').replace(/^pak 249 Kč/, '249 Kč');
       if (v !== t.nodeValue) t.nodeValue = v;
     });
@@ -149,7 +156,7 @@
     fetch(location.origin + S + 'api' + S + 'me.php', { credentials: 'same-origin', cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (j) {
       var p = !!(j && (j.premium || j.vip)), z = !!(j && (j.zaplaceno || j.vip || j.neomezene)), bylo = H.classList.contains('ja-prem');
       DO = dat(j && j.premium_until); DU = (j && j.premium_until) || ''; PL = !!(j && j.platby); NE = !!(j && j.neomezene);
-      konec(!!(j && j.email) && !p && !z);   // v10-0.8: zkušební dny skončily
+      konec(!!(j && j.email) && !p && !NE, !!(j && j.zaplaceno));   // v10-0.8: zkušební dny skončily   // stavy-v1.0: i doběhlé předplatné (dřív bývalý předplatitel viděl „Vyzkoušet 3 dny zdarma“)
       try { sessionStorage.setItem(K, JSON.stringify({ p: p, z: z, d: DO, u: DU, pl: PL, n: NE, t: Date.now() })); } catch (e) { }
       nastav(p, z); if (p && !bylo) { uklid(); try { dispatchEvent(new Event('banger:panel')); } catch (e) { } }
       else if (!p && bylo) location.reload();

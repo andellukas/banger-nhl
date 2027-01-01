@@ -4,7 +4,8 @@
 // Data: /data/dnes.json (generátor), účet a kredity: /api/*.php (server-v0.3).
 // Všechna data se vkládají přes textContent, nikdy jako HTML.
 'use strict';
-const VERZE = 'app-v5.6';   // app-v5.6 (noc-NC, 1. 1. 2027): Účet ve všech stavech jako web (konec zkoušky, po zkoušce, Koupit → „Platby spouštíme brzy“), čas konce v UTC, Statistiky NHL bez 404, Jak nám to jde
+const VERZE = 'app-v5.7';   // app-v5.7 (stavy-v1.0, NB): me.php anonymu 200 → přihlášený jen s e-mailem, zrušené předplatné, odhlášení maže stav, zámek gólů „V předplatném“
+//    // app-v5.6 (noc-NC, 1. 1. 2027): Účet ve všech stavech jako web (konec zkoušky, po zkoušce, Koupit → „Platby spouštíme brzy“), čas konce v UTC, Statistiky NHL bez 404, Jak nám to jde
 // app-v5.4:   // app-v5.4 (konec-zkousky-v1.0, 1. 1. 2027): zkoušející vidí, o co všechno přijde
 // app-v5.3:   // app-v5.3 (zavri-v1.0, 1. 1. 2027): rozbalené se samo zavře mimo obraz (zavri.js)
 //   // app-v5.2 (den-noci-v1.0, 1. 1. 2027): hokejový den do 10:00, Tip dne patří k noci, čas vůči teď (kdyTed)
@@ -624,7 +625,7 @@ function golyRadek(z, goly, zamekOk) {
   btn.innerHTML = ZAMEK;   // jen pevná ikona, žádná data
   btn.appendChild(el('span', '', innerWidth <= 340 ? 'Střelci' : 'Kdo dá gól'));
   let text = 'Vyzkoušet zdarma';
-  if (st.ja) text = st.ja.premium ? 'Zobrazit' : `Odemknout za ${b ? b.price_credits : 1} kr.`;
+  if (st.ja) text = st.ja.premium ? 'Zobrazit' : st.ja.credits > 0 ? `Odemknout za ${b ? b.price_credits : 1} kr.` : 'V předplatném';   // stavy-v1.0
   btn.appendChild(el('span', 'go', text));
   btn.setAttribute('aria-label', `Kdo dá gól ${z.awayShort} – ${z.homeShort}: ${text}`);
   btn.addEventListener('click', () => odemkniDen(z, btn));
@@ -697,7 +698,7 @@ async function nactiBaliky() {
 
 async function nactiMe() {
   const r = await api('me.php');
-  st.ja = r.ok ? r : null;
+  st.ja = r.ok && r.email ? r : null;   // stavy-v1.0 (server-v0.60): nepřihlášený dostane 200 bez e-mailu (dřív 401 = červená chyba v konzoli)
   if (st.ja && st.ja.neomezene) st.ja.zaplaceno = true;   // app-v3.9 ucet-neomezene-v1.0: neomezené členství = předplatitel
   $('#prihlasen').hidden = !st.ja; $('#loginForm').hidden = !!st.ja;
   $('#hdrUcet').textContent = st.ja ? 'Účet' : 'Přihlásit';   // app-v0.36: delší text se na 360 px nevešel vedle loga
@@ -705,9 +706,9 @@ async function nactiMe() {
     $('#uEmail').textContent = st.ja.email; $('#uKredit').textContent = vecery(st.ja.credits);
     st.zkouska = !!(st.ja.premium && st.ja.zaplaceno === false);   // app-v2.47 (Lukáš 30. 12. 10:12 + kritik 8. kolo): zkoušející není předplatitel – vidí konec zkoušky a cestu k předplatnému
     const doKdy = st.ja.premium_until ? kdyUtc(st.ja.premium_until).toLocaleDateString('cs-CZ') : '';
-    st.poZkousce = !st.ja.premium && !st.ja.zaplaceno;   // app-v5.6 (noc-NC): zkušební dny skončily (jako web ucet.js „konec“)
-    $('#uPremium').textContent = st.ja.neomezene ? 'Neomezené členství' : st.zkouska ? ('zkouška do\u00a0' + doKdy).trim() : (st.ja.premium && doKdy ? 'aktivní do ' + doKdy : 'zdarma (jen Tip dne)');   // app-v5.6: stejné texty jako Účet webu
-    $('#zrusit').hidden = !st.ja.premium || st.zkouska || !!st.ja.neomezene;
+    st.poZkousce = !st.ja.premium && !st.ja.neomezene;   // stavy-v1.0: i doběhlé předplatné (bývalý předplatitel) – dřív viděl „Odemknout Premium“   // app-v5.6 (noc-NC): zkušební dny skončily (jako web ucet.js „konec“)
+    $('#uPremium').textContent = st.ja.neomezene ? 'Neomezené členství' : st.zkouska ? ('zkouška do\u00a0' + doKdy).trim() : (st.ja.premium && doKdy ? (st.ja.zruseno ? 'zrušené, doběhne ' : 'aktivní do ') + doKdy : 'zdarma (jen Tip dne)');   // stavy-v1.0: zrušené předplatné   // app-v5.6: stejné texty jako Účet webu
+    $('#zrusit').hidden = !st.ja.premium || st.zkouska || !!st.ja.neomezene || !!st.ja.zruseno;   // stavy-v1.0
     // app-v2.30 (Lukáš 27. 12.: obrazovky po registraci): předplatitel nevidí řádek „Střelci a góly zbývají na 0 večerů“ (má je v Premium)
     // ani ceník s tlačítkem Koupit na to, co už má
     $('#uKredit').closest('.row').hidden = true;   // app-v5.6 (noc-NC): kredity „večerů“ už neexistují (jen předplatné 249 Kč) – řádek „0 večerů“ mátl po zkoušce
@@ -750,7 +751,7 @@ function zkZtraty(kdy, cil) {
   const t = document.getElementById('ucZkT'), nab = cil || $('#nabidka'); if (!t || !t.content || !nab) return false;
   const stary = nab.querySelector('.zk'); if (stary) stary.remove();
   if (kdy === 'konec') { const z = t.content.firstElementChild.cloneNode(true); z.querySelectorAll('.zk-b, .zk-z, .zk-dk').forEach((x) => x.remove());   // app-v5.6: po zkoušce (web #ucKonec)
-    z.querySelector('.zk-k').textContent = 'Zkušební dny skončily'; z.querySelector('.zk-h').textContent = 'Pokračuj s celým BANGERem';
+    z.querySelector('.zk-k').textContent = st.ja && st.ja.zaplaceno ? 'Předplatné skončilo' : 'Zkušební dny skončily'; z.querySelector('.zk-h').textContent = 'Pokračuj s celým BANGERem';
     const pp = nab.querySelector('.pp-app'); if (pp) pp.hidden = true; const g = nab.querySelector('.pozn.gar'); if (g) g.hidden = true;
     nab.insertBefore(z, nab.querySelector('.btn-gold')); return true; }
   const dd = kdyUtc(kdy), ted = new Date(), zb = dd - ted; if (!(zb > 0)) return false;
@@ -832,6 +833,10 @@ function brzy(b) {
 function kupit(b, produkt) {
   if (!st.ja) { prepni('ucet'); nastavRezim('register'); return; }
   if (!st.platbyZapnute) { brzy(b); return; }
+  if (V_APLIKACI) {   // app-v5.6: nainstalovaná appka neplatí sama – nákup na webu ve stejném účtu (Účet webu umí ?koupit=), verze pro obchody jen řekne, kde
+    if (PRO_OBCHOD) { const t = b && b.nextElementSibling; if (t && t.matches('p.pozn')) t.textContent = 'Předplatné si aktivuješ na webu BANGER.'; return; }
+    window.open(KOREN + 'ucet.html?koupit=' + (produkt || 'premium_month'), '_blank', 'noopener'); return;
+  }
   zaplat(produkt || 'premium_month');
 }
 // app-v5.6 (noc-NC): Účet zkoušejícího a po zkoušce – místo ceníku blok „o co přijdeš“ (šablona #ucZkT jako Účet webu) a jedno tlačítko
@@ -942,7 +947,7 @@ function nastavLogin() {
     const r = await api('email-prefs.php', { tip_dne: e.target.checked });
     if (!r.ok) { e.target.checked = !e.target.checked; $('#plat-info').textContent = chyba(r); }
   });
-  $('#odhlasit').addEventListener('click', async () => { await api('logout.php', {}); st.baliky = {}; $('#uvitani').hidden = true; await nactiMe(); kresli(); });
+  $('#odhlasit').addEventListener('click', async () => { await api('logout.php', {}); st.baliky = {}; try { sessionStorage.removeItem('banger_ja'); sessionStorage.removeItem('banger_tg'); } catch (e) { } $('#uvitani').hidden = true; await nactiMe(); kresli(); });
   $('#zrusit').addEventListener('click', async () => {
     if (!potvrd()) return;
     const r = await api('premium-cancel.php', {});

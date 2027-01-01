@@ -3439,3 +3439,7 @@ html.v9 body main .rb-zive .odk{border-top:1px solid var(--ln)}
 /* legenda „zelená = lepší“ platí: lepší hodnota opravdu zeleně */
 html.v9 body main .st-z .st-z-v.lep{color:#32d17a!important}
 /* ===== konec nove-stranky-v1.7 ===== */
+/* stavy-v1.0 (NB, noc 1. 1. 2027): Účet – zapomenuté heslo (skrytá pole opravdu skrytá, odkaz pod „Nemáš účet?“) */
+html body main #ucForm [hidden]{display:none!important}
+html body main .uc-zapom{margin-top:0}
+html body main .uc-f .uc-zapom:not([hidden]){display:block!important}   /* i při chybě („Špatný e-mail nebo heslo“) – právě tehdy je potřeba */

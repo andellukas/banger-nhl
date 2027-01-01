@@ -27,7 +27,10 @@
   var K = 'banger_ja', S = String.fromCharCode(47), H = document.documentElement;
   function nastav(p, z) { H.classList.toggle('ja-prem', !!p); H.classList.toggle('ja-zkus', !!p && !z); }   // ja-zkus = zkušební 3 večery (ještě nezaplatil)
   var DO = '', PL = false;   // v8-28.2 (kritik 2. kolo): do kdy běží zkušební dny – zkoušející to vidí u nabídky předplatného
-  function dat(x) { var m = /^(\d{4})-(\d\d)-(\d\d)/.exec(x || ''); return m ? (+m[3]) + '.\u00a0' + (+m[2]) + '.\u00a0' + m[1] : ''; }
+  // stavy-v1.0 (noc 1. 1. 2027): premium_until je ve světovém čase (databáze +00:00) – číst jako UTC, ukazovat v českém čase
+  function utcD(x) { var m = /^(\d{4})-(\d\d)-(\d\d)[ T](\d\d):(\d\d)(?::(\d\d))?/.exec(String(x || '')); return m ? new Date(Date.UTC(+m[1], m[2] - 1, +m[3], +m[4], +m[5], +(m[6] || 0))) : null; }
+  function praha(d) { try { var o = {}; new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Prague', year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: '2-digit', hourCycle: 'h23' }).formatToParts(d).forEach(function (x) { o[x.type] = x.value; }); return { y: +o.year, m: +o.month, d: +o.day, h: (+o.hour) % 24, mi: +o.minute }; } catch (e) { return { y: d.getFullYear(), m: d.getMonth() + 1, d: d.getDate(), h: d.getHours(), mi: d.getMinutes() }; } }
+  function dat(x) { var d = utcD(x); if (!d) return ''; var p = praha(d); return p.d + '.\u00a0' + p.m + '.\u00a0' + p.y; }
   try { var c = JSON.parse(sessionStorage.getItem(K) || 'null'); if (c && Date.now() - c.t < 6e5) { nastav(c.p, c.z); DO = c.d || ''; PL = !!c.pl; } } catch (e) { }
   function prodejni(a) { var h = a.getAttribute('href') || ''; return /ucet\.html/.test(h) && !/koupit=vip/.test(h) || /cenik\.html/.test(h) && a.closest('.akce,.nab,.gar-k'); }
   function uklid() {
