@@ -16,7 +16,7 @@
   }
   function pc(p) { return Math.round(p * 100) + '\u00a0%'; }
   function kratke(j) { var p = String(j || '').split(' '); return p.length > 1 ? p[0].charAt(0) + '. ' + p.slice(1).join(' ') : j; }   // jako seznam: „P. Kochetkov“
-  function doplnRadek(a, z) {
+  function doplnRadek(a, z, zacal) {
     if (a.dataset.bd) return; a.dataset.bd = '1';
     var bg = a.querySelectorAll('.bg');
     z.gk.forEach(function (g, i) {
@@ -29,9 +29,10 @@
     // čas potvrzení do hlavičky zápasu (v řádku brankáře by se nevešlo jméno): „· potvrzeno 17:30“
     var cas = z.gk.filter(function (g) { return g.pot && g.cas; }).map(function (g) { return g.cas; }).sort().pop();
     var vsePot = z.gk.length && z.gk.every(function (g) { return g.pot; });
-    var hl = a.querySelector('.bz-h > span'); if (hl && (cas || vsePot)) hl.appendChild(el('span', 'bd-cas', ' · potvrzeno' + (cas ? ' ' + cas : '')));
+    // nove-stranky-v1.5: hlavička na 1 řádek – u zápasu s tipem v hlavičce a u už hraného zápasu bez „potvrzeno“
+    var hl = a.querySelector('.bz-h > span'); if (hl && (cas || vsePot) && !zacal && !a.querySelector('.bz-h em')) hl.appendChild(el('span', 'bd-cas', ' · potvrzeno' + (cas ? ' ' + cas : '')));
     var dv = z.gk.filter(function (g) { return g.alt; });
-    if (!dv.length) return;
+    if (!dv.length || zacal) return;   // nove-stranky-v1.5: u zápasu, který už začal, jen pořadí (dvojka už nerozhoduje)
     var box = el('span', 'bd-in'), stejne = [];
     dv.forEach(function (g) {
       if (pc(g.alt.pa) === pc(g.alt.pt)) { stejne.push(kratke(g.alt.j)); return; }
@@ -60,8 +61,10 @@
     var ted = new Date().toISOString(), podle = {}, n = 0;
     sady.forEach(function (d) { (d.zapasy || []).forEach(function (z) { if (z.gk) podle[String(z.gameId)] = z; }); });
     document.querySelectorAll('main a.bz[data-gid]').forEach(function (a) {
-      var z = podle[a.dataset.gid]; if (!z || z.start <= ted) return;
-      doplnRadek(a, z); if (z.gk.some(function (g) { return g.alt; })) n++;
+      var z = podle[a.dataset.gid]; if (!z) return;
+      doplnRadek(a, z, z.start <= ted); if (z.start > ted && z.gk.some(function (g) { return g.alt; })) n++;
+      // nove-stranky-v1.5 (kritik 4. kolo): vpravo je pořadí – popisek v hlavičce sekce, stejně dnes i zítra
+      var sh = a.closest('section.sek'), hs = sh && sh.querySelector(':scope > .sek-h > span'); if (hs && a.querySelector('.bd-rk')) hs.textContent = 'pořadí brankáře';
     });
     vysvetlivka(box, n);
     try { dispatchEvent(new Event('banger:panel')); } catch (e) { }

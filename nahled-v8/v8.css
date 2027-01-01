@@ -3310,3 +3310,39 @@ html.v9 body main .mp-tr.mp-th{grid-template-columns:minmax(0,1fr) 0 minmax(0,1f
 html.v9 body main.ns .sek > .karta:has(> .tl-r) > .hr-dalsi.hr-dalsi:not(a){padding-left:0!important;padding-right:0!important}
 /* nove-stranky-v1.4: vedlejší tlačítko výzvy (Rozbor, Když chytá dvojka) písmem 16 px jako ostatní tlačítka v9 */
 html.v9 body main .rb-cta .btn-s{font-size:16px!important}
+/* ===== nove-stranky-v1.5 (kritik 4. kolo, 1. 1. 2027) ===== */
+/* 1: vedlejší výzva = obrysové tlačítko přes celou šířku, 16 px od textu (Brankáři – Když chytá dvojka, Rozbor dole) */
+html.v9 body main .rb-cta a.btn-s.ns-obrys{display:flex!important;align-items:center;justify-content:center;width:100%;min-height:44px;height:auto;margin:16px 0 0!important;padding:0 16px!important;background:none!important;border:1px solid rgba(255,255,255,.14)!important;border-radius:999px!important;box-shadow:none!important;color:var(--t)!important;font-size:16px!important;font-weight:600}
+/* 2: Rozbor nepřihlášeného – jeden zámek v hlavičce sekce; u předplatitele pryč */
+html.v9 body main #rozbor .sek-h .rb-zh{display:inline-flex;align-items:center;gap:4px;font-size:13px;color:var(--m)}
+html.v9 body main #rozbor:not(.rb-zam) .sek-h .rb-zh{display:none}
+/* 2: Statistiky týmů nepřihlášeného – jeden zámek přes oba prázdné sloupce, dole počet dalších týmů */
+html.v9 body main.ns tr.st-dalsi td{padding:12px 16px!important;font-size:13px!important;line-height:18px;color:var(--m)!important;text-align:left!important;border-top:1px solid var(--ln)}
+/* 3: posuvný přepínač nad kartou – stejný segment jako Body/Góly a Východ/Západ, souměrné okraje */
+html.v9 body main.ns .seg.ns-posun{margin:16px 0 0!important;padding:4px!important}
+html.v9 body main.ns .seg.ns-posun::after{content:"";flex:0 0 2px}
+html.v9 body main.ns .seg.ns-posun + .karta{margin-top:16px!important}
+/* 4: Hráči – řádky pod „Zobrazit další“ a ve filtru Češi s pořadím 16 px od okraje jako v prvních 10 */
+html.v9 body main.ns .sek > .karta:has(> .tl-r) > .hr-dalsi.hr-dalsi:not(a) > .tl-r{padding-left:16px!important;padding-right:16px!important}
+/* 4: Střelci – jméno na 1 řádek (JS zkrátí na „J. Huberdeau“, jen když se nevejde), hlavička s oddělovačem */
+html.v9 body main.ns .sd-r .sd-j b{white-space:nowrap!important;overflow:hidden!important;text-overflow:clip!important}
+html.v9 body main.ns .sd-th{padding:12px 16px!important;border-bottom:1px solid var(--ln)}
+/* 5: Češi – předplatitel a zkoušející nevidí nabídku „Celý BANGER za 249 Kč“ */
+html.ja-prem body main.ns section.sek.z-prodej{display:none!important}
+/* 5: Tabulka – vysvětlivka teček formy u hlavičky první tabulky */
+html.v9 body main.ns p.tl-leg{margin:0 0 8px;font-size:13px;line-height:18px;color:var(--m)}
+html.v9 body main.ns p.tl-leg i{display:inline-block;width:10px;height:10px;border-radius:50%;vertical-align:-1px;margin-left:4px}
+html.v9 body main.ns p.tl-leg i.fV{background:var(--tip)}
+html.v9 body main.ns p.tl-leg i.fP{box-shadow:inset 0 0 0 1.5px var(--m)}
+/* 5: mapa střel na zápase – rozbalení šipkou (dolů / nahoru), ne „−“ hned za čísly šancí */
+html.v9 body main #mapa details.rb-d > summary .rb-plus::before{content:""!important;display:inline-block;width:8px;height:8px;border-right:2px solid var(--m);border-bottom:2px solid var(--m);transform:translateY(-3px) rotate(45deg);border-radius:1px}
+html.v9 body main #mapa details.rb-d[open] > summary .rb-plus::before{transform:translateY(2px) rotate(-135deg)}
+html.v9 body main.ns .seg.st-seg{gap:2px!important;border-bottom:0!important}
+html.v9 body main.ns .seg.st-seg button{background:none!important;border-radius:8px!important;color:var(--s)!important;font-size:16px!important}
+html.v9 body main.ns .seg.st-seg button[aria-pressed=true]{background:var(--k2)!important;color:var(--t)!important}
+html.v9 body main.ns th.st-h2{text-align:center!important}
+html.v9 body main.ns th.st-h2 span{display:inline-flex;align-items:center;gap:4px}
+html.v9 body main.ns .karta > a.bz > .bz-h > b{white-space:nowrap}
+html.v9 body main.ns .karta.hk.hr-hk-cz{margin-top:12px!important}   /* Hráči: hlavní karta se při přepnutí Všichni/Češi nepohne */
+html.v9 body main.ns .karta > a.bz > .bz-h > span{white-space:nowrap}
+/* ===== konec nove-stranky-v1.5 ===== */

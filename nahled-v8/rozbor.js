@@ -95,7 +95,7 @@
       var d = el('details', 'rb-d' + (c.k === 'goly' && /^Čekáme/.test(c.h || '') ? ' rb-opak' : '')); d.dataset.k = c.k;   // premium-v1.4: otevřené Góly neopakují „Čekáme 6,2 gólu“ nad velkým číslem
       var s = el('summary'); var tt = el('span', 'rb-t'); tt.appendChild(el('small', '', c.n)); tt.appendChild(el('span', 'rb-h', String(c.h || '').replace(/\.$/, ''))); s.appendChild(tt);
       var kc = c.kc || (typeof c.c === 'string' ? c.c : null);
-      if (kc && c.k === 'brankari' && /^\d+\.( a \d+\.)?$/.test(kc)) kc = 'pořadí ' + kc;   // nove-stranky-v1.4 (kritik 3. kolo): číslo s krátkým slovem (i starší sady)
+      if (kc && c.k === 'brankari' && c.N && /^(pořadí )?\d+\.( a \d+\.)?$/.test(kc)) kc = kc.replace(/^pořadí /, '') + (/^(1\d\d|[47]\d*)$/.test(String(c.N)) ? '\u00a0ze\u00a0' : '\u00a0z\u00a0') + c.N;   // nove-stranky-v1.5 (kritik 4. kolo): „4. a 63. ze 140“ (i starší sady)
       if (kc && /^volno /.test(kc)) kc = kc.replace(/^volno /, 'dny volna '); s.appendChild(el('b', 'num rb-c' + (c.k === 'strelci' ? ' sx' : ''), kc || ''));
       s.appendChild(el('span', 'rb-plus')); d.appendChild(s);
       var hot = false;
@@ -151,7 +151,9 @@
         try { b.scrollIntoView({ block: 'nearest', inline: 'nearest' }); } catch (e) { } kresli(); }); seg.appendChild(b); }
     tl('Všechny zápasy', null);
     zz.forEach(function (z) { tl((M2[z.away] || z.away) + ' – ' + (M2[z.home] || z.home), z.gameId); });
-    box.appendChild(seg);
+    // nove-stranky-v1.5 (kritik 4. kolo): přepínač nad kartou (bez vnořeného podkladu), jako Body/Góly
+    var sg0 = box.parentNode && box.parentNode.querySelector(':scope > .sd-seg'); if (sg0) sg0.parentNode.removeChild(sg0);
+    if (box.parentNode) box.parentNode.insertBefore(seg, box); else box.appendChild(seg);
     box.appendChild(el('p', 'rb-leg sd-leg', 'Šance, že hráč dá aspoň jeden gól, zeleně od ' + ZELENA + ' %. „od ' + top.h.od + '“ = vyplatí se od kurzu ' + top.h.od + '.'));
     var sez = el('div', 'sd-list'); box.appendChild(sez);
     var vic = el('button', 'sd-vic'); vic.type = 'button'; box.appendChild(vic);
@@ -172,6 +174,8 @@
         sez.appendChild(q[0]); sez.appendChild(q[1]);   // bez data-gid – řádek nepřepisuje zive.js
       });
       if (window.BangerNsZive) window.BangerNsZive.kresli();
+      // nove-stranky-v1.5: dlouhé jméno se nezalomí – „Jonathan Huberdeau“ → „J. Huberdeau“, jen když se nevejde (bez „…“)
+      sez.querySelectorAll('.sd-j b').forEach(function (b) { if (b.scrollWidth > b.clientWidth + 1) { var p = b.textContent.trim().split(' '); if (p.length > 1) b.textContent = p[0].charAt(0) + '. ' + p.slice(1).join(' '); } });
       var zb = vyber == null ? r.length - kolik : 0;
       vic.hidden = zb <= 0; vic.textContent = 'Zobrazit dalších ' + zb;
       panel();

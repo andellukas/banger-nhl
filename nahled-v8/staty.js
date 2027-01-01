@@ -54,7 +54,7 @@
     hk.textContent = '';
     var k = el('p', 'tip-k'); k.appendChild(el('span', '', 'Nejvíc šancí v NHL' + (d.od ? ' · od ' + datum(d.od) : ''))); hk.appendChild(k);
     hk.appendChild(el('p', 'hk-v num', COL[0].f(t0.xgp)));
-    hk.appendChild(el('p', 'hk-p', jm(t0.t) + ' má na své straně ' + COL[0].f(t0.xgp) + ' všech šancí ve svých zápasech.'));
+    hk.appendChild(el('p', 'hk-p', jm(t0.t) + ' má ze všech týmů největší podíl šancí ve svých zápasech.'));   // nove-stranky-v1.5 (kritik 4. kolo): číslo se ve větě neopakuje
     var r = el('div', 'hk-r'), sp = el('span', '', 'Nejlepší forma teď: '); sp.appendChild(el('b', '', jm(f[0].t) + ' ' + COL[6].f(f[0].l10))); r.appendChild(sp); hk.appendChild(r);
   }
   function tabulka(box, d) {
@@ -69,7 +69,9 @@
       b.addEventListener('click', function () { st.k = c.k; st.smer = c.up ? -1 : 1; kresli(); try { b.scrollIntoView({ block: 'nearest', inline: 'nearest' }); } catch (e) { } });
       seg.appendChild(b);
     });
-    box.appendChild(seg);
+    // nove-stranky-v1.5 (kritik 4. kolo): přepínač nad kartou jako Body/Góly a Východ/Západ (bez vnořeného podkladu)
+    var st0 = box.parentNode && box.parentNode.querySelector('.st-seg'); if (st0) st0.parentNode.removeChild(st0);
+    if (box.parentNode) box.parentNode.insertBefore(seg, box); else box.appendChild(seg);
     var w = el('div', 'st-wrap'), tb = el('table', 'st-tab st-tab3'); tb.setAttribute('aria-label', 'Pokročilé statistiky týmů');
     var th = el('thead'), tr = el('tr');
     var h0 = el('th', 'st-t', 'Tým'); h0.scope = 'col'; tr.appendChild(h0);

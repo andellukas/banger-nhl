@@ -22,7 +22,7 @@
           jm[t] = (r.querySelector('.tl-t > span') || {}).textContent || t;
           var b = r.querySelector('.po-p'); b.textContent = sp(v.p); b.classList.remove('po-uk');
           var z = r.querySelector('.po-zm'), zm = Math.round((v.zm || 0) * 100);
-          if (v.zm != null && zm !== 0) { z.textContent = (zm > 0 ? '+' : '\u2212') + Math.abs(zm) + '\u00a0za týden'; z.className = 'po-zm ' + (zm > 0 ? 'nah' : 'dol'); z.title = 'změna šance za poslední týden (procentní body)'; }   // playoff-v2.1 (audit): srozumitelně místo ▼ 14
+          if (v.zm != null && zm !== 0) { z.textContent = (zm > 0 ? '+' : '\u2212') + Math.abs(zm);   /* nove-stranky-v1.5: „za týden“ je v podnadpisu stránky, podřádek týmu se vejde celý */ z.className = 'po-zm ' + (zm > 0 ? 'nah' : 'dol'); z.title = 'změna šance za poslední týden (procentní body)'; }   // playoff-v2.1 (audit): srozumitelně místo ▼ 14
           r.classList.toggle('po-jisty', v.p >= 0.9);
         });
         box.classList.remove('po-zam'); document.documentElement.classList.add('po-odemceno');
@@ -33,7 +33,7 @@
           hk.querySelector('.tip-k span').textContent = 'Na hraně postupu' + (d.aktualizace ? ' · ' + datum(d.aktualizace) : '');
           var hv = hk.querySelector('.hk-v'); hv.textContent = sp(d.tymy[hr].p); hv.classList.add('num'); hv.classList.remove('po-hv');   /* nove-stranky-v1.3: číslo 28 px */
           var pr = document.getElementById('poHp'), zm = d.tymy[hr].zm;
-          pr.textContent = jm[hr] + ' · na konci sezóny čekáme ' + d.tymy[hr].b + '\u00a0bodů';
+          pr.textContent = jm[hr] + ' · čekáme ' + d.tymy[hr].b + '\u00a0bodů';   // nove-stranky-v1.5 (kritik 4. kolo): jeden řádek
           var c = hk.querySelector('.po-cta'); if (c) c.remove(); var u = hk.querySelector('.po-ukz'); if (u) u.remove(); var dn = hk.querySelector('.po-dnes'); if (dn && dn.getAttribute('data-t') !== hr) dn.remove(); var z0 = hk.querySelector('.tip-k .zamek'); if (z0) z0.remove();
         }
         var sub = document.getElementById('poSub');
