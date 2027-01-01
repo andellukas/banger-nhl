@@ -1,6 +1,6 @@
 {
  "model": "CORE 4.3 SE v2.5",
- "vytvoreno": "2027-01-01T22:18:02Z",
+ "vytvoreno": "2027-01-01T22:33:26Z",
  "den": "2027-01-01",
  "tipDne": 2026020654,
  "tipyZamcene": false,
@@ -16,7 +16,7 @@
  },
  "bezTipuDen": null,
  "favorite": [],
- "aktualizace": "2027-01-01T22:17:21Z",
+ "aktualizace": "2027-01-01T22:32:49Z",
  "zapasy": [
   {
    "gameId": 2026020650,
@@ -445,14 +445,14 @@
    "start": "2027-01-02T18:00:00Z",
    "home": "FLA",
    "away": "MTL",
-   "predictedAt": "2027-01-01T21:47:04+00:00",
+   "predictedAt": "2027-01-01T22:32:49+00:00",
    "version": "shadow-v1.21",
    "tip": null,
    "sha": "e4c70beb8c98b50e",
    "homeShort": "Florida",
    "awayShort": "Montréal",
    "pHome": 0.6372,
-   "marketPHome": 0.5427,
+   "marketPHome": 0.5514,
    "decHome": 1.7,
    "decAway": 2.05,
    "homeScore": null,
