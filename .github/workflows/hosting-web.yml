@@ -31,7 +31,11 @@ jobs:
           if timeout 60 lftp -e "$LFTP_SET set net:max-retries 1; cls /data; bye" -u "$FTP_USER","$FTP_PASS" "$FTP_HOST" > /tmp/ls.txt 2>&1; then echo "FTP OK"; exit 0; fi
           cat /tmp/ls.txt | head -3
           P=${{ inputs.pokus || '1' }}
-          if [ "$P" -lt 6 ]; then gh workflow run hosting-web.yml -R "${{ github.repository }}" -f pokus=$((P+1)); echo "spuštěno znovu (pokus $((P+1)))"; fi
+          if [ "$P" -lt 6 ]; then gh workflow run hosting-web.yml -R "${{ github.repository }}" -f pokus=$((P+1)); echo "spuštěno znovu (pokus $((P+1)))"
+            # provoz-v1.0 (1. 1. 2027): pokus z blokované země se ZRUŠÍ místo „selhal“ – jinak GitHub posílal e-mail „Run failed“ při každém
+            # běžném přeskoku (desítky denně) a skutečná chyba v nich zanikla. Selhání (a e-mail + issue server-alert z watchdogu) jen po 6. pokusu.
+            gh run cancel ${{ github.run_id }} -R "${{ github.repository }}" && sleep 120
+          fi
           exit 1
       - name: Připravit soubory
         run: |
