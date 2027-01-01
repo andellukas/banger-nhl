@@ -1,6 +1,6 @@
 {
  "verze": "stin-tipdne-v1.0",
- "aktualizace": "2027-01-01T18:45:18Z",
+ "aktualizace": "2027-01-01T22:48:03Z",
  "start": "2026-12-31",
  "pravidla": {
   "R2": "nejvyšší šance modelu dne ≥ 64 %, tipovaný tým nehraje 2. den po sobě",
@@ -329,19 +329,19 @@
   "stav": "pred_zapasy",
   "vyber": {
    "R2": {
-    "zaver": "MIN (PIT-MIN) 73 %, kurz 1.435, Betano 1.45, brankář confirmed",
-    "brankar": "MIN (PIT-MIN) 73 %, kurz 1.435, Betano 1.45, brankář confirmed",
-    "rano": "MIN (PIT-MIN) 73 %, kurz 1.435, Betano 1.45, brankář confirmed"
+    "zaver": "MIN (PIT-MIN) 73 %, kurz 1.42, Betano 1.45, brankář confirmed",
+    "brankar": "MIN (PIT-MIN) 73 %, kurz 1.42, Betano 1.45, brankář confirmed",
+    "rano": "MIN (PIT-MIN) 73 %, kurz 1.42, Betano 1.45, brankář confirmed"
    },
    "R3": {
-    "zaver": "MIN (PIT-MIN) 73 %, kurz 1.435, Betano 1.45, brankář confirmed",
-    "brankar": "MIN (PIT-MIN) 73 %, kurz 1.435, Betano 1.45, brankář confirmed",
-    "rano": "MIN (PIT-MIN) 73 %, kurz 1.435, Betano 1.45, brankář confirmed"
+    "zaver": "MIN (PIT-MIN) 73 %, kurz 1.42, Betano 1.45, brankář confirmed",
+    "brankar": "MIN (PIT-MIN) 73 %, kurz 1.42, Betano 1.45, brankář confirmed",
+    "rano": "MIN (PIT-MIN) 73 %, kurz 1.42, Betano 1.45, brankář confirmed"
    },
    "T0": {
-    "zaver": "MIN (PIT-MIN) 73 %, kurz 1.435, Betano 1.45, brankář confirmed",
-    "brankar": "MIN (PIT-MIN) 73 %, kurz 1.435, Betano 1.45, brankář confirmed",
-    "rano": "MIN (PIT-MIN) 73 %, kurz 1.435, Betano 1.45, brankář confirmed"
+    "zaver": "MIN (PIT-MIN) 73 %, kurz 1.42, Betano 1.45, brankář confirmed",
+    "brankar": "MIN (PIT-MIN) 73 %, kurz 1.42, Betano 1.45, brankář confirmed",
+    "rano": "MIN (PIT-MIN) 73 %, kurz 1.42, Betano 1.45, brankář confirmed"
    }
   }
  }
