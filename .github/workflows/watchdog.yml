@@ -80,6 +80,9 @@ jobs:
               rz = j.get("rozesilani") or {}
               if rz.get("chyby") and (rz.get("min") or 0) <= 20: p.append("Rozesílání padá: " + ", ".join(rz["chyby"]) + " (Telegram / e-maily).")
               if j.get("mail", "off") != "off" and (j.get("emaily_24h") or {}).get("selhalo", 0) > 0: p.append(f"E-maily zákazníkům: {j['emaily_24h']['selhalo']} se za 24 h nepodařilo odeslat.")
+              wh = j.get("webhook") or {}
+              if wh.get("nastaven") is False: p.append("Robot v klubu Telegramu nemá nastavený webhook – na zprávy v klubu neodpovídá (workflow BANGER Telegram nastavení).")
+              elif wh.get("chyba_min") is not None and wh["chyba_min"] <= 30 and (wh.get("ceka") or 0) >= 3: p.append(f"Telegram nemůže doručit zprávy robotovi v klubu ({wh.get('ceka')} čeká): {wh.get('chyba') or 'chyba serveru'}.")
           if os.environ.get("web_vzdal") == "1": p.append("Web se nenahrál na hosting (FTP WEB4U) ani po 6 pokusech – na banger-tipy.cz je starší verze.")
           if p: print("\n".join(p))
           PY
