@@ -1,4 +1,4 @@
-# BANGER – nahrání webu na hosting WEB4U (deploy-v0.5)
+# BANGER – nahrání webu na hosting WEB4U (deploy-v0.5; deploy-v1.2 1. 1. 2027: hlavičky mezipaměti – HTML no-cache, ?v= rok)
 # deploy-v0.7 (24. 12.): kontrola přihlášení na začátku; zablokovaná země → hned znovu (max 6×); nikdy nenahrávat všechno naslepo.
 # Nahraje přesně ten náhled, který prošel zámkem vzhledu (složky nahled/ a nahled-v8/ z tohoto repa).
 # v0.5: soubory se porovnávají podle obsahu (otisk SHA-256 v /data/web-manifest.txt mimo web), ne podle data –
@@ -43,14 +43,24 @@ jobs:
           cp -r nahled/. site/nahled/; cp -r nahled-v8/. site/nahled-v8/
           find site -name .htaccess -delete
           cat > site/.htaccess <<'H'
-          # BANGER deploy-v0.9 – Apache (WEB4U). Do spuštění noindex (Lukáš 23. 12. 2026), před spuštěním odstranit X-Robots-Tag.
+          # BANGER deploy-v1.2 – Apache (WEB4U). Do spuštění noindex (Lukáš 23. 12. 2026), před spuštěním odstranit X-Robots-Tag.
           Options -Indexes
           AddDefaultCharset UTF-8
           AddCharset UTF-8 .txt .xml .json .html
+          # mezipaměť-v1.0 (plocha-v3.2, 1. 1. 2027): stránky (HTML, manifest, sw.js) se vždy ověří u serveru – po nasazení nikdo
+          # nevidí starou verzi; styly, skripty, písma a obrázky s ?v=… (verze v adrese) smí prohlížeč držet rok (nová verze = nová adresa).
+          # /api/ a sw.js nikdy dlouho (api si hlavičky nastavuje samo).
+          RewriteEngine On
+          RewriteCond %{QUERY_STRING} (^|&)v=[^&]+
+          RewriteCond %{REQUEST_URI} !^/api/
+          RewriteCond %{REQUEST_URI} !(^|/)sw\.js$
+          RewriteRule \.(css|js|woff2?|png|jpe?g|svg|webp|ico|gif)$ - [E=BANGER_VER:1]
           <IfModule mod_headers.c>
             <FilesMatch "\.(html|webmanifest)$|sw\.js$">
-              Header set Cache-Control "no-cache"
+              Header set Cache-Control "no-cache, must-revalidate"
             </FilesMatch>
+            Header set Cache-Control "public, max-age=31536000, immutable" env=BANGER_VER
+            Header set Cache-Control "public, max-age=31536000, immutable" env=REDIRECT_BANGER_VER
           </IfModule>
           <FilesMatch "^\.">
             Require all denied
@@ -62,7 +72,6 @@ jobs:
             Header always set X-Frame-Options "SAMEORIGIN"
           </IfModule>
           # přesměrování na https: WEB4U posílá https přes proxy (HTTPS=off) – řídí se hlavičkou X-Forwarded-Proto
-          RewriteEngine On
           RewriteCond %{HTTP:X-Forwarded-Proto} =http
           RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
           # navigace-v1.0 (31. 12.): aplikace je na /nahled/app/ – /app/ a /nahled-v8/app/ tam přesměrovat; staré stránky webu na nové
@@ -153,3 +162,10 @@ jobs:
             echo "$c" | grep -q ' 200' || { echo "POZOR: $u neodpovídá 200"; exit 1; }
           done
           curl -s -m 15 https://banger-tipy.cz/robots.txt | grep -q 'Disallow: /' || { echo "POZOR: robots.txt"; exit 1; }
+          # mezipaměť-v1.0 (deploy-v1.2): stránka se vždy ověří u serveru, soubory s ?v= smí zůstat v prohlížeči rok, api a sw.js ne
+          curl -sI -m 15 https://banger-tipy.cz/ | grep -qi '^cache-control: no-cache' || echo "::warning::úvod nemá Cache-Control no-cache"
+          V=$(curl -s -m 15 https://banger-tipy.cz/ | grep -o 'v8\.css?v=[^"]*' | head -1)
+          [ -n "$V" ] && { curl -sI -m 15 "https://banger-tipy.cz/$V" | grep -qi '^cache-control: public, max-age=31536000' || echo "::warning::$V nemá dlouhou mezipaměť"; }
+          curl -sI -m 15 https://banger-tipy.cz/nahled/app/sw.js | grep -qi 'max-age=31536000' && echo "::warning::sw.js má dlouhou mezipaměť"
+          curl -sI -m 15 https://banger-tipy.cz/api/health.php | grep -qi 'max-age=31536000' && echo "::warning::api má dlouhou mezipaměť"
+          true
