@@ -69,6 +69,15 @@
     vysvetlivka(box, n);
     try { dispatchEvent(new Event('banger:panel')); } catch (e) { }
   }
+  // nove-stranky-v1.6 (kritik 5. kolo): šipka bloku zápasu vždy uprostřed dvou řádků brankářů (i s dvojkou pod nimi)
+  function sipky() {
+    document.querySelectorAll('main a.bz').forEach(function (a) {
+      var bg = a.querySelectorAll('.bg'), ch = a.querySelector('.bz-h > .chev'); if (bg.length < 2 || !ch) return;
+      var t = a.getBoundingClientRect().top, y = (bg[0].getBoundingClientRect().top + bg[bg.length - 1].getBoundingClientRect().bottom) / 2 - t;
+      a.style.setProperty('--chy', Math.round(y) + 'px');
+    });
+  }
+  sipky(); addEventListener('resize', sipky); addEventListener('banger:panel', function () { setTimeout(sipky, 0); }); addEventListener('load', sipky);
   function start() {
     var box = document.getElementById('bdBox'); if (!box) return;
     api('me.php').then(function (ja) {

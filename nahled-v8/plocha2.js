@@ -114,7 +114,7 @@
       var t = e.firstChild && e.firstChild.nodeType === 3 ? e.firstChild : null; if (!t) return;
       var v = t.nodeValue;
       v = v.replace(/Odemkni na 3 dny zdarma\./, 'Odemkni za 249 Kč měsíčně.').replace(/Bez karty a\s+bez\s+závazku\./, 'Bez závazku.');
-      v = v.replace(/· 3 dny zdarma/g, '· 249 Kč měsíčně').replace(/Bez karty\. Po 3 dnech se nic samo nezaplatí\./, 'Zrušíš kdykoli jedním klepnutím.').replace(/^pak 249 Kč/, '249 Kč');
+      v = v.replace(/^Vyzkoušet 3 dny zdarma$/, 'Pokračovat za 249 Kč měsíčně').replace(/· 3 dny zdarma/g, '· 249 Kč měsíčně').replace(/Bez karty\. Po 3 dnech se nic samo nezaplatí\./, 'Zrušíš kdykoli jedním klepnutím.').replace(/^pak 249 Kč/, '249 Kč');
       if (v !== t.nodeValue) t.nodeValue = v;
     });
     document.querySelectorAll('main a').forEach(function (a) { if (/^\s*Založit\s+účet\s+zdarma\s*$/.test(a.textContent)) { a.textContent = 'Zůstat zdarma'; a.setAttribute('href', location.origin + S); } });

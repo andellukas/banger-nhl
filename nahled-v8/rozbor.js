@@ -96,7 +96,8 @@
       var s = el('summary'); var tt = el('span', 'rb-t'); tt.appendChild(el('small', '', c.n)); tt.appendChild(el('span', 'rb-h', String(c.h || '').replace(/\.$/, ''))); s.appendChild(tt);
       var kc = c.kc || (typeof c.c === 'string' ? c.c : null);
       if (kc && c.k === 'brankari' && c.N && /^(pořadí )?\d+\.( a \d+\.)?$/.test(kc)) kc = kc.replace(/^pořadí /, '') + (/^(1\d\d|[47]\d*)$/.test(String(c.N)) ? '\u00a0ze\u00a0' : '\u00a0z\u00a0') + c.N;   // nove-stranky-v1.5 (kritik 4. kolo): „4. a 63. ze 140“ (i starší sady)
-      if (kc && /^volno /.test(kc)) kc = kc.replace(/^volno /, 'dny volna '); s.appendChild(el('b', 'num rb-c' + (c.k === 'strelci' ? ' sx' : ''), kc || ''));
+      if (kc && /^(volno|dny volna) /.test(kc)) kc = kc.replace(/^(volno|dny volna) /, '');   // nove-stranky-v1.6: jen „1 : 2“, slovo je v popisku karty
+      s.appendChild(el('b', 'num rb-c' + (c.k === 'strelci' ? ' sx' : ''), kc || ''));
       s.appendChild(el('span', 'rb-plus')); d.appendChild(s);
       var hot = false;
       d.addEventListener('toggle', function () { if (d.open && !hot) { d.appendChild(telo(c, z, box)); hot = true; } panel(); });
@@ -170,7 +171,7 @@
       r = r.filter(function (x) { return stav(x) !== 'konec'; }).concat(r.filter(function (x) { return stav(x) === 'konec'; }));
       r.slice(0, vyber == null ? kolik : 1e3).forEach(function (x, i) {
         var sp2 = x.h.t === x.z.home ? x.z.away : x.z.home, q = hracR(x.h, i, 'proti ' + (BARVY && M2[sp2] ? M2[sp2] : sp2) + ' · ', sez), sv = stav(x);
-        var sm = q[0].querySelector('.sd-j small'), tc = el('span', 'nz-t', sv === 'konec' ? 'konec' : sv === 'hraje' ? 'hraje se' : (BARVY ? cas(x.z.start).replace(/^(v noci|ve) /, '') : cas(x.z.start)));
+        var sm = q[0].querySelector('.sd-j small'), tc = el('span', 'nz-t', sv === 'konec' ? 'konec' : sv === 'hraje' ? 'živě' : (BARVY ? cas(x.z.start).replace(/^(v noci|ve) /, '') : cas(x.z.start)));
         tc.dataset.nzgid = x.z.gameId; tc.dataset.start = x.z.start; tc.dataset.nzl = x.h.t === x.z.home ? 'h' : 'a'; if (sm) sm.appendChild(tc);
         q[0].dataset.nzrow = ''; q[0].dataset.zap = x.z.gameId; if (sv === 'konec') q[0].classList.add('nz-odeh');
         sez.appendChild(q[0]); sez.appendChild(q[1]);   // bez data-gid – řádek nepřepisuje zive.js

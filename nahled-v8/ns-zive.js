@@ -8,24 +8,36 @@
   var posl = null;
   function konec(k) { k = String(k || '').toUpperCase(); return k === 'PP' || k === 'OT' ? 'po prodl.' : k === 'SN' || k === 'SO' ? 'po nájezdech' : 'konec'; }
   function txt(e, t) { if (e && e.textContent !== t) e.textContent = t; }
+  // nove-stranky-v1.6 (kritik 5. kolo): skóre s mezerami „1 : 0“ jako tabule zápasu; karta „živě · 2. tř.“; řádek „živě 1 : 0“ / „konec 3 : 2“
+  var NB = '\u00a0';
   function kresli(hry) {
     var els = document.querySelectorAll('[data-nzgid]');
     for (var i = 0; i < els.length; i++) {
       var e = els[i], r = hry[e.getAttribute('data-nzgid')]; if (!r || r.stav === 'pred') continue;
-      var vl = e.getAttribute('data-nzl') === 'h', sk = vl ? r.h + ':' + r.a : r.a + ':' + r.h;
+      var vl = e.getAttribute('data-nzl') === 'h', sk = (vl ? r.h + NB + ':' + NB + r.a : r.a + NB + ':' + NB + r.h), zv = r.stav === 'hraje';
       if (e.getAttribute('data-nzv') === 'tab') {
         txt(e.querySelector('b'), sk);
-        var s = e.querySelector('small'); if (s) txt(s, r.stav === 'hraje' ? (r.popis || 'hraje se') : konec(r.konecTyp));
-        e.classList.toggle('nz-hraje', r.stav === 'hraje');
+        var s = e.querySelector('small'), tr = String(r.popis || '').split(' · ')[0];
+        if (s) txt(s, zv ? 'živě' + (tr ? ' · ' + (/^Přestávka/.test(tr) ? 'přestávka' : tr) : '') : konec(r.konecTyp));
+        e.classList.toggle('nz-hraje', zv);
       } else {
-        txt(e, r.stav === 'hraje' ? 'hraje ' + sk : konec(r.konecTyp) + ' ' + sk);
-        e.classList.toggle('nz-hraje', r.stav === 'hraje');
+        txt(e, (zv ? 'živě' : konec(r.konecTyp)) + ' ' + sk);
+        e.classList.toggle('nz-hraje', zv);
         var row = e.closest('[data-nzrow]'); if (row) row.classList.toggle('nz-odeh', r.stav === 'konec');
       }
     }
   }
+  function podleCasu() {   // bez živých dat (stará stránka, výpadek): zápas, který podle času běží, aspoň „živě“ – nikdy starý čas začátku
+    var n = Date.now(), els = document.querySelectorAll('[data-nzgid][data-start]');
+    for (var i = 0; i < els.length; i++) {
+      var e = els[i], st = Date.parse(e.getAttribute('data-start')); if (isNaN(st) || n < st || n > st + 3 * 36e5) continue;
+      if (posl && posl[e.getAttribute('data-nzgid')] && posl[e.getAttribute('data-nzgid')].stav !== 'pred') continue;
+      if (e.getAttribute('data-nzv') === 'tab') { var b = e.querySelector('b'); if (b && /^\d+:\d\d$/.test(b.textContent)) { var s0 = e.querySelector('small'); txt(b, 'živě'); if (s0) txt(s0, 'právě teď'); } }
+      else if (/^\d+:\d\d$/.test(e.textContent.trim())) txt(e, 'živě');
+    }
+  }
   function tik() { var z = window.BangerZive; if (z && z.posledni && z.posledni !== posl) { posl = z.posledni; try { kresli(posl); } catch (e) { } try { dispatchEvent(new Event('banger:zive')); } catch (e) { } } }
   window.BangerNsZive = { kresli: function () { if (posl) try { kresli(posl); } catch (e) { } } };   // překreslení bez události (žádná smyčka)
-  setInterval(tik, 2000);
+  setInterval(function () { tik(); podleCasu(); }, 2000);
   addEventListener('load', function () { setTimeout(function () { var z = window.BangerZive; if (z && z.nacti) z.nacti(true); }, 400); });
 })();

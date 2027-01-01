@@ -3294,7 +3294,7 @@ html.v9 body main.ns .st-tab tbody th.st-t{height:59px;box-sizing:border-box}
 /* F: Góly na zápase a Když chytá dvojka – zaoblená standardní karta */
 html.v9 body main #golyS > .karta,html.v9 body main.ns #bdBox > .karta{border-radius:16px!important;overflow:hidden}
 /* F: Brankáři – šipka uprostřed bloku, pořadí vpravo, jména dvojek vždy na druhém řádku */
-html.v9 body main.ns .karta>a.bz>.bz-h>.chev{top:50%!important;margin:0!important;transform:translateY(-50%) rotate(45deg)!important}
+html.v9 body main.ns .karta>a.bz>.bz-h>.chev{top:var(--chy,50%)!important;margin:0!important;transform:translateY(-50%) rotate(45deg)!important}
 html.v9 body main.ns .karta>a.bz .bg > .bd-rk{margin-left:0!important;font-size:13px!important;font-weight:400!important;color:var(--m)!important;white-space:nowrap;justify-self:end;text-align:right}
 html.v9 body main.ns .karta>a.bz .bd-dvj{display:block}
 /* G: patička stránky zápasu – šipky šedé jako na ostatních stránkách */
@@ -3413,3 +3413,7 @@ html.v9 body main .zk .zk-h + ul.zk-l > li.zk-r:first-child{padding-top:8px;min-
 html.v9 #ucIn .z-prodej.zk-nahore > .sek-h{display:none!important}   /* posledních 24 h: blok nahoře, nadpis dělá štítek „Poslední den zkoušky“ */
 
 /* ===== konec konec-zkousky-v1.0 ===== */
+/* ===== nove-stranky-v1.6 (kritik 5. kolo) ===== */
+/* podnadpisy bez osamělého slova na druhém řádku */
+html.v9 body main.ns .tit p{text-wrap:balance!important}
+/* ===== konec nove-stranky-v1.6 ===== */
