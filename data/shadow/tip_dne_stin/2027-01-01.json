@@ -2,7 +2,7 @@
  "verze": "stin-tipdne-v1.0",
  "den": "2027-01-01",
  "casTipu": "2027-01-01T15:00:00Z",
- "aktualizace": "2027-01-01T20:02:43Z",
+ "aktualizace": "2027-01-01T20:16:07Z",
  "stav": "pred_zapasy",
  "uzavreno": false,
  "vyber": {
@@ -552,15 +552,15 @@
     "brankarStav": "confirmed",
     "jednicka": 8476945,
     "nahradnik": false,
-    "zaznam": "2027-01-01T19:30:45+00:00",
-    "zdrojKurzu": "espn:DraftKings"
+    "zaznam": "2027-01-01T20:16:05+00:00",
+    "zdrojKurzu": "espn:Draft Kings"
    },
    "kurzyZaver": {
     "pHome": 0.4279,
     "decHome": 2.24,
     "decAway": 1.676,
-    "zdroj": "espn:DraftKings",
-    "kdy": "2027-01-01T19:30:45+00:00"
+    "zdroj": "espn:Draft Kings",
+    "kdy": "2027-01-01T20:16:05+00:00"
    },
    "rano": {
     "gameId": 2026020652,
@@ -618,15 +618,15 @@
     "brankarStav": "confirmed",
     "jednicka": 8479361,
     "nahradnik": false,
-    "zaznam": "2027-01-01T19:45:52+00:00",
-    "zdrojKurzu": "espn:DraftKings"
+    "zaznam": "2027-01-01T20:16:05+00:00",
+    "zdrojKurzu": "espn:Draft Kings"
    },
    "kurzyZaver": {
     "pHome": 0.5174,
     "decHome": 1.847,
     "decAway": 1.98,
-    "zdroj": "espn:DraftKings",
-    "kdy": "2027-01-01T19:45:52+00:00"
+    "zdroj": "espn:Draft Kings",
+    "kdy": "2027-01-01T20:16:05+00:00"
    },
    "rano": {
     "gameId": 2026020653,
@@ -684,15 +684,15 @@
     "brankarStav": "confirmed",
     "jednicka": 8482661,
     "nahradnik": false,
-    "zaznam": "2027-01-01T19:30:45+00:00",
-    "zdrojKurzu": "espn:DraftKings"
+    "zaznam": "2027-01-01T20:16:05+00:00",
+    "zdrojKurzu": "espn:Draft Kings"
    },
    "kurzyZaver": {
     "pHome": 0.331,
     "decHome": 2.9,
     "decAway": 1.435,
-    "zdroj": "espn:DraftKings",
-    "kdy": "2027-01-01T19:30:45+00:00"
+    "zdroj": "espn:Draft Kings",
+    "kdy": "2027-01-01T20:16:05+00:00"
    },
    "rano": {
     "gameId": 2026020654,
