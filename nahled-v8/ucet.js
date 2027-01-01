@@ -80,7 +80,7 @@
     var ucPP = $('#ucPremP');   // ucet-v2.3 (příčina chyby: textContent u #ucPrem smazal vnořený #ucPremP a zbytek funkce spadl – v Účtu chybělo Připojit Telegram)
     $('#ucPrem').textContent = ja.neomezene ? 'Neomezené členství' : ja.premium ? (ja.zaplaceno ? (ja.zruseno ? 'zrušené, doběhne ' : 'aktivní do ') : 'zkouška do ') + datum(ja.premium_until) : 'zdarma (jen Tip dne)';   // stavy-v1.0: zrušené předplatné
     if (ucPP) $('#ucPrem').appendChild(ucPP);
-    if (ucPP) ucPP.textContent = ja.premium && !ja.zaplaceno ? 'pak jen Tip dne, nic se samo nezaplatí' : !ja.premium ? '' : '';
+    if (ucPP) ucPP.textContent = ja.premium && !ja.zaplaceno ? 'pak jen Tip dne, nic se samo nezaplatí' : !ja.premium ? '' : '';
     $('#ucPrem').className = '';
     var prR = $('#ucPrem').closest('.uc-r'); if (prR) prR.hidden = !!(ja.premium && !ja.zaplaceno);   // predplatne-v1.5: stav zkoušky jen jednou – v sekci Předplatné
     $('#ucVipR').hidden = !ja.premium || !ja.telegram || !!ja.vip_telegram;   // v10-0.8: Telegram jen s předplatným nebo ve zkoušce   // ucet-v1.3: Telegram je v předplatném (VIP zrušeno)

@@ -38,7 +38,7 @@
     if (!/telegram\.html$/.test(location.pathname) || !s.prem) return;
     var main = document.querySelector('main'); if (!main || main.querySelector('.v10-klub')) return;
     var h1 = main.querySelector('.tit h1'), pp = main.querySelector('.tit p');
-    if (pp) pp.textContent = s.conn ? 'Tipy do mobilu a debata s ostatními.' : 'Máš to v Premium. Stačí se připojit.';
+    if (pp) pp.textContent = s.conn ? 'Tipy do mobilu a debata s ostatními.' : 'Máš v Premium. Stačí se připojit.';
     var k = el('section', 'karta tip hk v10-klub');
     var kk = el('p', 'tip-k'); kk.appendChild(el('span', '', s.conn ? 'Připojeno · součást Premium' : 'Součást Premium')); k.appendChild(kk);
     k.appendChild(el('h2', '', s.conn ? 'Kanál s tipy a klub' : 'Propoj Telegram s účtem'));
@@ -52,12 +52,11 @@
     } else ak.appendChild(el('p', 'cena', 'Telegram právě zapínáme. Dáme ti vědět.'));
     k.appendChild(ak);
     if (!s.conn) {   // klub-novacek-v1.3: kdo Telegram nemá
-      var nt = el('p', 'v10-tg-nema', 'Nemáš Telegram? Je zdarma: '); var nta = el('a', '', 'telegram.org'); nta.href = 'https://telegram.org'; nta.rel = 'nofollow noopener'; nta.target = '_blank'; nt.appendChild(nta); k.appendChild(nt);
+      var nt = el('p', 'v10-tg-nema', 'Nemáš Telegram? Je zdarma pro Android i iPhone. '); var nta = el('a', '', 'telegram.org'); nta.href = 'https://telegram.org'; nta.rel = 'nofollow noopener'; nta.target = '_blank'; nt.appendChild(nta); k.appendChild(nt);
     }
     var tit = main.querySelector('.tit'); (tit || main.firstElementChild).insertAdjacentElement('afterend', k);
     H.classList.add('klub-prem', s.conn ? 'klub-conn' : 'klub-zk');   // klub-novacek-v1.2: první obrazovka podle stavu (v8.css)
-    var dlz = main.querySelector('.klub-l');   // klub-premium-v1.1: plochý seznam místo dlaždic (dřív .klub-dl)
-    if (dlz) k.insertAdjacentElement('afterend', dlz);
+    var dlz = main.querySelector('.klub-dl'); if (dlz) k.insertAdjacentElement('afterend', dlz);
     var soutez = main.querySelector('.v10-soutez'); if (soutez) (dlz || k).insertAdjacentElement('afterend', soutez);
     var k1 = soutez && soutez.querySelector('.kr small');   // klub-novacek-v1.3: krok 1 podle stavu, jen text (tlačítka jsou nahoře)
     if (k1) k1.textContent = s.conn ? 'Jsi připojený – klub otevřeš tlačítkem nahoře.' : (s.tg ? 'Klepni nahoře na „Propojit Telegram“. Robot tě pustí dovnitř.' : 'Telegram právě zapínáme. Dáme ti vědět.');

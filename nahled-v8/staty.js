@@ -23,7 +23,7 @@
     { k: 'hdf', n: 'Velké šance', f: function (v) { return cs(v, 1); }, up: true, d: 'Střely z bezprostřední blízkosti brány za zápas.' },
     { k: 'fin', n: 'Zakončení', f: function (v) { return zn(v, 1); }, up: true, d: 'Dává tým víc gólů, než by podle šancí měl? Plus = víc gólů (kvalitní střelci, nebo štěstí, které se může otočit).' },
     { k: 'gk', n: 'Brankáři', f: function (v) { return zn(v, 1); }, up: true, d: 'Kolik gólů brankáři ubránili navíc oproti šancím soupeře. Plus = brankář drží tým.' },
-    { k: 'l5', n: 'Forma', f: function (v) { return cs(v, 1) + '\u00a0%'; }, up: true, d: 'Podíl šancí v posledních 5 zápasech. Ukáže, jestli se tým zlepšuje, nebo propadá.' }
+    { k: 'l10', n: 'Forma', f: function (v) { return cs(v, 1) + '\u00a0%'; }, up: true, d: 'Podíl šancí v posledních 10 zápasech. Ukáže, jestli se tým zlepšuje, nebo propadá.' }
   ];
   function poradi(tymy) {   // pořadí v lize pro každý sloupec
     var r = {};
@@ -49,24 +49,22 @@
   }
   function hlavni(tymy, d) {   // nove-stranky-v1.0: hlavní karta – tým s největším podílem šancí, pod ním nejlepší forma
     var hk = document.getElementById('stHk'); if (!hk || tymy.length < 2) return;
-    var s = tymy.slice().sort(function (a, b) { return b.xgp - a.xgp; }), f = tymy.slice().sort(function (a, b) { return b.l5 - a.l5; });
+    var s = tymy.slice().sort(function (a, b) { return b.xgp - a.xgp; }), f = tymy.slice().sort(function (a, b) { return b.l10 - a.l10; });
     var t0 = s[0], jm = function (t) { return MESTA[t] || t; };
     hk.textContent = '';
     var k = el('p', 'tip-k'); k.appendChild(el('span', '', 'Nejvíc šancí v NHL' + (d.od ? ' · od ' + datum(d.od) : ''))); hk.appendChild(k);
     hk.appendChild(el('p', 'hk-v num', COL[0].f(t0.xgp)));
     hk.appendChild(el('p', 'hk-p', jm(t0.t) + ' má ze všech týmů největší podíl šancí ve svých zápasech.'));   // nove-stranky-v1.5 (kritik 4. kolo): číslo se ve větě neopakuje
-    var r = el('div', 'hk-r'), sp = el('span', '', 'Nejlepší forma za 5 zápasů: '); sp.appendChild(el('b', '', jm(f[0].t) + ' ' + COL[6].f(f[0].l5))); r.appendChild(sp); hk.appendChild(r);   // obsah-v1.1: forma = posledních 5 zápasů (dřív 10 = skoro celé období od 2. 12., stejné číslo jako Podíl šancí)
+    var r = el('div', 'hk-r'), sp = el('span', '', 'Nejlepší forma teď: '); sp.appendChild(el('b', '', jm(f[0].t) + ' ' + COL[6].f(f[0].l10))); r.appendChild(sp); hk.appendChild(r);
   }
   function tabulka(box, d) {
-    var tymy = d.tymy || []; tymy.forEach(function (t) { if (t.l5 == null) t.l5 = t.l10; });   // obsah-v1.1: starší sada bez l5
-    var rk = poradi(tymy), st = { k: 'xgp', smer: -1 };
+    var tymy = d.tymy || [], rk = poradi(tymy), st = { k: 'xgp', smer: -1 };
     box.textContent = '';
     hlavni(tymy, d);   // nove-stranky-v1.0: odpověď stránky v hlavní kartě nahoře (jako ostatní stránky), ne věta v tabulce
     // nove-stranky-v1.3 (kritik 2. kolo: jeden typ přepínače na webu): segmentový přepínač jako Body/Góly/Brankáři, na mobilu ve dvou řadách, nic useknutého
     var KR = {};
     var seg = el('div', 'seg ns-seg ns-posun st-seg'); seg.setAttribute('role', 'group'); seg.setAttribute('aria-label', 'Seřadit podle');   // nove-stranky-v1.4: jeden posuvný řádek
-    (function (s) { function k() { s.classList.toggle('na-konci', s.scrollLeft + s.clientWidth >= s.scrollWidth - 2); } s.addEventListener('scroll', k, { passive: true }); addEventListener('resize', k); setTimeout(k, 0); })(seg);   // obsah-v1.0: bez zeslabení na konci řady
-    ['xgp', 'xgf', 'xga', 'l5', 'hdf', 'fin', 'gk'].map(function (k) { return COL.filter(function (c) { return c.k === k; })[0]; }).forEach(function (c) {   // 1. řada 4 hlavní, 2. řada 3
+    ['xgp', 'xgf', 'xga', 'l10', 'hdf', 'fin', 'gk'].map(function (k) { return COL.filter(function (c) { return c.k === k; })[0]; }).forEach(function (c) {   // 1. řada 4 hlavní, 2. řada 3
       var b = el('button', '', KR[c.k] || c.n.replace(' ↓', '')); b.type = 'button'; b.dataset.k = c.k; b.title = c.n.replace(' ↓', '');
       b.addEventListener('click', function () { st.k = c.k; st.smer = c.up ? -1 : 1; kresli(); try { b.scrollIntoView({ block: 'nearest', inline: 'nearest' }); } catch (e) { } });
       seg.appendChild(b);
@@ -85,7 +83,7 @@
     var tbody = el('tbody'); tb.appendChild(tbody); w.appendChild(tb); box.appendChild(w);
     box.insertBefore(el('p', 'st-leg', 'Zeleně 5 nejlepších v seřazeném sloupci.'), w);   // premium-v1.3 (kritik); nove-stranky-v1.1: vysvětlivka nad tabulkou
     function kresli() {
-      var druhy = st.k === 'l5' ? 'xgp' : 'l5';
+      var druhy = st.k === 'l10' ? 'xgp' : 'l10';
       tbody.textContent = '';
       var s = tymy.slice().sort(function (a, b) { return st.smer * (a[st.k] - b[st.k]); });
       s.forEach(function (t, i) {
@@ -113,8 +111,7 @@
 
   /* ---------- stránka zápasu: srovnání dvou týmů ---------- */
   function srovnani(box, d) {
-    var tymy = d.tymy || []; tymy.forEach(function (t) { if (t.l5 == null) t.l5 = t.l10; });   // obsah-v1.1: starší sada bez l5
-    var rk = poradi(tymy), A = box.dataset.away, H = box.dataset.home;
+    var tymy = d.tymy || [], rk = poradi(tymy), A = box.dataset.away, H = box.dataset.home;
     var ta = tymy.filter(function (t) { return t.t === A; })[0], th = tymy.filter(function (t) { return t.t === H; })[0];
     if (!ta || !th) { box.hidden = true; return; }
     var k = box.querySelector('.karta'); k.textContent = ''; var hs = box.querySelector('.sek-h span'); 
@@ -123,12 +120,10 @@
       var va = ta[c.k], vh = th[c.k], la = c.up ? va > vh : va < vh, lh = c.up ? vh > va : vh < va;
       var r = el('div', 'st-z-r');   // 5 sloupců: hodnota | pořadí | ukazatel | pořadí | hodnota
       r.appendChild(el('span', 'st-z-v num' + (la ? ' lep' : ''), c.f(va))); r.appendChild(el('small', 'st-z-p num', rk[A][c.k] + '.'));
-      var mm = el('span', 'st-z-m', c.n.replace(' ↓', '')); r.appendChild(mm);   // obsah-v1.0 (kritik): popisek na 1 řádek, vysvětlení v „Co znamenají řádky?“ pod řádky
+      var mm = el('span', 'st-z-m', c.n.replace(' ↓', '')), pz = !c.up ? 'méně = lepší' : c.k === 'fin' ? 'góly nad šance' : c.k === 'gk' ? 'ušetřené góly' : ''; if (pz) mm.appendChild(el('small', 'st-z-pozn', pz)); r.appendChild(mm);   // nove-stranky-v2.0 (kritik celku 13); v1.7: šipka ↓ vysvětlená
       r.appendChild(el('small', 'st-z-p num', rk[H][c.k] + '.')); r.appendChild(el('span', 'st-z-v num' + (lh ? ' lep' : ''), c.f(vh)));
       k.appendChild(r);
     });
-    var ot = el('details', 'ot st-z-ot'), su = el('summary', '', 'Co znamenají řádky?'); su.appendChild(el('span', 'chev')); ot.appendChild(su);   // obsah-v1.0: vysvětlení zavřené
-    var vy = el('div', 'st-vys'); vysvetlivky(vy); ot.appendChild(vy); k.appendChild(ot);
     var odk = el('a', 'odk', 'Celá tabulka týmů'); odk.href = KOR + 'statistiky.html'; odk.appendChild(el('span', 'chev')); k.appendChild(odk);
     box.hidden = false;
   }

@@ -148,7 +148,6 @@
     var D2 = {}; try { D2 = JSON.parse((hk && hk.dataset.dat) || '{}'); } catch (e) { }
     // nove-stranky-v1.4 (koordinátor: jeden typ přepínače): výběr zápasu jako segment v jednom posuvném řádku (jako záložky FotMob)
     var seg = el('div', 'seg ns-seg ns-posun sd-seg'); seg.setAttribute('role', 'group'); seg.setAttribute('aria-label', 'Zápas');
-    (function (s) { function k() { s.classList.toggle('na-konci', s.scrollLeft + s.clientWidth >= s.scrollWidth - 2); } s.addEventListener('scroll', k, { passive: true }); addEventListener('resize', k); setTimeout(k, 0); })(seg);   // obsah-v1.0: bez zeslabení na konci řady
     function tl(txt, gid) { var b = el('button', '', txt); b.type = 'button'; b.dataset.k = gid == null ? '' : String(gid); b.setAttribute('aria-pressed', gid == null ? 'true' : 'false');
       b.addEventListener('click', function () { vyber = gid; seg.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
         try { b.scrollIntoView({ block: 'nearest', inline: 'nearest' }); } catch (e) { } kresli(); }); b.title = gid == null ? '' : ((M2[(zz.filter(function (q) { return q.gameId === gid; })[0] || {}).away] || '') + ' – ' + (M2[(zz.filter(function (q) { return q.gameId === gid; })[0] || {}).home] || '')); seg.appendChild(b); }
@@ -157,7 +156,7 @@
     // nove-stranky-v1.5 (kritik 4. kolo): přepínač nad kartou (bez vnořeného podkladu), jako Body/Góly
     var sg0 = box.parentNode && box.parentNode.querySelector(':scope > .sd-seg'); if (sg0) sg0.parentNode.removeChild(sg0);
     if (box.parentNode) box.parentNode.insertBefore(seg, box); else box.appendChild(seg);
-    box.appendChild(el('p', 'rb-leg sd-leg', 'Zeleně od ' + ZELENA + '\u00a0% · „od“ = vyplatí se od kurzu'));
+    box.appendChild(el('p', 'rb-leg sd-leg', 'Šance, že hráč dá aspoň jeden gól, zeleně od ' + ZELENA + ' %. „od ' + top.h.od + '“ = vyplatí se od kurzu ' + top.h.od + '.'));
     var sez = el('div', 'sd-list'); box.appendChild(sez);
     var vic = el('button', 'sd-vic'); vic.type = 'button'; box.appendChild(vic);
     var kolik = 20;

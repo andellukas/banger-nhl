@@ -13,9 +13,6 @@
    (HLAVNÍ ČÍSLO = VÝSLEDEK, propad a série proher jen jako menší šedé údaje – Lukáš: „vidím mínus, přitom jsme v plusu“),
    krok 4 kvíz po prohře, krok 5 přepočet za měsíc. Osa kroků nahoře se plní, jak člověk lekcí projde (vzor Duolingo).
    Bez předplatného: výpočet + Tip dne, ostatní tipy zamčené. Rozpočet a profil jen v tomto prohlížeči (localStorage). Neslibujeme výdělek. */
-/* bankroll-v4.8 / obsah-v1.0 (1. 1. 2027, kritik): simulace – prázdný stav a chyba načtení = jedna šedá zalomená věta v kartě (Výsledek, Rozpočet,
-   graf a výkyvy schované, nic nepřetéká); dřív „–“ + dlouhý text v poli Rozpočet přetékal přes okraj. Kritik viděl prázdno kvůli místní stavbě
-   bez nahled/data (postav_mistne.sh to už kopíruje). Dnešní tipy z hokejového dne dnes.json `den` (jako úvod, noc do 10:00), i rozehraný Tip dne. */
 (function () {
   var S = String.fromCharCode(47), API = location.origin + S + 'api' + S, K = 'banger_bankroll';
   var PROFILY = { opatrne: 0.01, stredne: 0.02, odvazne: 0.03 };
@@ -36,10 +33,9 @@
   function tipy() {
     var d = st.data; if (!d) return [];
     var ted = new Date().toISOString(), out = [];
-    var zs = d.zapasy || [], hd = d.den && zs.some(function (z) { return z.gameDate === d.den && z.homeScore == null; }) ? d.den : null;   // obsah-v1.0: hokejový den jako úvod
-    var den = hd || (zs.filter(function (z) { return z.homeScore == null && z.start > ted; })[0] || {}).gameDate;   // jinak nejbližší večer
-    zs.forEach(function (z) {
-      if (z.homeScore != null || (!hd && !(z.start > ted)) || (den && z.gameDate !== den)) return;
+    var den = ((d.zapasy || []).filter(function (z) { return z.homeScore == null && z.start > ted; })[0] || {}).gameDate;   // jen nejbližší večer
+    (d.zapasy || []).forEach(function (z) {
+      if (z.homeScore != null || !(z.start > ted) || (den && z.gameDate !== den)) return;
       var g = st.hry[String(z.gameId)], tip = z.tip || (g && g.tip) || null;
       if (!tip && String(z.gameId) === String(d.tipDne || '') && d.tipDneTym) tip = d.tipDneTym === z.homeShort || d.tipDneTym === z.home ? 'home' : 'away';   // Tip dne je veřejný
       var zam = !tip && z.tipZamceny;
@@ -51,7 +47,7 @@
     out.sort(function (a, b) { var A = String(a.z.gameId) === td, B = String(b.z.gameId) === td; if (A !== B) return A ? -1 : 1; return a.z.start < b.z.start ? -1 : 1; });
     return out;
   }
-  function cas(z) { return z.cas || ''; }   // obsah-v1.0: čas celý („v noci 0:00“), kdy-v1.0 ho v prohlížeči zpřesní
+  function cas(z) { return (z.cas || '').replace(/^v noci /, ''); }
   function kurzT(k) { return k ? 'kurz\u00a0' + String(k.toFixed(2)).replace('.', ',') : ''; }
   function radek(x, j) {
     var r = el(x.zam ? 'div' : 'a', 'jz-r' + (x.zam ? ' zam' : ''));
@@ -65,10 +61,9 @@
       return [r, 0];
     }
     l.appendChild(el('b', '', x.tym));
-    l.appendChild(el('small', '', 'vs\u00a0' + (doma ? x.z.awayShort : x.z.homeShort) + ' · ' + cas(x.z).replace(/ /g, '\u00a0') + (x.kurz ? ' · ' + kurzT(x.kurz) : '')));   // obsah-v1.1: zalomí se jen mezi celky
+    l.appendChild(el('small', '', 'vs ' + (doma ? x.z.awayShort : x.z.homeShort) + ' · ' + cas(x.z) + (x.kurz ? '\u00a0· ' + kurzT(x.kurz) : '')));
     r.appendChild(l);
     r.appendChild(el('b', 'jz-rc num' + (j ? '' : ' nic'), j ? kc(j) : '\u2014'));
-    r.appendChild(el('span', 'chev'));   // obsah-v1.1 (kritik kolo 3): celý řádek klikací se šipkou, bez podtržení
     return [r, j];
   }
   function prubeh(honit, j) {   // body vývoje, výsledek, propad (od vrcholu), dno propadu, série, největší sázka; honit = po prohře dvojnásobek, po výhře zpět na základ
@@ -92,10 +87,7 @@
     var K = $('#brHistK'), V = $('#brHistV'), R = $('#brHistR'), D = $('#brHistD'), SE = $('#brHistSer'), G = $('#brGraf'), L = $('#brLeg'), VY = $('#brVyk'), VP = $('#brVysP');
     if (!ht) { return; }
     L.hidden = !honit || pod;
-    var prazdno = !ht.length;   // obsah-v1.0: jedna šedá věta, nic dalšího
-    K.classList.toggle('jz-pr', prazdno); V.parentNode.hidden = prazdno; G.hidden = prazdno;
-    if (prazdno) { K.textContent = st.histChyba ? 'Naše tipy se teď nepodařilo načíst. Zkus stránku za chvíli obnovit.' : 'Zatím tu nejsou vyhodnocené tipy. Simulace se ukáže po prvních dohraných zápasech.';
-      VY.hidden = true; $('#brRoz').hidden = true; $('#brZdv').hidden = true; G.textContent = ''; $('#brOsy').hidden = true; return; }
+    if (!ht.length) { V.textContent = '–'; V.className = 'num'; R.textContent = 'Zatím žádné vyhodnocené tipy'; VY.hidden = true; return; }
     $('#brZdv').hidden = true; $('#brRoz').hidden = false; VP.textContent = ''; $('#brVysK').textContent = 'Výsledek'; V.classList.remove('mal'); $('#brOsy').hidden = true;
     if (pod) { K.textContent = 'Zadej v kroku 1 rozpočet aspoň 500\u00a0Kč'; V.textContent = '–'; V.className = 'num'; R.textContent = '–'; VY.hidden = true; G.textContent = ''; return; }
     VY.hidden = false;
@@ -164,7 +156,7 @@
     $('#brJedP').textContent = j ? pct + '\u00a0% z rozpočtu ' + kc(st.bank) : (st.bank ? 'Rozpočet aspoň 500 Kč – jinak by to bylo pod 10 Kč, to sázkovka nevezme.' : 'Zadej rozpočet v kroku 1.');
     var box = $('#brTipy'); box.textContent = '';
     var t = tipy(), soucet = 0, zam = 0, n = 0;
-    if (!t.length) box.appendChild(el('p', 'jz-nic', st.dataChyba ? 'Dnešní tipy se teď nepodařilo načíst. Zkus stránku za chvíli obnovit.' : st.data ? 'Dnes zatím žádný tip. Objeví se, jakmile výpočet najde výhodný kurz.' : 'Načítám dnešní tipy…'));
+    if (!t.length) box.appendChild(el('p', 'jz-nic', st.data ? 'Dnes zatím žádný tip. Objeví se, jakmile výpočet najde výhodný kurz.' : 'Načítám dnešní tipy…'));
     t.forEach(function (x) { var v = radek(x, j); soucet += v[1]; if (x.zam) zam++; else n++; box.appendChild(v[0]); });
     if (t.length) { var dd = t[0].z.gameDate, dn = (st.data && st.data.zapasy || []).filter(function (z) { return z.homeScore == null; }).map(function (z) { return z.gameDate; }).sort()[0]; $('#brDenH').textContent = (dd && dn && dd > dn ? 'Zítřejší' : 'Dnešní') + ' tipy s touto částkou'; }
     var so = $('#brSoucet'); so.hidden = n < 2 || !j; so.textContent = '';
@@ -215,9 +207,9 @@
       hotovo('4');
     }); });
     var dataUrl = inp.dataset.json;
-    fetch(dataUrl, { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) { st.data = d; kresli(); }).catch(function () { st.data = {}; st.dataChyba = true; kresli(); });
+    fetch(dataUrl, { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) { st.data = d; kresli(); }).catch(function () { st.data = {}; kresli(); });
     fetch(dataUrl.replace('dnes.json', 'tipy.json'), { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) {   // skutečné tipy od 6. 12.
-      st.hist = ((d && d.tipy) || []).filter(function (x) { return x.tip && x.profit != null && x.gameDate >= '2026-12-06'; }).sort(function (a, c) { return a.start < c.start ? -1 : 1; }); kresli(); }).catch(function () { st.hist = []; st.histChyba = true; kresli(); });
+      st.hist = ((d && d.tipy) || []).filter(function (x) { return x.tip && x.profit != null && x.gameDate >= '2026-12-06'; }).sort(function (a, c) { return a.start < c.start ? -1 : 1; }); kresli(); }).catch(function () { st.hist = []; kresli(); });
     kresli(); osa(); lepOsu();
     addEventListener('scroll', function () { if (st.ro) return; st.ro = requestAnimationFrame(function () { st.ro = 0; osa(); }); }, { passive: true });
     addEventListener('resize', function () { clearTimeout(st.rt); st.rt = setTimeout(function () { kresli(); osa(); lepOsu(); }, 150); });
@@ -234,18 +226,4 @@
       });
     });
   });
-})();
-/* obsah-v1.1 (kritik kolo 3): nepřihlášený má nad nadpisem „‹ Jak to funguje“ (o 64 px níž než zkoušející), takže stupně řádků kalkulačky
-   podle výšky okna (v8.css jak-sazet-v1.5) u něj končily useknutým řádkem. Na mobilu po načtení schová od spodu řádky .jz-ri, které protnou spodní okraj
-   první obrazovky (jen první obrazovka, nic se neroztahuje). */
-(function () {
-  function fit() {
-    var rr = [].slice.call(document.querySelectorAll('#krok-1 .jz-ri')); if (!rr.length) return;
-    rr.forEach(function (r) { r.style.removeProperty('display'); });
-    if (innerWidth >= 720 || scrollY > 40) return;
-    var vh = innerHeight; if (window.visualViewport) vh = Math.min(vh, visualViewport.height);
-    for (var i = rr.length - 1; i >= 0; i--) { var b = rr[i].getBoundingClientRect(); if (!b.height) continue; if (b.bottom > vh + 0.5) rr[i].style.setProperty('display', 'none', 'important'); else break; }
-  }
-  addEventListener('load', fit); addEventListener('resize', fit); addEventListener('banger:ja', function () { setTimeout(fit, 50); });
-  if (document.fonts) document.fonts.ready.then(fit); setTimeout(fit, 300); setTimeout(fit, 1200);
 })();

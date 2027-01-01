@@ -56,7 +56,7 @@
     if (!c || !g) return;
     var tymy = document.querySelectorAll('.tabule .tb-t span'), jm = g.tip === 'home' ? tymy[1] : g.tip === 'away' ? tymy[0] : null;
     while (c.firstChild) c.removeChild(c.firstChild);
-    var tk = el('p', 'tip-k'); tk.appendChild(el('span', '', (H9() ? 'Doporučení · ve zkoušce' : 'Doporučení · v předplatném'))); c.appendChild(tk);
+    var tk = el('p', 'tip-k'); tk.appendChild(el('span', '', (H9() ? 'Doporučení · odemčeno ve zkoušce' : 'Doporučení · máš v předplatném'))); c.appendChild(tk);
     if (jm) {
       c.appendChild(el('h2', '', 'Tip: ' + jm.textContent));
       c.appendChild(el('p', 'txt', g.vyplatiOd ? 'Vyplatí se od kurzu ' + String(g.vyplatiOd.toFixed(2)).replace('.', ',') + '. Při nižším kurzu nesázej.' : 'Kurz je vyšší, než by měl být.'));
@@ -108,7 +108,7 @@
       var bal = ((p && p.packs) || []).filter(function (x) { return /^goly-/.test(x.slug); })[0];
       if (!bal) {   // debata-v2.2 (kritik-uživatel): zkoušející nesmí vidět zámek – data na večer ještě nejsou
         var c = document.querySelector('section.karta.blok .tip-k .zamek'); c = c && c.closest('section.karta.blok');
-        if (c) { while (c.firstChild) c.removeChild(c.firstChild); var tk = el('p', 'tip-k'); tk.appendChild(el('span', '', (H9() ? 'Doporučení · ve zkoušce' : 'Doporučení · v předplatném'))); c.appendChild(tk);
+        if (c) { while (c.firstChild) c.removeChild(c.firstChild); var tk = el('p', 'tip-k'); tk.appendChild(el('span', '', (H9() ? 'Doporučení · odemčeno ve zkoušce' : 'Doporučení · máš v předplatném'))); c.appendChild(tk);
           var h2 = el('h2', '', 'Předběžně: zatím nesázet'); c.appendChild(h2); var pt = el('p', 'txt', 'Výhodnou sázku zatím nevidíme. Konečné doporučení přidáme, až budou jistí brankáři – uvidíš ho tady i v Telegramu.'); c.appendChild(pt);
           // debata-v2.2 (kritik-uživatel: ve zkoušce hned něco konkrétního): od jakého kurzu by se sázka vyplatila – z veřejných dat dne
           fetch(location.origin + '/nahled/data/dnes.json', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) {

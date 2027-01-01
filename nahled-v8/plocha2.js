@@ -108,7 +108,7 @@
         if (a.closest('.plan-h') && !a.parentNode.querySelector('.pp-dalsi')) { var dl = document.createElement('a'); dl.className = 'btn-s pp-dalsi'; dl.href = location.origin + S; dl.textContent = 'Ukázat dnešní tipy'; a.parentNode.insertBefore(dl, a.nextSibling); }   // predplatne-v1.2: v Ceníku hlavní Předplatit + vedlejší tipy
         var bl = a.closest('.akce, .nab, .gar-k') || a.parentNode;
         var prv = true, zt0 = hero && hero.querySelector('a[href*="zapas"]:not(.pp-r)');
-        bl.querySelectorAll('.cena, .gar, .cen-o').forEach(function (x) { var y = x.closest('.cena, .gar') || x; if (prv && DO && y.matches('.cena, .gar')) { y.textContent = posl() ? posl() + (zt0 ? '' : ' Pak 249\u00a0Kč měsíčně, nic se samo nezaplatí.') : zt0 ? 'Do ' + DO + ' máš odemčené všechno.' : 'Zkušební dny do ' + DO + '. Pak 249\u00a0Kč měsíčně, nic se samo nezaplatí.'; prv = false; } else y.style.display = 'none'; });
+        bl.querySelectorAll('.cena, .gar, .cen-o').forEach(function (x) { var y = x.closest('.cena, .gar') || x; if (prv && DO && y.matches('.cena, .gar')) { y.textContent = posl() ? posl() + (zt0 ? '' : ' Pak 249\u00a0Kč měsíčně, nic se samo nezaplatí.') : zt0 ? 'Do ' + DO + ' máš odemčené všechno.' : 'Zkušební dny do ' + DO + '. Pak 249\u00a0Kč měsíčně, nic se samo nezaplatí.'; prv = false; } else y.style.display = 'none'; });
         if (zt0 && DO && !document.querySelector('.v10-tgk')) { var hk = bl.closest('.karta'); if (hk) { var nv = document.createElement('nav'); nv.className = 'karta v10-tgk'; var tgl = document.createElement('a'); tgl.className = 'odk'; tgl.href = location.origin + S + 'ucet.html#telegram'; tgl.textContent = 'Propojit Telegram'; var tch = document.createElement('span'); tch.className = 'chev'; tgl.appendChild(tch); nv.appendChild(tgl); hk.insertAdjacentElement('afterend', nv); } }   // v10-0.37 (kritik 10. kolo): Telegram pod hlavní kartou, v kartě jen jedna výzva
         return;
       }
@@ -125,9 +125,9 @@
     // v8-28.0 (Lukáš 29. 12.): kdo zkouší nebo platí, má v menu Bankroll místo „Jak to funguje“ (to je v patičce)
     document.querySelectorAll('.hl nav.zal a').forEach(function (a) {
       if (!/jak-to-funguje\.html/.test(a.getAttribute('href') || '')) return;
-      // kritik-v10 (1. 1. 2027): zkoušející a předplatitel mají na VŠECH stránkách stejné menu (Tipy, Klub, Výsledky, Jak sázet); Jak to funguje je pro ně mimo menu
+      if (/(jak-to-funguje|metodika)\.html$/.test(location.pathname)) return;   // menu-bez-cechu-v1.1 (kritik): na Jak to funguje zůstane aktivní záložka „Jak to funguje“ i zkoušejícímu
       a.setAttribute('href', (a.getAttribute('href') || '').replace('jak-to-funguje.html', 'bankroll.html')); a.textContent = 'Jak sázet';   // jak-sazet-v1.0 (Lukáš 30. 12.): Bankroll přejmenován na Jak sázet
-      if (/bankroll\.html$/.test(location.pathname)) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+      if (/bankroll\.html$/.test(location.pathname)) a.setAttribute('aria-current', 'page'); else if (/jak-to-funguje/.test(location.pathname)) a.removeAttribute('aria-current');
     });
     document.querySelectorAll('.hl .btn-s').forEach(function (b) { if (/app/.test(b.getAttribute('href') || '')) { b.textContent = 'Účet'; b.setAttribute('href', location.origin + S + 'ucet.html'); } });
   }
@@ -163,7 +163,7 @@
       // stavy-v1.0: po zkoušce nikde „3 dny zdarma, bez karty“ (Jak sázet, krok 1 klubu na stránce Telegram)
       v = v.replace(/ 3 dny zdarma, bez karty\./, ' Pokračuj za 249\u00a0Kč měsíčně.').replace(/^Založ si účet \(3 dny zdarma, bez karty\) a\s+klepni/, 'Pokračuj v předplatném a\u00a0v Účtu klepni')
         .replace(/^Ne\. 3 dny zkusíš zdarma bez karty\. Platíš bezpečně přes GoPay, až když chceš pokračovat\./, 'Zkušební dny už máš za sebou. Platíš bezpečně přes GoPay – kartou, Apple Pay, Google Pay nebo převodem.');
-      v = v.replace(/^Vyzkoušet 3 dny zdarma$/, 'Pokračovat za 249\u00a0Kč měsíčně').replace(/· 3 dny zdarma/g, '· 249\u00a0Kč měsíčně').replace(/Bez karty\. Po 3 dnech se nic samo nezaplatí\./, 'Zrušíš kdykoli jedním klepnutím.').replace(/^pak 249[ \u00a0]Kč/, '249\u00a0Kč');
+      v = v.replace(/^Vyzkoušet 3 dny zdarma$/, 'Pokračovat za 249\u00a0Kč měsíčně').replace(/· 3 dny zdarma/g, '· 249\u00a0Kč měsíčně').replace(/Bez karty\. Po 3 dnech se nic samo nezaplatí\./, 'Zrušíš kdykoli jedním klepnutím.').replace(/^pak 249[ \u00a0]Kč/, '249\u00a0Kč');
       if (v !== t.nodeValue) t.nodeValue = v;
     });
     document.querySelectorAll('main a').forEach(function (a) { if (/^\s*Založit\s+účet\s+zdarma\s*$/.test(a.textContent)) { a.textContent = 'Zůstat zdarma'; a.setAttribute('href', location.origin + S); } });
@@ -506,205 +506,3 @@
 
 // v9-0.7: na stránce Účtu je kolečko účtu aktivní
 (function () { if (/ucet\.html$/.test(location.pathname)) document.addEventListener('DOMContentLoaded', function () { var a = document.querySelector('.hl-ucet'); if (a) a.setAttribute('aria-current', 'page'); }); })();
-
-// plocha-v3.0 (1. 1. 2027, Lukášova „jednoplochová obrazovka“): na mobilu první obrazovka končí jen celými bloky – spodní okraj
-// neprotne žádný řádek ani kartu a pod posledním celým blokem je nejvýš 16 px. Nahrazuje kritik-v10 bod 5 (posunutí sekce = díra až 160 px).
-//  1) pod hlavní kartou jsou dlouhé seznamy ploché (bez krabice) – kartu přes okraj nejde „dokončit“, řádky ano (pravidlo v8: krabice jen hlavní karta);
-//  2) stupně výšky podle okna: řádky seznamů na první obrazovce dostanou stejně o pár px víc/míň vnitřního okraje (max +8/−6 px na řádek),
-//     mezery mezi sekcemi nejvýš ±8 px – vybere se nejmenší úprava, po které okraj padne mezi dva celé bloky. Nikdy se nevkládá díra.
-// Úvod a stránka zápasu mají schválenou první obrazovku – tam se nic nemění. Hlídá e2e/prvni_obrazovka.py.
-(function () {
-  var CIL = 1e9, SCHV = /^(?:\/nahled-v8)?\/(?:index\.html)?$|\/zapas\//, JEN_MEZERY = /jak-to-funguje\.html$/, MAXD = 16;   // Jak to funguje má vlastní stupně výšky kroků (jtf, hlídá e2e/jak_to_funguje.py) – tam jen mezery mezi sekcemi
-  var upr = [];
-  function R(e) { return e.getBoundingClientRect(); }
-  function zpet() { for (var i = upr.length - 1; i >= 0; i--) { var u = upr[i]; if (u[1] === 'class') u[0].classList.remove(u[2]); else u[0].style.setProperty(u[1], u[2], u[3]); } upr = []; }
-  function nastav(el, p, v) { upr.push([el, p, el.style.getPropertyValue(p), el.style.getPropertyPriority(p)]); el.style.setProperty(p, v, 'important'); }
-  function trida(el, c) { if (el.classList.contains(c)) return; el.classList.add(c); upr.push([el, 'class', c]); }
-  var skr = new Map();
-  function zavreno(e) { var d = e.closest && e.closest('details:not([open])'); return !!d && !(e.closest('summary') && d.contains(e.closest('summary'))); }   // plocha-v3.1: obsah zavřeného details (Chrome vrací jeho souřadnice)
-  function skryty(e) {
-    if (zavreno(e)) return true;
-    for (var x = e; x && x !== document.body; x = x.parentElement) {
-      if (skr.has(x)) { if (skr.get(x)) return true; continue; }
-      var c = getComputedStyle(x), s = c.display === 'none' || c.visibility === 'hidden' || c.opacity === '0' || c.position === 'fixed' || c.position === 'sticky' || /rect\(0px,? 0px,? 0px,? 0px\)/.test(c.clip) || (c.overflow === 'hidden' && x.getBoundingClientRect().height <= 1);   // i „jen pro čtečky“ (clip / 1 px)
-      skr.set(x, s); if (s) return true;
-    }
-    return false;
-  }
-  function sr(e) { return !!(e.closest && e.closest('.jtf-sr,.vis-h,.sr,.sr-only')); }
-  // kusy obsahu u spodního okraje: textové řádky, karty, tlačítka, obrázky, grafy, čáry
-  var LEHCE = false;   // plocha-v3.1: schválený úvod a zápas – jen mezery pod hlavní kartou, velké karty (seznam zápasů, Rozbor) se neměří jako celek
-  var MEZ = 0;   // plocha-v3.1: největší prázdné místo mezi bloky na první obrazovce (kontrola roztažení)
-  function kusy(H, cela) {
-    skr = new Map(); var k = [], lo = cela ? 0 : H - 200, hi = H + 200;
-    var tw = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), n;   // i patička, když je na první obrazovce
-    while ((n = tw.nextNode())) {
-      if (!n.textContent.trim()) continue; var p = n.parentElement; if (!p || sr(p) || /^(SCRIPT|STYLE|TEMPLATE)$/.test(p.tagName)) continue;
-      var pr = R(p); if (pr.bottom < lo || pr.top > hi) continue;
-      var rg = document.createRange(); rg.selectNodeContents(n); var rs = rg.getClientRects(), sk = null;
-      for (var i = 0; i < rs.length; i++) { var r = rs[i]; if (r.width < 1 || r.height < 1 || r.bottom < lo || r.top > hi) continue; if (sk === null) sk = skryty(p); if (sk) break; k.push([r.top, r.bottom]); }
-    }
-    var all = document.body.querySelectorAll('main *, footer, footer *');
-    for (var j = 0; j < all.length; j++) {
-      var e = all[j], r2 = R(e); if (r2.height < 2 || r2.width < 2 || r2.bottom < lo || r2.top > hi) continue;
-      if (/^(SCRIPT|STYLE|TEMPLATE)$/.test(e.tagName) || (e.closest('svg') && e.tagName.toLowerCase() !== 'svg')) continue;
-      var c = getComputedStyle(e), box = /^(IMG|CANVAS|VIDEO|INPUT|SELECT|TEXTAREA|PROGRESS)$/.test(e.tagName) || e.tagName.toLowerCase() === 'svg';
-      var bm = /rgba?\(([^)]+)\)/.exec(c.backgroundColor || ''), bg = !!bm && (bm[1].split(',').length < 4 || parseFloat(bm[1].split(',')[3]) >= 0.03);   // průhlednost pod 3 % (dotyk/hover) není krabice
-      var ram = 0; ['Top', 'Right', 'Bottom', 'Left'].forEach(function (s) { if (parseFloat(c['border' + s + 'Width']) > 0 && c['border' + s + 'Style'] !== 'none' && !/rgba\(0, 0, 0, 0\)/.test(c['border' + s + 'Color'])) ram++; });
-      if (!box && (bg || ram >= 3) && r2.width > 8) box = true;
-      var cary = [];
-      ['Top', 'Bottom'].forEach(function (s) { if (parseFloat(c['border' + s + 'Width']) > 0 && c['border' + s + 'Style'] !== 'none' && !/rgba\(0, 0, 0, 0\)/.test(c['border' + s + 'Color'])) cary.push(s === 'Top' ? r2.top : r2.bottom); });
-      // plocha-v3.1: řádek seznamu (má dělicí čáru, je to TR/LI nebo klikací řádek) je celek – okraj nesmí padnout do jeho vnitřního
-      // okraje (kritik kolo 3: čára + 15 px prázdna pod ní, nebo text přilepený na spodní hranu = „useknutý řádek“)
-      var rad = !box && r2.height >= 24 && r2.height <= 120 && (cary.length || /^(TR|LI)$/.test(e.tagName) || (e.tagName === 'A' && c.display !== 'inline')) && !e.querySelector('.karta');
-      if (!box && !cary.length && !rad) continue; if (skryty(e)) continue;
-      if ((box && !(LEHCE && r2.height > 150)) || rad) k.push([r2.top, r2.bottom]);
-      cary.forEach(function (y) { k.push([y - 0.5, y + 0.5]); });
-    }
-    return k;
-  }
-  function nadpisy() { return [].filter.call(document.querySelectorAll('main .sek-h, main h2, main h3'), function (h) { return h.getClientRects().length && !skryty(h) && !(h.parentElement && h.parentElement.closest('.sek-h')) && !h.closest('.karta.hk, .karta.hero, .karta.tip'); }); }
-  // jak dobře končí první obrazovka: 0 = čistě; jinak čím menší, tím lepší
-  function mezera(k, H) { var m = document.querySelector('main'), od = m ? R(m).top : 0;
-    if (m) [].forEach.call(m.querySelectorAll('*'), function (e) { if (getComputedStyle(e).position === 'sticky' && e.getClientRects().length) { var r = R(e); if (r.height > 1) k = k.concat([[r.top, r.bottom]]); } });   // přilepený krokovník (Jak sázet) je obsah
-    var iv = k.filter(function (x) { return x[1] > od && x[0] < H; }).sort(function (a, b) { return a[0] - b[0]; }), kon = od, mx = 0;
-    iv.forEach(function (x) { if (x[0] - kon > mx) mx = x[0] - kon; if (x[1] > kon) kon = x[1]; }); return mx; }
-  function skore(H, cela) {
-    var k = kusy(H, cela), rez = 0, max = -1e9, dal = false; CIL = 1e9;
-    for (var i = 0; i < k.length; i++) { var t = k[i][0], b = k[i][1]; if (t < H - 1 && b > H + 1) { rez++; if (t < CIL) CIL = t; } else if (b <= H + 1) { if (b > max) max = b; } if (t >= H - 1) dal = true; }
-    var konec = document.scrollingElement.scrollHeight <= H + 1, dira = (dal && !konec) ? Math.max(0, H - max - MAXD - 0.5) : 0, osam = 0;
-    if (dal && !konec) nadpisy().forEach(function (h) { var r = R(h); if (r.top >= H - 4 || r.bottom <= 0 || r.top < H - 200) return;   // nadpis (i jen jeho text) na první obrazovce
-      // nadpis sekce musí mít pod sebou aspoň jeden celý řádek obsahu (ne jen čáru)
-      var pod = k.some(function (x) { return x[0] >= r.bottom - 0.5 && x[1] - x[0] >= 8 && x[1] <= H + 1; }); if (!pod) { osam++; if (r.top < CIL) CIL = r.top; } });
-    if (cela) MEZ = mezera(k, H);
-    return rez * 1000 + osam * 500 + dira;
-  }
-  function kotva(m, H) { return [].reduce.call(m.querySelectorAll('.karta.hk, .karta.hero, .karta.tip, .v10-td, .zk-uv-dk'), function (a, e) { var r = R(e); return r.height && r.top < H / 1.4 ? Math.max(a, r.bottom) : a; }, -1); }
-  function hlavni(m) { var k = m.querySelector('.karta.hk, .karta.hero, .karta.tip, .karta.plan-h');   // stránka bez hlavní karty (podmínky) = jen ploché bloky
-    if (!k || R(k).top >= innerHeight * 0.6) return null;   // plocha-v3.1: 0,6 (dřív 1/2 – Výsledky nepřihlášený 360×664 měl kartu grafu plochou, na 390 v krabici)
-    if (k.matches('.plan-h') && k.querySelector(':scope > .akce')) k = k.querySelector(':scope > .akce');   // Ceník: krabice jen do tlačítka (v8.css plocha-v3.0)
-    return k; }   // hlavní karta = první karta v horní polovině první obrazovky
-  // 1) dlouhé karty pod hlavní kartou ploše
-  function ploche(m, hk) {
-    [].forEach.call(m.querySelectorAll('.karta'), function (c) {
-      if (c === hk || c.contains(hk) || (hk && hk.contains(c)) || !c.getClientRects().length) return;
-      if (c.parentElement.closest('.karta')) return;
-      if (R(c).height > 150) trida(c, 'p3-pl');
-    });
-  }
-  // řádky seznamů: skupiny aspoň 3 stejně vysokých prvků pod sebou (i řady mřížky) mezi hlavní kartou a okrajem
-  function skupiny(m, od, H, hk) {
-    var out = [];
-    [].forEach.call(document.querySelectorAll('main *, body > footer *'), function (e) {
-      if (e.children.length < (e.matches('.karta') ? 1 : 2) || e.tagName === 'TR' || (hk && hk.contains(e)) || e.closest('svg,.jz-karta,.seg,.seg8,form') || e.matches('.seg,.seg8,ul.pp-dal,.jz-chips')) return;
-      var r = R(e); if (r.bottom < od || r.top > H) return;
-      var ch = [].filter.call(e.children, function (x) { return x.getClientRects().length && !/^(SCRIPT|STYLE|TEMPLATE|BR)$/.test(x.tagName) && R(x).height > 0; });
-      if (ch.length < (e.matches('.karta') ? 1 : 3)) return;   // karta s jediným řádkem (např. jediný zápas) je taky seznam
-      var ok = true, v = 0, prev = -1e9, pt = -1e9;
-      for (var i = 0; i < ch.length && ok; i++) { var b = R(ch[i]); if (b.height < 24 || b.height > 160) ok = false; else if (b.top < prev - 1 && Math.abs(b.top - pt) > 1) ok = false; if (b.top >= prev - 1) pt = b.top; prev = Math.max(b.top >= prev - 1 ? b.bottom : prev, b.bottom); if (b.top < H && b.bottom > od) v++; }
-      if (!ok || v < 1) return;
-      if (out.some(function (g) { return g.el.contains(e) || e.contains(g.el); })) return;
-      out.push({ el: e, rad: ch });
-    });
-    return out;
-  }
-  // mezery mezi bloky pod hlavní kartou (nad prvkem, který leží pod předchozím sourozencem): nejvýš ±8 px, nikdy pod 8 px
-  function mezery(m, od, H, gs, hk) {
-    var out = [];
-    [].forEach.call(document.querySelectorAll('main *, body > footer, body > footer *'), function (e) {
-      if (!e.getClientRects().length || (hk && hk.contains(e) && e !== hk) || e.closest('svg,[data-p2-bez-dopln] .karta,.seg,.seg8,form,button,a,summary,label')) return;
-      if (gs.some(function (g) { return g.rad.indexOf(e) > -1; })) return;
-      var p = e.previousElementSibling; while (p && (!p.getClientRects().length || /^(SCRIPT|STYLE|TEMPLATE)$/.test(p.tagName))) p = p.previousElementSibling;
-      if (p && p.matches('.sek-h, h2, h3, h4') && !JEN_MEZERY.test(location.pathname)) return;   // Jak to funguje má vlastní stupně (mezera pod nadpisem tam patří k jtf)   // plocha-v3.1: mezera pod nadpisem sekce se nemění (Mapy střel: 17–21 px místo 12)
-      var r = R(e), pc = getComputedStyle(e.parentElement), rp;
-      if (!p) {   // první dítě: mezera od horního okraje rodiče (jen když se okraj neslučuje – rodič má čáru, vnitřní okraj, nebo je flex/grid)
-        if (!(parseFloat(pc.borderTopWidth) > 0 || parseFloat(pc.paddingTop) > 0 || /flex|grid/.test(pc.display)) || e.parentElement === m || e.parentElement === document.body) return;
-        var rr = R(e.parentElement); rp = { bottom: rr.top + (parseFloat(pc.borderTopWidth) || 0) };
-      } else rp = R(p);
-      if (r.top <= od || r.top >= H || r.top < rp.bottom - 0.5) return; if (/flex|grid/.test(pc.display) && !/column/.test(pc.flexDirection) && /flex/.test(pc.display)) return;
-      if (getComputedStyle(e).display === 'inline') return;
-      var mez = r.top - rp.bottom; if (mez < 8) return;
-      var fl = /flex|grid/.test(pc.display);   // v bloku se okraje slučují: mezera = max(spodní předchozího, horní) → nastavit celou mezeru nahoru a předchozímu spodní 0
-      out.push([e, parseFloat(getComputedStyle(e).marginTop) || 0, mez, (fl || !p) ? null : p]);
-    });
-    return out;
-  }
-  function padd(el, d, o) {   // d px navíc do řádku: polovina nahoru, polovina dolů (text zůstane uprostřed), výška řádku pevně o d víc
-    var a = Math.round(d / 2), b = d - a;
-    if (d < 0) { a = Math.max(a, -o.pt); b = Math.max(b, -o.pb); if (o.tap) { var nej = Math.min(0, 44 - o.h); if (a + b < nej) { a = Math.ceil(nej / 2); b = nej - a; } } }   // nikdy pod 0 px okraje ani pod 44 px u klikacího řádku
-    var h = o.h + a + b; if (!a && !b) return;
-    var cil = el.tagName === 'TR' ? [].slice.call(el.cells) : [el];
-    cil.forEach(function (x) { var c = x._p3 || (x._p3 = { t: parseFloat(getComputedStyle(x).paddingTop) || 0, b: parseFloat(getComputedStyle(x).paddingBottom) || 0 }); nastav(x, 'box-sizing', 'border-box'); nastav(x, 'padding-top', (c.t + a) + 'px'); nastav(x, 'padding-bottom', (c.b + b) + 'px'); });
-    if (el.tagName !== 'TR') { nastav(el, 'height', h + 'px'); nastav(el, 'min-height', '0px'); }
-  }
-  function uprav() {
-    if (window.BANGER_P3_VYP) return;   // jen pro ladění
-    if (!document.documentElement.classList.contains('v9') || innerWidth >= 720 || scrollY > 0 || (SCHV.test(location.pathname) && window.BANGER_P3_SCHV === 0)) return;
-    LEHCE = SCHV.test(location.pathname);
-    var m = document.querySelector('main'); if (!m) return;
-    zpet(); var H = innerHeight, hk = hlavni(m);
-    var JM = JEN_MEZERY.test(location.pathname);
-    if (!JM && !LEHCE) ploche(m, hk);
-    var s0 = skore(H); window.BANGER_P3 = { H: H, skore: s0 }; if (s0 === 0) return;
-    var od = hk ? R(hk).bottom : R(m).top, kot0 = LEHCE ? kotva(m, H) : -1, gs = JM ? [] : LEHCE ? (kot0 > 0 ? skupiny(m, kot0, H, hk) : []) : skupiny(m, od, H, hk), h1 = m.querySelector('h1'), h1b = h1 && h1.getClientRects().length && !skryty(h1) ? R(h1).bottom : R(m).top + 1, mzV = mezery(m, h1b, H, gs, hk), mz = mzV;
-    if (LEHCE) {   // kotva = spodek nejnižší hlavní karty (zápas: karta zápasu i Tip dne), nad ní se nic nemění
-      var kot = kot0;
-      mzV = kot > 0 ? mzV.filter(function (x) { return R(x[0]).top > kot + 1; }) : []; mz = mzV; }   // Tip dne a vše nad ním se nehne (pred_po)
-    if (JM) { mzV = mzV.filter(function (x) { return x[0].parentElement === m || x[0].parentElement.parentElement === m && x[0].matches('.sek-h + *'); }); mz = mzV; hk = null; }   // mezery i nad hlavní kartou (pod nadpisem stránky)
-    var rows = []; gs.forEach(function (g) { g.rad.forEach(function (x) { var c = getComputedStyle(x.tagName === 'TR' && x.cells[0] ? x.cells[0] : x); rows.push([x, { pt: parseFloat(c.paddingTop) || 0, pb: parseFloat(c.paddingBottom) || 0, h: R(x).height, tap: x.matches('a,button') || !!x.querySelector('a,button') }]); }); });
-    function rady(a) { var o = {}; a.forEach(function (x) { o[Math.round(R(x[0]).top)] = 1; }); return Object.keys(o).length; }   // řádky vedle sebe = jedna řada
-    var rowsV = rows.filter(function (x) { return R(x[0]).top < H; }), nadV = rady(rowsV), rowsA, nadA;
-    var gf = LEHCE ? null : [].filter.call(m.querySelectorAll('svg.spark[preserveAspectRatio=none]'), function (x) { var r = R(x); return r.height >= 64 && r.top < H && r.bottom > 0; })[0]; gf = gf ? [gf, R(gf).height] : null;
-    var cil0 = CIL; nadpisy().forEach(function (h) { var r = R(h); if (r.bottom <= cil0 + 1 && r.bottom > cil0 - 48) cil0 = Math.min(cil0, r.top); });   // nadpis těsně nad useknutým blokem jde s ním
-    var mzA = mz.filter(function (x) { return R(x[0]).top < cil0 - 1; });
-    rowsA = rowsV.filter(function (x) { return R(x[0]).bottom <= cil0 + 0.5; }); nadA = rady(rowsA);   // posun dolů: mezera nad useknutým/osamělým blokem se nezvětší (jinak by nad ním vznikla díra)
-    var tit = !JM && m.querySelector(':scope > .tit'), titP = tit ? parseFloat(getComputedStyle(tit).paddingTop) || 0 : 0;   // nadpis stránky: při posunu dolů až +16 px nad ním (velký nadpis jako v aplikacích)
-    var hkP = !LEHCE && hk && hk.matches('.karta') && !hk.matches('.plan-h') ? [parseFloat(getComputedStyle(hk).paddingTop) || 0, parseFloat(getComputedStyle(hk).paddingBottom) || 0] : null;
-    skore(H, true); var mez0 = Math.max(56, MEZ);   // díra uvnitř > 56 px (návrhová mezera 24 + stupně) nesmí vzniknout posunem
-    var base = upr.length, best = { s: s0, t: 0 };
-    // posun T px: nejdřív řádky (stejně každý, max +8/−6), zbytek mezery (stejně každá, max ±8)
-    function zkus(T, br) {   // br = řádky beze změny (jen mezery a hlavní karta) – plocha-v3.1: druhá možnost, když posun řádků přivede další useknutý řádek
-      while (upr.length > base) { var u = upr.pop(); u[0].style.setProperty(u[1], u[2], u[3]); }
-      var zb = T, gr = 0;
-      if (gf) { gr = Math.max(-32, Math.min(32, zb)); zb -= gr; nastav(gf[0], 'height', (gf[1] + gr) + 'px'); }   // graf v hlavní kartě: výška ±32 px (čáry se neškálují)
-      var rw = T > 0 ? rowsA : rowsV, nad = T > 0 ? nadA : nadV;
-      var d = nad && !br ? Math.max(-6, Math.min(8, Math.trunc(zb / nad))) : 0; zb -= d * nad;
-      var mz = T > 0 ? mzA : mzV, hz = 0;
-      // mezery: každá nejvýš +10, dolů nejvýš −12 a nikdy pod 8 px; co se nevejde → nadpis stránky (+16 / až na 8 px) → hlavní karta (+24)
-      var cap = mz.map(function (x) { return zb > 0 ? 10 : -Math.max(0, Math.min(12, x[2] - 8)); });
-      var sum = cap.reduce(function (a, b) { return a + b; }, 0), podil = sum ? Math.max(-1, Math.min(1, zb / sum)) : 0;
-      var dz = cap.map(function (c) { return c * podil; }), rz = 0; dz = dz.map(function (v) { var n = Math.round(v + rz) ; rz += v - n; return n; });
-      zb -= dz.reduce(function (a, b) { return a + b; }, 0);
-      var tz = 0;   // plocha-v3.1: nadpis stránky (H1) se už neposouvá – poloha H1 je na všech podstránkách v obou stavech stejná (kritik kolo 3)
-      if (zb > 0 && hkP) { hz = Math.min(24, zb); zb -= hz; }
-      if (zb < 0 && hkP && hkP[0] >= 16 && hkP[1] >= 16) { hz = Math.max(-8, zb); zb -= hz; }   // hlavní karta o kousek těsnější (vnitřní okraj min. 12 px)
-      if (Math.abs(zb) > 0.5) return 1e9;
-      if (tz) nastav(tit, 'padding-top', (titP + tz) + 'px');
-      if (hz) { nastav(hk, 'padding-top', (hkP[0] + Math.floor(hz / 2)) + 'px'); nastav(hk, 'padding-bottom', (hkP[1] + Math.ceil(hz / 2)) + 'px'); }
-      rw.forEach(function (x) { padd(x[0], d, x[1]); });
-      // plocha-v3.1: horní okraj prvního potomka se slučuje s okrajem rodiče (play-off: Východ/Západ mt 24 uvnitř bloku) – jinak zmenšení mezery nic neudělá
-      function mt(e, v) { nastav(e, 'margin-top', v); for (var x = e; x; ) { var cs = getComputedStyle(x); if (!/^(block|list-item)$/.test(cs.display) || parseFloat(cs.paddingTop) > 0 || parseFloat(cs.borderTopWidth) > 0) break; var f = x.firstElementChild; while (f && (!f.getClientRects().length || /^(SCRIPT|STYLE|TEMPLATE)$/.test(f.tagName))) f = f.nextElementSibling; if (!f || !(parseFloat(getComputedStyle(f).marginTop) > 0)) break; nastav(f, 'margin-top', '0px'); x = f; } }
-      for (var q = 0; q < mz.length; q++) { var c = dz[q]; if (!c) continue; if (mz[q][3]) { nastav(mz[q][3], 'margin-bottom', '0px'); mt(mz[q][0], (mz[q][2] + c) + 'px'); } else nastav(mz[q][0], 'margin-top', (mz[q][1] + c) + 'px'); }
-      var sc = skore(H, true); return MEZ > mez0 + 0.5 ? sc + 1200 + MEZ : sc;   // roztažená mezera je horší než useknutý řádek (Lukáš: mezery nesmí vypadat roztažené)
-    }
-    for (var i = 1; i <= 80; i++) { var hot = false; [[i, 0], [-i, 0], [i, 1], [-i, 1]].forEach(function (v) { if (hot) return; var T = v[0], s = zkus(T, v[1]); if (window.BANGER_P3_LADIT) (window.BANGER_P3_LOG = window.BANGER_P3_LOG || []).push(T + (v[1] ? 'm' : '') + ':' + Math.round(s)); if (s < best.s) { best = { s: s, t: T, br: v[1] }; if (!s) hot = true; } }); if (hot) break; }
-    if (LEHCE && best.s > 0) best = { s: s0, t: 0 };   // schválený úvod/zápas: bez úplného řešení se schválené rozložení nemění (žádné roztažené mezery)
-    if (window.BANGER_P3_T != null) best = { s: -1, t: window.BANGER_P3_T, br: window.BANGER_P3_BR };   // jen pro ladění
-    zkus(best.t, best.br);
-    if (window.BANGER_P3_LADIT) window.BANGER_P3_MZ = mzV.map(function (x) { return (x[0].className || x[0].tagName) + ':' + Math.round(x[2]); }).concat(['hk:' + (hkP || []).join('/')]);
-    window.BANGER_P3 = { H: H, skore: best.s, t: best.t, radky: nadV, mezery: mz.length, skupiny: gs.map(function (g) { return (g.el.className || g.el.tagName) + '×' + g.rad.length; }) };
-  }
-  var t0 = 0;
-  function spust() { uprav(); setTimeout(uprav, 400); setTimeout(uprav, 1100); }
-  if (document.readyState === 'complete') spust(); else addEventListener('load', spust);
-  addEventListener('banger:ja', function () { setTimeout(uprav, 60); });
-  // obsah, který se dopíše až po načtení (účet, živé skóre, placené sady): první 6 s po změně v main znovu dorovnat
-  // plocha-v3.1: bez časového limitu (kritik kolo 3: pozdě dopsaný stav účtu / živé skóre po 6 s nechaly useknutý řádek); pozoruje se jen
-  // obsah (childList, text), ne styly – vlastní úpravy (style, class) přepočet znovu nespustí. Taky po načtení písem a obrázků.
-  var t1 = 0, mo = window.MutationObserver && new MutationObserver(function () { clearTimeout(t1); t1 = setTimeout(function () { if (!scrollY) uprav(); }, 150); });
-  document.addEventListener('DOMContentLoaded', function () { var m = document.querySelector('main'); if (mo && m) mo.observe(m, { childList: true, subtree: true, characterData: true });
-    if (m) m.addEventListener('load', function () { clearTimeout(t1); t1 = setTimeout(function () { if (!scrollY) uprav(); }, 150); }, true); });
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { setTimeout(function () { if (!scrollY) uprav(); }, 30); });
-  var rw = innerWidth, rh = innerHeight;   // plocha-v3.1: při změně velikosti hned vrátit úpravy staré velikosti (jinak do přepočtu visí nesprávné stupně – Jak to funguje 412×684)
-  addEventListener('resize', function () { if ((innerWidth !== rw || innerHeight !== rh) && !scrollY) { rw = innerWidth; rh = innerHeight; zpet(); } clearTimeout(t0); t0 = setTimeout(function () { if (!scrollY) uprav(); }, 120); });
-})();
