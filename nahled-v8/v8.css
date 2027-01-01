@@ -3561,12 +3561,11 @@ html.v9 body main.ns #stTab.st-zam th.st-h span{display:inline-flex;align-items:
 html.v9 body main.ns #stTab.st-zam th.st-h,html.v9 body main.ns #stTab.st-zam td.st-bd{text-align:right}
 html.v9 body main.ns #stTab.st-zam td.st-zc{text-align:right}
 html.v9 body main.ns #stTab .st-pruh{display:inline-block;height:8px;max-width:64px;border-radius:4px;background:rgba(255,255,255,.08);vertical-align:middle}
-html.v9 body main.ns #stTab.st-zam .st-tab3 tr > :last-child{width:100px;padding-right:8px}
-html.v9 body main.ns #stTab.st-zam .st-tab3 th.st-bd,html.v9 body main.ns #stTab.st-zam .st-tab3 td.st-bd{width:40px;padding:0 0 0 4px}
+html.v9 body main.ns #stTab.st-zam .st-tab3 tr > :last-child{width:112px;padding-right:16px}
+html.v9 body main.ns #stTab.st-zam .st-tab3 th.st-bd,html.v9 body main.ns #stTab.st-zam .st-tab3 td.st-bd{width:56px;padding:0 12px 0 0}
 html.v9 body main.ns #stTab.st-zam .st-tab3 .st-t{padding-right:4px}
 html.v9 body main.ns #stTab.st-zam .st-tab3 thead th{white-space:nowrap}
 
-html.v9 body main.ns #stTab .st-dz{display:inline-flex;align-items:center;gap:4px}
 /* /obsah-v1.0 Statistiky */
 /* obsah-v1.0 (kritik – agent OB): posuvné záložky Statistik a Střelců na mobilu až k okraji obrazovky (jako FotMob) s jemným zeslabením vpravo */
 @media (max-width:719px){
