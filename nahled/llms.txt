@@ -15,7 +15,7 @@
 - **Model vidí sestavu:** pozná, kdo za tým skutečně nastoupí, a když chybí opora, tip upraví.
 - **AI asistent nad vlastními daty NHL v češtině** (připravujeme) – bude odpovídat jen z dat BANGERu.
 - **Tipy na počet gólů** (víc/méně než 5,5) s veřejně vyhodnocenými výsledky u odehraných zápasů.
-- **Čeští hráči v NHL:** kdo dnes nastoupí, kdo chytá, čísla za sezónu a posledních 5 zápasů (data NHL).
+- **Čeští hráči v NHL:** kdo dnes nastoupí, kdo chytá, čísla za sezónu a posledních 5 zápasů (veřejné statistiky).
 - **Upozornění e-mailem**, jakmile jsou u zápasu potvrzení oba brankáři.
 
 ## Jak model funguje (metodika AxisLab Systems, CORE 4.3 SE v2.5)

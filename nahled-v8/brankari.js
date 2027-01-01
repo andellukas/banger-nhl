@@ -52,7 +52,7 @@
     t.appendChild(el('b', '', 'Šedé číslo u jména brankáře'));
     t.appendChild(el('small', '', 'Naše pořadí ze 140 brankářů za sezónu'));
     su.appendChild(t); su.appendChild(el('span', 'chev')); d.appendChild(su);
-    d.appendChild(el('p', '', 'Počítáme ho z kvality střel, které brankář dostal: kolik gólů chytil navíc oproti průměrnému brankáři. Proto se může lišit od oficiální úspěšnosti zákroků NHL.'));
+    d.appendChild(el('p', '', 'Počítáme ho z kvality střel, které brankář dostal: kolik gólů chytil navíc oproti průměrnému brankáři. Proto se může lišit od běžné úspěšnosti zákroků.'));
     d.appendChild(el('p', '', n ? 'U nepotvrzeného brankáře vidíš i dvojku: jakou šanci na výhru by tým měl s ní. Seznam brankářů je dnešní, pořadí sezónní.' : 'Dnes jsou všichni brankáři potvrzení, šance už počítá s nimi.'));
     k.appendChild(d);   // nove-stranky-v1.1 (kritik): v kartě jen rozbalení (+), odkaz na úspěšnost zákroků je v Co dál
   }

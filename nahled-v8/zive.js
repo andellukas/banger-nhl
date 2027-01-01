@@ -1,6 +1,6 @@
 /* zive-v2.0 (Lukáš 31. 12. 2026 23:05: „Washington už dohrál, a přitom se furt zobrazuje, že nedohrál“):
    živá vrstva webu i aplikace. Jen když je dnes nějaký zápas kolem svého času (10 min před začátkem až 5 h po něm)
-   každých 30 s (a hned po návratu na kartu) načte /api/zive.php (server, NHL / ESPN / mezipaměť),
+   každých 30 s (a hned po návratu na kartu) načte /api/zive.php (server, zdroje dat / mezipaměť),
    když server neodpoví, zive.json (ukládá workflow BANGER live). Přepíše jen text uvnitř existujících prvků –
    rozložení stránky se neposune (výška řádků, tabule i hlavičky tipu zůstává stejná):
    - řádek zápasu (data-gid): živé skóre + „2. tř. · 12:34“, po konci skóre + „Konec / Po prodl. / Po nájezdech“,

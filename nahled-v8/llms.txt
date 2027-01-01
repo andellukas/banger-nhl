@@ -15,7 +15,7 @@
 - **Model vidí sestavu:** pozná, kdo za tým skutečně nastoupí, a když chybí opora, tip upraví.
 - **Předplatné 249 Kč** (první 3 dny zdarma) – Vsadit, nebo nechat být?: doporučení ke každému zápasu, ne jen Tip dne. I s kurzem; Víš, proč zrovna tenhle tip: střelci, góly, brankáři a šance – ke každému tipu důvod; Tip ti přijde do mobilu: jakmile víme brankáře. Klub s analytikem Petrem v Telegramu; Střelci dne: kdo nejspíš dá gól a od jakého kurzu se to vyplatí; Statistiky týmů: útok, obrana a brankáři všech 32 týmů; Jak sázet: kolik vsadit na každý tip podle tvého rozpočtu; Když chytá dvojka: o kolik se změní šance, když místo jedničky chytá druhý brankář; Únava týmů: zápas druhý den po sobě, dlouhá cesta, odpočatý soupeř; Šance na play-off: šance každého týmu na play-off ze simulací zbytku sezóny; Mapa střel: odkud se v zápase střílelo a z jak velkých šancí.
 - **Tipy na počet gólů** (víc/méně než 5,5) s veřejně vyhodnocenými výsledky u odehraných zápasů.
-- **Čeští hráči v NHL:** kdo dnes nastoupí, kdo chytá, čísla za sezónu a posledních 5 zápasů (data NHL).
+- **Čeští hráči v NHL:** kdo dnes nastoupí, kdo chytá, čísla za sezónu a posledních 5 zápasů (veřejné statistiky).
 - **Upozornění e-mailem**, jakmile jsou u zápasu potvrzení oba brankáři.
 
 ## Jak model funguje (metodika AxisLab Systems, CORE 4.3 SE v2.5)
