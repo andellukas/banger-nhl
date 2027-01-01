@@ -1,6 +1,6 @@
 {
  "model": "CORE 4.3 SE v2.5",
- "vytvoreno": "2027-01-01T01:53:53Z",
+ "vytvoreno": "2027-01-01T02:05:32Z",
  "den": "2026-12-31",
  "tipDne": 2026020648,
  "tipyZamcene": false,
@@ -564,8 +564,8 @@
    "awayName": "New York Rangers",
    "slug": "2026-12-31-ny-rangers-dallas",
    "hasGoals": true,
-   "cas": "v noci 3:00",
-   "kdy": "dnes v noci 3:00",
+   "cas": "Hraje se",
+   "kdy": "dnes 3:00",
    "fav": "DAL",
    "favShort": "Dallas",
    "favP": 0.5474,
@@ -615,9 +615,9 @@
    },
    "gkAlt": {},
    "gkNepotvrzen": [],
-   "verdikt": null,
-   "rozborZamceny": true,
-   "tipDrive": null
+   "verdikt": "Na vítěze nesázím – kurzy sedí na naše šance.",
+   "rozborZamceny": false,
+   "tipDrive": "NYR"
   },
   {
    "gameId": 2026020650,

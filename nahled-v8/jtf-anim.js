@@ -1,4 +1,4 @@
-/* jtf-anim-v1.0 (Lukáš 1. 1. 2027 2:10: „Podrobně, část po části je na mobilu při scrollování dlouhé a monotónní – chci drahou, prémiovou, chytrou animaci“).
+/* jtf-anim-v1.1 (koordinátor 1. 1.: přilepený nadpis s plným pozadím a linkou, vytlačení místo prolínání). jtf-anim-v1.0 (Lukáš 1. 1. 2027 2:10: „Podrobně, část po části je na mobilu při scrollování dlouhé a monotónní – chci drahou, prémiovou, chytrou animaci“).
    Stránka Jak to funguje, sekce Podrobně (8 částí ve 3 skupinách) a další karty pod ní:
    1) osa vlevo v každé skupině vede přes tečky částí a při posunu se plní zelenou až k části, kterou právě čteš (i v otevřené části – čtecí ukazatel);
       projeté tečky zezelenají, aktuální má tenký kroužek;
@@ -65,18 +65,26 @@
       });
     });
     if (nova !== akt) { if (akt) akt.classList.remove('ja-akt'); if (nova) nova.classList.add('ja-akt'); akt = nova; }
-    /* přilepený nadpis skupiny: počítadlo ukazuje jen ten nejspodnější přilepený */
-    var nahore = null;
-    var pryc = [];
-    nadp.forEach(function (n, i) {
-      var r = n.getBoundingClientRect(), k = karty[i];
-      if (Math.abs(r.top - hl) < 1) { if (k && k.getBoundingClientRect().bottom < r.bottom + 40) pryc.push(n); else nahore = n; }
+    /* přilepený nadpis skupiny (jtf-anim-v1.1): plné pozadí + linka; na konci skupiny ho její karta vytlačí nahoru pod lištu
+       (jako v seznamech iPhonu) – nic neprolíná, nadpis předchozí skupiny nikdy nepřekryje další. Nejdřív všechno změřit, pak zapsat. */
+    var mer = nadp.map(function (n, i) {
+      var r = n.getBoundingClientRect(), s0 = n._jaS || 0, k = karty[i];
+      var top = r.top - s0, dno = r.bottom - s0, lep = Math.abs(top - hl) < 1;
+      var sh = lep && k ? Math.min(0, k.getBoundingClientRect().bottom - (dno + 9)) : 0;
+      return { n: n, i: i, lep: lep, sh: Math.round(sh * 10) / 10 };
     });
-    nadp.forEach(function (n) {
-      var st = n === nahore, pr = pryc.indexOf(n) >= 0;
-      if (pr !== n.classList.contains('ja-pryc')) n.classList.toggle('ja-pryc', pr);
-      if (st) { var t = 'Část ' + Math.max(1, cislo) + ' z ' + celkem; if (n.getAttribute('data-ja') !== t) n.setAttribute('data-ja', t); }
+    var nahore = null;
+    mer.forEach(function (m) { if (m.lep && m.sh > -(m.n.offsetHeight + 9)) nahore = m; });
+    mer.forEach(function (m) {
+      var n = m.n, st = !!nahore && m.n === nahore.n;
+      if ((n._jaS || 0) !== m.sh) { n.style.transform = m.sh ? 'translateY(' + m.sh + 'px)' : ''; n._jaS = m.sh; }
+      if (st) {
+        var g = geo[m.i], od = g ? g.body[0].i + 1 : 1, po = g ? g.body[g.body.length - 1].i + 1 : celkem;
+        var t = 'Část ' + Math.min(po, Math.max(od, cislo)) + ' z ' + celkem;   /* číslo vždy z části této skupiny */
+        if (n.getAttribute('data-ja') !== t) n.setAttribute('data-ja', t);
+      }
       if (st !== n.classList.contains('ja-st')) n.classList.toggle('ja-st', st);
+      var lp = m.lep; if (lp !== n.classList.contains('ja-lep')) n.classList.toggle('ja-lep', lp);
     });
   }
   function naPosun() { if (!cekam) { cekam = true; requestAnimationFrame(kresli); } }
@@ -90,7 +98,7 @@
 
   /* vyjetí karet: jen jednou, jen to, co při načtení ještě nebylo vidět (první obrazovka se nehýbe) */
   if (klid) return;
-  var cile = [].slice.call(document.querySelectorAll('.jtf-met > p.jtf-sk, .jtf-met > .karta, .jtf-vy > .karta, .jtf-out > .karta, .jtf-faq > .karta'));
+  var cile = [].slice.call(document.querySelectorAll('.jtf-met > .karta, .jtf-vy > .karta, .jtf-out > .karta, .jtf-faq > .karta'));
   var dole = cile.filter(function (e) { return e.getBoundingClientRect().top >= innerHeight; });
   var io = new IntersectionObserver(function (zz) {
     zz.forEach(function (z) {
