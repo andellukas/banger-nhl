@@ -1,6 +1,6 @@
 {
  "verze": "stin-tipdne-v1.0",
- "aktualizace": "2026-12-31T22:07:11Z",
+ "aktualizace": "2027-01-01T00:52:19Z",
  "start": "2026-12-31",
  "pravidla": {
   "R2": "nejvyšší šance modelu dne ≥ 64 %, tipovaný tým nehraje 2. den po sobě",
@@ -349,8 +349,8 @@
    },
    "T0": {
     "zaver": "WSH (CBJ-WSH) 56 %, kurz 1.893, Betano 1.9, brankář confirmed, trefa",
-    "brankar": "CGY (CGY-WPG) 51 %, kurz 2.14, Betano 2.1, brankář confirmed",
-    "rano": "CGY (CGY-WPG) 52 %, kurz 2.14, Betano 2.1, brankář projected"
+    "brankar": "CGY (CGY-WPG) 51 %, kurz 2.2, Betano 2.1, brankář confirmed",
+    "rano": "CGY (CGY-WPG) 52 %, kurz 2.2, Betano 2.1, brankář projected"
    }
   }
  }
