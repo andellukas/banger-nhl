@@ -615,6 +615,7 @@
       if (!e.getClientRects().length || (hk && hk.contains(e) && e !== hk) || e.closest('svg,[data-p2-bez-dopln] .karta,.seg,.seg8,form,button,a,summary,label')) return;
       if (gs.some(function (g) { return g.rad.indexOf(e) > -1; })) return;
       var p = e.previousElementSibling; while (p && (!p.getClientRects().length || /^(SCRIPT|STYLE|TEMPLATE)$/.test(p.tagName))) p = p.previousElementSibling;
+      if (p && p.matches('.sek-h, h2, h3, h4')) return;   // plocha-v3.1: mezera pod nadpisem sekce se nemění (Mapy střel: 17–21 px místo 12)
       var r = R(e), pc = getComputedStyle(e.parentElement), rp;
       if (!p) {   // první dítě: mezera od horního okraje rodiče (jen když se okraj neslučuje – rodič má čáru, vnitřní okraj, nebo je flex/grid)
         if (!(parseFloat(pc.borderTopWidth) > 0 || parseFloat(pc.paddingTop) > 0 || /flex|grid/.test(pc.display)) || e.parentElement === m || e.parentElement === document.body) return;

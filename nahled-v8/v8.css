@@ -3574,3 +3574,6 @@ html.v9 body main.ns a.vr.ms-v .chev{justify-self:end;opacity:.6}
 /* ===== /obsah-v1.1 ===== */
 /* obsah-v1.1: obal dvou karet Kdo za tím stojí (bez vlastního vzhledu) – plocha2 tak obě nechá jako karty */
 html.v9 body main .karta.kz-w{background:none!important;box-shadow:none!important;border:0!important;padding:0!important;border-radius:0!important}
+
+/* plocha-v3.1 (FO2): Jak sázet – zkoušející nemá drobeček „‹ Jak to funguje“ (skrytý výš), nadpis pak má stejný horní okraj jako ostatní hlavní záložky (H1 121 px, dřív 101 – pravidlo .zpet-s + .tit) */
+html.ja-prem body main:has(#brBank) > nav.zpet.zpet-s ~ .tit{padding-top:20px!important}
