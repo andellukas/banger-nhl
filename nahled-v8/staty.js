@@ -120,7 +120,7 @@
       var va = ta[c.k], vh = th[c.k], la = c.up ? va > vh : va < vh, lh = c.up ? vh > va : vh < va;
       var r = el('div', 'st-z-r');   // 5 sloupců: hodnota | pořadí | ukazatel | pořadí | hodnota
       r.appendChild(el('span', 'st-z-v num' + (la ? ' lep' : ''), c.f(va))); r.appendChild(el('small', 'st-z-p num', rk[A][c.k] + '.'));
-      r.appendChild(el('span', 'st-z-m', c.n));
+      var mm = el('span', 'st-z-m', c.n.replace(' ↓', '')); if (!c.up) mm.appendChild(el('small', 'st-z-pozn', 'méně = lepší')); r.appendChild(mm);   // nove-stranky-v1.7: šipka ↓ vysvětlená
       r.appendChild(el('small', 'st-z-p num', rk[H][c.k] + '.')); r.appendChild(el('span', 'st-z-v num' + (lh ? ' lep' : ''), c.f(vh)));
       k.appendChild(r);
     });
@@ -148,7 +148,7 @@
         if (!d || !d.tymy) { if (tab) { tab.textContent = ''; tab.appendChild(el('p', 'txt', 'Statistiky se právě počítají. Zkus to za chvíli.')); } if (zap) zap.hidden = true; return; }
         var sub = document.getElementById('stSub'); if (sub && tab) sub.textContent = d.zapasu + ' zápasů od ' + datum(d.od);   // premium-v1.0 (kritik): podnadpis jen z dat
         if (tab) { tab.classList.remove('st-zam'); tabulka(tab, d); }
-        if (zap) { zap.classList.remove('st-zam'); srovnani(zap, d); }
+        if (zap) { zap.classList.remove('st-zam'); var zh = zap.querySelector('.st-zh'); if (zh) zh.remove(); srovnani(zap, d); }
       });
     });
   }

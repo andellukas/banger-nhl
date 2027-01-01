@@ -26,6 +26,11 @@
         var row = e.closest('[data-nzrow]'); if (row) row.classList.toggle('nz-odeh', r.stav === 'konec');
       }
     }
+    // nove-stranky-v1.7 (kritik 6. kolo): Češi – „nastoupí“ → „hrají“, jakmile některý zápas večera začal
+    [].forEach.call(document.querySelectorAll('[data-nzpod]'), function (p) {
+      var g = p.getAttribute('data-nzpod').split(' '), zac = g.some(function (x) { return hry[x] && hry[x].stav !== 'pred'; });
+      if (zac && / nastoupí /.test(p.textContent)) txt(p, p.textContent.replace(' nastoupí ', ' ' + (p.getAttribute('data-nzsl') || 'hrají') + ' '));
+    });
   }
   function podleCasu() {   // bez živých dat (stará stránka, výpadek): zápas, který podle času běží, aspoň „živě“ – nikdy starý čas začátku
     var n = Date.now(), els = document.querySelectorAll('[data-nzgid][data-start]');

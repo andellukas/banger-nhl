@@ -3417,3 +3417,25 @@ html.v9 #ucIn .z-prodej.zk-nahore > .sek-h{display:none!important}   /* posledn�
 /* podnadpisy bez osamělého slova na druhém řádku */
 html.v9 body main.ns .tit p{text-wrap:balance!important}
 /* ===== konec nove-stranky-v1.6 ===== */
+/* ===== nove-stranky-v1.7 (kritik 6. kolo) ===== */
+/* skóre v hlavní kartě s čitelnými mezerami „0 : 1“ */
+html.v9 body main.ns .hk .tab-c b.num{word-spacing:.15em}
+/* Češi: řádek vede na zápas – šipka vpravo */
+html.v9 body main.ns a.vr .vr-v.vr-ch{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:center!important;justify-content:flex-end;gap:8px}
+html.v9 body main.ns a.vr .vr-v.vr-ch > .chev{flex:none;position:static;margin:0;transform:rotate(45deg)}
+html.v9 body main.ns a.vr .vr-vv{display:flex;flex-direction:column;align-items:flex-end}
+/* Střelci: zamčený řádek = pořadí + prázdné místo */
+html.v9 body main .sd-zr .sd-j:empty{display:block;min-height:20px}
+/* zápas: Pokročilé statistiky zamčené jako Rozbor (bez rozmazání, jeden zámek v hlavičce) */
+html.v9 body main .st-z.st-zam .st-zk{filter:none!important;opacity:1!important;pointer-events:auto;user-select:auto}
+html.v9 body main .st-z .sek-h .st-zh{display:inline-flex;align-items:center;gap:4px;font-size:13px;color:var(--m)}
+html.v9 body main .st-z .st-cta.rb-cta{margin:0!important;padding:12px 0 8px!important}
+html.v9 body main .st-z .st-cta.rb-cta p{margin:0!important}
+html.v9 body main .st-z-m .st-z-pozn{display:block;font-size:13px!important;line-height:16px;color:var(--m);font-weight:400}
+/* zápas: živý zápas – poznámka na místě Rozboru */
+html.v9 body main .rb-zive .karta{padding:0!important}
+html.v9 body main .rb-zive .rb-zp{margin:0;padding:12px 16px;font-size:16px!important;line-height:22px;color:var(--s)}
+html.v9 body main .rb-zive .odk{border-top:1px solid var(--ln)}
+/* legenda „zelená = lepší“ platí: lepší hodnota opravdu zeleně */
+html.v9 body main .st-z .st-z-v.lep{color:#32d17a!important}
+/* ===== konec nove-stranky-v1.7 ===== */

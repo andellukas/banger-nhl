@@ -27,7 +27,8 @@
   var ZELENA = 35;   // nove-stranky-v1.1 (kritik: zelená jen jako signál): zeleně šance 35 % a víc (dřív 30) – Rozbor i Střelci dne
   var BARVY = null;   // Střelci dne: barvy odznaků týmů (data-barvy na #sdHk) – řádek jako na ostatních stránkách
   function hracR(h, i, zap, seznam) {
-    var b = el('button', 'sd-r' + (pc(h.p) >= ZELENA ? ' top' : ''));   // premium-v1.3 (kritik): zeleně podle pevné hranice, stejné číslo vždy stejně b.type = 'button'; b.setAttribute('aria-expanded', 'false');
+    var b = el('button', 'sd-r' + (pc(h.p) >= ZELENA ? ' top' : ''));   // premium-v1.3 (kritik): zeleně podle pevné hranice, stejné číslo vždy stejně
+    b.type = 'button'; b.setAttribute('aria-expanded', 'false');   // nove-stranky-v1.7: řádek byl omylem v komentáři
     b.appendChild(el('span', 'sd-n num', String(i + 1)));
     if (BARVY) { var oz = el('span', 'v10-odz sd-odz', h.t); oz.style.setProperty('--tc', BARVY[h.t] || '#8a8f98'); b.appendChild(oz); }
     var j = el('span', 'sd-j'); j.appendChild(el('b', '', h.j));
@@ -96,7 +97,7 @@
       var s = el('summary'); var tt = el('span', 'rb-t'); tt.appendChild(el('small', '', c.n)); tt.appendChild(el('span', 'rb-h', String(c.h || '').replace(/\.$/, ''))); s.appendChild(tt);
       var kc = c.kc || (typeof c.c === 'string' ? c.c : null);
       if (kc && c.k === 'brankari' && c.N && /^(pořadí )?\d+\.( a \d+\.)?$/.test(kc)) kc = kc.replace(/^pořadí /, '') + (/^(1\d\d|[47]\d*)$/.test(String(c.N)) ? '\u00a0ze\u00a0' : '\u00a0z\u00a0') + c.N;   // nove-stranky-v1.5 (kritik 4. kolo): „4. a 63. ze 140“ (i starší sady)
-      if (kc && /^(volno|dny volna) /.test(kc)) kc = kc.replace(/^(volno|dny volna) /, '');   // nove-stranky-v1.6: jen „1 : 2“, slovo je v popisku karty
+      if (kc && c.k === 'unava') kc = String(kc).replace(/^(?:volno |dny volna )?(\d+)[\s\u00a0]*:[\s\u00a0]*(\d+)$/, function (m, x, y) { var n = +y; return x + '\u00a0a\u00a0' + y + '\u00a0' + (n === 1 ? 'den' : n >= 2 && n <= 4 ? 'dny' : 'dní') + '\u00a0volna'; });   // nove-stranky-v1.7 (kritik 6. kolo): „1 a 2 dny volna“ (i starší sady)
       s.appendChild(el('b', 'num rb-c' + (c.k === 'strelci' ? ' sx' : ''), kc || ''));
       s.appendChild(el('span', 'rb-plus')); d.appendChild(s);
       var hot = false;
@@ -117,7 +118,7 @@
 
   /* ---------- Střelci dne ---------- */
   function hokejovyDen() { var d = new Date(Date.now() - 10 * 3600e3);   /* den-noci-v1.0: do 10:00 ještě noc (jako server) */ return d.toLocaleDateString('sv-SE', { timeZone: 'Europe/Prague' }); }
-  function cas(iso) { try { var t = new Date(iso).toLocaleTimeString('cs-CZ', { hour: 'numeric', minute: '2-digit', timeZone: 'Europe/Prague' }); return (parseInt(t, 10) < 6 ? 'v noci ' : 've ') + t; } catch (e) { return ''; } }
+  function cas(iso) { try { var t = new Date(iso).toLocaleTimeString('cs-CZ', { hour: 'numeric', minute: '2-digit', timeZone: 'Europe/Prague' }); return (parseInt(t, 10) < 6 ? 'v\u00a0noci\u00a0' : 've\u00a0') + t;   /* nove-stranky-v1.7: nezlomitelné mezery */ } catch (e) { return ''; } }
   function strelciDne(box, d) {
     var zz = (d.zapasy || []).filter(function (z) { return z.hraci && z.hraci.length; });
     var vsichni = [];
@@ -132,11 +133,12 @@
     if (hk && hk.dataset.barvy) { try { BARVY = JSON.parse(hk.dataset.barvy); } catch (e) { } }
     if (hk) {   // nove-stranky-v1.0: nejpravděpodobnější střelec v hlavní kartě nahoře (jako ostatní stránky), ne řádek v seznamu
       var M = {}; try { M = JSON.parse(hk.dataset.mesta || '{}'); } catch (e) { }
+      var D = {}; try { D = JSON.parse(hk.dataset.dat || '{}'); } catch (e) { }   // nove-stranky-v1.7: „proti Philadelphii“ (3. pád z uvahy.py)
       var sp = top.h.t === top.z.home ? top.z.away : top.z.home;
       vycisti(hk);
       var k = el('p', 'tip-k'); k.appendChild(el('span', '', 'Nejvyšší šance na gól · ' + (+p[2]) + '.\u00a0' + (+p[1]) + '.')); hk.appendChild(k);
       hk.appendChild(el('p', 'hk-v num', pc(top.h.p) + '\u00a0%'));
-      hk.appendChild(el('p', 'hk-p', top.h.j + ' · ' + (M[top.h.t] || top.h.t) + ' proti ' + (M[sp] || sp) + ' · ' + cas(top.z.start)));
+      hk.appendChild(el('p', 'hk-p', top.h.j + ' · ' + (M[top.h.t] || top.h.t) + ' proti ' + (D[sp] || M[sp] || sp) + '\u00a0· ' + cas(top.z.start)));
       var r = el('div', 'hk-r'), s0 = el('span', '', 'Sázka na jeho gól se vyplatí od kurzu '); s0.appendChild(el('b', 'num', top.h.od)); r.appendChild(s0); hk.appendChild(r);
     }
     var fl = el('div', 'sd-f'); fl.setAttribute('role', 'group'); fl.setAttribute('aria-label', 'Zápas');
@@ -145,6 +147,7 @@
       b.addEventListener('click', function () { vyber = gid; fl.querySelectorAll('.sd-c').forEach(function (x) { x.setAttribute('aria-pressed', 'false'); }); b.setAttribute('aria-pressed', 'true'); kresli(); }); return b; }
     // nove-stranky-v1.1 (kritik: jeden přepínač): výběr zápasu jako „Seřadit podle“ na Statistikách, celé názvy, nic useknutého
     var M2 = {}; try { M2 = JSON.parse((hk && hk.dataset.mesta) || '{}'); } catch (e) { }
+    var D2 = {}; try { D2 = JSON.parse((hk && hk.dataset.dat) || '{}'); } catch (e) { }
     // nove-stranky-v1.4 (koordinátor: jeden typ přepínače): výběr zápasu jako segment v jednom posuvném řádku (jako záložky FotMob)
     var seg = el('div', 'seg ns-seg ns-posun sd-seg'); seg.setAttribute('role', 'group'); seg.setAttribute('aria-label', 'Zápas');
     function tl(txt, gid) { var b = el('button', '', txt); b.type = 'button'; b.dataset.k = gid == null ? '' : String(gid); b.setAttribute('aria-pressed', gid == null ? 'true' : 'false');
@@ -170,9 +173,9 @@
       var r = vsichni.filter(function (x) { return vyber == null || x.z.gameId === vyber; });
       r = r.filter(function (x) { return stav(x) !== 'konec'; }).concat(r.filter(function (x) { return stav(x) === 'konec'; }));
       r.slice(0, vyber == null ? kolik : 1e3).forEach(function (x, i) {
-        var sp2 = x.h.t === x.z.home ? x.z.away : x.z.home, q = hracR(x.h, i, 'proti ' + (BARVY && M2[sp2] ? M2[sp2] : sp2) + ' · ', sez), sv = stav(x);
-        var sm = q[0].querySelector('.sd-j small'), tc = el('span', 'nz-t', sv === 'konec' ? 'konec' : sv === 'hraje' ? 'živě' : (BARVY ? cas(x.z.start).replace(/^(v noci|ve) /, '') : cas(x.z.start)));
-        tc.dataset.nzgid = x.z.gameId; tc.dataset.start = x.z.start; tc.dataset.nzl = x.h.t === x.z.home ? 'h' : 'a'; if (sm) sm.appendChild(tc);
+        var sp2 = x.h.t === x.z.home ? x.z.away : x.z.home, q = hracR(x.h, i, 'proti\u00a0' + (BARVY && (D2[sp2] || M2[sp2]) ? (D2[sp2] || M2[sp2]) : sp2) + '\u00a0· ', sez), sv = stav(x);
+        var sm = q[0].querySelector('.sd-j small'), tc = el('span', 'nz-t', sv === 'konec' ? 'konec' : sv === 'hraje' ? 'živě' : (BARVY ? cas(x.z.start).replace(/^(v\u00a0noci|ve)\u00a0/, '') : cas(x.z.start)));
+        tc.dataset.nzgid = x.z.gameId; tc.dataset.start = x.z.start; tc.dataset.nzl = 'a';   /* nove-stranky-v1.7: skóre vždy hosté : domácí */ if (sm) sm.appendChild(tc);
         q[0].dataset.nzrow = ''; q[0].dataset.zap = x.z.gameId; if (sv === 'konec') q[0].classList.add('nz-odeh');
         sez.appendChild(q[0]); sez.appendChild(q[1]);   // bez data-gid – řádek nepřepisuje zive.js
       });

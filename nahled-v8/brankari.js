@@ -14,6 +14,8 @@
     var o = telo === undefined ? { credentials: 'same-origin', cache: 'no-store' } : { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(telo) };
     return fetch(API + c, o).then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { j.ok = r.ok && j.ok !== false; return j; }); }).catch(function () { return { ok: false }; });
   }
+  var NB = '\u00a0';
+  function zze(n) { var t = String(n); return (t.length === 3 && t[0] === '1') || /^[47]/.test(t) ? 'ze' : 'z'; }
   function pc(p) { return Math.round(p * 100) + '\u00a0%'; }
   function kratke(j) { var p = String(j || '').split(' '); return p.length > 1 ? p[0].charAt(0) + '. ' + p.slice(1).join(' ') : j; }   // jako seznam: „P. Kochetkov“
   function doplnRadek(a, z, zacal) {
@@ -24,7 +26,8 @@
       var bj = b.querySelector('.bj');
       // nove-stranky-v1.4 (kritik 3. kolo): pořadí „48. z 140“ vpravo místo „odhad“ / „potvrzený“ (potvrzení je v hlavičce zápasu)
       var st = b.lastElementChild;
-      if (g.rk && st && st !== bj && !st.classList.contains('bj')) { st.className = 'bd-rk num'; st.textContent = g.rk + '. z ' + g.N; st.title = 'Naše pořadí ze ' + g.N + ' brankářů (sezóna)'; }
+      if (g.rk && st && st !== bj && !st.classList.contains('bj')) {   // nove-stranky-v1.7 (kritik 6. kolo): „48. ze 140 · odhad“ – pořadí i stav, „ze“ jako v Rozboru
+        var sv = (st.textContent || '').trim(); st.className = 'bd-rk num'; st.textContent = g.rk + '.' + (sv ? NB + '·' + NB + sv : NB + zze(g.N) + NB + g.N);   /* „ze 140“ je v hlavičce sekce, jméno se musí vejít */ st.title = 'Naše pořadí ' + zze(g.N) + ' ' + g.N + ' brankářů (sezóna)'; }
     });
     // čas potvrzení do hlavičky zápasu (v řádku brankáře by se nevešlo jméno): „· potvrzeno 17:30“
     var cas = z.gk.filter(function (g) { return g.pot && g.cas; }).map(function (g) { return g.cas; }).sort().pop();
@@ -64,7 +67,7 @@
       var z = podle[a.dataset.gid]; if (!z) return;
       doplnRadek(a, z, z.start <= ted); if (z.start > ted && z.gk.some(function (g) { return g.alt; })) n++;
       // nove-stranky-v1.5 (kritik 4. kolo): vpravo je pořadí – popisek v hlavičce sekce, stejně dnes i zítra
-      var sh = a.closest('section.sek'), hs = sh && sh.querySelector(':scope > .sek-h > span'); if (hs && a.querySelector('.bd-rk')) hs.textContent = 'pořadí brankáře';
+      var sh = a.closest('section.sek'), hs = sh && sh.querySelector(':scope > .sek-h > span'); if (hs && a.querySelector('.bd-rk')) hs.textContent = 'pořadí ' + zze(z.gk[0] && z.gk[0].N || 140) + ' ' + ((z.gk[0] && z.gk[0].N) || 140) + ' · stav';
     });
     vysvetlivka(box, n);
     try { dispatchEvent(new Event('banger:panel')); } catch (e) { }
