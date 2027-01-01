@@ -2,7 +2,7 @@
  "verze": "stin-tipdne-v1.0",
  "den": "2027-01-01",
  "casTipu": "2027-01-01T15:00:00Z",
- "aktualizace": "2027-01-01T19:45:55Z",
+ "aktualizace": "2027-01-01T20:02:43Z",
  "stav": "pred_zapasy",
  "uzavreno": false,
  "vyber": {
@@ -465,7 +465,7 @@
    "start": "2027-01-01T20:00:00Z",
    "home": "CHI",
    "away": "BOS",
-   "zmrazeno": false,
+   "zmrazeno": true,
    "zaver": {
     "gameId": 2026020651,
     "start": "2027-01-01T20:00:00Z",
