@@ -129,6 +129,11 @@ jobs:
         run: |
           gh workflow run nahled.yml --ref main --repo "$GITHUB_REPOSITORY" || echo "nahled: nepovedlo se spustit"
           gh workflow run watchdog.yml --ref main --repo "$GITHUB_REPOSITORY" || echo "watchdog: nepovedlo se spustit"
+          # facebook-v1.1 (1. 1. 2027): cron 15:41 UTC GitHub pouštěl s 6h zpožděním (31. 12. až 21:32) – příspěvek se pustí i odsud,
+          # jednou kolem 17:00 v ČR (první běh po 17:00). Dvakrát nepůjde: skript hlídá data/facebook_posledni.txt.
+          if [ "$(TZ=Europe/Prague date +%-H)" = 17 ] && [ "$(TZ=Europe/Prague date +%-M)" -lt 15 ]; then
+            gh workflow run facebook.yml --ref main --repo "$GITHUB_REPOSITORY" -f zkouska=false || echo "facebook: nepovedlo se spustit"
+          fi
 
       - name: Start next cycle
         if: always()
