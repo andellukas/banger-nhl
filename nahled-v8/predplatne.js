@@ -22,7 +22,7 @@
     document.querySelectorAll('a.rz[data-gid]').forEach(function (a) {
       var g = hry[a.dataset.gid]; if (!g) return;
       if (g.tip !== 'home' && g.tip !== 'away') {   // doporučení je u každého zápasu: kde se nevyplatí vsadit, řekneme to (stejné místo jako tip, výška beze změny)
-        var st = a.querySelector('.st'); if (st && !st.querySelector('.tipz') && !/Konec|Hraje/.test(st.textContent)) st.appendChild(el('small', 'tipz bez', 'bez sázky'));
+        var st = a.querySelector('.st'); if (st && !st.querySelector('.tipz') && !/Konec|Hraje/.test(st.textContent)) st.appendChild(el('small', 'tipz bez', 'nesázet'));   // jeden-seznam-v1.0: dřív „bez sázky“
         return;
       }
       var zk = a.querySelector('.tipz.zk'); if (!zk) return;

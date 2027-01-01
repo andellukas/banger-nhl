@@ -115,22 +115,31 @@
       var g = {}; (us || []).forEach(function (u) { ((u && u.pack && u.pack.content) || []).forEach(function (x) { g[String(x.gameId)] = x; }); });
       var n = 0, nt = 0;
       radky.forEach(function (r) {
-        var x = g[r.dataset.gid], st = r.querySelector('.st'); if (!x || !st) return;
+        var x = g[r.dataset.gid], st = r.querySelector('.st'); if (!st) return;
+        if (!x) {   // jeden-seznam-v1.0 (kritik celku): zápas bez doporučení v sadě – šedě „bez tipu“ (ne „nesázet“ – to říkáme jen tam, kde to model spočítal);
+          // jen v seznamu, kde ostatní doporučení mají (ne celé „Zítra“, kde ještě nejsou spočítaná)
+          var kk = r.closest('.karta'); if (!kk || ![].some.call(kk.querySelectorAll('a.rz[data-gid]'), function (q) { return g[q.dataset.gid]; })) return;
+          if (!st.querySelector('small.tipz') && !/Konec|Hraje|živě|konec/.test(st.textContent)) { var bt = document.createElement('small'); bt.className = 'tipz'; bt.setAttribute('data-bt', '1'); bt.style.setProperty('color', '#9aa3ad', 'important'); bt.style.setProperty('background', 'none', 'important'); bt.textContent = 'bez tipu'; st.appendChild(bt); }
+          return;
+        }
         if (st.querySelector('.zv-ok,.zv-ko') || (st.querySelector('.skr.zv') && !st.querySelector('.zive'))) return;   // zive-v2.0: dohraný zápas už ukazuje „tip vyšel/nevyšel“ (zive.js)
         var z = st.querySelector('small.tipz'); if (z && !z.classList.contains('zk')) { n++; nt++; return; }
         if (!z) { z = document.createElement('small'); st.appendChild(z); }
         n++;
         if (x.tip) { var nb = r.querySelector((x.tip === 'home' ? '.h' : '.a') + ' b.num'); if (nb) nb.classList.add('tp'); var pr = r.querySelectorAll('.v10-pr i'); if (pr.length === 2) { pr[0].className = x.tip === 'away' ? 'pt' : (pr[0].className === 'pt' ? '' : pr[0].className); pr[1].className = x.tip === 'home' ? 'pt' : (pr[1].className === 'pt' ? '' : pr[1].className); }   // v10-0.27 (kritik 5. kolo): odemčený tip zvýrazněný jako Tip dne
           var t = r.querySelector((x.tip === 'home' ? '.h' : '.a') + ' .tz'); z.className = 'tipz'; z.removeAttribute('data-nb'); z.textContent = 'tip ' + ((t && t.dataset.tym) || ''); nt++; }
-        else { z.className = 'tipz'; z.setAttribute('data-nb', '1'); z.style.setProperty('color', '#9aa3ad', 'important'); z.style.setProperty('background', 'rgba(255,255,255,.08)', 'important'); z.textContent = 'bez sázky'; }
+        else { z.className = 'tipz'; z.setAttribute('data-nb', '1'); z.style.setProperty('color', '#9aa3ad', 'important'); z.style.setProperty('background', 'rgba(255,255,255,.08)', 'important'); z.textContent = 'nesázet'; }   // jeden-seznam-v1.0: dřív „bez sázky“
         z.title = x.tip && x.vyplatiOd ? 'Vsadit od kurzu ' + String(x.vyplatiOd).replace('.', ',') : 'U tohoto zápasu nesázíme';
       });
       var vid = {}; n = 0; nt = 0;
-      radky.forEach(function (r) { var z = r.querySelector('.st small.tipz'); if (!z || z.classList.contains('zk') || vid[r.dataset.gid]) return; vid[r.dataset.gid] = 1; n++; if (!/bez sázky/.test(z.textContent)) nt++; });
+      radky.forEach(function (r) { var z = r.querySelector('.st small.tipz'); if (!z || z.classList.contains('zk') || z.hasAttribute('data-bt') || vid[r.dataset.gid]) return; vid[r.dataset.gid] = 1; n++; if (!/nesázet|bez sázky/.test(z.textContent)) nt++; });
       if (!n || document.querySelector('.v10-odm')) return;
       var k = document.querySelector('main a.rz[data-gid]').closest('.karta'); if (!k) return;
       var e = document.createElement('p'); e.className = 'v10-odm';
-      e.innerHTML = '<b>' + (ja.z ? 'V předplatném' : 'Odemčeno ve zkoušce') + '</b><span>' + nt + '× tip, ' + (n - nt) + '× bez sázky</span>';   // v10-0.27: jeden řádek
+      // jeden-seznam-v1.0 (kritik celku: „1× tip, 5× bez sázky“ nesrozumitelné): „Ve zkoušce vidíš všech 8 doporučení · 1 tip, 7× nesázet“ (z dat)
+      var tipy = nt + '\u00a0' + (nt === 1 ? 'tip' : nt > 1 && nt < 5 ? 'tipy' : 'tipů'), ns = n - nt;
+      e.innerHTML = ''; var eb = document.createElement('b'); eb.textContent = (ja.z ? 'V předplatném' : 'Ve zkoušce') + ' vidíš ' + (n === 1 ? 'doporučení' : 'všech ' + n + ' doporučení'); e.appendChild(eb);
+      var es = document.createElement('span'); es.textContent = ns ? tipy + ', ' + ns + '×\u00a0nesázet' : tipy; e.appendChild(es);
       k.parentNode.insertBefore(e, k);
     });
   }

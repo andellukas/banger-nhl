@@ -4,7 +4,8 @@
 // Data: /data/dnes.json (generátor), účet a kredity: /api/*.php (server-v0.3).
 // Všechna data se vkládají přes textContent, nikdy jako HTML.
 'use strict';
-const VERZE = 'app-v5.11';   // app-v5.11 (noc-NC, kritik celku): nepřihlášený vždy formulář, Tip dne s výzvou podle stavu, Telegram v Účtu jako web, seznam ztrát stejný jako web
+const VERZE = 'app-v5.12';   // app-v5.12 (jeden-seznam-v1.0, NB): seznam ztrát = Co dostaneš (3 hlavní + A k tomu N dalších nástrojů), N se nemění, BANGER Premium za 249 Kč
+//   // app-v5.11 (noc-NC, kritik celku): nepřihlášený vždy formulář, Tip dne s výzvou podle stavu, Telegram v Účtu jako web, seznam ztrát stejný jako web
 // app-v5.10:   // app-v5.10 (noc-NC): bez zapnutých e-mailů appka neslibuje e-mail u hlídání brankářů („Upozornění spouštíme brzy“)
 // app-v5.9:   // app-v5.9 (noc-NC): sw.js uklízí staré mezipaměti
 // app-v5.8:   // app-v5.8 (nove-stranky-v1.8, 1. 1. 2027): věta o gólech jen u budoucích zápasů
@@ -888,17 +889,12 @@ function ucetZk() {
   else if (info) { const po = $('#vipBlok') || info; if (po.nextElementSibling !== s) po.after(s); }   // app-v5.11: pod účtem a Propojit Telegram (pořadí jako web)
 }
 // jako web ucet.js vejdi(): dokud blok nekončí nad spodní lištou, přesune poslední hlavní ztrátu do „A k tomu N dalších věcí“ (aspoň 2 zůstanou)
-function vejdiZk(z) {
-  const kar = $('#ucZkS'), l = z.querySelector('ul.zk-l:not(.zk-l2)'), d = z.querySelector('details.zk-d'); if (!kar || !l || !d || $('#v-ucet').hidden) return;
-  const l2 = d.querySelector('ul.zk-l2'), n = d.querySelector('.pp-dal-n'), b = d.querySelector('.pp-dal-t b'), sm = d.querySelector('.pp-dal-t small');
+function vejdiZk(z) {   // jeden-seznam-v1.0 (NB, kritik celku): „A k tomu N dalších nástrojů“ všude stejné N – nic se nepřesouvá, při nedostatku místa jen zmizí šedé přínosy
+  const kar = $('#ucZkS'); if (!kar || $('#v-ucet').hidden) return;
   const lista = document.querySelector('nav.tabbar'), dno = lista && lista.getClientRects().length ? lista.getBoundingClientRect().top + scrollY : innerHeight + scrollY;
-  while (l.children.length > 2 && kar.getBoundingClientRect().bottom + scrollY > dno) {
-    const li = l.lastElementChild, ik = li.querySelector('.pp-i'); if (ik) ik.remove(); l2.insertBefore(li, l2.firstChild);
-    const c = l2.children.length; n.textContent = '+' + c;
-    b.textContent = 'A k tomu ' + c + ' ' + (c === 1 ? 'další věc' : c < 5 ? 'další věci' : 'dalších věcí');
-    const jm = [...l2.querySelectorAll('b')].slice(0, 2).map((x) => x.textContent.replace(/ /g, '\u00a0'));
-    sm.textContent = jm.join(', ') + (c > 2 ? ' a\u00a0další' : '');
-  }
+  const sm = [...z.querySelectorAll('ul.zk-l:not(.zk-l2) > li small')].reverse();
+  for (let i = 0; i < sm.length && kar.getBoundingClientRect().bottom + scrollY > dno; i++) sm[i].hidden = true;
+  if (kar.getBoundingClientRect().bottom + scrollY > dno) z.classList.add('zk-komp');
 }
 
 // Shrnutí před platbou (kritika D5): co kupuju, za kolik, jak zruším – a zákonný souhlas s okamžitým dodáním.

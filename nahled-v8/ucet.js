@@ -92,7 +92,7 @@
       var r = document.createElement('div'); r.className = 'uc-plan' + (p.plan === 'vip' ? ' vip' : '');
       var t = document.createElement('span'); t.className = 'uc-pt';
       var b = document.createElement('b'); b.textContent = p.title; t.appendChild(b);
-      var sm = document.createElement('small'); sm.textContent = (p.price_czk > 0 ? kc(p.price_czk) : 'cenu doplníme') + (p.monthly ? ' měsíčně' : '');   // stavy-v1.0: bez větve „prvních 200“ (249 Kč pro všechny od začátku) t.appendChild(sm);
+      var sm = document.createElement('small'); sm.textContent = (p.price_czk > 0 ? kc(p.price_czk) : 'cenu doplníme') + (p.monthly ? ' měsíčně' : '');   // stavy-v1.0: bez větve „prvních 200“ (249\u00a0Kč pro všechny od začátku) t.appendChild(sm);
       var k = document.createElement('button'); k.type = 'button'; k.className = p.plan === 'vip' ? 'btn-s' : 'btn-z mal'; k.textContent = 'Koupit';
       k.addEventListener('click', function () { otevriNakup(p, false, k); });
       r.appendChild(t); r.appendChild(p.price_czk > 0 ? k : el('small', 'uc-brzy', ''));
@@ -144,16 +144,14 @@
   // konec-zkousky-v1.0: posledních 24 h musí být celý blok i s tlačítkem na první obrazovce (Lukášův telefon 360×664) –
   // když se nevejde, třetí ztráta se přesune do rozbalení „A k tomu N dalších věcí“ (nahoře zůstanou aspoň 2)
   function vejdi(z) {
-    var kar = z.parentNode, l = z.querySelector('ul.zk-l:not(.zk-l2)'), d = z.querySelector('details.zk-d'); if (!kar || !l || !d) return;
-    var l2 = d.querySelector('ul.zk-l2'), n = d.querySelector('.pp-dal-n'), b = d.querySelector('.pp-dal-t b'), sm = d.querySelector('.pp-dal-t small');
-    while (l.children.length > 2 && kar.getBoundingClientRect().bottom + scrollY > innerHeight) {
-      var li = l.lastElementChild, ik = li.querySelector('.pp-i'); if (ik) ik.remove(); l2.insertBefore(li, l2.firstChild);
-      var c = l2.children.length; n.textContent = '+' + c;
-      b.textContent = 'A k tomu ' + c + ' ' + (c === 1 ? 'další věc' : c < 5 ? 'další věci' : 'dalších věcí');
-      var jm = [].slice.call(l2.querySelectorAll('b'), 0, 2).map(function (x) { return x.textContent.replace(/ /g, '\u00a0'); });
-      sm.textContent = jm.join(', ') + (c > 2 ? ' a\u00a0další' : '');
-    }
+    // jeden-seznam-v1.0 (kritik celku): počet „A k tomu N dalších nástrojů“ musí být všude stejný – nic se nepřesouvá do rozbalení.
+    // Když se blok na první obrazovku nevejde, schovají se jen šedé přínosy pod názvy 3 hlavních položek (od spodní).
+    var kar = z.parentNode; if (!kar) return;
+    var sm = [].slice.call(z.querySelectorAll('ul.zk-l:not(.zk-l2) > li small')).reverse();
+    for (var i = 0; i < sm.length && kar.getBoundingClientRect().bottom + scrollY > innerHeight; i++) sm[i].hidden = true;
+    if (kar.getBoundingClientRect().bottom + scrollY > innerHeight) z.classList.add('zk-komp');   // pořád se nevejde → hustší řádky (56 px, ikona 40 px zůstává)
   }
+
   // predplatne-v1.6: bez zapnutého placení klepnutí na Koupit nic neotevře, jen krátká šedá hláška dole (rozložení se nehne)
   function brzy(b) { if (window.BANGER_brzy) window.BANGER_brzy(b); }   // predplatne-v1.7: hláška pod klepnutým tlačítkem (plocha2.js)
   function otevriNakup(p, zUrl, b) {
@@ -173,7 +171,7 @@
       st.ja = v[0] && v[0].email ? v[0] : null;
       if (st.ja && st.ja.neomezene) st.ja.zaplaceno = true;   // ucet-neomezene-v1.0: neomezené členství = předplatitel (žádná zkouška, žádný nákup)
       try { sessionStorage.setItem('banger_ja', JSON.stringify({ p: !!(st.ja && (st.ja.premium || st.ja.vip)), z: !!(st.ja && (st.ja.zaplaceno || st.ja.vip)), d: st.ja && st.ja.premium_until ? datum(st.ja.premium_until) : '', u: (st.ja && st.ja.premium_until) || '', pl: !!(st.ja && st.ja.platby), n: !!(st.ja && st.ja.neomezene), t: Date.now() })); dispatchEvent(new Event('banger:ja')); } catch (e) { }   // ostatní stránky hned bez prodejních bloků
-      if (v[1] && v[1].products) { st.produkty = v[1].products.filter(function (x) { return x.product === 'premium_month'; }); st.platby = !!v[1].payments_enabled; }   // predplatne-v1.7: prodáváme jen 249 Kč měsíčně (sezóna a další produkty z configu se ignorují)
+      if (v[1] && v[1].products) { st.produkty = v[1].products.filter(function (x) { return x.product === 'premium_month'; }); st.platby = !!v[1].payments_enabled; }   // predplatne-v1.7: prodáváme jen 249\u00a0Kč měsíčně (sezóna a další produkty z configu se ignorují)
       kresli();
       if (st.ja && koupit) { var p = st.produkty.find(function (x) { return x.product === koupit; }); koupit = null; if (p && p.price_czk > 0) otevriNakup(p, true); }
     });

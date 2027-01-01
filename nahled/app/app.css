@@ -1219,3 +1219,6 @@ html body #v-zapasy a.cz-app::after{content:"";width:7px;height:7px;flex:none;bo
 #heroAkce .pozn{margin:8px 0 0;font-size:13px;line-height:18px;color:var(--sub)}
 #prihlasen .uc-tg{display:flex;width:100%;min-height:48px;align-items:center;justify-content:center;margin-top:8px}
 /* ===== konec app-v5.11 ===== */
+/* jeden-seznam-v1.0 (NB): schované přínosy v bloku konce zkoušky */
+.zk li small[hidden]{display:none!important}
+.zk.zk-komp ul.zk-l li.zk-r,.zk.zk-komp details.zk-d > summary{min-height:56px;padding:8px 0}

@@ -150,9 +150,9 @@
     var seg = el('div', 'seg ns-seg ns-posun sd-seg'); seg.setAttribute('role', 'group'); seg.setAttribute('aria-label', 'Zápas');
     function tl(txt, gid) { var b = el('button', '', txt); b.type = 'button'; b.dataset.k = gid == null ? '' : String(gid); b.setAttribute('aria-pressed', gid == null ? 'true' : 'false');
       b.addEventListener('click', function () { vyber = gid; seg.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
-        try { b.scrollIntoView({ block: 'nearest', inline: 'nearest' }); } catch (e) { } kresli(); }); seg.appendChild(b); }
+        try { b.scrollIntoView({ block: 'nearest', inline: 'nearest' }); } catch (e) { } kresli(); }); b.title = gid == null ? '' : ((M2[(zz.filter(function (q) { return q.gameId === gid; })[0] || {}).away] || '') + ' – ' + (M2[(zz.filter(function (q) { return q.gameId === gid; })[0] || {}).home] || '')); seg.appendChild(b); }
     tl('Všechny zápasy', null);
-    zz.forEach(function (z) { tl((M2[z.away] || z.away) + ' – ' + (M2[z.home] || z.home), z.gameId); });
+    zz.forEach(function (z) { var b0 = tl(z.away + '\u2013' + z.home, z.gameId); });   // nove-stranky-v2.0 (kritik celku 20): zkratky „FLA–NSH“, nic useknutého
     // nove-stranky-v1.5 (kritik 4. kolo): přepínač nad kartou (bez vnořeného podkladu), jako Body/Góly
     var sg0 = box.parentNode && box.parentNode.querySelector(':scope > .sd-seg'); if (sg0) sg0.parentNode.removeChild(sg0);
     if (box.parentNode) box.parentNode.insertBefore(seg, box); else box.appendChild(seg);

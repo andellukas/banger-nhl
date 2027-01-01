@@ -27,15 +27,23 @@
         });
         box.classList.remove('po-zam'); document.documentElement.classList.add('po-odemceno');
         // hlavní karta: tým nejblíž 50 % (na hraně postupu)
-        var hr = Object.keys(d.tymy).filter(function (t) { return jm[t]; }).sort(function (a, b) { return Math.abs(d.tymy[a].p - 0.5) - Math.abs(d.tymy[b].p - 0.5); })[0];
-        var hk = document.getElementById('poHk');
-        if (hk && hr) {
-          hk.querySelector('.tip-k span').textContent = 'Na hraně postupu' + (d.aktualizace ? ' · ' + datum(d.aktualizace) : '');
+        // nove-stranky-v2.0 (kritik celku 5): tým na hraně postupu v konferenci, kterou má přepínač vybranou (stejný zdroj, přepíná se s ním)
+        var hk = document.getElementById('poHk'), prvni = true;
+        function naHrane() {
+          var pan = box.querySelector('[role=tabpanel]:not([hidden])') || box, vk = {};
+          [].forEach.call(pan.querySelectorAll('.po-r'), function (r) { vk[r.getAttribute('data-t')] = 1; });
+          var hr = Object.keys(d.tymy).filter(function (t) { return jm[t] && vk[t]; }).sort(function (a, b) { return Math.abs(d.tymy[a].p - 0.5) - Math.abs(d.tymy[b].p - 0.5); })[0];
+          if (!hk || !hr) return;
+          var tb = box.querySelector('[role=tab][aria-selected=true]'), kn = tb ? ' · ' + tb.textContent.trim() : '';
+          hk.querySelector('.tip-k span').textContent = 'Na hraně postupu' + kn + (d.aktualizace ? ' · ' + datum(d.aktualizace) : '');
           var hv = hk.querySelector('.hk-v'); hv.textContent = sp(d.tymy[hr].p); hv.classList.add('num'); hv.classList.remove('po-hv');   /* nove-stranky-v1.3: číslo 28 px */
-          var pr = document.getElementById('poHp'), zm = d.tymy[hr].zm;
-          pr.textContent = jm[hr] + ' · čekáme ' + d.tymy[hr].b + '\u00a0bodů';   // nove-stranky-v1.5 (kritik 4. kolo): jeden řádek
-          var c = hk.querySelector('.po-cta'); if (c) c.remove(); var u = hk.querySelector('.po-ukz'); if (u) u.remove(); var dn = hk.querySelector('.po-dnes'); if (dn && dn.getAttribute('data-t') !== hr) dn.remove(); var z0 = hk.querySelector('.tip-k .zamek'); if (z0) z0.remove();
+          document.getElementById('poHp').textContent = jm[hr] + ' · čekáme ' + d.tymy[hr].b + '\u00a0bodů';   // nove-stranky-v1.5 (kritik 4. kolo): jeden řádek
+          if (prvni) { var c = hk.querySelector('.po-cta'); if (c) c.remove(); var u = hk.querySelector('.po-ukz'); if (u) u.remove(); var z0 = hk.querySelector('.tip-k .zamek'); if (z0) z0.remove(); }
+          var dn = hk.querySelector('.po-dnes'); if (dn && (dn.getAttribute('data-t') !== hr || !prvni)) { if (dn.getAttribute('data-t') !== hr) dn.remove(); }   // odkaz jen u týmu, který ho má; výška karty se po načtení už nemění
+          prvni = false;
         }
+        naHrane();
+        [].forEach.call(document.querySelectorAll('.po-seg [role=tab]'), function (b) { b.addEventListener('click', function () { setTimeout(naHrane, 0); }); });
         var sub = document.getElementById('poSub');
         if (sub) sub.textContent = 'Z ' + (d.simulaci || 10000).toLocaleString('cs-CZ') + ' simulací zbytku sezóny' + (d.odDne ? ' · malé číslo = změna za týden' : '');
         try { dispatchEvent(new Event('banger:panel')); } catch (e) { }

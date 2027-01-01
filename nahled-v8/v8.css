@@ -3458,3 +3458,20 @@ html.v9 body main.ns .vr-v .vr-nic{color:var(--m)!important;font-weight:500}
 html.v9 body main #rozbor .sek-h .rb-zh .zamek,html.v9 body main .st-z .sek-h .st-zh .zamek{flex:none;width:14px!important;height:16px!important;color:var(--m)}
 html.v9 body main .bd-dv .bd-nw{white-space:nowrap}
 /* ===== konec nove-stranky-v1.9 ===== */
+/* jeden-seznam-v1.0 (NB): poslední 24 h – schované přínosy, když se blok nevejde (počet „A k tomu N“ zůstává) */
+html body main .zk li small[hidden]{display:none!important}
+/* jeden-seznam-v1.0 (NB, kritik celku): po zkoušce na úvodu blok pod kartou Tip dne, vlastní výsledek zkoušejícího, výrazná hláška „Platby spouštíme brzy“ */
+html.v9 body main section.karta.zk-uvod{padding:16px!important;margin-top:8px}
+html.v9 body main .zk-uvod .zk-h b{font-weight:700;color:#32d17a}
+html.v9 body main p.zk-uv-dk{margin:8px 0 0;font-size:13px!important;line-height:18px;color:var(--s)}
+html.v9 body main p.zk-uv-dk b{color:var(--t);font-weight:600}
+html.v9 .pl-brzy-t{color:#32d17a!important;font-size:16px!important;line-height:22px!important;font-weight:600!important}
+html.v9 .pl-brzy{color:#32d17a;font-size:16px;line-height:22px;font-weight:600}
+html.v9 body main .zk.zk-komp ul.zk-l li.zk-r,html.v9 body main .zk.zk-komp details.zk-d > summary{min-height:56px;padding:8px 0}
+/* ===== nove-stranky-v2.0 (kritik celku) ===== */
+/* Pokročilé statistiky: zámek v hlavičce celý (span se nesmí zúžit a useknout ikonu) */
+html.v9 body main .st-z .sek-h > .st-zh{flex:none!important;overflow:visible!important;max-width:none!important;white-space:nowrap}
+/* zamčené statistiky jako krátký Rozbor – karta bez vnitřního odsazení navíc */
+html.v9 body main .st-z.rb-zam .st-zk{padding:0 16px!important}
+html.v9 body main .st-z.rb-zam .st-cta.rb-cta{padding:12px 0!important}
+/* ===== konec nove-stranky-v2.0 ===== */
