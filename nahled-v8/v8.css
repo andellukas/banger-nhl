@@ -3346,3 +3346,33 @@ html.v9 body main.ns .karta > a.bz > .bz-h > b{white-space:nowrap}
 html.v9 body main.ns .karta.hk.hr-hk-cz{margin-top:12px!important}   /* Hráči: hlavní karta se při přepnutí Všichni/Češi nepohne */
 html.v9 body main.ns .karta > a.bz > .bz-h > span{white-space:nowrap}
 /* ===== konec nove-stranky-v1.5 ===== */
+/* ===== jtf-anim-v1.0 (Lukáš 1. 1. 2027 2:10: Podrobně, část po části – prémiová animace při posunu; skript jtf-anim.js přidá html.ja) =====
+   osa přes tečky plněná zelenou (jen transform), projeté tečky zelené, aktuální s tenkým kroužkem, přilepený nadpis skupiny s „Část N z 8“,
+   karty při prvním vjetí vyjedou (opacity + translateY 12 px). V klidu žádná změna polohy ani velikosti prvků. */
+html.v9.ja body main .jtf-met > .karta{position:relative}
+html.v9.ja body main .jtf-met > .karta > details.met-kap{z-index:1}
+html.v9.ja body main .jtf-met > .karta::before,html.v9.ja body main .jtf-met > .karta::after{content:"";display:block!important;position:absolute;left:var(--ja-x,19px);top:var(--ja-t,0px);width:2px;height:var(--ja-h,0px);border-radius:1px;pointer-events:none;z-index:0}
+html.v9.ja body main .jtf-met > .karta::before{background:rgba(255,255,255,.08)}
+html.v9.ja body main .jtf-met > .karta::after{background:#32d17a;transform-origin:50% 0;transform:scaleY(var(--ja-p,0));will-change:transform}
+html.v9.ja body main .jtf-met .met-kap .met-n.jtf-tecka{transition:background-color .25s ease-out,box-shadow .25s ease-out}
+html.v9.ja body main .jtf-met .met-kap.ja-pr .met-n.jtf-tecka{background:#32d17a!important}
+html.v9.ja body main .jtf-met .met-kap.ja-akt .met-n.jtf-tecka{background:#32d17a!important;box-shadow:0 0 0 4px var(--k),0 0 0 5px rgba(50,209,122,.55)!important}
+html.v9.ja body main .jtf-met .met-kap .jtf-ms{transition:color .3s ease-out}
+html.v9.ja body main .jtf-met .met-kap.ja-akt .jtf-ms{color:var(--t)}
+html.v9.ja body main .jtf-met > p.jtf-sk{position:sticky;top:var(--ja-hl,0px);z-index:3;background:var(--bg)}
+html.v9.ja body main .jtf-met > p.jtf-sk.ja-st{box-shadow:0 0 0 100vmax var(--bg);clip-path:inset(-8px -100vmax -8px -100vmax)}
+html.v9.ja body main .jtf-met > p.jtf-sk::after{content:attr(data-ja);position:absolute;right:4px;top:0;font-weight:400;color:var(--m);font-variant-numeric:tabular-nums;opacity:0;transition:opacity .2s ease-out;pointer-events:none}
+html.v9.ja body main .jtf-met > p.jtf-sk.ja-st::after{opacity:1}
+html.v9.ja body main .jtf-met > p.jtf-sk{transition:opacity .2s ease-out}
+html.v9.ja body main .jtf-met > p.jtf-sk.ja-pryc{opacity:0}   /* skupina už odjela: její přilepený nadpis zmizí (jako v seznamech iPhonu) */
+@keyframes ja-vj{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes ja-vo{from{opacity:0}to{opacity:1}}
+html.v9.ja body main p.jtf-sk.ja-vj{animation:ja-vj .32s cubic-bezier(.2,.7,.2,1) backwards}
+html.v9.ja body main .karta.ja-vj{animation:ja-vo .28s ease-out backwards}
+html.v9.ja body main .karta.ja-vj > *{animation:ja-vj .36s cubic-bezier(.2,.7,.2,1) backwards}
+html.v9.ja body main .karta.ja-vj > :nth-child(2){animation-delay:50ms}
+html.v9.ja body main .karta.ja-vj > :nth-child(3){animation-delay:100ms}
+html.v9.ja body main .karta.ja-vj > :nth-child(4){animation-delay:150ms}
+html.v9.ja body main .karta.ja-vj > :nth-child(n+5){animation-delay:200ms}
+@media (prefers-reduced-motion:reduce){html.v9.ja body main .ja-vj,html.v9.ja body main .ja-vj > *{animation:none!important}html.v9.ja body main .jtf-met .met-kap .met-n.jtf-tecka,html.v9.ja body main .jtf-met .met-kap .jtf-ms,html.v9.ja body main .jtf-met > p.jtf-sk::after{transition:none!important}}
+/* ===== konec jtf-anim-v1.0 ===== */
