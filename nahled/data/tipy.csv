@@ -173,11 +173,11 @@ gameId,gameDate,start,home,away,predictedAt,version,tip,sha,homeShort,awayShort,
 2026020647,2026-12-31,2026-12-31T23:00:00Z,UTA,COL,2026-12-31T22:51:00+00:00,shadow-v1.21,,4a0cdc60fb4a9541,Utah,Colorado,0.417,0.4486,2.14,1.741,2,1,1,,6.5,1.88,0.877,mene,,3,1,/zapas/2026-12-31-colorado-utah.html
 2026020648,2026-12-31,2027-01-01T01:00:00Z,CGY,WPG,2027-01-01T00:52:15+00:00,shadow-v1.21,home,b9ea5cf04d3185fc,Calgary,Winnipeg,0.5115,0.4365,2.2,1.704,5,2,1,1.2,,,,,,,,/zapas/2026-12-31-winnipeg-calgary.html
 2026020649,2026-12-31,2027-01-01T02:00:00Z,DAL,NYR,2027-01-01T01:53:09+00:00,shadow-v1.21,,b02c0e0f14280e72,Dallas,NY Rangers,0.5474,0.583,1.645,2.3,4,5,0,,5.5,2.12,-1.0,mene,,9,0,/zapas/2026-12-31-ny-rangers-dallas.html
-2026020650,2027-01-01,2027-01-01T19:00:00Z,NSH,FLA,2027-01-01T18:30:00+00:00,shadow-v1.21,,18dfe4e9d7f894c5,Nashville,Florida,0.433,0.4365,2.15,1.7,,,,,,,,,,,,/zapas/2027-01-01-florida-nashville.html
+2026020650,2027-01-01,2027-01-01T19:00:00Z,NSH,FLA,2027-01-01T18:45:15+00:00,shadow-v1.21,,6e65f1602f96a68f,Nashville,Florida,0.4338,0.4279,2.15,1.7,,,,,,,,,,,,/zapas/2027-01-01-florida-nashville.html
 2026020651,2027-01-01,2027-01-01T20:00:00Z,CHI,BOS,2027-01-01T18:30:00+00:00,shadow-v1.21,,cbfa30e9f5c03f9a,Chicago,Boston,0.4546,0.4486,2.18,1.7,,,,,,,,,,,,/zapas/2027-01-01-boston-chicago.html
 2026020652,2027-01-01,2027-01-01T21:00:00Z,ANA,NJD,2027-01-01T18:30:00+00:00,shadow-v1.21,,a998ff4092b6eef9,Anaheim,New Jersey,0.4333,0.4279,2.18,1.7,,,,,,,,,,,,/zapas/2027-01-01-new-jersey-anaheim.html
 2026020653,2027-01-01,2027-01-01T21:00:00Z,SJS,PHI,2027-01-01T18:30:00+00:00,shadow-v1.21,,4b082c1dd87ce314,San Jose,Philadelphia,0.4859,0.5174,1.83,1.98,,,,,,,,,,,,/zapas/2027-01-01-philadelphia-san-jose.html
-2026020654,2027-01-01,2027-01-01T23:00:00Z,PIT,MIN,2027-01-01T18:30:00+00:00,shadow-v1.21,away,b4126c463e4513a0,Pittsburgh,Minnesota,0.2684,0.3425,2.77,1.45,,,,,,,,,,,,/zapas/2027-01-01-minnesota-pittsburgh.html
+2026020654,2027-01-01,2027-01-01T23:00:00Z,PIT,MIN,2027-01-01T18:45:15+00:00,shadow-v1.21,,b4126c463e4513a0,Pittsburgh,Minnesota,0.2684,0.331,2.77,1.45,,,,,,,,,,,,/zapas/2027-01-01-minnesota-pittsburgh.html
 2026020656,2027-01-02,2027-01-02T18:00:00Z,FLA,MTL,2027-01-01T18:30:00+00:00,shadow-v1.21,,2ae475259b88c3db,Florida,Montréal,0.6372,0.5427,1.7,2.05,,,,,,,,,,,,/zapas/2027-01-02-montreal-florida.html
 2026020655,2027-01-02,2027-01-02T20:30:00Z,DET,EDM,2027-01-01T18:30:00+00:00,shadow-v1.21,,7392ed8f758c086b,Detroit,Edmonton,0.4043,0.4365,2.1,1.65,,,,,,,,,,,,/zapas/2027-01-02-edmonton-detroit.html
 2026020659,2027-01-02,2027-01-03T00:00:00Z,CAR,NSH,2027-01-01T18:30:00+00:00,shadow-v1.21,,3f88f7c4f4d45c30,Carolina,Nashville,0.7526,0.7221,1.35,2.95,,,,,,,,,,,,/zapas/2027-01-02-nashville-carolina.html
