@@ -105,9 +105,9 @@ jobs:
           lftp -e "$S set ftp:ssl-protect-data false; cls -l /data/lib; bye" -u "$FTP_USER","$FTP_PASS" "$FTP_HOST" > vzd.txt
           python3 -c "
           import os,re,sys
-          r={m.group(2):int(m.group(1)) for l in open('vzd.txt') for m in [re.search(r'\\s(\\d+)\\s+[A-Z][a-z]{2}\\s+\\d+\\s+[\\d:]+\\s+(\\S+)$',l.strip())] if m}   # deploy-v1.1: velikost = číslo před datem (dřív bral špatný sloupec → falešné „nesedí“)
+          r={os.path.basename(m.group(2)):int(m.group(1)) for l in open('vzd.txt') for m in [re.search(r'\\s(\\d+)\\s+[A-Z][a-z]{2}\\s+\\d+\\s+[\\d:]+\\s+(\\S+)$',l.strip())] if m}   # deploy-v1.1: velikost = číslo před datem (dřív bral špatný sloupec → falešné „nesedí“)
           D='server/lib/'; zle=[f'{f} {r.get(f)}≠{os.path.getsize(D+f)}' for f in sorted(os.listdir('server/lib')) if os.path.isfile('server/lib/'+f) and r.get(f)!=os.path.getsize('server/lib/'+f)]
-          print('lib na hostingu:',len(r),'nesedí:',zle); print(open('vzd.txt').read()[:300]); zle and print('::warning::nesedí velikosti', zle)" || true
+          print('lib na hostingu:',len(r),'nesedí:',zle); zle and print('::warning::nesedí velikosti', zle)" || true
           rm -f config.php
       - name: Databáze – založit a doplnit tabulky (schema.sql nic nemaže)
         env: { DB_PASS: "${{ secrets.DB_PASS }}" }
