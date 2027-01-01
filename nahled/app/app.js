@@ -4,7 +4,8 @@
 // Data: /data/dnes.json (generátor), účet a kredity: /api/*.php (server-v0.3).
 // Všechna data se vkládají přes textContent, nikdy jako HTML.
 'use strict';
-const VERZE = 'app-v5.8';   // app-v5.8 (nove-stranky-v1.8, 1. 1. 2027): věta o gólech jen u budoucích zápasů
+const VERZE = 'app-v5.9';   // app-v5.9 (noc-NC): sw.js uklízí staré mezipaměti
+// app-v5.8:   // app-v5.8 (nove-stranky-v1.8, 1. 1. 2027): věta o gólech jen u budoucích zápasů
 //      // app-v5.7 (stavy-v1.0, NB): me.php anonymu 200 → přihlášený jen s e-mailem, zrušené předplatné, odhlášení maže stav, zámek gólů „V předplatném“
 //    // app-v5.6 (noc-NC, 1. 1. 2027): Účet ve všech stavech jako web (konec zkoušky, po zkoušce, Koupit → „Platby spouštíme brzy“), čas konce v UTC, Statistiky NHL bez 404, Jak nám to jde
 // app-v5.4:   // app-v5.4 (konec-zkousky-v1.0, 1. 1. 2027): zkoušející vidí, o co všechno přijde
