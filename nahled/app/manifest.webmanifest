@@ -2,7 +2,7 @@
   "id": "../app/index.html",
   "name": "BANGER – NHL šance a tipy",
   "short_name": "BANGER",
-  "description": "Tipy na NHL každý den: šance na výhru u všech zápasů, Tip dne, kdo dá gól a kdo chytá. Každý tip uložený předem.",
+  "description": "Tipy na NHL každý den: Tip dne, šance u všech zápasů, rozbor, klub v Telegramu. Stejné jako web banger-tipy.cz, jen z plochy telefonu a i bez signálu.",
   "lang": "cs",
   "dir": "ltr",
   "start_url": "../app/index.html",
@@ -11,19 +11,85 @@
   "orientation": "portrait",
   "background_color": "#0a0b0d",
   "theme_color": "#0a0b0d",
-  "categories": ["sports"],
+  "categories": [
+    "sports"
+  ],
   "icons": [
-    {"src": "../app/ikona-192.png?v=ikona-v2", "sizes": "192x192", "type": "image/png", "purpose": "any"},
-    {"src": "../app/ikona-512.png?v=ikona-v2", "sizes": "512x512", "type": "image/png", "purpose": "any"},
-    {"src": "../app/ikona-512.png?v=ikona-v2", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+    {
+      "src": "ikona-192.png?v=ikona-v2",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "ikona-512.png?v=ikona-v2",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "ikona-512.png?v=ikona-v2",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
   ],
   "shortcuts": [
-    {"name": "Tipy dnes", "url": "../app/index.html#zapasy", "icons": [{"src": "../app/ikona-192.png?v=ikona-v2", "sizes": "192x192"}]},
-    {"name": "Výsledky tipů", "url": "../app/index.html#vysledky", "icons": [{"src": "../app/ikona-192.png?v=ikona-v2", "sizes": "192x192"}]},
-    {"name": "Střelci dne", "url": "../strelci-dne.html", "icons": [{"src": "../app/ikona-192.png?v=ikona-v2", "sizes": "192x192"}]}
+    {
+      "name": "Tipy dnes",
+      "url": "./",
+      "icons": [
+        {
+          "src": "ikona-192.png?v=ikona-v2",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Výsledky tipů",
+      "url": "../../vysledky.html",
+      "icons": [
+        {
+          "src": "ikona-192.png?v=ikona-v2",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Klub v Telegramu",
+      "url": "../../telegram.html",
+      "icons": [
+        {
+          "src": "ikona-192.png?v=ikona-v2",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Účet",
+      "url": "../../ucet.html",
+      "icons": [
+        {
+          "src": "ikona-192.png?v=ikona-v2",
+          "sizes": "192x192"
+        }
+      ]
+    }
   ],
   "screenshots": [
-    {"src": "../app/screen-tipy.webp", "sizes": "780x1688", "type": "image/webp", "form_factor": "narrow", "label": "Tip dne a šance u všech dnešních zápasů"},
-    {"src": "../app/screen-vysledky.webp", "sizes": "780x1688", "type": "image/webp", "form_factor": "narrow", "label": "Výsledky všech tipů, i těch, které nevyšly"}
+    {
+      "src": "screen-tipy.webp?v=app-v6.0",
+      "sizes": "780x1688",
+      "type": "image/webp",
+      "form_factor": "narrow",
+      "label": "Tip dne a šance u všech dnešních zápasů"
+    },
+    {
+      "src": "screen-vysledky.webp?v=app-v6.0",
+      "sizes": "780x1688",
+      "type": "image/webp",
+      "form_factor": "narrow",
+      "label": "Výsledky všech tipů, i těch, které nevyšly"
+    }
   ]
 }
