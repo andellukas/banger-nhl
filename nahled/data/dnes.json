@@ -1,6 +1,6 @@
 {
  "model": "CORE 4.3 SE v2.5",
- "vytvoreno": "2027-01-01T19:03:12Z",
+ "vytvoreno": "2027-01-01T19:16:17Z",
  "den": "2027-01-01",
  "tipDne": null,
  "tipyZamcene": false,
@@ -55,7 +55,7 @@
    "url": "../zapas/2027-01-01-boston-chicago.html"
   }
  ],
- "aktualizace": "2027-01-01T19:00:23Z",
+ "aktualizace": "2027-01-01T19:15:36Z",
  "zapasy": [
   {
    "gameId": 2026020650,
@@ -252,10 +252,10 @@
    "start": "2027-01-01T21:00:00Z",
    "home": "ANA",
    "away": "NJD",
-   "predictedAt": "2027-01-01T18:30:00+00:00",
+   "predictedAt": "2027-01-01T19:15:36+00:00",
    "version": "shadow-v1.21",
    "tip": null,
-   "sha": "a998ff4092b6eef9",
+   "sha": "e2109b0f5fb93838",
    "homeShort": "Anaheim",
    "awayShort": "New Jersey",
    "pHome": 0.4333,
@@ -295,8 +295,9 @@
     },
     "NJD": {
      "jmeno": "Connor Hellebuyck",
-     "stav": "projected",
-     "cech": null
+     "stav": "confirmed",
+     "cech": null,
+     "cas": "2027-01-01T19:15:36+00:00"
     }
    },
    "tipZamceny": false,
@@ -326,15 +327,8 @@
     "saz": "Betano",
     "url": "https://www.betano.cz/quoten/e-e/97426557"
    },
-   "gkAlt": {
-    "NJD": [
-     "Allen",
-     0.558
-    ]
-   },
-   "gkNepotvrzen": [
-    "NJD"
-   ],
+   "gkAlt": {},
+   "gkNepotvrzen": [],
    "verdikt": null,
    "rozborZamceny": true,
    "tipDrive": null
@@ -1025,7 +1019,7 @@
    "start": "2027-01-03T00:00:00Z",
    "home": "SJS",
    "away": "TOR",
-   "predictedAt": "2027-01-01T18:30:00+00:00",
+   "predictedAt": "2027-01-01T19:15:36+00:00",
    "version": "shadow-v1.21",
    "tip": null,
    "sha": "e31120868df983f6",
@@ -1060,11 +1054,6 @@
    "edge": null,
    "cesi": [],
    "brankari": {
-    "SJS": {
-     "jmeno": "Eric Comrie",
-     "stav": "posledni zapas",
-     "cech": null
-    },
     "TOR": {
      "jmeno": "Sergei Bobrovsky",
      "stav": "posledni zapas",
