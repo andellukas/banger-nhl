@@ -4,7 +4,8 @@
 // Data: /data/dnes.json (generátor), účet a kredity: /api/*.php (server-v0.3).
 // Všechna data se vkládají přes textContent, nikdy jako HTML.
 'use strict';
-const VERZE = 'app-v5.2';   // app-v5.2 (den-noci-v1.0, 1. 1. 2027): hokejový den do 10:00, Tip dne patří k noci, čas vůči teď (kdyTed)
+const VERZE = 'app-v5.3';   // app-v5.3 (zavri-v1.0, 1. 1. 2027): rozbalené se samo zavře mimo obraz (zavri.js)
+//   // app-v5.2 (den-noci-v1.0, 1. 1. 2027): hokejový den do 10:00, Tip dne patří k noci, čas vůči teď (kdyTed)
 // app-v5.1:   // app-v5.1 (goly-dop-v2.0, Lukáš 1. 1. 2027 0:24): u gólů „Góly nám teď nevycházejí“ + obhajoba a obě čísla, věty podle živé bilance
 // app-v5.0:   // app-v5.0 (zive-v2.0, Lukáš 31. 12. 23:05): živý stav zápasů a vyhodnocení tipu z /api/zive.php
 // app-v4.9:   // app-v4.9 (goly-dop-v1.0, Lukáš 31. 12. 21:47): u gólů doporučení (text v1, od app-v5.1 goly-dop-v2.0), tipy na góly ve Výsledcích po rozkliknutí

@@ -158,7 +158,9 @@
     var sez = el('div', 'sd-list'); box.appendChild(sez);
     var vic = el('button', 'sd-vic'); vic.type = 'button'; box.appendChild(vic);
     var kolik = 20;
-    vic.addEventListener('click', function () { kolik = 1e3; kresli(); });
+    vic.addEventListener('click', function () { kolik = 1e3; kresli();
+      // zavri-v1.0: „Zobrazit dalších“ se samo sbalí, když dalších hráče uživatel odscrolluje celé mimo obraz
+      if (window.BangerZavri) window.BangerZavri.pridej({ klic: vic, prvky: function () { return [].slice.call(sez.children, 40); }, otevreno: function () { return kolik > 20; }, zavri: function () { kolik = 20; kresli(); } }); });
     function kresli() {
       vycisti(sez);
       // nove-stranky-v1.4: dohrané zápasy šedě a dolů – podle živé vrstvy (zive.js), bez ní podle času (začátek + 4 h)
