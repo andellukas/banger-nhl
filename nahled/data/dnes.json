@@ -1,6 +1,6 @@
 {
  "model": "CORE 4.3 SE v2.5",
- "vytvoreno": "2027-01-01T23:20:58Z",
+ "vytvoreno": "2027-01-01T23:34:21Z",
  "den": "2027-01-01",
  "tipDne": 2026020654,
  "tipyZamcene": false,
@@ -256,25 +256,25 @@
    "awayShort": "Philadelphia",
    "pHome": 0.4859,
    "marketPHome": 0.5174,
-   "decHome": 1.83,
+   "decHome": 1.847,
    "decAway": 1.98,
-   "homeScore": null,
-   "awayScore": null,
-   "homeWin": null,
+   "homeScore": 1,
+   "awayScore": 2,
+   "homeWin": 0,
    "profit": null,
-   "golyHranice": null,
-   "golyKurz": null,
-   "golyZisk": null,
-   "golyTip": null,
+   "golyHranice": 6.5,
+   "golyKurz": 1.76,
+   "golyZisk": 0.76,
+   "golyTip": "mene",
    "golySance": null,
-   "golyCelkem": null,
-   "golyVysel": null,
+   "golyCelkem": 3,
+   "golyVysel": 1,
    "url": "../zapas/2027-01-01-philadelphia-san-jose.html",
    "homeName": "San Jose Sharks",
    "awayName": "Philadelphia Flyers",
    "slug": "2027-01-01-philadelphia-san-jose",
    "hasGoals": true,
-   "cas": "Hraje se",
+   "cas": "22:00",
    "kdy": "včera 22:00",
    "fav": "PHI",
    "favShort": "Philadelphia",
@@ -297,35 +297,12 @@
     }
    },
    "tipZamceny": false,
-   "kurzyCZ": {
-    "betano.cz": {
-     "kdy": "2027-01-01T1816Z",
-     "vitez": {
-      "home": 1.83,
-      "away": 1.98
-     },
-     "goly": {
-      "hranice": 6.5,
-      "over": 2.0,
-      "under": 1.82
-     },
-     "odkaz": "https://www.betano.cz/quoten/e-e/97428589",
-     "nazev": "Betano"
-    }
-   },
-   "czHome": {
-    "kurz": 1.83,
-    "saz": "Betano",
-    "url": "https://www.betano.cz/quoten/e-e/97428589"
-   },
-   "czAway": {
-    "kurz": 1.98,
-    "saz": "Betano",
-    "url": "https://www.betano.cz/quoten/e-e/97428589"
-   },
+   "kurzyCZ": null,
+   "czHome": null,
+   "czAway": null,
    "gkAlt": {},
    "gkNepotvrzen": [],
-   "verdikt": "Bez sázky na vítěze, výhoda nestačí.",
+   "verdikt": null,
    "rozborZamceny": false,
    "tipDrive": null
   },
@@ -2437,9 +2414,9 @@
   "kc_na_100": 964
  },
  "golyBilance": {
-  "tipu": 24,
-  "vyslo": 11,
-  "kc": -266,
+  "tipu": 25,
+  "vyslo": 12,
+  "kc": -189,
   "od": "2026-12-21"
  }
 }
