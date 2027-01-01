@@ -1,3 +1,16 @@
+// stavy-v1.0 (noc 1. 1. 2027): jeden společný dotaz na stav účtu – plocha2, klub, debata, rozbor, predplatne… volají /api/me.php každý sám
+// (3–6× na stránku). Prvních 10 s dostanou všichni kopii jedné odpovědi; každé POST na /api/ (přihlášení, odhlášení, nákup…) ji zahodí.
+(function () {
+  if (!window.fetch || window.BANGER_ME_SDILENY) return; window.BANGER_ME_SDILENY = true;
+  var puv = window.fetch.bind(window), drz = null, kdy = 0;
+  window.fetch = function (u, o) {
+    var url = typeof u === 'string' ? u : (u && u.url) || '', m = ((o && o.method) || (u && u.method) || 'GET').toUpperCase();
+    if (/\/api\//.test(url) && m !== 'GET') { drz = null; return puv(u, o); }
+    if (!/\/api\/me\.php(\?|$)/.test(url) || m !== 'GET') return puv(u, o);
+    if (!drz || Date.now() - kdy > 1e4) { kdy = Date.now(); drz = puv(u, o); drz.catch(function () { drz = null; }); }
+    return drz.then(function (r) { return r.clone(); });
+  };
+})();
 // BANGER plocha2 v8-28.0 (data-p2-bez-dopln, Bankroll v menu) / v8-25.0 (předplatitel bez prodejních bloků) / v8-24.0 (stránka uvnitř aplikace bez hlavičky webu) / v8-23.0 (dlaždice metodiky s nadpisem jeden celek) / v8-21.0 (Výsledky: graf menší, Vyzkoušej celé na první obrazovce; graf roste nejvýš na 120 px) / v8-19.4 (volné místo dostane graf na první obrazovce) / v8-19.3 (bez odebírání výplně při posunu a bez přepočtu při schování lišty prohlížeče) / v8-15.3 (appka: doplnění i do jednoho obalu, uvnitř okrajů) / v8-15.2 (patička celá nebo pod okrajem, doplnění i před patičku) / v8-15.1 (kritik: sloučit s Co dál, žádný osamělý řádek, nenafukovat kartu) / v8-15.0 (Lukáš 24. 12. 0:33: „žádné obří mezery, místo vyplnit něčím užitečným“) – volné místo na první obrazovce
 // nejdřív vyplní řádky „Další na BANGERu“ (šablona #p2-dopln, jen celé řádky, nic na aktuální stránku ani dvakrát), teprve zbytek jde do mezer.
 // v8-11.1 (dřív v8-8.1) / app-v1.67 – jednoplochová první obrazovka (Lukáš 15. 12. 18:17 a 16. 12. 14:51).

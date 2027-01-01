@@ -714,6 +714,7 @@ async function nactiMe() {
     // ani ceník s tlačítkem Koupit na to, co už má
     $('#uKredit').closest('.row').hidden = true;   // app-v5.6 (noc-NC): kredity „večerů“ už neexistují (jen předplatné 249 Kč) – řádek „0 večerů“ mátl po zkoušce
     $('#tipEmail').checked = !!st.ja.tip_dne_email;
+    { const sm = document.querySelector('label[for="tipEmail"] small'); if (sm) { if (sm.dataset.puv == null) sm.dataset.puv = sm.textContent; sm.textContent = st.ja.emaily === false ? 'Spouštíme brzy, pak ti začne chodit sám.' : sm.dataset.puv; } }   // stavy-v1.0: e-maily na serveru zatím vypnuté (me.php emaily)
     $('#aiCenaText').textContent = st.ja.ai_free_left > 0 ? `Máš ${st.ja.ai_free_left === 1 ? 'první dotaz' : st.ja.ai_free_left + ' dotazy'} zdarma, pak jeden dotaz = 1 kredit.` : 'Jeden dotaz = 1 kredit.';
   }
   { const c = $('#produkty').closest('section'); if (c) c.hidden = !!(st.ja && ((st.ja.premium && !st.zkouska) || st.zkouska || st.poZkousce)); }   // app-v2.30; app-v5.6: zkoušející a po zkoušce mají místo ceníku blok „o co přijdeš“ s jedním tlačítkem (#ucZkS)
