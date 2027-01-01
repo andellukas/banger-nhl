@@ -1176,3 +1176,30 @@ html body #v-zapasy a.cz-app::after{content:"";width:7px;height:7px;flex:none;bo
 .gd8-rv{font-size:16px;line-height:22px;font-weight:600;color:var(--mute);white-space:nowrap}
 .gd8-rv.ok{color:var(--green,#32d17a)}
 .gd8-c .gd8-r:last-child{border-bottom:0}
+/* ===== app-v5.4 konec-zkousky-v1.0 (Lukáš 1. 1. 2027): zkoušející v nabídce vidí, o co všechno přijde (šablona #ucZkT jako Účet webu) ===== */
+#nabidka .zk{margin:0 0 16px}
+#nabidka .zk .zk-k{margin:0!important;font-size:13px!important;line-height:18px;font-weight:600;color:var(--sub)!important}
+#nabidka .zk.zk-posl .zk-k{color:#32d17a!important}
+#nabidka .zk .zk-h{margin:4px 0 8px;font-size:20px!important;line-height:24px;font-weight:700;color:var(--text)}
+#nabidka .zk ul.zk-l{list-style:none;margin:0;padding:0}
+#nabidka .zk li.zk-r{display:grid;grid-template-columns:40px minmax(0,1fr);align-items:center;column-gap:12px;min-height:64px;margin:0;padding:12px 0;box-sizing:border-box;border-top:1px solid var(--line)}
+#nabidka .zk ul.zk-l > li.zk-r:first-child{border-top:0;padding-top:8px;min-height:56px}
+#nabidka .zk li.zk-r::before{content:none!important}
+#nabidka .zk .pp-i{display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:12px;background:rgba(255,255,255,.06);color:#32d17a}
+#nabidka .zk .pp-t{display:flex;flex-direction:column;min-width:0}
+#nabidka .zk .pp-t b{font-size:16px!important;line-height:20px;font-weight:600;color:var(--text)}
+#nabidka .zk .pp-t small{margin-top:4px;font-size:13px!important;line-height:18px;color:var(--sub)}
+#nabidka .zk details.zk-d{border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+#nabidka .zk details.zk-d > summary{display:grid;grid-template-columns:40px minmax(0,1fr) 16px;align-items:center;column-gap:12px;min-height:64px;padding:12px 0;box-sizing:border-box;list-style:none;cursor:pointer}
+#nabidka .zk details.zk-d > summary::-webkit-details-marker{display:none}
+#nabidka .zk .pp-dal-n{display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:12px;background:rgba(255,255,255,.06);color:#32d17a;font-size:16px;font-weight:600}
+#nabidka .zk .pp-dal-t{display:flex;flex-direction:column;min-width:0}
+#nabidka .zk .pp-dal-t b{font-size:16px!important;line-height:20px;font-weight:600;color:var(--text)}
+#nabidka .zk .pp-dal-t small{margin-top:4px;font-size:13px!important;line-height:18px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#nabidka .zk details.zk-d[open] .pp-dal-t small{display:none}
+#nabidka .zk .pp-dal-z{width:16px;height:16px;color:#c9d1d9;background:linear-gradient(currentColor,currentColor) center/16px 2px no-repeat,linear-gradient(currentColor,currentColor) center/2px 16px no-repeat}
+#nabidka .zk details.zk-d[open] .pp-dal-z{background:linear-gradient(currentColor,currentColor) center/16px 2px no-repeat}
+#nabidka .zk ul.zk-l2{padding:0 0 8px 52px}
+#nabidka .zk ul.zk-l2 li.zk-r{grid-template-columns:minmax(0,1fr);min-height:44px;padding:8px 0}
+#nabidka .zk ul.zk-l2 li.zk-r:first-child{border-top:0}
+/* ===== konec app-v5.4 konec-zkousky-v1.0 ===== */

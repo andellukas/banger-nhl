@@ -27,9 +27,11 @@
   if (location.pathname.indexOf('nahled') >= 0 && location.pathname.indexOf('app') >= 0) return;   // aplikace má vlastní účet
   var K = 'banger_ja', S = String.fromCharCode(47), H = document.documentElement;
   function nastav(p, z) { H.classList.toggle('ja-prem', !!p); H.classList.toggle('ja-zkus', !!p && !z); }   // ja-zkus = zkušební 3 večery (ještě nezaplatil)
-  var DO = '', PL = false, NE = false;   // NE = neomezené členství (ucet-neomezene-v1.0)   // v8-28.2 (kritik 2. kolo): do kdy běží zkušební dny – zkoušející to vidí u nabídky předplatného
+  var DO = '', DU = '', PL = false, NE = false;   // DU = přesný konec zkoušky (konec-zkousky-v1.0)
+  // konec-zkousky-v1.0: posledních 24 h zkoušky místo data přesný čas („Zkouška končí dnes v 18:00.“)   // NE = neomezené členství (ucet-neomezene-v1.0)   // v8-28.2 (kritik 2. kolo): do kdy běží zkušební dny – zkoušející to vidí u nabídky předplatného
+  function posl() { if (!DU) return ''; var d = new Date(String(DU).replace(' ', 'T')), t = new Date(), zb = d - t; if (!(zb > 0 && zb < 864e5)) return ''; return 'Zkouška končí ' + (d.getDate() === t.getDate() ? 'dnes' : 'zítra') + ' v\u00a0' + d.getHours() + ':' + ('0' + d.getMinutes()).slice(-2) + '.'; }
   function dat(x) { var m = /^(\d{4})-(\d\d)-(\d\d)/.exec(x || ''); return m ? (+m[3]) + '.\u00a0' + (+m[2]) + '.\u00a0' + m[1] : ''; }
-  try { var c = JSON.parse(sessionStorage.getItem(K) || 'null'); if (c && Date.now() - c.t < 6e5) { nastav(c.p, c.z || c.n); DO = c.d || ''; PL = !!c.pl; NE = !!c.n; } } catch (e) { }
+  try { var c = JSON.parse(sessionStorage.getItem(K) || 'null'); if (c && Date.now() - c.t < 6e5) { nastav(c.p, c.z || c.n); DO = c.d || ''; DU = c.u || ''; PL = !!c.pl; NE = !!c.n; } } catch (e) { }
   function prodejni(a) { var h = a.getAttribute('href') || ''; return /ucet\.html/.test(h) && !/koupit=vip/.test(h) || /cenik\.html/.test(h) && a.closest('.akce,.nab,.gar-k'); }
   function uklid() {
     if (!H.classList.contains('ja-prem')) return;
@@ -66,7 +68,7 @@
         if (a.closest('.plan-h') && !a.parentNode.querySelector('.pp-dalsi')) { var dl = document.createElement('a'); dl.className = 'btn-s pp-dalsi'; dl.href = location.origin + S; dl.textContent = 'Ukázat dnešní tipy'; a.parentNode.insertBefore(dl, a.nextSibling); }   // predplatne-v1.2: v Ceníku hlavní Předplatit + vedlejší tipy
         var bl = a.closest('.akce, .nab, .gar-k') || a.parentNode;
         var prv = true, zt0 = hero && hero.querySelector('a[href*="zapas"]:not(.pp-r)');
-        bl.querySelectorAll('.cena, .gar, .cen-o').forEach(function (x) { var y = x.closest('.cena, .gar') || x; if (prv && DO && y.matches('.cena, .gar')) { y.textContent = zt0 ? 'Do ' + DO + ' máš odemčené všechno.' : 'Zkušební dny do ' + DO + '. Pak 249 Kč měsíčně, nic se samo nezaplatí.'; prv = false; } else y.style.display = 'none'; });
+        bl.querySelectorAll('.cena, .gar, .cen-o').forEach(function (x) { var y = x.closest('.cena, .gar') || x; if (prv && DO && y.matches('.cena, .gar')) { y.textContent = posl() ? posl() + (zt0 ? '' : ' Pak 249 Kč měsíčně, nic se samo nezaplatí.') : zt0 ? 'Do ' + DO + ' máš odemčené všechno.' : 'Zkušební dny do ' + DO + '. Pak 249 Kč měsíčně, nic se samo nezaplatí.'; prv = false; } else y.style.display = 'none'; });
         if (zt0 && DO && !document.querySelector('.v10-tgk')) { var hk = bl.closest('.karta'); if (hk) { var nv = document.createElement('nav'); nv.className = 'karta v10-tgk'; var tgl = document.createElement('a'); tgl.className = 'odk'; tgl.href = location.origin + S + 'ucet.html#telegram'; tgl.textContent = 'Propojit Telegram'; var tch = document.createElement('span'); tch.className = 'chev'; tgl.appendChild(tch); nv.appendChild(tgl); hk.insertAdjacentElement('afterend', nv); } }   // v10-0.37 (kritik 10. kolo): Telegram pod hlavní kartou, v kartě jen jedna výzva
         return;
       }
@@ -141,14 +143,14 @@
     e.preventDefault(); window.BANGER_brzy(a);
   });
   // v8-28.2 (kritik 2. kolo): po registraci nebo přihlášení v Účtu se menu přepne hned, bez nového načtení
-  addEventListener('banger:ja', function () { try { var c = JSON.parse(sessionStorage.getItem(K) || 'null'); if (c) { nastav(c.p, c.z || c.n); DO = c.d || ''; PL = !!c.pl; NE = !!c.n; if (c.p) uklid(); } } catch (e) { } });
+  addEventListener('banger:ja', function () { try { var c = JSON.parse(sessionStorage.getItem(K) || 'null'); if (c) { nastav(c.p, c.z || c.n); DO = c.d || ''; DU = c.u || ''; PL = !!c.pl; NE = !!c.n; if (c.p) uklid(); } } catch (e) { } });
   document.addEventListener('DOMContentLoaded', function () {
     uklid();
     fetch(location.origin + S + 'api' + S + 'me.php', { credentials: 'same-origin', cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (j) {
       var p = !!(j && (j.premium || j.vip)), z = !!(j && (j.zaplaceno || j.vip || j.neomezene)), bylo = H.classList.contains('ja-prem');
-      DO = dat(j && j.premium_until); PL = !!(j && j.platby); NE = !!(j && j.neomezene);
+      DO = dat(j && j.premium_until); DU = (j && j.premium_until) || ''; PL = !!(j && j.platby); NE = !!(j && j.neomezene);
       konec(!!(j && j.email) && !p && !z);   // v10-0.8: zkušební dny skončily
-      try { sessionStorage.setItem(K, JSON.stringify({ p: p, z: z, d: DO, pl: PL, n: NE, t: Date.now() })); } catch (e) { }
+      try { sessionStorage.setItem(K, JSON.stringify({ p: p, z: z, d: DO, u: DU, pl: PL, n: NE, t: Date.now() })); } catch (e) { }
       nastav(p, z); if (p && !bylo) { uklid(); try { dispatchEvent(new Event('banger:panel')); } catch (e) { } }
       else if (!p && bylo) location.reload();
     }).catch(function () { });

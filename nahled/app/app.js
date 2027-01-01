@@ -4,7 +4,8 @@
 // Data: /data/dnes.json (generátor), účet a kredity: /api/*.php (server-v0.3).
 // Všechna data se vkládají přes textContent, nikdy jako HTML.
 'use strict';
-const VERZE = 'app-v5.3';   // app-v5.3 (zavri-v1.0, 1. 1. 2027): rozbalené se samo zavře mimo obraz (zavri.js)
+const VERZE = 'app-v5.4';   // app-v5.4 (konec-zkousky-v1.0, 1. 1. 2027): zkoušející vidí, o co všechno přijde
+// app-v5.3:   // app-v5.3 (zavri-v1.0, 1. 1. 2027): rozbalené se samo zavře mimo obraz (zavri.js)
 //   // app-v5.2 (den-noci-v1.0, 1. 1. 2027): hokejový den do 10:00, Tip dne patří k noci, čas vůči teď (kdyTed)
 // app-v5.1:   // app-v5.1 (goly-dop-v2.0, Lukáš 1. 1. 2027 0:24): u gólů „Góly nám teď nevycházejí“ + obhajoba a obě čísla, věty podle živé bilance
 // app-v5.0:   // app-v5.0 (zive-v2.0, Lukáš 31. 12. 23:05): živý stav zápasů a vyhodnocení tipu z /api/zive.php
@@ -736,8 +737,29 @@ function vipBlok() {   // app-v2.38 (Lukáš + Petr 29. 12.): VIP zrušeno – T
   $('#prihlasen').prepend(d);
 }
 
+// app-v5.4 konec-zkousky-v1.0 (Lukáš 1. 1. 2027 3:02): zkoušející vidí v nabídce, o co VŠECHNO přijde – stejný seznam jako Účet na webu
+// (šablona #ucZkT v index.html = postav.py zk_ztraty_html z PREDPLATNE). Nadpis s dnem a časem konce, 3 hlavní ztráty, zbytek rozbalitelně.
+function zkZtraty(kdy) {
+  const t = document.getElementById('ucZkT'), nab = $('#nabidka'); if (!t || !t.content || !nab) return false;
+  const stary = nab.querySelector('.zk'); if (stary) stary.remove();
+  const dd = new Date(String(kdy).replace(' ', 'T')), ted = new Date(), zb = dd - ted; if (!(zb > 0)) return false;
+  const d0 = new Date(ted.getFullYear(), ted.getMonth(), ted.getDate()), d1 = new Date(dd.getFullYear(), dd.getMonth(), dd.getDate());
+  const dny = Math.round((d1 - d0) / 864e5), c = dd.getHours() + ':' + ('0' + dd.getMinutes()).slice(-2);
+  const den = ['v neděli', 'v pondělí', 'v úterý', 've středu', 've čtvrtek', 'v pátek', 'v sobotu'][dd.getDay()], kr = zb < 864e5;
+  const z = t.content.firstElementChild.cloneNode(true);
+  z.querySelectorAll('.zk-b, .zk-z, .zk-dk').forEach((x) => x.remove());   // tlačítko a poznámka jsou v nabídce aplikace
+  z.classList.toggle('zk-posl', kr);
+  z.querySelector('.zk-k').textContent = kr ? 'Poslední den zkoušky' : 'Zkouška končí ' + den + ' ' + dd.getDate() + '.\u00a0' + (dd.getMonth() + 1) + '. v\u00a0' + c;
+  z.querySelector('.zk-h').textContent = (dny <= 0 ? 'Dnes v\u00a0' + c : dny === 1 ? 'Zítra v\u00a0' + c : 'Za ' + dny + (dny < 5 ? ' dny' : ' dní')) + ' ti zmizí';
+  const pp = nab.querySelector('.pp-app'); if (pp) pp.hidden = true;
+  nab.insertBefore(z, $('#hlavniTlacitko'));
+  const g = nab.querySelector('.pozn.gar'); if (g) g.hidden = true;   // „Bez karty“ platí jen pro zkoušku, ne pro předplatné
+  return true;
+}
+
 function nastavNabidku() {
   const btn = $('#hlavniTlacitko'), pozn = $('#hlavniPozn');
+  { const n = $('#nabidka'), z = n && n.querySelector('.zk'), pp = n && n.querySelector('.pp-app'), g = n && n.querySelector('.pozn.gar'); if (z) z.remove(); if (pp) pp.hidden = false; if (g) g.hidden = false; }   // app-v5.3
   $('#nabidka-s').hidden = !!(st.ja && st.ja.premium && !st.zkouska);   // app-v1.29: i s nadpisem; app-v2.47: zkoušející nabídku vidí
   if (!st.ja) {
     btn.textContent = 'Vyzkoušet zdarma';
@@ -745,6 +767,7 @@ function nastavNabidku() {
   } else if (st.zkouska) {
     btn.textContent = 'Pokračovat i po zkoušce';
     pozn.textContent = st.ja.premium_until ? 'Zkoušku máš do ' + new Date(st.ja.premium_until.replace(' ', 'T')).toLocaleDateString('cs-CZ') + '. Pak se všechno zase zamkne.' : 'Po zkoušce se všechno zase zamkne.';
+    if (st.ja.premium_until && zkZtraty(st.ja.premium_until)) pozn.textContent = 'Zrušíš kdykoli jedním klepnutím.';   // app-v5.4 konec-zkousky-v1.0
   } else {
     btn.textContent = 'Odemknout Premium';
     pozn.textContent = 'Střelci a góly každý den.';   // app-v1.15: bez ceny

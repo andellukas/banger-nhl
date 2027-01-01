@@ -65,7 +65,7 @@
     $('#ucTipEmail').checked = !!ja.tip_dne_email;
     $('#ucZrusit').hidden = !!ja.neomezene || !(ja.premium && new Date(String(ja.premium_until).replace(' ', 'T')) - Date.now() > 4 * 864e5);   // zkušební 3 dny nejsou předplatné
     var box = $('#ucPlany'); box.textContent = '';
-    st.produkty.filter(function (p) { return (p.premium_days > 0 || p.monthly) && p.plan !== 'vip'; }).forEach(function (p) {
+    if (!(ja.premium && !ja.zaplaceno)) st.produkty.filter(function (p) { return (p.premium_days > 0 || p.monthly) && p.plan !== 'vip'; }).forEach(function (p) {   // konec-zkousky-v1.0: zkoušející má místo řádku Koupit blok se ztrátami a jedním tlačítkem
       var r = document.createElement('div'); r.className = 'uc-plan' + (p.plan === 'vip' ? ' vip' : '');
       var t = document.createElement('span'); t.className = 'uc-pt';
       var b = document.createElement('b'); b.textContent = p.title; t.appendChild(b);
@@ -75,11 +75,7 @@
       r.appendChild(t); r.appendChild(p.price_czk > 0 ? k : el('small', 'uc-brzy', ''));
       box.appendChild(r);   // predplatne-v1.6: řádky Koupit vždy (v1.3 je bez placení schovala); příčina v1.3: box.appendChild byl omylem v komentáři
     });
-    if (ja.premium && !ja.zaplaceno) {   // predplatne-v1.5: zkoušející – o co po zkoušce přijde + cesta na Ceník
-      var zt = box.getAttribute('data-ztrata') || '', dd = new Date(String(ja.premium_until).replace(' ', 'T'));
-      var rz = document.createElement('p'); rz.className = 'uc-ztrata'; rz.textContent = 'Po ' + dd.getDate() + '.\u00a0' + (dd.getMonth() + 1) + '. přijdeš o: ' + zt + '.'; box.appendChild(rz);
-      var ac = document.createElement('a'); ac.className = 'uc-cenik'; ac.href = KOREN + 'cenik.html'; ac.textContent = 'Co dostaneš za 249 Kč'; var ach = document.createElement('span'); ach.className = 'chev'; ac.appendChild(ach); box.appendChild(ac);   // predplatne-v1.8 (kritik 5): textový odkaz, v kartě jediné tlačítko Koupit
-    }
+    if (ja.premium && !ja.zaplaceno) zkBlok(ja, box);   // konec-zkousky-v1.0 (Lukáš 1. 1. 3:02): o co všechno zkoušející přijde – místo řádku „Po 3. 1. přijdeš o: …“
     $('#ucPlatInfo').textContent = 'Platba kartou, Apple Pay, Google Pay nebo převodem přes GoPay.';
     $('#ucPlatInfo').hidden = false; var zp = document.querySelector('#ucIn .z-prodej'); if (zp) zp.hidden = !box.children.length || (ja.premium && ja.zaplaceno) || konec;   // predplatne-v1.8: po zkoušce jen jedno hlavní tlačítko (Pokračovat v kartě nahoře)
     $('#ucVipR').onclick = function () {   // kritik: řádek Telegram jde rovnou připojit
@@ -90,6 +86,52 @@
     var tgr = $('#ucTgR'); if (tgr) { tgr.hidden = !(ja.premium && ja.telegram && ja.vip_telegram); var ts = $('#ucTgS'); ts.textContent = ''; var ta = document.createElement('a'); ta.href = KOREN + 'telegram.html'; ta.textContent = 'připojený · Klub ›'; ts.appendChild(ta); }
   }
 
+  // konec-zkousky-v1.0 (Lukáš 1. 1. 2027 3:02): blok „Za 2 dny ti zmizí“ ze šablony #ucZkT (postav.py, seznam = PREDPLATNE hotovo, seřazený podle hodnoty).
+  // Nadpis s přesným dnem a časem konce, 3 nejcennější ztráty s přínosem, zbytek rozbalitelně, jedno tlačítko. Posledních 24 h: blok nahoře nad účtem.
+  var DNY = ['v neděli', 'v pondělí', 'v úterý', 've středu', 've čtvrtek', 'v pátek', 'v sobotu'];
+  function denV(d) { return DNY[d.getDay()]; }
+  function cas(d) { return d.getHours() + ':' + ('0' + d.getMinutes()).slice(-2); }
+  function zkBlok(ja, box) {
+    var t = document.getElementById('ucZkT'); if (!t || !t.content) return;
+    var dd = new Date(String(ja.premium_until).replace(' ', 'T')), ted = new Date(), zb = dd - ted;
+    var d0 = new Date(ted.getFullYear(), ted.getMonth(), ted.getDate()), d1 = new Date(dd.getFullYear(), dd.getMonth(), dd.getDate());
+    var dny = Math.round((d1 - d0) / 864e5), dat = dd.getDate() + '.\u00a0' + (dd.getMonth() + 1) + '.', c = cas(dd);
+    var z = t.content.firstElementChild.cloneNode(true), kr = zb < 864e5;
+    z.classList.toggle('zk-posl', kr);
+    z.querySelector('.zk-k').textContent = kr ? (dny <= 0 ? 'Poslední den zkoušky' : 'Poslední hodiny zkoušky') : 'Zkouška končí ' + denV(dd) + ' ' + dat + ' v\u00a0' + c;
+    z.querySelector('.zk-h').textContent = (dny <= 0 ? 'Dnes v\u00a0' + c : dny === 1 ? 'Zítra v\u00a0' + c : 'Za ' + dny + (dny < 5 ? ' dny' : ' dní')) + ' ti zmizí';
+    var b = z.querySelector('.zk-b');
+    b.addEventListener('click', function () { var p = (st.produkty || []).find(function (x) { return x.product === 'premium_month'; }); if (p) otevriNakup(p, false, b); else brzy(b); });
+    box.appendChild(z);
+    var sek = box.closest('section'), k = document.querySelector('#ucIn .uc-k');
+    if (sek) sek.classList.toggle('zk-nahore', kr);
+    if (kr && sek && k && sek.nextElementSibling !== k) k.parentNode.insertBefore(sek, k);   // posledních 24 h: výš, na první obrazovku
+    if (kr) vejdi(z);
+    // důkaz z jeho zkoušky: kolik našich tipů od začátku zkoušky (3 dny před koncem) vyšlo – jen skutečná čísla, jen když vyšla aspoň polovina
+    var od = new Date(dd - 3 * 864e5), odS = od.getFullYear() + '-' + ('0' + (od.getMonth() + 1)).slice(-2) + '-' + ('0' + od.getDate()).slice(-2);
+    fetch(KOREN + 'nahled/data/tipy.json', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) {
+      var hr = ((d && d.tipy) || []).filter(function (x) { return x.tip && x.profit != null && x.gameDate >= odS; });
+      var v = hr.filter(function (x) { return x.profit > 0; }).length, n = hr.length, p = z.querySelector('.zk-dk');
+      if (!p || !n || v * 2 < n) return;
+      var ze = (n === 12 || n === 13 || n === 14 || n === 17 || /^[2347]/.test(String(n)) || (n >= 100 && n < 200)) ? 'ze' : 'z';
+      p.textContent = 'Během tvé zkoušky vyšlo '; var bb = document.createElement('b'); bb.textContent = v + '\u00a0' + ze + '\u00a0' + n; p.appendChild(bb);
+      p.appendChild(document.createTextNode(' ' + (n === 1 ? 'tipu' : 'tipů') + '.')); p.hidden = false; if (kr) vejdi(z);
+    }).catch(function () { });
+  }
+
+  // konec-zkousky-v1.0: posledních 24 h musí být celý blok i s tlačítkem na první obrazovce (Lukášův telefon 360×664) –
+  // když se nevejde, třetí ztráta se přesune do rozbalení „A k tomu N dalších věcí“ (nahoře zůstanou aspoň 2)
+  function vejdi(z) {
+    var kar = z.parentNode, l = z.querySelector('ul.zk-l:not(.zk-l2)'), d = z.querySelector('details.zk-d'); if (!kar || !l || !d) return;
+    var l2 = d.querySelector('ul.zk-l2'), n = d.querySelector('.pp-dal-n'), b = d.querySelector('.pp-dal-t b'), sm = d.querySelector('.pp-dal-t small');
+    while (l.children.length > 2 && kar.getBoundingClientRect().bottom + scrollY > innerHeight) {
+      var li = l.lastElementChild, ik = li.querySelector('.pp-i'); if (ik) ik.remove(); l2.insertBefore(li, l2.firstChild);
+      var c = l2.children.length; n.textContent = '+' + c;
+      b.textContent = 'A k tomu ' + c + ' ' + (c === 1 ? 'další věc' : c < 5 ? 'další věci' : 'dalších věcí');
+      var jm = [].slice.call(l2.querySelectorAll('b'), 0, 2).map(function (x) { return x.textContent.replace(/ /g, '\u00a0'); });
+      sm.textContent = jm.join(', ') + (c > 2 ? ' a\u00a0další' : '');
+    }
+  }
   // predplatne-v1.6: bez zapnutého placení klepnutí na Koupit nic neotevře, jen krátká šedá hláška dole (rozložení se nehne)
   function brzy(b) { if (window.BANGER_brzy) window.BANGER_brzy(b); }   // predplatne-v1.7: hláška pod klepnutým tlačítkem (plocha2.js)
   function otevriNakup(p, zUrl, b) {
@@ -108,7 +150,7 @@
     return Promise.all([api('me.php'), api('products.php')]).then(function (v) {
       st.ja = v[0] && v[0].email ? v[0] : null;
       if (st.ja && st.ja.neomezene) st.ja.zaplaceno = true;   // ucet-neomezene-v1.0: neomezené členství = předplatitel (žádná zkouška, žádný nákup)
-      try { sessionStorage.setItem('banger_ja', JSON.stringify({ p: !!(st.ja && (st.ja.premium || st.ja.vip)), z: !!(st.ja && (st.ja.zaplaceno || st.ja.vip)), d: st.ja && st.ja.premium_until ? datum(st.ja.premium_until) : '', pl: !!(st.ja && st.ja.platby), n: !!(st.ja && st.ja.neomezene), t: Date.now() })); dispatchEvent(new Event('banger:ja')); } catch (e) { }   // ostatní stránky hned bez prodejních bloků
+      try { sessionStorage.setItem('banger_ja', JSON.stringify({ p: !!(st.ja && (st.ja.premium || st.ja.vip)), z: !!(st.ja && (st.ja.zaplaceno || st.ja.vip)), d: st.ja && st.ja.premium_until ? datum(st.ja.premium_until) : '', u: (st.ja && st.ja.premium_until) || '', pl: !!(st.ja && st.ja.platby), n: !!(st.ja && st.ja.neomezene), t: Date.now() })); dispatchEvent(new Event('banger:ja')); } catch (e) { }   // ostatní stránky hned bez prodejních bloků
       if (v[1] && v[1].products) { st.produkty = v[1].products.filter(function (x) { return x.product === 'premium_month'; }); st.platby = !!v[1].payments_enabled; }   // predplatne-v1.7: prodáváme jen 249 Kč měsíčně (sezóna a další produkty z configu se ignorují)
       kresli();
       if (st.ja && koupit) { var p = st.produkty.find(function (x) { return x.product === koupit; }); koupit = null; if (p && p.price_czk > 0) otevriNakup(p, true); }
