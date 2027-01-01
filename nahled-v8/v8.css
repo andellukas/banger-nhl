@@ -3552,3 +3552,41 @@ html.v9.v9 body main .seg.ns-posun.sd-seg{-webkit-mask-image:linear-gradient(90d
 html.v9.v9 body main p.sd-leg{white-space:nowrap;overflow:hidden;text-overflow:clip}
 /* kritik-v10 bod 3: ikonky v seznamu výhod předplatného šedé (zelená jen signál) */
 html.v9.v9.v9.v9 body main .pp-i,html.v9.v9.v9.v9 body main .zk-i{filter:grayscale(1) brightness(1.3)}
+/* obsah-v1.0 (1. 1. 2027, kritik – agent OB): Jak sázet prázdný stav simulace = jedna šedá zalomená věta */
+html.v9 body main .jz-vys[hidden],html.v9 body main #brHist .jz-graf[hidden]{display:none!important}
+html.v9 body main #brHist .jz-sv.jz-pr{margin:8px 0 0;font-size:13px;font-weight:400;line-height:1.45;color:var(--s);overflow-wrap:anywhere}
+/* /obsah-v1.0 Jak sázet */
+/* obsah-v1.0 (kritik – agent OB): Statistiky týmů nepřihlášený – 3 řádky s Body zdarma + šedé zástupné pruhy v zamčeném sloupci */
+html.v9 body main.ns #stTab.st-zam th.st-h span{display:inline-flex;align-items:center;gap:4px;justify-content:flex-end}
+html.v9 body main.ns #stTab.st-zam th.st-h,html.v9 body main.ns #stTab.st-zam td.st-bd{text-align:right}
+html.v9 body main.ns #stTab.st-zam td.st-zc{text-align:right}
+html.v9 body main.ns #stTab .st-pruh{display:inline-block;height:8px;max-width:64px;border-radius:4px;background:rgba(255,255,255,.08);vertical-align:middle}
+html.v9 body main.ns #stTab.st-zam .st-tab3 tr > :last-child{width:100px;padding-right:8px}
+html.v9 body main.ns #stTab.st-zam .st-tab3 th.st-bd,html.v9 body main.ns #stTab.st-zam .st-tab3 td.st-bd{width:40px;padding:0 0 0 4px}
+html.v9 body main.ns #stTab.st-zam .st-tab3 .st-t{padding-right:4px}
+html.v9 body main.ns #stTab.st-zam .st-tab3 thead th{white-space:nowrap}
+
+html.v9 body main.ns #stTab .st-dz{display:inline-flex;align-items:center;gap:4px}
+/* /obsah-v1.0 Statistiky */
+/* obsah-v1.0 (kritik – agent OB): posuvné záložky Statistik a Střelců na mobilu až k okraji obrazovky (jako FotMob) s jemným zeslabením vpravo */
+@media (max-width:719px){
+html.v9.v9 body main.ns .seg.ns-posun{margin-right:-16px!important;border-top-right-radius:0;border-bottom-right-radius:0;
+  -webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 40px),rgba(0,0,0,.25));mask-image:linear-gradient(90deg,#000 calc(100% - 40px),rgba(0,0,0,.25))}
+html.v9.v9 body main.ns .seg.ns-posun::after{flex:0 0 16px}
+html.v9.v9 body main.ns .seg.ns-posun.na-konci{-webkit-mask-image:none;mask-image:none}
+}
+/* /obsah-v1.0 záložky */
+/* obsah-v1.0 (kritik – agent OB): Metodika – jeden styl číslování (kruhy jen u Postupu v sedmi krocích), části Podrobně tečkou jako Jak to funguje */
+html.v9 body main .met-kap .met-n.jtf-tecka{width:8px!important;height:8px!important;flex:0 0 8px!important;margin:0!important;padding:0!important;border:0!important;border-radius:50%!important;background:rgba(255,255,255,.28)!important;box-shadow:none!important}
+html.v9 body main .met-kap[open] .met-n.jtf-tecka{background:#32d17a!important;border:0!important}
+/* /obsah-v1.0 Metodika */
+/* obsah-v1.0 (kritik – agent OB): Srovnání tipařů – nadpis v hlavní kartě 20 px, nejvýš 2 řádky */
+html.v9.v9 body main .karta.srv-hero h2{font-size:20px!important;line-height:28px!important;letter-spacing:-.01em}
+/* /obsah-v1.0 Srovnání */
+/* obsah-v1.0 (kritik – agent OB): Jak to funguje hlavní karta – jedno hlavní číslo 20 px, zbylá dvě 16 px šedě (výška řádku stejná, rozložení beze změny) */
+html.v9.v9 body main .jtf-hs > div + div b{font-size:16px!important;font-weight:600;line-height:28px!important;padding-top:1px;color:var(--s)!important;letter-spacing:-.01em}
+html.v9.v9 body main .jtf-hs > div:first-child b{line-height:29px}
+/* /obsah-v1.0 Jak to funguje */
+/* obsah-v1.0 (kritik – agent OB): úvod – blok Češi v NHL / Šance na play-off / Mapy střel stejná výška řádku jako ostatní seznamy (56 px), pod první obrazovkou */
+html.v9.v9 body main .cz-odk a.odk.rd2{min-height:56px!important;padding-top:8px!important;padding-bottom:8px!important}
+/* /obsah-v1.0 úvod */

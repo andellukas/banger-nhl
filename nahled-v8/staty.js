@@ -64,6 +64,7 @@
     // nove-stranky-v1.3 (kritik 2. kolo: jeden typ přepínače na webu): segmentový přepínač jako Body/Góly/Brankáři, na mobilu ve dvou řadách, nic useknutého
     var KR = {};
     var seg = el('div', 'seg ns-seg ns-posun st-seg'); seg.setAttribute('role', 'group'); seg.setAttribute('aria-label', 'Seřadit podle');   // nove-stranky-v1.4: jeden posuvný řádek
+    (function (s) { function k() { s.classList.toggle('na-konci', s.scrollLeft + s.clientWidth >= s.scrollWidth - 2); } s.addEventListener('scroll', k, { passive: true }); addEventListener('resize', k); setTimeout(k, 0); })(seg);   // obsah-v1.0: bez zeslabení na konci řady
     ['xgp', 'xgf', 'xga', 'l10', 'hdf', 'fin', 'gk'].map(function (k) { return COL.filter(function (c) { return c.k === k; })[0]; }).forEach(function (c) {   // 1. řada 4 hlavní, 2. řada 3
       var b = el('button', '', KR[c.k] || c.n.replace(' ↓', '')); b.type = 'button'; b.dataset.k = c.k; b.title = c.n.replace(' ↓', '');
       b.addEventListener('click', function () { st.k = c.k; st.smer = c.up ? -1 : 1; kresli(); try { b.scrollIntoView({ block: 'nearest', inline: 'nearest' }); } catch (e) { } });
@@ -120,10 +121,12 @@
       var va = ta[c.k], vh = th[c.k], la = c.up ? va > vh : va < vh, lh = c.up ? vh > va : vh < va;
       var r = el('div', 'st-z-r');   // 5 sloupců: hodnota | pořadí | ukazatel | pořadí | hodnota
       r.appendChild(el('span', 'st-z-v num' + (la ? ' lep' : ''), c.f(va))); r.appendChild(el('small', 'st-z-p num', rk[A][c.k] + '.'));
-      var mm = el('span', 'st-z-m', c.n.replace(' ↓', '')), pz = !c.up ? 'méně = lepší' : c.k === 'fin' ? 'góly nad šance' : c.k === 'gk' ? 'ušetřené góly' : ''; if (pz) mm.appendChild(el('small', 'st-z-pozn', pz)); r.appendChild(mm);   // nove-stranky-v2.0 (kritik celku 13); v1.7: šipka ↓ vysvětlená
+      var mm = el('span', 'st-z-m', c.n.replace(' ↓', '')); r.appendChild(mm);   // obsah-v1.0 (kritik): popisek na 1 řádek, vysvětlení v „Co znamenají řádky?“ pod řádky
       r.appendChild(el('small', 'st-z-p num', rk[H][c.k] + '.')); r.appendChild(el('span', 'st-z-v num' + (lh ? ' lep' : ''), c.f(vh)));
       k.appendChild(r);
     });
+    var ot = el('details', 'ot st-z-ot'), su = el('summary', '', 'Co znamenají řádky?'); su.appendChild(el('span', 'chev')); ot.appendChild(su);   // obsah-v1.0: vysvětlení zavřené
+    var vy = el('div', 'st-vys'); vysvetlivky(vy); ot.appendChild(vy); k.appendChild(ot);
     var odk = el('a', 'odk', 'Celá tabulka týmů'); odk.href = KOR + 'statistiky.html'; odk.appendChild(el('span', 'chev')); k.appendChild(odk);
     box.hidden = false;
   }

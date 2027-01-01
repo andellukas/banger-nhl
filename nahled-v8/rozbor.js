@@ -148,6 +148,7 @@
     var D2 = {}; try { D2 = JSON.parse((hk && hk.dataset.dat) || '{}'); } catch (e) { }
     // nove-stranky-v1.4 (koordinátor: jeden typ přepínače): výběr zápasu jako segment v jednom posuvném řádku (jako záložky FotMob)
     var seg = el('div', 'seg ns-seg ns-posun sd-seg'); seg.setAttribute('role', 'group'); seg.setAttribute('aria-label', 'Zápas');
+    (function (s) { function k() { s.classList.toggle('na-konci', s.scrollLeft + s.clientWidth >= s.scrollWidth - 2); } s.addEventListener('scroll', k, { passive: true }); addEventListener('resize', k); setTimeout(k, 0); })(seg);   // obsah-v1.0: bez zeslabení na konci řady
     function tl(txt, gid) { var b = el('button', '', txt); b.type = 'button'; b.dataset.k = gid == null ? '' : String(gid); b.setAttribute('aria-pressed', gid == null ? 'true' : 'false');
       b.addEventListener('click', function () { vyber = gid; seg.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
         try { b.scrollIntoView({ block: 'nearest', inline: 'nearest' }); } catch (e) { } kresli(); }); b.title = gid == null ? '' : ((M2[(zz.filter(function (q) { return q.gameId === gid; })[0] || {}).away] || '') + ' – ' + (M2[(zz.filter(function (q) { return q.gameId === gid; })[0] || {}).home] || '')); seg.appendChild(b); }
