@@ -1,6 +1,6 @@
 {
  "model": "CORE 4.3 SE v2.5",
- "vytvoreno": "2027-01-01T15:31:01Z",
+ "vytvoreno": "2027-01-01T15:47:13Z",
  "den": "2027-01-01",
  "tipDne": 2026020654,
  "tipyZamcene": false,
@@ -16,7 +16,7 @@
  },
  "bezTipuDen": null,
  "favorite": [],
- "aktualizace": "2027-01-01T15:28:18Z",
+ "aktualizace": "2027-01-01T15:43:35Z",
  "zapasy": [
   {
    "gameId": 2026020650,
@@ -24,7 +24,7 @@
    "start": "2027-01-01T19:00:00Z",
    "home": "NSH",
    "away": "FLA",
-   "predictedAt": "2027-01-01T15:28:18+00:00",
+   "predictedAt": "2027-01-01T15:43:35+00:00",
    "version": "shadow-v1.21",
    "tip": null,
    "sha": "ffcad10aeabdb845",
@@ -121,7 +121,7 @@
    "start": "2027-01-01T20:00:00Z",
    "home": "CHI",
    "away": "BOS",
-   "predictedAt": "2027-01-01T15:28:18+00:00",
+   "predictedAt": "2027-01-01T15:43:35+00:00",
    "version": "shadow-v1.21",
    "tip": null,
    "sha": "eb0ee3a764e6374b",
@@ -227,7 +227,7 @@
    "start": "2027-01-01T21:00:00Z",
    "home": "ANA",
    "away": "NJD",
-   "predictedAt": "2027-01-01T15:28:18+00:00",
+   "predictedAt": "2027-01-01T15:43:35+00:00",
    "version": "shadow-v1.21",
    "tip": null,
    "sha": "7d49a1560b5ea8ac",
@@ -320,7 +320,7 @@
    "start": "2027-01-01T21:00:00Z",
    "home": "SJS",
    "away": "PHI",
-   "predictedAt": "2027-01-01T15:28:18+00:00",
+   "predictedAt": "2027-01-01T15:43:35+00:00",
    "version": "shadow-v1.21",
    "tip": null,
    "sha": "ff96c54ae7f388df",
@@ -417,7 +417,7 @@
    "start": "2027-01-01T23:00:00Z",
    "home": "PIT",
    "away": "MIN",
-   "predictedAt": "2027-01-01T15:28:18+00:00",
+   "predictedAt": "2027-01-01T15:43:35+00:00",
    "version": "shadow-v1.21",
    "tip": "away",
    "sha": "984145eaad8d777c",
@@ -963,13 +963,13 @@
    "start": "2027-01-03T00:00:00Z",
    "home": "TBL",
    "away": "BUF",
-   "predictedAt": "2027-01-01T12:12:45+00:00",
+   "predictedAt": "2027-01-01T15:43:35+00:00",
    "version": "shadow-v1.21",
    "tip": null,
-   "sha": "e065173188f5828f",
+   "sha": "3741e70ac8b3588f",
    "homeShort": "Tampa Bay",
    "awayShort": "Buffalo",
-   "pHome": 0.509,
+   "pHome": 0.491,
    "marketPHome": null,
    "decHome": null,
    "decAway": null,
@@ -991,8 +991,8 @@
    "hasGoals": true,
    "cas": "v noci 1:00",
    "kdy": "v noci na neděli 1:00",
-   "fav": "TBL",
-   "favShort": "Tampa Bay",
+   "fav": "BUF",
+   "favShort": "Buffalo",
    "favP": 0.509,
    "vyplatiOd": 1.97,
    "edge": null,
@@ -1021,11 +1021,11 @@
    "gkAlt": {
     "TBL": [
      "Hildeby",
-     0.5019
+     0.484
     ],
     "BUF": [
      "Lyon",
-     0.4936
+     0.5115
     ]
    },
    "gkNepotvrzen": [
