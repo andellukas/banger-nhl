@@ -217,7 +217,7 @@ Jednoduše: Každý den se díváme, kde jsme se spletli. Model ale neměníme n
 
 # Dnešní stav
 
-Stav dat: 01. 01. 2027 21:47 (český čas). Model CORE 4.3 SE v2.5. Časy zápasů jsou v českém čase.
+Stav dat: 01. 01. 2027 21:50 (český čas). Model CORE 4.3 SE v2.5. Časy zápasů jsou v českém čase.
 Šance = odhad modelu, že tým vyhraje (včetně prodloužení a nájezdů). Tip = model vidí výhodu proti kurzu sázkovek; „vyplatí se od kurzu X“ = sázka má smysl jen při kurzu aspoň X. Bez tipu = model nevidí výhodnou sázku.
 
 == Zápasy dnes (1. 1. 2027, hokejový večer) ==
@@ -225,7 +225,7 @@ Stav dat: 01. 01. 2027 21:47 (český čas). Model CORE 4.3 SE v2.5. Časy zápa
 - Boston Bruins (hosté) – Chicago Blackhawks (domácí), začátek Hraje se. Zápas už se hraje, výsledek ještě nemáme. Šance: Chicago 45 %, Boston 55 %. Nejlepší český kurz: Chicago 2,18 (Betano), Boston 1,70 (Betano). Bez tipu (favorit Boston 55 %). Brankáři: Chicago Drew Commesso (potvrzený), Boston Jeremy Swayman (potvrzený). Češi: Zacha (Boston), Pastrňák (Boston). Tip uložen 01. 01. 20:45, kontrolní kód d53ee0389b3d25a8, detail https://banger-tipy.cz/nahled/zapas/2027-01-01-boston-chicago.html
 - New Jersey Devils (hosté) – Anaheim Ducks (domácí), začátek 22:00. Šance: Anaheim 43 %, New Jersey 57 %. Nejlepší český kurz: Anaheim 2,18 (Betano), New Jersey 1,70 (Betano). Bez tipu (favorit New Jersey 57 %). Brankáři: Anaheim Laurent Brossoit (potvrzený), New Jersey Connor Hellebuyck (potvrzený). Tip uložen 01. 01. 21:31, kontrolní kód e2109b0f5fb93838, detail https://banger-tipy.cz/nahled/zapas/2027-01-01-new-jersey-anaheim.html
 - Philadelphia Flyers (hosté) – San Jose Sharks (domácí), začátek 22:00. Šance: San Jose 49 %, Philadelphia 51 %. Nejlepší český kurz: San Jose 1,83 (Betano), Philadelphia 1,98 (Betano). Bez tipu (favorit Philadelphia 51 %). Brankáři: San Jose Alex Nedeljkovic (potvrzený), Philadelphia Joseph Woll (potvrzený). Tip uložen 01. 01. 21:31, kontrolní kód ceba086d043b37d2, detail https://banger-tipy.cz/nahled/zapas/2027-01-01-philadelphia-san-jose.html
-- Minnesota Wild (hosté) – Pittsburgh Penguins (domácí), začátek v noci 0:00. Šance: Pittsburgh 27 %, Minnesota 73 %. Nejlepší český kurz: Pittsburgh 2,77 (Betano), Minnesota 1,45 (Betano). Bez tipu (favorit Minnesota 73 %). Brankáři: Pittsburgh Sergei Murashov (nepotvrzený), Minnesota Jesper Wallstedt (potvrzený). Tip uložen 01. 01. 21:31, kontrolní kód b4126c463e4513a0, detail https://banger-tipy.cz/nahled/zapas/2027-01-01-minnesota-pittsburgh.html
+- Minnesota Wild (hosté) – Pittsburgh Penguins (domácí), začátek v noci 0:00. Šance: Pittsburgh 27 %, Minnesota 73 %. Nejlepší český kurz: Pittsburgh 2,77 (Betano), Minnesota 1,45 (Betano). TIP: Vsaď na tým Minnesota, vyplatí se od kurzu 1,37. (Tip dne) Brankáři: Pittsburgh Sergei Murashov (nepotvrzený), Minnesota Jesper Wallstedt (potvrzený). Tip uložen 01. 01. 21:31, kontrolní kód b4126c463e4513a0, detail https://banger-tipy.cz/nahled/zapas/2027-01-01-minnesota-pittsburgh.html
 
 == Zápasy zítra (2. 1. 2027, hokejový večer) ==
 - Montréal Canadiens (hosté) – Florida Panthers (domácí), začátek 19:00. Šance: Florida 64 %, Montréal 36 %. Nejlepší český kurz: Florida 1,70 (Betano), Montréal 2,05 (Betano). Bez tipu (favorit Florida 64 %). Brankáři: Florida Jacob Markstrom (podle posledního zápasu), Montréal Jacob Fowler (podle posledního zápasu). Tip uložen 01. 01. 21:31, kontrolní kód 2ae475259b88c3db, detail https://banger-tipy.cz/nahled/zapas/2027-01-02-montreal-florida.html

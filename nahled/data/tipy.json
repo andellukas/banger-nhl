@@ -5172,7 +5172,7 @@
    "away": "MIN",
    "predictedAt": "2027-01-01T20:31:18+00:00",
    "version": "shadow-v1.21",
-   "tip": null,
+   "tip": "away",
    "sha": "b4126c463e4513a0",
    "homeShort": "Pittsburgh",
    "awayShort": "Minnesota",

@@ -1,60 +1,21 @@
 {
  "model": "CORE 4.3 SE v2.5",
- "vytvoreno": "2027-01-01T20:47:05Z",
+ "vytvoreno": "2027-01-01T20:50:41Z",
  "den": "2027-01-01",
- "tipDne": null,
+ "tipDne": 2026020654,
  "tipyZamcene": false,
- "tipuDnes": 0,
- "tipDneDruh": "zadny",
- "tipDneTym": null,
- "tipDneOd": null,
- "tipDneKurz": null,
- "tipDneKurzCZ": null,
- "bezTipuDen": "2027-01-01",
- "favorite": [
-  {
-   "gameId": 2026020654,
-   "slug": "2027-01-01-minnesota-pittsburgh",
-   "tym": "MIN",
-   "kratce": "Minnesota",
-   "jmeno": "Minnesota Wild",
-   "souper": "Pittsburgh",
-   "doma": false,
-   "p": 0.7316,
-   "kurz": 1.45,
-   "saz": "Betano",
-   "cas": "v noci 0:00",
-   "url": "../zapas/2027-01-01-minnesota-pittsburgh.html"
-  },
-  {
-   "gameId": 2026020652,
-   "slug": "2027-01-01-new-jersey-anaheim",
-   "tym": "NJD",
-   "kratce": "New Jersey",
-   "jmeno": "New Jersey Devils",
-   "souper": "Anaheim",
-   "doma": false,
-   "p": 0.5667,
-   "kurz": 1.7,
-   "saz": "Betano",
-   "cas": "22:00",
-   "url": "../zapas/2027-01-01-new-jersey-anaheim.html"
-  },
-  {
-   "gameId": 2026020653,
-   "slug": "2027-01-01-philadelphia-san-jose",
-   "tym": "PHI",
-   "kratce": "Philadelphia",
-   "jmeno": "Philadelphia Flyers",
-   "souper": "San Jose",
-   "doma": false,
-   "p": 0.5141,
-   "kurz": 1.98,
-   "saz": "Betano",
-   "cas": "22:00",
-   "url": "../zapas/2027-01-01-philadelphia-san-jose.html"
-  }
- ],
+ "tipuDnes": 1,
+ "tipDneDruh": "model",
+ "tipDneTym": "MIN",
+ "tipDneOd": 1.37,
+ "tipDneKurz": 1.45,
+ "tipDneKurzCZ": {
+  "kurz": 1.45,
+  "saz": "Betano",
+  "url": "https://www.betano.cz/quoten/e-e/97428498"
+ },
+ "bezTipuDen": null,
+ "favorite": [],
  "aktualizace": "2027-01-01T20:31:18Z",
  "zapasy": [
   {
@@ -140,7 +101,7 @@
    },
    "gkAlt": {},
    "gkNepotvrzen": [],
-   "verdikt": "Dnes nesázet. Nejblíž má Florida (57 %), výhoda žádná.",
+   "verdikt": "Tady ne. Kurz neplatí víc, než by měl.",
    "rozborZamceny": false,
    "tipDrive": null
   },
@@ -236,7 +197,7 @@
    },
    "gkAlt": {},
    "gkNepotvrzen": [],
-   "verdikt": "Dnes nesázet: favorit Boston (55 %), kurz nic nepřidává.",
+   "verdikt": "Na vítěze bez sázky – nic tu nepřeplácí.",
    "rozborZamceny": false,
    "tipDrive": null
   },
@@ -422,7 +383,7 @@
    "away": "MIN",
    "predictedAt": "2027-01-01T20:31:18+00:00",
    "version": "shadow-v1.21",
-   "tip": null,
+   "tip": "away",
    "sha": "b4126c463e4513a0",
    "homeShort": "Pittsburgh",
    "awayShort": "Minnesota",
@@ -452,7 +413,7 @@
    "favShort": "Minnesota",
    "favP": 0.7316,
    "vyplatiOd": 1.37,
-   "edge": null,
+   "edge": 0.0497,
    "cesi": [],
    "brankari": {
     "PIT": {
@@ -503,8 +464,8 @@
    "gkNepotvrzen": [
     "PIT"
    ],
-   "verdikt": null,
-   "rozborZamceny": true,
+   "verdikt": "Minnesota od kurzu 1,37. Kurz je o 6 % vyšší, než má být.",
+   "rozborZamceny": false,
    "tipDrive": null
   },
   {
