@@ -10,9 +10,12 @@ jobs:
   stav:
     runs-on: ubuntu-latest
     steps:
+      - name: Skrýt e-mail v logu (soukromi-v1.0, 1. 1. 2027 – repo je veřejné, dřív byl e-mail vidět v hlavičce kroku)
+        run: echo "::add-mask::$(jq -r '.inputs.email // ""' "$GITHUB_EVENT_PATH")"
       - name: Stav
-        env: { DB_PASS: "${{ secrets.DB_PASS }}", EMAIL: "${{ inputs.email }}" }
+        env: { DB_PASS: "${{ secrets.DB_PASS }}" }
         run: |
+          EMAIL=$(jq -r '.inputs.email // ""' "$GITHUB_EVENT_PATH")
           echo "$EMAIL" | grep -Eq '^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[a-z]{2,}$' || { echo "špatný e-mail"; exit 1; }
           sudo apt-get install -y -qq mariadb-client >/dev/null
           mysql -h sql24.web4u.cz -u bangerti -p"$DB_PASS" bangerti -e "SELECT (telegram_id IS NOT NULL) AS propojeny, (vip_invite_url IS NOT NULL) AS ma_pozvanku_kanal, (klub_invite_url IS NOT NULL) AS ma_pozvanku_klub, (premium_until > NOW()) AS predplatne FROM users WHERE email = '$EMAIL'"

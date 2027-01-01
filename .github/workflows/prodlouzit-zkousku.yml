@@ -11,9 +11,12 @@ jobs:
   prodlouzit:
     runs-on: ubuntu-latest
     steps:
+      - name: Skrýt e-mail v logu (soukromi-v1.0, 1. 1. 2027 – repo je veřejné, dřív byl e-mail vidět v hlavičce kroku)
+        run: echo "::add-mask::$(jq -r '.inputs.email // ""' "$GITHUB_EVENT_PATH")"
       - name: Prodloužit
-        env: { DB_PASS: "${{ secrets.DB_PASS }}", EMAIL: "${{ inputs.email }}", DNI: "${{ inputs.dni }}" }
+        env: { DB_PASS: "${{ secrets.DB_PASS }}", DNI: "${{ inputs.dni }}" }
         run: |
+          EMAIL=$(jq -r '.inputs.email // ""' "$GITHUB_EVENT_PATH")
           echo "$EMAIL" | grep -Eq '^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[a-z]{2,}$' || { echo "špatný e-mail"; exit 1; }
           echo "$DNI" | grep -Eq '^[1-9][0-9]?$' || { echo "špatný počet dní"; exit 1; }
           sudo apt-get install -y -qq mariadb-client >/dev/null
