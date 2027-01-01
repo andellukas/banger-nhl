@@ -3538,3 +3538,17 @@ html.v9.v9 body main .jtf-hero > .jtf-hs{margin-top:8px!important;padding-top:8p
 html.v9.v9 body main section.sek.jtf-kr{margin-top:16px!important}
 html.v9.v9 body main section.sek.jtf-kr > .sek-h{margin-bottom:8px!important}
 @media (max-height:659px){html.v9.v9 body main .jtf-hero > .jtf-hs{padding-top:4px!important}}
+/* kritik-v10 bod 12: Účet – dlouhý e-mail se vejde (zalomí se kdekoli, zarovnaný vpravo) */
+html.v9.v9 body main .uc-r{gap:16px}
+html.v9.v9 body main .uc-r > span{flex:none}
+html.v9.v9 body main .uc-r > b#ucEmail{min-width:0;flex:1 1 auto;text-align:right;overflow-wrap:anywhere;word-break:break-word;white-space:normal!important;overflow:visible!important;text-overflow:clip!important}
+/* kritik-v10 bod 13: Jak sázet – rychlá volba rozpočtu a další klikací prvky aspoň 44 px */
+html.v9.v9 body main .jz-chips button,html.v9.v9 body main .jz-seg button,html.v9.v9 body main .jz-osa a,html.v9.v9 body main .jz-karta button{min-height:44px!important}
+html.v9.v9 body main .jz-chips button{display:inline-flex;align-items:center;justify-content:center}
+/* kritik-v10 bod 14/15: Střelci a Play-off – podnadpis přes celou šířku (vyvážené řádky), bez prázdné zamčené tabulky, přepínač zápasů s vyblednutím na kraji, vysvětlivka na 1 řádek */
+html.v9.v9 body main .tit p#sdSub,html.v9.v9 body main.ns .tit p{max-width:none!important;text-wrap:balance}
+html.v9.v9 body main #sdBox:has(.sd-zr){display:none!important}
+html.v9.v9 body main .seg.ns-posun.sd-seg{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 32px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 32px),transparent)}
+html.v9.v9 body main p.sd-leg{white-space:nowrap;overflow:hidden;text-overflow:clip}
+/* kritik-v10 bod 3: ikonky v seznamu výhod předplatného šedé (zelená jen signál) */
+html.v9.v9.v9.v9 body main .pp-i,html.v9.v9.v9.v9 body main .zk-i{filter:grayscale(1) brightness(1.3)}

@@ -156,7 +156,7 @@
     // nove-stranky-v1.5 (kritik 4. kolo): přepínač nad kartou (bez vnořeného podkladu), jako Body/Góly
     var sg0 = box.parentNode && box.parentNode.querySelector(':scope > .sd-seg'); if (sg0) sg0.parentNode.removeChild(sg0);
     if (box.parentNode) box.parentNode.insertBefore(seg, box); else box.appendChild(seg);
-    box.appendChild(el('p', 'rb-leg sd-leg', 'Šance, že hráč dá aspoň jeden gól, zeleně od ' + ZELENA + ' %. „od ' + top.h.od + '“ = vyplatí se od kurzu ' + top.h.od + '.'));
+    box.appendChild(el('p', 'rb-leg sd-leg', 'Zeleně od ' + ZELENA + '\u00a0% · „od“ = vyplatí se od kurzu'));
     var sez = el('div', 'sd-list'); box.appendChild(sez);
     var vic = el('button', 'sd-vic'); vic.type = 'button'; box.appendChild(vic);
     var kolik = 20;

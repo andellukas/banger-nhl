@@ -27,7 +27,7 @@
       // nove-stranky-v1.4 (kritik 3. kolo): pořadí „48. z 140“ vpravo místo „odhad“ / „potvrzený“ (potvrzení je v hlavičce zápasu)
       var st = b.lastElementChild;
       if (g.rk && st && st !== bj && !st.classList.contains('bj')) {   // nove-stranky-v1.7 (kritik 6. kolo): „48. ze 140 · odhad“ – pořadí i stav, „ze“ jako v Rozboru
-        var sv = (st.textContent || '').trim(); st.className = 'bd-rk num'; st.textContent = g.rk + '.' + (sv ? NB + '·' + NB + sv : NB + zze(g.N) + NB + g.N);   /* „ze 140“ je v hlavičce sekce, jméno se musí vejít */ st.title = 'Naše pořadí ' + zze(g.N) + ' ' + g.N + ' brankářů (sezóna)'; }
+        var sv = (st.textContent || '').trim(); st.className = 'bd-rk num'; st.textContent = g.rk + '.' + NB + zze(g.N) + NB + g.N; void sv;   /* kritik-v10 bod 16: vždy „48. ze 140“ (odhad/potvrzený je v hlavičce zápasu) */   /* „ze 140“ je v hlavičce sekce, jméno se musí vejít */ st.title = 'Naše pořadí ' + zze(g.N) + ' ' + g.N + ' brankářů (sezóna)'; }
     });
     // čas potvrzení do hlavičky zápasu (v řádku brankáře by se nevešlo jméno): „· potvrzeno 17:30“
     var cas = z.gk.filter(function (g) { return g.pot && g.cas; }).map(function (g) { return g.cas; }).sort().pop();

@@ -108,7 +108,7 @@
         if (a.closest('.plan-h') && !a.parentNode.querySelector('.pp-dalsi')) { var dl = document.createElement('a'); dl.className = 'btn-s pp-dalsi'; dl.href = location.origin + S; dl.textContent = 'Ukázat dnešní tipy'; a.parentNode.insertBefore(dl, a.nextSibling); }   // predplatne-v1.2: v Ceníku hlavní Předplatit + vedlejší tipy
         var bl = a.closest('.akce, .nab, .gar-k') || a.parentNode;
         var prv = true, zt0 = hero && hero.querySelector('a[href*="zapas"]:not(.pp-r)');
-        bl.querySelectorAll('.cena, .gar, .cen-o').forEach(function (x) { var y = x.closest('.cena, .gar') || x; if (prv && DO && y.matches('.cena, .gar')) { y.textContent = posl() ? posl() + (zt0 ? '' : ' Pak 249\u00a0Kč měsíčně, nic se samo nezaplatí.') : zt0 ? 'Do ' + DO + ' máš odemčené všechno.' : 'Zkušební dny do ' + DO + '. Pak 249\u00a0Kč měsíčně, nic se samo nezaplatí.'; prv = false; } else y.style.display = 'none'; });
+        bl.querySelectorAll('.cena, .gar, .cen-o').forEach(function (x) { var y = x.closest('.cena, .gar') || x; if (prv && DO && y.matches('.cena, .gar')) { y.textContent = posl() ? posl() + (zt0 ? '' : ' Pak 249\u00a0Kč měsíčně, nic se samo nezaplatí.') : zt0 ? 'Do ' + DO + ' máš odemčené všechno.' : 'Zkušební dny do ' + DO + '. Pak 249\u00a0Kč měsíčně, nic se samo nezaplatí.'; prv = false; } else y.style.display = 'none'; });
         if (zt0 && DO && !document.querySelector('.v10-tgk')) { var hk = bl.closest('.karta'); if (hk) { var nv = document.createElement('nav'); nv.className = 'karta v10-tgk'; var tgl = document.createElement('a'); tgl.className = 'odk'; tgl.href = location.origin + S + 'ucet.html#telegram'; tgl.textContent = 'Propojit Telegram'; var tch = document.createElement('span'); tch.className = 'chev'; tgl.appendChild(tch); nv.appendChild(tgl); hk.insertAdjacentElement('afterend', nv); } }   // v10-0.37 (kritik 10. kolo): Telegram pod hlavní kartou, v kartě jen jedna výzva
         return;
       }
@@ -163,7 +163,7 @@
       // stavy-v1.0: po zkoušce nikde „3 dny zdarma, bez karty“ (Jak sázet, krok 1 klubu na stránce Telegram)
       v = v.replace(/ 3 dny zdarma, bez karty\./, ' Pokračuj za 249\u00a0Kč měsíčně.').replace(/^Založ si účet \(3 dny zdarma, bez karty\) a\s+klepni/, 'Pokračuj v předplatném a\u00a0v Účtu klepni')
         .replace(/^Ne\. 3 dny zkusíš zdarma bez karty\. Platíš bezpečně přes GoPay, až když chceš pokračovat\./, 'Zkušební dny už máš za sebou. Platíš bezpečně přes GoPay – kartou, Apple Pay, Google Pay nebo převodem.');
-      v = v.replace(/^Vyzkoušet 3 dny zdarma$/, 'Pokračovat za 249\u00a0Kč měsíčně').replace(/· 3 dny zdarma/g, '· 249\u00a0Kč měsíčně').replace(/Bez karty\. Po 3 dnech se nic samo nezaplatí\./, 'Zrušíš kdykoli jedním klepnutím.').replace(/^pak 249[ \u00a0]Kč/, '249\u00a0Kč');
+      v = v.replace(/^Vyzkoušet 3 dny zdarma$/, 'Pokračovat za 249\u00a0Kč měsíčně').replace(/· 3 dny zdarma/g, '· 249\u00a0Kč měsíčně').replace(/Bez karty\. Po 3 dnech se nic samo nezaplatí\./, 'Zrušíš kdykoli jedním klepnutím.').replace(/^pak 249[ \u00a0]Kč/, '249\u00a0Kč');
       if (v !== t.nodeValue) t.nodeValue = v;
     });
     document.querySelectorAll('main a').forEach(function (a) { if (/^\s*Založit\s+účet\s+zdarma\s*$/.test(a.textContent)) { a.textContent = 'Zůstat zdarma'; a.setAttribute('href', location.origin + S); } });
@@ -520,18 +520,19 @@
   function uprav() {
     if (innerWidth >= 720 || scrollY > 0) return;
     var H = innerHeight;
-    [].forEach.call(document.querySelectorAll('main section.sek'), function (s) { if (s.dataset.kv10) { s.style.marginTop = ''; delete s.dataset.kv10; } });
+    [].forEach.call(document.querySelectorAll('main section.sek'), function (s) { if (s.dataset.kv10) { s.style.removeProperty('margin-top'); delete s.dataset.kv10; } });
     var ss = document.querySelectorAll('main section.sek');
     for (var i = 0; i < ss.length; i++) {
       var s = ss[i], h = s.querySelector(':scope > .sek-h'); if (!h || !h.getClientRects().length) continue;
       var rh = h.getBoundingClientRect(); if (rh.top >= H) break;
+      if (rh.top < H - 160) continue;   // jen nadpis u spodního okraje (jinak by vznikla velká díra)
       if (rh.bottom <= 0) continue;
       var p = prvniRadek(s, h); if (!p) continue;
       if (p.getBoundingClientRect().bottom > H + 0.5) {
         var st = s.getBoundingClientRect().top, mt = parseFloat(getComputedStyle(s).marginTop) || 0;
-        s.style.marginTop = (mt + (H - st) + 1) + 'px'; s.dataset.kv10 = '1';
+        s.style.setProperty('margin-top', (mt + (H - st) + 1) + 'px', 'important'); s.dataset.kv10 = '1';
+        break;   // posunout jen první takový nadpis (pod ním je už všechno pod okrajem)
       }
-      break;
     }
   }
   function spust() { uprav(); setTimeout(uprav, 400); setTimeout(uprav, 1200); }
