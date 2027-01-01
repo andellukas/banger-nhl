@@ -1,6 +1,6 @@
 {
  "verze": "stin-tipdne-v1.0",
- "aktualizace": "2027-01-01T04:12:15Z",
+ "aktualizace": "2027-01-01T10:14:30Z",
  "start": "2026-12-31",
  "pravidla": {
   "R2": "nejvyšší šance modelu dne ≥ 64 %, tipovaný tým nehraje 2. den po sobě",
@@ -15,25 +15,24 @@
  "jakCist": "souhrn jen z uzavřených hracích dnů; zisk = Kč při 100 Kč na tip za závěrečný kurz (ESPN/DraftKings ve stínovém záznamu), ziskBetano = za poslední kurz Betano CZ před zápasem (jen tipy, kde ho máme: tipuBetano), ziskKurzTip / ziskBetanoTip = za kurz v čase tipu; zruseno = tipy, u kterých se kurz do zápasu pohnul proti nám o ≥ 2 b. (jen záznam – kdybychom je zrušili, platilo by bezZrusenych)",
  "rozhodnuti": {
   "cilTipu": 80,
-  "tipuR2": 0,
-  "chybi": 80,
+  "tipuR2": 1,
+  "chybi": 79,
   "pozn": "rozhodnout až po ≥ 80 tipech R2 (± 5 b. náhoda při 80 tipech)"
  },
  "souhrn": {
   "R2": {
    "zaver": {
-    "dny": 0,
+    "dny": 1,
     "dnyBezTipu": 0,
-    "tipu": 0,
-    "trefy": 0,
-    "zisk": 0,
-    "ziskKurzTip": 0,
-    "tipuKurzTip": 0,
-    "ziskBetano": 0,
-    "tipuBetano": 0,
-    "ziskBetanoTip": 0,
-    "tipuBetanoTip": 0,
-    "kurzSoucet": 0.0,
+    "tipu": 1,
+    "trefy": 1,
+    "zisk": 34,
+    "ziskKurzTip": 36,
+    "tipuKurzTip": 1,
+    "ziskBetano": 34,
+    "tipuBetano": 1,
+    "ziskBetanoTip": 34,
+    "tipuBetanoTip": 1,
     "zruseno": {
      "tipu": 0,
      "trefy": 0,
@@ -41,33 +40,32 @@
      "procento": null
     },
     "bezZrusenych": {
-     "tipu": 0,
-     "trefy": 0,
-     "zisk": 0,
-     "procento": null
+     "tipu": 1,
+     "trefy": 1,
+     "zisk": 34,
+     "procento": 100.0
     },
     "nahradnik": {
      "tipu": 0,
      "trefy": 0,
      "procento": null
     },
-    "procento": null,
-    "prumernyKurz": null,
-    "roi": null
+    "procento": 100.0,
+    "prumernyKurz": 1.345,
+    "roi": 34.0
    },
    "brankar": {
-    "dny": 0,
+    "dny": 1,
     "dnyBezTipu": 0,
-    "tipu": 0,
-    "trefy": 0,
-    "zisk": 0,
-    "ziskKurzTip": 0,
-    "tipuKurzTip": 0,
-    "ziskBetano": 0,
-    "tipuBetano": 0,
-    "ziskBetanoTip": 0,
-    "tipuBetanoTip": 0,
-    "kurzSoucet": 0.0,
+    "tipu": 1,
+    "trefy": 1,
+    "zisk": 34,
+    "ziskKurzTip": 36,
+    "tipuKurzTip": 1,
+    "ziskBetano": 34,
+    "tipuBetano": 1,
+    "ziskBetanoTip": 34,
+    "tipuBetanoTip": 1,
     "zruseno": {
      "tipu": 0,
      "trefy": 0,
@@ -75,33 +73,32 @@
      "procento": null
     },
     "bezZrusenych": {
-     "tipu": 0,
-     "trefy": 0,
-     "zisk": 0,
-     "procento": null
+     "tipu": 1,
+     "trefy": 1,
+     "zisk": 34,
+     "procento": 100.0
     },
     "nahradnik": {
      "tipu": 0,
      "trefy": 0,
      "procento": null
     },
-    "procento": null,
-    "prumernyKurz": null,
-    "roi": null
+    "procento": 100.0,
+    "prumernyKurz": 1.345,
+    "roi": 34.0
    },
    "rano": {
-    "dny": 0,
+    "dny": 1,
     "dnyBezTipu": 0,
-    "tipu": 0,
-    "trefy": 0,
-    "zisk": 0,
-    "ziskKurzTip": 0,
-    "tipuKurzTip": 0,
-    "ziskBetano": 0,
-    "tipuBetano": 0,
-    "ziskBetanoTip": 0,
-    "tipuBetanoTip": 0,
-    "kurzSoucet": 0.0,
+    "tipu": 1,
+    "trefy": 1,
+    "zisk": 34,
+    "ziskKurzTip": 36,
+    "tipuKurzTip": 1,
+    "ziskBetano": 34,
+    "tipuBetano": 1,
+    "ziskBetanoTip": 34,
+    "tipuBetanoTip": 1,
     "zruseno": {
      "tipu": 0,
      "trefy": 0,
@@ -109,35 +106,34 @@
      "procento": null
     },
     "bezZrusenych": {
-     "tipu": 0,
-     "trefy": 0,
-     "zisk": 0,
-     "procento": null
+     "tipu": 1,
+     "trefy": 1,
+     "zisk": 34,
+     "procento": 100.0
     },
     "nahradnik": {
-     "tipu": 0,
-     "trefy": 0,
-     "procento": null
+     "tipu": 1,
+     "trefy": 1,
+     "procento": 100.0
     },
-    "procento": null,
-    "prumernyKurz": null,
-    "roi": null
+    "procento": 100.0,
+    "prumernyKurz": 1.345,
+    "roi": 34.0
    }
   },
   "R3": {
    "zaver": {
-    "dny": 0,
+    "dny": 1,
     "dnyBezTipu": 0,
-    "tipu": 0,
-    "trefy": 0,
-    "zisk": 0,
-    "ziskKurzTip": 0,
-    "tipuKurzTip": 0,
-    "ziskBetano": 0,
-    "tipuBetano": 0,
-    "ziskBetanoTip": 0,
-    "tipuBetanoTip": 0,
-    "kurzSoucet": 0.0,
+    "tipu": 1,
+    "trefy": 1,
+    "zisk": 34,
+    "ziskKurzTip": 36,
+    "tipuKurzTip": 1,
+    "ziskBetano": 34,
+    "tipuBetano": 1,
+    "ziskBetanoTip": 34,
+    "tipuBetanoTip": 1,
     "zruseno": {
      "tipu": 0,
      "trefy": 0,
@@ -145,33 +141,32 @@
      "procento": null
     },
     "bezZrusenych": {
-     "tipu": 0,
-     "trefy": 0,
-     "zisk": 0,
-     "procento": null
+     "tipu": 1,
+     "trefy": 1,
+     "zisk": 34,
+     "procento": 100.0
     },
     "nahradnik": {
      "tipu": 0,
      "trefy": 0,
      "procento": null
     },
-    "procento": null,
-    "prumernyKurz": null,
-    "roi": null
+    "procento": 100.0,
+    "prumernyKurz": 1.345,
+    "roi": 34.0
    },
    "brankar": {
-    "dny": 0,
+    "dny": 1,
     "dnyBezTipu": 0,
-    "tipu": 0,
-    "trefy": 0,
-    "zisk": 0,
-    "ziskKurzTip": 0,
-    "tipuKurzTip": 0,
-    "ziskBetano": 0,
-    "tipuBetano": 0,
-    "ziskBetanoTip": 0,
-    "tipuBetanoTip": 0,
-    "kurzSoucet": 0.0,
+    "tipu": 1,
+    "trefy": 1,
+    "zisk": 34,
+    "ziskKurzTip": 36,
+    "tipuKurzTip": 1,
+    "ziskBetano": 34,
+    "tipuBetano": 1,
+    "ziskBetanoTip": 34,
+    "tipuBetanoTip": 1,
     "zruseno": {
      "tipu": 0,
      "trefy": 0,
@@ -179,33 +174,32 @@
      "procento": null
     },
     "bezZrusenych": {
-     "tipu": 0,
-     "trefy": 0,
-     "zisk": 0,
-     "procento": null
+     "tipu": 1,
+     "trefy": 1,
+     "zisk": 34,
+     "procento": 100.0
     },
     "nahradnik": {
      "tipu": 0,
      "trefy": 0,
      "procento": null
     },
-    "procento": null,
-    "prumernyKurz": null,
-    "roi": null
+    "procento": 100.0,
+    "prumernyKurz": 1.345,
+    "roi": 34.0
    },
    "rano": {
-    "dny": 0,
+    "dny": 1,
     "dnyBezTipu": 0,
-    "tipu": 0,
-    "trefy": 0,
-    "zisk": 0,
-    "ziskKurzTip": 0,
-    "tipuKurzTip": 0,
-    "ziskBetano": 0,
-    "tipuBetano": 0,
-    "ziskBetanoTip": 0,
-    "tipuBetanoTip": 0,
-    "kurzSoucet": 0.0,
+    "tipu": 1,
+    "trefy": 1,
+    "zisk": 34,
+    "ziskKurzTip": 36,
+    "tipuKurzTip": 1,
+    "ziskBetano": 34,
+    "tipuBetano": 1,
+    "ziskBetanoTip": 34,
+    "tipuBetanoTip": 1,
     "zruseno": {
      "tipu": 0,
      "trefy": 0,
@@ -213,35 +207,34 @@
      "procento": null
     },
     "bezZrusenych": {
-     "tipu": 0,
-     "trefy": 0,
-     "zisk": 0,
-     "procento": null
+     "tipu": 1,
+     "trefy": 1,
+     "zisk": 34,
+     "procento": 100.0
     },
     "nahradnik": {
-     "tipu": 0,
-     "trefy": 0,
-     "procento": null
+     "tipu": 1,
+     "trefy": 1,
+     "procento": 100.0
     },
-    "procento": null,
-    "prumernyKurz": null,
-    "roi": null
+    "procento": 100.0,
+    "prumernyKurz": 1.345,
+    "roi": 34.0
    }
   },
   "T0": {
    "zaver": {
-    "dny": 0,
+    "dny": 1,
     "dnyBezTipu": 0,
-    "tipu": 0,
-    "trefy": 0,
-    "zisk": 0,
-    "ziskKurzTip": 0,
-    "tipuKurzTip": 0,
-    "ziskBetano": 0,
-    "tipuBetano": 0,
-    "ziskBetanoTip": 0,
-    "tipuBetanoTip": 0,
-    "kurzSoucet": 0.0,
+    "tipu": 1,
+    "trefy": 1,
+    "zisk": 89,
+    "ziskKurzTip": 85,
+    "tipuKurzTip": 1,
+    "ziskBetano": 90,
+    "tipuBetano": 1,
+    "ziskBetanoTip": 82,
+    "tipuBetanoTip": 1,
     "zruseno": {
      "tipu": 0,
      "trefy": 0,
@@ -249,33 +242,32 @@
      "procento": null
     },
     "bezZrusenych": {
-     "tipu": 0,
-     "trefy": 0,
-     "zisk": 0,
-     "procento": null
+     "tipu": 1,
+     "trefy": 1,
+     "zisk": 89,
+     "procento": 100.0
     },
     "nahradnik": {
-     "tipu": 0,
-     "trefy": 0,
-     "procento": null
+     "tipu": 1,
+     "trefy": 1,
+     "procento": 100.0
     },
-    "procento": null,
-    "prumernyKurz": null,
-    "roi": null
+    "procento": 100.0,
+    "prumernyKurz": 1.893,
+    "roi": 89.0
    },
    "brankar": {
-    "dny": 0,
+    "dny": 1,
     "dnyBezTipu": 0,
-    "tipu": 0,
-    "trefy": 0,
-    "zisk": 0,
-    "ziskKurzTip": 0,
-    "tipuKurzTip": 0,
-    "ziskBetano": 0,
-    "tipuBetano": 0,
-    "ziskBetanoTip": 0,
-    "tipuBetanoTip": 0,
-    "kurzSoucet": 0.0,
+    "tipu": 1,
+    "trefy": 1,
+    "zisk": 120,
+    "ziskKurzTip": 114,
+    "tipuKurzTip": 1,
+    "ziskBetano": 110,
+    "tipuBetano": 1,
+    "ziskBetanoTip": 105,
+    "tipuBetanoTip": 1,
     "zruseno": {
      "tipu": 0,
      "trefy": 0,
@@ -283,33 +275,32 @@
      "procento": null
     },
     "bezZrusenych": {
-     "tipu": 0,
-     "trefy": 0,
-     "zisk": 0,
-     "procento": null
+     "tipu": 1,
+     "trefy": 1,
+     "zisk": 120,
+     "procento": 100.0
     },
     "nahradnik": {
      "tipu": 0,
      "trefy": 0,
      "procento": null
     },
-    "procento": null,
-    "prumernyKurz": null,
-    "roi": null
+    "procento": 100.0,
+    "prumernyKurz": 2.2,
+    "roi": 120.0
    },
    "rano": {
-    "dny": 0,
+    "dny": 1,
     "dnyBezTipu": 0,
-    "tipu": 0,
-    "trefy": 0,
-    "zisk": 0,
-    "ziskKurzTip": 0,
-    "tipuKurzTip": 0,
-    "ziskBetano": 0,
-    "tipuBetano": 0,
-    "ziskBetanoTip": 0,
-    "tipuBetanoTip": 0,
-    "kurzSoucet": 0.0,
+    "tipu": 1,
+    "trefy": 1,
+    "zisk": 120,
+    "ziskKurzTip": 114,
+    "tipuKurzTip": 1,
+    "ziskBetano": 110,
+    "tipuBetano": 1,
+    "ziskBetanoTip": 105,
+    "tipuBetanoTip": 1,
     "zruseno": {
      "tipu": 0,
      "trefy": 0,
@@ -317,40 +308,40 @@
      "procento": null
     },
     "bezZrusenych": {
-     "tipu": 0,
-     "trefy": 0,
-     "zisk": 0,
-     "procento": null
+     "tipu": 1,
+     "trefy": 1,
+     "zisk": 120,
+     "procento": 100.0
     },
     "nahradnik": {
      "tipu": 0,
      "trefy": 0,
      "procento": null
     },
-    "procento": null,
-    "prumernyKurz": null,
-    "roi": null
+    "procento": 100.0,
+    "prumernyKurz": 2.2,
+    "roi": 120.0
    }
   }
  },
  "dnes": {
-  "den": "2026-12-31",
-  "stav": "hraje_se",
+  "den": "2027-01-01",
+  "stav": "pred_zapasy",
   "vyber": {
    "R2": {
-    "zaver": "CAR (DET-CAR) 74 %, kurz 1.345, Betano 1.34, brankář confirmed, trefa",
-    "brankar": "CAR (DET-CAR) 74 %, kurz 1.345, Betano 1.34, brankář confirmed, trefa",
-    "rano": "CAR (DET-CAR) 74 %, kurz 1.345, Betano 1.34, brankář posledni zapas, trefa"
+    "zaver": "MIN (PIT-MIN) 73 %, kurz 1.488, Betano 1.47, brankář confirmed",
+    "brankar": "MIN (PIT-MIN) 73 %, kurz 1.488, Betano 1.47, brankář confirmed",
+    "rano": "MIN (PIT-MIN) 73 %, kurz 1.488, Betano 1.47, brankář confirmed"
    },
    "R3": {
-    "zaver": "CAR (DET-CAR) 74 %, kurz 1.345, Betano 1.34, brankář confirmed, trefa",
-    "brankar": "CAR (DET-CAR) 74 %, kurz 1.345, Betano 1.34, brankář confirmed, trefa",
-    "rano": "CAR (DET-CAR) 74 %, kurz 1.345, Betano 1.34, brankář posledni zapas, trefa"
+    "zaver": "MIN (PIT-MIN) 73 %, kurz 1.488, Betano 1.47, brankář confirmed",
+    "brankar": "MIN (PIT-MIN) 73 %, kurz 1.488, Betano 1.47, brankář confirmed",
+    "rano": "MIN (PIT-MIN) 73 %, kurz 1.488, Betano 1.47, brankář confirmed"
    },
    "T0": {
-    "zaver": "WSH (CBJ-WSH) 56 %, kurz 1.893, Betano 1.9, brankář confirmed, trefa",
-    "brankar": "CGY (CGY-WPG) 51 %, kurz 2.2, Betano 2.1, brankář confirmed, trefa",
-    "rano": "CGY (CGY-WPG) 52 %, kurz 2.2, Betano 2.1, brankář projected, trefa"
+    "zaver": "MIN (PIT-MIN) 73 %, kurz 1.488, Betano 1.47, brankář confirmed",
+    "brankar": "MIN (PIT-MIN) 73 %, kurz 1.488, Betano 1.47, brankář confirmed",
+    "rano": "MIN (PIT-MIN) 73 %, kurz 1.488, Betano 1.47, brankář confirmed"
    }
   }
  }

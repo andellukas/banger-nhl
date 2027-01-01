@@ -2,9 +2,9 @@
  "verze": "stin-tipdne-v1.0",
  "den": "2026-12-31",
  "casTipu": "2026-12-31T15:00:00Z",
- "aktualizace": "2027-01-01T04:12:15Z",
- "stav": "hraje_se",
- "uzavreno": false,
+ "aktualizace": "2027-01-01T10:14:30Z",
+ "stav": "uzavreno",
+ "uzavreno": true,
  "vyber": {
   "R2": {
    "zaver": {
