@@ -62,7 +62,8 @@ jobs:
           web_vzdal=0
           r=$(gh run list --repo "$REPO" --workflow hosting-web.yml --limit 8 --json status,conclusion --jq '[.[] | select(.status != "completed")] | length')
           k=$(gh run list --repo "$REPO" --workflow hosting-web.yml --limit 1 --json status,conclusion --jq '.[0] | select(.status == "completed") | .conclusion' || true)
-          [ "$r" = "0" ] && [ "$k" = "failure" ] && web_vzdal=1
+          ok=$(gh run list --repo "$REPO" --workflow hosting-web.yml --limit 30 --json conclusion,createdAt --jq "[.[] | select(.conclusion == \"success\" and .createdAt > \"$(date -u -d '-75 min' +%Y-%m-%dT%H:%M:%SZ)\")] | length")
+          [ "$r" = "0" ] && [ "$k" = "failure" ] && [ "$ok" = "0" ] && web_vzdal=1   # jen když se web přes hodinu nepovedl nahrát (jednotlivé chyby spraví další běh)
           export H web_vzdal
           python3 - <<'PY' > /tmp/problemy.txt
           import json, os
@@ -83,7 +84,7 @@ jobs:
               wh = j.get("webhook") or {}
               if wh.get("nastaven") is False: p.append("Robot v klubu Telegramu nemá nastavený webhook – na zprávy v klubu neodpovídá (workflow BANGER Telegram nastavení).")
               elif wh.get("chyba_min") is not None and wh["chyba_min"] <= 30 and (wh.get("ceka") or 0) >= 3: p.append(f"Telegram nemůže doručit zprávy robotovi v klubu ({wh.get('ceka')} čeká): {wh.get('chyba') or 'chyba serveru'}.")
-          if os.environ.get("web_vzdal") == "1": p.append("Web se nenahrál na hosting (FTP WEB4U) ani po 6 pokusech – na banger-tipy.cz je starší verze.")
+          if os.environ.get("web_vzdal") == "1": p.append("Web se přes hodinu nepodařilo nahrát na hosting (FTP WEB4U) – na banger-tipy.cz je starší verze.")
           if p: print("\n".join(p))
           PY
           cat /tmp/problemy.txt

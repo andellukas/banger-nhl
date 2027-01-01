@@ -143,7 +143,8 @@ jobs:
             [ "$(cat pocet.txt)" = "0" ] && break
           done
           [ "$(cat pocet.txt)" = "0" ] || { echo "Některé soubory se nenahrály celé"; exit 1; }
-          lftp -e "$LFTP_SET put novy.txt -o /data/web-manifest.txt; bye" -u "$FTP_USER","$FTP_PASS" "$FTP_HOST"
+          # deploy-v1.1 (1. 1. 2027): 3 pokusy – 1. 1. 3:50 soubory prošly, ale seznam otisků spadl na „max-retries exceeded“ a celý běh skončil chybou
+          for i in 1 2 3; do lftp -e "$LFTP_SET put novy.txt -o /data/web-manifest.txt; bye" -u "$FTP_USER","$FTP_PASS" "$FTP_HOST" && break; [ $i = 3 ] && exit 1; echo "::warning::seznam otisků: pokus $i selhal"; sleep 20; done
       - name: Kontrola – web běží a nesmí se indexovat
         run: |
           for u in https://banger-tipy.cz/nahled-v8/ https://banger-tipy.cz/nahled/app/ https://banger-tipy.cz/api/health.php; do
