@@ -1,6 +1,6 @@
 {
  "model": "CORE 4.3 SE v2.5",
- "vytvoreno": "2027-01-01T17:56:11Z",
+ "vytvoreno": "2027-01-01T18:01:15Z",
  "den": "2027-01-01",
  "tipDne": 2026020654,
  "tipyZamcene": false,
@@ -16,7 +16,7 @@
  },
  "bezTipuDen": null,
  "favorite": [],
- "aktualizace": "2027-01-01T17:44:40Z",
+ "aktualizace": "2027-01-01T17:59:45Z",
  "zapasy": [
   {
    "gameId": 2026020650,
@@ -117,14 +117,14 @@
    "start": "2027-01-01T20:00:00Z",
    "home": "CHI",
    "away": "BOS",
-   "predictedAt": "2027-01-01T15:58:41+00:00",
+   "predictedAt": "2027-01-01T17:59:45+00:00",
    "version": "shadow-v1.21",
    "tip": null,
    "sha": "eb0ee3a764e6374b",
    "homeShort": "Chicago",
    "awayShort": "Boston",
    "pHome": 0.4546,
-   "marketPHome": 0.4365,
+   "marketPHome": 0.4486,
    "decHome": 2.2,
    "decAway": 1.6,
    "homeScore": null,
