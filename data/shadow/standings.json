@@ -1,7 +1,7 @@
 {
  "season": 20262027,
  "version": "shadow-v1.21",
- "updatedAt": "2027-01-01T02:08:19Z",
+ "updatedAt": "2027-01-01T04:10:08Z",
  "source": "výsledky NHL (api-web.nhle.com), spočítáno BANGERem",
  "teams": [
   {
@@ -258,17 +258,17 @@
   },
   {
    "team": "WPG",
-   "gp": 41,
+   "gp": 42,
    "w": 20,
-   "l": 16,
+   "l": 17,
    "otl": 5,
    "pts": 45,
    "rw": 15,
    "row": 17,
-   "gf": 121,
-   "ga": 128,
-   "form": "PVVPVVPVVP",
-   "ptsPct": 0.549
+   "gf": 123,
+   "ga": 133,
+   "form": "VVPVVPVVPP",
+   "ptsPct": 0.536
   },
   {
    "team": "SJS",
@@ -355,6 +355,20 @@
    "ptsPct": 0.513
   },
   {
+   "team": "CGY",
+   "gp": 41,
+   "w": 17,
+   "l": 20,
+   "otl": 4,
+   "pts": 38,
+   "rw": 16,
+   "row": 17,
+   "gf": 106,
+   "ga": 142,
+   "form": "VVPPPPPVVV",
+   "ptsPct": 0.463
+  },
+  {
    "team": "PHI",
    "gp": 41,
    "w": 15,
@@ -367,20 +381,6 @@
    "ga": 128,
    "form": "PPVVVVVPPP",
    "ptsPct": 0.451
-  },
-  {
-   "team": "CGY",
-   "gp": 40,
-   "w": 16,
-   "l": 20,
-   "otl": 4,
-   "pts": 36,
-   "rw": 15,
-   "row": 16,
-   "gf": 101,
-   "ga": 140,
-   "form": "PVVPPPPPVV",
-   "ptsPct": 0.45
   },
   {
    "team": "DET",
