@@ -217,7 +217,7 @@ Jednoduše: Každý den se díváme, kde jsme se spletli. Model ale neměníme n
 
 # Dnešní stav
 
-Stav dat: 01. 01. 2027 17:58 (český čas). Model CORE 4.3 SE v2.5. Časy zápasů jsou v českém čase.
+Stav dat: 01. 01. 2027 18:03 (český čas). Model CORE 4.3 SE v2.5. Časy zápasů jsou v českém čase.
 Šance = odhad modelu, že tým vyhraje (včetně prodloužení a nájezdů). Tip = model vidí výhodu proti kurzu sázkovek; „vyplatí se od kurzu X“ = sázka má smysl jen při kurzu aspoň X. Bez tipu = model nevidí výhodnou sázku.
 
 == Zápasy dnes (1. 1. 2027, hokejový večer) ==
@@ -228,7 +228,7 @@ Stav dat: 01. 01. 2027 17:58 (český čas). Model CORE 4.3 SE v2.5. Časy zápa
 - Minnesota Wild (hosté) – Pittsburgh Penguins (domácí), začátek v noci 0:00. Šance: Pittsburgh 26 %, Minnesota 74 %. Nejlepší český kurz: Pittsburgh 2,52 (Betano), Minnesota 1,47 (Betano). TIP: Vsaď na tým Minnesota, vyplatí se od kurzu 1,35. (Tip dne) Brankáři: Pittsburgh Sergei Murashov (nepotvrzený), Minnesota Jesper Wallstedt (potvrzený). Tip uložen 01. 01. 17:13, kontrolní kód 4a0b965fcc486693, detail https://banger-tipy.cz/nahled/zapas/2027-01-01-minnesota-pittsburgh.html
 
 == Zápasy zítra (2. 1. 2027, hokejový večer) ==
-- Montréal Canadiens (hosté) – Florida Panthers (domácí), začátek 19:00. Šance: Florida 64 %, Montréal 36 %. Bez tipu (favorit Florida 64 %). Brankáři: Florida Jacob Markstrom (podle posledního zápasu), Montréal Jacob Fowler (podle posledního zápasu). Tip uložen 01. 01. 17:29, kontrolní kód 282020aa1e2c7bcd, detail https://banger-tipy.cz/nahled/zapas/2027-01-02-montreal-florida.html
+- Montréal Canadiens (hosté) – Florida Panthers (domácí), začátek 19:00. Šance: Florida 64 %, Montréal 36 %. Bez tipu (favorit Florida 64 %). Brankáři: Florida Jacob Markstrom (podle posledního zápasu), Montréal Jacob Fowler (podle posledního zápasu). Tip uložen 01. 01. 17:59, kontrolní kód 282020aa1e2c7bcd, detail https://banger-tipy.cz/nahled/zapas/2027-01-02-montreal-florida.html
 - Edmonton Oilers (hosté) – Detroit Red Wings (domácí), začátek 21:30. Šance: Detroit 40 %, Edmonton 60 %. Bez tipu (favorit Edmonton 60 %). Brankáři: Detroit Michal Postava (podle posledního zápasu), Edmonton Devon Levi (podle posledního zápasu). Tip uložen 01. 01. 17:44, kontrolní kód a04d80ec19187151, detail https://banger-tipy.cz/nahled/zapas/2027-01-02-edmonton-detroit.html
 - Nashville Predators (hosté) – Carolina Hurricanes (domácí), začátek v noci 1:00. Šance: Carolina 75 %, Nashville 25 %. Bez tipu (favorit Carolina 75 %). Brankáři: Carolina Pyotr Kochetkov (podle posledního zápasu), Nashville Juuse Saros (podle posledního zápasu). Tip uložen 01. 01. 17:44, kontrolní kód 9025b6751cdd1c30, detail https://banger-tipy.cz/nahled/zapas/2027-01-02-nashville-carolina.html
 - Boston Bruins (hosté) – Columbus Blue Jackets (domácí), začátek v noci 1:00. Šance: Columbus 50 %, Boston 50 %. Bez tipu (favorit Boston 50 %). Brankáři: Columbus Cam Talbot (podle posledního zápasu), Boston Michael DiPietro (podle posledního zápasu). Češi: Zacha (Boston), Pastrňák (Boston). Tip uložen 01. 01. 17:44, kontrolní kód 8360ee4cef009cce, detail https://banger-tipy.cz/nahled/zapas/2027-01-02-boston-columbus.html
