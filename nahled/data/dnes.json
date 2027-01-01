@@ -1,6 +1,6 @@
 {
  "model": "CORE 4.3 SE v2.5",
- "vytvoreno": "2027-01-01T18:01:15Z",
+ "vytvoreno": "2027-01-01T18:17:34Z",
  "den": "2027-01-01",
  "tipDne": 2026020654,
  "tipyZamcene": false,
@@ -8,15 +8,15 @@
  "tipDneDruh": "model",
  "tipDneTym": "MIN",
  "tipDneOd": 1.37,
- "tipDneKurz": 1.47,
+ "tipDneKurz": 1.45,
  "tipDneKurzCZ": {
-  "kurz": 1.47,
+  "kurz": 1.45,
   "saz": "Betano",
   "url": "https://www.betano.cz/quoten/e-e/97428498"
  },
  "bezTipuDen": null,
  "favorite": [],
- "aktualizace": "2027-01-01T17:59:45Z",
+ "aktualizace": "2027-01-01T18:14:54Z",
  "zapasy": [
   {
    "gameId": 2026020650,
@@ -24,16 +24,16 @@
    "start": "2027-01-01T19:00:00Z",
    "home": "NSH",
    "away": "FLA",
-   "predictedAt": "2027-01-01T16:44:07+00:00",
+   "predictedAt": "2027-01-01T18:14:54+00:00",
    "version": "shadow-v1.21",
    "tip": null,
-   "sha": "a4e4f52dc92cb3c0",
+   "sha": "18dfe4e9d7f894c5",
    "homeShort": "Nashville",
    "awayShort": "Florida",
    "pHome": 0.433,
    "marketPHome": 0.4365,
-   "decHome": 1.98,
-   "decAway": 1.75,
+   "decHome": 2.15,
+   "decAway": 1.7,
    "homeScore": null,
    "awayScore": null,
    "homeWin": null,
@@ -74,27 +74,27 @@
    "tipZamceny": false,
    "kurzyCZ": {
     "betano.cz": {
-     "kdy": "2027-01-01T0813Z",
+     "kdy": "2027-01-01T1816Z",
      "vitez": {
-      "home": 1.98,
-      "away": 1.75
+      "home": 2.15,
+      "away": 1.7
      },
      "goly": {
       "hranice": 6.5,
-      "over": 2.05,
-      "under": 1.78
+      "over": 1.95,
+      "under": 1.85
      },
      "odkaz": "https://www.betano.cz/quoten/e-e/97427883",
      "nazev": "Betano"
     }
    },
    "czHome": {
-    "kurz": 1.98,
+    "kurz": 2.15,
     "saz": "Betano",
     "url": "https://www.betano.cz/quoten/e-e/97427883"
    },
    "czAway": {
-    "kurz": 1.75,
+    "kurz": 1.7,
     "saz": "Betano",
     "url": "https://www.betano.cz/quoten/e-e/97427883"
    },
@@ -117,16 +117,16 @@
    "start": "2027-01-01T20:00:00Z",
    "home": "CHI",
    "away": "BOS",
-   "predictedAt": "2027-01-01T17:59:45+00:00",
+   "predictedAt": "2027-01-01T18:14:54+00:00",
    "version": "shadow-v1.21",
    "tip": null,
-   "sha": "eb0ee3a764e6374b",
+   "sha": "cbfa30e9f5c03f9a",
    "homeShort": "Chicago",
    "awayShort": "Boston",
    "pHome": 0.4546,
    "marketPHome": 0.4486,
-   "decHome": 2.2,
-   "decAway": 1.6,
+   "decHome": 2.18,
+   "decAway": 1.7,
    "homeScore": null,
    "awayScore": null,
    "homeWin": null,
@@ -175,10 +175,10 @@
    "tipZamceny": false,
    "kurzyCZ": {
     "betano.cz": {
-     "kdy": "2027-01-01T0813Z",
+     "kdy": "2027-01-01T1816Z",
      "vitez": {
-      "home": 2.2,
-      "away": 1.6
+      "home": 2.18,
+      "away": 1.7
      },
      "goly": {
       "hranice": 6.5,
@@ -190,12 +190,12 @@
     }
    },
    "czHome": {
-    "kurz": 2.2,
+    "kurz": 2.18,
     "saz": "Betano",
     "url": "https://www.betano.cz/quoten/e-e/97426851"
    },
    "czAway": {
-    "kurz": 1.6,
+    "kurz": 1.7,
     "saz": "Betano",
     "url": "https://www.betano.cz/quoten/e-e/97426851"
    },
@@ -223,16 +223,16 @@
    "start": "2027-01-01T21:00:00Z",
    "home": "ANA",
    "away": "NJD",
-   "predictedAt": "2027-01-01T15:58:41+00:00",
+   "predictedAt": "2027-01-01T18:14:54+00:00",
    "version": "shadow-v1.21",
    "tip": null,
-   "sha": "7d49a1560b5ea8ac",
+   "sha": "a998ff4092b6eef9",
    "homeShort": "Anaheim",
    "awayShort": "New Jersey",
    "pHome": 0.4333,
    "marketPHome": 0.4279,
-   "decHome": 2.12,
-   "decAway": 1.65,
+   "decHome": 2.18,
+   "decAway": 1.7,
    "homeScore": null,
    "awayScore": null,
    "homeWin": null,
@@ -273,10 +273,10 @@
    "tipZamceny": false,
    "kurzyCZ": {
     "betano.cz": {
-     "kdy": "2027-01-01T0813Z",
+     "kdy": "2027-01-01T1816Z",
      "vitez": {
-      "home": 2.12,
-      "away": 1.65
+      "home": 2.18,
+      "away": 1.7
      },
      "goly": {
       "hranice": 6.5,
@@ -288,12 +288,12 @@
     }
    },
    "czHome": {
-    "kurz": 2.12,
+    "kurz": 2.18,
     "saz": "Betano",
     "url": "https://www.betano.cz/quoten/e-e/97426557"
    },
    "czAway": {
-    "kurz": 1.65,
+    "kurz": 1.7,
     "saz": "Betano",
     "url": "https://www.betano.cz/quoten/e-e/97426557"
    },
@@ -316,16 +316,16 @@
    "start": "2027-01-01T21:00:00Z",
    "home": "SJS",
    "away": "PHI",
-   "predictedAt": "2027-01-01T15:58:41+00:00",
+   "predictedAt": "2027-01-01T18:14:54+00:00",
    "version": "shadow-v1.21",
    "tip": null,
-   "sha": "ff96c54ae7f388df",
+   "sha": "4b082c1dd87ce314",
    "homeShort": "San Jose",
    "awayShort": "Philadelphia",
    "pHome": 0.4859,
    "marketPHome": 0.5174,
-   "decHome": 1.82,
-   "decAway": 1.88,
+   "decHome": 1.83,
+   "decAway": 1.98,
    "homeScore": null,
    "awayScore": null,
    "homeWin": null,
@@ -365,27 +365,27 @@
    "tipZamceny": false,
    "kurzyCZ": {
     "betano.cz": {
-     "kdy": "2027-01-01T0813Z",
+     "kdy": "2027-01-01T1816Z",
      "vitez": {
-      "home": 1.82,
-      "away": 1.88
+      "home": 1.83,
+      "away": 1.98
      },
      "goly": {
       "hranice": 6.5,
-      "over": 2.02,
-      "under": 1.8
+      "over": 2.0,
+      "under": 1.82
      },
      "odkaz": "https://www.betano.cz/quoten/e-e/97428589",
      "nazev": "Betano"
     }
    },
    "czHome": {
-    "kurz": 1.82,
+    "kurz": 1.83,
     "saz": "Betano",
     "url": "https://www.betano.cz/quoten/e-e/97428589"
    },
    "czAway": {
-    "kurz": 1.88,
+    "kurz": 1.98,
     "saz": "Betano",
     "url": "https://www.betano.cz/quoten/e-e/97428589"
    },
@@ -413,16 +413,16 @@
    "start": "2027-01-01T23:00:00Z",
    "home": "PIT",
    "away": "MIN",
-   "predictedAt": "2027-01-01T17:14:21+00:00",
+   "predictedAt": "2027-01-01T18:14:54+00:00",
    "version": "shadow-v1.21",
    "tip": "away",
-   "sha": "984145eaad8d777c",
+   "sha": "b4126c463e4513a0",
    "homeShort": "Pittsburgh",
    "awayShort": "Minnesota",
    "pHome": 0.2684,
    "marketPHome": 0.3425,
-   "decHome": 2.52,
-   "decAway": 1.47,
+   "decHome": 2.77,
+   "decAway": 1.45,
    "homeScore": null,
    "awayScore": null,
    "homeWin": null,
@@ -463,27 +463,27 @@
    "tipZamceny": false,
    "kurzyCZ": {
     "betano.cz": {
-     "kdy": "2027-01-01T0813Z",
+     "kdy": "2027-01-01T1816Z",
      "vitez": {
-      "home": 2.52,
-      "away": 1.47
+      "home": 2.77,
+      "away": 1.45
      },
      "goly": {
       "hranice": 6.5,
-      "over": 1.91,
-      "under": 1.9
+      "over": 1.87,
+      "under": 1.95
      },
      "odkaz": "https://www.betano.cz/quoten/e-e/97428498",
      "nazev": "Betano"
     }
    },
    "czHome": {
-    "kurz": 2.52,
+    "kurz": 2.77,
     "saz": "Betano",
     "url": "https://www.betano.cz/quoten/e-e/97428498"
    },
    "czAway": {
-    "kurz": 1.47,
+    "kurz": 1.45,
     "saz": "Betano",
     "url": "https://www.betano.cz/quoten/e-e/97428498"
    },
@@ -496,7 +496,7 @@
    "gkNepotvrzen": [
     "PIT"
    ],
-   "verdikt": "Minnesota od kurzu 1,37. Kurz je o 8 % vyšší, než má být.",
+   "verdikt": "Minnesota od kurzu 1,37. Kurz je o 6 % vyšší, než má být.",
    "rozborZamceny": false,
    "tipDrive": null
   },
@@ -506,16 +506,16 @@
    "start": "2027-01-02T18:00:00Z",
    "home": "FLA",
    "away": "MTL",
-   "predictedAt": "2027-01-01T16:59:15+00:00",
+   "predictedAt": "2027-01-01T18:14:54+00:00",
    "version": "shadow-v1.21",
    "tip": null,
-   "sha": "282020aa1e2c7bcd",
+   "sha": "2ae475259b88c3db",
    "homeShort": "Florida",
    "awayShort": "Montréal",
    "pHome": 0.6372,
    "marketPHome": 0.5427,
-   "decHome": null,
-   "decAway": null,
+   "decHome": 1.7,
+   "decAway": 2.05,
    "homeScore": null,
    "awayScore": null,
    "homeWin": null,
@@ -553,9 +553,32 @@
     }
    },
    "tipZamceny": true,
-   "kurzyCZ": null,
-   "czHome": null,
-   "czAway": null,
+   "kurzyCZ": {
+    "betano.cz": {
+     "kdy": "2027-01-01T1816Z",
+     "vitez": {
+      "home": 1.7,
+      "away": 2.05
+     },
+     "goly": {
+      "hranice": 6.5,
+      "over": 2.02,
+      "under": 1.8
+     },
+     "odkaz": "https://www.betano.cz/quoten/e-e/97427688",
+     "nazev": "Betano"
+    }
+   },
+   "czHome": {
+    "kurz": 1.7,
+    "saz": "Betano",
+    "url": "https://www.betano.cz/quoten/e-e/97427688"
+   },
+   "czAway": {
+    "kurz": 2.05,
+    "saz": "Betano",
+    "url": "https://www.betano.cz/quoten/e-e/97427688"
+   },
    "gkAlt": {
     "FLA": [
      "Schmid",
@@ -580,16 +603,16 @@
    "start": "2027-01-02T20:30:00Z",
    "home": "DET",
    "away": "EDM",
-   "predictedAt": "2027-01-01T16:44:07+00:00",
+   "predictedAt": "2027-01-01T18:14:54+00:00",
    "version": "shadow-v1.21",
    "tip": null,
-   "sha": "a04d80ec19187151",
+   "sha": "7392ed8f758c086b",
    "homeShort": "Detroit",
    "awayShort": "Edmonton",
    "pHome": 0.4043,
    "marketPHome": 0.4365,
-   "decHome": null,
-   "decAway": null,
+   "decHome": 2.1,
+   "decAway": 1.65,
    "homeScore": null,
    "awayScore": null,
    "homeWin": null,
@@ -627,9 +650,32 @@
     }
    },
    "tipZamceny": false,
-   "kurzyCZ": null,
-   "czHome": null,
-   "czAway": null,
+   "kurzyCZ": {
+    "betano.cz": {
+     "kdy": "2027-01-01T1816Z",
+     "vitez": {
+      "home": 2.1,
+      "away": 1.65
+     },
+     "goly": {
+      "hranice": 6.5,
+      "over": 2.05,
+      "under": 1.72
+     },
+     "odkaz": "https://www.betano.cz/quoten/e-e/97429660",
+     "nazev": "Betano"
+    }
+   },
+   "czHome": {
+    "kurz": 2.1,
+    "saz": "Betano",
+    "url": "https://www.betano.cz/quoten/e-e/97429660"
+   },
+   "czAway": {
+    "kurz": 1.65,
+    "saz": "Betano",
+    "url": "https://www.betano.cz/quoten/e-e/97429660"
+   },
    "gkAlt": {
     "DET": [
      "Montembeault",
@@ -654,16 +700,16 @@
    "start": "2027-01-03T00:00:00Z",
    "home": "CAR",
    "away": "NSH",
-   "predictedAt": "2027-01-01T17:44:40+00:00",
+   "predictedAt": "2027-01-01T18:14:54+00:00",
    "version": "shadow-v1.21",
    "tip": null,
-   "sha": "9025b6751cdd1c30",
+   "sha": "3f88f7c4f4d45c30",
    "homeShort": "Carolina",
    "awayShort": "Nashville",
    "pHome": 0.7526,
    "marketPHome": 0.7221,
-   "decHome": null,
-   "decAway": null,
+   "decHome": 1.35,
+   "decAway": 2.95,
    "homeScore": null,
    "awayScore": null,
    "homeWin": null,
@@ -701,9 +747,32 @@
     }
    },
    "tipZamceny": false,
-   "kurzyCZ": null,
-   "czHome": null,
-   "czAway": null,
+   "kurzyCZ": {
+    "betano.cz": {
+     "kdy": "2027-01-01T1816Z",
+     "vitez": {
+      "home": 1.35,
+      "away": 2.95
+     },
+     "goly": {
+      "hranice": 6.5,
+      "over": 1.93,
+      "under": 1.82
+     },
+     "odkaz": "https://www.betano.cz/quoten/e-e/97426855",
+     "nazev": "Betano"
+    }
+   },
+   "czHome": {
+    "kurz": 1.35,
+    "saz": "Betano",
+    "url": "https://www.betano.cz/quoten/e-e/97426855"
+   },
+   "czAway": {
+    "kurz": 2.95,
+    "saz": "Betano",
+    "url": "https://www.betano.cz/quoten/e-e/97426855"
+   },
    "gkAlt": {
     "CAR": [
      "Bussi",
@@ -728,16 +797,16 @@
    "start": "2027-01-03T00:00:00Z",
    "home": "CBJ",
    "away": "BOS",
-   "predictedAt": "2027-01-01T16:44:07+00:00",
+   "predictedAt": "2027-01-01T18:14:54+00:00",
    "version": "shadow-v1.21",
    "tip": null,
-   "sha": "8360ee4cef009cce",
+   "sha": "e181e2909cec7fe0",
    "homeShort": "Columbus",
    "awayShort": "Boston",
    "pHome": 0.4968,
    "marketPHome": 0.5635,
-   "decHome": null,
-   "decAway": null,
+   "decHome": 1.65,
+   "decAway": 2.12,
    "homeScore": null,
    "awayScore": null,
    "homeWin": null,
@@ -784,9 +853,32 @@
     }
    },
    "tipZamceny": true,
-   "kurzyCZ": null,
-   "czHome": null,
-   "czAway": null,
+   "kurzyCZ": {
+    "betano.cz": {
+     "kdy": "2027-01-01T1816Z",
+     "vitez": {
+      "home": 1.65,
+      "away": 2.12
+     },
+     "goly": {
+      "hranice": 6.5,
+      "over": 1.9,
+      "under": 1.85
+     },
+     "odkaz": "https://www.betano.cz/quoten/e-e/97426905",
+     "nazev": "Betano"
+    }
+   },
+   "czHome": {
+    "kurz": 1.65,
+    "saz": "Betano",
+    "url": "https://www.betano.cz/quoten/e-e/97426905"
+   },
+   "czAway": {
+    "kurz": 2.12,
+    "saz": "Betano",
+    "url": "https://www.betano.cz/quoten/e-e/97426905"
+   },
    "gkAlt": {
     "CBJ": [
      "Greaves",
@@ -811,16 +903,16 @@
    "start": "2027-01-03T00:00:00Z",
    "home": "MIN",
    "away": "STL",
-   "predictedAt": "2027-01-01T16:29:01+00:00",
+   "predictedAt": "2027-01-01T18:14:54+00:00",
    "version": "shadow-v1.21",
    "tip": null,
-   "sha": "0da37e027215df26",
+   "sha": "19aaf5263c267201",
    "homeShort": "Minnesota",
    "awayShort": "St. Louis",
    "pHome": 0.6571,
    "marketPHome": 0.583,
-   "decHome": null,
-   "decAway": null,
+   "decHome": 1.57,
+   "decAway": 2.25,
    "homeScore": null,
    "awayScore": null,
    "homeWin": null,
@@ -858,9 +950,32 @@
     }
    },
    "tipZamceny": true,
-   "kurzyCZ": null,
-   "czHome": null,
-   "czAway": null,
+   "kurzyCZ": {
+    "betano.cz": {
+     "kdy": "2027-01-01T1816Z",
+     "vitez": {
+      "home": 1.57,
+      "away": 2.25
+     },
+     "goly": {
+      "hranice": 6.5,
+      "over": 1.9,
+      "under": 1.83
+     },
+     "odkaz": "https://www.betano.cz/quoten/e-e/97427858",
+     "nazev": "Betano"
+    }
+   },
+   "czHome": {
+    "kurz": 1.57,
+    "saz": "Betano",
+    "url": "https://www.betano.cz/quoten/e-e/97427858"
+   },
+   "czAway": {
+    "kurz": 2.25,
+    "saz": "Betano",
+    "url": "https://www.betano.cz/quoten/e-e/97427858"
+   },
    "gkAlt": {
     "MIN": [
      "Wallstedt",
@@ -885,16 +1000,16 @@
    "start": "2027-01-03T00:00:00Z",
    "home": "SJS",
    "away": "TOR",
-   "predictedAt": "2027-01-01T17:44:40+00:00",
+   "predictedAt": "2027-01-01T18:14:54+00:00",
    "version": "shadow-v1.21",
    "tip": null,
-   "sha": "d843a6a31dac7d87",
+   "sha": "e31120868df983f6",
    "homeShort": "San Jose",
    "awayShort": "Toronto",
    "pHome": 0.5135,
    "marketPHome": 0.4573,
-   "decHome": null,
-   "decAway": null,
+   "decHome": 2.02,
+   "decAway": 1.7,
    "homeScore": null,
    "awayScore": null,
    "homeWin": null,
@@ -932,9 +1047,32 @@
     }
    },
    "tipZamceny": true,
-   "kurzyCZ": null,
-   "czHome": null,
-   "czAway": null,
+   "kurzyCZ": {
+    "betano.cz": {
+     "kdy": "2027-01-01T1816Z",
+     "vitez": {
+      "home": 2.02,
+      "away": 1.7
+     },
+     "goly": {
+      "hranice": 6.5,
+      "over": 1.82,
+      "under": 1.91
+     },
+     "odkaz": "https://www.betano.cz/quoten/e-e/97428590",
+     "nazev": "Betano"
+    }
+   },
+   "czHome": {
+    "kurz": 2.02,
+    "saz": "Betano",
+    "url": "https://www.betano.cz/quoten/e-e/97428590"
+   },
+   "czAway": {
+    "kurz": 1.7,
+    "saz": "Betano",
+    "url": "https://www.betano.cz/quoten/e-e/97428590"
+   },
    "gkAlt": {
     "SJS": [
      "Nedeljkovic",
@@ -959,16 +1097,16 @@
    "start": "2027-01-03T00:00:00Z",
    "home": "TBL",
    "away": "BUF",
-   "predictedAt": "2027-01-01T17:29:29+00:00",
+   "predictedAt": "2027-01-01T18:14:54+00:00",
    "version": "shadow-v1.21",
    "tip": null,
-   "sha": "3741e70ac8b3588f",
+   "sha": "413101962921e45f",
    "homeShort": "Tampa Bay",
    "awayShort": "Buffalo",
    "pHome": 0.491,
    "marketPHome": 0.5427,
-   "decHome": null,
-   "decAway": null,
+   "decHome": 1.72,
+   "decAway": 2.0,
    "homeScore": null,
    "awayScore": null,
    "homeWin": null,
@@ -1011,9 +1149,32 @@
     }
    },
    "tipZamceny": true,
-   "kurzyCZ": null,
-   "czHome": null,
-   "czAway": null,
+   "kurzyCZ": {
+    "betano.cz": {
+     "kdy": "2027-01-01T1816Z",
+     "vitez": {
+      "home": 1.72,
+      "away": 2.0
+     },
+     "goly": {
+      "hranice": 6.5,
+      "over": 2.0,
+      "under": 1.75
+     },
+     "odkaz": "https://www.betano.cz/quoten/e-e/97428716",
+     "nazev": "Betano"
+    }
+   },
+   "czHome": {
+    "kurz": 1.72,
+    "saz": "Betano",
+    "url": "https://www.betano.cz/quoten/e-e/97428716"
+   },
+   "czAway": {
+    "kurz": 2.0,
+    "saz": "Betano",
+    "url": "https://www.betano.cz/quoten/e-e/97428716"
+   },
    "gkAlt": {
     "TBL": [
      "Hildeby",
@@ -1038,16 +1199,16 @@
    "start": "2027-01-03T00:00:00Z",
    "home": "WPG",
    "away": "CGY",
-   "predictedAt": "2027-01-01T17:44:40+00:00",
+   "predictedAt": "2027-01-01T18:14:54+00:00",
    "version": "shadow-v1.21",
    "tip": null,
-   "sha": "49010b84c6d86258",
+   "sha": "5dbae5dc990ca358",
    "homeShort": "Winnipeg",
    "awayShort": "Calgary",
    "pHome": 0.5391,
    "marketPHome": 0.6038,
-   "decHome": null,
-   "decAway": null,
+   "decHome": 1.53,
+   "decAway": 2.35,
    "homeScore": null,
    "awayScore": null,
    "homeWin": null,
@@ -1090,9 +1251,32 @@
     }
    },
    "tipZamceny": true,
-   "kurzyCZ": null,
-   "czHome": null,
-   "czAway": null,
+   "kurzyCZ": {
+    "betano.cz": {
+     "kdy": "2027-01-01T1816Z",
+     "vitez": {
+      "home": 1.53,
+      "away": 2.35
+     },
+     "goly": {
+      "hranice": 6.5,
+      "over": 2.02,
+      "under": 1.75
+     },
+     "odkaz": "https://www.betano.cz/quoten/e-e/97429604",
+     "nazev": "Betano"
+    }
+   },
+   "czHome": {
+    "kurz": 1.53,
+    "saz": "Betano",
+    "url": "https://www.betano.cz/quoten/e-e/97429604"
+   },
+   "czAway": {
+    "kurz": 2.35,
+    "saz": "Betano",
+    "url": "https://www.betano.cz/quoten/e-e/97429604"
+   },
    "gkAlt": {
     "WPG": [
      "Daws",
@@ -1117,16 +1301,16 @@
    "start": "2027-01-03T00:00:00Z",
    "home": "WSH",
    "away": "OTT",
-   "predictedAt": "2027-01-01T16:44:07+00:00",
+   "predictedAt": "2027-01-01T18:14:54+00:00",
    "version": "shadow-v1.21",
    "tip": null,
-   "sha": "d418da2035725d7b",
+   "sha": "27302bd3fc139648",
    "homeShort": "Washington",
    "awayShort": "Ottawa",
    "pHome": 0.6061,
    "marketPHome": 0.5514,
-   "decHome": null,
-   "decAway": null,
+   "decHome": 1.67,
+   "decAway": 2.07,
    "homeScore": null,
    "awayScore": null,
    "homeWin": null,
@@ -1164,9 +1348,32 @@
     }
    },
    "tipZamceny": true,
-   "kurzyCZ": null,
-   "czHome": null,
-   "czAway": null,
+   "kurzyCZ": {
+    "betano.cz": {
+     "kdy": "2027-01-01T1816Z",
+     "vitez": {
+      "home": 1.67,
+      "away": 2.07
+     },
+     "goly": {
+      "hranice": 6.5,
+      "over": 2.05,
+      "under": 1.72
+     },
+     "odkaz": "https://www.betano.cz/quoten/e-e/97429635",
+     "nazev": "Betano"
+    }
+   },
+   "czHome": {
+    "kurz": 1.67,
+    "saz": "Betano",
+    "url": "https://www.betano.cz/quoten/e-e/97429635"
+   },
+   "czAway": {
+    "kurz": 2.07,
+    "saz": "Betano",
+    "url": "https://www.betano.cz/quoten/e-e/97429635"
+   },
    "gkAlt": {
     "WSH": [
      "Thompson",
@@ -1191,16 +1398,16 @@
    "start": "2027-01-03T01:00:00Z",
    "home": "DAL",
    "away": "CHI",
-   "predictedAt": "2027-01-01T17:44:40+00:00",
+   "predictedAt": "2027-01-01T18:14:54+00:00",
    "version": "shadow-v1.21",
    "tip": null,
-   "sha": "40ba42ac5478df31",
+   "sha": "fbd14cdcfa24a672",
    "homeShort": "Dallas",
    "awayShort": "Chicago",
    "pHome": 0.6315,
    "marketPHome": 0.7258,
-   "decHome": null,
-   "decAway": null,
+   "decHome": 1.27,
+   "decAway": 3.4,
    "homeScore": null,
    "awayScore": null,
    "homeWin": null,
@@ -1238,9 +1445,32 @@
     }
    },
    "tipZamceny": true,
-   "kurzyCZ": null,
-   "czHome": null,
-   "czAway": null,
+   "kurzyCZ": {
+    "betano.cz": {
+     "kdy": "2027-01-01T1816Z",
+     "vitez": {
+      "home": 1.27,
+      "away": 3.4
+     },
+     "goly": {
+      "hranice": 5.5,
+      "over": 1.72,
+      "under": 2.05
+     },
+     "odkaz": "https://www.betano.cz/quoten/e-e/97429771",
+     "nazev": "Betano"
+    }
+   },
+   "czHome": {
+    "kurz": 1.27,
+    "saz": "Betano",
+    "url": "https://www.betano.cz/quoten/e-e/97429771"
+   },
+   "czAway": {
+    "kurz": 3.4,
+    "saz": "Betano",
+    "url": "https://www.betano.cz/quoten/e-e/97429771"
+   },
    "gkAlt": {
     "DAL": [
      "Oettinger",
@@ -1265,16 +1495,16 @@
    "start": "2027-01-03T02:00:00Z",
    "home": "LAK",
    "away": "NJD",
-   "predictedAt": "2027-01-01T17:14:21+00:00",
+   "predictedAt": "2027-01-01T18:14:54+00:00",
    "version": "shadow-v1.21",
    "tip": null,
-   "sha": "72d378141365d919",
+   "sha": "de062f1ffc5ed7ae",
    "homeShort": "Los Angeles",
    "awayShort": "New Jersey",
    "pHome": 0.4659,
    "marketPHome": 0.5108,
-   "decHome": null,
-   "decAway": null,
+   "decHome": 1.78,
+   "decAway": 1.93,
    "homeScore": null,
    "awayScore": null,
    "homeWin": null,
@@ -1312,9 +1542,32 @@
     }
    },
    "tipZamceny": false,
-   "kurzyCZ": null,
-   "czHome": null,
-   "czAway": null,
+   "kurzyCZ": {
+    "betano.cz": {
+     "kdy": "2027-01-01T1816Z",
+     "vitez": {
+      "home": 1.78,
+      "away": 1.93
+     },
+     "goly": {
+      "hranice": 6.5,
+      "over": 1.91,
+      "under": 1.83
+     },
+     "odkaz": "https://www.betano.cz/quoten/e-e/97427841",
+     "nazev": "Betano"
+    }
+   },
+   "czHome": {
+    "kurz": 1.78,
+    "saz": "Betano",
+    "url": "https://www.betano.cz/quoten/e-e/97427841"
+   },
+   "czAway": {
+    "kurz": 1.93,
+    "saz": "Betano",
+    "url": "https://www.betano.cz/quoten/e-e/97427841"
+   },
    "gkAlt": {
     "LAK": [
      "Kuemper",
@@ -1339,16 +1592,16 @@
    "start": "2027-01-03T03:00:00Z",
    "home": "SEA",
    "away": "NYI",
-   "predictedAt": "2027-01-01T16:44:07+00:00",
+   "predictedAt": "2027-01-01T18:14:54+00:00",
    "version": "shadow-v1.21",
    "tip": null,
-   "sha": "0fe244c34b3ddfee",
+   "sha": "1963899345c8a6d5",
    "homeShort": "Seattle",
    "awayShort": "NY Islanders",
    "pHome": 0.4648,
    "marketPHome": 0.4675,
-   "decHome": null,
-   "decAway": null,
+   "decHome": 2.0,
+   "decAway": 1.72,
    "homeScore": null,
    "awayScore": null,
    "homeWin": null,
@@ -1391,9 +1644,32 @@
     }
    },
    "tipZamceny": false,
-   "kurzyCZ": null,
-   "czHome": null,
-   "czAway": null,
+   "kurzyCZ": {
+    "betano.cz": {
+     "kdy": "2027-01-01T1816Z",
+     "vitez": {
+      "home": 2.0,
+      "away": 1.72
+     },
+     "goly": {
+      "hranice": 6.5,
+      "over": 2.05,
+      "under": 1.72
+     },
+     "odkaz": "https://www.betano.cz/quoten/e-e/97430145",
+     "nazev": "Betano"
+    }
+   },
+   "czHome": {
+    "kurz": 2.0,
+    "saz": "Betano",
+    "url": "https://www.betano.cz/quoten/e-e/97430145"
+   },
+   "czAway": {
+    "kurz": 1.72,
+    "saz": "Betano",
+    "url": "https://www.betano.cz/quoten/e-e/97430145"
+   },
    "gkAlt": {
     "SEA": [
      "Grubauer",
@@ -1418,16 +1694,16 @@
    "start": "2027-01-03T03:00:00Z",
    "home": "UTA",
    "away": "VAN",
-   "predictedAt": "2027-01-01T17:29:29+00:00",
+   "predictedAt": "2027-01-01T18:14:54+00:00",
    "version": "shadow-v1.21",
    "tip": null,
-   "sha": "0ad2b394f7aa8cc5",
+   "sha": "d1638e94c3c73d28",
    "homeShort": "Utah",
    "awayShort": "Vancouver",
    "pHome": 0.7916,
    "marketPHome": 0.7335,
-   "decHome": null,
-   "decAway": null,
+   "decHome": 1.28,
+   "decAway": 3.4,
    "homeScore": null,
    "awayScore": null,
    "homeWin": null,
@@ -1475,9 +1751,32 @@
     }
    },
    "tipZamceny": false,
-   "kurzyCZ": null,
-   "czHome": null,
-   "czAway": null,
+   "kurzyCZ": {
+    "betano.cz": {
+     "kdy": "2027-01-01T1816Z",
+     "vitez": {
+      "home": 1.28,
+      "away": 3.4
+     },
+     "goly": {
+      "hranice": 6.5,
+      "over": 1.98,
+      "under": 1.78
+     },
+     "odkaz": "https://www.betano.cz/quoten/e-e/97429528",
+     "nazev": "Betano"
+    }
+   },
+   "czHome": {
+    "kurz": 1.28,
+    "saz": "Betano",
+    "url": "https://www.betano.cz/quoten/e-e/97429528"
+   },
+   "czAway": {
+    "kurz": 3.4,
+    "saz": "Betano",
+    "url": "https://www.betano.cz/quoten/e-e/97429528"
+   },
    "gkAlt": {
     "UTA": [
      "Cossa",
@@ -1502,16 +1801,16 @@
    "start": "2027-01-03T03:00:00Z",
    "home": "VGK",
    "away": "COL",
-   "predictedAt": "2027-01-01T16:29:01+00:00",
+   "predictedAt": "2027-01-01T18:14:54+00:00",
    "version": "shadow-v1.21",
    "tip": null,
-   "sha": "9af4785f32296748",
+   "sha": "eaaf8511cd8cba4d",
    "homeShort": "Vegas",
    "awayShort": "Colorado",
    "pHome": 0.3517,
    "marketPHome": 0.4486,
-   "decHome": null,
-   "decAway": null,
+   "decHome": 2.05,
+   "decAway": 1.7,
    "homeScore": null,
    "awayScore": null,
    "homeWin": null,
@@ -1558,9 +1857,32 @@
     }
    },
    "tipZamceny": true,
-   "kurzyCZ": null,
-   "czHome": null,
-   "czAway": null,
+   "kurzyCZ": {
+    "betano.cz": {
+     "kdy": "2027-01-01T1816Z",
+     "vitez": {
+      "home": 2.05,
+      "away": 1.7
+     },
+     "goly": {
+      "hranice": 6.5,
+      "over": 1.95,
+      "under": 1.78
+     },
+     "odkaz": "https://www.betano.cz/quoten/e-e/97429606",
+     "nazev": "Betano"
+    }
+   },
+   "czHome": {
+    "kurz": 2.05,
+    "saz": "Betano",
+    "url": "https://www.betano.cz/quoten/e-e/97429606"
+   },
+   "czAway": {
+    "kurz": 1.7,
+    "saz": "Betano",
+    "url": "https://www.betano.cz/quoten/e-e/97429606"
+   },
    "gkAlt": {
     "VGK": [
      "Hill",
