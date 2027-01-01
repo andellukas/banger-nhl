@@ -3589,3 +3589,14 @@ html.v9.v9 body main .jtf-hs > div:first-child b{line-height:29px}
 /* obsah-v1.0 (kritik – agent OB): úvod – blok Češi v NHL / Šance na play-off / Mapy střel stejná výška řádku jako ostatní seznamy (56 px), pod první obrazovkou */
 html.v9.v9 body main .cz-odk a.odk.rd2{min-height:56px!important;padding-top:8px!important;padding-bottom:8px!important}
 /* /obsah-v1.0 úvod */
+/* plocha-v3.0 (1. 1. 2027, jednoplochová obrazovka): na mobilu dlouhé karty pod hlavní kartou ploše – seznam bez krabice, aby první obrazovka končila celým řádkem (plocha2.js) */
+@media (max-width:719px){html.v9.v9.v9 body main .karta.p3-pl{background:none!important;box-shadow:none!important;border-color:transparent!important;border-radius:0!important;padding:0!important;overflow:visible!important}}
+/* plocha-v3.0: Ceník na mobilu – krabice karty Premium jen kolem ceny a tlačítka (tip-k, cena, akce), seznam výhod pod ní ploše; karta tak končí na první obrazovce celá (dřív 600 px karta přes okraj) */
+@media (max-width:719px){
+html.v9.v9.v9 body main .karta.plan.plan-h{display:grid!important;grid-template-columns:minmax(0,1fr);background:none!important;box-shadow:none!important;padding:0!important;border-radius:0!important;overflow:visible!important;position:relative;isolation:isolate}
+html.v9.v9.v9 body main .karta.plan.plan-h::before{content:""!important;display:block!important;position:static!important;inset:auto!important;width:auto!important;height:auto!important;transform:none!important;margin:0!important;border:0!important;box-shadow:none!important;opacity:1!important;filter:none!important;grid-column:1;grid-row:1/4;background:var(--k)!important;border-radius:16px;z-index:-1!important}
+html.v9.v9.v9 body main .karta.plan.plan-h > .tip-k{grid-column:1;grid-row:1;padding:16px 16px 0!important}
+html.v9.v9.v9 body main .karta.plan.plan-h > .pl-c{grid-column:1;grid-row:2;padding:0 16px!important}
+html.v9.v9.v9 body main .karta.plan.plan-h > .akce{grid-column:1;grid-row:3;padding:0 16px 16px!important}
+html.v9.v9.v9 body main .karta.plan.plan-h > :nth-child(n+4){grid-column:1}
+}

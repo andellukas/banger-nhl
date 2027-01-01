@@ -52,7 +52,7 @@
     } else ak.appendChild(el('p', 'cena', 'Telegram právě zapínáme. Dáme ti vědět.'));
     k.appendChild(ak);
     if (!s.conn) {   // klub-novacek-v1.3: kdo Telegram nemá
-      var nt = el('p', 'v10-tg-nema', 'Nemáš Telegram? Je zdarma pro Android i iPhone. '); var nta = el('a', '', 'telegram.org'); nta.href = 'https://telegram.org'; nta.rel = 'nofollow noopener'; nta.target = '_blank'; nt.appendChild(nta); k.appendChild(nt);
+      var nt = el('p', 'v10-tg-nema', 'Nemáš Telegram? Je zdarma: '); var nta = el('a', '', 'telegram.org'); nta.href = 'https://telegram.org'; nta.rel = 'nofollow noopener'; nta.target = '_blank'; nt.appendChild(nta); k.appendChild(nt);
     }
     var tit = main.querySelector('.tit'); (tit || main.firstElementChild).insertAdjacentElement('afterend', k);
     H.classList.add('klub-prem', s.conn ? 'klub-conn' : 'klub-zk');   // klub-novacek-v1.2: první obrazovka podle stavu (v8.css)
