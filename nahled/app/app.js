@@ -4,8 +4,9 @@
 // Data: /data/dnes.json (generátor), účet a kredity: /api/*.php (server-v0.3).
 // Všechna data se vkládají přes textContent, nikdy jako HTML.
 'use strict';
-const VERZE = 'app-v5.0';   // app-v5.0 (zive-v2.0, Lukáš 31. 12. 23:05): živý stav zápasů a vyhodnocení tipu z /api/zive.php
-// app-v4.9:   // app-v4.9 (goly-dop-v1.0, Lukáš 31. 12. 21:47): u gólů doporučení „Výpočet gólů ještě ladíme…“, tipy na góly ve Výsledcích po rozkliknutí
+const VERZE = 'app-v5.1';   // app-v5.1 (goly-dop-v2.0, Lukáš 1. 1. 2027 0:24): u gólů „Góly nám teď nevycházejí“ + obhajoba a obě čísla, věty podle živé bilance
+// app-v5.0:   // app-v5.0 (zive-v2.0, Lukáš 31. 12. 23:05): živý stav zápasů a vyhodnocení tipu z /api/zive.php
+// app-v4.9:   // app-v4.9 (goly-dop-v1.0, Lukáš 31. 12. 21:47): u gólů doporučení (text v1, od app-v5.1 goly-dop-v2.0), tipy na góly ve Výsledcích po rozkliknutí
 // app-v4.8:   // app-v4.8 (rok-od-v1.0, Lukáš 31. 12. 20:34): „od 6. 12. 2026“ i s rokem     // app-v3.9 (ucet-neomezene-v1.0): Neomezené členství     // app-v3.8 (kurzy-cz-v2.0): Tip dne a favorité s nejlepším českým kurzem a názvem sázkovky   // app-v3.7 (ucet-login-v1.0): u Přihlásit bez souhlasů   // app-v3.5 (predplatne-v1.7): z nabídky jen premium_month (249 Kč měsíčně)   // app-v3.2 (menu-bez-cechu-v1.0): Češi v NHL pod dnešními zápasy   // app-v3.1 (jak-sazet-v1.0): Bankroll v menu a liště přejmenován na Jak sázet   // app-v2.54: vítěz od 2021/22; app-v2.53 (backtest-od-2023): zpětný výpočet od roku z test.json (góly od 2023/24)   // app-v2.26: tlačítko Vstoupit do klubu VIP
 //   // app-v2.25: zamčené tipy kromě Tipu dne, hlídání brankářů jen v předplatném
 //   // app-v2.24: nabídka Celý BANGER za 249 Kč místo jen Kdo dá gól (Lukáš 25. 12. 20:30)
@@ -561,8 +562,19 @@ function karta(z, goly) {
   return k;
 }
 
-// goly-dop-v1.0: stejný text jako web/generator/goly_doporuceni.py (GOLY_DOP) a server GOLY_DOPORUCENI
-const GOLY_DOP_1 = 'Výpočet gólů ještě ladíme', GOLY_DOP_2 = 'Na góly proto zatím sázet nedoporučujeme. Sázej podle Tipu dne.', GOLY_DOP = GOLY_DOP_1 + '. ' + GOLY_DOP_2;
+// goly-dop-v2.0 (Lukáš 1. 1. 2027 0:24): stejné věty jako web/generator/goly_doporuceni.py (KR_*, H_*) a server goly_doporuceni() – podle živé bilance gólů
+const KR_MINUS = 'Góly nám teď nevycházejí – nesázet, sázej Tip dne.', KR_PLUS = 'Góly jsou v plusu, hlavní tip je ale Tip dne.', KR_NIC = 'Na góly teď nesázej, sázej Tip dne.';
+const H_MINUS = 'Góly nám teď nevycházejí.', H_PLUS = 'Góly jsou v plusu.', H_NIC = 'Na góly teď nesázej.';
+const MES2G = ['ledna', 'února', 'března', 'dubna', 'května', 'června', 'července', 'srpna', 'září', 'října', 'listopadu', 'prosince'];
+// gb = dnes.json golyBilance {tipu, vyslo, kc, od}; tg = test.json goly → {stav, kratka, h, txt}
+function golyStav(gb, tg) {
+  const s = !gb || !gb.tipu ? 'nic' : (gb.kc || 0) < 0 ? 'minus' : 'plus';
+  const odZ = gb && gb.od ? `${+gb.od.slice(8)}.\u00a0${+gb.od.slice(5, 7)}.` : null, zp = tg && tg.zisk > 0;
+  const txt = s === 'minus' ? (zp ? `Zpětně jsou v plusu, naše tipy od ${odZ} zatím ne. ` : '') + 'U gólů je víc náhody – dokud se to neotočí, sázej Tip dne.'
+    : s === 'plus' ? (zp ? `Zpětně i v našich tipech od ${odZ} ` : `Naše tipy od ${odZ} jsou v plusu. `) + 'U gólů je ale víc náhody, proto je hlavní tip pořád Tip dne.' : 'Hlavní tip je Tip dne.';
+  return { stav: s, kratka: { minus: KR_MINUS, plus: KR_PLUS }[s] || KR_NIC, h: { minus: H_MINUS, plus: H_PLUS }[s] || H_NIC, txt };
+}
+const golyGb = () => (st.data && st.data.golyBilance) || null;
 // Řádek gólů: odemčeno → jednoduchá věta; zamčeno → rozmazaný řádek se zlatou výzvou (jediný nákupní prvek na kartě).
 function golyRadek(z, goly, zamekOk) {
   if (!z.hasGoals || (!goly && (hotovo(z) || hraje(z)))) return null;   // zamčené tipy se po začátku zápasu už nenabízejí
@@ -583,7 +595,7 @@ function golyRadek(z, goly, zamekOk) {
       s.appendChild(el('b', 'num', pct(v >= 0.5 ? v : 1 - v))); d.appendChild(s);
     }
     if (goly.ocekavane_goly != null) { const s = el('span', '', 'čekáme '); s.appendChild(el('b', 'num', cislo(goly.ocekavane_goly))); s.append(' gólu'); d.appendChild(s); }
-    d.appendChild(el('p', 'gd-p', GOLY_DOP));   // goly-dop-v1.0
+    d.appendChild(el('p', 'gd-p', golyStav(golyGb()).kratka));   // goly-dop-v2.0
     return d;
   }
   const b = balikNaDen(z.gameDate);
@@ -990,11 +1002,17 @@ async function nactiVysledky() {
       gs.replaceChildren(el('p', 'hk8-v num' + (gzs < 0 ? ' ko' : gzs > 0 ? ' ok' : ''), kcS(gzs)), el('p', 'hk8-p', `kdybys vsadil 100 Kč na každý tip s\u00a0kurzem sázkovky od ${+odk[2]}.\u00a0${+odk[1]}.\u00a0${odk[0]}`));
       const r2 = el('div', 'hk8-r'); const t2 = el('span', null, 'Trefeno '); t2.appendChild(el('b', 'num', `${go} ${zze(gk.length)} ${gk.length}`)); t2.append(' tipů · zatím malý vzorek'); r2.appendChild(t2); gs.appendChild(r2);
       gh.querySelector('.meta').textContent = innerWidth < 380 ? '' : `od ${+odk[2]}.\u00a0${+odk[1]}.\u00a0${odk[0]}`; } }   // rok-od-v1.0: na úzkém mobilu se datum s rokem do hlavičky nevejde – je hned pod ní ve větě
-  // goly-dop-v1.0 (Lukáš 31. 12. 21:47): nahoře jen doporučení, naše tipy na góly (zatím v mínusu) a zpětný výpočet až po rozkliknutí
-  const gd = el('section', 'hk8 gd8'); gd.appendChild(el('p', 'kdy', 'Tipy na góly')); gd.appendChild(el('p', 'gd8-h', GOLY_DOP_1)); gd.appendChild(el('p', 'hk8-pozn', GOLY_DOP_2));
-  const gdv = el('details', 'gd8-vse'); { const su = el('summary'); const tt = el('span', 'gd8-st'); tt.appendChild(el('b', '', 'Naše tipy na góly')); tt.appendChild(el('small', '', 'Jak vyšly a zpětný výpočet')); su.appendChild(tt); gdv.appendChild(su);
-    { const gk2 = gtip.filter((z) => z.golyZisk != null), mi = gk2.length && gk2.reduce((a, z) => a + z.golyZisk, 0) < 0;   // stejná věta jako web (postav.py _gd_vse)
-      gdv.appendChild(el('p', 'hk8-pozn', mi ? 'Tipy na góly zatím vycházejí do mínusu. Proto je teď nedoporučujeme a výpočet gólů dál ladíme.' : 'Výpočet gólů ještě ladíme, tipy na góly proto zatím nedoporučujeme.')); } gdv.append(...(gtip.length ? [gh, gs, ...dnyG, tg] : [tg, ...dnyG])); }
+  // goly-dop-v2.0 (Lukáš 1. 1. 2027 0:24): nahoře tučná věta + obhajoba a obě čísla poctivě (zpětně zeleně, naše tipy šedě), dny s tipy po rozkliknutí – stejně jako web
+  const gk3 = gtip.filter((z) => z.golyZisk != null && z.golyVysel != null).sort((a, b) => (a.start || a.gameDate) < (b.start || b.gameDate) ? -1 : 1);
+  const gb = golyGb() || (gk3.length ? { tipu: gk3.length, vyslo: gk3.filter((z) => z.golyVysel === 1).length, kc: Math.round(gk3.reduce((a, z) => a + z.golyZisk, 0) * 100), od: gk3[0].gameDate } : null);
+  const gst = golyStav(gb, TG), kcT = (n) => `${n > 0 ? '+' : n < 0 ? '\u2212' : ''}${tis(Math.abs(n))}\u00a0Kč`;
+  const gd = el('section', 'hk8 gd8'); gd.appendChild(el('p', 'kdy', 'Tipy na góly')); gd.appendChild(el('p', 'gd8-h', gst.h)); gd.appendChild(el('p', 'hk8-pozn', gst.txt));
+  { const ci = el('div', 'gd8-c'); const radek = (t, sm, v, zel) => { const r = el('div', 'gd8-r'); const tt = el('span', 'gd8-rt'); tt.appendChild(el('b', '', t)); tt.appendChild(el('small', '', sm)); r.appendChild(tt); r.appendChild(el('b', 'num gd8-rv' + (zel ? ' ok' : ''), v)); ci.appendChild(r); };
+    if (TG && TG.od && TG.tipu) radek(`Zpětně od ${MES2G[+TG.od.slice(5, 7) - 1]} ${TG.od.slice(0, 4)}`, `${tis(TG.tipu)} tipů, vyšlo ${tis(TG.vyslo)}`, kcT(TG.zisk), TG.zisk > 0);
+    if (gb && gb.tipu) radek(`Naše tipy od ${+gb.od.slice(8)}.\u00a0${+gb.od.slice(5, 7)}.\u00a0${gb.od.slice(0, 4)}`, `vyšlo ${gb.vyslo} z ${gb.tipu}`, kcT(gb.kc), gb.kc > 0);
+    if (ci.children.length) gd.appendChild(ci); }
+  const gdv = el('details', 'gd8-vse'); { const su = el('summary'); const tt = el('span', 'gd8-st'); tt.appendChild(el('b', '', 'Naše tipy na góly')); tt.appendChild(el('small', '', 'Všechny tipy po dnech a zpětný výpočet')); su.appendChild(tt); gdv.appendChild(su);
+    gdv.append(...(gtip.length ? [gh, gs, ...dnyG, tg] : [tg, ...dnyG])); }
   pg.replaceChildren(gd, gdv, ...statOdkazy());   // app-v2.51: živé nahoře   // app-v1.60: jako web – zelené číslo od 2019, pod ním živé tipy na góly   // app-v1.38 (4a-25): Tabulka pod Výsledky
   pv.append(...statOdkazy());
   { const a = el('a', 'r st8'); a.href = 'https://github.com/andellukas/banger-nhl/commits/shadow-data/data/shadow'; a.rel = 'noopener'; const tt = el('span', 't'); tt.appendChild(el('span', 'h', 'Ověř si naše tipy'));

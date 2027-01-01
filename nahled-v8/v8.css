@@ -3258,3 +3258,14 @@ html.v9 body main.ns .akce p.ns-cena{margin:8px 0 0!important;font-size:13px!imp
 html.v9 body main.ns nav.karta.v10-tgk a.odk{padding-top:12px!important;padding-bottom:12px!important}
 /* nove-stranky-v1.3: Brankáři – věta o dvojce na 1 řádek (jména se nezalomí doprostřed) */
 html.v9 body main.ns .bd-dv b{white-space:nowrap}
+/* ===== goly-dop-v2.0 (Lukáš 1. 1. 2027 0:24): Výsledky › Góly – tučná věta, obhajoba a obě čísla poctivě (zpětně zeleně, naše tipy šedě malým údajem) ===== */
+.gd-k h2{font-weight:700}
+.gd-cisla{margin:16px 0 0;border-top:1px solid var(--ln)}
+.gd-c{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:56px;padding:8px 0;border-bottom:1px solid var(--ln)}
+.gd-c-t{display:flex;flex-direction:column;gap:2px;min-width:0}
+.gd-c-t b{font-size:16px;line-height:22px;font-weight:600;color:var(--t)}
+.gd-c-t small{font-size:13px;line-height:18px;color:var(--m)}
+.gd-c-v{font-size:16px;line-height:22px;font-weight:600;color:var(--m);white-space:nowrap}
+.gd-c-v.ok{color:var(--tip)}
+.gd-cisla+.gd-p{margin-top:8px}
+/* ===== konec goly-dop-v2.0 ===== */

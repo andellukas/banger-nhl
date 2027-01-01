@@ -1167,3 +1167,12 @@ html body #v-zapasy a.cz-app::after{content:"";width:7px;height:7px;flex:none;bo
 .gd8-vse[open]>summary::after{content:"−"}
 .gd8-st{display:flex;flex-direction:column;gap:2px}.gd8-st b{font-size:16px;font-weight:600;color:var(--text)}.gd8-st small{font-size:13px;color:var(--sub)}
 .gd8-vse>.hk8-pozn{margin:0 0 8px}
+/* goly-dop-v2.0 (Lukáš 1. 1. 2027 0:24): Výsledky › Góly – obě čísla poctivě pod obhajobou (zpětně zeleně, naše tipy šedě, žádné velké červené číslo) */
+.gd8-c{margin-top:16px;border-top:1px solid var(--line)}
+.gd8-r{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:56px;padding:8px 0;border-bottom:1px solid var(--line)}
+.gd8-rt{display:flex;flex-direction:column;gap:2px;min-width:0}
+.gd8-rt b{font-size:16px;line-height:22px;font-weight:600;color:var(--text)}
+.gd8-rt small{font-size:13px;line-height:18px;color:var(--sub)}
+.gd8-rv{font-size:16px;line-height:22px;font-weight:600;color:var(--mute);white-space:nowrap}
+.gd8-rv.ok{color:var(--green,#32d17a)}
+.gd8-c .gd8-r:last-child{border-bottom:0}
