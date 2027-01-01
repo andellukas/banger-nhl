@@ -2,7 +2,7 @@
  "verze": "stin-tipdne-v1.0",
  "den": "2027-01-02",
  "casTipu": "2027-01-02T15:00:00Z",
- "aktualizace": "2027-01-01T22:17:23Z",
+ "aktualizace": "2027-01-01T22:32:51Z",
  "stav": "pred_zapasy",
  "uzavreno": false,
  "vyber": {
@@ -372,9 +372,9 @@
     "souper": "MTL",
     "doma": true,
     "sance": 0.6372,
-    "trh": 0.5427,
-    "kurz": 1.769,
-    "vyhoda": 0.0945,
+    "trh": 0.5514,
+    "kurz": 1.741,
+    "vyhoda": 0.0858,
     "elo": 0.5752,
     "golyModel": 0.6262,
     "shoda3": true,
@@ -384,15 +384,15 @@
     "brankarStav": "posledni zapas",
     "jednicka": 8474593,
     "nahradnik": false,
-    "zaznam": "2027-01-01T21:47:04+00:00",
+    "zaznam": "2027-01-01T22:32:49+00:00",
     "zdrojKurzu": "espn:DraftKings"
    },
    "kurzyZaver": {
-    "pHome": 0.5427,
-    "decHome": 1.769,
-    "decAway": 2.1,
+    "pHome": 0.5514,
+    "decHome": 1.741,
+    "decAway": 2.14,
     "zdroj": "espn:DraftKings",
-    "kdy": "2027-01-01T21:47:04+00:00"
+    "kdy": "2027-01-01T22:32:49+00:00"
    },
    "rano": {
     "gameId": 2026020656,
@@ -402,9 +402,9 @@
     "souper": "MTL",
     "doma": true,
     "sance": 0.6372,
-    "trh": 0.5427,
-    "kurz": 1.769,
-    "vyhoda": 0.0945,
+    "trh": 0.5514,
+    "kurz": 1.741,
+    "vyhoda": 0.0858,
     "elo": 0.5752,
     "golyModel": 0.6262,
     "shoda3": true,
@@ -414,15 +414,15 @@
     "brankarStav": "posledni zapas",
     "jednicka": 8474593,
     "nahradnik": false,
-    "zaznam": "2027-01-01T21:47:04+00:00",
+    "zaznam": "2027-01-01T22:32:49+00:00",
     "zdrojKurzu": "espn:DraftKings"
    },
    "kurzyTip": {
-    "pHome": 0.5427,
-    "decHome": 1.769,
-    "decAway": 2.1,
+    "pHome": 0.5514,
+    "decHome": 1.741,
+    "decAway": 2.14,
     "zdroj": "espn:DraftKings",
-    "kdy": "2027-01-01T21:47:04+00:00"
+    "kdy": "2027-01-01T22:32:49+00:00"
    }
   },
   "2026020655": {
