@@ -80,8 +80,9 @@ jobs:
               put("github_token", "HLIDAC_TOKEN")
           s = s.replace("mysql:host=localhost;dbname=banger", "mysql:host=sql24.web4u.cz;dbname=bangerti").replace("'user' => 'banger'", "'user' => 'bangerti'")
           s = s.replace("[DOMÉNA]", dom).replace("https://gw.sandbox.gopay.com", "https://gw.sandbox.gopay.com")
-          # e-maily (server-v0.5): zapnout až po nastavení SPF/DKIM u domény – proměnná MAIL_TRANSPORT = mail
-          s = s.replace("'transport' => 'off'", "'transport' => '${{ vars.MAIL_TRANSPORT || 'off' }}'")
+          # e-maily (server-v0.5; deploy-v1.2 emaily-v1.0, Lukáš 1. 1. 2027): důležité e-maily k účtu (nové heslo, konec zkoušky, zrušení) musí chodit –
+          # výchozí PHP mail() hostingu (SPF banger-tipy.cz je); vypnout jde jen proměnnou MAIL_TRANSPORT = off
+          s = s.replace("'transport' => 'off'", "'transport' => '${{ vars.MAIL_TRANSPORT || 'mail' }}'")
           open("config.php", "w", encoding="utf-8").write(s)
           PY
       - name: Nahrát lib/, api/ a config.php (FTPS)
