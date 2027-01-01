@@ -2,7 +2,7 @@
  "verze": "stin-tipdne-v1.0",
  "den": "2026-12-31",
  "casTipu": "2026-12-31T15:00:00Z",
- "aktualizace": "2027-01-01T00:52:19Z",
+ "aktualizace": "2027-01-01T01:07:24Z",
  "stav": "pred_zapasy",
  "uzavreno": false,
  "vyber": {
@@ -883,7 +883,7 @@
    "start": "2027-01-01T01:00:00Z",
    "home": "CGY",
    "away": "WPG",
-   "zmrazeno": false,
+   "zmrazeno": true,
    "zaver": {
     "gameId": 2026020648,
     "start": "2027-01-01T01:00:00Z",
@@ -970,15 +970,15 @@
     "brankarStav": "confirmed",
     "jednicka": 8479979,
     "nahradnik": true,
-    "zaznam": "2027-01-01T00:52:15+00:00",
-    "zdrojKurzu": "espn:Draft Kings"
+    "zaznam": "2027-01-01T01:07:22+00:00",
+    "zdrojKurzu": "espn:DraftKings"
    },
    "kurzyZaver": {
     "pHome": 0.5514,
     "decHome": 1.741,
     "decAway": 2.14,
-    "zdroj": "espn:Draft Kings",
-    "kdy": "2027-01-01T00:52:15+00:00"
+    "zdroj": "espn:DraftKings",
+    "kdy": "2027-01-01T01:07:22+00:00"
    },
    "rano": {
     "gameId": 2026020649,
