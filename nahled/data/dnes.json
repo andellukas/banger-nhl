@@ -1,13 +1,13 @@
 {
  "model": "CORE 4.3 SE v2.5",
- "vytvoreno": "2027-01-01T15:59:19Z",
+ "vytvoreno": "2027-01-01T16:16:24Z",
  "den": "2027-01-01",
  "tipDne": 2026020654,
  "tipyZamcene": false,
  "tipuDnes": 1,
  "tipDneDruh": "model",
  "tipDneTym": "MIN",
- "tipDneOd": 1.37,
+ "tipDneOd": 1.35,
  "tipDneKurz": 1.47,
  "tipDneKurzCZ": {
   "kurz": 1.47,
@@ -16,7 +16,7 @@
  },
  "bezTipuDen": null,
  "favorite": [],
- "aktualizace": "2027-01-01T15:58:41Z",
+ "aktualizace": "2027-01-01T16:13:53Z",
  "zapasy": [
   {
    "gameId": 2026020650,
@@ -24,14 +24,14 @@
    "start": "2027-01-01T19:00:00Z",
    "home": "NSH",
    "away": "FLA",
-   "predictedAt": "2027-01-01T15:58:41+00:00",
+   "predictedAt": "2027-01-01T16:13:53+00:00",
    "version": "shadow-v1.21",
    "tip": null,
    "sha": "ffcad10aeabdb845",
    "homeShort": "Nashville",
    "awayShort": "Florida",
    "pHome": 0.4317,
-   "marketPHome": 0.4573,
+   "marketPHome": 0.4365,
    "decHome": 1.98,
    "decAway": 1.75,
    "homeScore": null,
@@ -417,13 +417,13 @@
    "start": "2027-01-01T23:00:00Z",
    "home": "PIT",
    "away": "MIN",
-   "predictedAt": "2027-01-01T15:58:41+00:00",
+   "predictedAt": "2027-01-01T16:13:53+00:00",
    "version": "shadow-v1.21",
    "tip": "away",
-   "sha": "984145eaad8d777c",
+   "sha": "4a0b965fcc486693",
    "homeShort": "Pittsburgh",
    "awayShort": "Minnesota",
-   "pHome": 0.2684,
+   "pHome": 0.2552,
    "marketPHome": 0.3425,
    "decHome": 2.52,
    "decAway": 1.47,
@@ -447,9 +447,9 @@
    "kdy": "dnes v noci 0:00",
    "fav": "MIN",
    "favShort": "Minnesota",
-   "favP": 0.7316,
-   "vyplatiOd": 1.37,
-   "edge": 0.0672,
+   "favP": 0.7448,
+   "vyplatiOd": 1.35,
+   "edge": 0.0865,
    "cesi": [],
    "brankari": {
     "PIT": {
@@ -494,13 +494,13 @@
    "gkAlt": {
     "PIT": [
      "Silovs",
-     0.2655
+     0.2524
     ]
    },
    "gkNepotvrzen": [
     "PIT"
    ],
-   "verdikt": "Minnesota od kurzu 1,37. Kurz je o 8 % vyšší, než má být.",
+   "verdikt": "Minnesota od kurzu 1,35. Kurz je o 9 % vyšší, než má být.",
    "rozborZamceny": false,
    "tipDrive": null
   },
@@ -584,7 +584,7 @@
    "start": "2027-01-02T20:30:00Z",
    "home": "DET",
    "away": "EDM",
-   "predictedAt": "2027-01-01T12:12:45+00:00",
+   "predictedAt": "2027-01-01T16:13:53+00:00",
    "version": "shadow-v1.21",
    "tip": null,
    "sha": "a04d80ec19187151",
@@ -636,8 +636,8 @@
    "czAway": null,
    "gkAlt": {
     "DET": [
-     "Gibson",
-     0.3938
+     "Montembeault",
+     0.3991
     ],
     "EDM": [
      "Jarry",
