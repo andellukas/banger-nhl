@@ -581,7 +581,7 @@
   }
   function kotva(m, H) { return [].reduce.call(m.querySelectorAll('.karta.hk, .karta.hero, .karta.tip, .v10-td, .zk-uv-dk'), function (a, e) { var r = R(e); return r.height && r.top < H / 1.4 ? Math.max(a, r.bottom) : a; }, -1); }
   function hlavni(m) { var k = m.querySelector('.karta.hk, .karta.hero, .karta.tip, .karta.plan-h');   // stránka bez hlavní karty (podmínky) = jen ploché bloky
-    if (!k || R(k).top >= innerHeight / 2) return null;
+    if (!k || R(k).top >= innerHeight * 0.6) return null;   // plocha-v3.1: 0,6 (dřív 1/2 – Výsledky nepřihlášený 360×664 měl kartu grafu plochou, na 390 v krabici)
     if (k.matches('.plan-h') && k.querySelector(':scope > .akce')) k = k.querySelector(':scope > .akce');   // Ceník: krabice jen do tlačítka (v8.css plocha-v3.0)
     return k; }   // hlavní karta = první karta v horní polovině první obrazovky
   // 1) dlouhé karty pod hlavní kartou ploše
