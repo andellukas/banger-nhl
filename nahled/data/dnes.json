@@ -1,6 +1,6 @@
 {
  "model": "CORE 4.3 SE v2.5",
- "vytvoreno": "2027-01-01T22:33:26Z",
+ "vytvoreno": "2027-01-01T22:48:45Z",
  "den": "2027-01-01",
  "tipDne": 2026020654,
  "tipyZamcene": false,
@@ -16,7 +16,7 @@
  },
  "bezTipuDen": null,
  "favorite": [],
- "aktualizace": "2027-01-01T22:32:49Z",
+ "aktualizace": "2027-01-01T22:47:59Z",
  "zapasy": [
   {
    "gameId": 2026020650,
@@ -96,25 +96,25 @@
    "awayShort": "Boston",
    "pHome": 0.4538,
    "marketPHome": 0.4573,
-   "decHome": 2.18,
-   "decAway": 1.7,
-   "homeScore": null,
-   "awayScore": null,
-   "homeWin": null,
+   "decHome": 2.1,
+   "decAway": 1.769,
+   "homeScore": 3,
+   "awayScore": 2,
+   "homeWin": 1,
    "profit": null,
-   "golyHranice": null,
-   "golyKurz": null,
-   "golyZisk": null,
-   "golyTip": null,
+   "golyHranice": 5.5,
+   "golyKurz": 2.17,
+   "golyZisk": 1.173,
+   "golyTip": "mene",
    "golySance": null,
-   "golyCelkem": null,
-   "golyVysel": null,
+   "golyCelkem": 5,
+   "golyVysel": 1,
    "url": "../zapas/2027-01-01-boston-chicago.html",
    "homeName": "Chicago Blackhawks",
    "awayName": "Boston Bruins",
    "slug": "2027-01-01-boston-chicago",
    "hasGoals": true,
-   "cas": "Hraje se",
+   "cas": "21:00",
    "kdy": "dnes 21:00",
    "fav": "BOS",
    "favShort": "Boston",
@@ -146,35 +146,12 @@
     }
    },
    "tipZamceny": false,
-   "kurzyCZ": {
-    "betano.cz": {
-     "kdy": "2027-01-01T1816Z",
-     "vitez": {
-      "home": 2.18,
-      "away": 1.7
-     },
-     "goly": {
-      "hranice": 6.5,
-      "over": 2.05,
-      "under": 1.78
-     },
-     "odkaz": "https://www.betano.cz/quoten/e-e/97426851",
-     "nazev": "Betano"
-    }
-   },
-   "czHome": {
-    "kurz": 2.18,
-    "saz": "Betano",
-    "url": "https://www.betano.cz/quoten/e-e/97426851"
-   },
-   "czAway": {
-    "kurz": 1.7,
-    "saz": "Betano",
-    "url": "https://www.betano.cz/quoten/e-e/97426851"
-   },
+   "kurzyCZ": null,
+   "czHome": null,
+   "czAway": null,
    "gkAlt": {},
    "gkNepotvrzen": [],
-   "verdikt": "Na vítěze bez sázky – nic tu nepřeplácí.",
+   "verdikt": null,
    "rozborZamceny": false,
    "tipDrive": null
   },
@@ -358,14 +335,14 @@
    "start": "2027-01-01T23:00:00Z",
    "home": "PIT",
    "away": "MIN",
-   "predictedAt": "2027-01-01T21:47:04+00:00",
+   "predictedAt": "2027-01-01T22:47:59+00:00",
    "version": "shadow-v1.21",
    "tip": "away",
    "sha": "dc3d3040c5c39beb",
    "homeShort": "Pittsburgh",
    "awayShort": "Minnesota",
    "pHome": 0.2684,
-   "marketPHome": 0.331,
+   "marketPHome": 0.325,
    "decHome": 2.77,
    "decAway": 1.45,
    "homeScore": null,
@@ -390,7 +367,7 @@
    "favShort": "Minnesota",
    "favP": 0.7316,
    "vyplatiOd": 1.37,
-   "edge": 0.0497,
+   "edge": 0.039,
    "cesi": [],
    "brankari": {
     "PIT": {
@@ -2460,9 +2437,9 @@
   "kc_na_100": 964
  },
  "golyBilance": {
-  "tipu": 23,
-  "vyslo": 10,
-  "kc": -383,
+  "tipu": 24,
+  "vyslo": 11,
+  "kc": -266,
   "od": "2026-12-21"
  }
 }
