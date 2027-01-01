@@ -1,6 +1,6 @@
 {
  "model": "CORE 4.3 SE v2.5",
- "vytvoreno": "2027-01-01T00:52:59Z",
+ "vytvoreno": "2027-01-01T01:01:37Z",
  "den": "2026-12-31",
  "tipDne": 2026020648,
  "tipyZamcene": false,
@@ -472,8 +472,8 @@
    "awayName": "Winnipeg Jets",
    "slug": "2026-12-31-winnipeg-calgary",
    "hasGoals": true,
-   "cas": "v noci 2:00",
-   "kdy": "dnes v noci 2:00",
+   "cas": "Hraje se",
+   "kdy": "dnes 2:00",
    "fav": "CGY",
    "favShort": "Calgary",
    "favP": 0.5115,
