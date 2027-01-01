@@ -120,7 +120,7 @@
       var va = ta[c.k], vh = th[c.k], la = c.up ? va > vh : va < vh, lh = c.up ? vh > va : vh < va;
       var r = el('div', 'st-z-r');   // 5 sloupců: hodnota | pořadí | ukazatel | pořadí | hodnota
       r.appendChild(el('span', 'st-z-v num' + (la ? ' lep' : ''), c.f(va))); r.appendChild(el('small', 'st-z-p num', rk[A][c.k] + '.'));
-      var mm = el('span', 'st-z-m', c.n.replace(' ↓', '')), pz = !c.up ? 'méně = lepší' : c.k === 'fin' ? 'góly nad šance' : c.k === 'gk' ? 'ušetřené góly' : ''; if (pz) mm.appendChild(el('small', 'st-z-pozn', pz));   // nove-stranky-v2.0 (kritik celku 13) r.appendChild(mm);   // nove-stranky-v1.7: šipka ↓ vysvětlená
+      var mm = el('span', 'st-z-m', c.n.replace(' ↓', '')), pz = !c.up ? 'méně = lepší' : c.k === 'fin' ? 'góly nad šance' : c.k === 'gk' ? 'ušetřené góly' : ''; if (pz) mm.appendChild(el('small', 'st-z-pozn', pz)); r.appendChild(mm);   // nove-stranky-v2.0 (kritik celku 13); v1.7: šipka ↓ vysvětlená
       r.appendChild(el('small', 'st-z-p num', rk[H][c.k] + '.')); r.appendChild(el('span', 'st-z-v num' + (lh ? ' lep' : ''), c.f(vh)));
       k.appendChild(r);
     });

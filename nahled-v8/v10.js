@@ -139,7 +139,8 @@
       // jeden-seznam-v1.0 (kritik celku: „1× tip, 5× bez sázky“ nesrozumitelné): „Ve zkoušce vidíš všech 8 doporučení · 1 tip, 7× nesázet“ (z dat)
       var tipy = nt + '\u00a0' + (nt === 1 ? 'tip' : nt > 1 && nt < 5 ? 'tipy' : 'tipů'), ns = n - nt;
       e.innerHTML = ''; var eb = document.createElement('b'); eb.textContent = (ja.z ? 'V předplatném' : 'Ve zkoušce') + ' vidíš ' + (n === 1 ? 'doporučení' : 'všech ' + n + ' doporučení'); e.appendChild(eb);
-      var es = document.createElement('span'); es.textContent = ns ? tipy + ', ' + ns + '×\u00a0nesázet' : tipy; e.appendChild(es);
+      // odm-v1.1 (1. 1. 2027): „18× nesázet“ na úvodu odrazuje – pozitivně a pravdivě: kolik tipů se vyplatí
+      var es = document.createElement('span'); es.textContent = nt ? tipy + '\u00a0se vyplatí' : 'dnes žádný tip'; e.appendChild(es);
       k.parentNode.insertBefore(e, k);
     });
   }
