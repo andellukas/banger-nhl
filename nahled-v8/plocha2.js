@@ -179,15 +179,15 @@
     if (!t || t.children.length) {
       var f = document.getElementById('plBrzy');
       if (!f) { f = document.createElement('p'); f.id = 'plBrzy'; f.className = 'pl-brzy'; f.setAttribute('role', 'status'); document.body.appendChild(f); }
-      f.textContent = EM ? 'Platby spouštíme brzy – dáme ti vědět e-mailem.' : 'Platby spouštíme brzy.'; f.classList.add('on'); clearTimeout(f._t); f._t = setTimeout(function () { f.classList.remove('on'); }, 2600); return;
+      f.textContent = 'Platby spouštíme brzy.';   // emaily-v1.0: bez slibu e-mailu (o spuštění plateb žádný e-mail nechodí)
+      f.classList.add('on'); clearTimeout(f._t); f._t = setTimeout(function () { f.classList.remove('on'); }, 2600); return;
     }
     // jeden-seznam-v1.0 (kritik celku): hláška výrazně – zeleně 16 px – a přesto se nic nehne: výška řádku zůstane (pevná), text se vejde na 1 řádek;
-    // „… dáme ti vědět e-mailem“ jen když e-maily opravdu jdou a vejde se, jinak krátce „Platby spouštíme brzy.“
+    // emaily-v1.0: vždy krátce „Platby spouštíme brzy.“
     if (t._brzy == null) { var r0 = t.getBoundingClientRect(); t._brzy = t.textContent; t._h = r0.height; t.style.height = r0.height + 'px'; t.style.overflow = 'visible'; t.setAttribute('role', 'status'); }
     t.classList.add('pl-brzy-t'); t.style.setProperty('font-size', '16px', 'important'); t.style.setProperty('color', '#32d17a', 'important'); t.style.setProperty('font-weight', '600', 'important');
     t.style.setProperty('line-height', Math.max(16, Math.min(22, t._h)) + 'px', 'important'); t.style.setProperty('white-space', 'nowrap', 'important');
-    t.textContent = EM ? 'Platby spouštíme brzy – dáme ti vědět e-mailem.' : 'Platby spouštíme brzy.';
-    if (EM && t.scrollWidth > t.clientWidth + 1) t.textContent = 'Platby spouštíme brzy.';
+    t.textContent = 'Platby spouštíme brzy.';   // emaily-v1.0 (Lukáš 1. 1. 2027): e-maily jedou, ale o spuštění plateb žádný neposíláme – bez slibu e-mailu
     clearTimeout(t._brzyT);
     t._brzyT = setTimeout(function () { t.textContent = t._brzy; t._brzy = null; t.classList.remove('pl-brzy-t'); ['height', 'overflow', 'font-size', 'color', 'font-weight', 'line-height', 'white-space'].forEach(function (x) { t.style.removeProperty(x); }); }, 2600);
   };

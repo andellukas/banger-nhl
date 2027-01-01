@@ -18,7 +18,7 @@
 - **Odhad počtu gólů** (víc/méně než 5,5) u každého zápasu; živé výsledky tipů na góly jsou veřejně ve Výsledcích
   (i když se nedaří). Hlavní doporučení je Tip dne.
 - **Čeští hráči v NHL:** kdo dnes nastoupí, kdo chytá, čísla za sezónu a posledních 5 zápasů (veřejné statistiky).
-- **Upozornění e-mailem**, jakmile jsou u zápasu potvrzení oba brankáři.
+- **Tipy do mobilu přes Telegram**, jakmile jsou u zápasu potvrzení brankáři (e-mailem tipy neposíláme).
 
 ## Jak model funguje (metodika analytika Petra Maláta a AxisLab Systems, CORE 4.3 SE v2.5)
 

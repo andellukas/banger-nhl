@@ -18,7 +18,7 @@
 - **Odhad počtu gólů** (víc/méně než 5,5) u každého zápasu; živé výsledky tipů na góly jsou veřejně ve Výsledcích
   (i když se nedaří). Hlavní doporučení je Tip dne.
 - **Čeští hráči v NHL:** kdo dnes nastoupí, kdo chytá, čísla za sezónu a posledních 5 zápasů (veřejné statistiky).
-- **Upozornění e-mailem**, jakmile jsou u zápasu potvrzení oba brankáři.
+- **Tipy do mobilu přes Telegram**, jakmile jsou u zápasu potvrzení brankáři (e-mailem tipy neposíláme).
 
 ## Jak model funguje (metodika analytika Petra Maláta a AxisLab Systems, CORE 4.3 SE v2.5)
 
@@ -217,7 +217,7 @@ Jednoduše: Každý den se díváme, kde jsme se spletli. Model ale neměníme n
 
 # Dnešní stav
 
-Stav dat: 01. 01. 2027 11:57 (český čas). Model CORE 4.3 SE v2.5. Časy zápasů jsou v českém čase.
+Stav dat: 01. 01. 2027 12:03 (český čas). Model CORE 4.3 SE v2.5. Časy zápasů jsou v českém čase.
 Šance = odhad modelu, že tým vyhraje (včetně prodloužení a nájezdů). Tip = model vidí výhodu proti kurzu sázkovek; „vyplatí se od kurzu X“ = sázka má smysl jen při kurzu aspoň X. Bez tipu = model nevidí výhodnou sázku.
 
 == Zápasy dnes (1. 1. 2027, hokejový večer) ==

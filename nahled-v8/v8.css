@@ -3475,3 +3475,6 @@ html.v9 body main .st-z .sek-h > .st-zh{flex:none!important;overflow:visible!imp
 html.v9 body main .st-z.rb-zam .st-zk{padding:0 16px!important}
 html.v9 body main .st-z.rb-zam .st-cta.rb-cta{padding:12px 0!important}
 /* ===== konec nove-stranky-v2.0 ===== */
+
+/* emaily-v1.0 (1. 1. 2027): karta Nastavení bez přepínače Tip dne e-mailem – bez Zrušit předplatné se schová celá (atribut hidden přebíjely styly karet) */
+#ucNast[hidden]{display:none!important}

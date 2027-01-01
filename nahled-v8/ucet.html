@@ -13,7 +13,6 @@
 <label class="uc-lb" for="ucHeslo">Heslo</label><span class="uc-pw"><input class="uc-i" id="ucHeslo" type="password" autocomplete="new-password" minlength="8" required placeholder="aspoň 8 znaků"><button type="button" class="uc-oko" id="ucOko" aria-label="Ukázat heslo"></button></span>
 <div class="uc-reg" id="ucReg"><div>
 <label class="uc-s" id="ucSouhlasBox" for="ucSouhlas"><input type="checkbox" id="ucSouhlas"><span>Je mi 18 let a souhlasím s&nbsp;<a href="obchodni-podminky.html" target="_blank" rel="noopener">obchodními podmínkami</a> a <a href="ochrana-osobnich-udaju.html" target="_blank" rel="noopener">ochranou údajů</a></span></label>
-<label class="uc-s" id="ucTipBox" for="ucTip"><input type="checkbox" id="ucTip"><span>Posílej mi Tip dne e-mailem</span></label>
 </div></div>
 <button class="btn-z" type="submit" id="ucBtn">Založit účet zdarma</button>
 <p class="uc-err" id="ucErr" role="alert"></p>
@@ -33,8 +32,7 @@
 <button type="button" class="btn-z uc-tg" id="ucVipR" hidden><span id="ucVip">Propojit Telegram s účtem</span></button>
 <div class="uc-r" id="ucTgR" hidden><span>Telegram</span><b id="ucTgS">nepřipojený</b></div></section>
 <section class="sek z-prodej z-tipy"><div class="sek-h"><h2>Předplatné</h2></div><div class="karta" id="ucPlany" data-ztrata="rozbor zápasu, Střelce dne, klub"></div><p class="pozn" id="ucPlatInfo"></p></section>
-<section class="sek z-tipy"><div class="sek-h"><h2>Nastavení</h2></div><div class="karta">
-<label class="uc-sw" for="ucTipEmail"><span><b>Tip dne e-mailem</b><small>Max. 1 e-mail denně, zdarma</small></span><input type="checkbox" id="ucTipEmail"></label>
+<section class="sek z-tipy"><div class="sek-h"><h2>Nastavení</h2></div><div class="karta" id="ucNast" hidden>
 <button class="odk uc-b" type="button" id="ucZrusit" hidden>Zrušit předplatné<span class="chev"></span></button>
 </div><button class="btn-s uc-odh" type="button" id="ucOdhlasit">Odhlásit</button></section>
 </div>

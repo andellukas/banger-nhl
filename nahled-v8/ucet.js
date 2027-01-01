@@ -12,7 +12,7 @@
   var CHYBY = {
     bad_login: 'Špatný e-mail nebo heslo.', email_taken: 'Tento e-mail už má účet. Přihlas se.',
     weak_password: 'Heslo musí mít aspoň 8 znaků.', bad_email: 'Napiš svůj e-mail.', too_many_attempts: 'Moc pokusů. Zkus to za 15 minut.',
-    consent_required: 'Zaškrtni, že je ti 18 let a souhlasíš s podmínkami.', payments_disabled: 'Platby spouštíme během několika dní. Dáme ti vědět e-mailem.',
+    consent_required: 'Zaškrtni, že je ti 18 let a souhlasíš s podmínkami.', payments_disabled: 'Platby spouštíme během několika dní.',
     gateway_error: 'Platební brána teď neodpovídá. Zkus to za chvíli.', payments_off: 'Platby spouštíme brzy.', already_premium: 'Předplatné už máš.',
     offer_changed: 'Nabídka se mezitím změnila. Obnov stránku.', offline: 'Nejsi připojený k internetu.',
     no_subscription: 'Nemáš žádné placené předplatné, není co rušit.', login_required: 'Přihlášení vypršelo. Přihlas se znovu.', bad_token: 'Odkaz na nové heslo už neplatí. Pošli si nový.'
@@ -45,7 +45,7 @@
     document.querySelectorAll('.uc-tab').forEach(function (b) { b.classList.toggle('on', b.dataset.r === tab); b.setAttribute('aria-selected', b.dataset.r === tab ? 'true' : 'false'); });
     $('#ucBtn').textContent = TLAC[r];
     // ucet-login-v1.0 (Lukáš 31. 12.: „při přihlášení tam nemůžou být je mi 18 let a Tip dne e-mailem“) – příčina: .uc-s{display:flex} přebíjel atribut hidden.
-    // Souhlasy a Tip dne e-mailem jsou jen u Nového účtu (zabalené v #ucReg, plynule se sbalí, inert = nejdou ani tabulátorem).
+    // Souhlas je jen u Nového účtu (emaily-v1.0: Tip dne e-mailem zrušený) (zabalené v #ucReg, plynule se sbalí, inert = nejdou ani tabulátorem).
     var lg = r !== 'register', reg = $('#ucReg');
     if (reg) { reg.classList.toggle('zavr', lg); reg.setAttribute('aria-hidden', lg ? 'true' : 'false'); if (lg) reg.setAttribute('inert', ''); else reg.removeAttribute('inert'); }
     $('#ucGar').hidden = lg; $('#ucJiny').hidden = r !== 'login';
@@ -84,9 +84,8 @@
     $('#ucPrem').className = '';
     var prR = $('#ucPrem').closest('.uc-r'); if (prR) prR.hidden = !!(ja.premium && !ja.zaplaceno);   // predplatne-v1.5: stav zkoušky jen jednou – v sekci Předplatné
     $('#ucVipR').hidden = !ja.premium || !ja.telegram || !!ja.vip_telegram;   // v10-0.8: Telegram jen s předplatným nebo ve zkoušce   // ucet-v1.3: Telegram je v předplatném (VIP zrušeno)
-    $('#ucTipEmail').checked = !!ja.tip_dne_email;
-    var tsm = document.querySelector('label[for="ucTipEmail"] small'); if (tsm) tsm.textContent = ja.emaily === false ? 'Spouštíme brzy, pak ti začne chodit sám' : 'Max. 1 e-mail denně, zdarma';   // stavy-v1.0: e-maily na serveru zatím vypnuté
     $('#ucZrusit').hidden = !!ja.neomezene || !(ja.premium && ja.zaplaceno) || !!ja.zruseno;   // stavy-v1.0: zrušit jde každé zaplacené předplatné (dřív jen s > 4 dny do konce – 3 dny před obnovou nešlo zrušit)
+    $('#ucNast').hidden = $('#ucZrusit').hidden;   // emaily-v1.0: bez přepínače Tip dne e-mailem je v kartě jen Zrušit předplatné – bez něj žádná prázdná karta
     var box = $('#ucPlany'); box.textContent = '';
     if (!(ja.premium && !ja.zaplaceno)) st.produkty.filter(function (p) { return (p.premium_days > 0 || p.monthly) && p.plan !== 'vip'; }).forEach(function (p) {   // konec-zkousky-v1.0: zkoušející má místo řádku Koupit blok se ztrátami a jedním tlačítkem
       var r = document.createElement('div'); r.className = 'uc-plan' + (p.plan === 'vip' ? ' vip' : '');
@@ -197,8 +196,8 @@
           btn.disabled = false;
           if (!r.ok) { $('#ucErr').textContent = chyba(r); if (r.error === 'bad_email') { $('#ucMail').setAttribute('aria-invalid', 'true'); $('#ucMail').focus(); } return; }
           var zp = $('#ucZpet'); zp.hidden = false;
-          // stavy-v1.0: dokud jsou e-maily na serveru vypnuté, poctivě jinou cestou (žádný slib e-mailu, který nepřijde)
-          zp.textContent = r.emaily === false ? 'E-maily ještě spouštíme. Napiš nám z tohoto e-mailu na info@banger-tipy.cz a nové heslo ti nastavíme.' : 'Hotovo. Když k e-mailu ' + em + ' máme účet, přišel ti odkaz na nové heslo. Platí 1 hodinu – mrkni i do spamu.';
+          // stavy-v1.0: kdyby e-maily na serveru byly vypnuté, poctivě jinou cestou (žádný slib e-mailu, který nepřijde); emaily-v1.0: normálně zapnuté
+          zp.textContent = r.emaily === false ? 'E-mail teď nejde poslat. Napiš nám z tohoto e-mailu na info@banger-tipy.cz a nové heslo ti nastavíme.' : 'Hotovo. Když k e-mailu ' + em + ' máme účet, přišel ti odkaz na nové heslo. Platí 1 hodinu – mrkni i do spamu.';
         });
         return;
       }
@@ -219,8 +218,7 @@
         if (!r.ok && r.error === 'email_taken') { rezim('login'); $('#ucErr').textContent = 'Tento e-mail už má účet. Přihlas se, nebo klepni na Zapomenuté heslo.'; $('#ucHeslo').value = ''; $('#ucHeslo').focus(); return; }   // stavy-v1.0: rovnou přihlášení
         if (!r.ok) { $('#ucErr').textContent = chyba(r); if (r.error === 'consent_required') $('#ucSouhlasBox').classList.add('chyba'); if (r.error === 'bad_email') { $('#ucMail').setAttribute('aria-invalid', 'true'); $('#ucMail').focus(); } return; }
         $('#ucHeslo').value = ''; if (nova) koupit = null;   // nový účet má 3 dny zdarma – nákup nenabízet hned
-        var po = nova && $('#ucTip').checked ? api('email-prefs.php', { tip_dne: true }) : Promise.resolve();
-        po.then(function () {
+        Promise.resolve().then(function () {   // emaily-v1.0: Tip dne e-mailem zrušený (tipy chodí do Telegramu)
           if (cilZapas && !koupit) { location.href = KOREN + 'zapas' + S + cilZapas + '.html'; return; }
           if (nova) { location.href = KOREN + '?vitej=1'; return; }   // ucet-v2.5 (kritik-uživatel, Lukáš 30. 12. 11:24): nový účet rovnou na dnešní tipy
           nacti();
@@ -237,9 +235,6 @@
         if (r.ok && r.gw_url) { location.href = r.gw_url; return; }
         $('#ucNakup').hidden = true; $('#ucPlatInfo').textContent = chyba(r);
       });
-    });
-    $('#ucTipEmail').addEventListener('change', function (e) {
-      api('email-prefs.php', { tip_dne: e.target.checked }).then(function (r) { if (!r.ok) e.target.checked = !e.target.checked; });
     });
     $('#ucZrusit').addEventListener('click', function () {
       if (!confirm('Opravdu zrušit další platby? Předplatné ti doběhne do konce zaplaceného období.')) return;
