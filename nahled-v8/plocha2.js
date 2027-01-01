@@ -104,7 +104,7 @@
         var sz = a.closest('section.sek'), nh = sz && sz.querySelector('.sek-h');
         if (sz && nh && /zdarma/i.test(nh.textContent)) { sz.style.display = 'none'; return; }
         // predplatne-v1.6 (Lukáš 31. 12. 11:41): tlačítka nákupu vidět vždy stejně jako při zapnutém placení; bez placení klepnutí jen ukáže „Platby spouštíme brzy“ (klepnutí řeší posluchač níž)
-        a.textContent = 'Předplatit za 249\u00a0Kč měsíčně'; a.setAttribute('href', location.origin + S + 'ucet.html?koupit=premium_month');   // stejná cesta jako tlačítko Koupit v Účtu (ucet.js → pay.php → GoPay)
+        a.textContent = 'Pokračovat za 249\u00a0Kč měsíčně'; a.setAttribute('href', location.origin + S + 'ucet.html?koupit=premium_month');   // stejná cesta jako tlačítko Koupit v Účtu (ucet.js → pay.php → GoPay)
         if (a.closest('.plan-h') && !a.parentNode.querySelector('.pp-dalsi')) { var dl = document.createElement('a'); dl.className = 'btn-s pp-dalsi'; dl.href = location.origin + S; dl.textContent = 'Ukázat dnešní tipy'; a.parentNode.insertBefore(dl, a.nextSibling); }   // predplatne-v1.2: v Ceníku hlavní Předplatit + vedlejší tipy
         var bl = a.closest('.akce, .nab, .gar-k') || a.parentNode;
         var prv = true, zt0 = hero && hero.querySelector('a[href*="zapas"]:not(.pp-r)');

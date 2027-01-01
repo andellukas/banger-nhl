@@ -42,6 +42,12 @@
   }
   function nadpisy() {   /* kdy-v1.0: stará stránka z večera – po půlnoci je „Zítra“ už dnešní večer */
     var c = pr(new Date(Date.now())), dn = c.year + '-' + c.month + '-' + c.day, zt = pr(new Date(Date.now() + 864e5)), dz = zt.year + '-' + zt.month + '-' + zt.day;
+    /* den-vecer-v1.0: „Dnes večer“ postavené před půlnocí je po půlnoci zbytek noci – „Dnes v noci“ (nadpis i podnadpis) */
+    [].forEach.call(document.querySelectorAll('h2[data-den]'), function (e) {
+      if (!e.dataset.den || dn <= e.dataset.den || e.textContent !== 'Dnes večer') return;
+      e.textContent = 'Dnes v noci';
+      var p = document.querySelector('p[data-zgids]'); if (p && p.firstChild && p.firstChild.nodeType === 3 && /^Dnes večer /.test(p.firstChild.textContent)) p.firstChild.textContent = p.firstChild.textContent.replace(/^Dnes večer /, 'Dnes v noci ');
+    });
     [].forEach.call(document.querySelectorAll('section[data-noc]'), function (s) {
       var po = s.dataset.noc === dn, e = s.querySelector('h2'), t = po ? 'Dnes večer' : 'Zítra';   /* noc = dnešní datum → po půlnoci, večer ještě přijde */
       if (!e || (s.dataset.noc !== dn && s.dataset.noc !== dz)) return;
@@ -79,8 +85,8 @@
 <script src="../debata-zive.js?v=debata-zive-v1.5" defer></script>
 <script src="../debata.js?v=debata-v3.1" defer></script>
 <script src="../debata-detail.js?v=debata-detail-v1.4" defer></script>
-<script src="../staty.js?v=ns-v1.8" defer></script>
-<script src="../rozbor.js?v=ns-v1.8" defer></script>
+<script src="../staty.js?v=ns-v2.0" defer></script>
+<script src="../rozbor.js?v=ns-v2.0" defer></script>
 <script src="../mapa.js?v=ns-v1.8" defer></script>
 <script>
 /* v8-7.0 (kritik 2. kolo, zámek vzhledu): i stránka zápasu končí na první obrazovce celým řádkem – blok tipu se o pár px protáhne (volné místo dole v bloku) */
