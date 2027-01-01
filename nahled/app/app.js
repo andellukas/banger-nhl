@@ -4,7 +4,8 @@
 // Data: /data/dnes.json (generátor), účet a kredity: /api/*.php (server-v0.3).
 // Všechna data se vkládají přes textContent, nikdy jako HTML.
 'use strict';
-const VERZE = 'app-v5.10';   // app-v5.10 (noc-NC): bez zapnutých e-mailů appka neslibuje e-mail u hlídání brankářů („Upozornění spouštíme brzy“)
+const VERZE = 'app-v5.11';   // app-v5.11 (noc-NC, kritik celku): nepřihlášený vždy formulář, Tip dne s výzvou podle stavu, Telegram v Účtu jako web, seznam ztrát stejný jako web
+// app-v5.10:   // app-v5.10 (noc-NC): bez zapnutých e-mailů appka neslibuje e-mail u hlídání brankářů („Upozornění spouštíme brzy“)
 // app-v5.9:   // app-v5.9 (noc-NC): sw.js uklízí staré mezipaměti
 // app-v5.8:   // app-v5.8 (nove-stranky-v1.8, 1. 1. 2027): věta o gólech jen u budoucích zápasů
 //      // app-v5.7 (stavy-v1.0, NB): me.php anonymu 200 → přihlášený jen s e-mailem, zrušené předplatné, odhlášení maže stav, zámek gólů „V předplatném“
@@ -518,8 +519,35 @@ function hero(z, jeTip, goly, dd) {   // app-v0.12: stejný Tip dne jako web (we
   const ch = cesi(z); if (ch.childNodes.length) { const f = el('p', 'x'); f.appendChild(ch); s.appendChild(f); }
   const g = goly ? null : golyRadek(z, goly, true); if (g) { s.appendChild(g); }   // app-v1.26 (kritik): záruka jen jednou, u nabídky; app-v5.6 (noc-NC): odemčené střelce a góly předplatitel vidí v kartě zápasu pod Tipem dne – v hlavní kartě by ji vytlačily pod spodní lištu (360×664)
   const hb = hlidejTlacitko(z); if (hb) s.appendChild(hb);
+  if (jeTip) { const ak = el('div', 'akce8'); ak.id = 'heroAkce'; s.appendChild(ak); requestAnimationFrame(() => { heroAkce(); requestAnimationFrame(heroVejdi); }); setTimeout(heroVejdi, 400); setTimeout(heroVejdi, 1500); }   // app-v5.11
   return s;
 }
+// app-v5.11 (noc-NC, kritik celku): Tip dne jako web – nepřihlášený „Vyzkoušet 3 dny zdarma“ + kolik tipů odemkne, zkoušející „Do … máš odemčené všechno“ + Předplatit, po zkoušce Pokračovat, předplatitel nic
+function heroAkce() {
+  const ak = $('#heroAkce'); if (!ak) return; ak.textContent = ''; ak.hidden = false;
+  const d = st.data || {}, n = (d.tipuDnes || 0) - 1, sk = (x, a, b, c) => `${x}\u00a0${x === 1 ? a : x < 5 ? b : c}`;
+  let bt = null, tx = '';
+  if (!st.ja && ak.parentNode.querySelector(':scope > button.lock, :scope > .v10-cta')) { ak.hidden = true; return; }   // výzvu už dělá zámek gólů (v10app.js hero → „Vyzkoušet 3 dny zdarma“)
+  if (!st.ja) { bt = 'Vyzkoušet 3 dny zdarma'; tx = n > 0 ? `Tenhle tip máš zdarma. Dnes máme ještě ${sk(n, 'další tip', 'další tipy', 'dalších tipů')} – odemkneš je na 3 dny zdarma.` : 'Tenhle tip máš zdarma.'; }
+  else if (st.zkouska) {
+    const dd = kdyUtc(st.ja.premium_until), zb = dd - new Date(), c = dd.getHours() + ':' + ('0' + dd.getMinutes()).slice(-2);
+    bt = 'Předplatit za 249\u00a0Kč měsíčně';
+    tx = zb > 0 && zb < 864e5 ? `Zkouška končí ${dd.getDate() === new Date().getDate() ? 'dnes' : 'zítra'} v\u00a0${c}.` : `Do ${dd.toLocaleDateString('cs-CZ')} máš odemčené všechno.`;
+  } else if (st.poZkousce) { bt = 'Pokračovat za 249\u00a0Kč měsíčně'; tx = 'Zkušební dny skončily. Tenhle tip máš zdarma.'; }
+  if (!bt) { ak.hidden = true; return; }
+  const b = el('button', 'btn-gold', bt); b.type = 'button';
+  b.addEventListener('click', () => { if (!st.ja) { prepni('ucet'); nastavRezim('register'); } else kupit(b, 'premium_month'); });
+  ak.appendChild(b); ak.appendChild(el('p', 'pozn', tx));
+}
+// app-v5.11: malý telefon (360×640) – když by přepínač dnů začínal nad lištou a končil pod ní, schová se věta pod tlačítkem v kartě Tip dne (tlačítko zůstává)
+function heroVejdi() {
+  const pr = $('#prepinac'), l = document.querySelector('nav.tabbar'); if (!pr || !l || $('#v-zapasy').hidden || scrollY > 0) return;
+  const vety = [...document.querySelectorAll('#hero .v10-cta-p, #heroAkce .pozn')];
+  vety.forEach((v) => { v.hidden = false; });
+  const dno = l.getClientRects().length ? l.getBoundingClientRect().top : innerHeight, b = pr.getBoundingClientRect();
+  if (b.top < dno && b.bottom > dno + 0.5) vety.forEach((v) => { v.hidden = true; });
+}
+addEventListener('resize', () => requestAnimationFrame(heroVejdi));
 
 function cesi(z) {
   const f = document.createDocumentFragment();
@@ -704,7 +732,8 @@ async function nactiBaliky() {
 async function nactiMe() {
   const r = await api('me.php');
   st.emailyVyp = !!(r && r.emaily === false);   // app-v5.10 (noc-NC): e-maily na serveru vypnuté – nic nesmí slibovat e-mail
-  st.ja = r.ok && r.email ? r : null;   // stavy-v1.0 (server-v0.60): nepřihlášený dostane 200 bez e-mailu (dřív 401 = červená chyba v konzoli)
+  st.ja = r.ok && r.email && r.prihlasen !== false ? r : null;   // app-v5.11 (noc-NC): nepřihlášený (prihlasen:false / email null) nikdy jako účet
+  if (!st.ja) { st.zkouska = false; st.poZkousce = false; }   // stavy-v1.0 (server-v0.60): nepřihlášený dostane 200 bez e-mailu (dřív 401 = červená chyba v konzoli)
   if (st.ja && st.ja.neomezene) st.ja.zaplaceno = true;   // app-v3.9 ucet-neomezene-v1.0: neomezené členství = předplatitel
   $('#prihlasen').hidden = !st.ja; $('#loginForm').hidden = !!st.ja;
   $('#hdrUcet').textContent = st.ja ? 'Účet' : 'Přihlásit';   // app-v0.36: delší text se na 360 px nevešel vedle loga
@@ -723,7 +752,7 @@ async function nactiMe() {
     $('#aiCenaText').textContent = st.ja.ai_free_left > 0 ? `Máš ${st.ja.ai_free_left === 1 ? 'první dotaz' : st.ja.ai_free_left + ' dotazy'} zdarma, pak jeden dotaz = 1 kredit.` : 'Jeden dotaz = 1 kredit.';
   }
   { const c = $('#produkty').closest('section'); if (c) c.hidden = !!(st.ja && ((st.ja.premium && !st.zkouska) || st.zkouska || st.poZkousce)); }   // app-v2.30; app-v5.6: zkoušející a po zkoušce mají místo ceníku blok „o co přijdeš“ s jedním tlačítkem (#ucZkS)
-  nastavNabidku(); vipBlok(); ucetZk(); zkusKoupit();   // app-v5.6: ucetZk po vipBlok – blok konce zkoušky může jít nad Telegram
+  nastavNabidku(); vipBlok(); ucetZk(); heroAkce(); requestAnimationFrame(heroVejdi); zkusKoupit();   // app-v5.6: ucetZk po vipBlok – blok konce zkoušky může jít nad Telegram
 }
 
 // app-v2.18 (Lukáš 18. 12. 2026): BANGER VIP – nákup přes odkaz ze stránky VIP (?koupit=vip_month), pro členy vstup do Telegram kanálu.
@@ -737,19 +766,17 @@ function zkusKoupit() {
   if (st.produkty.some((p) => p.product === k)) zaplat(k);
 }
 function vipBlok() {   // app-v2.38 (Lukáš + Petr 29. 12.): VIP zrušeno – Telegram je v předplatném 249 Kč i ve zkušebních 3 dnech
+  // app-v5.11 (noc-NC, kritik celku): stejně jako Účet webu (ucet.js ucVipR/ucTgR) – nepropojený „Propojit Telegram s účtem“, propojený řádek „Telegram · připojený · Klub ›“
   const stary = $('#vipBlok'); if (stary) stary.remove();
   document.querySelectorAll('.jen-pred').forEach((a) => { a.hidden = !(st.ja && (st.ja.premium || st.ja.telegram)); });   // Bankroll v menu jen s předplatným
-  if (!st.ja || !st.ja.telegram) return;
-  const d = el('div', 'gar-box'); d.id = 'vipBlok';
-  d.appendChild(el('b', '', 'Telegram v předplatném'));
-  d.appendChild(el('p', 'pozn', 'Tipy ti přijdou samy po potvrzení brankářů. V klubu je probereš s ostatními a s naším analytikem.'));
-  const b = el('button', 'btn-line', 'Kanál s tipy'); b.type = 'button';
-  b.addEventListener('click', async () => { const r = await api('vip-pozvanka.php', {}); if (r.ok && r.url) location.href = r.url; else b.textContent = 'Zkus to za chvíli'; });
-  d.appendChild(b);
-  const k = el('button', 'btn-line', 'Klub sázkařů'); k.type = 'button'; k.hidden = true;
-  api('vip-pozvanka.php', {}).then((r) => { if (r && r.ok && r.klub_url) { k.hidden = false; k.onclick = () => { location.href = r.klub_url; }; } });
-  d.appendChild(k);
-  $('#prihlasen').prepend(d);
+  const r0 = $('#uTgR'); if (r0) r0.hidden = true;
+  if (!st.ja || !st.ja.premium || !st.ja.telegram) return;
+  if (st.ja.vip_telegram) {
+    const s2 = $('#uTgS'); s2.textContent = ''; const a = el('a', 'lnk', 'připojený · Klub ›'); a.href = KOREN + 'telegram.html'; s2.appendChild(a); r0.hidden = false; return;
+  }
+  const b = el('button', 'btn-line uc-tg', 'Propojit Telegram s účtem'); b.type = 'button'; b.id = 'vipBlok';
+  b.addEventListener('click', async () => { b.textContent = 'Chvíli…'; const r = await api('vip-pozvanka.php', {}); const cil = r && (r.propojit_url || r.url); if (cil) location.href = cil; else b.textContent = 'Telegram teď neodpovídá, zkus to za minutu'; });
+  $('#prihlasen .ucet-info').after(b);
 }
 
 // app-v5.4 konec-zkousky-v1.0 (Lukáš 1. 1. 2027 3:02): zkoušející vidí v nabídce, o co VŠECHNO přijde – stejný seznam jako Účet na webu
@@ -857,8 +884,8 @@ function ucetZk() {
   b.addEventListener('click', () => kupit(b, 'premium_month')); z.appendChild(b); z.appendChild(p);
   s.hidden = false;
   const info = $('#prihlasen .ucet-info'), nahoru = st.poZkousce || z.classList.contains('zk-posl');
-  if (nahoru) { $('#prihlasen').prepend(s); requestAnimationFrame(() => vejdiZk(z)); }   // po zkoušce a posledních 24 h úplně nahoru (nad Telegram) a celý nad lištou – jako web
-  else if (info && info.nextElementSibling !== s) info.after(s);
+  if (nahoru) { $('#prihlasen').prepend(s); if (z.classList.contains('zk-posl')) requestAnimationFrame(() => vejdiZk(z)); }   // app-v5.11: přesun ztrát do „A k tomu…“ jen posledních 24 h (web ucet.js vejdi), jinak stejný seznam jako web   // po zkoušce a posledních 24 h úplně nahoru (nad Telegram) a celý nad lištou – jako web
+  else if (info) { const po = $('#vipBlok') || info; if (po.nextElementSibling !== s) po.after(s); }   // app-v5.11: pod účtem a Propojit Telegram (pořadí jako web)
 }
 // jako web ucet.js vejdi(): dokud blok nekončí nad spodní lištou, přesune poslední hlavní ztrátu do „A k tomu N dalších věcí“ (aspoň 2 zůstanou)
 function vejdiZk(z) {
@@ -1234,7 +1261,7 @@ window.addEventListener('message', (e) => {
 
 function prepni(v) {
   for (const k of ['zapasy', 'vysledky', 'asistent', 'ucet']) $('#v-' + k).hidden = k !== v;
-  if (v === 'ucet') requestAnimationFrame(() => { const z = $('#ucZk .zk'), zs = $('#ucZkS'); if (z && zs && !zs.hidden && zs === $('#prihlasen').firstElementChild) vejdiZk(z); });   // app-v5.6
+  if (v === 'ucet') requestAnimationFrame(() => { const z = $('#ucZk .zk'), zs = $('#ucZkS'); if (z && zs && !zs.hidden && z.classList.contains('zk-posl') && zs === $('#prihlasen').firstElementChild) vejdiZk(z); });   // app-v5.6
   if (v === 'vysledky') nactiVysledky();   // app-v0.61: Výsledky přímo v appce (dřív odkaz ven na web)
   document.querySelectorAll('.menu [data-view], .tabbar [data-view]').forEach((a) => a.classList.toggle('on', a.dataset.view === v));
   if (location.hash !== '#' + v) history.replaceState(null, '', location.pathname + location.search + '#' + v);

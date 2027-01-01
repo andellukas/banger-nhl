@@ -32,12 +32,16 @@
   function jednaPlocha() {
     vrat();
     if (innerWidth >= 720 || H.dataset.v10Vse) return;
-    var vh = innerHeight, karta = null;
+    var vh = innerHeight, karta = null, pod = null;
     // první karta se seznamem (řádky), která přesahuje spodní okraj
     document.querySelectorAll('main .sek > .karta').forEach(function (k) {
       if (karta || !k.offsetParent || !k.querySelector(RADKY)) return;
       var b = k.getBoundingClientRect(); if (b.top < vh - 1 && b.bottom > vh + 1) karta = k;
+      else if (!pod && b.top >= vh - 1 && k.querySelectorAll(':scope > a.rz, :scope > a.bz').length >= 6) pod = k;
     });
+    // v10-0.99 (noc NA, kritik 15): seznam zápasů, který celý leží pod první obrazovkou (zkoušející s kartou Telegramu, den bez tipu…),
+    // se sbalí stejně – 4 řádky + „Další N zápasů“; první obrazovka se tím nemění
+    if (!karta && pod && !document.querySelector('.v10-dalsi')) karta = pod;
     if (!karta) return;
     var radky = [].slice.call(karta.querySelectorAll(RADKY)).filter(function (r) { return r.offsetParent; });
     if (radky.length < 6 || !karta.querySelector(':scope > a.rz, :scope > a.bz')) return;   // v10-0.2 (kritik-uživatel): sbalují se jen dlouhé seznamy zápasů
