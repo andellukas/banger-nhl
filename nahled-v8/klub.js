@@ -38,7 +38,7 @@
     if (!/telegram\.html$/.test(location.pathname) || !s.prem) return;
     var main = document.querySelector('main'); if (!main || main.querySelector('.v10-klub')) return;
     var h1 = main.querySelector('.tit h1'), pp = main.querySelector('.tit p');
-    if (pp) pp.textContent = s.conn ? 'Tipy do mobilu a debata s ostatními.' : 'Máš v Premium. Stačí se připojit.';
+    if (pp) pp.textContent = s.conn ? 'Tipy do mobilu a debata s ostatními.' : 'Máš to v Premium. Stačí se připojit.';
     var k = el('section', 'karta tip hk v10-klub');
     var kk = el('p', 'tip-k'); kk.appendChild(el('span', '', s.conn ? 'Připojeno · součást Premium' : 'Součást Premium')); k.appendChild(kk);
     k.appendChild(el('h2', '', s.conn ? 'Kanál s tipy a klub' : 'Propoj Telegram s účtem'));

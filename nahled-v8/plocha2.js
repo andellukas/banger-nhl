@@ -125,9 +125,9 @@
     // v8-28.0 (Lukáš 29. 12.): kdo zkouší nebo platí, má v menu Bankroll místo „Jak to funguje“ (to je v patičce)
     document.querySelectorAll('.hl nav.zal a').forEach(function (a) {
       if (!/jak-to-funguje\.html/.test(a.getAttribute('href') || '')) return;
-      if (/(jak-to-funguje|metodika)\.html$/.test(location.pathname)) return;   // menu-bez-cechu-v1.1 (kritik): na Jak to funguje zůstane aktivní záložka „Jak to funguje“ i zkoušejícímu
+      // kritik-v10 (1. 1. 2027): zkoušející a předplatitel mají na VŠECH stránkách stejné menu (Tipy, Klub, Výsledky, Jak sázet); Jak to funguje je pro ně mimo menu
       a.setAttribute('href', (a.getAttribute('href') || '').replace('jak-to-funguje.html', 'bankroll.html')); a.textContent = 'Jak sázet';   // jak-sazet-v1.0 (Lukáš 30. 12.): Bankroll přejmenován na Jak sázet
-      if (/bankroll\.html$/.test(location.pathname)) a.setAttribute('aria-current', 'page'); else if (/jak-to-funguje/.test(location.pathname)) a.removeAttribute('aria-current');
+      if (/bankroll\.html$/.test(location.pathname)) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
     });
     document.querySelectorAll('.hl .btn-s').forEach(function (b) { if (/app/.test(b.getAttribute('href') || '')) { b.textContent = 'Účet'; b.setAttribute('href', location.origin + S + 'ucet.html'); } });
   }
@@ -506,3 +506,35 @@
 
 // v9-0.7: na stránce Účtu je kolečko účtu aktivní
 (function () { if (/ucet\.html$/.test(location.pathname)) document.addEventListener('DOMContentLoaded', function () { var a = document.querySelector('.hl-ucet'); if (a) a.setAttribute('aria-current', 'page'); }); })();
+
+// kritik-v10 bod 5 (1. 1. 2027): na mobilu nikdy osamělý nadpis sekce na spodním okraji první obrazovky – nadpis jde vždy s prvním řádkem obsahu.
+// Když je nadpis vidět, ale první řádek pod ním ne celý, sekce začne až pod okrajem (první obrazovka pak končí celou kartou nad ní).
+(function () {
+  function prvniRadek(s, h) {
+    var n = h.nextElementSibling; while (n && (!n.getClientRects().length || n.tagName === 'SCRIPT')) n = n.nextElementSibling;
+    if (!n) return null;
+    var c = n.firstElementChild, r = n.getBoundingClientRect();
+    if (c && r.height > 120) { while (c && !c.getClientRects().length) c = c.nextElementSibling; return c || n; }
+    return n;
+  }
+  function uprav() {
+    if (innerWidth >= 720 || scrollY > 0) return;
+    var H = innerHeight;
+    [].forEach.call(document.querySelectorAll('main section.sek'), function (s) { if (s.dataset.kv10) { s.style.marginTop = ''; delete s.dataset.kv10; } });
+    var ss = document.querySelectorAll('main section.sek');
+    for (var i = 0; i < ss.length; i++) {
+      var s = ss[i], h = s.querySelector(':scope > .sek-h'); if (!h || !h.getClientRects().length) continue;
+      var rh = h.getBoundingClientRect(); if (rh.top >= H) break;
+      if (rh.bottom <= 0) continue;
+      var p = prvniRadek(s, h); if (!p) continue;
+      if (p.getBoundingClientRect().bottom > H + 0.5) {
+        var st = s.getBoundingClientRect().top, mt = parseFloat(getComputedStyle(s).marginTop) || 0;
+        s.style.marginTop = (mt + (H - st) + 1) + 'px'; s.dataset.kv10 = '1';
+      }
+      break;
+    }
+  }
+  function spust() { uprav(); setTimeout(uprav, 400); setTimeout(uprav, 1200); }
+  if (document.readyState === 'complete') spust(); else addEventListener('load', spust);
+  addEventListener('resize', function () { if (!scrollY) uprav(); });
+})();

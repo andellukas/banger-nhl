@@ -2438,16 +2438,16 @@ html.v9 body main .jz-ko,html.v9 body main .jz-ko.ok{font-size:16px;line-height:
    u Výhody jeden řádek kontextu */
 html.v9 body main .jtf-k{padding:8px 0!important}
 html.v9 body main .jtf-k::before{top:44px!important;bottom:-4px!important}
-@media (max-height:655px){html.v9 body main .jtf-k{padding:6px 0!important}html.v9 body main .jtf-k::before{top:42px!important;bottom:-2px!important}}
+@media (max-height:659px){html.v9 body main .jtf-k{padding:6px 0!important}html.v9 body main .jtf-k::before{top:42px!important;bottom:-2px!important}}   /* kritik-v10: stupně výšky +4 px kvůli viditelnému H1 s podnadpisem */
 html.v9 body main .jtf-kt small.jtf-kd{display:none;margin-top:2px;font-size:13px;line-height:1.35;color:var(--m);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 html.v9 body main .jtf-kt small.jtf-kd{margin-top:4px!important}
-@media (min-height:678px){html.v9 body main .jtf-k:nth-child(-n+1) .jtf-kt small.jtf-kd{display:block}}
-@media (min-height:700px){html.v9 body main .jtf-k:nth-child(-n+2) .jtf-kt small.jtf-kd{display:block}}
-@media (min-height:721px){html.v9 body main .jtf-k:nth-child(-n+3) .jtf-kt small.jtf-kd{display:block}}
-@media (min-height:742px){html.v9 body main .jtf-k:nth-child(-n+4) .jtf-kt small.jtf-kd{display:block}}
+@media (min-height:682px){html.v9 body main .jtf-k:nth-child(-n+1) .jtf-kt small.jtf-kd{display:block}}
+@media (min-height:704px){html.v9 body main .jtf-k:nth-child(-n+2) .jtf-kt small.jtf-kd{display:block}}
+@media (min-height:725px){html.v9 body main .jtf-k:nth-child(-n+3) .jtf-kt small.jtf-kd{display:block}}
+@media (min-height:746px){html.v9 body main .jtf-k:nth-child(-n+4) .jtf-kt small.jtf-kd{display:block}}
 /* nad 765 px už není další údaj – teprve tam se mezery kroků zvětší (jen vysoké telefony) */
-@media (min-height:766px){html.v9 body main .jtf-k{padding:11px 0!important}html.v9 body main .jtf-k::before{top:47px!important;bottom:-7px!important}}
-@media (min-height:790px){html.v9 body main .jtf-k{padding:14px 0!important}html.v9 body main .jtf-k::before{top:50px!important;bottom:-10px!important}}
+@media (min-height:770px){html.v9 body main .jtf-k{padding:11px 0!important}html.v9 body main .jtf-k::before{top:47px!important;bottom:-7px!important}}
+@media (min-height:794px){html.v9 body main .jtf-k{padding:14px 0!important}html.v9 body main .jtf-k::before{top:50px!important;bottom:-10px!important}}
 html.v9 body main .jtf-met .met-kap[open] > :not(summary):not(button){margin-left:20px!important}
 html.v9 body main .jtf-met .met-kap[open] p.met-h{margin-left:20px!important}
 html.v9 body main .jtf-met .met-kap[open] .met-cw p.met-h{margin-left:0!important}
@@ -3478,3 +3478,63 @@ html.v9 body main .st-z.rb-zam .st-cta.rb-cta{padding:12px 0!important}
 
 /* emaily-v1.0 (1. 1. 2027): karta Nastavení bez přepínače Tip dne e-mailem – bez Zrušit předplatné se schová celá (atribut hidden přebíjely styly karet) */
 #ucNast[hidden]{display:none!important}
+
+/* ===== kritik-v10 (1. 1. 2027, nezávislý kritik 6–9/10): jedna stupnice písma 28/20/16/13 (výjimka jen hlavní číslo Tipu dne), zelená jen signál ===== */
+html.v9 .zal a{font-size:16px}
+html.v9 .logo{font-size:16px}
+html.v9 .pata nav a,html.v9 body main.ns ~ .pata nav a{font-size:13px!important}
+html.v9 .btn-s,html.v9 body main .jtf-met .met-kap > button.btn-s.jtf-sbal{font-size:16px!important}
+html.v9 body main .bary li > span{font-size:13px}
+html.v9 body main p.vys-r{font-size:13px}
+html.v9 body main .z-vysl .vys small{font-size:13px!important}
+html.v9 body main .karta.tip > h2,html.v9 body main .karta.tip > h2 span{font-size:28px!important;line-height:34px!important}
+html.v9 body main .hk-v,html.v9 body main .hk-v span,html.v9 body main .z-vysl .vys b.num{font-size:28px!important;line-height:34px}
+html.v9 body main .v10-osoba .karta.tip > h2{font-size:28px!important;line-height:34px!important}
+/* kritik-v10 bod 3: zelená jen tip, šance tipu, „Vyšel“, kladný výsledek a plné hlavní tlačítko – odkazy, nadpisy, popisky a rámečky bílé/šedé */
+html.v9.v9.v9.v9 body .zpet a,html.v9.v9.v9.v9 body .zpet > a,html.v9.v9.v9.v9 body main .zpet a *{color:var(--t)!important}
+html.v9.v9.v9.v9 body .zpet a .chev{border-color:var(--s)!important}
+html.v9.v9.v9.v9 body main a.proc-m,html.v9.v9.v9.v9 body main .sek-h > a.proc-m,html.v9.v9.v9.v9 body main .jtf-pr .sek-h .proc-m{color:var(--s)!important}
+html.v9.v9.v9.v9 body main a.proc-m .chev{border-color:currentColor!important}
+html.v9.v9.v9.v9 body main .db-prt,html.v9.v9.v9.v9 body main .db-pr .db-prt{color:var(--s)!important}
+html.v9.v9.v9.v9 body main .db-chev{border-color:var(--s)!important}
+html.v9.v9.v9.v9 body main p a:not(.btn-z):not(.btn-s):not(.proc-m):not(.cen-o):not(.odk),html.v9.v9.v9.v9 body main li a:not(.btn-z):not(.btn-s):not(.odk),html.v9.v9.v9.v9 body main label a,html.v9.v9.v9.v9 body main small a{color:var(--t)!important;text-decoration:underline;text-decoration-color:rgba(255,255,255,.35);text-underline-offset:3px}
+html.v9.v9.v9.v9 body main a.kr-odk{color:var(--t)!important}
+html.v9.v9.v9.v9 body main .kr-n{color:var(--t)!important;border-color:rgba(255,255,255,.18)!important;background:var(--k2)!important}
+html.v9.v9.v9.v9 body main .dl-v{color:var(--t)!important}
+html.v9.v9.v9.v9 body main .jtf-hk,html.v9.v9.v9.v9 body main p.jtf-hk{color:var(--s)!important}
+html.v9.v9.v9.v9 body main .pp-dal-n{color:var(--s)!important}
+html.v9.v9.v9.v9 body main .pp-ok,html.v9.v9.v9.v9 body main .srv-i.srv-a{color:var(--t)!important}
+html.v9.v9.v9.v9 body main .km-tag{color:var(--s)!important;border-color:rgba(255,255,255,.18)!important;background:transparent!important}
+html.v9.v9.v9.v9 body main .km-c-a{border-color:rgba(255,255,255,.18)!important}
+html.v9.v9.v9.v9 body main .po-p,html.v9.v9.v9.v9 body main b.num.po-p{color:var(--t)!important}
+html.v9.v9.v9.v9 body main .po-zm,html.v9.v9.v9.v9 body main small.po-zm.nah{color:var(--m)!important}
+html.v9.v9.v9.v9 body main td.num.on.top{color:var(--t)!important}
+html.v9.v9.v9.v9 body main .st-z-v.lep{color:var(--t)!important}
+html.v9.v9.v9.v9 body main .jz-rc{color:var(--t)!important}
+html.v9.v9.v9.v9 body main .kr-n,html.v9.v9.v9.v9 body main section[class] .kr-n.num{box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)!important;background:var(--k2)!important;color:var(--t)!important}
+html.v9.v9.v9.v9 body main .dl.dl-s > b,html.v9.v9.v9.v9 body main .dl > b{color:var(--t)!important}
+html.v9.v9.v9.v9 body main .vipz-b small b{color:var(--t)!important}
+html.v9.v9.v9.v9 body main p.v10-odm,html.v9.v9.v9.v9 body main p.v10-odm b{color:var(--s)!important;font-weight:400!important}
+html.v9.v9.v9.v9 body main .met-cis .met-d b.num{color:var(--t)!important}
+html.v9.v9.v9.v9 body main .plan-h .tip-k span{color:var(--t)!important}
+html.v9.v9.v9.v9 body main section.karta.plan.plan-h,html.v9.v9.v9.v9 body main section.karta.jtf-hero{box-shadow:none!important}
+html.v9.v9.v9.v9 body main p.vys-r.ok{border-color:var(--ln)!important}
+html.v9.v9.v9.v9 body main .jz-osa a.ted .jz-oc{color:var(--t)!important;border-color:var(--t)!important}
+html.v9.v9.v9.v9 body main .jz-seg button.on small,html.v9.v9.v9.v9 body main .jz-kq small{color:var(--s)!important}
+html.v9.v9.v9.v9 body main .vipz-b.vipz-ty{background:var(--k2)!important;color:var(--t)!important}
+/* kritik-v10 bod 4: nadpisy sekcí jeden vzor – text nadpisu (20 px) a vpravo šedý údaj; ikonky u nadpisů pryč (byly jen někde, barevné, i „ⓘ“) */
+html.v9.v9.v9.v9 body main section.sek > .sek-h h2{display:flex!important;flex-direction:row!important;align-items:center;gap:8px}
+html.v9.v9.v9.v9 body main section.sek > .sek-h h2::before,html.v9.v9.v9.v9 body main section.sek[class] > .sek-h h2::before{display:none!important}   /* jeden vzor: nadpis bez ikonek (i bez „ⓘ“) */
+/* kritik-v10 bod 7: na stránce zápasu jen jedno datum (to v tabuli „dnes v noci 0:00“) – krátké datum vedle „‹ Zápasy“ schované bez posunu */
+html.v9 body main .zpet .zpet-d{visibility:hidden}
+/* kritik-v10 bod 8: „Ve zkoušce vidíš…“ jedna barva a tloušťka */
+html.v9.v9.v9.v9 body main p.v10-odm *{color:var(--s)!important;font-weight:400!important}
+/* kritik-v10 bod 9: Klub – dlaždice bez šipky (jen skok na místo na stránce), všechny stejně vysoké */
+html.v9.v9.v9.v9 body main .dl4 .dl .chev{display:none!important}
+html.v9.v9.v9.v9 body main .dl4{grid-auto-rows:1fr!important}
+/* kritik-v10 bod 10: Jak to funguje s viditelným H1 – karta bez štítku nahoře, těsnější po 8 px, aby první obrazovka dál končila celými kroky */
+html.v9.v9 body main .jtf-hero > h2.jtf-hh{margin-top:0!important}
+html.v9.v9 body main .jtf-hero > .jtf-hs{margin-top:8px!important;padding-top:8px!important}
+html.v9.v9 body main section.sek.jtf-kr{margin-top:16px!important}
+html.v9.v9 body main section.sek.jtf-kr > .sek-h{margin-bottom:8px!important}
+@media (max-height:659px){html.v9.v9 body main .jtf-hero > .jtf-hs{padding-top:4px!important}}
