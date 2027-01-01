@@ -56,7 +56,8 @@
     }
     var tit = main.querySelector('.tit'); (tit || main.firstElementChild).insertAdjacentElement('afterend', k);
     H.classList.add('klub-prem', s.conn ? 'klub-conn' : 'klub-zk');   // klub-novacek-v1.2: první obrazovka podle stavu (v8.css)
-    var dlz = main.querySelector('.klub-dl'); if (dlz) k.insertAdjacentElement('afterend', dlz);
+    var dlz = main.querySelector('.klub-l');   // klub-premium-v1.1: plochý seznam místo dlaždic (dřív .klub-dl)
+    if (dlz) k.insertAdjacentElement('afterend', dlz);
     var soutez = main.querySelector('.v10-soutez'); if (soutez) (dlz || k).insertAdjacentElement('afterend', soutez);
     var k1 = soutez && soutez.querySelector('.kr small');   // klub-novacek-v1.3: krok 1 podle stavu, jen text (tlačítka jsou nahoře)
     if (k1) k1.textContent = s.conn ? 'Jsi připojený – klub otevřeš tlačítkem nahoře.' : (s.tg ? 'Klepni nahoře na „Propojit Telegram“. Robot tě pustí dovnitř.' : 'Telegram právě zapínáme. Dáme ti vědět.');

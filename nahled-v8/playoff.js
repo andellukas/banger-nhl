@@ -45,7 +45,7 @@
         naHrane();
         [].forEach.call(document.querySelectorAll('.po-seg [role=tab]'), function (b) { b.addEventListener('click', function () { setTimeout(naHrane, 0); }); });
         var sub = document.getElementById('poSub');
-        if (sub) sub.textContent = 'Z ' + (d.simulaci || 10000).toLocaleString('cs-CZ') + ' simulací zbytku sezóny' + (d.odDne ? ', malé číslo je změna za týden.' : '.');   // kritik-v10 bod 15: jedna věta
+        if (sub) sub.textContent = 'Z ' + (d.simulaci || 10000).toLocaleString('cs-CZ') + '\u00a0simulací\u00a0zbytku\u00a0sezóny' + (d.odDne ? ', malé číslo je změna\u00a0za\u00a0týden.' : '.');   // obsah-v1.1: bez osamělého konce   // kritik-v10 bod 15: jedna věta
         try { dispatchEvent(new Event('banger:panel')); } catch (e) { }
       });
     });

@@ -65,9 +65,10 @@
       return [r, 0];
     }
     l.appendChild(el('b', '', x.tym));
-    l.appendChild(el('small', '', 'vs ' + (doma ? x.z.awayShort : x.z.homeShort) + ' · ' + cas(x.z) + (x.kurz ? '\u00a0· ' + kurzT(x.kurz) : '')));
+    l.appendChild(el('small', '', 'vs\u00a0' + (doma ? x.z.awayShort : x.z.homeShort) + ' · ' + cas(x.z).replace(/ /g, '\u00a0') + (x.kurz ? ' · ' + kurzT(x.kurz) : '')));   // obsah-v1.1: zalomí se jen mezi celky
     r.appendChild(l);
     r.appendChild(el('b', 'jz-rc num' + (j ? '' : ' nic'), j ? kc(j) : '\u2014'));
+    r.appendChild(el('span', 'chev'));   // obsah-v1.1 (kritik kolo 3): celý řádek klikací se šipkou, bez podtržení
     return [r, j];
   }
   function prubeh(honit, j) {   // body vývoje, výsledek, propad (od vrcholu), dno propadu, série, největší sázka; honit = po prohře dvojnásobek, po výhře zpět na základ
@@ -233,4 +234,18 @@
       });
     });
   });
+})();
+/* obsah-v1.1 (kritik kolo 3): nepřihlášený má nad nadpisem „‹ Jak to funguje“ (o 64 px níž než zkoušející), takže stupně řádků kalkulačky
+   podle výšky okna (v8.css jak-sazet-v1.5) u něj končily useknutým řádkem. Na mobilu po načtení schová od spodu řádky .jz-ri, které protnou spodní okraj
+   první obrazovky (jen první obrazovka, nic se neroztahuje). */
+(function () {
+  function fit() {
+    var rr = [].slice.call(document.querySelectorAll('#krok-1 .jz-ri')); if (!rr.length) return;
+    rr.forEach(function (r) { r.style.removeProperty('display'); });
+    if (innerWidth >= 720 || scrollY > 40) return;
+    var vh = innerHeight; if (window.visualViewport) vh = Math.min(vh, visualViewport.height);
+    for (var i = rr.length - 1; i >= 0; i--) { var b = rr[i].getBoundingClientRect(); if (!b.height) continue; if (b.bottom > vh + 0.5) rr[i].style.setProperty('display', 'none', 'important'); else break; }
+  }
+  addEventListener('load', fit); addEventListener('resize', fit); addEventListener('banger:ja', function () { setTimeout(fit, 50); });
+  if (document.fonts) document.fonts.ready.then(fit); setTimeout(fit, 300); setTimeout(fit, 1200);
 })();
