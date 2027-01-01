@@ -1,6 +1,6 @@
 {
  "model": "CORE 4.3 SE v2.5",
- "vytvoreno": "2027-01-01T19:45:15Z",
+ "vytvoreno": "2027-01-01T19:47:10Z",
  "den": "2027-01-01",
  "tipDne": null,
  "tipyZamcene": false,
@@ -48,14 +48,14 @@
    "jmeno": "Boston Bruins",
    "souper": "Chicago",
    "doma": false,
-   "p": 0.5467,
+   "p": 0.5462,
    "kurz": 1.7,
    "saz": "Betano",
    "cas": "21:00",
    "url": "../zapas/2027-01-01-boston-chicago.html"
   }
  ],
- "aktualizace": "2027-01-01T19:30:45Z",
+ "aktualizace": "2027-01-01T19:45:52Z",
  "zapasy": [
   {
    "gameId": 2026020650,
@@ -150,14 +150,14 @@
    "start": "2027-01-01T20:00:00Z",
    "home": "CHI",
    "away": "BOS",
-   "predictedAt": "2027-01-01T19:30:45+00:00",
+   "predictedAt": "2027-01-01T19:45:52+00:00",
    "version": "shadow-v1.21",
    "tip": null,
-   "sha": "70ad89e7b6625481",
+   "sha": "d53ee0389b3d25a8",
    "homeShort": "Chicago",
    "awayShort": "Boston",
-   "pHome": 0.4533,
-   "marketPHome": 0.4486,
+   "pHome": 0.4538,
+   "marketPHome": 0.4573,
    "decHome": 2.18,
    "decAway": 1.7,
    "homeScore": null,
@@ -180,8 +180,8 @@
    "kdy": "dnes 21:00",
    "fav": "BOS",
    "favShort": "Boston",
-   "favP": 0.5467,
-   "vyplatiOd": 1.83,
+   "favP": 0.5462,
+   "vyplatiOd": 1.84,
    "edge": null,
    "cesi": [
     {
@@ -195,9 +195,10 @@
    ],
    "brankari": {
     "CHI": {
-     "jmeno": "Spencer Knight",
-     "stav": "posledni zapas",
-     "cech": null
+     "jmeno": "Drew Commesso",
+     "stav": "confirmed",
+     "cech": null,
+     "cas": "2027-01-01T19:45:52+00:00"
     },
     "BOS": {
      "jmeno": "Jeremy Swayman",
@@ -233,15 +234,8 @@
     "saz": "Betano",
     "url": "https://www.betano.cz/quoten/e-e/97426851"
    },
-   "gkAlt": {
-    "CHI": [
-     "Commesso",
-     0.4538
-    ]
-   },
-   "gkNepotvrzen": [
-    "CHI"
-   ],
+   "gkAlt": {},
+   "gkNepotvrzen": [],
    "verdikt": null,
    "rozborZamceny": true,
    "tipDrive": null
@@ -339,10 +333,10 @@
    "start": "2027-01-01T21:00:00Z",
    "home": "SJS",
    "away": "PHI",
-   "predictedAt": "2027-01-01T19:30:45+00:00",
+   "predictedAt": "2027-01-01T19:45:52+00:00",
    "version": "shadow-v1.21",
    "tip": null,
-   "sha": "69f93e09571976f7",
+   "sha": "ceba086d043b37d2",
    "homeShort": "San Jose",
    "awayShort": "Philadelphia",
    "pHome": 0.4859,
@@ -382,8 +376,9 @@
     },
     "PHI": {
      "jmeno": "Joseph Woll",
-     "stav": "projected",
-     "cech": null
+     "stav": "confirmed",
+     "cech": null,
+     "cas": "2027-01-01T19:45:52+00:00"
     }
    },
    "tipZamceny": false,
@@ -413,15 +408,8 @@
     "saz": "Betano",
     "url": "https://www.betano.cz/quoten/e-e/97428589"
    },
-   "gkAlt": {
-    "PHI": [
-     "Vladar",
-     0.5101
-    ]
-   },
-   "gkNepotvrzen": [
-    "PHI"
-   ],
+   "gkAlt": {},
+   "gkNepotvrzen": [],
    "verdikt": null,
    "rozborZamceny": true,
    "tipDrive": null
