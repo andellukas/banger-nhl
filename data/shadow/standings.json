@@ -1,7 +1,7 @@
 {
  "season": 20262027,
  "version": "shadow-v1.21",
- "updatedAt": "2026-12-31T22:04:58Z",
+ "updatedAt": "2027-01-01T00:06:51Z",
  "source": "výsledky NHL (api-web.nhle.com), spočítáno BANGERem",
  "teams": [
   {
@@ -90,17 +90,17 @@
   },
   {
    "team": "VGK",
-   "gp": 41,
+   "gp": 42,
    "w": 21,
-   "l": 9,
+   "l": 10,
    "otl": 11,
    "pts": 53,
    "rw": 18,
    "row": 19,
-   "gf": 138,
-   "ga": 118,
-   "form": "VPPPPVPPPV",
-   "ptsPct": 0.646
+   "gf": 140,
+   "ga": 122,
+   "form": "PPPPVPPPVP",
+   "ptsPct": 0.631
   },
   {
    "team": "COL",
@@ -143,6 +143,20 @@
    "ga": 124,
    "form": "PVVPVPVVPV",
    "ptsPct": 0.595
+  },
+  {
+   "team": "STL",
+   "gp": 42,
+   "w": 22,
+   "l": 16,
+   "otl": 4,
+   "pts": 48,
+   "rw": 18,
+   "row": 19,
+   "gf": 138,
+   "ga": 136,
+   "form": "PPPVVVVPPV",
+   "ptsPct": 0.571
   },
   {
    "team": "DAL",
@@ -212,20 +226,6 @@
    "gf": 123,
    "ga": 125,
    "form": "VPVVPPPPPP",
-   "ptsPct": 0.561
-  },
-  {
-   "team": "STL",
-   "gp": 41,
-   "w": 21,
-   "l": 16,
-   "otl": 4,
-   "pts": 46,
-   "rw": 17,
-   "row": 18,
-   "gf": 134,
-   "ga": 134,
-   "form": "PPPPVVVVPP",
    "ptsPct": 0.561
   },
   {
