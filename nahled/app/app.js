@@ -4,7 +4,8 @@
 // Data: /data/dnes.json (generátor), účet a kredity: /api/*.php (server-v0.3).
 // Všechna data se vkládají přes textContent, nikdy jako HTML.
 'use strict';
-const VERZE = 'app-v5.9';   // app-v5.9 (noc-NC): sw.js uklízí staré mezipaměti
+const VERZE = 'app-v5.10';   // app-v5.10 (noc-NC): bez zapnutých e-mailů appka neslibuje e-mail u hlídání brankářů („Upozornění spouštíme brzy“)
+// app-v5.9:   // app-v5.9 (noc-NC): sw.js uklízí staré mezipaměti
 // app-v5.8:   // app-v5.8 (nove-stranky-v1.8, 1. 1. 2027): věta o gólech jen u budoucích zápasů
 //      // app-v5.7 (stavy-v1.0, NB): me.php anonymu 200 → přihlášený jen s e-mailem, zrušené předplatné, odhlášení maže stav, zámek gólů „V předplatném“
 //    // app-v5.6 (noc-NC, 1. 1. 2027): Účet ve všech stavech jako web (konec zkoušky, po zkoušce, Koupit → „Platby spouštíme brzy“), čas konce v UTC, Statistiky NHL bez 404, Jak nám to jde
@@ -652,13 +653,15 @@ function obaPotvrzeni(z) { const b = z.brankari || {}; return b[z.home]?.stav ==
 function hlidejTlacitko(z) {
   if (hotovo(z) || hraje(z) || obaPotvrzeni(z)) return null;
   const on = !!st.ja?.hlidam?.includes(z.slug);
-  const b = el('button', 'hlidat' + (on ? ' on' : ''), on ? (innerWidth <= 340 ? 'Hlídám brankáře' : 'Hlídám brankáře, pošlu e-mail') : (innerWidth <= 340 ? 'Upozornit na brankáře' : 'Upozornit na brankáře e-mailem')); b.type = 'button';
+  const vyp = st.emailyVyp;   // app-v5.10: bez e-mailů jen „Upozornit na brankáře“ a klepnutí řekne „Upozornění spouštíme brzy“
+  const b = el('button', 'hlidat' + (on && !vyp ? ' on' : ''), on && !vyp ? (innerWidth <= 340 ? 'Hlídám brankáře' : 'Hlídám brankáře, pošlu e-mail') : (innerWidth <= 340 || vyp ? 'Upozornit na brankáře' : 'Upozornit na brankáře e-mailem')); b.type = 'button';
   b.setAttribute('aria-pressed', on ? 'true' : 'false');
   b.addEventListener('click', () => hlidej(z, b));
   return b;
 }
 
 async function hlidej(z, b) {
+  if (st.emailyVyp) { const t0 = b.dataset.t0 || b.textContent; b.dataset.t0 = t0; b.textContent = 'Upozornění spouštíme brzy'; clearTimeout(b._t); b._t = setTimeout(() => { b.textContent = t0; }, 2600); return; }   // app-v5.10
   if (!st.ja) {
     st.cil = z.slug; st.hlidatCil = z.slug; prepni('ucet'); nastavRezim('register');
     const p = $('#loginUvod'); p.hidden = false; p.textContent = `Založ si účet zdarma a pošleme ti e-mail, jakmile budou u zápasu ${z.awayShort} – ${z.homeShort} potvrzení brankáři.`;
@@ -700,6 +703,7 @@ async function nactiBaliky() {
 
 async function nactiMe() {
   const r = await api('me.php');
+  st.emailyVyp = !!(r && r.emaily === false);   // app-v5.10 (noc-NC): e-maily na serveru vypnuté – nic nesmí slibovat e-mail
   st.ja = r.ok && r.email ? r : null;   // stavy-v1.0 (server-v0.60): nepřihlášený dostane 200 bez e-mailu (dřív 401 = červená chyba v konzoli)
   if (st.ja && st.ja.neomezene) st.ja.zaplaceno = true;   // app-v3.9 ucet-neomezene-v1.0: neomezené členství = předplatitel
   $('#prihlasen').hidden = !st.ja; $('#loginForm').hidden = !!st.ja;
@@ -1267,7 +1271,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   } else if (st.golyCil) { st.cil = st.golyCil; prepni('zapasy'); }
   if (st.hlidatCil) {   // app-v0.23: z webu „Dát mi vědět“ – bez účtu registrace s důvodem, s účtem rovnou k zápasu s tlačítkem
     const z = (st.data?.zapasy || []).find((x) => x.slug === st.hlidatCil);
-    if (!st.ja && z) { prepni('ucet'); nastavRezim('register'); const p = $('#loginUvod'); p.hidden = false; p.textContent = `Založ si účet zdarma a pošleme ti e-mail, jakmile budou u zápasu ${z.awayShort} – ${z.homeShort} potvrzení brankáři.`; }
+    if (!st.ja && z) { prepni('ucet'); nastavRezim('register'); const p = $('#loginUvod'); p.hidden = false; p.textContent = st.emailyVyp ? `Založ si účet zdarma – 3 dny uvidíš u zápasu ${z.awayShort} – ${z.homeShort} tip, rozbor i brankáře.` : `Založ si účet zdarma a pošleme ti e-mail, jakmile budou u zápasu ${z.awayShort} – ${z.homeShort} potvrzení brankáři.`; }   // app-v5.10
     else if (z) { st.cil = z.slug; prepni('zapasy'); kresli(); }
   }
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('../app/sw.js').catch(() => {});

@@ -1,6 +1,6 @@
 {
  "model": "CORE 4.3 SE v2.5",
- "vytvoreno": "2027-01-01T04:56:40Z",
+ "vytvoreno": "2027-01-01T05:11:52Z",
  "den": "2027-01-01",
  "tipDne": 2026020654,
  "tipyZamcene": false,
@@ -16,7 +16,7 @@
  },
  "bezTipuDen": null,
  "favorite": [],
- "aktualizace": "2027-01-01T04:55:58Z",
+ "aktualizace": "2027-01-01T05:11:16Z",
  "zapasy": [
   {
    "gameId": 2026020650,
@@ -24,10 +24,10 @@
    "start": "2027-01-01T19:00:00Z",
    "home": "NSH",
    "away": "FLA",
-   "predictedAt": "2027-01-01T04:55:58+00:00",
+   "predictedAt": "2027-01-01T05:11:16+00:00",
    "version": "shadow-v1.21",
    "tip": null,
-   "sha": "5ac3bc47103cd954",
+   "sha": "b1d8af85c7140330",
    "homeShort": "Nashville",
    "awayShort": "Florida",
    "pHome": 0.4317,
@@ -61,12 +61,12 @@
    "brankari": {
     "NSH": {
      "jmeno": "Juuse Saros",
-     "stav": "posledni zapas",
+     "stav": "projected",
      "cech": null
     },
     "FLA": {
      "jmeno": "Jacob Markstrom",
-     "stav": "posledni zapas",
+     "stav": "projected",
      "cech": null
     }
    },
@@ -121,13 +121,13 @@
    "start": "2027-01-01T20:00:00Z",
    "home": "CHI",
    "away": "BOS",
-   "predictedAt": "2027-01-01T04:55:58+00:00",
+   "predictedAt": "2027-01-01T05:11:16+00:00",
    "version": "shadow-v1.21",
    "tip": null,
-   "sha": "924a721f574adfdf",
+   "sha": "dda0bfe2aab14f65",
    "homeShort": "Chicago",
    "awayShort": "Boston",
-   "pHome": 0.4546,
+   "pHome": 0.4533,
    "marketPHome": 0.417,
    "decHome": 2.27,
    "decAway": 1.57,
@@ -151,8 +151,8 @@
    "kdy": "dnes 21:00",
    "fav": "BOS",
    "favShort": "Boston",
-   "favP": 0.5454,
-   "vyplatiOd": 1.84,
+   "favP": 0.5467,
+   "vyplatiOd": 1.83,
    "edge": null,
    "cesi": [
     {
@@ -167,12 +167,12 @@
    "brankari": {
     "CHI": {
      "jmeno": "Spencer Knight",
-     "stav": "posledni zapas",
+     "stav": "projected",
      "cech": null
     },
     "BOS": {
-     "jmeno": "Michael DiPietro",
-     "stav": "posledni zapas",
+     "jmeno": "Jeremy Swayman",
+     "stav": "projected",
      "cech": null
     }
    },
@@ -206,11 +206,11 @@
    "gkAlt": {
     "CHI": [
      "Commesso",
-     0.4552
+     0.4538
     ],
     "BOS": [
-     "Swayman",
-     0.5467
+     "DiPietro",
+     0.5454
     ]
    },
    "gkNepotvrzen": [
@@ -227,13 +227,13 @@
    "start": "2027-01-01T21:00:00Z",
    "home": "ANA",
    "away": "NJD",
-   "predictedAt": "2027-01-01T04:55:58+00:00",
+   "predictedAt": "2027-01-01T05:11:16+00:00",
    "version": "shadow-v1.21",
    "tip": null,
-   "sha": "af51aadfd5d3a03c",
+   "sha": "c4f9784f5fbefdb6",
    "homeShort": "Anaheim",
    "awayShort": "New Jersey",
-   "pHome": 0.4227,
+   "pHome": 0.4333,
    "marketPHome": 0.4279,
    "decHome": 2.2,
    "decAway": 1.6,
@@ -257,25 +257,20 @@
    "kdy": "dnes 22:00",
    "fav": "NJD",
    "favShort": "New Jersey",
-   "favP": 0.5773,
-   "vyplatiOd": 1.74,
+   "favP": 0.5667,
+   "vyplatiOd": 1.77,
    "edge": null,
-   "cesi": [
-    {
-     "tym": "ANA",
-     "jmeno": "Dostál",
-     "brankar": true
-    }
-   ],
+   "cesi": [],
    "brankari": {
     "ANA": {
-     "jmeno": "Lukas Dostal",
-     "stav": "posledni zapas",
-     "cech": "Dostál"
+     "jmeno": "Laurent Brossoit",
+     "stav": "confirmed",
+     "cech": null,
+     "cas": "2027-01-01T05:11:16+00:00"
     },
     "NJD": {
      "jmeno": "Connor Hellebuyck",
-     "stav": "posledni zapas",
+     "stav": "projected",
      "cech": null
     }
    },
@@ -307,17 +302,12 @@
     "url": "https://www.betano.cz/quoten/e-e/97426557"
    },
    "gkAlt": {
-    "ANA": [
-     "Husso",
-     0.4209
-    ],
     "NJD": [
      "Allen",
-     0.5686
+     0.558
     ]
    },
    "gkNepotvrzen": [
-    "ANA",
     "NJD"
    ],
    "verdikt": null,
@@ -330,13 +320,13 @@
    "start": "2027-01-01T21:00:00Z",
    "home": "SJS",
    "away": "PHI",
-   "predictedAt": "2027-01-01T04:55:58+00:00",
+   "predictedAt": "2027-01-01T05:11:16+00:00",
    "version": "shadow-v1.21",
    "tip": null,
-   "sha": "84ffb3a142c95cac",
+   "sha": "36480821d71b92c8",
    "homeShort": "San Jose",
    "awayShort": "Philadelphia",
-   "pHome": 0.4882,
+   "pHome": 0.4859,
    "marketPHome": 0.4957,
    "decHome": 1.8,
    "decAway": 1.9,
@@ -360,26 +350,20 @@
    "kdy": "dnes 22:00",
    "fav": "PHI",
    "favShort": "Philadelphia",
-   "favP": 0.5118,
-   "vyplatiOd": 1.96,
+   "favP": 0.5141,
+   "vyplatiOd": 1.95,
    "edge": null,
-   "cesi": [
-    {
-     "tym": "PHI",
-     "jmeno": "Vladař",
-     "brankar": true
-    }
-   ],
+   "cesi": [],
    "brankari": {
     "SJS": {
-     "jmeno": "Eric Comrie",
-     "stav": "posledni zapas",
+     "jmeno": "Alex Nedeljkovic",
+     "stav": "projected",
      "cech": null
     },
     "PHI": {
-     "jmeno": "Dan Vladar",
-     "stav": "posledni zapas",
-     "cech": "Vladař"
+     "jmeno": "Joseph Woll",
+     "stav": "projected",
+     "cech": null
     }
    },
    "tipZamceny": false,
@@ -411,12 +395,12 @@
    },
    "gkAlt": {
     "SJS": [
-     "Nedeljkovic",
-     0.4899
+     "Comrie",
+     0.4842
     ],
     "PHI": [
-     "Woll",
-     0.5158
+     "Vladar",
+     0.5101
     ]
    },
    "gkNepotvrzen": [
@@ -433,13 +417,13 @@
    "start": "2027-01-01T23:00:00Z",
    "home": "PIT",
    "away": "MIN",
-   "predictedAt": "2027-01-01T04:55:58+00:00",
+   "predictedAt": "2027-01-01T05:11:16+00:00",
    "version": "shadow-v1.21",
    "tip": "away",
-   "sha": "49db5c2394b9dbfe",
+   "sha": "d9a0d771f94c3fec",
    "homeShort": "Pittsburgh",
    "awayShort": "Minnesota",
-   "pHome": 0.2685,
+   "pHome": 0.2684,
    "marketPHome": 0.3691,
    "decHome": 2.57,
    "decAway": 1.45,
@@ -460,23 +444,24 @@
    "slug": "2027-01-01-minnesota-pittsburgh",
    "hasGoals": true,
    "cas": "v noci 0:00",
-   "kdy": "v noci na sobotu 0:00",
+   "kdy": "dnes v noci 0:00",
    "fav": "MIN",
    "favShort": "Minnesota",
-   "favP": 0.7315,
+   "favP": 0.7316,
    "vyplatiOd": 1.37,
-   "edge": 0.1125,
+   "edge": 0.1126,
    "cesi": [],
    "brankari": {
     "PIT": {
-     "jmeno": "Arturs Silovs",
-     "stav": "posledni zapas",
+     "jmeno": "Sergei Murashov",
+     "stav": "projected",
      "cech": null
     },
     "MIN": {
-     "jmeno": "Filip Gustavsson",
-     "stav": "posledni zapas",
-     "cech": null
+     "jmeno": "Jesper Wallstedt",
+     "stav": "confirmed",
+     "cech": null,
+     "cas": "2027-01-01T05:11:16+00:00"
     }
    },
    "tipZamceny": false,
@@ -508,20 +493,1094 @@
    },
    "gkAlt": {
     "PIT": [
-     "Murashov",
-     0.2714
+     "Silovs",
+     0.2655
+    ]
+   },
+   "gkNepotvrzen": [
+    "PIT"
+   ],
+   "verdikt": "Minnesota od kurzu 1,37. Kurz je o 6 % vyšší, než má být.",
+   "rozborZamceny": false,
+   "tipDrive": null
+  },
+  {
+   "gameId": 2026020656,
+   "gameDate": "2027-01-02",
+   "start": "2027-01-02T18:00:00Z",
+   "home": "FLA",
+   "away": "MTL",
+   "predictedAt": "2027-01-01T05:11:16+00:00",
+   "version": "shadow-v1.21",
+   "tip": null,
+   "sha": "8a66c0c67641f551",
+   "homeShort": "Florida",
+   "awayShort": "Montréal",
+   "pHome": 0.6372,
+   "marketPHome": null,
+   "decHome": null,
+   "decAway": null,
+   "homeScore": null,
+   "awayScore": null,
+   "homeWin": null,
+   "profit": null,
+   "golyHranice": null,
+   "golyKurz": null,
+   "golyZisk": null,
+   "golyTip": null,
+   "golySance": null,
+   "golyCelkem": null,
+   "golyVysel": null,
+   "url": "../zapas/2027-01-02-montreal-florida.html",
+   "homeName": "Florida Panthers",
+   "awayName": "Montréal Canadiens",
+   "slug": "2027-01-02-montreal-florida",
+   "hasGoals": true,
+   "cas": "19:00",
+   "kdy": "zítra 19:00",
+   "fav": "FLA",
+   "favShort": "Florida",
+   "favP": 0.6372,
+   "vyplatiOd": 1.57,
+   "edge": null,
+   "cesi": [],
+   "brankari": {
+    "FLA": {
+     "jmeno": "Jacob Markstrom",
+     "stav": "posledni zapas",
+     "cech": null
+    },
+    "MTL": {
+     "jmeno": "Jacob Fowler",
+     "stav": "posledni zapas",
+     "cech": null
+    }
+   },
+   "tipZamceny": false,
+   "kurzyCZ": null,
+   "czHome": null,
+   "czAway": null,
+   "gkAlt": {
+    "FLA": [
+     "Schmid",
+     0.6359
     ],
+    "MTL": [
+     "Dobes",
+     0.358
+    ]
+   },
+   "gkNepotvrzen": [
+    "FLA",
+    "MTL"
+   ],
+   "verdikt": null,
+   "rozborZamceny": true,
+   "tipDrive": null
+  },
+  {
+   "gameId": 2026020655,
+   "gameDate": "2027-01-02",
+   "start": "2027-01-02T20:30:00Z",
+   "home": "DET",
+   "away": "EDM",
+   "predictedAt": "2027-01-01T05:11:16+00:00",
+   "version": "shadow-v1.21",
+   "tip": null,
+   "sha": "8b08a4aa09f44e98",
+   "homeShort": "Detroit",
+   "awayShort": "Edmonton",
+   "pHome": 0.4043,
+   "marketPHome": null,
+   "decHome": null,
+   "decAway": null,
+   "homeScore": null,
+   "awayScore": null,
+   "homeWin": null,
+   "profit": null,
+   "golyHranice": null,
+   "golyKurz": null,
+   "golyZisk": null,
+   "golyTip": null,
+   "golySance": null,
+   "golyCelkem": null,
+   "golyVysel": null,
+   "url": "../zapas/2027-01-02-edmonton-detroit.html",
+   "homeName": "Detroit Red Wings",
+   "awayName": "Edmonton Oilers",
+   "slug": "2027-01-02-edmonton-detroit",
+   "hasGoals": true,
+   "cas": "21:30",
+   "kdy": "zítra 21:30",
+   "fav": "EDM",
+   "favShort": "Edmonton",
+   "favP": 0.5957,
+   "vyplatiOd": 1.68,
+   "edge": null,
+   "cesi": [],
+   "brankari": {
+    "DET": {
+     "jmeno": "Michal Postava",
+     "stav": "posledni zapas",
+     "cech": null
+    },
+    "EDM": {
+     "jmeno": "Devon Levi",
+     "stav": "posledni zapas",
+     "cech": null
+    }
+   },
+   "tipZamceny": false,
+   "kurzyCZ": null,
+   "czHome": null,
+   "czAway": null,
+   "gkAlt": {
+    "DET": [
+     "Gibson",
+     0.3938
+    ],
+    "EDM": [
+     "Jarry",
+     0.5888
+    ]
+   },
+   "gkNepotvrzen": [
+    "DET",
+    "EDM"
+   ],
+   "verdikt": null,
+   "rozborZamceny": true,
+   "tipDrive": null
+  },
+  {
+   "gameId": 2026020659,
+   "gameDate": "2027-01-02",
+   "start": "2027-01-03T00:00:00Z",
+   "home": "CAR",
+   "away": "NSH",
+   "predictedAt": "2027-01-01T05:11:16+00:00",
+   "version": "shadow-v1.21",
+   "tip": null,
+   "sha": "674675cfd74d00f6",
+   "homeShort": "Carolina",
+   "awayShort": "Nashville",
+   "pHome": 0.7526,
+   "marketPHome": null,
+   "decHome": null,
+   "decAway": null,
+   "homeScore": null,
+   "awayScore": null,
+   "homeWin": null,
+   "profit": null,
+   "golyHranice": null,
+   "golyKurz": null,
+   "golyZisk": null,
+   "golyTip": null,
+   "golySance": null,
+   "golyCelkem": null,
+   "golyVysel": null,
+   "url": "../zapas/2027-01-02-nashville-carolina.html",
+   "homeName": "Carolina Hurricanes",
+   "awayName": "Nashville Predators",
+   "slug": "2027-01-02-nashville-carolina",
+   "hasGoals": true,
+   "cas": "v noci 1:00",
+   "kdy": "v noci na neděli 1:00",
+   "fav": "CAR",
+   "favShort": "Carolina",
+   "favP": 0.7526,
+   "vyplatiOd": 1.33,
+   "edge": null,
+   "cesi": [],
+   "brankari": {
+    "CAR": {
+     "jmeno": "Pyotr Kochetkov",
+     "stav": "posledni zapas",
+     "cech": null
+    },
+    "NSH": {
+     "jmeno": "Juuse Saros",
+     "stav": "posledni zapas",
+     "cech": null
+    }
+   },
+   "tipZamceny": false,
+   "kurzyCZ": null,
+   "czHome": null,
+   "czAway": null,
+   "gkAlt": {
+    "CAR": [
+     "Bussi",
+     0.75
+    ],
+    "NSH": [
+     "Annunen",
+     0.248
+    ]
+   },
+   "gkNepotvrzen": [
+    "CAR",
+    "NSH"
+   ],
+   "verdikt": null,
+   "rozborZamceny": true,
+   "tipDrive": null
+  },
+  {
+   "gameId": 2026020660,
+   "gameDate": "2027-01-02",
+   "start": "2027-01-03T00:00:00Z",
+   "home": "CBJ",
+   "away": "BOS",
+   "predictedAt": "2027-01-01T05:11:16+00:00",
+   "version": "shadow-v1.21",
+   "tip": null,
+   "sha": "ad3ad22a805f99bf",
+   "homeShort": "Columbus",
+   "awayShort": "Boston",
+   "pHome": 0.4968,
+   "marketPHome": null,
+   "decHome": null,
+   "decAway": null,
+   "homeScore": null,
+   "awayScore": null,
+   "homeWin": null,
+   "profit": null,
+   "golyHranice": null,
+   "golyKurz": null,
+   "golyZisk": null,
+   "golyTip": null,
+   "golySance": null,
+   "golyCelkem": null,
+   "golyVysel": null,
+   "url": "../zapas/2027-01-02-boston-columbus.html",
+   "homeName": "Columbus Blue Jackets",
+   "awayName": "Boston Bruins",
+   "slug": "2027-01-02-boston-columbus",
+   "hasGoals": true,
+   "cas": "v noci 1:00",
+   "kdy": "v noci na neděli 1:00",
+   "fav": "BOS",
+   "favShort": "Boston",
+   "favP": 0.5032,
+   "vyplatiOd": 1.99,
+   "edge": null,
+   "cesi": [
+    {
+     "tym": "BOS",
+     "jmeno": "Zacha"
+    },
+    {
+     "tym": "BOS",
+     "jmeno": "Pastrňák"
+    }
+   ],
+   "brankari": {
+    "CBJ": {
+     "jmeno": "Cam Talbot",
+     "stav": "posledni zapas",
+     "cech": null
+    },
+    "BOS": {
+     "jmeno": "Michael DiPietro",
+     "stav": "posledni zapas",
+     "cech": null
+    }
+   },
+   "tipZamceny": false,
+   "kurzyCZ": null,
+   "czHome": null,
+   "czAway": null,
+   "gkAlt": {
+    "CBJ": [
+     "Greaves",
+     0.508
+    ],
+    "BOS": [
+     "Swayman",
+     0.5046
+    ]
+   },
+   "gkNepotvrzen": [
+    "BOS",
+    "CBJ"
+   ],
+   "verdikt": null,
+   "rozborZamceny": true,
+   "tipDrive": null
+  },
+  {
+   "gameId": 2026020661,
+   "gameDate": "2027-01-02",
+   "start": "2027-01-03T00:00:00Z",
+   "home": "MIN",
+   "away": "STL",
+   "predictedAt": "2027-01-01T05:11:16+00:00",
+   "version": "shadow-v1.21",
+   "tip": null,
+   "sha": "3da1f4caa6088b73",
+   "homeShort": "Minnesota",
+   "awayShort": "St. Louis",
+   "pHome": 0.6571,
+   "marketPHome": null,
+   "decHome": null,
+   "decAway": null,
+   "homeScore": null,
+   "awayScore": null,
+   "homeWin": null,
+   "profit": null,
+   "golyHranice": null,
+   "golyKurz": null,
+   "golyZisk": null,
+   "golyTip": null,
+   "golySance": null,
+   "golyCelkem": null,
+   "golyVysel": null,
+   "url": "../zapas/2027-01-02-st-louis-minnesota.html",
+   "homeName": "Minnesota Wild",
+   "awayName": "St. Louis Blues",
+   "slug": "2027-01-02-st-louis-minnesota",
+   "hasGoals": true,
+   "cas": "v noci 1:00",
+   "kdy": "v noci na neděli 1:00",
+   "fav": "MIN",
+   "favShort": "Minnesota",
+   "favP": 0.6571,
+   "vyplatiOd": 1.53,
+   "edge": null,
+   "cesi": [],
+   "brankari": {
+    "MIN": {
+     "jmeno": "Filip Gustavsson",
+     "stav": "posledni zapas",
+     "cech": null
+    },
+    "STL": {
+     "jmeno": "Jordan Binnington",
+     "stav": "posledni zapas",
+     "cech": null
+    }
+   },
+   "tipZamceny": false,
+   "kurzyCZ": null,
+   "czHome": null,
+   "czAway": null,
+   "gkAlt": {
     "MIN": [
      "Wallstedt",
-     0.7345
+     0.6606
+    ],
+    "STL": [
+     "Hofer",
+     0.3589
     ]
    },
    "gkNepotvrzen": [
     "MIN",
-    "PIT"
+    "STL"
    ],
-   "verdikt": "Můj tip: Minnesota od kurzu 1,37. Počkej na brankáře.",
-   "rozborZamceny": false,
+   "verdikt": null,
+   "rozborZamceny": true,
+   "tipDrive": null
+  },
+  {
+   "gameId": 2026020663,
+   "gameDate": "2027-01-02",
+   "start": "2027-01-03T00:00:00Z",
+   "home": "SJS",
+   "away": "TOR",
+   "predictedAt": "2027-01-01T05:11:16+00:00",
+   "version": "shadow-v1.21",
+   "tip": null,
+   "sha": "cce35806d9f6dd75",
+   "homeShort": "San Jose",
+   "awayShort": "Toronto",
+   "pHome": 0.5135,
+   "marketPHome": null,
+   "decHome": null,
+   "decAway": null,
+   "homeScore": null,
+   "awayScore": null,
+   "homeWin": null,
+   "profit": null,
+   "golyHranice": null,
+   "golyKurz": null,
+   "golyZisk": null,
+   "golyTip": null,
+   "golySance": null,
+   "golyCelkem": null,
+   "golyVysel": null,
+   "url": "../zapas/2027-01-02-toronto-san-jose.html",
+   "homeName": "San Jose Sharks",
+   "awayName": "Toronto Maple Leafs",
+   "slug": "2027-01-02-toronto-san-jose",
+   "hasGoals": true,
+   "cas": "v noci 1:00",
+   "kdy": "v noci na neděli 1:00",
+   "fav": "SJS",
+   "favShort": "San Jose",
+   "favP": 0.5135,
+   "vyplatiOd": 1.95,
+   "edge": null,
+   "cesi": [],
+   "brankari": {
+    "SJS": {
+     "jmeno": "Eric Comrie",
+     "stav": "posledni zapas",
+     "cech": null
+    },
+    "TOR": {
+     "jmeno": "Sergei Bobrovsky",
+     "stav": "posledni zapas",
+     "cech": null
+    }
+   },
+   "tipZamceny": false,
+   "kurzyCZ": null,
+   "czHome": null,
+   "czAway": null,
+   "gkAlt": {
+    "SJS": [
+     "Nedeljkovic",
+     0.5152
+    ],
+    "TOR": [
+     "Stolarz",
+     0.4992
+    ]
+   },
+   "gkNepotvrzen": [
+    "SJS",
+    "TOR"
+   ],
+   "verdikt": null,
+   "rozborZamceny": true,
+   "tipDrive": null
+  },
+  {
+   "gameId": 2026020657,
+   "gameDate": "2027-01-02",
+   "start": "2027-01-03T00:00:00Z",
+   "home": "TBL",
+   "away": "BUF",
+   "predictedAt": "2027-01-01T05:11:16+00:00",
+   "version": "shadow-v1.21",
+   "tip": null,
+   "sha": "0644bf28c63197c2",
+   "homeShort": "Tampa Bay",
+   "awayShort": "Buffalo",
+   "pHome": 0.509,
+   "marketPHome": null,
+   "decHome": null,
+   "decAway": null,
+   "homeScore": null,
+   "awayScore": null,
+   "homeWin": null,
+   "profit": null,
+   "golyHranice": null,
+   "golyKurz": null,
+   "golyZisk": null,
+   "golyTip": null,
+   "golySance": null,
+   "golyCelkem": null,
+   "golyVysel": null,
+   "url": "../zapas/2027-01-02-buffalo-tampa-bay.html",
+   "homeName": "Tampa Bay Lightning",
+   "awayName": "Buffalo Sabres",
+   "slug": "2027-01-02-buffalo-tampa-bay",
+   "hasGoals": true,
+   "cas": "v noci 1:00",
+   "kdy": "v noci na neděli 1:00",
+   "fav": "TBL",
+   "favShort": "Tampa Bay",
+   "favP": 0.509,
+   "vyplatiOd": 1.97,
+   "edge": null,
+   "cesi": [
+    {
+     "tym": "BUF",
+     "jmeno": "Kulich"
+    }
+   ],
+   "brankari": {
+    "TBL": {
+     "jmeno": "Andrei Vasilevskiy",
+     "stav": "posledni zapas",
+     "cech": null
+    },
+    "BUF": {
+     "jmeno": "Ukko-Pekka Luukkonen",
+     "stav": "posledni zapas",
+     "cech": null
+    }
+   },
+   "tipZamceny": false,
+   "kurzyCZ": null,
+   "czHome": null,
+   "czAway": null,
+   "gkAlt": {
+    "TBL": [
+     "Hildeby",
+     0.5019
+    ],
+    "BUF": [
+     "Lyon",
+     0.4936
+    ]
+   },
+   "gkNepotvrzen": [
+    "BUF",
+    "TBL"
+   ],
+   "verdikt": null,
+   "rozborZamceny": true,
+   "tipDrive": null
+  },
+  {
+   "gameId": 2026020662,
+   "gameDate": "2027-01-02",
+   "start": "2027-01-03T00:00:00Z",
+   "home": "WPG",
+   "away": "CGY",
+   "predictedAt": "2027-01-01T05:11:16+00:00",
+   "version": "shadow-v1.21",
+   "tip": null,
+   "sha": "84dc278e1adb83a1",
+   "homeShort": "Winnipeg",
+   "awayShort": "Calgary",
+   "pHome": 0.5391,
+   "marketPHome": null,
+   "decHome": null,
+   "decAway": null,
+   "homeScore": null,
+   "awayScore": null,
+   "homeWin": null,
+   "profit": null,
+   "golyHranice": null,
+   "golyKurz": null,
+   "golyZisk": null,
+   "golyTip": null,
+   "golySance": null,
+   "golyCelkem": null,
+   "golyVysel": null,
+   "url": "../zapas/2027-01-02-calgary-winnipeg.html",
+   "homeName": "Winnipeg Jets",
+   "awayName": "Calgary Flames",
+   "slug": "2027-01-02-calgary-winnipeg",
+   "hasGoals": true,
+   "cas": "v noci 1:00",
+   "kdy": "v noci na neděli 1:00",
+   "fav": "WPG",
+   "favShort": "Winnipeg",
+   "favP": 0.5391,
+   "vyplatiOd": 1.86,
+   "edge": null,
+   "cesi": [
+    {
+     "tym": "CGY",
+     "jmeno": "Klapka"
+    }
+   ],
+   "brankari": {
+    "WPG": {
+     "jmeno": "Stuart Skinner",
+     "stav": "posledni zapas",
+     "cech": null
+    },
+    "CGY": {
+     "jmeno": "Dustin Wolf",
+     "stav": "posledni zapas",
+     "cech": null
+    }
+   },
+   "tipZamceny": false,
+   "kurzyCZ": null,
+   "czHome": null,
+   "czAway": null,
+   "gkAlt": {
+    "WPG": [
+     "Daws",
+     0.5352
+    ],
+    "CGY": [
+     "Cooley",
+     0.4631
+    ]
+   },
+   "gkNepotvrzen": [
+    "CGY",
+    "WPG"
+   ],
+   "verdikt": null,
+   "rozborZamceny": true,
+   "tipDrive": null
+  },
+  {
+   "gameId": 2026020658,
+   "gameDate": "2027-01-02",
+   "start": "2027-01-03T00:00:00Z",
+   "home": "WSH",
+   "away": "OTT",
+   "predictedAt": "2027-01-01T05:11:16+00:00",
+   "version": "shadow-v1.21",
+   "tip": null,
+   "sha": "fa0c545c445b41a6",
+   "homeShort": "Washington",
+   "awayShort": "Ottawa",
+   "pHome": 0.6061,
+   "marketPHome": null,
+   "decHome": null,
+   "decAway": null,
+   "homeScore": null,
+   "awayScore": null,
+   "homeWin": null,
+   "profit": null,
+   "golyHranice": null,
+   "golyKurz": null,
+   "golyZisk": null,
+   "golyTip": null,
+   "golySance": null,
+   "golyCelkem": null,
+   "golyVysel": null,
+   "url": "../zapas/2027-01-02-ottawa-washington.html",
+   "homeName": "Washington Capitals",
+   "awayName": "Ottawa Senators",
+   "slug": "2027-01-02-ottawa-washington",
+   "hasGoals": true,
+   "cas": "v noci 1:00",
+   "kdy": "v noci na neděli 1:00",
+   "fav": "WSH",
+   "favShort": "Washington",
+   "favP": 0.6061,
+   "vyplatiOd": 1.65,
+   "edge": null,
+   "cesi": [],
+   "brankari": {
+    "WSH": {
+     "jmeno": "Charlie Lindgren",
+     "stav": "posledni zapas",
+     "cech": null
+    },
+    "OTT": {
+     "jmeno": "Linus Ullmark",
+     "stav": "posledni zapas",
+     "cech": null
+    }
+   },
+   "tipZamceny": false,
+   "kurzyCZ": null,
+   "czHome": null,
+   "czAway": null,
+   "gkAlt": {
+    "WSH": [
+     "Thompson",
+     0.6199
+    ],
+    "OTT": [
+     "Ersson",
+     0.3749
+    ]
+   },
+   "gkNepotvrzen": [
+    "OTT",
+    "WSH"
+   ],
+   "verdikt": null,
+   "rozborZamceny": true,
+   "tipDrive": null
+  },
+  {
+   "gameId": 2026020664,
+   "gameDate": "2027-01-02",
+   "start": "2027-01-03T01:00:00Z",
+   "home": "DAL",
+   "away": "CHI",
+   "predictedAt": "2027-01-01T05:11:16+00:00",
+   "version": "shadow-v1.21",
+   "tip": null,
+   "sha": "828b75619b90790d",
+   "homeShort": "Dallas",
+   "awayShort": "Chicago",
+   "pHome": 0.6332,
+   "marketPHome": null,
+   "decHome": null,
+   "decAway": null,
+   "homeScore": null,
+   "awayScore": null,
+   "homeWin": null,
+   "profit": null,
+   "golyHranice": null,
+   "golyKurz": null,
+   "golyZisk": null,
+   "golyTip": null,
+   "golySance": null,
+   "golyCelkem": null,
+   "golyVysel": null,
+   "url": "../zapas/2027-01-02-chicago-dallas.html",
+   "homeName": "Dallas Stars",
+   "awayName": "Chicago Blackhawks",
+   "slug": "2027-01-02-chicago-dallas",
+   "hasGoals": true,
+   "cas": "v noci 2:00",
+   "kdy": "v noci na neděli 2:00",
+   "fav": "DAL",
+   "favShort": "Dallas",
+   "favP": 0.6332,
+   "vyplatiOd": 1.58,
+   "edge": null,
+   "cesi": [],
+   "brankari": {
+    "DAL": {
+     "jmeno": "Jake Oettinger",
+     "stav": "posledni zapas",
+     "cech": null
+    },
+    "CHI": {
+     "jmeno": "Spencer Knight",
+     "stav": "posledni zapas",
+     "cech": null
+    }
+   },
+   "tipZamceny": false,
+   "kurzyCZ": null,
+   "czHome": null,
+   "czAway": null,
+   "gkAlt": {
+    "DAL": [
+     "DeSmith",
+     0.6305
+    ],
+    "CHI": [
+     "Commesso",
+     0.3673
+    ]
+   },
+   "gkNepotvrzen": [
+    "CHI",
+    "DAL"
+   ],
+   "verdikt": null,
+   "rozborZamceny": true,
+   "tipDrive": null
+  },
+  {
+   "gameId": 2026020665,
+   "gameDate": "2027-01-02",
+   "start": "2027-01-03T02:00:00Z",
+   "home": "LAK",
+   "away": "NJD",
+   "predictedAt": "2027-01-01T05:11:16+00:00",
+   "version": "shadow-v1.21",
+   "tip": null,
+   "sha": "a6dfa1ebc3512458",
+   "homeShort": "Los Angeles",
+   "awayShort": "New Jersey",
+   "pHome": 0.4659,
+   "marketPHome": null,
+   "decHome": null,
+   "decAway": null,
+   "homeScore": null,
+   "awayScore": null,
+   "homeWin": null,
+   "profit": null,
+   "golyHranice": null,
+   "golyKurz": null,
+   "golyZisk": null,
+   "golyTip": null,
+   "golySance": null,
+   "golyCelkem": null,
+   "golyVysel": null,
+   "url": "../zapas/2027-01-02-new-jersey-los-angeles.html",
+   "homeName": "Los Angeles Kings",
+   "awayName": "New Jersey Devils",
+   "slug": "2027-01-02-new-jersey-los-angeles",
+   "hasGoals": true,
+   "cas": "v noci 3:00",
+   "kdy": "v noci na neděli 3:00",
+   "fav": "NJD",
+   "favShort": "New Jersey",
+   "favP": 0.5341,
+   "vyplatiOd": 1.88,
+   "edge": null,
+   "cesi": [],
+   "brankari": {
+    "LAK": {
+     "jmeno": "Anton Forsberg",
+     "stav": "posledni zapas",
+     "cech": null
+    },
+    "NJD": {
+     "jmeno": "Connor Hellebuyck",
+     "stav": "posledni zapas",
+     "cech": null
+    }
+   },
+   "tipZamceny": false,
+   "kurzyCZ": null,
+   "czHome": null,
+   "czAway": null,
+   "gkAlt": {
+    "LAK": [
+     "Kuemper",
+     0.4631
+    ],
+    "NJD": [
+     "Allen",
+     0.5252
+    ]
+   },
+   "gkNepotvrzen": [
+    "LAK",
+    "NJD"
+   ],
+   "verdikt": null,
+   "rozborZamceny": true,
+   "tipDrive": null
+  },
+  {
+   "gameId": 2026020668,
+   "gameDate": "2027-01-02",
+   "start": "2027-01-03T03:00:00Z",
+   "home": "SEA",
+   "away": "NYI",
+   "predictedAt": "2027-01-01T05:11:16+00:00",
+   "version": "shadow-v1.21",
+   "tip": null,
+   "sha": "b7b92e11b121982b",
+   "homeShort": "Seattle",
+   "awayShort": "NY Islanders",
+   "pHome": 0.4648,
+   "marketPHome": null,
+   "decHome": null,
+   "decAway": null,
+   "homeScore": null,
+   "awayScore": null,
+   "homeWin": null,
+   "profit": null,
+   "golyHranice": null,
+   "golyKurz": null,
+   "golyZisk": null,
+   "golyTip": null,
+   "golySance": null,
+   "golyCelkem": null,
+   "golyVysel": null,
+   "url": "../zapas/2027-01-02-ny-islanders-seattle.html",
+   "homeName": "Seattle Kraken",
+   "awayName": "New York Islanders",
+   "slug": "2027-01-02-ny-islanders-seattle",
+   "hasGoals": true,
+   "cas": "v noci 4:00",
+   "kdy": "v noci na neděli 4:00",
+   "fav": "NYI",
+   "favShort": "NY Islanders",
+   "favP": 0.5352,
+   "vyplatiOd": 1.87,
+   "edge": null,
+   "cesi": [
+    {
+     "tym": "NYI",
+     "jmeno": "Palát"
+    }
+   ],
+   "brankari": {
+    "SEA": {
+     "jmeno": "Joey Daccord",
+     "stav": "posledni zapas",
+     "cech": null
+    },
+    "NYI": {
+     "jmeno": "Ilya Sorokin",
+     "stav": "posledni zapas",
+     "cech": null
+    }
+   },
+   "tipZamceny": false,
+   "kurzyCZ": null,
+   "czHome": null,
+   "czAway": null,
+   "gkAlt": {
+    "SEA": [
+     "Grubauer",
+     0.4648
+    ],
+    "NYI": [
+     "Varlamov",
+     0.5288
+    ]
+   },
+   "gkNepotvrzen": [
+    "NYI",
+    "SEA"
+   ],
+   "verdikt": null,
+   "rozborZamceny": true,
+   "tipDrive": null
+  },
+  {
+   "gameId": 2026020666,
+   "gameDate": "2027-01-02",
+   "start": "2027-01-03T03:00:00Z",
+   "home": "UTA",
+   "away": "VAN",
+   "predictedAt": "2027-01-01T05:11:16+00:00",
+   "version": "shadow-v1.21",
+   "tip": null,
+   "sha": "558a9dcb1fa9ce9b",
+   "homeShort": "Utah",
+   "awayShort": "Vancouver",
+   "pHome": 0.7916,
+   "marketPHome": null,
+   "decHome": null,
+   "decAway": null,
+   "homeScore": null,
+   "awayScore": null,
+   "homeWin": null,
+   "profit": null,
+   "golyHranice": null,
+   "golyKurz": null,
+   "golyZisk": null,
+   "golyTip": null,
+   "golySance": null,
+   "golyCelkem": null,
+   "golyVysel": null,
+   "url": "../zapas/2027-01-02-vancouver-utah.html",
+   "homeName": "Utah Mammoth",
+   "awayName": "Vancouver Canucks",
+   "slug": "2027-01-02-vancouver-utah",
+   "hasGoals": true,
+   "cas": "v noci 4:00",
+   "kdy": "v noci na neděli 4:00",
+   "fav": "UTA",
+   "favShort": "Utah",
+   "favP": 0.7916,
+   "vyplatiOd": 1.27,
+   "edge": null,
+   "cesi": [
+    {
+     "tym": "VAN",
+     "jmeno": "Hronek"
+    },
+    {
+     "tym": "UTA",
+     "jmeno": "Vejmelka",
+     "brankar": true
+    }
+   ],
+   "brankari": {
+    "UTA": {
+     "jmeno": "Karel Vejmelka",
+     "stav": "posledni zapas",
+     "cech": "Vejmelka"
+    },
+    "VAN": {
+     "jmeno": "Leevi Meriläinen",
+     "stav": "posledni zapas",
+     "cech": null
+    }
+   },
+   "tipZamceny": false,
+   "kurzyCZ": null,
+   "czHome": null,
+   "czAway": null,
+   "gkAlt": {
+    "UTA": [
+     "Cossa",
+     0.7809
+    ],
+    "VAN": [
+     "Demko",
+     0.2207
+    ]
+   },
+   "gkNepotvrzen": [
+    "UTA",
+    "VAN"
+   ],
+   "verdikt": null,
+   "rozborZamceny": true,
+   "tipDrive": null
+  },
+  {
+   "gameId": 2026020667,
+   "gameDate": "2027-01-02",
+   "start": "2027-01-03T03:00:00Z",
+   "home": "VGK",
+   "away": "COL",
+   "predictedAt": "2027-01-01T05:11:16+00:00",
+   "version": "shadow-v1.21",
+   "tip": null,
+   "sha": "7865476af4de0f11",
+   "homeShort": "Vegas",
+   "awayShort": "Colorado",
+   "pHome": 0.3517,
+   "marketPHome": null,
+   "decHome": null,
+   "decAway": null,
+   "homeScore": null,
+   "awayScore": null,
+   "homeWin": null,
+   "profit": null,
+   "golyHranice": null,
+   "golyKurz": null,
+   "golyZisk": null,
+   "golyTip": null,
+   "golySance": null,
+   "golyCelkem": null,
+   "golyVysel": null,
+   "url": "../zapas/2027-01-02-colorado-vegas.html",
+   "homeName": "Vegas Golden Knights",
+   "awayName": "Colorado Avalanche",
+   "slug": "2027-01-02-colorado-vegas",
+   "hasGoals": true,
+   "cas": "v noci 4:00",
+   "kdy": "v noci na neděli 4:00",
+   "fav": "COL",
+   "favShort": "Colorado",
+   "favP": 0.6483,
+   "vyplatiOd": 1.55,
+   "edge": null,
+   "cesi": [
+    {
+     "tym": "COL",
+     "jmeno": "Nečas"
+    },
+    {
+     "tym": "VGK",
+     "jmeno": "Hertl"
+    }
+   ],
+   "brankari": {
+    "VGK": {
+     "jmeno": "Carter Hart",
+     "stav": "posledni zapas",
+     "cech": null
+    },
+    "COL": {
+     "jmeno": "Scott Wedgewood",
+     "stav": "posledni zapas",
+     "cech": null
+    }
+   },
+   "tipZamceny": false,
+   "kurzyCZ": null,
+   "czHome": null,
+   "czAway": null,
+   "gkAlt": {
+    "VGK": [
+     "Hill",
+     0.3532
+    ],
+    "COL": [
+     "Blackwood",
+     0.6493
+    ]
+   },
+   "gkNepotvrzen": [
+    "COL",
+    "VGK"
+   ],
+   "verdikt": null,
+   "rozborZamceny": true,
    "tipDrive": null
   }
  ],
