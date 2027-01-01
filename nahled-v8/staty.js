@@ -62,11 +62,11 @@
     box.textContent = '';
     hlavni(tymy, d);   // nove-stranky-v1.0: odpověď stránky v hlavní kartě nahoře (jako ostatní stránky), ne věta v tabulce
     // nove-stranky-v1.3 (kritik 2. kolo: jeden typ přepínače na webu): segmentový přepínač jako Body/Góly/Brankáři, na mobilu ve dvou řadách, nic useknutého
-    var KR = { xgp: 'Šance', xgf: 'Útok', xga: 'Obrana' };
-    var seg = el('div', 'seg ns-seg st-seg'); seg.setAttribute('role', 'group'); seg.setAttribute('aria-label', 'Seřadit podle');
+    var KR = {};
+    var seg = el('div', 'seg ns-seg ns-posun st-seg'); seg.setAttribute('role', 'group'); seg.setAttribute('aria-label', 'Seřadit podle');   // nove-stranky-v1.4: jeden posuvný řádek
     ['xgp', 'xgf', 'xga', 'l10', 'hdf', 'fin', 'gk'].map(function (k) { return COL.filter(function (c) { return c.k === k; })[0]; }).forEach(function (c) {   // 1. řada 4 hlavní, 2. řada 3
       var b = el('button', '', KR[c.k] || c.n.replace(' ↓', '')); b.type = 'button'; b.dataset.k = c.k; b.title = c.n.replace(' ↓', '');
-      b.addEventListener('click', function () { st.k = c.k; st.smer = c.up ? -1 : 1; kresli(); });
+      b.addEventListener('click', function () { st.k = c.k; st.smer = c.up ? -1 : 1; kresli(); try { b.scrollIntoView({ block: 'nearest', inline: 'nearest' }); } catch (e) { } });
       seg.appendChild(b);
     });
     box.appendChild(seg);

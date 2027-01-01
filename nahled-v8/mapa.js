@@ -71,7 +71,7 @@
         tt.appendChild(el('span', 'rb-h', Math.abs(rozdil) < 0.4 ? 'Šance byly vyrovnané' : 'Víc šancí měl ' + (rozdil > 0 ? H : A)));
         su.appendChild(tt); su.appendChild(el('span', 'rb-c num mp-hc', ds(m.xg.a || 0, 1) + '\u00a0:\u00a0' + ds(m.xg.h || 0, 1)));   /* kritik: menším šedým, ať se neplete se skóre */ su.appendChild(el('span', 'rb-plus'));
         su.querySelector('.rb-plus').setAttribute('aria-hidden', 'true');
-        dt.appendChild(su); dt.appendChild(telo(m, A, H)); k.appendChild(dt);
+        dt.appendChild(su); dt.appendChild(telo(m, A, H)); dt.open = true; k.appendChild(dt);   // nove-stranky-v1.4 (kritik 3. kolo): předplatitel vidí mapu rovnou (nikdy méně než nepřihlášený s náhledem)
         dt.addEventListener('toggle', function () { try { dispatchEvent(new Event('banger:panel')); } catch (e) { } });
       });
     });

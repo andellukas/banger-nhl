@@ -17,7 +17,7 @@
 <script>
 (function () {
   var HASHE = ["#vitez", "#goly"];
-  var b = [].slice.call(document.querySelectorAll('.seg button'));
+  var b = [].slice.call(document.querySelectorAll('.seg button[aria-controls]'));
   function ukaz(i) { b.forEach(function (x, j) { x.setAttribute('aria-selected', i === j); document.getElementById(x.getAttribute('aria-controls')).hidden = i !== j; }); try { window.dispatchEvent(new Event('banger:panel')); } catch (e) {}
     try { history.replaceState(null, '', HASHE[i]); } catch (e) {} }
   b.forEach(function (x, i) { x.addEventListener('click', function () { ukaz(i); }); });

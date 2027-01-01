@@ -3236,10 +3236,6 @@ html.v9 body main.ns .po-hr::before,html.v9 body main.ns .po-hr::after{backgroun
 html.v9 body main.ns .po-zam .po-p{color:var(--m)!important;font-weight:400!important}
 html:not(.po-odemceno) body main.ns .po-leg-z{display:none}
 /* Statistiky týmů: segment místo výběru (2 řady, nic useknutého), zámek ve sloupci, písmo ≥ 13 px */
-html.v9 body main.ns .seg.ns-seg{display:grid!important;grid-template-columns:repeat(12,minmax(0,1fr));gap:2px;margin:8px 16px!important;padding:2px;border-radius:10px;background:rgba(255,255,255,.06)!important}
-html.v9 body main.ns .seg.ns-seg button{grid-column:span 3;min-height:44px;padding:0 4px;font-size:13px!important;white-space:nowrap;border-radius:8px!important}
-html.v9 body main.ns .seg.ns-seg button:nth-child(n+5){grid-column:span 4}
-html.v9 body main.ns .seg.ns-seg button[aria-pressed=true]{background:var(--k2);color:var(--t)}
 html.v9 body main.ns .st-tab th,html.v9 body main.ns .st-tab td,html.v9 body main.ns .st-tab th button,html.v9 body main.ns .st-tab th span{font-size:13px!important}
 html.v9 body main.ns td.st-zc{text-align:right!important;padding-right:16px!important}
 /* Tabulka: forma ve vlastním sloupci, tečky 10 px na střed řádku */
@@ -3269,3 +3265,48 @@ html.v9 body main.ns .bd-dv b{white-space:nowrap}
 .gd-c-v.ok{color:var(--tip)}
 .gd-cisla+.gd-p{margin-top:8px}
 /* ===== konec goly-dop-v2.0 ===== */
+/* ===== nove-stranky-v1.4 (kritik 3. kolo, 1. 1. 2027) ===== */
+/* B: jeden přepínač – segment stejného vzhledu všude; víc voleb = jeden posuvný řádek (jako záložky FotMob), useknutá poslední volba ukazuje, že jde posouvat */
+html.v9 body main.ns .seg.ns-seg button[aria-pressed=true]{background:var(--k2)!important;color:var(--t)!important}
+html.v9 body main.ns .seg.hr-seg{grid-template-columns:1fr 1fr!important;margin-top:8px!important}
+html.v9 body main.ns .seg.ns-posun{display:flex!important;gap:2px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scroll-padding:0 4px;margin:0 16px 8px!important}
+html.v9 body main.ns .seg.ns-posun::-webkit-scrollbar{display:none}
+html.v9 body main.ns .seg.ns-posun button{flex:0 0 auto!important;white-space:nowrap;padding:0 16px!important;min-height:44px;scroll-snap-align:start}
+html.v9 body main.ns .sd-seg{margin-top:16px!important}
+/* A: jeden zámek v hlavičce sloupce, buňky prázdné */
+html.v9 body main.ns .sd-th{display:flex;justify-content:space-between;align-items:center;padding:12px 16px 4px;font-size:13px;line-height:18px;color:var(--m)}
+html.v9 body main.ns .sd-th span{display:inline-flex;align-items:center;gap:4px}
+html.v9 body main.ns .po-sl{display:inline-flex;align-items:center;gap:4px}
+html.po-odemceno body main.ns .po-zh{display:none}
+html.v9 body main.ns .st-h .zamek{vertical-align:-2px;margin-left:4px}
+/* C: živý stav (ns-zive.js) – hraje se jako všude na webu, odehrané řádky šedě */
+html.v9 body main.ns .nz-t.nz-hraje,html.v9 body main.ns .tab-c.nz-hraje small{color:var(--ice)!important;font-weight:600}
+html.v9 body main.ns .nz-odeh .sd-j b,html.v9 body main.ns .nz-odeh .sd-p b,html.v9 body main.ns .nz-odeh .vr-t > span,html.v9 body main.ns .nz-odeh .tl-t > span,html.v9 body main.ns .nz-odeh .tl-v b{color:var(--m)!important}
+/* D: nadpisy sekcí na nových stránkách bez ikon */
+html.v9 body main.ns section.sek > .sek-h h2::before,html.v9 body main.ns section.sek.s-cas > .sek-h h2::before{display:none!important}
+html.v9 body main.ns section.sek.s-cas > .sek-h h2{display:block!important}
+/* D: stránka zápasu pod první obrazovkou (Góly, Mapa střel, Brankáři, Češi, Rozbor, Kde vsadit, Co dál) bez ikon – výška nadpisu zůstává (první obrazovka beze změny), Debata beze změny */
+html.v9 body main:has(.tb) section.sek:not(#debata) > .sek-h h2::before{display:none!important}
+html.v9 body main:has(.tb) section.sek:not(#debata) > .sek-h h2{padding-right:36px}   /* šířka nadpisu jako s ikonou (26 + 10 px) – pred_po 0 rozdílů na první obrazovce zápasu */
+/* E: Statistiky týmů – jména 16 px, řádek jako Tabulka NHL */
+html.v9 body main.ns .st-tab .st-m{font-size:16px!important}
+html.v9 body main.ns .st-tab tbody th.st-t{height:59px;box-sizing:border-box}
+/* F: Góly na zápase a Když chytá dvojka – zaoblená standardní karta */
+html.v9 body main #golyS > .karta,html.v9 body main.ns #bdBox > .karta{border-radius:16px!important;overflow:hidden}
+/* F: Brankáři – šipka uprostřed bloku, pořadí vpravo, jména dvojek vždy na druhém řádku */
+html.v9 body main.ns .karta>a.bz>.bz-h>.chev{top:50%!important;margin:0!important;transform:translateY(-50%) rotate(45deg)!important}
+html.v9 body main.ns .karta>a.bz .bg > .bd-rk{margin-left:0!important;font-size:13px!important;font-weight:400!important;color:var(--m)!important;white-space:nowrap;justify-self:end;text-align:right}
+html.v9 body main.ns .karta>a.bz .bd-dvj{display:block}
+/* G: patička stránky zápasu – šipky šedé jako na ostatních stránkách */
+html.v9 body:has(main .tb) footer.pata nav a::after{border-color:var(--m)!important}
+/* K: Mapy střel – karta Propojit Telegram pryč (Telegram je v Účtu a v menu) */
+html.v9 body main.ns:has(.ms-hk) nav.v10-tgk{display:none!important}
+/* ===== konec nove-stranky-v1.4 ===== */
+/* nove-stranky-v1.4: 404 bez „‹ Tipy“ – nadpis ve stejné výšce jako na ostatních stránkách */
+html.v9 body main.ns > .tit:first-child{padding-top:48px}
+/* nove-stranky-v1.4: hlavička tabulky mapy střel – dlouhý název (NY Islanders) nepřetéká přes okraj karty */
+html.v9 body main .mp-tr.mp-th{grid-template-columns:minmax(0,1fr) 0 minmax(0,1fr)}
+/* nove-stranky-v1.4 (E): Hráči – řádky pod „Zobrazit další“ a ve filtru Češi přes celou kartu (dělicí čáry celé jako v prvních 10) */
+html.v9 body main.ns .sek > .karta:has(> .tl-r) > .hr-dalsi.hr-dalsi:not(a){padding-left:0!important;padding-right:0!important}
+/* nove-stranky-v1.4: vedlejší tlačítko výzvy (Rozbor, Když chytá dvojka) písmem 16 px jako ostatní tlačítka v9 */
+html.v9 body main .rb-cta .btn-s{font-size:16px!important}

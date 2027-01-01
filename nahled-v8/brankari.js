@@ -22,11 +22,14 @@
     z.gk.forEach(function (g, i) {
       var b = bg[i]; if (!b || !g.j) return;
       var bj = b.querySelector('.bj');
-      if (bj && g.rk) { var r = el('small', 'bd-rk num', '\u00a0·\u00a0' + g.rk + '.'); r.title = 'Naše pořadí ze ' + g.N + ' brankářů (sezóna)'; bj.appendChild(r); }   // nove-stranky-v1.1 (kritik): „C. Lindgren · 48.“, stav vpravo
+      // nove-stranky-v1.4 (kritik 3. kolo): pořadí „48. z 140“ vpravo místo „odhad“ / „potvrzený“ (potvrzení je v hlavičce zápasu)
+      var st = b.lastElementChild;
+      if (g.rk && st && st !== bj && !st.classList.contains('bj')) { st.className = 'bd-rk num'; st.textContent = g.rk + '. z ' + g.N; st.title = 'Naše pořadí ze ' + g.N + ' brankářů (sezóna)'; }
     });
     // čas potvrzení do hlavičky zápasu (v řádku brankáře by se nevešlo jméno): „· potvrzeno 17:30“
     var cas = z.gk.filter(function (g) { return g.pot && g.cas; }).map(function (g) { return g.cas; }).sort().pop();
-    var hl = a.querySelector('.bz-h > span'); if (hl && cas) hl.appendChild(el('span', 'bd-cas', ' · potvrzeno ' + cas));
+    var vsePot = z.gk.length && z.gk.every(function (g) { return g.pot; });
+    var hl = a.querySelector('.bz-h > span'); if (hl && (cas || vsePot)) hl.appendChild(el('span', 'bd-cas', ' · potvrzeno' + (cas ? ' ' + cas : '')));
     var dv = z.gk.filter(function (g) { return g.alt; });
     if (!dv.length) return;
     var box = el('span', 'bd-in'), stejne = [];
@@ -36,7 +39,7 @@
       p.appendChild(el('span', '', ': šance ' + g.t + ' ')); p.appendChild(el('b', 'num', pc(g.alt.pa))); p.appendChild(el('span', '', ' (teď ' + pc(g.alt.pt) + ')'));
       box.appendChild(p);
     });
-    if (stejne.length) { var q = el('span', 'bd-dv'); q.appendChild(el('span', '', (stejne.length > 1 ? 'Dvojky šanci nemění: ' : 'Dvojka šanci nemění: '))); q.appendChild(el('b', '', stejne.join(', '))); box.appendChild(q); }
+    if (stejne.length) { var q = el('span', 'bd-dv'); q.appendChild(el('span', '', (stejne.length > 1 ? 'Dvojky šanci nemění:' : 'Dvojka šanci nemění:'))); q.appendChild(el('b', 'bd-dvj', stejne.join(', '))); box.appendChild(q); }   // nove-stranky-v1.4: jména vždy na druhém řádku (CSS .bd-dvj display:block)
     var meni = dv.some(function (g) { return Math.abs(g.alt.pa - g.alt.pt) >= 0.02; });
     if (meni && z.gkVeta) box.appendChild(el('span', 'bd-v', z.gkVeta));
     a.appendChild(box);
