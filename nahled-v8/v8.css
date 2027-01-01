@@ -3448,3 +3448,13 @@ html body main .uc-f .uc-zapom:not([hidden]){display:block!important}   /* i př
 html.v9 body main .st-z-r .st-z-m{white-space:nowrap;overflow:visible}
 html.v9 body main .st-z-r .st-z-m .st-z-pozn{white-space:nowrap}
 /* ===== konec nove-stranky-v1.8 ===== */
+/* ===== nove-stranky-v1.9 (kritik 8. kolo) ===== */
+/* Hráči – Dnes hrají: klikací řádek se šipkou */
+html.v9 body main.ns a.hr-dn .tl-v.hr-ch{display:flex!important;align-items:center;justify-content:flex-end;gap:8px}
+html.v9 body main.ns a.hr-dn .tl-v.hr-ch > .chev{flex:none;position:static;margin:0;transform:rotate(45deg)}
+/* Češi: brankář bez startu – šedá pomlčka */
+html.v9 body main.ns .vr-v .vr-nic{color:var(--m)!important;font-weight:500}
+/* zámek u Pokročilých statistik stejný jako u Rozboru */
+html.v9 body main #rozbor .sek-h .rb-zh .zamek,html.v9 body main .st-z .sek-h .st-zh .zamek{flex:none;width:14px!important;height:16px!important;color:var(--m)}
+html.v9 body main .bd-dv .bd-nw{white-space:nowrap}
+/* ===== konec nove-stranky-v1.9 ===== */

@@ -115,7 +115,7 @@
     var ta = tymy.filter(function (t) { return t.t === A; })[0], th = tymy.filter(function (t) { return t.t === H; })[0];
     if (!ta || !th) { box.hidden = true; return; }
     var k = box.querySelector('.karta'); k.textContent = ''; var hs = box.querySelector('.sek-h span'); 
-    var hl = el('div', 'st-z-h'); hl.appendChild(odz(A)); hl.appendChild(el('span', '', 'pořadí v NHL · zelená = lepší')); hl.appendChild(odz(H)); k.appendChild(hl);
+    var hl = el('div', 'st-z-h'); hl.appendChild(odz(A)); hl.appendChild(el('span', '', 'celá sezóna · zelená = lepší')); hl.appendChild(odz(H)); k.appendChild(hl);
     COL.forEach(function (c) {
       var va = ta[c.k], vh = th[c.k], la = c.up ? va > vh : va < vh, lh = c.up ? vh > va : vh < va;
       var r = el('div', 'st-z-r');   // 5 sloupců: hodnota | pořadí | ukazatel | pořadí | hodnota

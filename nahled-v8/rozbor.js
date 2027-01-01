@@ -94,7 +94,7 @@
     var k = box.querySelector('.rb-k'); vycisti(k);
     z.karty.forEach(function (c) {
       var d = el('details', 'rb-d' + (c.k === 'goly' && /^Čekáme/.test(c.h || '') ? ' rb-opak' : '')); d.dataset.k = c.k;   // premium-v1.4: otevřené Góly neopakují „Čekáme 6,2 gólu“ nad velkým číslem
-      var s = el('summary'); var tt = el('span', 'rb-t'); tt.appendChild(el('small', '', c.n)); tt.appendChild(el('span', 'rb-h', String(c.h || '').replace(/\.$/, ''))); s.appendChild(tt);
+      var s = el('summary'); var tt = el('span', 'rb-t'); tt.appendChild(el('small', '', c.k === 'sance' ? 'Šance v tomto zápase' : c.n));   /* nove-stranky-v1.9: i starší sady */ tt.appendChild(el('span', 'rb-h', String(c.h || '').replace(/\.$/, ''))); s.appendChild(tt);
       var kc = c.kc || (typeof c.c === 'string' ? c.c : null);
       if (kc && c.k === 'brankari' && c.N && /^(pořadí )?\d+\.( a \d+\.)?$/.test(kc)) kc = kc.replace(/^pořadí /, '') + (/^(1\d\d|[47]\d*)$/.test(String(c.N)) ? '\u00a0ze\u00a0' : '\u00a0z\u00a0') + c.N;   // nove-stranky-v1.5 (kritik 4. kolo): „4. a 63. ze 140“ (i starší sady)
       if (kc && c.k === 'unava') kc = String(kc).replace(/^(?:volno |dny volna )?(\d+)[\s\u00a0]*:[\s\u00a0]*(\d+)$/, function (m, x, y) { var n = +y; return x + '\u00a0a\u00a0' + y + '\u00a0' + (n === 1 ? 'den' : n >= 2 && n <= 4 ? 'dny' : 'dní') + '\u00a0volna'; });   // nove-stranky-v1.7 (kritik 6. kolo): „1 a 2 dny volna“ (i starší sady)

@@ -39,8 +39,9 @@
     var box = el('span', 'bd-in'), stejne = [];
     dv.forEach(function (g) {
       if (pc(g.alt.pa) === pc(g.alt.pt)) { stejne.push(kratke(g.alt.j)); return; }
-      var p = el('span', 'bd-dv'); p.appendChild(el('span', '', 'Dvojka ')); p.appendChild(el('b', '', kratke(g.alt.j)));
-      p.appendChild(el('span', '', ': šance ' + g.t + ' ')); p.appendChild(el('b', 'num', pc(g.alt.pa))); p.appendChild(el('span', '', ' (teď ' + pc(g.alt.pt) + ')'));
+      var p = el('span', 'bd-dv'); p.appendChild(el('span', '', 'Když chytá ')); p.appendChild(el('b', '', kratke(g.alt.j)));   // nove-stranky-v1.9 (kritik 8. kolo): srozumitelně
+      p.appendChild(el('span', '', ': ')); var nw = el('span', 'bd-nw');   // konec věty vcelku – žádné osamělé „58 %“ na dalším řádku
+      nw.appendChild(el('span', '', 'šance ' + g.t + ' ')); nw.appendChild(el('b', 'num', pc(g.alt.pa))); nw.appendChild(el('span', '', ' místo ' + pc(g.alt.pt))); p.appendChild(nw);
       box.appendChild(p);
     });
     if (stejne.length) { var q = el('span', 'bd-dv'); q.appendChild(el('span', '', (stejne.length > 1 ? 'Dvojky šanci nemění:' : 'Dvojka šanci nemění:'))); q.appendChild(el('b', 'bd-dvj', stejne.join(', '))); box.appendChild(q); }   // nove-stranky-v1.4: jména vždy na druhém řádku (CSS .bd-dvj display:block)

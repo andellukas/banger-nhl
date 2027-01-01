@@ -83,6 +83,9 @@
     var zive = r.stav === 'hraje';
     c.innerHTML = '<b class="num skore zv">' + r.a + '<i>:</i>' + r.h + '</b><small class="' + (zive ? 'zive' : '') + '">' + (zive ? r.popis : konecTxt(r.konecTyp)) + '</small>';
     el.classList.toggle('hraje-zive', zive);
+    // nove-stranky-v1.9 (kritik 8. kolo): po začátku jsou šance v kartě ty předzápasové – jen text popisku, rozložení se nehne
+    var ks = el.closest('.tabule') && el.closest('.tabule').querySelector('.sance .s2-n > span');
+    if (ks && ks.textContent === 'Šance na výhru') ks.textContent = 'Šance před zápasem';
   }
   function hlavicka(b, r) {   // b.vsad v hlavičce tipu – text se zkrátí, když by se hlavička zalomila nebo přetekla
     if (r.stav === 'pred') return;
