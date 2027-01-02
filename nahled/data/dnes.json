@@ -1,6 +1,6 @@
 {
  "model": "CORE 4.3 SE v2.5",
- "vytvoreno": "2027-01-01T23:49:28Z",
+ "vytvoreno": "2027-01-02T00:06:58Z",
  "den": "2027-01-01",
  "tipDne": 2026020654,
  "tipyZamcene": false,
@@ -16,7 +16,7 @@
  },
  "bezTipuDen": null,
  "favorite": [],
- "aktualizace": "2027-01-01T23:48:50Z",
+ "aktualizace": "2027-01-02T00:04:05Z",
  "zapasy": [
   {
    "gameId": 2026020650,
@@ -376,13 +376,13 @@
    "start": "2027-01-02T18:00:00Z",
    "home": "FLA",
    "away": "MTL",
-   "predictedAt": "2027-01-01T23:48:50+00:00",
+   "predictedAt": "2027-01-02T00:04:05+00:00",
    "version": "shadow-v1.21",
    "tip": null,
-   "sha": "e4c70beb8c98b50e",
+   "sha": "d19d56c3cd3038b4",
    "homeShort": "Florida",
    "awayShort": "Montréal",
-   "pHome": 0.6372,
+   "pHome": 0.5616,
    "marketPHome": 0.5514,
    "decHome": 1.7,
    "decAway": 2.05,
@@ -406,13 +406,13 @@
    "kdy": "dnes 19:00",
    "fav": "FLA",
    "favShort": "Florida",
-   "favP": 0.6372,
-   "vyplatiOd": 1.57,
+   "favP": 0.5616,
+   "vyplatiOd": 1.79,
    "edge": null,
    "cesi": [],
    "brankari": {
     "FLA": {
-     "jmeno": "Jacob Markstrom",
+     "jmeno": "Akira Schmid",
      "stav": "posledni zapas",
      "cech": null
     },
@@ -422,7 +422,7 @@
      "cech": null
     }
    },
-   "tipZamceny": true,
+   "tipZamceny": false,
    "kurzyCZ": {
     "betano.cz": {
      "kdy": "2027-01-01T1816Z",
@@ -451,12 +451,12 @@
    },
    "gkAlt": {
     "FLA": [
-     "Schmid",
-     0.6359
+     "Markstrom",
+     0.5631
     ],
     "MTL": [
      "Dobes",
-     0.358
+     0.4333
     ]
    },
    "gkNepotvrzen": [
@@ -473,10 +473,10 @@
    "start": "2027-01-02T20:30:00Z",
    "home": "DET",
    "away": "EDM",
-   "predictedAt": "2027-01-01T23:48:50+00:00",
+   "predictedAt": "2027-01-02T00:04:05+00:00",
    "version": "shadow-v1.21",
    "tip": null,
-   "sha": "f18aac0740eb328e",
+   "sha": "8bed46270e2686b5",
    "homeShort": "Detroit",
    "awayShort": "Edmonton",
    "pHome": 0.4043,
@@ -570,13 +570,13 @@
    "start": "2027-01-03T00:00:00Z",
    "home": "CAR",
    "away": "NSH",
-   "predictedAt": "2027-01-01T23:48:50+00:00",
+   "predictedAt": "2027-01-02T00:04:05+00:00",
    "version": "shadow-v1.21",
    "tip": null,
-   "sha": "1104a70ed09071aa",
+   "sha": "ebd87309b47681d3",
    "homeShort": "Carolina",
    "awayShort": "Nashville",
-   "pHome": 0.7526,
+   "pHome": 0.8041,
    "marketPHome": 0.7572,
    "decHome": 1.35,
    "decAway": 2.95,
@@ -600,8 +600,8 @@
    "kdy": "v noci na neděli 1:00",
    "fav": "CAR",
    "favShort": "Carolina",
-   "favP": 0.7526,
-   "vyplatiOd": 1.33,
+   "favP": 0.8041,
+   "vyplatiOd": 1.25,
    "edge": null,
    "cesi": [],
    "brankari": {
@@ -611,7 +611,7 @@
      "cech": null
     },
     "NSH": {
-     "jmeno": "Juuse Saros",
+     "jmeno": "Justus Annunen",
      "stav": "posledni zapas",
      "cech": null
     }
@@ -646,11 +646,11 @@
    "gkAlt": {
     "CAR": [
      "Bussi",
-     0.75
+     0.8019
     ],
     "NSH": [
-     "Annunen",
-     0.248
+     "Saros",
+     0.195
     ]
    },
    "gkNepotvrzen": [
@@ -667,14 +667,14 @@
    "start": "2027-01-03T00:00:00Z",
    "home": "CBJ",
    "away": "BOS",
-   "predictedAt": "2027-01-01T23:48:50+00:00",
+   "predictedAt": "2027-01-02T00:04:05+00:00",
    "version": "shadow-v1.21",
    "tip": null,
-   "sha": "1284f397917a2356",
+   "sha": "c7f25d14be79823c",
    "homeShort": "Columbus",
    "awayShort": "Boston",
-   "pHome": 0.4968,
-   "marketPHome": 0.5635,
+   "pHome": 0.5753,
+   "marketPHome": 0.5721,
    "decHome": 1.65,
    "decAway": 2.12,
    "homeScore": null,
@@ -695,10 +695,10 @@
    "hasGoals": true,
    "cas": "v noci 1:00",
    "kdy": "v noci na neděli 1:00",
-   "fav": "BOS",
-   "favShort": "Boston",
-   "favP": 0.5032,
-   "vyplatiOd": 1.99,
+   "fav": "CBJ",
+   "favShort": "Columbus",
+   "favP": 0.5753,
+   "vyplatiOd": 1.74,
    "edge": null,
    "cesi": [
     {
@@ -717,12 +717,12 @@
      "cech": null
     },
     "BOS": {
-     "jmeno": "Michael DiPietro",
+     "jmeno": "Jeremy Swayman",
      "stav": "posledni zapas",
      "cech": null
     }
    },
-   "tipZamceny": true,
+   "tipZamceny": false,
    "kurzyCZ": {
     "betano.cz": {
      "kdy": "2027-01-01T1816Z",
@@ -752,11 +752,11 @@
    "gkAlt": {
     "CBJ": [
      "Greaves",
-     0.508
+     0.5862
     ],
     "BOS": [
-     "Swayman",
-     0.5046
+     "DiPietro",
+     0.4235
     ]
    },
    "gkNepotvrzen": [
@@ -773,10 +773,10 @@
    "start": "2027-01-03T00:00:00Z",
    "home": "MIN",
    "away": "STL",
-   "predictedAt": "2027-01-01T23:48:50+00:00",
+   "predictedAt": "2027-01-02T00:04:05+00:00",
    "version": "shadow-v1.21",
    "tip": null,
-   "sha": "b929e3a684f91b79",
+   "sha": "c4fc9124eb963c77",
    "homeShort": "Minnesota",
    "awayShort": "St. Louis",
    "pHome": 0.6571,
@@ -870,14 +870,14 @@
    "start": "2027-01-03T00:00:00Z",
    "home": "SJS",
    "away": "TOR",
-   "predictedAt": "2027-01-01T23:48:50+00:00",
+   "predictedAt": "2027-01-02T00:04:05+00:00",
    "version": "shadow-v1.21",
    "tip": null,
-   "sha": "2d71241e7345bebe",
+   "sha": "af39bf102793c827",
    "homeShort": "San Jose",
    "awayShort": "Toronto",
-   "pHome": 0.5135,
-   "marketPHome": 0.4365,
+   "pHome": 0.4359,
+   "marketPHome": 0.4279,
    "decHome": 2.02,
    "decAway": 1.7,
    "homeScore": null,
@@ -898,20 +898,25 @@
    "hasGoals": true,
    "cas": "v noci 1:00",
    "kdy": "v noci na neděli 1:00",
-   "fav": "SJS",
-   "favShort": "San Jose",
-   "favP": 0.5135,
-   "vyplatiOd": 1.95,
+   "fav": "TOR",
+   "favShort": "Toronto",
+   "favP": 0.5641,
+   "vyplatiOd": 1.78,
    "edge": null,
    "cesi": [],
    "brankari": {
+    "SJS": {
+     "jmeno": "Alex Nedeljkovic",
+     "stav": "posledni zapas",
+     "cech": null
+    },
     "TOR": {
      "jmeno": "Sergei Bobrovsky",
      "stav": "posledni zapas",
      "cech": null
     }
    },
-   "tipZamceny": true,
+   "tipZamceny": false,
    "kurzyCZ": {
     "betano.cz": {
      "kdy": "2027-01-01T1816Z",
@@ -940,12 +945,12 @@
    },
    "gkAlt": {
     "SJS": [
-     "Nedeljkovic",
-     0.5152
+     "Askarov",
+     0.4303
     ],
     "TOR": [
      "Stolarz",
-     0.4992
+     0.5765
     ]
    },
    "gkNepotvrzen": [
@@ -962,10 +967,10 @@
    "start": "2027-01-03T00:00:00Z",
    "home": "TBL",
    "away": "BUF",
-   "predictedAt": "2027-01-01T23:48:50+00:00",
+   "predictedAt": "2027-01-02T00:04:05+00:00",
    "version": "shadow-v1.21",
    "tip": null,
-   "sha": "9d42d61bee9015b0",
+   "sha": "32940f68358365b5",
    "homeShort": "Tampa Bay",
    "awayShort": "Buffalo",
    "pHome": 0.491,
@@ -1064,10 +1069,10 @@
    "start": "2027-01-03T00:00:00Z",
    "home": "WPG",
    "away": "CGY",
-   "predictedAt": "2027-01-01T23:48:50+00:00",
+   "predictedAt": "2027-01-02T00:04:05+00:00",
    "version": "shadow-v1.21",
    "tip": null,
-   "sha": "20259a657b9b2e58",
+   "sha": "cfc87418d809d39c",
    "homeShort": "Winnipeg",
    "awayShort": "Calgary",
    "pHome": 0.5391,
@@ -1166,10 +1171,10 @@
    "start": "2027-01-03T00:00:00Z",
    "home": "WSH",
    "away": "OTT",
-   "predictedAt": "2027-01-01T23:48:50+00:00",
+   "predictedAt": "2027-01-02T00:04:05+00:00",
    "version": "shadow-v1.21",
    "tip": null,
-   "sha": "f6751539cab58cad",
+   "sha": "2043f1f51bf0ed22",
    "homeShort": "Washington",
    "awayShort": "Ottawa",
    "pHome": 0.6061,
@@ -1263,13 +1268,13 @@
    "start": "2027-01-03T01:00:00Z",
    "home": "DAL",
    "away": "CHI",
-   "predictedAt": "2027-01-01T23:48:50+00:00",
+   "predictedAt": "2027-01-02T00:04:05+00:00",
    "version": "shadow-v1.21",
    "tip": null,
-   "sha": "77b1e2a923651ec9",
+   "sha": "f9b6c7087c3620cc",
    "homeShort": "Dallas",
    "awayShort": "Chicago",
-   "pHome": 0.6315,
+   "pHome": 0.6907,
    "marketPHome": 0.7258,
    "decHome": 1.27,
    "decAway": 3.4,
@@ -1293,8 +1298,8 @@
    "kdy": "v noci na neděli 2:00",
    "fav": "DAL",
    "favShort": "Dallas",
-   "favP": 0.6315,
-   "vyplatiOd": 1.59,
+   "favP": 0.6907,
+   "vyplatiOd": 1.45,
    "edge": null,
    "cesi": [],
    "brankari": {
@@ -1304,7 +1309,7 @@
      "cech": null
     },
     "CHI": {
-     "jmeno": "Spencer Knight",
+     "jmeno": "Drew Commesso",
      "stav": "posledni zapas",
      "cech": null
     }
@@ -1339,11 +1344,11 @@
    "gkAlt": {
     "DAL": [
      "Oettinger",
-     0.635
+     0.6939
     ],
     "CHI": [
-     "Commesso",
-     0.369
+     "Knight",
+     0.3083
     ]
    },
    "gkNepotvrzen": [
@@ -1360,13 +1365,13 @@
    "start": "2027-01-03T02:00:00Z",
    "home": "LAK",
    "away": "NJD",
-   "predictedAt": "2027-01-01T23:48:50+00:00",
+   "predictedAt": "2027-01-02T00:04:05+00:00",
    "version": "shadow-v1.21",
    "tip": null,
-   "sha": "c676f8d1fbff05ca",
+   "sha": "27d0dcb30f1929fd",
    "homeShort": "Los Angeles",
    "awayShort": "New Jersey",
-   "pHome": 0.4659,
+   "pHome": 0.532,
    "marketPHome": 0.5108,
    "decHome": 1.78,
    "decAway": 1.93,
@@ -1388,9 +1393,9 @@
    "hasGoals": true,
    "cas": "v noci 3:00",
    "kdy": "v noci na neděli 3:00",
-   "fav": "NJD",
-   "favShort": "New Jersey",
-   "favP": 0.5341,
+   "fav": "LAK",
+   "favShort": "Los Angeles",
+   "favP": 0.532,
    "vyplatiOd": 1.88,
    "edge": null,
    "cesi": [],
@@ -1436,11 +1441,11 @@
    "gkAlt": {
     "LAK": [
      "Kuemper",
-     0.4631
+     0.5291
     ],
     "NJD": [
      "Allen",
-     0.5252
+     0.4593
     ]
    },
    "gkNepotvrzen": [
@@ -1457,10 +1462,10 @@
    "start": "2027-01-03T03:00:00Z",
    "home": "SEA",
    "away": "NYI",
-   "predictedAt": "2027-01-01T23:48:50+00:00",
+   "predictedAt": "2027-01-02T00:04:05+00:00",
    "version": "shadow-v1.21",
    "tip": null,
-   "sha": "202437924bdc7233",
+   "sha": "5241336856b2d70f",
    "homeShort": "Seattle",
    "awayShort": "NY Islanders",
    "pHome": 0.4648,
@@ -1559,10 +1564,10 @@
    "start": "2027-01-03T03:00:00Z",
    "home": "UTA",
    "away": "VAN",
-   "predictedAt": "2027-01-01T23:48:50+00:00",
+   "predictedAt": "2027-01-02T00:04:05+00:00",
    "version": "shadow-v1.21",
    "tip": null,
-   "sha": "5ef66d55372f995b",
+   "sha": "c68df2707ed92a0f",
    "homeShort": "Utah",
    "awayShort": "Vancouver",
    "pHome": 0.7916,
@@ -1666,10 +1671,10 @@
    "start": "2027-01-03T03:00:00Z",
    "home": "VGK",
    "away": "COL",
-   "predictedAt": "2027-01-01T23:48:50+00:00",
+   "predictedAt": "2027-01-02T00:04:05+00:00",
    "version": "shadow-v1.21",
    "tip": null,
-   "sha": "001660a994f5957c",
+   "sha": "cce1b1df87fee613",
    "homeShort": "Vegas",
    "awayShort": "Colorado",
    "pHome": 0.3517,
