@@ -2,7 +2,7 @@
  "verze": "stin-tipdne-v1.0",
  "den": "2027-01-03",
  "casTipu": "2027-01-03T15:00:00Z",
- "aktualizace": "2027-01-02T16:11:01Z",
+ "aktualizace": "2027-01-02T16:24:26Z",
  "stav": "pred_zapasy",
  "uzavreno": false,
  "vyber": {
@@ -120,27 +120,27 @@
     "souper": "CBJ",
     "doma": true,
     "sance": 0.5721,
-    "trh": null,
-    "kurz": null,
-    "vyhoda": null,
+    "trh": 0.583,
+    "kurz": 1.645,
+    "vyhoda": -0.0109,
     "elo": 0.582,
     "golyModel": 0.5984,
-    "shoda3": false,
+    "shoda3": true,
     "b2b": false,
     "b2bSouper": true,
     "brankar": 8476914,
     "brankarStav": "posledni zapas",
     "jednicka": 8482193,
     "nahradnik": true,
-    "zaznam": "2027-01-02T16:09:14+00:00",
-    "zdrojKurzu": null
+    "zaznam": "2027-01-02T16:24:24+00:00",
+    "zdrojKurzu": "espn:Draft Kings"
    },
    "kurzyZaver": {
-    "pHome": null,
-    "decHome": null,
-    "decAway": null,
-    "zdroj": null,
-    "kdy": "2027-01-02T16:09:14+00:00"
+    "pHome": 0.583,
+    "decHome": 1.645,
+    "decAway": 2.3,
+    "zdroj": "espn:Draft Kings",
+    "kdy": "2027-01-02T16:24:24+00:00"
    },
    "rano": {
     "gameId": 2026020670,
@@ -150,27 +150,27 @@
     "souper": "CBJ",
     "doma": true,
     "sance": 0.5721,
-    "trh": null,
-    "kurz": null,
-    "vyhoda": null,
+    "trh": 0.583,
+    "kurz": 1.645,
+    "vyhoda": -0.0109,
     "elo": 0.582,
     "golyModel": 0.5984,
-    "shoda3": false,
+    "shoda3": true,
     "b2b": false,
     "b2bSouper": true,
     "brankar": 8476914,
     "brankarStav": "posledni zapas",
     "jednicka": 8482193,
     "nahradnik": true,
-    "zaznam": "2027-01-02T16:09:14+00:00",
-    "zdrojKurzu": null
+    "zaznam": "2027-01-02T16:24:24+00:00",
+    "zdrojKurzu": "espn:Draft Kings"
    },
    "kurzyTip": {
-    "pHome": null,
-    "decHome": null,
-    "decAway": null,
-    "zdroj": null,
-    "kdy": "2027-01-02T16:09:14+00:00"
+    "pHome": 0.583,
+    "decHome": 1.645,
+    "decAway": 2.3,
+    "zdroj": "espn:Draft Kings",
+    "kdy": "2027-01-02T16:24:24+00:00"
    }
   },
   "2026020671": {
