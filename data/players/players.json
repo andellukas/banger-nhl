@@ -1,6 +1,6 @@
 {
  "version": "players-v1.0",
- "updatedAt": "2027-01-01T19:49:25Z",
+ "updatedAt": "2027-01-02T06:05:09Z",
  "zdroj": "NHL (api-web.nhle.com), veřejná data",
  "hraci": {
   "8477956": {
@@ -9,12 +9,21 @@
    "tym": "BOS",
    "pozice": "R",
    "brankar": false,
-   "zapasy": 34,
+   "zapasy": 35,
    "goly": 12,
-   "asistence": 27,
-   "body": 39,
-   "plus_minus": -2,
+   "asistence": 28,
+   "body": 40,
+   "plus_minus": -1,
    "poslednich5": [
+    {
+     "datum": "2027-01-01",
+     "souper": "CHI",
+     "doma": false,
+     "goly": 0,
+     "asistence": 1,
+     "body": 1,
+     "cas": "22:54"
+    },
     {
      "datum": "2026-12-30",
      "souper": "EDM",
@@ -50,15 +59,6 @@
      "asistence": 1,
      "body": 1,
      "cas": "22:46"
-    },
-    {
-     "datum": "2026-12-20",
-     "souper": "PHI",
-     "doma": true,
-     "goly": 0,
-     "asistence": 0,
-     "body": 0,
-     "cas": "19:19"
     }
    ]
   },
@@ -68,12 +68,21 @@
    "tym": "BOS",
    "pozice": "C",
    "brankar": false,
-   "zapasy": 39,
+   "zapasy": 40,
    "goly": 10,
    "asistence": 19,
    "body": 29,
-   "plus_minus": -8,
+   "plus_minus": -7,
    "poslednich5": [
+    {
+     "datum": "2027-01-01",
+     "souper": "CHI",
+     "doma": false,
+     "goly": 0,
+     "asistence": 0,
+     "body": 0,
+     "cas": "21:37"
+    },
     {
      "datum": "2026-12-30",
      "souper": "EDM",
@@ -109,15 +118,6 @@
      "asistence": 0,
      "body": 1,
      "cas": "20:14"
-    },
-    {
-     "datum": "2026-12-20",
-     "souper": "PHI",
-     "doma": true,
-     "goly": 0,
-     "asistence": 0,
-     "body": 0,
-     "cas": "18:02"
     }
    ]
   },
@@ -422,12 +422,21 @@
    "tym": "FLA",
    "pozice": "D",
    "brankar": false,
-   "zapasy": 22,
+   "zapasy": 23,
    "goly": 0,
    "asistence": 1,
    "body": 1,
-   "plus_minus": -4,
+   "plus_minus": -2,
    "poslednich5": [
+    {
+     "datum": "2027-01-01",
+     "souper": "NSH",
+     "doma": false,
+     "goly": 0,
+     "asistence": 0,
+     "body": 0,
+     "cas": "11:34"
+    },
     {
      "datum": "2026-12-10",
      "souper": "PIT",
@@ -463,15 +472,6 @@
      "asistence": 0,
      "body": 0,
      "cas": "13:48"
-    },
-    {
-     "datum": "2026-11-27",
-     "souper": "WSH",
-     "doma": false,
-     "goly": 0,
-     "asistence": 0,
-     "body": 0,
-     "cas": "12:20"
     }
    ]
   },
