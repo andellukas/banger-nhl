@@ -1,10 +1,10 @@
 {
  "model": "CORE 4.3 SE v2.5",
- "vytvoreno": "2027-01-02T17:40:55Z",
+ "vytvoreno": "2027-01-02T17:56:11Z",
  "den": "2027-01-02",
  "tipDne": 2026020662,
  "tipyZamcene": false,
- "tipuDnes": 3,
+ "tipuDnes": 4,
  "tipDneDruh": "model",
  "tipDneTym": "CGY",
  "tipDneOd": 2.16,
@@ -16,7 +16,7 @@
  },
  "bezTipuDen": null,
  "favorite": [],
- "aktualizace": "2027-01-02T17:25:16Z",
+ "aktualizace": "2027-01-02T17:55:32Z",
  "zapasy": [
   {
    "gameId": 2026020656,
@@ -24,14 +24,14 @@
    "start": "2027-01-02T18:00:00Z",
    "home": "FLA",
    "away": "MTL",
-   "predictedAt": "2027-01-02T17:25:16+00:00",
+   "predictedAt": "2027-01-02T17:55:32+00:00",
    "version": "shadow-v1.21",
    "tip": null,
-   "sha": "58075633ab07a032",
+   "sha": "4ad8529e1b965ce8",
    "homeShort": "Florida",
    "awayShort": "Montréal",
    "pHome": 0.5629,
-   "marketPHome": 0.583,
+   "marketPHome": 0.5996,
    "decHome": 1.7,
    "decAway": 2.15,
    "homeScore": null,
@@ -67,8 +67,9 @@
     },
     "MTL": {
      "jmeno": "Jacob Fowler",
-     "stav": "projected",
-     "cech": null
+     "stav": "confirmed",
+     "cech": null,
+     "cas": "2027-01-02T17:55:32+00:00"
     }
    },
    "tipZamceny": false,
@@ -98,15 +99,8 @@
     "saz": "Betano",
     "url": "https://www.betano.cz/quoten/e-e/97427688"
    },
-   "gkAlt": {
-    "MTL": [
-     "Dobes",
-     0.432
-    ]
-   },
-   "gkNepotvrzen": [
-    "MTL"
-   ],
+   "gkAlt": {},
+   "gkNepotvrzen": [],
    "verdikt": null,
    "rozborZamceny": true,
    "tipDrive": null
@@ -117,14 +111,14 @@
    "start": "2027-01-02T20:30:00Z",
    "home": "DET",
    "away": "EDM",
-   "predictedAt": "2027-01-02T17:25:16+00:00",
+   "predictedAt": "2027-01-02T17:55:32+00:00",
    "version": "shadow-v1.21",
    "tip": null,
    "sha": "4dd6e97c2a518676",
    "homeShort": "Detroit",
    "awayShort": "Edmonton",
    "pHome": 0.4043,
-   "marketPHome": 0.4365,
+   "marketPHome": 0.4486,
    "decHome": 2.07,
    "decAway": 1.67,
    "homeScore": null,
@@ -210,14 +204,14 @@
    "start": "2027-01-03T00:00:00Z",
    "home": "CAR",
    "away": "NSH",
-   "predictedAt": "2027-01-02T17:25:16+00:00",
+   "predictedAt": "2027-01-02T17:55:32+00:00",
    "version": "shadow-v1.21",
    "tip": null,
    "sha": "34730d371f2554d3",
    "homeShort": "Carolina",
    "awayShort": "Nashville",
    "pHome": 0.8165,
-   "marketPHome": 0.7572,
+   "marketPHome": 0.7441,
    "decHome": 1.26,
    "decAway": 3.5,
    "homeScore": null,
@@ -256,7 +250,7 @@
      "cech": null
     }
    },
-   "tipZamceny": false,
+   "tipZamceny": true,
    "kurzyCZ": {
     "betano.cz": {
      "kdy": "2027-01-02T0809Z",
@@ -496,14 +490,14 @@
    "start": "2027-01-03T00:00:00Z",
    "home": "SJS",
    "away": "TOR",
-   "predictedAt": "2027-01-02T17:25:16+00:00",
+   "predictedAt": "2027-01-02T17:55:32+00:00",
    "version": "shadow-v1.21",
    "tip": null,
    "sha": "a0d1eb77ff9d8d8e",
    "homeShort": "San Jose",
    "awayShort": "Toronto",
    "pHome": 0.4378,
-   "marketPHome": 0.4279,
+   "marketPHome": 0.417,
    "decHome": 2.1,
    "decAway": 1.65,
    "homeScore": null,
