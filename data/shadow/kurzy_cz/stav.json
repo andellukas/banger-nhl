@@ -2,32 +2,32 @@
  "ucet": {
   "http": 200,
   "ok": true,
-  "kdy": "2027-01-02T08:09:27+00:00"
+  "kdy": "2027-01-02T18:12:47+00:00"
  },
  "dotazy": {
   "2026-12": 46,
-  "2027-01": 7
+  "2027-01": 9
  },
  "tymy_kdy": 1798134349.007039,
- "posledni": 1798877366.6907763,
+ "posledni": 1798913566.7945452,
  "verze": "kurzy-cz-v2.1",
  "naposledy": {
   "betano.cz": 200,
-  "merkurxtip.cz": 404
+  "pinnacle": 200
  },
- "kdy": "2027-01-02T0809Z",
+ "kdy": "2027-01-02T1812Z",
  "trhy_kdy": 1798163640.4675815,
  "sazkovky": {
   "betano.cz": {
-   "posledni": 1798877366.6907763,
+   "posledni": 1798913566.7945452,
    "http": 200,
-   "zapasu": 14,
+   "zapasu": 18,
    "bez_nhl": 0
   },
   "pinnacle": {
-   "posledni": 1798827407.8992128,
+   "posledni": 1798913566.7945452,
    "http": 200,
-   "zapasu": 5,
+   "zapasu": 13,
    "bez_nhl": 0
   },
   "merkurxtip.cz": {

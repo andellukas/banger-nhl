@@ -2,7 +2,7 @@
  "verze": "stin-tipdne-v1.0",
  "den": "2027-01-02",
  "casTipu": "2027-01-02T15:00:00Z",
- "aktualizace": "2027-01-02T17:55:35Z",
+ "aktualizace": "2027-01-02T18:12:50Z",
  "stav": "pred_zapasy",
  "uzavreno": false,
  "vyber": {
@@ -26,9 +26,9 @@
      "nahradnik": false,
      "kurzTip": 1.267,
      "trhTip": 0.7572,
-     "kurzZaver": 1.29,
-     "trhZaver": 0.7441,
-     "pohyb": -0.0131,
+     "kurzZaver": 1.282,
+     "trhZaver": 0.7478,
+     "pohyb": -0.0094,
      "zruseno": false,
      "betanoTip": {
       "kdy": "2027-01-02T08:09:00Z",
@@ -36,12 +36,16 @@
       "ferova": 0.7353
      },
      "betanoZaver": {
-      "kdy": "2027-01-02T08:09:00Z",
+      "kdy": "2027-01-02T18:12:00Z",
       "kurz": 1.26,
-      "ferova": 0.7353
+      "ferova": 0.7582
      },
      "pinnacleTip": null,
-     "pinnacleZaver": null
+     "pinnacleZaver": {
+      "kdy": "2027-01-02T18:12:00Z",
+      "kurz": 1.269,
+      "ferova": 0.7658
+     }
     }
    },
    "brankar": {
@@ -63,9 +67,9 @@
      "nahradnik": false,
      "kurzTip": 1.267,
      "trhTip": 0.7572,
-     "kurzZaver": 1.29,
-     "trhZaver": 0.7441,
-     "pohyb": -0.0131,
+     "kurzZaver": 1.282,
+     "trhZaver": 0.7478,
+     "pohyb": -0.0094,
      "zruseno": false,
      "betanoTip": {
       "kdy": "2027-01-02T08:09:00Z",
@@ -73,12 +77,16 @@
       "ferova": 0.7353
      },
      "betanoZaver": {
-      "kdy": "2027-01-02T08:09:00Z",
+      "kdy": "2027-01-02T18:12:00Z",
       "kurz": 1.26,
-      "ferova": 0.7353
+      "ferova": 0.7582
      },
      "pinnacleTip": null,
-     "pinnacleZaver": null
+     "pinnacleZaver": {
+      "kdy": "2027-01-02T18:12:00Z",
+      "kurz": 1.269,
+      "ferova": 0.7658
+     }
     }
    },
    "rano": {
@@ -100,13 +108,13 @@
      "nahradnik": false,
      "kurzTip": 1.267,
      "trhTip": 0.7572,
-     "kurzZaver": 1.29,
-     "trhZaver": 0.7441,
+     "kurzZaver": 1.282,
+     "trhZaver": 0.7478,
      "vecer": {
       "sance": 0.8165,
       "brankar": 8481611
      },
-     "pohyb": -0.0131,
+     "pohyb": -0.0094,
      "zruseno": false,
      "betanoTip": {
       "kdy": "2027-01-02T08:09:00Z",
@@ -114,12 +122,16 @@
       "ferova": 0.7353
      },
      "betanoZaver": {
-      "kdy": "2027-01-02T08:09:00Z",
+      "kdy": "2027-01-02T18:12:00Z",
       "kurz": 1.26,
-      "ferova": 0.7353
+      "ferova": 0.7582
      },
      "pinnacleTip": null,
-     "pinnacleZaver": null
+     "pinnacleZaver": {
+      "kdy": "2027-01-02T18:12:00Z",
+      "kurz": 1.269,
+      "ferova": 0.7658
+     }
     }
    }
   },
@@ -143,9 +155,9 @@
      "nahradnik": false,
      "kurzTip": 1.267,
      "trhTip": 0.7572,
-     "kurzZaver": 1.29,
-     "trhZaver": 0.7441,
-     "pohyb": -0.0131,
+     "kurzZaver": 1.282,
+     "trhZaver": 0.7478,
+     "pohyb": -0.0094,
      "zruseno": false,
      "betanoTip": {
       "kdy": "2027-01-02T08:09:00Z",
@@ -153,12 +165,16 @@
       "ferova": 0.7353
      },
      "betanoZaver": {
-      "kdy": "2027-01-02T08:09:00Z",
+      "kdy": "2027-01-02T18:12:00Z",
       "kurz": 1.26,
-      "ferova": 0.7353
+      "ferova": 0.7582
      },
      "pinnacleTip": null,
-     "pinnacleZaver": null
+     "pinnacleZaver": {
+      "kdy": "2027-01-02T18:12:00Z",
+      "kurz": 1.269,
+      "ferova": 0.7658
+     }
     }
    },
    "brankar": {
@@ -180,9 +196,9 @@
      "nahradnik": false,
      "kurzTip": 1.267,
      "trhTip": 0.7572,
-     "kurzZaver": 1.29,
-     "trhZaver": 0.7441,
-     "pohyb": -0.0131,
+     "kurzZaver": 1.282,
+     "trhZaver": 0.7478,
+     "pohyb": -0.0094,
      "zruseno": false,
      "betanoTip": {
       "kdy": "2027-01-02T08:09:00Z",
@@ -190,12 +206,16 @@
       "ferova": 0.7353
      },
      "betanoZaver": {
-      "kdy": "2027-01-02T08:09:00Z",
+      "kdy": "2027-01-02T18:12:00Z",
       "kurz": 1.26,
-      "ferova": 0.7353
+      "ferova": 0.7582
      },
      "pinnacleTip": null,
-     "pinnacleZaver": null
+     "pinnacleZaver": {
+      "kdy": "2027-01-02T18:12:00Z",
+      "kurz": 1.269,
+      "ferova": 0.7658
+     }
     }
    },
    "rano": {
@@ -217,13 +237,13 @@
      "nahradnik": false,
      "kurzTip": 1.267,
      "trhTip": 0.7572,
-     "kurzZaver": 1.29,
-     "trhZaver": 0.7441,
+     "kurzZaver": 1.282,
+     "trhZaver": 0.7478,
      "vecer": {
       "sance": 0.8165,
       "brankar": 8481611
      },
-     "pohyb": -0.0131,
+     "pohyb": -0.0094,
      "zruseno": false,
      "betanoTip": {
       "kdy": "2027-01-02T08:09:00Z",
@@ -231,12 +251,16 @@
       "ferova": 0.7353
      },
      "betanoZaver": {
-      "kdy": "2027-01-02T08:09:00Z",
+      "kdy": "2027-01-02T18:12:00Z",
       "kurz": 1.26,
-      "ferova": 0.7353
+      "ferova": 0.7582
      },
      "pinnacleTip": null,
-     "pinnacleZaver": null
+     "pinnacleZaver": {
+      "kdy": "2027-01-02T18:12:00Z",
+      "kurz": 1.269,
+      "ferova": 0.7658
+     }
     }
    }
   },
@@ -260,9 +284,9 @@
      "nahradnik": false,
      "kurzTip": 1.267,
      "trhTip": 0.7572,
-     "kurzZaver": 1.29,
-     "trhZaver": 0.7441,
-     "pohyb": -0.0131,
+     "kurzZaver": 1.282,
+     "trhZaver": 0.7478,
+     "pohyb": -0.0094,
      "zruseno": false,
      "betanoTip": {
       "kdy": "2027-01-02T08:09:00Z",
@@ -270,12 +294,16 @@
       "ferova": 0.7353
      },
      "betanoZaver": {
-      "kdy": "2027-01-02T08:09:00Z",
+      "kdy": "2027-01-02T18:12:00Z",
       "kurz": 1.26,
-      "ferova": 0.7353
+      "ferova": 0.7582
      },
      "pinnacleTip": null,
-     "pinnacleZaver": null
+     "pinnacleZaver": {
+      "kdy": "2027-01-02T18:12:00Z",
+      "kurz": 1.269,
+      "ferova": 0.7658
+     }
     }
    },
    "brankar": {
@@ -297,9 +325,9 @@
      "nahradnik": false,
      "kurzTip": 1.267,
      "trhTip": 0.7572,
-     "kurzZaver": 1.29,
-     "trhZaver": 0.7441,
-     "pohyb": -0.0131,
+     "kurzZaver": 1.282,
+     "trhZaver": 0.7478,
+     "pohyb": -0.0094,
      "zruseno": false,
      "betanoTip": {
       "kdy": "2027-01-02T08:09:00Z",
@@ -307,12 +335,16 @@
       "ferova": 0.7353
      },
      "betanoZaver": {
-      "kdy": "2027-01-02T08:09:00Z",
+      "kdy": "2027-01-02T18:12:00Z",
       "kurz": 1.26,
-      "ferova": 0.7353
+      "ferova": 0.7582
      },
      "pinnacleTip": null,
-     "pinnacleZaver": null
+     "pinnacleZaver": {
+      "kdy": "2027-01-02T18:12:00Z",
+      "kurz": 1.269,
+      "ferova": 0.7658
+     }
     }
    },
    "rano": {
@@ -334,13 +366,13 @@
      "nahradnik": false,
      "kurzTip": 1.294,
      "trhTip": 0.7409,
-     "kurzZaver": 1.294,
-     "trhZaver": 0.7409,
+     "kurzZaver": 1.328,
+     "trhZaver": 0.7221,
      "vecer": {
       "sance": 0.7916,
       "brankar": 8478872
      },
-     "pohyb": 0.0,
+     "pohyb": -0.0188,
      "zruseno": false,
      "betanoTip": {
       "kdy": "2027-01-02T08:09:00Z",
@@ -348,12 +380,16 @@
       "ferova": 0.7309
      },
      "betanoZaver": {
-      "kdy": "2027-01-02T08:09:00Z",
-      "kurz": 1.27,
-      "ferova": 0.7309
+      "kdy": "2027-01-02T18:12:00Z",
+      "kurz": 1.29,
+      "ferova": 0.7389
      },
      "pinnacleTip": null,
-     "pinnacleZaver": null
+     "pinnacleZaver": {
+      "kdy": "2027-01-02T18:12:00Z",
+      "kurz": 1.301,
+      "ferova": 0.7469
+     }
     }
    }
   }
@@ -363,7 +399,7 @@
    "start": "2027-01-02T18:00:00Z",
    "home": "FLA",
    "away": "MTL",
-   "zmrazeno": false,
+   "zmrazeno": true,
    "zaver": {
     "gameId": 2026020656,
     "start": "2027-01-02T18:00:00Z",
@@ -636,9 +672,9 @@
     "souper": "NSH",
     "doma": true,
     "sance": 0.8165,
-    "trh": 0.7441,
-    "kurz": 1.29,
-    "vyhoda": 0.0724,
+    "trh": 0.7478,
+    "kurz": 1.282,
+    "vyhoda": 0.0687,
     "elo": 0.7111,
     "golyModel": 0.753,
     "shoda3": true,
@@ -648,15 +684,15 @@
     "brankarStav": "posledni zapas",
     "jednicka": 8481611,
     "nahradnik": false,
-    "zaznam": "2027-01-02T17:55:32+00:00",
+    "zaznam": "2027-01-02T18:10:44+00:00",
     "zdrojKurzu": "espn:DraftKings"
    },
    "kurzyZaver": {
-    "pHome": 0.7441,
-    "decHome": 1.29,
-    "decAway": 3.75,
+    "pHome": 0.7478,
+    "decHome": 1.282,
+    "decAway": 3.8,
     "zdroj": "espn:DraftKings",
-    "kdy": "2027-01-02T17:55:32+00:00"
+    "kdy": "2027-01-02T18:10:44+00:00"
    },
    "rano": {
     "gameId": 2026020659,
@@ -1098,9 +1134,9 @@
     "souper": "VAN",
     "doma": true,
     "sance": 0.7916,
-    "trh": 0.7409,
-    "kurz": 1.294,
-    "vyhoda": 0.0507,
+    "trh": 0.7221,
+    "kurz": 1.328,
+    "vyhoda": 0.0695,
     "elo": 0.7365,
     "golyModel": 0.6917,
     "shoda3": true,
@@ -1110,15 +1146,15 @@
     "brankarStav": "projected",
     "jednicka": 8478872,
     "nahradnik": false,
-    "zaznam": "2027-01-02T17:25:16+00:00",
+    "zaznam": "2027-01-02T18:10:44+00:00",
     "zdrojKurzu": "espn:DraftKings"
    },
    "kurzyZaver": {
-    "pHome": 0.7409,
-    "decHome": 1.294,
-    "decAway": 3.7,
+    "pHome": 0.7221,
+    "decHome": 1.328,
+    "decAway": 3.45,
     "zdroj": "espn:DraftKings",
-    "kdy": "2027-01-02T17:25:16+00:00"
+    "kdy": "2027-01-02T18:10:44+00:00"
    },
    "rano": {
     "gameId": 2026020666,

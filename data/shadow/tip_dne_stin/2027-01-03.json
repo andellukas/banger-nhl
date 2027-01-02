@@ -2,7 +2,7 @@
  "verze": "stin-tipdne-v1.0",
  "den": "2027-01-03",
  "casTipu": "2027-01-03T15:00:00Z",
- "aktualizace": "2027-01-02T17:25:19Z",
+ "aktualizace": "2027-01-02T18:12:50Z",
  "stav": "pred_zapasy",
  "uzavreno": false,
  "vyber": {
@@ -52,8 +52,16 @@
      "trhZaver": 0.5174,
      "pohyb": 0.0,
      "zruseno": false,
-     "betanoTip": null,
-     "betanoZaver": null,
+     "betanoTip": {
+      "kdy": "2027-01-02T18:12:00Z",
+      "kurz": 1.8,
+      "ferova": 0.5148
+     },
+     "betanoZaver": {
+      "kdy": "2027-01-02T18:12:00Z",
+      "kurz": 1.8,
+      "ferova": 0.5148
+     },
      "pinnacleTip": null,
      "pinnacleZaver": null
     }
@@ -81,8 +89,16 @@
      "trhZaver": 0.5174,
      "pohyb": 0.0,
      "zruseno": false,
-     "betanoTip": null,
-     "betanoZaver": null,
+     "betanoTip": {
+      "kdy": "2027-01-02T18:12:00Z",
+      "kurz": 1.8,
+      "ferova": 0.5148
+     },
+     "betanoZaver": {
+      "kdy": "2027-01-02T18:12:00Z",
+      "kurz": 1.8,
+      "ferova": 0.5148
+     },
      "pinnacleTip": null,
      "pinnacleZaver": null
     }
@@ -114,8 +130,16 @@
      },
      "pohyb": 0.0,
      "zruseno": false,
-     "betanoTip": null,
-     "betanoZaver": null,
+     "betanoTip": {
+      "kdy": "2027-01-02T18:12:00Z",
+      "kurz": 1.8,
+      "ferova": 0.5148
+     },
+     "betanoZaver": {
+      "kdy": "2027-01-02T18:12:00Z",
+      "kurz": 1.8,
+      "ferova": 0.5148
+     },
      "pinnacleTip": null,
      "pinnacleZaver": null
     }
