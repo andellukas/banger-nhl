@@ -183,7 +183,7 @@ gameId,gameDate,start,home,away,predictedAt,version,tip,sha,homeShort,awayShort,
 2026020659,2027-01-02,2027-01-03T00:00:00Z,CAR,NSH,2027-01-02T03:36:01+00:00,shadow-v1.21,,0ead21729d91ab78,Carolina,Nashville,0.8041,0.7508,1.35,2.95,,,,,,,,,,,,/zapas/2027-01-02-nashville-carolina.html
 2026020660,2027-01-02,2027-01-03T00:00:00Z,CBJ,BOS,2027-01-02T03:36:01+00:00,shadow-v1.21,,b8a31e1ecab8eea4,Columbus,Boston,0.5753,0.5635,1.65,2.12,,,,,,,,,,,,/zapas/2027-01-02-boston-columbus.html
 2026020661,2027-01-02,2027-01-03T00:00:00Z,MIN,STL,2027-01-02T03:36:01+00:00,shadow-v1.21,,a3ec53c5473d7ed5,Minnesota,St. Louis,0.595,0.583,1.57,2.25,,,,,,,,,,,,/zapas/2027-01-02-st-louis-minnesota.html
-2026020663,2027-01-02,2027-01-03T00:00:00Z,SJS,TOR,2027-01-02T03:36:01+00:00,shadow-v1.21,,95c286e2a5f5a7e4,San Jose,Toronto,0.4359,0.4279,2.02,1.7,,,,,,,,,,,,/zapas/2027-01-02-toronto-san-jose.html
+2026020663,2027-01-02,2027-01-03T00:00:00Z,SJS,TOR,2027-01-02T03:51:08+00:00,shadow-v1.21,,95c286e2a5f5a7e4,San Jose,Toronto,0.4359,0.4365,2.02,1.7,,,,,,,,,,,,/zapas/2027-01-02-toronto-san-jose.html
 2026020657,2027-01-02,2027-01-03T00:00:00Z,TBL,BUF,2027-01-02T03:36:01+00:00,shadow-v1.21,,4883ec87568d58d1,Tampa Bay,Buffalo,0.491,0.5325,1.72,2.0,,,,,,,,,,,,/zapas/2027-01-02-buffalo-tampa-bay.html
 2026020662,2027-01-02,2027-01-03T00:00:00Z,WPG,CGY,2027-01-02T03:36:01+00:00,shadow-v1.21,away,108506dbbd43bf7f,Winnipeg,Calgary,0.5391,0.6092,1.53,2.35,,,,,,,,,,,,/zapas/2027-01-02-calgary-winnipeg.html
 2026020658,2027-01-02,2027-01-03T00:00:00Z,WSH,OTT,2027-01-02T03:36:01+00:00,shadow-v1.21,,3d5009c602d96119,Washington,Ottawa,0.6061,0.5514,1.67,2.07,,,,,,,,,,,,/zapas/2027-01-02-ottawa-washington.html

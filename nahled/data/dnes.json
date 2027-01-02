@@ -1,6 +1,6 @@
 {
  "model": "CORE 4.3 SE v2.5",
- "vytvoreno": "2027-01-02T03:36:40Z",
+ "vytvoreno": "2027-01-02T03:52:23Z",
  "den": "2027-01-02",
  "tipDne": 2026020662,
  "tipyZamcene": false,
@@ -16,7 +16,7 @@
  },
  "bezTipuDen": null,
  "favorite": [],
- "aktualizace": "2027-01-02T03:36:01Z",
+ "aktualizace": "2027-01-02T03:51:08Z",
  "zapasy": [
   {
    "gameId": 2026020656,
@@ -518,14 +518,14 @@
    "start": "2027-01-03T00:00:00Z",
    "home": "SJS",
    "away": "TOR",
-   "predictedAt": "2027-01-02T03:36:01+00:00",
+   "predictedAt": "2027-01-02T03:51:08+00:00",
    "version": "shadow-v1.21",
    "tip": null,
    "sha": "95c286e2a5f5a7e4",
    "homeShort": "San Jose",
    "awayShort": "Toronto",
    "pHome": 0.4359,
-   "marketPHome": 0.4279,
+   "marketPHome": 0.4365,
    "decHome": 2.02,
    "decAway": 1.7,
    "homeScore": null,
