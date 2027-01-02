@@ -1,7 +1,7 @@
 {
  "season": 20262027,
  "version": "shadow-v1.21",
- "updatedAt": "2027-01-02T00:04:05Z",
+ "updatedAt": "2027-01-02T02:05:17Z",
  "source": "výsledky NHL (api-web.nhle.com), spočítáno BANGERem",
  "teams": [
   {
@@ -34,17 +34,17 @@
   },
   {
    "team": "MIN",
-   "gp": 41,
-   "w": 25,
+   "gp": 42,
+   "w": 26,
    "l": 9,
    "otl": 7,
-   "pts": 57,
-   "rw": 21,
-   "row": 25,
-   "gf": 141,
-   "ga": 111,
-   "form": "VPPVVVPPPV",
-   "ptsPct": 0.695
+   "pts": 59,
+   "rw": 22,
+   "row": 26,
+   "gf": 146,
+   "ga": 113,
+   "form": "PPVVVPPPVV",
+   "ptsPct": 0.702
   },
   {
    "team": "OTT",
@@ -398,17 +398,17 @@
   },
   {
    "team": "PIT",
-   "gp": 40,
+   "gp": 41,
    "w": 15,
-   "l": 22,
+   "l": 23,
    "otl": 3,
    "pts": 33,
    "rw": 7,
    "row": 12,
-   "gf": 121,
-   "ga": 147,
-   "form": "VPVVPVPPPP",
-   "ptsPct": 0.412
+   "gf": 123,
+   "ga": 152,
+   "form": "PVVPVPPPPP",
+   "ptsPct": 0.402
   },
   {
    "team": "TOR",

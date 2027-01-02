@@ -2,7 +2,7 @@
  "verze": "stin-tipdne-v1.0",
  "den": "2027-01-01",
  "casTipu": "2027-01-01T15:00:00Z",
- "aktualizace": "2027-01-01T23:03:11Z",
+ "aktualizace": "2027-01-02T02:07:34Z",
  "stav": "hraje_se",
  "uzavreno": false,
  "vyber": {
@@ -45,7 +45,13 @@
       "kdy": "2027-01-01T18:16:00Z",
       "kurz": 1.44,
       "ferova": 0.6764
-     }
+     },
+     "skore": "2:5",
+     "trefa": true,
+     "zisk": 42.0,
+     "ziskKurzTip": 45.9,
+     "ziskBetano": 45.0,
+     "ziskBetanoTip": 47.0
     }
    },
    "brankar": {
@@ -86,7 +92,13 @@
       "kdy": "2027-01-01T18:16:00Z",
       "kurz": 1.44,
       "ferova": 0.6764
-     }
+     },
+     "skore": "2:5",
+     "trefa": true,
+     "zisk": 42.0,
+     "ziskKurzTip": 45.9,
+     "ziskBetano": 45.0,
+     "ziskBetanoTip": 47.0
     }
    },
    "rano": {
@@ -131,7 +143,13 @@
       "kdy": "2027-01-01T18:16:00Z",
       "kurz": 1.44,
       "ferova": 0.6764
-     }
+     },
+     "skore": "2:5",
+     "trefa": true,
+     "zisk": 42.0,
+     "ziskKurzTip": 45.9,
+     "ziskBetano": 45.0,
+     "ziskBetanoTip": 47.0
     }
    }
   },
@@ -174,7 +192,13 @@
       "kdy": "2027-01-01T18:16:00Z",
       "kurz": 1.44,
       "ferova": 0.6764
-     }
+     },
+     "skore": "2:5",
+     "trefa": true,
+     "zisk": 42.0,
+     "ziskKurzTip": 45.9,
+     "ziskBetano": 45.0,
+     "ziskBetanoTip": 47.0
     }
    },
    "brankar": {
@@ -215,7 +239,13 @@
       "kdy": "2027-01-01T18:16:00Z",
       "kurz": 1.44,
       "ferova": 0.6764
-     }
+     },
+     "skore": "2:5",
+     "trefa": true,
+     "zisk": 42.0,
+     "ziskKurzTip": 45.9,
+     "ziskBetano": 45.0,
+     "ziskBetanoTip": 47.0
     }
    },
    "rano": {
@@ -260,7 +290,13 @@
       "kdy": "2027-01-01T18:16:00Z",
       "kurz": 1.44,
       "ferova": 0.6764
-     }
+     },
+     "skore": "2:5",
+     "trefa": true,
+     "zisk": 42.0,
+     "ziskKurzTip": 45.9,
+     "ziskBetano": 45.0,
+     "ziskBetanoTip": 47.0
     }
    }
   },
@@ -303,7 +339,13 @@
       "kdy": "2027-01-01T18:16:00Z",
       "kurz": 1.44,
       "ferova": 0.6764
-     }
+     },
+     "skore": "2:5",
+     "trefa": true,
+     "zisk": 42.0,
+     "ziskKurzTip": 45.9,
+     "ziskBetano": 45.0,
+     "ziskBetanoTip": 47.0
     }
    },
    "brankar": {
@@ -344,7 +386,13 @@
       "kdy": "2027-01-01T18:16:00Z",
       "kurz": 1.44,
       "ferova": 0.6764
-     }
+     },
+     "skore": "2:5",
+     "trefa": true,
+     "zisk": 42.0,
+     "ziskKurzTip": 45.9,
+     "ziskBetano": 45.0,
+     "ziskBetanoTip": 47.0
     }
    },
    "rano": {
@@ -389,7 +437,13 @@
       "kdy": "2027-01-01T18:16:00Z",
       "kurz": 1.44,
       "ferova": 0.6764
-     }
+     },
+     "skore": "2:5",
+     "trefa": true,
+     "zisk": 42.0,
+     "ziskKurzTip": 45.9,
+     "ziskBetano": 45.0,
+     "ziskBetanoTip": 47.0
     }
    }
   }
