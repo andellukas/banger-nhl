@@ -2,27 +2,26 @@
  "ucet": {
   "http": 200,
   "ok": true,
-  "kdy": "2027-01-01T18:16:48+00:00"
+  "kdy": "2027-01-02T08:09:27+00:00"
  },
  "dotazy": {
   "2026-12": 46,
-  "2027-01": 5
+  "2027-01": 7
  },
  "tymy_kdy": 1798134349.007039,
- "posledni": 1798827407.8992128,
+ "posledni": 1798877366.6907763,
  "verze": "kurzy-cz-v2.1",
  "naposledy": {
   "betano.cz": 200,
-  "merkurxtip.cz": 404,
-  "pinnacle": 200
+  "merkurxtip.cz": 404
  },
- "kdy": "2027-01-01T1816Z",
+ "kdy": "2027-01-02T0809Z",
  "trhy_kdy": 1798163640.4675815,
  "sazkovky": {
   "betano.cz": {
-   "posledni": 1798827407.8992128,
+   "posledni": 1798877366.6907763,
    "http": 200,
-   "zapasu": 19,
+   "zapasu": 14,
    "bez_nhl": 0
   },
   "pinnacle": {
@@ -32,9 +31,10 @@
    "bez_nhl": 0
   },
   "merkurxtip.cz": {
-   "posledni": 1798827407.8992128,
+   "posledni": 1798877366.6907763,
    "http": 404,
-   "bez_nhl": 2
+   "bez_nhl": 0,
+   "pauza_do": 1799482166.6907763
   }
  },
  "chyby": [
@@ -58,6 +58,12 @@
   },
   {
    "kdy": "2027-01-01T1816Z",
+   "sazkovka": "merkurxtip.cz",
+   "http": 404,
+   "text": "{\"error\":{\"message\":\"No fixtures found for the specified tournament IDs and bookmaker.\",\"code\":\"FIXTURE_NOT_FOUND\",\"details\":\"Please check the provided tournament IDs and try again.\"}}"
+  },
+  {
+   "kdy": "2027-01-02T0809Z",
    "sazkovka": "merkurxtip.cz",
    "http": 404,
    "text": "{\"error\":{\"message\":\"No fixtures found for the specified tournament IDs and bookmaker.\",\"code\":\"FIXTURE_NOT_FOUND\",\"details\":\"Please check the provided tournament IDs and try again.\"}}"
