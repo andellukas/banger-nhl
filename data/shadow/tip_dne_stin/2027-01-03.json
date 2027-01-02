@@ -2,7 +2,7 @@
  "verze": "stin-tipdne-v1.0",
  "den": "2027-01-03",
  "casTipu": "2027-01-03T15:00:00Z",
- "aktualizace": "2027-01-02T05:06:55Z",
+ "aktualizace": "2027-01-02T14:10:30Z",
  "stav": "pred_zapasy",
  "uzavreno": false,
  "vyber": {
@@ -58,7 +58,7 @@
     "kurz": null,
     "vyhoda": null,
     "elo": 0.5592,
-    "golyModel": 0.5667,
+    "golyModel": 0.5666,
     "shoda3": false,
     "b2b": true,
     "b2bSouper": false,
@@ -66,7 +66,7 @@
     "brankarStav": "posledni zapas",
     "jednicka": 8482221,
     "nahradnik": false,
-    "zaznam": "2027-01-02T05:06:53+00:00",
+    "zaznam": "2027-01-02T14:08:20+00:00",
     "zdrojKurzu": null
    },
    "kurzyZaver": {
@@ -74,7 +74,7 @@
     "decHome": null,
     "decAway": null,
     "zdroj": null,
-    "kdy": "2027-01-02T05:06:53+00:00"
+    "kdy": "2027-01-02T14:08:20+00:00"
    },
    "rano": {
     "gameId": 2026020669,
@@ -88,7 +88,7 @@
     "kurz": null,
     "vyhoda": null,
     "elo": 0.5592,
-    "golyModel": 0.5667,
+    "golyModel": 0.5666,
     "shoda3": false,
     "b2b": true,
     "b2bSouper": false,
@@ -96,7 +96,7 @@
     "brankarStav": "posledni zapas",
     "jednicka": 8482221,
     "nahradnik": false,
-    "zaznam": "2027-01-02T05:06:53+00:00",
+    "zaznam": "2027-01-02T14:08:20+00:00",
     "zdrojKurzu": null
    },
    "kurzyTip": {
@@ -104,7 +104,7 @@
     "decHome": null,
     "decAway": null,
     "zdroj": null,
-    "kdy": "2027-01-02T05:06:53+00:00"
+    "kdy": "2027-01-02T14:08:20+00:00"
    }
   },
   "2026020670": {
@@ -124,7 +124,7 @@
     "kurz": null,
     "vyhoda": null,
     "elo": 0.582,
-    "golyModel": 0.5984,
+    "golyModel": 0.5983,
     "shoda3": false,
     "b2b": false,
     "b2bSouper": true,
@@ -132,7 +132,7 @@
     "brankarStav": "posledni zapas",
     "jednicka": 8482193,
     "nahradnik": true,
-    "zaznam": "2027-01-02T05:06:53+00:00",
+    "zaznam": "2027-01-02T14:08:20+00:00",
     "zdrojKurzu": null
    },
    "kurzyZaver": {
@@ -140,7 +140,7 @@
     "decHome": null,
     "decAway": null,
     "zdroj": null,
-    "kdy": "2027-01-02T05:06:53+00:00"
+    "kdy": "2027-01-02T14:08:20+00:00"
    },
    "rano": {
     "gameId": 2026020670,
@@ -154,7 +154,7 @@
     "kurz": null,
     "vyhoda": null,
     "elo": 0.582,
-    "golyModel": 0.5984,
+    "golyModel": 0.5983,
     "shoda3": false,
     "b2b": false,
     "b2bSouper": true,
@@ -162,7 +162,7 @@
     "brankarStav": "posledni zapas",
     "jednicka": 8482193,
     "nahradnik": true,
-    "zaznam": "2027-01-02T05:06:53+00:00",
+    "zaznam": "2027-01-02T14:08:20+00:00",
     "zdrojKurzu": null
    },
    "kurzyTip": {
@@ -170,7 +170,7 @@
     "decHome": null,
     "decAway": null,
     "zdroj": null,
-    "kdy": "2027-01-02T05:06:53+00:00"
+    "kdy": "2027-01-02T14:08:20+00:00"
    }
   },
   "2026020671": {
@@ -190,7 +190,7 @@
     "kurz": null,
     "vyhoda": null,
     "elo": 0.6565,
-    "golyModel": 0.5607,
+    "golyModel": 0.5608,
     "shoda3": false,
     "b2b": true,
     "b2bSouper": true,
@@ -198,7 +198,7 @@
     "brankarStav": "posledni zapas",
     "jednicka": 8480981,
     "nahradnik": true,
-    "zaznam": "2027-01-02T05:06:53+00:00",
+    "zaznam": "2027-01-02T14:08:20+00:00",
     "zdrojKurzu": null
    },
    "kurzyZaver": {
@@ -206,7 +206,7 @@
     "decHome": null,
     "decAway": null,
     "zdroj": null,
-    "kdy": "2027-01-02T05:06:53+00:00"
+    "kdy": "2027-01-02T14:08:20+00:00"
    },
    "rano": {
     "gameId": 2026020671,
@@ -220,7 +220,7 @@
     "kurz": null,
     "vyhoda": null,
     "elo": 0.6565,
-    "golyModel": 0.5607,
+    "golyModel": 0.5608,
     "shoda3": false,
     "b2b": true,
     "b2bSouper": true,
@@ -228,7 +228,7 @@
     "brankarStav": "posledni zapas",
     "jednicka": 8480981,
     "nahradnik": true,
-    "zaznam": "2027-01-02T05:06:53+00:00",
+    "zaznam": "2027-01-02T14:08:20+00:00",
     "zdrojKurzu": null
    },
    "kurzyTip": {
@@ -236,7 +236,7 @@
     "decHome": null,
     "decAway": null,
     "zdroj": null,
-    "kdy": "2027-01-02T05:06:53+00:00"
+    "kdy": "2027-01-02T14:08:20+00:00"
    }
   },
   "2026020672": {
@@ -256,7 +256,7 @@
     "kurz": null,
     "vyhoda": null,
     "elo": 0.5662,
-    "golyModel": 0.5074,
+    "golyModel": 0.5073,
     "shoda3": false,
     "b2b": false,
     "b2bSouper": false,
@@ -264,7 +264,7 @@
     "brankarStav": "posledni zapas",
     "jednicka": 8480843,
     "nahradnik": true,
-    "zaznam": "2027-01-02T05:06:53+00:00",
+    "zaznam": "2027-01-02T14:08:20+00:00",
     "zdrojKurzu": null
    },
    "kurzyZaver": {
@@ -272,7 +272,7 @@
     "decHome": null,
     "decAway": null,
     "zdroj": null,
-    "kdy": "2027-01-02T05:06:53+00:00"
+    "kdy": "2027-01-02T14:08:20+00:00"
    },
    "rano": {
     "gameId": 2026020672,
@@ -286,7 +286,7 @@
     "kurz": null,
     "vyhoda": null,
     "elo": 0.5662,
-    "golyModel": 0.5074,
+    "golyModel": 0.5073,
     "shoda3": false,
     "b2b": false,
     "b2bSouper": false,
@@ -294,7 +294,7 @@
     "brankarStav": "posledni zapas",
     "jednicka": 8480843,
     "nahradnik": true,
-    "zaznam": "2027-01-02T05:06:53+00:00",
+    "zaznam": "2027-01-02T14:08:20+00:00",
     "zdrojKurzu": null
    },
    "kurzyTip": {
@@ -302,7 +302,7 @@
     "decHome": null,
     "decAway": null,
     "zdroj": null,
-    "kdy": "2027-01-02T05:06:53+00:00"
+    "kdy": "2027-01-02T14:08:20+00:00"
    }
   },
   "2026020673": {
@@ -330,7 +330,7 @@
     "brankarStav": "posledni zapas",
     "jednicka": 8475831,
     "nahradnik": true,
-    "zaznam": "2027-01-02T05:06:53+00:00",
+    "zaznam": "2027-01-02T14:08:20+00:00",
     "zdrojKurzu": null
    },
    "kurzyZaver": {
@@ -338,7 +338,7 @@
     "decHome": null,
     "decAway": null,
     "zdroj": null,
-    "kdy": "2027-01-02T05:06:53+00:00"
+    "kdy": "2027-01-02T14:08:20+00:00"
    },
    "rano": {
     "gameId": 2026020673,
@@ -360,7 +360,7 @@
     "brankarStav": "posledni zapas",
     "jednicka": 8475831,
     "nahradnik": true,
-    "zaznam": "2027-01-02T05:06:53+00:00",
+    "zaznam": "2027-01-02T14:08:20+00:00",
     "zdrojKurzu": null
    },
    "kurzyTip": {
@@ -368,7 +368,7 @@
     "decHome": null,
     "decAway": null,
     "zdroj": null,
-    "kdy": "2027-01-02T05:06:53+00:00"
+    "kdy": "2027-01-02T14:08:20+00:00"
    }
   }
  }
