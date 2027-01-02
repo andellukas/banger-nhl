@@ -1,0 +1,311 @@
+{
+  "date": "2027-01-02",
+  "updatedAt": "2027-01-02T18:51:42.747269+00:00",
+  "teams": {
+    "BUF": {
+      "name": "Alex Lyon",
+      "status": "confirmed",
+      "date": "2027-01-02",
+      "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
+      "goalieId": "8479312",
+      "sourceLabel": "RotoWire",
+      "checkedAt": "2027-01-02T16:48:56.854027+00:00",
+      "gameId": 2026020657,
+      "confirmationBasis": "rotowire_status_page",
+      "confirmationEvidence": "RotoWire Starting Goalies: Confirmed"
+    },
+    "CBJ": {
+      "name": "Jet Greaves",
+      "status": "confirmed",
+      "date": "2027-01-02",
+      "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
+      "goalieId": "8482982",
+      "sourceLabel": "RotoWire",
+      "checkedAt": "2027-01-02T16:48:56.854027+00:00",
+      "gameId": 2026020660,
+      "confirmationBasis": "rotowire_status_page",
+      "confirmationEvidence": "RotoWire Starting Goalies: Confirmed"
+    },
+    "CGY": {
+      "name": "Dustin Wolf",
+      "status": "confirmed",
+      "date": "2027-01-02",
+      "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
+      "goalieId": "8481692",
+      "sourceLabel": "RotoWire",
+      "checkedAt": "2027-01-02T16:38:30.195996+00:00",
+      "gameId": 2026020662,
+      "confirmationBasis": "rotowire_status_page",
+      "confirmationEvidence": "RotoWire Starting Goalies: Confirmed"
+    },
+    "COL": {
+      "name": "Scott Wedgewood",
+      "status": "projected",
+      "date": "2027-01-02",
+      "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
+      "goalieId": "8475809",
+      "sourceLabel": "RotoWire",
+      "checkedAt": "2027-01-02T18:51:38.680948+00:00",
+      "gameId": 2026020667
+    },
+    "DAL": {
+      "name": "Casey DeSmith",
+      "status": "confirmed",
+      "date": "2027-01-02",
+      "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
+      "goalieId": "8479193",
+      "sourceLabel": "RotoWire",
+      "checkedAt": "2027-01-02T17:20:01.453949+00:00",
+      "gameId": 2026020664,
+      "confirmationBasis": "rotowire_status_page",
+      "confirmationEvidence": "RotoWire Starting Goalies: Confirmed"
+    },
+    "DET": {
+      "name": "Michal Postava",
+      "status": "confirmed",
+      "date": "2027-01-02",
+      "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
+      "goalieId": "8485545",
+      "sourceLabel": "RotoWire",
+      "checkedAt": "2027-01-02T05:01:01.665721+00:00",
+      "gameId": 2026020655,
+      "confirmationBasis": "rotowire_status_page",
+      "confirmationEvidence": "RotoWire Starting Goalies: Confirmed"
+    },
+    "EDM": {
+      "name": "Devon Levi",
+      "status": "projected",
+      "date": "2027-01-02",
+      "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
+      "goalieId": "8482221",
+      "sourceLabel": "RotoWire",
+      "checkedAt": "2027-01-02T18:51:38.680948+00:00",
+      "gameId": 2026020655
+    },
+    "LAK": {
+      "name": "Darcy Kuemper",
+      "status": "confirmed",
+      "date": "2027-01-02",
+      "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
+      "goalieId": "8475311",
+      "sourceLabel": "RotoWire",
+      "checkedAt": "2027-01-02T18:47:38.070771+00:00",
+      "gameId": 2026020665,
+      "confirmationBasis": "rotowire_status_page",
+      "confirmationEvidence": "RotoWire Starting Goalies: Confirmed"
+    },
+    "MIN": {
+      "name": "Filip Gustavsson",
+      "status": "confirmed",
+      "date": "2027-01-02",
+      "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
+      "goalieId": "8479406",
+      "sourceLabel": "RotoWire",
+      "checkedAt": "2027-01-02T05:01:01.665721+00:00",
+      "gameId": 2026020661,
+      "confirmationBasis": "rotowire_status_page",
+      "confirmationEvidence": "RotoWire Starting Goalies: Confirmed"
+    },
+    "NSH": {
+      "name": "Juuse Saros",
+      "status": "projected",
+      "date": "2027-01-02",
+      "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
+      "goalieId": "8477424",
+      "sourceLabel": "RotoWire",
+      "checkedAt": "2027-01-02T18:51:38.680948+00:00",
+      "gameId": 2026020659
+    },
+    "OTT": {
+      "name": "Linus Ullmark",
+      "status": "confirmed",
+      "date": "2027-01-02",
+      "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
+      "goalieId": "8476999",
+      "sourceLabel": "RotoWire",
+      "checkedAt": "2027-01-02T15:50:25.971503+00:00",
+      "gameId": 2026020658,
+      "confirmationBasis": "rotowire_status_page",
+      "confirmationEvidence": "RotoWire Starting Goalies: Confirmed"
+    },
+    "SEA": {
+      "name": "Philipp Grubauer",
+      "status": "projected",
+      "date": "2027-01-02",
+      "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
+      "goalieId": "8475831",
+      "sourceLabel": "RotoWire",
+      "checkedAt": "2027-01-02T18:51:38.680948+00:00",
+      "gameId": 2026020668
+    },
+    "STL": {
+      "name": "Joel Hofer",
+      "status": "confirmed",
+      "date": "2027-01-02",
+      "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
+      "goalieId": "8480981",
+      "sourceLabel": "RotoWire",
+      "checkedAt": "2027-01-02T17:05:18.531571+00:00",
+      "gameId": 2026020661,
+      "confirmationBasis": "rotowire_status_page",
+      "confirmationEvidence": "RotoWire Starting Goalies: Confirmed"
+    },
+    "TBL": {
+      "name": "Andrei Vasilevskiy",
+      "status": "confirmed",
+      "date": "2027-01-02",
+      "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
+      "goalieId": "8476883",
+      "sourceLabel": "RotoWire",
+      "checkedAt": "2027-01-02T15:44:27.637595+00:00",
+      "gameId": 2026020657,
+      "confirmationBasis": "rotowire_status_page",
+      "confirmationEvidence": "RotoWire Starting Goalies: Confirmed"
+    },
+    "TOR": {
+      "name": "Anthony Stolarz",
+      "status": "projected",
+      "date": "2027-01-02",
+      "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
+      "goalieId": "8476932",
+      "sourceLabel": "RotoWire",
+      "checkedAt": "2027-01-02T18:51:38.680948+00:00",
+      "gameId": 2026020663
+    },
+    "UTA": {
+      "name": "Sebastian Cossa",
+      "status": "confirmed",
+      "date": "2027-01-02",
+      "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
+      "goalieId": "8482657",
+      "sourceLabel": "RotoWire",
+      "checkedAt": "2027-01-02T18:25:59.170707+00:00",
+      "gameId": 2026020666,
+      "confirmationBasis": "rotowire_status_page",
+      "confirmationEvidence": "RotoWire Starting Goalies: Confirmed"
+    },
+    "VAN": {
+      "name": "Leevi Meriläinen",
+      "status": "confirmed",
+      "date": "2027-01-02",
+      "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
+      "goalieId": "8482447",
+      "sourceLabel": "RotoWire",
+      "checkedAt": "2027-01-02T18:28:00.271011+00:00",
+      "gameId": 2026020666,
+      "confirmationBasis": "rotowire_status_page",
+      "confirmationEvidence": "RotoWire Starting Goalies: Confirmed"
+    },
+    "VGK": {
+      "name": "Carter Hart",
+      "status": "projected",
+      "date": "2027-01-02",
+      "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
+      "goalieId": "8479394",
+      "sourceLabel": "RotoWire",
+      "checkedAt": "2027-01-02T18:51:38.680948+00:00",
+      "gameId": 2026020667
+    },
+    "WPG": {
+      "name": "Nico Daws",
+      "status": "confirmed",
+      "date": "2027-01-02",
+      "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
+      "goalieId": "8482076",
+      "sourceLabel": "RotoWire",
+      "checkedAt": "2027-01-02T15:38:09.277665+00:00",
+      "gameId": 2026020662,
+      "confirmationBasis": "rotowire_status_page",
+      "confirmationEvidence": "RotoWire Starting Goalies: Confirmed"
+    },
+    "WSH": {
+      "name": "Logan Thompson",
+      "status": "confirmed",
+      "date": "2027-01-02",
+      "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
+      "goalieId": "8480313",
+      "sourceLabel": "RotoWire",
+      "checkedAt": "2027-01-02T15:44:27.637595+00:00",
+      "gameId": 2026020658,
+      "confirmationBasis": "rotowire_status_page",
+      "confirmationEvidence": "RotoWire Starting Goalies: Confirmed"
+    },
+    "FLA": {
+      "name": "Jacob Markstrom",
+      "status": "confirmed",
+      "date": "2027-01-02",
+      "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
+      "goalieId": "8474593",
+      "sourceLabel": "RotoWire",
+      "checkedAt": "2027-01-02T15:35:17.667684+00:00",
+      "gameId": 2026020656,
+      "confirmationBasis": "rotowire_status_page",
+      "confirmationEvidence": "RotoWire Starting Goalies: Confirmed"
+    },
+    "MTL": {
+      "name": "Jacob Fowler",
+      "status": "confirmed",
+      "date": "2027-01-02",
+      "source": "https://www.rotowire.com/hockey/starting-goalies.php?view=teams",
+      "goalieId": "8484170",
+      "sourceLabel": "RotoWire",
+      "checkedAt": "2027-01-02T17:41:12.821461+00:00",
+      "gameId": 2026020656,
+      "confirmationBasis": "rotowire_status_page",
+      "confirmationEvidence": "RotoWire Starting Goalies: Confirmed"
+    }
+  },
+  "conflicts": [
+    {
+      "date": "2027-01-02",
+      "team": "BOS",
+      "gameId": 2026020660,
+      "reason": "cross_source_conflicting_goalies",
+      "previous": "Jeremy Swayman",
+      "rotowire": "Michael DiPietro"
+    },
+    {
+      "date": "2027-01-02",
+      "team": "CAR",
+      "gameId": 2026020659,
+      "reason": "cross_source_conflicting_goalies",
+      "previous": "Brandon Bussi",
+      "rotowire": "Pyotr Kochetkov"
+    },
+    {
+      "date": "2027-01-02",
+      "team": "CHI",
+      "gameId": 2026020664,
+      "reason": "cross_source_conflicting_goalies",
+      "previous": "Drew Commesso",
+      "rotowire": "Spencer Knight"
+    },
+    {
+      "date": "2027-01-02",
+      "team": "NJD",
+      "gameId": 2026020665,
+      "reason": "cross_source_conflicting_goalies",
+      "previous": "Connor Hellebuyck",
+      "rotowire": "Jake Allen"
+    },
+    {
+      "date": "2027-01-02",
+      "team": "NYI",
+      "gameId": 2026020668,
+      "reason": "cross_source_conflicting_goalies",
+      "previous": "Semyon Varlamov",
+      "rotowire": "Ilya Sorokin"
+    },
+    {
+      "date": "2027-01-02",
+      "team": "SJS",
+      "gameId": 2026020663,
+      "reason": "cross_source_conflicting_goalies",
+      "previous": "Alex Nedeljkovic",
+      "rotowire": "Yaroslav Askarov"
+    }
+  ],
+  "sourceErrors": [],
+  "status": "partial",
+  "resolved": []
+}
