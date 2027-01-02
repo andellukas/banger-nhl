@@ -2,7 +2,7 @@
  "verze": "stin-tipdne-v1.0",
  "den": "2027-01-02",
  "casTipu": "2027-01-02T15:00:00Z",
- "aktualizace": "2027-01-02T04:51:44Z",
+ "aktualizace": "2027-01-02T05:06:55Z",
  "stav": "pred_zapasy",
  "uzavreno": false,
  "vyber": {
@@ -15,10 +15,10 @@
      "souper": "NSH",
      "doma": true,
      "start": "2027-01-03T00:00:00Z",
-     "sance": 0.8041,
+     "sance": 0.8051,
      "shoda3": true,
      "elo": 0.7111,
-     "golyModel": 0.7355,
+     "golyModel": 0.7387,
      "b2b": false,
      "brankar": 8481611,
      "brankarStav": "posledni zapas",
@@ -52,10 +52,10 @@
      "souper": "NSH",
      "doma": true,
      "start": "2027-01-03T00:00:00Z",
-     "sance": 0.8041,
+     "sance": 0.8051,
      "shoda3": true,
      "elo": 0.7111,
-     "golyModel": 0.7355,
+     "golyModel": 0.7387,
      "b2b": false,
      "brankar": 8481611,
      "brankarStav": "posledni zapas",
@@ -89,10 +89,10 @@
      "souper": "NSH",
      "doma": true,
      "start": "2027-01-03T00:00:00Z",
-     "sance": 0.8041,
+     "sance": 0.8051,
      "shoda3": true,
      "elo": 0.7111,
-     "golyModel": 0.7355,
+     "golyModel": 0.7387,
      "b2b": false,
      "brankar": 8481611,
      "brankarStav": "posledni zapas",
@@ -103,7 +103,7 @@
      "kurzZaver": 1.278,
      "trhZaver": 0.7508,
      "vecer": {
-      "sance": 0.8041,
+      "sance": 0.8051,
       "brankar": 8481611
      },
      "pohyb": 0.0,
@@ -132,10 +132,10 @@
      "souper": "NSH",
      "doma": true,
      "start": "2027-01-03T00:00:00Z",
-     "sance": 0.8041,
+     "sance": 0.8051,
      "shoda3": true,
      "elo": 0.7111,
-     "golyModel": 0.7355,
+     "golyModel": 0.7387,
      "b2b": false,
      "brankar": 8481611,
      "brankarStav": "posledni zapas",
@@ -169,10 +169,10 @@
      "souper": "NSH",
      "doma": true,
      "start": "2027-01-03T00:00:00Z",
-     "sance": 0.8041,
+     "sance": 0.8051,
      "shoda3": true,
      "elo": 0.7111,
-     "golyModel": 0.7355,
+     "golyModel": 0.7387,
      "b2b": false,
      "brankar": 8481611,
      "brankarStav": "posledni zapas",
@@ -206,10 +206,10 @@
      "souper": "NSH",
      "doma": true,
      "start": "2027-01-03T00:00:00Z",
-     "sance": 0.8041,
+     "sance": 0.8051,
      "shoda3": true,
      "elo": 0.7111,
-     "golyModel": 0.7355,
+     "golyModel": 0.7387,
      "b2b": false,
      "brankar": 8481611,
      "brankarStav": "posledni zapas",
@@ -220,7 +220,7 @@
      "kurzZaver": 1.278,
      "trhZaver": 0.7508,
      "vecer": {
-      "sance": 0.8041,
+      "sance": 0.8051,
       "brankar": 8481611
      },
      "pohyb": 0.0,
@@ -249,10 +249,10 @@
      "souper": "NSH",
      "doma": true,
      "start": "2027-01-03T00:00:00Z",
-     "sance": 0.8041,
+     "sance": 0.8051,
      "shoda3": true,
      "elo": 0.7111,
-     "golyModel": 0.7355,
+     "golyModel": 0.7387,
      "b2b": false,
      "brankar": 8481611,
      "brankarStav": "posledni zapas",
@@ -286,10 +286,10 @@
      "souper": "NSH",
      "doma": true,
      "start": "2027-01-03T00:00:00Z",
-     "sance": 0.8041,
+     "sance": 0.8051,
      "shoda3": true,
      "elo": 0.7111,
-     "golyModel": 0.7355,
+     "golyModel": 0.7387,
      "b2b": false,
      "brankar": 8481611,
      "brankarStav": "posledni zapas",
@@ -323,10 +323,10 @@
      "souper": "NSH",
      "doma": true,
      "start": "2027-01-03T00:00:00Z",
-     "sance": 0.8041,
+     "sance": 0.8051,
      "shoda3": true,
      "elo": 0.7111,
-     "golyModel": 0.7355,
+     "golyModel": 0.7387,
      "b2b": false,
      "brankar": 8481611,
      "brankarStav": "posledni zapas",
@@ -337,7 +337,7 @@
      "kurzZaver": 1.278,
      "trhZaver": 0.7508,
      "vecer": {
-      "sance": 0.8041,
+      "sance": 0.8051,
       "brankar": 8481611
      },
      "pohyb": 0.0,
@@ -371,20 +371,20 @@
     "tym": "FLA",
     "souper": "MTL",
     "doma": true,
-    "sance": 0.5616,
+    "sance": 0.5631,
     "trh": 0.5514,
     "kurz": 1.741,
-    "vyhoda": 0.0102,
+    "vyhoda": 0.0117,
     "elo": 0.5721,
-    "golyModel": 0.5706,
+    "golyModel": 0.5739,
     "shoda3": true,
     "b2b": true,
     "b2bSouper": false,
-    "brankar": 8481033,
-    "brankarStav": "posledni zapas",
+    "brankar": 8474593,
+    "brankarStav": "projected",
     "jednicka": 8474593,
-    "nahradnik": true,
-    "zaznam": "2027-01-02T04:51:42+00:00",
+    "nahradnik": false,
+    "zaznam": "2027-01-02T05:06:53+00:00",
     "zdrojKurzu": "espn:DraftKings"
    },
    "kurzyZaver": {
@@ -392,7 +392,7 @@
     "decHome": 1.741,
     "decAway": 2.14,
     "zdroj": "espn:DraftKings",
-    "kdy": "2027-01-02T04:51:42+00:00"
+    "kdy": "2027-01-02T05:06:53+00:00"
    },
    "rano": {
     "gameId": 2026020656,
@@ -401,20 +401,20 @@
     "tym": "FLA",
     "souper": "MTL",
     "doma": true,
-    "sance": 0.5616,
+    "sance": 0.5631,
     "trh": 0.5514,
     "kurz": 1.741,
-    "vyhoda": 0.0102,
+    "vyhoda": 0.0117,
     "elo": 0.5721,
-    "golyModel": 0.5706,
+    "golyModel": 0.5739,
     "shoda3": true,
     "b2b": true,
     "b2bSouper": false,
-    "brankar": 8481033,
-    "brankarStav": "posledni zapas",
+    "brankar": 8474593,
+    "brankarStav": "projected",
     "jednicka": 8474593,
-    "nahradnik": true,
-    "zaznam": "2027-01-02T04:51:42+00:00",
+    "nahradnik": false,
+    "zaznam": "2027-01-02T05:06:53+00:00",
     "zdrojKurzu": "espn:DraftKings"
    },
    "kurzyTip": {
@@ -422,7 +422,7 @@
     "decHome": 1.741,
     "decAway": 2.14,
     "zdroj": "espn:DraftKings",
-    "kdy": "2027-01-02T04:51:42+00:00"
+    "kdy": "2027-01-02T05:06:53+00:00"
    }
   },
   "2026020655": {
@@ -447,10 +447,10 @@
     "b2b": false,
     "b2bSouper": false,
     "brankar": 8482221,
-    "brankarStav": "posledni zapas",
+    "brankarStav": "projected",
     "jednicka": 8482221,
     "nahradnik": false,
-    "zaznam": "2027-01-02T04:51:42+00:00",
+    "zaznam": "2027-01-02T05:06:53+00:00",
     "zdrojKurzu": "espn:DraftKings"
    },
    "kurzyZaver": {
@@ -458,7 +458,7 @@
     "decHome": 2.2,
     "decAway": 1.704,
     "zdroj": "espn:DraftKings",
-    "kdy": "2027-01-02T04:51:42+00:00"
+    "kdy": "2027-01-02T05:06:53+00:00"
    },
    "rano": {
     "gameId": 2026020655,
@@ -477,10 +477,10 @@
     "b2b": false,
     "b2bSouper": false,
     "brankar": 8482221,
-    "brankarStav": "posledni zapas",
+    "brankarStav": "projected",
     "jednicka": 8482221,
     "nahradnik": false,
-    "zaznam": "2027-01-02T04:51:42+00:00",
+    "zaznam": "2027-01-02T05:06:53+00:00",
     "zdrojKurzu": "espn:DraftKings"
    },
    "kurzyTip": {
@@ -488,7 +488,7 @@
     "decHome": 2.2,
     "decAway": 1.704,
     "zdroj": "espn:DraftKings",
-    "kdy": "2027-01-02T04:51:42+00:00"
+    "kdy": "2027-01-02T05:06:53+00:00"
    }
   },
   "2026020657": {
@@ -516,7 +516,7 @@
     "brankarStav": "posledni zapas",
     "jednicka": 8480045,
     "nahradnik": false,
-    "zaznam": "2027-01-02T04:51:42+00:00",
+    "zaznam": "2027-01-02T05:06:53+00:00",
     "zdrojKurzu": "espn:DraftKings"
    },
    "kurzyZaver": {
@@ -524,7 +524,7 @@
     "decHome": 1.833,
     "decAway": 2.0,
     "zdroj": "espn:DraftKings",
-    "kdy": "2027-01-02T04:51:42+00:00"
+    "kdy": "2027-01-02T05:06:53+00:00"
    },
    "rano": {
     "gameId": 2026020657,
@@ -546,7 +546,7 @@
     "brankarStav": "posledni zapas",
     "jednicka": 8480045,
     "nahradnik": false,
-    "zaznam": "2027-01-02T04:51:42+00:00",
+    "zaznam": "2027-01-02T05:06:53+00:00",
     "zdrojKurzu": "espn:DraftKings"
    },
    "kurzyTip": {
@@ -554,7 +554,7 @@
     "decHome": 1.833,
     "decAway": 2.0,
     "zdroj": "espn:DraftKings",
-    "kdy": "2027-01-02T04:51:42+00:00"
+    "kdy": "2027-01-02T05:06:53+00:00"
    }
   },
   "2026020658": {
@@ -635,12 +635,12 @@
     "tym": "CAR",
     "souper": "NSH",
     "doma": true,
-    "sance": 0.8041,
+    "sance": 0.8051,
     "trh": 0.7508,
     "kurz": 1.278,
-    "vyhoda": 0.0533,
+    "vyhoda": 0.0543,
     "elo": 0.7111,
-    "golyModel": 0.7355,
+    "golyModel": 0.7387,
     "shoda3": true,
     "b2b": false,
     "b2bSouper": true,
@@ -648,7 +648,7 @@
     "brankarStav": "posledni zapas",
     "jednicka": 8481611,
     "nahradnik": false,
-    "zaznam": "2027-01-02T04:51:42+00:00",
+    "zaznam": "2027-01-02T05:06:53+00:00",
     "zdrojKurzu": "espn:DraftKings"
    },
    "kurzyZaver": {
@@ -656,7 +656,7 @@
     "decHome": 1.278,
     "decAway": 3.85,
     "zdroj": "espn:DraftKings",
-    "kdy": "2027-01-02T04:51:42+00:00"
+    "kdy": "2027-01-02T05:06:53+00:00"
    },
    "rano": {
     "gameId": 2026020659,
@@ -665,12 +665,12 @@
     "tym": "CAR",
     "souper": "NSH",
     "doma": true,
-    "sance": 0.8041,
+    "sance": 0.8051,
     "trh": 0.7508,
     "kurz": 1.278,
-    "vyhoda": 0.0533,
+    "vyhoda": 0.0543,
     "elo": 0.7111,
-    "golyModel": 0.7355,
+    "golyModel": 0.7387,
     "shoda3": true,
     "b2b": false,
     "b2bSouper": true,
@@ -678,7 +678,7 @@
     "brankarStav": "posledni zapas",
     "jednicka": 8481611,
     "nahradnik": false,
-    "zaznam": "2027-01-02T04:51:42+00:00",
+    "zaznam": "2027-01-02T05:06:53+00:00",
     "zdrojKurzu": "espn:DraftKings"
    },
    "kurzyTip": {
@@ -686,7 +686,7 @@
     "decHome": 1.278,
     "decAway": 3.85,
     "zdroj": "espn:DraftKings",
-    "kdy": "2027-01-02T04:51:42+00:00"
+    "kdy": "2027-01-02T05:06:53+00:00"
    }
   },
   "2026020660": {
@@ -767,20 +767,20 @@
     "tym": "MIN",
     "souper": "STL",
     "doma": true,
-    "sance": 0.595,
+    "sance": 0.5911,
     "trh": 0.583,
     "kurz": 1.645,
-    "vyhoda": 0.012,
+    "vyhoda": 0.0081,
     "elo": 0.6215,
-    "golyModel": 0.6096,
+    "golyModel": 0.6013,
     "shoda3": true,
     "b2b": true,
     "b2bSouper": false,
-    "brankar": 8482661,
-    "brankarStav": "posledni zapas",
+    "brankar": 8479406,
+    "brankarStav": "confirmed",
     "jednicka": 8482661,
-    "nahradnik": false,
-    "zaznam": "2027-01-02T04:51:42+00:00",
+    "nahradnik": true,
+    "zaznam": "2027-01-02T05:06:53+00:00",
     "zdrojKurzu": "espn:DraftKings"
    },
    "kurzyZaver": {
@@ -788,7 +788,7 @@
     "decHome": 1.645,
     "decAway": 2.3,
     "zdroj": "espn:DraftKings",
-    "kdy": "2027-01-02T04:51:42+00:00"
+    "kdy": "2027-01-02T05:06:53+00:00"
    },
    "rano": {
     "gameId": 2026020661,
@@ -797,20 +797,20 @@
     "tym": "MIN",
     "souper": "STL",
     "doma": true,
-    "sance": 0.595,
+    "sance": 0.5911,
     "trh": 0.583,
     "kurz": 1.645,
-    "vyhoda": 0.012,
+    "vyhoda": 0.0081,
     "elo": 0.6215,
-    "golyModel": 0.6096,
+    "golyModel": 0.6013,
     "shoda3": true,
     "b2b": true,
     "b2bSouper": false,
-    "brankar": 8482661,
-    "brankarStav": "posledni zapas",
+    "brankar": 8479406,
+    "brankarStav": "confirmed",
     "jednicka": 8482661,
-    "nahradnik": false,
-    "zaznam": "2027-01-02T04:51:42+00:00",
+    "nahradnik": true,
+    "zaznam": "2027-01-02T05:06:53+00:00",
     "zdrojKurzu": "espn:DraftKings"
    },
    "kurzyTip": {
@@ -818,7 +818,7 @@
     "decHome": 1.645,
     "decAway": 2.3,
     "zdroj": "espn:DraftKings",
-    "kdy": "2027-01-02T04:51:42+00:00"
+    "kdy": "2027-01-02T05:06:53+00:00"
    }
   },
   "2026020662": {
@@ -843,10 +843,10 @@
     "b2b": false,
     "b2bSouper": false,
     "brankar": 8479973,
-    "brankarStav": "posledni zapas",
+    "brankarStav": "projected",
     "jednicka": 8479973,
     "nahradnik": false,
-    "zaznam": "2027-01-02T04:51:42+00:00",
+    "zaznam": "2027-01-02T05:06:53+00:00",
     "zdrojKurzu": "espn:DraftKings"
    },
    "kurzyZaver": {
@@ -854,7 +854,7 @@
     "decHome": 1.571,
     "decAway": 2.45,
     "zdroj": "espn:DraftKings",
-    "kdy": "2027-01-02T04:51:42+00:00"
+    "kdy": "2027-01-02T05:06:53+00:00"
    },
    "rano": {
     "gameId": 2026020662,
@@ -873,10 +873,10 @@
     "b2b": false,
     "b2bSouper": false,
     "brankar": 8479973,
-    "brankarStav": "posledni zapas",
+    "brankarStav": "projected",
     "jednicka": 8479973,
     "nahradnik": false,
-    "zaznam": "2027-01-02T04:51:42+00:00",
+    "zaznam": "2027-01-02T05:06:53+00:00",
     "zdrojKurzu": "espn:DraftKings"
    },
    "kurzyTip": {
@@ -884,7 +884,7 @@
     "decHome": 1.571,
     "decAway": 2.45,
     "zdroj": "espn:DraftKings",
-    "kdy": "2027-01-02T04:51:42+00:00"
+    "kdy": "2027-01-02T05:06:53+00:00"
    }
   },
   "2026020663": {
@@ -899,20 +899,20 @@
     "tym": "TOR",
     "souper": "SJS",
     "doma": false,
-    "sance": 0.5641,
+    "sance": 0.5765,
     "trh": 0.5635,
     "kurz": 1.704,
-    "vyhoda": 0.0006,
+    "vyhoda": 0.013,
     "elo": 0.4174,
-    "golyModel": 0.5188,
+    "golyModel": 0.5464,
     "shoda3": false,
     "b2b": false,
     "b2bSouper": true,
-    "brankar": 8475683,
-    "brankarStav": "posledni zapas",
+    "brankar": 8476932,
+    "brankarStav": "projected",
     "jednicka": 8475683,
-    "nahradnik": false,
-    "zaznam": "2027-01-02T04:51:42+00:00",
+    "nahradnik": true,
+    "zaznam": "2027-01-02T05:06:53+00:00",
     "zdrojKurzu": "espn:DraftKings"
    },
    "kurzyZaver": {
@@ -920,7 +920,7 @@
     "decHome": 2.2,
     "decAway": 1.704,
     "zdroj": "espn:DraftKings",
-    "kdy": "2027-01-02T04:51:42+00:00"
+    "kdy": "2027-01-02T05:06:53+00:00"
    },
    "rano": {
     "gameId": 2026020663,
@@ -929,20 +929,20 @@
     "tym": "TOR",
     "souper": "SJS",
     "doma": false,
-    "sance": 0.5641,
+    "sance": 0.5765,
     "trh": 0.5635,
     "kurz": 1.704,
-    "vyhoda": 0.0006,
+    "vyhoda": 0.013,
     "elo": 0.4174,
-    "golyModel": 0.5188,
+    "golyModel": 0.5464,
     "shoda3": false,
     "b2b": false,
     "b2bSouper": true,
-    "brankar": 8475683,
-    "brankarStav": "posledni zapas",
+    "brankar": 8476932,
+    "brankarStav": "projected",
     "jednicka": 8475683,
-    "nahradnik": false,
-    "zaznam": "2027-01-02T04:51:42+00:00",
+    "nahradnik": true,
+    "zaznam": "2027-01-02T05:06:53+00:00",
     "zdrojKurzu": "espn:DraftKings"
    },
    "kurzyTip": {
@@ -950,7 +950,7 @@
     "decHome": 2.2,
     "decAway": 1.704,
     "zdroj": "espn:DraftKings",
-    "kdy": "2027-01-02T04:51:42+00:00"
+    "kdy": "2027-01-02T05:06:53+00:00"
    }
   },
   "2026020664": {
@@ -965,20 +965,20 @@
     "tym": "DAL",
     "souper": "CHI",
     "doma": true,
-    "sance": 0.6907,
+    "sance": 0.6939,
     "trh": 0.718,
     "kurz": 1.336,
-    "vyhoda": -0.0273,
+    "vyhoda": -0.0241,
     "elo": 0.7255,
-    "golyModel": 0.5758,
+    "golyModel": 0.5835,
     "shoda3": true,
     "b2b": false,
     "b2bSouper": true,
-    "brankar": 8479193,
-    "brankarStav": "posledni zapas",
+    "brankar": 8479979,
+    "brankarStav": "projected",
     "jednicka": 8479979,
-    "nahradnik": true,
-    "zaznam": "2027-01-02T04:51:42+00:00",
+    "nahradnik": false,
+    "zaznam": "2027-01-02T05:06:53+00:00",
     "zdrojKurzu": "espn:DraftKings"
    },
    "kurzyZaver": {
@@ -986,7 +986,7 @@
     "decHome": 1.336,
     "decAway": 3.4,
     "zdroj": "espn:DraftKings",
-    "kdy": "2027-01-02T04:51:42+00:00"
+    "kdy": "2027-01-02T05:06:53+00:00"
    },
    "rano": {
     "gameId": 2026020664,
@@ -995,20 +995,20 @@
     "tym": "DAL",
     "souper": "CHI",
     "doma": true,
-    "sance": 0.6907,
+    "sance": 0.6939,
     "trh": 0.718,
     "kurz": 1.336,
-    "vyhoda": -0.0273,
+    "vyhoda": -0.0241,
     "elo": 0.7255,
-    "golyModel": 0.5758,
+    "golyModel": 0.5835,
     "shoda3": true,
     "b2b": false,
     "b2bSouper": true,
-    "brankar": 8479193,
-    "brankarStav": "posledni zapas",
+    "brankar": 8479979,
+    "brankarStav": "projected",
     "jednicka": 8479979,
-    "nahradnik": true,
-    "zaznam": "2027-01-02T04:51:42+00:00",
+    "nahradnik": false,
+    "zaznam": "2027-01-02T05:06:53+00:00",
     "zdrojKurzu": "espn:DraftKings"
    },
    "kurzyTip": {
@@ -1016,7 +1016,7 @@
     "decHome": 1.336,
     "decAway": 3.4,
     "zdroj": "espn:DraftKings",
-    "kdy": "2027-01-02T04:51:42+00:00"
+    "kdy": "2027-01-02T05:06:53+00:00"
    }
   },
   "2026020665": {
@@ -1041,10 +1041,10 @@
     "b2b": false,
     "b2bSouper": true,
     "brankar": 8476341,
-    "brankarStav": "posledni zapas",
+    "brankarStav": "projected",
     "jednicka": 8475311,
     "nahradnik": true,
-    "zaznam": "2027-01-02T04:51:42+00:00",
+    "zaznam": "2027-01-02T05:06:53+00:00",
     "zdrojKurzu": "espn:DraftKings"
    },
    "kurzyZaver": {
@@ -1052,7 +1052,7 @@
     "decHome": 1.909,
     "decAway": 1.909,
     "zdroj": "espn:DraftKings",
-    "kdy": "2027-01-02T04:51:42+00:00"
+    "kdy": "2027-01-02T05:06:53+00:00"
    },
    "rano": {
     "gameId": 2026020665,
@@ -1071,10 +1071,10 @@
     "b2b": false,
     "b2bSouper": true,
     "brankar": 8476341,
-    "brankarStav": "posledni zapas",
+    "brankarStav": "projected",
     "jednicka": 8475311,
     "nahradnik": true,
-    "zaznam": "2027-01-02T04:51:42+00:00",
+    "zaznam": "2027-01-02T05:06:53+00:00",
     "zdrojKurzu": "espn:DraftKings"
    },
    "kurzyTip": {
@@ -1082,7 +1082,7 @@
     "decHome": 1.909,
     "decAway": 1.909,
     "zdroj": "espn:DraftKings",
-    "kdy": "2027-01-02T04:51:42+00:00"
+    "kdy": "2027-01-02T05:06:53+00:00"
    }
   },
   "2026020666": {
@@ -1107,10 +1107,10 @@
     "b2b": false,
     "b2bSouper": false,
     "brankar": 8478872,
-    "brankarStav": "posledni zapas",
+    "brankarStav": "projected",
     "jednicka": 8478872,
     "nahradnik": false,
-    "zaznam": "2027-01-02T04:51:42+00:00",
+    "zaznam": "2027-01-02T05:06:53+00:00",
     "zdrojKurzu": "espn:DraftKings"
    },
    "kurzyZaver": {
@@ -1118,7 +1118,7 @@
     "decHome": 1.308,
     "decAway": 3.6,
     "zdroj": "espn:DraftKings",
-    "kdy": "2027-01-02T04:51:42+00:00"
+    "kdy": "2027-01-02T05:06:53+00:00"
    },
    "rano": {
     "gameId": 2026020666,
@@ -1137,10 +1137,10 @@
     "b2b": false,
     "b2bSouper": false,
     "brankar": 8478872,
-    "brankarStav": "posledni zapas",
+    "brankarStav": "projected",
     "jednicka": 8478872,
     "nahradnik": false,
-    "zaznam": "2027-01-02T04:51:42+00:00",
+    "zaznam": "2027-01-02T05:06:53+00:00",
     "zdrojKurzu": "espn:DraftKings"
    },
    "kurzyTip": {
@@ -1148,7 +1148,7 @@
     "decHome": 1.308,
     "decAway": 3.6,
     "zdroj": "espn:DraftKings",
-    "kdy": "2027-01-02T04:51:42+00:00"
+    "kdy": "2027-01-02T05:06:53+00:00"
    }
   },
   "2026020667": {
@@ -1173,10 +1173,10 @@
     "b2b": false,
     "b2bSouper": false,
     "brankar": 8475809,
-    "brankarStav": "posledni zapas",
+    "brankarStav": "projected",
     "jednicka": 8478406,
     "nahradnik": true,
-    "zaznam": "2027-01-02T04:51:42+00:00",
+    "zaznam": "2027-01-02T05:06:53+00:00",
     "zdrojKurzu": "espn:DraftKings"
    },
    "kurzyZaver": {
@@ -1184,7 +1184,7 @@
     "decHome": 2.14,
     "decAway": 1.741,
     "zdroj": "espn:DraftKings",
-    "kdy": "2027-01-02T04:51:42+00:00"
+    "kdy": "2027-01-02T05:06:53+00:00"
    },
    "rano": {
     "gameId": 2026020667,
@@ -1203,10 +1203,10 @@
     "b2b": false,
     "b2bSouper": false,
     "brankar": 8475809,
-    "brankarStav": "posledni zapas",
+    "brankarStav": "projected",
     "jednicka": 8478406,
     "nahradnik": true,
-    "zaznam": "2027-01-02T04:51:42+00:00",
+    "zaznam": "2027-01-02T05:06:53+00:00",
     "zdrojKurzu": "espn:DraftKings"
    },
    "kurzyTip": {
@@ -1214,7 +1214,7 @@
     "decHome": 2.14,
     "decAway": 1.741,
     "zdroj": "espn:DraftKings",
-    "kdy": "2027-01-02T04:51:42+00:00"
+    "kdy": "2027-01-02T05:06:53+00:00"
    }
   },
   "2026020668": {
@@ -1234,7 +1234,7 @@
     "kurz": 1.769,
     "vyhoda": -0.0075,
     "elo": 0.4733,
-    "golyModel": 0.5096,
+    "golyModel": 0.5098,
     "shoda3": false,
     "b2b": false,
     "b2bSouper": false,
@@ -1242,7 +1242,7 @@
     "brankarStav": "posledni zapas",
     "jednicka": 8478009,
     "nahradnik": false,
-    "zaznam": "2027-01-02T04:51:42+00:00",
+    "zaznam": "2027-01-02T05:06:53+00:00",
     "zdrojKurzu": "espn:DraftKings"
    },
    "kurzyZaver": {
@@ -1250,7 +1250,7 @@
     "decHome": 2.1,
     "decAway": 1.769,
     "zdroj": "espn:DraftKings",
-    "kdy": "2027-01-02T04:51:42+00:00"
+    "kdy": "2027-01-02T05:06:53+00:00"
    },
    "rano": {
     "gameId": 2026020668,
@@ -1264,7 +1264,7 @@
     "kurz": 1.769,
     "vyhoda": -0.0075,
     "elo": 0.4733,
-    "golyModel": 0.5096,
+    "golyModel": 0.5098,
     "shoda3": false,
     "b2b": false,
     "b2bSouper": false,
@@ -1272,7 +1272,7 @@
     "brankarStav": "posledni zapas",
     "jednicka": 8478009,
     "nahradnik": false,
-    "zaznam": "2027-01-02T04:51:42+00:00",
+    "zaznam": "2027-01-02T05:06:53+00:00",
     "zdrojKurzu": "espn:DraftKings"
    },
    "kurzyTip": {
@@ -1280,7 +1280,7 @@
     "decHome": 2.1,
     "decAway": 1.769,
     "zdroj": "espn:DraftKings",
-    "kdy": "2027-01-02T04:51:42+00:00"
+    "kdy": "2027-01-02T05:06:53+00:00"
    }
   }
  }

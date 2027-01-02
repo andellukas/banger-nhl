@@ -1,0 +1,375 @@
+{
+ "verze": "stin-tipdne-v1.0",
+ "den": "2027-01-03",
+ "casTipu": "2027-01-03T15:00:00Z",
+ "aktualizace": "2027-01-02T05:06:55Z",
+ "stav": "pred_zapasy",
+ "uzavreno": false,
+ "vyber": {
+  "R2": {
+   "zaver": {
+    "tip": null
+   },
+   "brankar": {
+    "tip": null
+   },
+   "rano": {
+    "tip": null
+   }
+  },
+  "R3": {
+   "zaver": {
+    "tip": null
+   },
+   "brankar": {
+    "tip": null
+   },
+   "rano": {
+    "tip": null
+   }
+  },
+  "T0": {
+   "zaver": {
+    "tip": null
+   },
+   "brankar": {
+    "tip": null
+   },
+   "rano": {
+    "tip": null
+   }
+  }
+ },
+ "zapasy": {
+  "2026020669": {
+   "start": "2027-01-03T20:00:00Z",
+   "home": "PIT",
+   "away": "EDM",
+   "zmrazeno": false,
+   "zaver": {
+    "gameId": 2026020669,
+    "start": "2027-01-03T20:00:00Z",
+    "zapas": "PIT-EDM",
+    "tym": "EDM",
+    "souper": "PIT",
+    "doma": false,
+    "sance": 0.6097,
+    "trh": null,
+    "kurz": null,
+    "vyhoda": null,
+    "elo": 0.5592,
+    "golyModel": 0.5667,
+    "shoda3": false,
+    "b2b": true,
+    "b2bSouper": false,
+    "brankar": 8482221,
+    "brankarStav": "posledni zapas",
+    "jednicka": 8482221,
+    "nahradnik": false,
+    "zaznam": "2027-01-02T05:06:53+00:00",
+    "zdrojKurzu": null
+   },
+   "kurzyZaver": {
+    "pHome": null,
+    "decHome": null,
+    "decAway": null,
+    "zdroj": null,
+    "kdy": "2027-01-02T05:06:53+00:00"
+   },
+   "rano": {
+    "gameId": 2026020669,
+    "start": "2027-01-03T20:00:00Z",
+    "zapas": "PIT-EDM",
+    "tym": "EDM",
+    "souper": "PIT",
+    "doma": false,
+    "sance": 0.6097,
+    "trh": null,
+    "kurz": null,
+    "vyhoda": null,
+    "elo": 0.5592,
+    "golyModel": 0.5667,
+    "shoda3": false,
+    "b2b": true,
+    "b2bSouper": false,
+    "brankar": 8482221,
+    "brankarStav": "posledni zapas",
+    "jednicka": 8482221,
+    "nahradnik": false,
+    "zaznam": "2027-01-02T05:06:53+00:00",
+    "zdrojKurzu": null
+   },
+   "kurzyTip": {
+    "pHome": null,
+    "decHome": null,
+    "decAway": null,
+    "zdroj": null,
+    "kdy": "2027-01-02T05:06:53+00:00"
+   }
+  },
+  "2026020670": {
+   "start": "2027-01-03T23:00:00Z",
+   "home": "NYR",
+   "away": "CBJ",
+   "zmrazeno": false,
+   "zaver": {
+    "gameId": 2026020670,
+    "start": "2027-01-03T23:00:00Z",
+    "zapas": "NYR-CBJ",
+    "tym": "NYR",
+    "souper": "CBJ",
+    "doma": true,
+    "sance": 0.5721,
+    "trh": null,
+    "kurz": null,
+    "vyhoda": null,
+    "elo": 0.582,
+    "golyModel": 0.5984,
+    "shoda3": false,
+    "b2b": false,
+    "b2bSouper": true,
+    "brankar": 8476914,
+    "brankarStav": "posledni zapas",
+    "jednicka": 8482193,
+    "nahradnik": true,
+    "zaznam": "2027-01-02T05:06:53+00:00",
+    "zdrojKurzu": null
+   },
+   "kurzyZaver": {
+    "pHome": null,
+    "decHome": null,
+    "decAway": null,
+    "zdroj": null,
+    "kdy": "2027-01-02T05:06:53+00:00"
+   },
+   "rano": {
+    "gameId": 2026020670,
+    "start": "2027-01-03T23:00:00Z",
+    "zapas": "NYR-CBJ",
+    "tym": "NYR",
+    "souper": "CBJ",
+    "doma": true,
+    "sance": 0.5721,
+    "trh": null,
+    "kurz": null,
+    "vyhoda": null,
+    "elo": 0.582,
+    "golyModel": 0.5984,
+    "shoda3": false,
+    "b2b": false,
+    "b2bSouper": true,
+    "brankar": 8476914,
+    "brankarStav": "posledni zapas",
+    "jednicka": 8482193,
+    "nahradnik": true,
+    "zaznam": "2027-01-02T05:06:53+00:00",
+    "zdrojKurzu": null
+   },
+   "kurzyTip": {
+    "pHome": null,
+    "decHome": null,
+    "decAway": null,
+    "zdroj": null,
+    "kdy": "2027-01-02T05:06:53+00:00"
+   }
+  },
+  "2026020671": {
+   "start": "2027-01-04T00:00:00Z",
+   "home": "STL",
+   "away": "CGY",
+   "zmrazeno": false,
+   "zaver": {
+    "gameId": 2026020671,
+    "start": "2027-01-04T00:00:00Z",
+    "zapas": "STL-CGY",
+    "tym": "STL",
+    "souper": "CGY",
+    "doma": true,
+    "sance": 0.6143,
+    "trh": null,
+    "kurz": null,
+    "vyhoda": null,
+    "elo": 0.6565,
+    "golyModel": 0.5607,
+    "shoda3": false,
+    "b2b": true,
+    "b2bSouper": true,
+    "brankar": 8476412,
+    "brankarStav": "posledni zapas",
+    "jednicka": 8480981,
+    "nahradnik": true,
+    "zaznam": "2027-01-02T05:06:53+00:00",
+    "zdrojKurzu": null
+   },
+   "kurzyZaver": {
+    "pHome": null,
+    "decHome": null,
+    "decAway": null,
+    "zdroj": null,
+    "kdy": "2027-01-02T05:06:53+00:00"
+   },
+   "rano": {
+    "gameId": 2026020671,
+    "start": "2027-01-04T00:00:00Z",
+    "zapas": "STL-CGY",
+    "tym": "STL",
+    "souper": "CGY",
+    "doma": true,
+    "sance": 0.6143,
+    "trh": null,
+    "kurz": null,
+    "vyhoda": null,
+    "elo": 0.6565,
+    "golyModel": 0.5607,
+    "shoda3": false,
+    "b2b": true,
+    "b2bSouper": true,
+    "brankar": 8476412,
+    "brankarStav": "posledni zapas",
+    "jednicka": 8480981,
+    "nahradnik": true,
+    "zaznam": "2027-01-02T05:06:53+00:00",
+    "zdrojKurzu": null
+   },
+   "kurzyTip": {
+    "pHome": null,
+    "decHome": null,
+    "decAway": null,
+    "zdroj": null,
+    "kdy": "2027-01-02T05:06:53+00:00"
+   }
+  },
+  "2026020672": {
+   "start": "2027-01-04T01:00:00Z",
+   "home": "ANA",
+   "away": "PHI",
+   "zmrazeno": false,
+   "zaver": {
+    "gameId": 2026020672,
+    "start": "2027-01-04T01:00:00Z",
+    "zapas": "ANA-PHI",
+    "tym": "ANA",
+    "souper": "PHI",
+    "doma": true,
+    "sance": 0.511,
+    "trh": null,
+    "kurz": null,
+    "vyhoda": null,
+    "elo": 0.5662,
+    "golyModel": 0.5074,
+    "shoda3": false,
+    "b2b": false,
+    "b2bSouper": false,
+    "brankar": 8476316,
+    "brankarStav": "posledni zapas",
+    "jednicka": 8480843,
+    "nahradnik": true,
+    "zaznam": "2027-01-02T05:06:53+00:00",
+    "zdrojKurzu": null
+   },
+   "kurzyZaver": {
+    "pHome": null,
+    "decHome": null,
+    "decAway": null,
+    "zdroj": null,
+    "kdy": "2027-01-02T05:06:53+00:00"
+   },
+   "rano": {
+    "gameId": 2026020672,
+    "start": "2027-01-04T01:00:00Z",
+    "zapas": "ANA-PHI",
+    "tym": "ANA",
+    "souper": "PHI",
+    "doma": true,
+    "sance": 0.511,
+    "trh": null,
+    "kurz": null,
+    "vyhoda": null,
+    "elo": 0.5662,
+    "golyModel": 0.5074,
+    "shoda3": false,
+    "b2b": false,
+    "b2bSouper": false,
+    "brankar": 8476316,
+    "brankarStav": "posledni zapas",
+    "jednicka": 8480843,
+    "nahradnik": true,
+    "zaznam": "2027-01-02T05:06:53+00:00",
+    "zdrojKurzu": null
+   },
+   "kurzyTip": {
+    "pHome": null,
+    "decHome": null,
+    "decAway": null,
+    "zdroj": null,
+    "kdy": "2027-01-02T05:06:53+00:00"
+   }
+  },
+  "2026020673": {
+   "start": "2027-01-04T01:00:00Z",
+   "home": "SEA",
+   "away": "VAN",
+   "zmrazeno": false,
+   "zaver": {
+    "gameId": 2026020673,
+    "start": "2027-01-04T01:00:00Z",
+    "zapas": "SEA-VAN",
+    "tym": "SEA",
+    "souper": "VAN",
+    "doma": true,
+    "sance": 0.649,
+    "trh": null,
+    "kurz": null,
+    "vyhoda": null,
+    "elo": 0.6719,
+    "golyModel": 0.5967,
+    "shoda3": false,
+    "b2b": true,
+    "b2bSouper": true,
+    "brankar": 8478916,
+    "brankarStav": "posledni zapas",
+    "jednicka": 8475831,
+    "nahradnik": true,
+    "zaznam": "2027-01-02T05:06:53+00:00",
+    "zdrojKurzu": null
+   },
+   "kurzyZaver": {
+    "pHome": null,
+    "decHome": null,
+    "decAway": null,
+    "zdroj": null,
+    "kdy": "2027-01-02T05:06:53+00:00"
+   },
+   "rano": {
+    "gameId": 2026020673,
+    "start": "2027-01-04T01:00:00Z",
+    "zapas": "SEA-VAN",
+    "tym": "SEA",
+    "souper": "VAN",
+    "doma": true,
+    "sance": 0.649,
+    "trh": null,
+    "kurz": null,
+    "vyhoda": null,
+    "elo": 0.6719,
+    "golyModel": 0.5967,
+    "shoda3": false,
+    "b2b": true,
+    "b2bSouper": true,
+    "brankar": 8478916,
+    "brankarStav": "posledni zapas",
+    "jednicka": 8475831,
+    "nahradnik": true,
+    "zaznam": "2027-01-02T05:06:53+00:00",
+    "zdrojKurzu": null
+   },
+   "kurzyTip": {
+    "pHome": null,
+    "decHome": null,
+    "decAway": null,
+    "zdroj": null,
+    "kdy": "2027-01-02T05:06:53+00:00"
+   }
+  }
+ }
+}
