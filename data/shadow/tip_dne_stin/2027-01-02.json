@@ -2,7 +2,7 @@
  "verze": "stin-tipdne-v1.0",
  "den": "2027-01-02",
  "casTipu": "2027-01-02T15:00:00Z",
- "aktualizace": "2027-01-02T03:20:59Z",
+ "aktualizace": "2027-01-02T03:36:03Z",
  "stav": "pred_zapasy",
  "uzavreno": false,
  "vyber": {
@@ -384,15 +384,15 @@
     "brankarStav": "posledni zapas",
     "jednicka": 8474593,
     "nahradnik": true,
-    "zaznam": "2027-01-02T03:20:56+00:00",
-    "zdrojKurzu": "espn:Draft Kings"
+    "zaznam": "2027-01-02T03:36:01+00:00",
+    "zdrojKurzu": "espn:DraftKings"
    },
    "kurzyZaver": {
     "pHome": 0.5514,
     "decHome": 1.741,
     "decAway": 2.14,
-    "zdroj": "espn:Draft Kings",
-    "kdy": "2027-01-02T03:20:56+00:00"
+    "zdroj": "espn:DraftKings",
+    "kdy": "2027-01-02T03:36:01+00:00"
    },
    "rano": {
     "gameId": 2026020656,
@@ -414,15 +414,15 @@
     "brankarStav": "posledni zapas",
     "jednicka": 8474593,
     "nahradnik": true,
-    "zaznam": "2027-01-02T03:20:56+00:00",
-    "zdrojKurzu": "espn:Draft Kings"
+    "zaznam": "2027-01-02T03:36:01+00:00",
+    "zdrojKurzu": "espn:DraftKings"
    },
    "kurzyTip": {
     "pHome": 0.5514,
     "decHome": 1.741,
     "decAway": 2.14,
-    "zdroj": "espn:Draft Kings",
-    "kdy": "2027-01-02T03:20:56+00:00"
+    "zdroj": "espn:DraftKings",
+    "kdy": "2027-01-02T03:36:01+00:00"
    }
   },
   "2026020655": {
@@ -450,15 +450,15 @@
     "brankarStav": "posledni zapas",
     "jednicka": 8482221,
     "nahradnik": false,
-    "zaznam": "2027-01-02T03:20:56+00:00",
-    "zdrojKurzu": "espn:Draft Kings"
+    "zaznam": "2027-01-02T03:36:01+00:00",
+    "zdrojKurzu": "espn:DraftKings"
    },
    "kurzyZaver": {
     "pHome": 0.4365,
     "decHome": 2.2,
     "decAway": 1.704,
-    "zdroj": "espn:Draft Kings",
-    "kdy": "2027-01-02T03:20:56+00:00"
+    "zdroj": "espn:DraftKings",
+    "kdy": "2027-01-02T03:36:01+00:00"
    },
    "rano": {
     "gameId": 2026020655,
@@ -480,15 +480,15 @@
     "brankarStav": "posledni zapas",
     "jednicka": 8482221,
     "nahradnik": false,
-    "zaznam": "2027-01-02T03:20:56+00:00",
-    "zdrojKurzu": "espn:Draft Kings"
+    "zaznam": "2027-01-02T03:36:01+00:00",
+    "zdrojKurzu": "espn:DraftKings"
    },
    "kurzyTip": {
     "pHome": 0.4365,
     "decHome": 2.2,
     "decAway": 1.704,
-    "zdroj": "espn:Draft Kings",
-    "kdy": "2027-01-02T03:20:56+00:00"
+    "zdroj": "espn:DraftKings",
+    "kdy": "2027-01-02T03:36:01+00:00"
    }
   },
   "2026020657": {
@@ -516,15 +516,15 @@
     "brankarStav": "posledni zapas",
     "jednicka": 8480045,
     "nahradnik": false,
-    "zaznam": "2027-01-02T03:20:56+00:00",
-    "zdrojKurzu": "espn:Draft Kings"
+    "zaznam": "2027-01-02T03:36:01+00:00",
+    "zdrojKurzu": "espn:DraftKings"
    },
    "kurzyZaver": {
     "pHome": 0.5325,
     "decHome": 1.8,
     "decAway": 2.05,
-    "zdroj": "espn:Draft Kings",
-    "kdy": "2027-01-02T03:20:56+00:00"
+    "zdroj": "espn:DraftKings",
+    "kdy": "2027-01-02T03:36:01+00:00"
    },
    "rano": {
     "gameId": 2026020657,
@@ -546,15 +546,15 @@
     "brankarStav": "posledni zapas",
     "jednicka": 8480045,
     "nahradnik": false,
-    "zaznam": "2027-01-02T03:20:56+00:00",
-    "zdrojKurzu": "espn:Draft Kings"
+    "zaznam": "2027-01-02T03:36:01+00:00",
+    "zdrojKurzu": "espn:DraftKings"
    },
    "kurzyTip": {
     "pHome": 0.5325,
     "decHome": 1.8,
     "decAway": 2.05,
-    "zdroj": "espn:Draft Kings",
-    "kdy": "2027-01-02T03:20:56+00:00"
+    "zdroj": "espn:DraftKings",
+    "kdy": "2027-01-02T03:36:01+00:00"
    }
   },
   "2026020658": {
@@ -582,15 +582,15 @@
     "brankarStav": "posledni zapas",
     "jednicka": 8480313,
     "nahradnik": true,
-    "zaznam": "2027-01-02T03:05:46+00:00",
-    "zdrojKurzu": "espn:Draft Kings"
+    "zaznam": "2027-01-02T03:36:01+00:00",
+    "zdrojKurzu": "espn:DraftKings"
    },
    "kurzyZaver": {
     "pHome": 0.5514,
     "decHome": 1.741,
     "decAway": 2.14,
-    "zdroj": "espn:Draft Kings",
-    "kdy": "2027-01-02T03:05:46+00:00"
+    "zdroj": "espn:DraftKings",
+    "kdy": "2027-01-02T03:36:01+00:00"
    },
    "rano": {
     "gameId": 2026020658,
@@ -612,15 +612,15 @@
     "brankarStav": "posledni zapas",
     "jednicka": 8480313,
     "nahradnik": true,
-    "zaznam": "2027-01-02T03:05:46+00:00",
-    "zdrojKurzu": "espn:Draft Kings"
+    "zaznam": "2027-01-02T03:36:01+00:00",
+    "zdrojKurzu": "espn:DraftKings"
    },
    "kurzyTip": {
     "pHome": 0.5514,
     "decHome": 1.741,
     "decAway": 2.14,
-    "zdroj": "espn:Draft Kings",
-    "kdy": "2027-01-02T03:05:46+00:00"
+    "zdroj": "espn:DraftKings",
+    "kdy": "2027-01-02T03:36:01+00:00"
    }
   },
   "2026020659": {
@@ -648,15 +648,15 @@
     "brankarStav": "posledni zapas",
     "jednicka": 8481611,
     "nahradnik": false,
-    "zaznam": "2027-01-02T03:20:56+00:00",
-    "zdrojKurzu": "espn:Draft Kings"
+    "zaznam": "2027-01-02T03:36:01+00:00",
+    "zdrojKurzu": "espn:DraftKings"
    },
    "kurzyZaver": {
     "pHome": 0.7508,
     "decHome": 1.278,
     "decAway": 3.85,
-    "zdroj": "espn:Draft Kings",
-    "kdy": "2027-01-02T03:20:56+00:00"
+    "zdroj": "espn:DraftKings",
+    "kdy": "2027-01-02T03:36:01+00:00"
    },
    "rano": {
     "gameId": 2026020659,
@@ -678,15 +678,15 @@
     "brankarStav": "posledni zapas",
     "jednicka": 8481611,
     "nahradnik": false,
-    "zaznam": "2027-01-02T03:20:56+00:00",
-    "zdrojKurzu": "espn:Draft Kings"
+    "zaznam": "2027-01-02T03:36:01+00:00",
+    "zdrojKurzu": "espn:DraftKings"
    },
    "kurzyTip": {
     "pHome": 0.7508,
     "decHome": 1.278,
     "decAway": 3.85,
-    "zdroj": "espn:Draft Kings",
-    "kdy": "2027-01-02T03:20:56+00:00"
+    "zdroj": "espn:DraftKings",
+    "kdy": "2027-01-02T03:36:01+00:00"
    }
   },
   "2026020660": {
@@ -714,15 +714,15 @@
     "brankarStav": "posledni zapas",
     "jednicka": 8482982,
     "nahradnik": true,
-    "zaznam": "2027-01-02T03:20:56+00:00",
-    "zdrojKurzu": "espn:Draft Kings"
+    "zaznam": "2027-01-02T03:36:01+00:00",
+    "zdrojKurzu": "espn:DraftKings"
    },
    "kurzyZaver": {
     "pHome": 0.5635,
     "decHome": 1.704,
     "decAway": 2.2,
-    "zdroj": "espn:Draft Kings",
-    "kdy": "2027-01-02T03:20:56+00:00"
+    "zdroj": "espn:DraftKings",
+    "kdy": "2027-01-02T03:36:01+00:00"
    },
    "rano": {
     "gameId": 2026020660,
@@ -744,15 +744,15 @@
     "brankarStav": "posledni zapas",
     "jednicka": 8482982,
     "nahradnik": true,
-    "zaznam": "2027-01-02T03:20:56+00:00",
-    "zdrojKurzu": "espn:Draft Kings"
+    "zaznam": "2027-01-02T03:36:01+00:00",
+    "zdrojKurzu": "espn:DraftKings"
    },
    "kurzyTip": {
     "pHome": 0.5635,
     "decHome": 1.704,
     "decAway": 2.2,
-    "zdroj": "espn:Draft Kings",
-    "kdy": "2027-01-02T03:20:56+00:00"
+    "zdroj": "espn:DraftKings",
+    "kdy": "2027-01-02T03:36:01+00:00"
    }
   },
   "2026020661": {
@@ -780,15 +780,15 @@
     "brankarStav": "posledni zapas",
     "jednicka": 8482661,
     "nahradnik": false,
-    "zaznam": "2027-01-02T03:20:56+00:00",
-    "zdrojKurzu": "espn:Draft Kings"
+    "zaznam": "2027-01-02T03:36:01+00:00",
+    "zdrojKurzu": "espn:DraftKings"
    },
    "kurzyZaver": {
     "pHome": 0.583,
     "decHome": 1.645,
     "decAway": 2.3,
-    "zdroj": "espn:Draft Kings",
-    "kdy": "2027-01-02T03:20:56+00:00"
+    "zdroj": "espn:DraftKings",
+    "kdy": "2027-01-02T03:36:01+00:00"
    },
    "rano": {
     "gameId": 2026020661,
@@ -810,15 +810,15 @@
     "brankarStav": "posledni zapas",
     "jednicka": 8482661,
     "nahradnik": false,
-    "zaznam": "2027-01-02T03:20:56+00:00",
-    "zdrojKurzu": "espn:Draft Kings"
+    "zaznam": "2027-01-02T03:36:01+00:00",
+    "zdrojKurzu": "espn:DraftKings"
    },
    "kurzyTip": {
     "pHome": 0.583,
     "decHome": 1.645,
     "decAway": 2.3,
-    "zdroj": "espn:Draft Kings",
-    "kdy": "2027-01-02T03:20:56+00:00"
+    "zdroj": "espn:DraftKings",
+    "kdy": "2027-01-02T03:36:01+00:00"
    }
   },
   "2026020662": {
@@ -846,15 +846,15 @@
     "brankarStav": "posledni zapas",
     "jednicka": 8479973,
     "nahradnik": false,
-    "zaznam": "2027-01-02T03:20:56+00:00",
-    "zdrojKurzu": "espn:Draft Kings"
+    "zaznam": "2027-01-02T03:36:01+00:00",
+    "zdrojKurzu": "espn:DraftKings"
    },
    "kurzyZaver": {
     "pHome": 0.6092,
     "decHome": 1.571,
     "decAway": 2.45,
-    "zdroj": "espn:Draft Kings",
-    "kdy": "2027-01-02T03:20:56+00:00"
+    "zdroj": "espn:DraftKings",
+    "kdy": "2027-01-02T03:36:01+00:00"
    },
    "rano": {
     "gameId": 2026020662,
@@ -876,15 +876,15 @@
     "brankarStav": "posledni zapas",
     "jednicka": 8479973,
     "nahradnik": false,
-    "zaznam": "2027-01-02T03:20:56+00:00",
-    "zdrojKurzu": "espn:Draft Kings"
+    "zaznam": "2027-01-02T03:36:01+00:00",
+    "zdrojKurzu": "espn:DraftKings"
    },
    "kurzyTip": {
     "pHome": 0.6092,
     "decHome": 1.571,
     "decAway": 2.45,
-    "zdroj": "espn:Draft Kings",
-    "kdy": "2027-01-02T03:20:56+00:00"
+    "zdroj": "espn:DraftKings",
+    "kdy": "2027-01-02T03:36:01+00:00"
    }
   },
   "2026020663": {
@@ -912,15 +912,15 @@
     "brankarStav": "posledni zapas",
     "jednicka": 8475683,
     "nahradnik": false,
-    "zaznam": "2027-01-02T03:20:56+00:00",
-    "zdrojKurzu": "espn:Draft Kings"
+    "zaznam": "2027-01-02T03:36:01+00:00",
+    "zdrojKurzu": "espn:DraftKings"
    },
    "kurzyZaver": {
     "pHome": 0.4279,
     "decHome": 2.24,
     "decAway": 1.676,
-    "zdroj": "espn:Draft Kings",
-    "kdy": "2027-01-02T03:20:56+00:00"
+    "zdroj": "espn:DraftKings",
+    "kdy": "2027-01-02T03:36:01+00:00"
    },
    "rano": {
     "gameId": 2026020663,
@@ -942,15 +942,15 @@
     "brankarStav": "posledni zapas",
     "jednicka": 8475683,
     "nahradnik": false,
-    "zaznam": "2027-01-02T03:20:56+00:00",
-    "zdrojKurzu": "espn:Draft Kings"
+    "zaznam": "2027-01-02T03:36:01+00:00",
+    "zdrojKurzu": "espn:DraftKings"
    },
    "kurzyTip": {
     "pHome": 0.4279,
     "decHome": 2.24,
     "decAway": 1.676,
-    "zdroj": "espn:Draft Kings",
-    "kdy": "2027-01-02T03:20:56+00:00"
+    "zdroj": "espn:DraftKings",
+    "kdy": "2027-01-02T03:36:01+00:00"
    }
   },
   "2026020664": {
@@ -978,15 +978,15 @@
     "brankarStav": "posledni zapas",
     "jednicka": 8479979,
     "nahradnik": true,
-    "zaznam": "2027-01-02T03:20:56+00:00",
-    "zdrojKurzu": "espn:Draft Kings"
+    "zaznam": "2027-01-02T03:36:01+00:00",
+    "zdrojKurzu": "espn:DraftKings"
    },
    "kurzyZaver": {
     "pHome": 0.7258,
     "decHome": 1.323,
     "decAway": 3.5,
-    "zdroj": "espn:Draft Kings",
-    "kdy": "2027-01-02T03:20:56+00:00"
+    "zdroj": "espn:DraftKings",
+    "kdy": "2027-01-02T03:36:01+00:00"
    },
    "rano": {
     "gameId": 2026020664,
@@ -1008,15 +1008,15 @@
     "brankarStav": "posledni zapas",
     "jednicka": 8479979,
     "nahradnik": true,
-    "zaznam": "2027-01-02T03:20:56+00:00",
-    "zdrojKurzu": "espn:Draft Kings"
+    "zaznam": "2027-01-02T03:36:01+00:00",
+    "zdrojKurzu": "espn:DraftKings"
    },
    "kurzyTip": {
     "pHome": 0.7258,
     "decHome": 1.323,
     "decAway": 3.5,
-    "zdroj": "espn:Draft Kings",
-    "kdy": "2027-01-02T03:20:56+00:00"
+    "zdroj": "espn:DraftKings",
+    "kdy": "2027-01-02T03:36:01+00:00"
    }
   },
   "2026020665": {
@@ -1044,15 +1044,15 @@
     "brankarStav": "posledni zapas",
     "jednicka": 8475311,
     "nahradnik": true,
-    "zaznam": "2027-01-02T03:20:56+00:00",
-    "zdrojKurzu": "espn:Draft Kings"
+    "zaznam": "2027-01-02T03:36:01+00:00",
+    "zdrojKurzu": "espn:DraftKings"
    },
    "kurzyZaver": {
     "pHome": 0.5,
     "decHome": 1.909,
     "decAway": 1.909,
-    "zdroj": "espn:Draft Kings",
-    "kdy": "2027-01-02T03:20:56+00:00"
+    "zdroj": "espn:DraftKings",
+    "kdy": "2027-01-02T03:36:01+00:00"
    },
    "rano": {
     "gameId": 2026020665,
@@ -1074,15 +1074,15 @@
     "brankarStav": "posledni zapas",
     "jednicka": 8475311,
     "nahradnik": true,
-    "zaznam": "2027-01-02T03:20:56+00:00",
-    "zdrojKurzu": "espn:Draft Kings"
+    "zaznam": "2027-01-02T03:36:01+00:00",
+    "zdrojKurzu": "espn:DraftKings"
    },
    "kurzyTip": {
     "pHome": 0.5,
     "decHome": 1.909,
     "decAway": 1.909,
-    "zdroj": "espn:Draft Kings",
-    "kdy": "2027-01-02T03:20:56+00:00"
+    "zdroj": "espn:DraftKings",
+    "kdy": "2027-01-02T03:36:01+00:00"
    }
   },
   "2026020666": {
@@ -1110,15 +1110,15 @@
     "brankarStav": "posledni zapas",
     "jednicka": 8478872,
     "nahradnik": false,
-    "zaznam": "2027-01-02T03:20:56+00:00",
-    "zdrojKurzu": "espn:Draft Kings"
+    "zaznam": "2027-01-02T03:36:01+00:00",
+    "zdrojKurzu": "espn:DraftKings"
    },
    "kurzyZaver": {
     "pHome": 0.7335,
     "decHome": 1.308,
     "decAway": 3.6,
-    "zdroj": "espn:Draft Kings",
-    "kdy": "2027-01-02T03:20:56+00:00"
+    "zdroj": "espn:DraftKings",
+    "kdy": "2027-01-02T03:36:01+00:00"
    },
    "rano": {
     "gameId": 2026020666,
@@ -1140,15 +1140,15 @@
     "brankarStav": "posledni zapas",
     "jednicka": 8478872,
     "nahradnik": false,
-    "zaznam": "2027-01-02T03:20:56+00:00",
-    "zdrojKurzu": "espn:Draft Kings"
+    "zaznam": "2027-01-02T03:36:01+00:00",
+    "zdrojKurzu": "espn:DraftKings"
    },
    "kurzyTip": {
     "pHome": 0.7335,
     "decHome": 1.308,
     "decAway": 3.6,
-    "zdroj": "espn:Draft Kings",
-    "kdy": "2027-01-02T03:20:56+00:00"
+    "zdroj": "espn:DraftKings",
+    "kdy": "2027-01-02T03:36:01+00:00"
    }
   },
   "2026020667": {
@@ -1176,15 +1176,15 @@
     "brankarStav": "posledni zapas",
     "jednicka": 8478406,
     "nahradnik": true,
-    "zaznam": "2027-01-02T03:20:56+00:00",
-    "zdrojKurzu": "espn:Draft Kings"
+    "zaznam": "2027-01-02T03:36:01+00:00",
+    "zdrojKurzu": "espn:DraftKings"
    },
    "kurzyZaver": {
     "pHome": 0.4486,
     "decHome": 2.14,
     "decAway": 1.741,
-    "zdroj": "espn:Draft Kings",
-    "kdy": "2027-01-02T03:20:56+00:00"
+    "zdroj": "espn:DraftKings",
+    "kdy": "2027-01-02T03:36:01+00:00"
    },
    "rano": {
     "gameId": 2026020667,
@@ -1206,15 +1206,15 @@
     "brankarStav": "posledni zapas",
     "jednicka": 8478406,
     "nahradnik": true,
-    "zaznam": "2027-01-02T03:20:56+00:00",
-    "zdrojKurzu": "espn:Draft Kings"
+    "zaznam": "2027-01-02T03:36:01+00:00",
+    "zdrojKurzu": "espn:DraftKings"
    },
    "kurzyTip": {
     "pHome": 0.4486,
     "decHome": 2.14,
     "decAway": 1.741,
-    "zdroj": "espn:Draft Kings",
-    "kdy": "2027-01-02T03:20:56+00:00"
+    "zdroj": "espn:DraftKings",
+    "kdy": "2027-01-02T03:36:01+00:00"
    }
   },
   "2026020668": {
@@ -1242,15 +1242,15 @@
     "brankarStav": "posledni zapas",
     "jednicka": 8478009,
     "nahradnik": false,
-    "zaznam": "2027-01-02T03:20:56+00:00",
-    "zdrojKurzu": "espn:Draft Kings"
+    "zaznam": "2027-01-02T03:36:01+00:00",
+    "zdrojKurzu": "espn:DraftKings"
    },
    "kurzyZaver": {
     "pHome": 0.4573,
     "decHome": 2.1,
     "decAway": 1.769,
-    "zdroj": "espn:Draft Kings",
-    "kdy": "2027-01-02T03:20:56+00:00"
+    "zdroj": "espn:DraftKings",
+    "kdy": "2027-01-02T03:36:01+00:00"
    },
    "rano": {
     "gameId": 2026020668,
@@ -1272,15 +1272,15 @@
     "brankarStav": "posledni zapas",
     "jednicka": 8478009,
     "nahradnik": false,
-    "zaznam": "2027-01-02T03:20:56+00:00",
-    "zdrojKurzu": "espn:Draft Kings"
+    "zaznam": "2027-01-02T03:36:01+00:00",
+    "zdrojKurzu": "espn:DraftKings"
    },
    "kurzyTip": {
     "pHome": 0.4573,
     "decHome": 2.1,
     "decAway": 1.769,
-    "zdroj": "espn:Draft Kings",
-    "kdy": "2027-01-02T03:20:56+00:00"
+    "zdroj": "espn:DraftKings",
+    "kdy": "2027-01-02T03:36:01+00:00"
    }
   }
  }
